@@ -40,15 +40,15 @@
 
 ## <img src="docs/readme-assets/icons/map.png" width="20" height="20" align="absmiddle" alt=""> 工程地图
 
-| 目录 | 维护内容 | 维护入口 |
-| --- | --- | --- |
-| `data/` | 装备与武器记录、制作关系、原生基准与武器图表 | [装备维护](docs/equipment-maintenance.md) |
-| `wiki/` | 首页、各类词条、重定向、模板、Lua 与站点样式 | [首页维护](docs/homepage.md)<br>[组件关系](docs/td2-reader-component-architecture.md) |
-| `ui/` | Reader 样式脚本，JS Editor 源码与构建锁文件 | [组件关系](docs/td2-reader-component-architecture.md)<br>[Editor 构建](ui/editor/production/README.md) |
-| `publishing/` | 稳定 ID、Wiki 标题、本地路径与发布基准 | [发布契约](docs/publishing-contract.md)<br>[图片命名](docs/IMAGE-NAMING-STANDARD.md) |
-| `tools/` | 原生导入、生成器、本地预览、发布准备与同步 | [资源查询](tools/asset_import/README.md)<br>[部署流程](docs/deployment.md) |
-| `tests/`、`evidence/` | 自动化测试、共享夹具、核验依据与图表输入 | [测试夹具](tests/fixtures/README.md) |
-| `docs/`、`.agents/` | 维护规范、架构说明与项目操作导航 | [工程约定](AGENTS.md)<br>[项目 Skill](.agents/skills/td2-wiki/SKILL.md) |
+| 目录 | 职责与文档入口 |
+| --- | --- |
+| `data/` | 装备与武器记录、制作关系、原生基准与武器图表<br>[装备维护](docs/equipment-maintenance.md) |
+| `wiki/` | 首页、各类词条、重定向、模板、Lua 与站点样式<br>[首页维护](docs/homepage.md) · [组件关系](docs/td2-reader-component-architecture.md) |
+| `ui/` | Reader 样式脚本、JS Editor 源码与构建锁文件<br>[组件关系](docs/td2-reader-component-architecture.md) · [Editor 构建](ui/editor/production/README.md) |
+| `publishing/` | 稳定 ID、Wiki 标题、本地路径与发布基准<br>[发布契约](docs/publishing-contract.md) · [图片命名](docs/IMAGE-NAMING-STANDARD.md) |
+| `tools/` | 原生导入、生成器、本地预览、发布准备与双仓同步<br>[资源查询](tools/asset_import/README.md) · [部署流程](docs/deployment.md) |
+| `tests/`<br>`evidence/` | 自动化测试、共享夹具、核验依据与图表输入<br>[测试夹具](tests/fixtures/README.md) |
+| `docs/`<br>`.agents/` | 维护规范、架构说明与项目操作导航<br>[工程约定](AGENTS.md) · [项目 Skill](.agents/skills/td2-wiki/SKILL.md) |
 
 ## <img src="docs/readme-assets/icons/build.png" width="20" height="20" align="absmiddle" alt=""> 从源码运行
 
@@ -92,13 +92,16 @@ node ui/editor/production/build.cjs dist/editor-review --local-preview
 
 Wiki 业务图片由灰机文件系统及维护者本地资源库管理，本仓库通过 `publishing/registry.json` 跟踪稳定 ID、Wiki 标题、本地路径与登记图片的内容 SHA-256（例如 `File:TD2-UI-Loadout11-Icon.png` 对应站内文件页）；最后确认的线上修订、文件版本和摘要另记于 `publishing/baseline.json`。
 
-| 任务类型 | 公开仓库即可完成 | 额外需要完整维护环境 |
-| --- | --- | --- |
-| 首页、词条、Catalog、武器图表与前端开发 | 是（`tools.equipment.weapon_chart_study` 默认重算并核对控制力图表数据，`--output` 可导出候选） | — |
-| 无图静态预览与源码级单元测试 | 是 | — |
-| 完整配图预览、登记图片校验 | — | 按 `registry.json` 的 `source` 放置登记图片，首页预览另需本地活动快照和头像 |
-| 游戏版本解包更新与含私有夹具的全量回归 | — | 游戏原件、Hunter 与本地来源索引。日常导出使用 `tools.hunter_cli bulk --profile daily`，更新入口为 `tools.version_update run`（[资源更新](docs/game-resources.md)） |
-| 线上发布包准备与回退 | — | 登记图片、发布回执与远端修订核对（[部署流程](docs/deployment.md)） |
+### 仅使用公开仓库即可完成
+
+- **内容、图表与前端开发**：首页、词条、Catalog、Reader / JS Editor 与武器图表开发；控制力图表通过 `tools.equipment.weapon_chart_study` 默认重算核对（`--output` 可导出候选）。
+- **离线预览与公开校验**：使用 `--without-assets` 进行无图静态预览，并通过 `tools.verify --public` 运行源码级单元测试与离线组装校验。
+
+### 需要本地完整维护环境
+
+- **完整配图预览与图片校验**：按 `registry.json` 的 `source` 放置登记图片；首页完整预览另需本地活动快照与头像。
+- **游戏版本解包更新与全量回归**：依赖游戏原件、Hunter、本地来源索引与私有夹具。日常导出使用 `tools.hunter_cli bulk --profile daily`，版本更新入口为 `tools.version_update run`（[资源更新](docs/game-resources.md)）。
+- **线上发布包准备与回退**：结合登记图片、发布回执与远端修订核对（[部署流程](docs/deployment.md)）。
 
 ## <img src="docs/readme-assets/icons/sync.png" width="20" height="20" align="absmiddle" alt=""> 协作与双仓同步
 
@@ -116,11 +119,11 @@ git config --local td2sync.full ../../Workspace/WEB-TD2-Wiki
 
 ## <img src="docs/readme-assets/icons/rights.png" width="20" height="20" align="absmiddle" alt=""> 权利与署名
 
-| 范围 | 许可 | 说明 |
-| --- | --- | --- |
-| 原创软件、测试与配套软件说明（`tools/`、`ui/`） | **MIT** | 全文见 [LICENSES/MIT.txt](LICENSES/MIT.txt)，分项索引见 [LICENSE](LICENSE) |
-| Wiki 贡献者原创的页面、模板内容与站内创作 | **CC BY-SA 3.0 Unported** | 已在灰机发表且项目拥有完整权利的原创程序逻辑可在 MIT 与 CC BY-SA 3.0 间选择 |
-| 项目有权授权的数据选取、编排与原创图表数据（`data/`） | **CC BY 4.0** | 署名与外部依据见 [RIGHTS.md](RIGHTS.md) · [THIRD_PARTY.md](THIRD_PARTY.md) |
-| 引用的游戏名称、文本、图标、美术与商标 | 原权利人保留 | 归 Ubisoft 及相应权利人所有，不随上述开源许可再授权 |
+| 许可 | 适用范围与说明 |
+| --- | --- |
+| **MIT** | 原创软件、测试与配套文档（`tools/`、`ui/`）<br>全文见 [LICENSES/MIT.txt](LICENSES/MIT.txt) · 分项索引见 [LICENSE](LICENSE) |
+| **CC BY-SA 3.0** | Wiki 贡献者原创的页面、模板与站内创作（Unported）<br>已在灰机发表且项目拥有完整权利的原创程序逻辑可在 MIT 与 CC BY-SA 3.0 间选择 |
+| **CC BY 4.0** | 项目有权授权的数据选取、编排与原创图表数据（`data/`）<br>署名与外部依据见 [RIGHTS.md](RIGHTS.md) · [THIRD_PARTY.md](THIRD_PARTY.md) |
+| **原权利人保留** | 引用的游戏名称、文本、图标、美术与商标归 Ubisoft 及相应权利人所有，不随上述开源许可再授权 |
 
-README 的 14 张配图使用《全境封锁2》加载界面的凤凰图标和游戏 UI 图标，配合项目自行排版的标题和 HUD 按钮，用于非商业社区展示。游戏素材权利归 Ubisoft 及相应权利人所有。详见[第三方署名](THIRD_PARTY.md)。
+README 中的页头、按钮与章节图标（共 14 张 PNG）取自《全境封锁2》加载界面的凤凰图标及游戏 UI / 天赋图标，经着色与扁平按钮排版，用于非商业社区展示，原素材权利归 Ubisoft 及相应权利人所有；系统架构图（`architecture-*.png`）为项目原创绘制。详见[第三方署名](THIRD_PARTY.md)。
