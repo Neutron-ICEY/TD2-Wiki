@@ -1,6 +1,6 @@
 ![TD2 Wiki — 《全境封锁2》中文社区 Wiki](docs/readme-assets/header-phoenix.png)
 
-本仓库维护《全境封锁2》中文灰机 Wiki 的开源站点内容、结构化资料、Lua Reader、浏览器端表单编辑器，以及离线预览与发布工具链。当前资料对应 Steam build `26862566`，装备记录包含 292 个实体。
+本仓库维护《全境封锁2》中文社区灰机 Wiki 的开源站点内容、结构化资料、Lua Reader、浏览器端表单编辑器，以及离线预览与发布工具链。
 
 <p>
   <a href="https://td2.huijiwiki.com/"><img src="docs/readme-assets/buttons/btn-wiki.png" width="104" height="32" alt="访问 Wiki"></a>
