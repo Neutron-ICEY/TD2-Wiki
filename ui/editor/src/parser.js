@@ -4,7 +4,7 @@
 }(typeof globalThis !== "undefined" ? globalThis : this, function () {
   "use strict";
   const MAIN = "品牌套装信息", FORMAL_MAIN = MAIN;
-  const MAIN_TEMPLATES = [MAIN, "装备组信息", "奇特装备信息", "武器信息"];
+  const MAIN_TEMPLATES = [MAIN, "装备组信息", "奇特装备信息", "武器信息", "技能信息"];
   function fail(code, offset) { const e = new Error(code + " at " + offset); e.code = code; e.offset = offset; throw e; }
   function parse(raw, options={}) {
     if (typeof raw !== "string" || raw.length > 524288) fail("INPUT_LIMIT", 0);

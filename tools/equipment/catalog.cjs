@@ -1,8 +1,36 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path');
 function references(root){return require('./database.cjs').references(require('./database.cjs').load(root));}
+function skillEditor(root){
+  const file=path.join(root,'data/skills/records.json');
+  if(!fs.existsSync(file)){
+    if(!require('../identity.cjs').registry(root).some(entry=>entry.id==='skill-data'))return {};
+    // The collaboration checkout distributes only the reviewed Reader projection.
+    const python=require('./import.cjs').resolvePython(root);
+    return JSON.parse(require('node:child_process').execFileSync(python.command,
+      [...python.args,'-B','-X','utf8','-m','tools.skills.editor'],{cwd:root,encoding:'utf8',windowsHide:true}));
+  }
+  const {families}=JSON.parse(fs.readFileSync(file,'utf8'));
+  return Object.fromEntries(Object.entries(families).map(([id,f])=>{
+    const talents=[];
+    for(const v of f.variants){
+      for(const mode of ['PvE','PvP']){
+        const uid=v.uid.toLowerCase();
+        talents.push({id:uid,mode,name:v.name.zh});
+        const key=mode.toLowerCase(), tiers=(key==='pvp'&&v.tiers.pvp_override)||v.tiers.pve;
+        for(const row of tiers.slice(0,v.stats.values[key].length-1)){
+          for(const t of row.talents){
+            const field=uid+'-'+t.uid.toLowerCase();
+            if(!talents.some(x=>x.mode===mode&&x.id===field))talents.push({id:field,mode,name:v.name.zh+' · '+t.name.zh});
+          }
+        }
+      }
+    }
+    return [id,{template:'技能信息',title:f.name.zh,talents}];
+  }));
+}
 function data(root=path.resolve(__dirname,'../..'),records=require('./database.cjs').load(root)){
-  return {catalog:[],options:{allowBody:true,equipmentCatalog:require('./projection.cjs').editor(records)}};
+  return {catalog:[],options:{allowBody:true,equipmentCatalog:{...require('./projection.cjs').editor(records),...skillEditor(root)}}};
 }
 function lua(value){
   if(value===null||value===undefined)return 'nil';

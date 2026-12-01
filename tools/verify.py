@@ -117,6 +117,7 @@ def main(argv=None):
         ('editor-data', [node, 'tools/equipment/catalog.cjs', 'check']),
         ('exotic-generation', [node, 'tools/exotic_gear/generate.cjs', 'check']),
         ('weapon-generation', python + ['-m', 'tools.equipment.weapons', 'check']),
+        ('skill-generation', python + ['-m', 'tools.skills', 'check']),
     ]
     if args.resources:
         steps += [

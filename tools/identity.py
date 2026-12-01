@@ -32,7 +32,8 @@ def read_json(path):
     roots=[p for p in path.resolve().parents if (p/'publishing/registry.json').is_file()]
     if not roots:return data
     root=roots[0]
-    if 'data' not in path.relative_to(root).parts:return data
+    relative = path.resolve().relative_to(root)
+    if 'data' not in relative.parts or relative.as_posix()=='data/skills/records.json':return data
     entries=registry(root);by_id={r['id']:r for r in entries};by_entity={r.get('related_entity'):r for r in entries if r['kind']=='pages' and r.get('related_entity')}
     baseline=raw_json(root/'publishing/baseline.json')['entries'] if (root/'publishing/baseline.json').is_file() else []
     published={(r['namespace'],r['title'].split(':',1)[-1]) for r in baseline}

@@ -5,8 +5,8 @@ import shutil
 import subprocess
 
 
-HEADER = re.compile(r'^(ArmorItem|WeaponItem|CraftingBlueprintItem|GearSet|GearBrand|Talent) (.+?) <\s*uid=([0-9A-Fa-f]{32})\s*>')
-SUFFIXES = ('.mitem', '.mgearset', '.mgearbrand', '.mtalent')
+HEADER = re.compile(r'^(ArmorItem|WeaponItem|CraftingBlueprintItem|GearSet|GearBrand|Talent|BOOSkillSet|BOOSkillMod|SkillTier|SkillVFXModItem|WeaponModifierItem|ShieldModifierItem) (.+?) <\s*uid=([0-9A-Fa-f]{32})\s*>')
+SUFFIXES = ('.mitem', '.mgearset', '.mgearbrand', '.mtalent', '.mbooskillset', '.mbooskillmod', '.mskilltier')
 
 
 def identities(raw):
@@ -18,6 +18,8 @@ def identities(raw):
         m = HEADER.match(line)
         if m:
             group, internal_name, uid = m.groups()
+            if group in ('WeaponModifierItem','ShieldModifierItem') and not internal_name.lower().startswith('s_mod_'):
+                return
             rows.setdefault(uid.upper(), []).append([group, internal_name, name])
     if shutil.which('rg'):
         args = ['rg', '--no-config', '--json', '--color', 'never', '-e', HEADER.pattern]

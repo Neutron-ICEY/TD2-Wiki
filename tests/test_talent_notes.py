@@ -19,9 +19,22 @@ class TalentNotesTests(unittest.TestCase):
         entities=json.loads((ROOT/'data/equipment/records.json').read_text('utf8'))['entities']
         expected=[(uid,row['效果ID'],row['模式'],row['名称']) for uid,e in entities.items()
                   if e['template'] in ('装备组信息','奇特装备信息','武器信息') for row in e['effects'] if row.get('名称')]
-        exported=[(uid,t['id'],t['mode'],t['name']) for uid,e in catalog.items() for t in e.get('talents',[])]
+        exported=[(uid,t['id'],t['mode'],t['name']) for uid,e in catalog.items()
+                  if e['template']!='技能信息' for t in e.get('talents',[])]
         self.assertCountEqual(exported,expected)
         self.assertTrue(any('{{TD2文字' in name for name in names))
+        # Exercise every note position in the actual Reader, including fields hidden by default.
+        reader=WikiSubset(ROOT,sources={'wiki/modules/TD2资料记录.lua':
+            "return {note=function() return 'note' end,references=function() return '' end}"})
+        entries=json.loads((ROOT/'publishing/registry.json').read_bytes())['entries']
+        pages={e['related_entity']:e for e in entries if e['kind']=='pages'
+               and (e['related_entity'] or '').startswith('skill_family:')}
+        self.assertEqual(set(pages),{uid for uid,e in catalog.items() if e['template']=='技能信息'})
+        for uid,page in pages.items():
+            markup=reader.expand((ROOT/page['source']).read_text('utf8'),{})
+            refs=set(re.findall(r'<ref [^>]*name="td2-note-([a-f0-9-]+)-(pve|pvp)"',markup))
+            fields=[(t['id'],t['mode'].lower()) for t in catalog[uid]['talents']]
+            self.assertCountEqual(fields,refs,page['title'])
     def test_existing_pve_note_is_on_name_and_absent_from_pvp(self):
         raw=(ROOT/'wiki/pages/gear-sets/装备组-烈焰大炮.wiki').read_text('utf8')
         result=self.render(raw)

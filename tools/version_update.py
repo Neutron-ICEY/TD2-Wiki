@@ -152,6 +152,13 @@ def review(root, output, previous_ids=None, previous_review=None, resource_build
         timing.call('import_preview',call,root,output,'import-preview',[node,'tools/equipment/import.cjs',
                     str(output/'projection.json'),str(output/'equipment-import')])
         projection = json.loads((output/'equipment-import/result.json').read_bytes())
+        from tools.skills.catalog import review as review_skills
+        try:
+            skills = timing.call('skills',review_skills,root,output/'skills')
+        except (OSError,ValueError,KeyError,IndexError) as error:
+            skills = dict(status='unavailable',reason=str(error),fields=[],unavailable=[])
+            (output/'skills').mkdir()
+            write_json(output/'skills/review.json',skills)
         registry = json.loads((root/'publishing/registry.json').read_bytes())['entries']
         pages = {r.get('related_entity'):r['title'] for r in registry if r['kind']=='pages'}
         rows = [{'id':r['id'],'title':pages.get(r['id'],r['source']),'fields':r['fields']}
@@ -172,7 +179,7 @@ def review(root, output, previous_ids=None, previous_review=None, resource_build
                       talent_observations=version_review.talent_references(migration['talent_references']) if migration else None,
                       identity_delta=version_review.changes(json.loads(previous_ids.read_bytes()),ids) if previous_ids else None,
                       indexed_definitions=native_index['parsed_definition_files'], changed_equipment_pages=rows,
-                      changed_catalog_fields=projection['catalogs'], unavailable=unavailable,
+                      changed_catalog_fields=projection['catalogs'], skills=skills, unavailable=unavailable,
                       unavailable_comparison=version_review.unknowns(old_unknowns,unavailable) if old_unknowns is not None else None,
                       chart_evidence=version_review.chart_evidence(root,resource_build))
     result['timings'] = timing.result()
@@ -200,7 +207,9 @@ def review(root, output, previous_ids=None, previous_review=None, resource_build
     if result['unavailable_comparison'] is not None:
         u = result['unavailable_comparison']
         lines += ['',f'按内容去重后，新增未知 {len(u["introduced"])} 项，延续 {len(u["carried"])} 项，已解决 {len(u["resolved"])} 项。']
-    lines+=['',f'未确认投影字段 {len(unavailable)} 项。完整字段、目录变化、原生身份比较和后坐轨迹的版本见 [review.json](review.json)。']
+    skill_summary = '技能候选缺少完整输入，保留现有资料。' if skills.get('status')=='unavailable' else f'技能资料字段变化 {len(skills["fields"])} 项，未闭合的属性与模式组合 {len(skills["unavailable"])} 项。'
+    lines+=['',skill_summary+'详见 [技能比较](skills/review.json)。',
+            '',f'未确认装备投影字段 {len(unavailable)} 项。完整字段、目录变化、原生身份比较和后坐轨迹的版本见 [review.json](review.json)。']
     (output/'review.md').write_text('\n'.join(lines)+'\n',encoding='utf8',newline='\n')
     return result
 
@@ -216,6 +225,7 @@ def prepare(root, output, generate=False, full=False):
             ('catalog',[node,'tools/equipment/catalog.cjs']),
             ('exotics',[node,'tools/exotic_gear/generate.cjs','generate']),
             ('weapons',python+['-m','tools.equipment.weapons','generate']),
+            ('skills',python+['-m','tools.skills','generate']),
             ('season',python+['-m','tools.homepage_season','--write']),
             ('events',python+['-m','tools.homepage_events','--write']),
         ]

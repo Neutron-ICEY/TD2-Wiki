@@ -92,13 +92,16 @@ def project(root):
     return result
 
 
-def markup(sections, wiki=True, config=None, *, section_labels=SECTIONS, group_labels=SLOT_LABELS, group_order=CARD_ORDER, label='装备导航', grouped=('named','exotics'), image_size='40x40px'):
+def markup(sections, wiki=True, config=None, *, section_labels=SECTIONS, group_labels=SLOT_LABELS, group_order=CARD_ORDER, label='装备导航', grouped=('named','exotics'), image_size='40x40px', watermark_size='40x40px'):
     """Render identical structure for the Wiki template and local HTML review."""
+    def wiki_image(filename, size):
+        return '[[File:' + filename + ('|' + size if size else '') + '|link=|alt=]]'
+
     def card(row):
         name, target, icon = (escape(row[k], quote=True) for k in ('name', 'target', 'icon'))
         if wiki:
             label = '[[' + target + '|' + name + ']]'
-            art = '[[File:' + icon + '|' + image_size + '|link=|alt=]]' if icon else ''
+            art = wiki_image(icon, image_size) if icon else ''
         else:
             label = '<a href="https://td2.huijiwiki.com/wiki/' + quote(row['target'].split('#')[0].replace(' ', '_')) + ('#' + quote(row['target'].split('#')[1]) if '#' in row['target'] else '') + '">' + name + '</a>'
             art = '<img src="images/' + quote(row['icon']) + '" alt="">' if icon else ''
@@ -106,7 +109,7 @@ def markup(sections, wiki=True, config=None, *, section_labels=SECTIONS, group_l
         slot = row.get('slot_icon', '')
         watermark = ''
         if slot:
-            slot_art = '[[File:' + escape(slot, quote=True) + '|40x40px|link=|alt=]]' if wiki else '<img src="images/' + quote(slot) + '" alt="">'
+            slot_art = wiki_image(escape(slot, quote=True), watermark_size) if wiki else '<img src="images/' + quote(slot) + '" alt="">'
             watermark_class = 'td2-navbox-slot-watermark' + (' td2-navbox-talent' if row.get('talent_watermark') else '')
             watermark = '<span class="' + watermark_class + '" aria-hidden="true">' + slot_art + '</span>'
         return '<div class="td2-navbox-card" data-target="' + target + '"' + tooltip + '><span class="td2-navbox-icon">' + art + '</span><span class="td2-navbox-name">' + label + '</span>' + watermark + '</div>'

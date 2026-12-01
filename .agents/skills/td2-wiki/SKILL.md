@@ -10,6 +10,7 @@ description: 为 TD2 Wiki 工程任务定位维护源、发现已有工具、梳
 | 任务 | 入口 |
 | --- | --- |
 | 装备资料、导入、线上改动回收 | [装备维护](../../../docs/equipment-maintenance.md)；`tools/equipment/native.py`、`import.cjs`、`sync.cjs`；`data/equipment/records.json`、`native-map.json`、`native-baseline.json` |
+| 技能、分阶、插件与技能图片 | [技能维护](../../../docs/skills-maintenance.md) · `tools.skills`、`data/skills/records.json`、`TD2技能.lua`；共用版本审查、Registry、Reader 和 Editor |
 | Reader、模板与 Lua | [组件关系](../../../docs/td2-reader-component-architecture.md)；`wiki/templates/`、`wiki/modules/`；装备组 Reader 源为 `tools/gear_sets/reader.lua` |
 | Reader 样式与交互 | `ui/brand-sets/brand-sets.css`、`brand-sets.js`；主命名空间阅读页的深色背景由 Reader CSS 维护，站点公共字体为 `wiki/pages/site/Common.css`；桌面端设计基线见 [组件关系](../../../docs/td2-reader-component-architecture.md) |
 | JS Editor、共享数据与构建 | [组件关系](../../../docs/td2-reader-component-architecture.md)、[Editor 构建](../../../ui/editor/production/README.md)；`ui/editor/src/`、`ui/editor/production/build.cjs`；`tools/equipment/catalog.cjs` |

@@ -1,0 +1,3 @@
+{{技能信息
+|资料ID=skill_family:6cfec5e666913ab00003cb2d54081ba5
+}}

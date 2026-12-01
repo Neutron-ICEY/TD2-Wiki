@@ -178,6 +178,12 @@ def dependencies(root, selection, *, required_output=None):
     require(mapping.get('schema_version') == 1 and isinstance(mapping.get('entities'), list),
             'INVALID_NATIVE_DEPENDENCY_REGISTRATION')
     visit(mapping)
+    if (root/'data/skills/records.json').is_file():
+        skills = read_document('data/skills/records.json')
+        require(skills.get('schema_version') == 1 and isinstance(skills.get('inputs'), list),
+                'INVALID_SKILL_DEPENDENCY_REGISTRATION')
+        for path in skills['inputs']:
+            required.add(relative(path))
     if selection['profile'] == 'daily':
         # Maintained recipes contain the exact map buckets and interaction files read by the projector.
         crafting = read_document('data/equipment/crafting.json')
