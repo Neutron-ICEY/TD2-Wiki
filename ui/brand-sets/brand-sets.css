@@ -821,7 +821,7 @@ html:has(body.ns-0.action-view, .td2-brand, [data-td2-js-editor]) body::before {
 .td2-skills .td2-skill-tab:not(.td2-navbox-current) > .td2-navbox-slot-watermark { opacity:.36; }
 .td2-skills .td2-frame > .td2-frame-corners { display:contents; }
 .td2-skills .td2-skill-english { margin:0 0 .85rem; color:#bcbcbc; }
-.td2-skills .td2-skill-workbench { display:grid; grid-template-columns:220px minmax(0,1fr); gap:clamp(16px,2.4vw,32px); align-items:start; }
+.td2-skills .td2-skill-workbench { display:grid; grid-template-columns:220px minmax(0,1fr); gap:clamp(16px,2.4vw,32px); align-items:start; margin-block-start:.8rem; }
 .td2-skills .td2-skill-rail, .td2-skills .td2-skill-rail-variant { display:grid; gap:14px; min-width:0; }
 .td2-skills .td2-skill-rail-variant { grid-template-columns:minmax(0,1fr); }
 .td2-skills .td2-skill-rail-variant[hidden] { display:none; }

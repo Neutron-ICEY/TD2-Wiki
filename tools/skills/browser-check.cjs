@@ -20,6 +20,15 @@ async function main() {
   for(const [uid,line] of Object.entries(modFixture.specializations)) expectedMods[uid]=[line];
   const expertiseLimit = read('data/brand-sets/equipment-base-rules.json').expertise.max_level;
   const families = Object.values(records.families);
+  async function checkWorkbenchGap(page) {
+    const {gap, expected}=await page.evaluate(()=>{
+      const heading=document.getElementById('技能属性').closest('h2');
+      const card=document.querySelector('.td2-skill-family');
+      return {gap:card.getBoundingClientRect().top-heading.getBoundingClientRect().bottom,
+        expected:.8*parseFloat(getComputedStyle(document.documentElement).fontSize)};
+    });
+    assert(Math.abs(gap-expected)<1,'weapon chapter spacing above skill cards: '+gap);
+  }
   const iconIds = families.flatMap(f=>f.variants.flatMap(v=>
     v.specialization ? [v.symbol_ref,v.specialization.asset_ref] : [v.symbol_ref]));
   const assets = new Map(entries.filter(r=>r.kind==='assets').map(r=>[r.id,r]));
@@ -344,6 +353,7 @@ async function main() {
       const workbench=page.locator('.td2-skill-workbench');
       const headingBox=await heading.boundingBox(), benchBox=await workbench.boundingBox();
       const englishBox=await page.locator('.td2-skill-english').boundingBox();
+      await checkWorkbenchGap(page);
       assert(headingBox && benchBox && englishBox && englishBox.y+englishBox.height<=headingBox.y &&
         headingBox.y+headingBox.height<=benchBox.y && Math.abs(headingBox.x-benchBox.x)<1 &&
         Math.abs(headingBox.width-benchBox.width)<1,'visible full-width chapter between English name and workbench');
@@ -463,6 +473,7 @@ async function main() {
       const checkAll=width===390 || width===747;
       for(const name of (checkAll?families.map(f=>f.name.zh):['护盾','蜂窝','无人机','智能掩护'])) {
         await page.goto(new URL('技能-'+name+'.html',base).href);
+        await checkWorkbenchGap(page);
         assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name+' viewport '+width);
         const panel=page.locator('[data-panel]:not([hidden]) .td2-skill-mode:not([hidden])');
         assert.equal(await panel.locator('.td2-skill-tiers-head .td2-skill-meter:visible').count(),1);
