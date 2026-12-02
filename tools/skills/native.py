@@ -140,15 +140,23 @@ class Skills:
             rows = []
             for row in node['children']:
                 effects = block(row,'myEffects')
-                values = {}
-                names = {}
+                grouped = defaultdict(list)
                 for effect in effects['children']:
                     if not effect['header'].startswith('BonusAttributeRef '):
                         raise ValueError('Unsupported tier effect ' + effect['header'])
                     attr = scalar(effect, 'myAttributeUID')
-                    values.setdefault(attr, []).append(float(scalar(effect, 'myValue', '0')))
-                    names.setdefault(attr, []).append(effect['header'].partition(' ')[2].strip('"'))
+                    bonus_type = self.dictionary.by_uid[attr]['bonus']
+                    if bonus_type not in ('Percentage', 'FlatValue'):
+                        raise ValueError('Unreviewed numeric tier bonus type: '+bonus_type)
+                    grouped[attr, bonus_type].append(dict(name=effect['header'].partition(' ')[2].strip('"'),
+                                                          value=float(scalar(effect,'myValue','0'))))
                     self.used.add(attr)
+                # BonusAttributeRef takes its type from the target dictionary entry.
+                # Combine only within this unlock and mode. Keep the authored operands.
+                values = {}
+                for (attr, _), entries in grouped.items():
+                    values[attr] = entries[0] if len(entries)==1 else dict(
+                        value=sum(entry['value'] for entry in entries), components=entries)
                 talents = []
                 for line, _ in effects['properties']:
                     if not line.startswith('Talent '):
@@ -164,9 +172,6 @@ class Skills:
                     talents.append(dict(uid=ref['uid'], source=talent_path, name=self.localized(t,'myUIName'),
                                         description=richtext(re.sub(r'\{(\d+)\}',replace,tooltip['zh'])), text_guid=tooltip['guid']))
                 tier = dict(level=int(scalar(row,'myRequiredAttributeValue')), effects=values, talents=talents)
-                duplicates = {uid:labels for uid,labels in names.items() if len(labels)>1}
-                if duplicates:
-                    tier['repeated_effect_names'] = duplicates
                 rows.append(tier)
             if [r['level'] for r in rows] != list(range(1,8)):
                 raise ValueError('Unreviewed native tier thresholds at ' + owner)
@@ -216,6 +221,51 @@ class Skills:
                     input=scalar(action,'myInputType','All'), override=scalar(action,'myGameActionOverride')))
         return result
 
+    def deployment_controls(self, family, platform):
+        # Only inherit the input ports connected in the variant's reviewed deployment graph.
+        reviewed = {
+            'Pulse_Howl': ('Pulse_Achilles','SkillScriptFireEvent','QuickDeploy','skill_player_pulse_howl',
+                           ['346395BC5F645D3B0005CA47503CE8FD']),
+            'Guardian': ('RepairDrone','SkillScriptFireEvent','QuickDeploy','skill_player_drone_surveyor',
+                         ['CE824DBD5C1034ED000971F1C63EB36D','CE824DBD5C13FEC90005A85E34F002F5']),
+            'GasDrone': ('Bombardier','SkillScriptFireEvent','QuickDeploy','skill_player_drone_bombardier',
+                         ['CE824DBD5C103B56000EE42B6FF03131']),
+            'Blackout': ('Explosive','ThrowableFireEvent','Both','skill_player_seekermine_deploy',
+                         ['CE824DBD5C104BE800049F664178A497','CE824DBD5C13EFC2000403E00D2A0150',
+                          'CE824DBD5C13F001000403E812C30C47','CE824DBD5C13F03B000403F05ED6B482',
+                          'CE824DBD5C13F89C0004D359778FEF5E']),
+        }
+        variants = {v['mod_tag']:v for v in family['variants']}
+        for tag,variant in variants.items():
+            if tag not in reviewed:
+                continue
+            donor,kind,deploy,behavior,actions = reviewed[tag]
+            path,weapon = self.linked(family['platform_source'],scalar(platform,'myWeapon'),'.mweapon')
+            events = {scalar(e,'myModTag'):e for e in block(weapon,'myFireEvents')['children']}
+            for key in (tag,donor):
+                event = events[key]
+                if event['header'].split()[0]!=kind or scalar(event,'myDeployType')!=deploy:
+                    raise ValueError('Skill deployment control changed: '+key)
+            if kind=='ThrowableFireEvent':
+                if any(scalar(events[key],'myThrowableItemConfigType')!='SeekerMine' for key in (tag,donor)):
+                    raise ValueError('Seeker deployment item type changed: '+tag)
+                for field in ('myImpactSkillScript','myTrajectorySkillScript'):
+                    if tree.reference(scalar(events[tag],field))!=tree.reference(scalar(events[donor],field)):
+                        raise ValueError('Seeker deployment script changed: '+field)
+            script_path, script = self.linked(path,scalar(events[tag],'myImpactSkillScript'),'.mskillscriptjuice')
+            graph = PurePosixPath(script_path).parent / scalar(script,'myGraphFilename')
+            if graph.stem != behavior or (tag=='GasDrone' and tree.reference(scalar(events[tag],'myImpactSkillScript'))
+                                         != tree.reference(scalar(events[donor],'myImpactSkillScript'))):
+                raise ValueError('Skill input graph changed: '+tag)
+            donor_rows = {r['action']['guid']:r for r in variants[donor]['controls']}
+            if not all(action in donor_rows for action in actions):
+                raise ValueError('Skill deployment prompt changed: '+tag)
+            existing = {r['action']['zh'] for r in family['controls']+variant['controls']}
+            missing = [a for a in actions if donor_rows[a]['action']['zh'] not in existing]
+            if missing:
+                variant['deployment_controls'] = dict(source=path, graph=graph.as_posix()+'.decompiled',
+                                                      variant=variants[donor]['uid'], actions=missing)
+
     def panel(self, variant, ui, tiers):
         attributes = tags(ui, 'myAttributeList')
         if not attributes or len(attributes) != len(set(attributes)):
@@ -227,11 +277,11 @@ class Skills:
             table = []
             cores, = self.dictionary.names['skillpowerflatbonus']
             overcharge, = self.dictionary.names['skillpoweroverchargeflatbonus']
-            cap = self.dictionary.evaluator(mode, {cores:[6], overcharge:[1]}, self.used)(tiers['required_attribute'])
+            cap = self.dictionary.evaluator(mode, {cores:6, overcharge:1}, self.used)(tiers['required_attribute'])
             if cap not in (6, 7):
                 raise ValueError('Unreviewed skill tier cap ' + str(cap))
             for level in range(int(cap)+1):
-                active = modes[level-1]['effects'] if level else {}
+                active = {uid:e['value'] for uid,e in modes[level-1]['effects'].items()} if level else {}
                 evaluate = self.dictionary.evaluator(mode, active, self.panel_dependencies[variant], {tiers['required_attribute']:level})
                 row = []
                 for uid in attributes:
@@ -262,6 +312,11 @@ class Skills:
                           platform_name=self.localized(platform,'myUIName'), script_source=script_path, script_uid=identity(script),
                           banner=image_path(node,'myBannerImage'), sprite=sprite(platform),
                           controls=self.controls(tree.child(script,'myControlCategoryList')), variants=[], sockets=[])
+            family['ui_tier_attributes'] = tags(script, 'myUIAttributeSkillPowerList')
+            for ui_attr in family['ui_tier_attributes']:
+                self.used.add(ui_attr)
+                formula = (self.dictionary.by_uid[ui_attr]['formula'] or '').lower()
+                self.used.update(self.dictionary.names.get(formula, []))
             for socket in block(platform, 'myItemSockets')['children']:
                 slot = scalar(socket,'mySocketIO')
                 if slot.startswith('SocketSkill') or slot == 'SkillSkin':
@@ -300,5 +355,6 @@ class Skills:
                     status = self.item(path,'StatusEffect')
                     variant['status'].append(dict(source=path, uid=identity(status), name=self.localized(status,'myUIName')))
                 family['variants'].append(variant)
+            self.deployment_controls(family,platform)
             result['skill_family:'+family['uid'].lower()] = family
         return result

@@ -53,16 +53,39 @@ class SkillPagesTests(unittest.TestCase):
         self.assertEqual(skill_expertise(self.variant('护盾','偏移')),'主动回复')
         self.assertEqual(skill_expertise(self.variant('护盾','突袭者')),'回复')
 
-    def test_ambiguous_native_bonus_keeps_both_effects_and_unknown_cells(self):
-        v=self.variant('脉冲','嚎叫')
-        self.assertEqual(self.reading(v,'范围','pve',0),20)
-        for mode in ('pve','pvp'):
-            rows=v['stats']['values'][mode]
-            self.assertTrue(all(self.reading(v,'范围',mode,i) is None for i in range(1,len(rows))))
-            table=mode_table(v,mode,self.data['attributes'])
-            self.assertTrue(any(' / ' in cell for cell in table['rows'][1]))
-        self.assertEqual(sum(cell is None for f in self.families.values() for v in f['variants']
-                             for rows in v['stats']['values'].values() for row in rows for cell in row),13)
+    def test_all_3990_reviewed_panel_values(self):
+        fixture = ROOT/'evidence/skills/build-26862566/panels.tsv'
+        expected = {}
+        for line in fixture.read_text('utf8').splitlines()[1:]:
+            variant, attribute, pve, pvp = line.split('\t')
+            expected[variant,attribute] = [float(n) for n in (pve+' '+pvp).split()]
+        actual = {}
+        for family in self.families.values():
+            for variant in family['variants']:
+                stats = variant['stats']
+                for col,uid in enumerate(stats['attributes']):
+                    actual[variant['uid'],uid] = [row[col] for mode in ('pve','pvp') for row in stats['values'][mode]]
+        self.assertEqual(len(expected),266)
+        self.assertEqual(sum(map(len,expected.values())),3990)
+        self.assertEqual(actual,expected)
+
+    def test_howl_combines_only_same_tier_numeric_writes_and_displays_native_radius_precision(self):
+        v = self.variant('脉冲','嚎叫')
+        modifiers = [24,47,71,96,119,143,229]
+        for row,total in zip(v['tiers']['pve'],modifiers,strict=True):
+            effect = row['effects']['9E75F5EF69B2AECD000375D912969E80']
+            self.assertEqual([c['name'] for c in effect['components']],['Radius','Mark Radius'])
+            self.assertEqual(effect['value'],sum(c['value'] for c in effect['components']))
+            self.assertAlmostEqual(effect['value']*100,total)
+        for mode,geometry,panel in [
+            ('pve',[20,24.8,29.4,34.2,39.2,43.8,48.6,65.8],[20,25,29,34,39,44,49,66]),
+            ('pvp',[10,12.4,14.7,17.1,19.6,21.9,24.3],[10,12,15,17,20,22,24])]:
+            table = mode_table(v,mode,self.data['attributes'])
+            self.assertEqual(table['columns'],['标记范围','电击效果持续时间','装甲伤害','神经过载'])
+            self.assertEqual([row[0] for row in table['rows']],['—']+['+'+str(n)+'%' for n in modifiers[:len(panel)-1]])
+            self.assertEqual([self.reading(v,'范围',mode,i) for i in range(len(panel))],geometry)
+            self.assertEqual(table['stats'][1]['values'],list(map(str,panel)))
+            self.assertEqual([r['unit'] for r in table['stats']],['秒','米','秒','秒','','%'])
 
     def test_media_and_item_identity_do_not_merge_reused_graphics(self):
         f=self.families
@@ -120,22 +143,55 @@ class SkillPagesTests(unittest.TestCase):
         self.assertEqual(literal['name']['zh'],reward['name']['zh'])
         self.assertEqual(bonuses(literal),['+35% 锥形区尺寸'])
         self.assertIsNone(literal['specialization'])
-        self.assertEqual(bonuses(reward),['范围'])
+        self.assertEqual(bonuses(reward),['+15.0% 范围'])
         spec=reward['specialization']
         self.assertEqual(spec['asset_ref'],self.variant('脉冲','女妖')['specialization']['asset_ref'])
         self.assertEqual(sum(bool(m['specialization']) for m in items.values()),12)
-        self.assertEqual(bonuses(items['346395BC5DB6DED90006F18E249CBC75']),['护盾生命值'])
-        random_mod=items['5B17B22F5BD6E5470002FEFDCC92C0D1']
-        random_effect='收起武器回复、护盾生命值、伤害加成（每个敌人）、偏离器伤害'
-        self.assertEqual(bonuses(random_mod),[random_effect])
-        different={**random_mod,'qualities':{'Green':random_mod['qualities']['Green'],'Orange':reward['qualities']['Orange']}}
-        self.assertEqual(bonuses(different),['绿色品质 · '+random_effect,'橙色品质 · 范围'])
+        self.assertEqual(bonuses(items['346395BC5DB6DED90006F18E249CBC75']),['+8.0% 护盾生命值'])
         hive=bonuses(items['5B17B22F5BD2B22C0002FBBFDABE7B88'])
-        self.assertEqual(len(hive),4)
-        self.assertTrue(hive[0].startswith('绿色品质 · +1 刺针蜂窝使用次数'))
-        self.assertTrue(hive[-1].startswith('橙色品质 · +4 刺针蜂窝使用次数'))
+        self.assertEqual(hive[0],'+4 刺针蜂窝使用次数')
+        for count,color in enumerate(['绿色','蓝色','紫色'],1):
+            self.assertIn(f'{color}品质 · +{count} 刺针蜂窝使用次数、+{count} 修复蜂窝使用次数、+{count} 兴奋蜂窝使用次数',hive)
         self.assertEqual(bonuses(items['5B17B22F5BD80DFE0002FF75F46C65A6']),['+1 最大目标数'])
-        self.assertEqual(bonuses(items['346395BC5C4598D8000538394057674E']),['额外迫击弹药'])
+        self.assertEqual(bonuses(items['346395BC5C4598D8000538394057674E']),['+1 额外迫击弹药'])
+
+    def test_level_40_mods_match_reviewed_specializations_and_orange_ranges(self):
+        fixture=json.loads((ROOT/'evidence/skills/build-26862566/mods.json').read_bytes())
+        source={m['uid']:m for f in self.families.values() for slot in f['sockets'] for m in slot['mods']}
+        def bonuses(uid):
+            return mod_bonuses(source[uid],self.data['attributes'],self.data['attachments'])
+        self.assertEqual(self.data['attachments']['power_range'],[3358,3777])
+        self.assertEqual(set(fixture['specializations']),{k for k,m in source.items() if m['specialization']})
+        for uid,line in fixture['specializations'].items():
+            self.assertEqual(bonuses(uid),[line],uid)
+        groups=fixture['ordinary']
+        self.assertEqual(sum(len(g['bonuses']) for g in groups),82)
+        checked=set()
+        for group in groups:
+            for uid in group['models']:
+                self.assertNotIn(uid,checked)
+                checked.add(uid)
+                self.assertEqual(bonuses(uid)[:len(group['bonuses'])],group['bonuses'],uid)
+        self.assertEqual(len(checked),101)
+        self.assertEqual(checked,{k for k,m in source.items() if m['qualities'] and not m['specialization']})
+        catalog,*_=projection(self.data,self.registry['entries'],30)
+        visible=[m for f in catalog.values() for slot in f['mods'] for m in slot['models']]
+        self.assertEqual(len(visible),113)
+        self.assertEqual([m['bonuses'] for m in visible if m['name']=='指向型发射器'],[['+15.0% 范围']])
+        self.assertNotIn('Drone Dev Mod',[m['name'] for m in visible])
+        self.assertEqual({m['name'] for m in visible if m['availability']=='unconfirmed'},{'碳黑填料','聚苯乙烯浸剂'})
+        skins={s['name'] for f in catalog.values() for s in f['skins']}
+        self.assertTrue({'Retro - Drone','Retro - Seeker Mine'} <= skins)
+
+    def test_reader_can_precede_an_upgrade_of_the_published_data_module(self):
+        source='wiki/modules/TD2技能映射.lua'
+        data=(ROOT/source).read_text('utf8').removeprefix('return ')
+        previous='local families='+data+'\nfor _,f in pairs(families) do f.tier_note_id=nil; f.mod_level=nil end\nreturn families'
+        reader=WikiSubset(ROOT,sources={source:previous})
+        family='skill_family:'+self.families['萤火虫']['uid'].lower()
+        markup=reader.expand('{{技能信息|资料ID='+family+'}}',{})
+        self.assertEqual(len(nodes(markup,'td2-skill-variant')),3)
+        self.assertFalse(nodes(markup,'td2-skill-mod-context'))
 
     def test_meter_belongs_only_to_the_tier_heading(self):
         family_id='skill_family:'+self.families['蜂窝']['uid'].lower()
@@ -192,7 +248,48 @@ class SkillPagesTests(unittest.TestCase):
             self.assertIn('任选一个分支',s['prefix'])
             self.assertIn('追加分支',s['prefix'])
             self.assertEqual(s['text'],'国土战略局装备 × 5')
-        self.assertEqual([v['name']['zh'] for v in variants if projected[v['uid']]['text']=='获取方式待确认'],['嚎叫'])
+        howl=self.variant('脉冲','嚎叫')
+        self.assertEqual(howl['pickup']['reward_uid'],'9E75F5EF698D9B940003741DEE8D3FD1')
+        self.assertEqual(projected[howl['uid']]['text'],'任务 · 中央公园，拾取嚎叫')
+        self.assertTrue(all(s['text']!='—' for s in projected.values()))
+
+    def test_controls_follow_only_the_verified_deployment_actions(self):
+        catalog,_,_=projection(self.data,self.registry['entries'],30)
+        shown={v['name']:[(r['name'],r['prompt']) for r in f['controls']+v['controls']] for f in catalog.values() for v in f['variants']}
+        self.assertTrue(all(shown.values()))
+        self.assertEqual(shown['嚎叫'],[('脉冲','')])
+        self.assertEqual(shown['黑幕追踪雷'],[('近距部署','[双击]'),('远距部署','瞄准＋'),('设置目标','瞄准＋'),('撤回','[双击]'),('拆解','[按住]')])
+        self.assertEqual(shown['守卫'],[('部署',''),('拆解','[按住]'),('瞄准友方','瞄准＋'),('撤回','[双击]')])
+        self.assertEqual(shown['毒气轰炸机'],[('部署',''),('拆解','[按住]'),('标记终点','瞄准＋')])
+        for family,name in [('脉冲','嚎叫'),('追踪地雷','黑幕追踪雷'),('无人机','守卫'),('无人机','毒气轰炸机')]:
+            v=self.variant(family,name)
+            self.assertEqual(v['controls'],[])
+            self.assertIn('raw_files/'+v['deployment_controls']['graph'],self.data['inputs'])
+            self.assertIn('raw_files/'+v['deployment_controls']['source'],self.data['inputs'])
+
+    def test_firefly_ui_gate_and_inactive_drone_battery_roll_are_separate(self):
+        firefly=self.families['萤火虫']
+        self.assertEqual({v['tiers']['required_attribute'] for v in firefly['variants']},{'5D4179F15BF8159B00032BAF3B315493'})
+        ui,=firefly['ui_tier_attributes']
+        self.assertEqual(self.data['attributes'][ui]['formula'],'SkillPowerFireflyFinal')
+        inactive='F34855CA5CB88E4B00072FD56CD900BD'
+        slot,=[slot for f in self.families.values() for slot in f['sockets'] if slot.get('inactive_attributes')]
+        self.assertEqual(slot['inactive_attributes'],[inactive])
+        self.assertEqual(slot['panel_links'][inactive],[])
+
+    def test_distinct_native_modifiers_and_units_have_reader_meanings(self):
+        attrs=self.data['attributes']
+        def table(f,v):
+            return mode_table(self.variant(f,v),'pve',attrs)
+        firefly=table('萤火虫','瞬发')
+        self.assertIn('最大目标数（瞬发）',firefly['columns'])
+        self.assertIn('最大目标数（平台）',firefly['columns'])
+        self.assertEqual(next(a for a in firefly['stats'] if a['name']=='速度')['unit'],'倍')
+        drone=table('无人机','轰击')
+        self.assertEqual(drone['rows'][-1][drone['columns'].index('爆炸范围')],'+5米')
+        shield={a['name']:a for a in table('护盾','突袭者')['stats']}
+        self.assertEqual(shield['PvP 承受伤害修改器']['unit'],'倍')
+        self.assertEqual(shield['增益效果角度']['unit'],'°')
 
     def test_manual_notes_mode_and_multiple_entrances_use_the_real_template(self):
         family=self.families['护盾']

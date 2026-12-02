@@ -41,6 +41,12 @@ def level_power(definitions, level):
     raise ValueError('Level exceeds native power definitions')
 
 
+def generation_curve_value(power, a, b, c):
+    # The native bracket evaluator uses Power*A*A + Power*B + C, in binary32.
+    a, b, c = map(f32, (a, b, c))
+    return f32(f32(f32(f32(power*a)*a) + f32(power*b)) + c)
+
+
 def damage_scales(native, level=40):
     def read(path):
         return tree.parse(native.file(path).read_text('utf-8-sig'))
@@ -56,9 +62,7 @@ def damage_scales(native, level=40):
                 if end == -1 or end >= power]
     if not selected:
         raise ValueError('Missing WeaponDamage power interval')
-    a, b, c = [f32(tree.prop(selected[0], field, 0)) for field in ('myA', 'myB', 'myC')]
-    # Native 0x11ec4f7 uses Power*A*A + Power*B + C.
-    base = f32(f32(f32(f32(power*a)*a) + f32(power*b)) + c)
+    base = generation_curve_value(power, *(tree.prop(selected[0], field, 0) for field in ('myA','myB','myC')))
     return {tree.prop(row, 'myQuality', 'Grey'): f32(base*f32(tree.prop(row, 'myModifier', 1)))
             for row in required(curve, 'myQualityModifiers')['children']}
 

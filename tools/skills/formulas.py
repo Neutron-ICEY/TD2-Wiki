@@ -131,10 +131,7 @@ class Dictionary:
                         break
                 # An attribute with no formula is the additive bonus accumulator.
                 base = read(formula) if formula and formula != '""' else 0
-                bonuses = effects.get(uid, [])
-                if len(bonuses) > 1:
-                    raise Unknown('repeated tier bonus ' + uid)
-                result = base + (bonuses[0] if bonuses else 0)
+                result = base + effects.get(uid, 0)
                 if not math.isfinite(result):
                     raise Unknown('non-finite attribute ' + uid)
                 memo[uid] = result

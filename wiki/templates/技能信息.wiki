@@ -1,1 +1,1 @@
-<noinclude>技能族 Reader。资料ID 绑定原生技能族，其他机制与天赋脚注由词条维护。</noinclude><includeonly>{{#invoke:TD2技能|render}}</includeonly>
+<noinclude>技能族 Reader。资料ID 绑定原生技能族，其他机制与天赋脚注由词条维护。</noinclude><includeonly>__FORCETOC__{{#invoke:TD2技能|render}}</includeonly>

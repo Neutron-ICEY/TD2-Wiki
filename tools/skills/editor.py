@@ -11,11 +11,16 @@ def note_catalog(root):
     boundary = LuaBoundary(WikiSubset(root))
     families = boundary.lua.globals().require('Module:TD2技能映射')
     catalog = {}
-    for key, family in sorted(families.items(), key=lambda entry: entry[1]['order']):
-        fields = []
+    for key,family in sorted(families.items()):
+        fields = [dict(id=family['tier_note_id'],mode='通用',name='技能分阶')]
+        for _,slot in sorted(family['mods'].items()):
+            for _,attr in sorted(slot['attributes'].items()):
+                if attr['note_id']:
+                    fields.append(dict(id=attr['note_id'],mode='通用',name=attr['name']))
         for i in range(1, len(family['variants']) + 1):
             variant = family['variants'][i]
             uid, name = variant['id'], variant['name']
+            fields.append(dict(id=uid,mode='通用',name=name))
             for mode in ('PvE', 'PvP'):
                 fields.append(dict(id=uid, mode=mode, name=name))
                 seen = set()

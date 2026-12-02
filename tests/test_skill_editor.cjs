@@ -14,12 +14,15 @@ test('skill variant and tier-talent notes are editable by native ID and mode',()
   const note='天赋脚注:'+bulwark+':PvP';
   const tierNote=Object.keys(session.rules).find(k=>k.startsWith('天赋脚注:'+bulwark+'-') && k.endsWith(':PvE'));
   assert(tierNote);
+  const shared='天赋脚注:'+bulwark+':通用';
+  session.edit(shared,'两个模式共用的注释');
   session.edit(note,'人工模式脚注');
   session.edit(tierNote,'人工超载脚注');
   session.edit('其他机制','人工研究');
   session.editBody('人工正文');
   const saved=session.serialize().raw;
   const reopened=open(saved);
+  assert.equal(reopened.state.fields[shared].value,'两个模式共用的注释');
   assert.equal(reopened.state.fields[note].value,'人工模式脚注');
   assert.equal(reopened.state.fields[tierNote].value,'人工超载脚注');
   assert.equal(reopened.state.body,'人工正文');

@@ -272,7 +272,9 @@
       var body = heading.nextElementSibling;
       var button = scope.createElement('button');
       button.type = 'button';
-      button.textContent = label.textContent;
+      var destination = label.querySelector('a[href]');
+      if (destination) button.setAttribute('aria-label', '展开或收起' + destination.textContent);
+      else button.textContent = label.textContent;
       body.id = 'td2-navbox-' + panel.getAttribute('data-section');
       button.setAttribute('aria-controls', body.id);
       var animations = [];
@@ -356,7 +358,10 @@
       }
       setOpen((panel.getAttribute('data-default-open') || box.getAttribute('data-default-open')) !== 'false');
       button.addEventListener('click', function () { setOpen(button.getAttribute('aria-expanded') !== 'true', true); });
-      label.replaceChildren(button);
+      if (destination) {
+        label.classList.add('td2-navbox-linked-heading');
+        label.appendChild(button);
+      } else label.replaceChildren(button);
     });
     var reader = content.querySelector('.td2-brand');
     var title = typeof mw !== 'undefined' && mw.config ? mw.config.get('wgPageName') : reader && reader.getAttribute('data-brand');
@@ -923,7 +928,10 @@
             r.setAttribute('aria-checked',String(i===index));
             r.tabIndex = i===index ? 0 : -1;
           });
-          readings.forEach(function (n) { n.textContent = n.getAttribute('data-tier-values').split('|')[index]; });
+          readings.forEach(function (n) {
+            n.textContent = n.getAttribute('data-tier-values').split('|')[index];
+            if (n.nextElementSibling) n.nextElementSibling.hidden = n.textContent === '—';
+          });
           var label = rows[index].querySelector('.td2-skill-tier-label').textContent;
           meter.setAttribute('aria-label',label);
           meter.title = label;
@@ -947,7 +955,9 @@
         setTier(0);
       });
       root.classList.add('td2-skill-ready');
-      var target = sectionTarget(location.hash);
+      // 灰机按片段重定向时，canonical 已指向变体，地址栏会稍后才更新。
+      var canonical = scope.querySelector('link[rel="canonical"]');
+      var target = sectionTarget(location.hash || (canonical && new URL(canonical.href).hash));
       select(Math.max(0,panels.indexOf(target && target.closest('[data-panel]'))),false);
     });
   }

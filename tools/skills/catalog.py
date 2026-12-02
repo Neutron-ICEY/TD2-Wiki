@@ -6,8 +6,8 @@ from pathlib import Path
 from tools.brand_sets.equipment import BASE_RULES
 from tools.game_resources import digest as file_digest
 
-from .attachments import attach, roll_attributes
-from .acquisition import bind_acquisition, QUARTERMASTER_UI
+from .attachments import DEFLECT_DURATION, attach, roll_attributes
+from .acquisition import bind_acquisition, CENTRAL_PARK_PICKUP, QUARTERMASTER_UI
 from .formulas import scenario
 from .media import Media
 from .native import Skills
@@ -66,12 +66,18 @@ def collect(root, only=()):
         for slot in family['sockets']:
             pool_attrs = set()
             for item in slot['mods']:
+                if item.get('availability') in ('developer_item','developer_cache'):
+                    continue
                 pool_attrs.update(b['attribute'] for b in item.get('fixed_bonuses',[]))
                 for quality in (item['qualities'] or {}).values():
                     for roll in quality:
                         pool_attrs.update(roll_attributes(roll,mods['pools']))
             slot['panel_links'] = {attr: [v['uid'] for v in family['variants'] if attr in source.panel_dependencies[v['uid']]]
                                    for attr in sorted(pool_attrs)}
+            if DEFLECT_DURATION in pool_attrs:
+                if slot['panel_links'][DEFLECT_DURATION]:
+                    raise ValueError('Drone deflect duration gained a panel consumer')
+                slot['inactive_attributes'] = [DEFLECT_DURATION]
     attributes = {u:source.dictionary.by_uid[u] for u in sorted(source.used)}
     if source.used & source.dictionary.ambiguous:
         raise ValueError('Ambiguous dictionary binding in the active skill graph')
@@ -91,8 +97,21 @@ def collect(root, only=()):
     attribute_detail = 'hunter/ui/compounds/itemdetail_attribute.mcompoundnode.decompiled'
     if DETAIL.removesuffix('.decompiled') not in source.native.file(attribute_detail).read_text('utf8'):
         raise ValueError('Attribute detail skill meter binding changed')
-    extra += [SIDE,DETAIL,attribute_detail,icon['sheet']+'.decompiled',QUARTERMASTER_UI,
+    extra += [SIDE,DETAIL,attribute_detail,icon['sheet']+'.decompiled',QUARTERMASTER_UI,CENTRAL_PARK_PICKUP,
+              'hunter/skillscript/skill_player_pulse_howl.mskillscriptgraph.decompiled',
+              'hunter/skillscript/statuseffect_howl.mskillscriptgraph.decompiled',
+              'rogue/skillscript/skill_player_pulse_banshee.mskillscriptgraph.decompiled',
+              'rogue/skillscript/skill_player_shield_deploy.mskillscriptgraph.decompiled',
+              'hunter/ui/graphs/skills_pulse_banshee.muigraph.decompiled','hunter/ui/graphs/skills_shield_rifle.muigraph.decompiled',
+              'hunter/game system data/fruit/skills/shield.fruit',
+              'hunter/game system data/juice/ai/behavior/player_skill_firefly_base.mbehavior.decompiled',
               'hunter/game system data/fruit/pearl/pearlarea.fruit']
+    extra.extend(v['deployment_controls']['graph'] for f in families.values() for v in f['variants']
+                 if 'deployment_controls' in v)
+    extra.extend(['hunter/game system data/juice/loot/loottables/ltdrp_sealed_cache_developer_balancing.mloottable',
+                  'hunter/game system data/juice/loot/loottables/ltdrp_sealed_cache_skill_balancing.mloottable',
+                  'hunter/nodes/compounds/modding_mod.mcompoundnode.decompiled',
+                  'hunter/shaders/radial alpha mask.mshadergraph.decompiled'])
     contracts = {p:digest(source.native.file(p).read_bytes()) for p in extra}
     cap_source = 'hunter/nodes/compounds/itemdetail_shdresearchbonus.mcompoundnode.decompiled'
     cap_input = 'Runtime/Max Upgrade Level'

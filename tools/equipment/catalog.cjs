@@ -10,10 +10,15 @@ function skillEditor(root){
     return JSON.parse(require('node:child_process').execFileSync(python.command,
       [...python.args,'-B','-X','utf8','-m','tools.skills.editor'],{cwd:root,encoding:'utf8',windowsHide:true}));
   }
-  const {families}=JSON.parse(fs.readFileSync(file,'utf8'));
-  return Object.fromEntries(Object.entries(families).map(([id,f])=>{
-    const talents=[];
+  const {families,attributes}=JSON.parse(fs.readFileSync(file,'utf8'));
+  return Object.fromEntries(Object.keys(families).sort().map(id=>{
+    const f=families[id];
+    const talents=[{id:f.uid.toLowerCase()+'-tiers',mode:'通用',name:'技能分阶'}];
+    for(const slot of f.sockets)for(const uid of slot.inactive_attributes||[]){
+      talents.push({id:uid.toLowerCase(),mode:'通用',name:attributes[uid].label.zh});
+    }
     for(const v of f.variants){
+      talents.push({id:v.uid.toLowerCase(),mode:'通用',name:v.name.zh});
       for(const mode of ['PvE','PvP']){
         const uid=v.uid.toLowerCase();
         talents.push({id:uid,mode,name:v.name.zh});

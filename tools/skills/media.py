@@ -105,14 +105,10 @@ class Media:
         if key in self.entries and self.entries[key]['source']==path:
             return key
         content = (self.current/path).read_bytes()
-        conversion = 'original'
+        # Loose inventories and skin logos are finished artwork. Only atlas glyphs use a mask.
         with Image.open(io.BytesIO(content)) as image:
             image.load()
-            converted = mask(image) if kind=='Skin' else None
-            if converted is not None:
-                content = png(converted)
-                conversion = 'mask'
-        return self.add(kind,key,label,owner,dict(source=path,conversion=conversion),content)
+        return self.add(kind,key,label,owner,dict(source=path,conversion='original'),content)
 
     def bind(self, families):
         for f in families.values():

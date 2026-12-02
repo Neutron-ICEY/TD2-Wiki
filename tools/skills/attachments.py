@@ -2,8 +2,16 @@
 import re
 from tools.asset_import.text_evidence import metadata_literal_value
 from tools.equipment import native_tree as tree
-from tools.equipment.native_attributes import constant_value
+from tools.equipment.weapon_damage import SETTINGS, f32, generation_curve_value, level_power
 from .native import TAGS, block, identity, image_path, refs, scalar, sprite, tags
+
+
+# Confirmed by the build 26862566 acquisition audit. Preserve both native identities.
+DEVELOPMENT_ITEMS = {
+    'B005013565F04CD90005328856CF92C1': 'developer_item',
+    '5D4179F15D14BB4B000339A596734EEC': 'developer_cache',
+}
+DEFLECT_DURATION = 'F34855CA5CB88E4B00072FD56CD900BD'
 
 
 def specializations(source):
@@ -89,7 +97,10 @@ def mod_configs(source):
                                   preset_percentage=tree.prop(slot,'myPresetPercentage')))
             qualities[scalar(quality,'myQuality','Grey')] = slots
         configs[key] = qualities
-    return configs, dict(config_source=path,pool_source=pools_path,curve_source=curves_path,
+    definitions, = [n for n in tree.walk(source.read(SETTINGS)) if n['header']=='myPowerDefinitions']
+    level = 40
+    return configs, dict(config_source=path,pool_source=pools_path,curve_source=curves_path,level=level,
+                         power_source=SETTINGS, power_range=[level_power(definitions,level),level_power(definitions,level+1)-1],
                          curves=curves,quality_modifiers=modifiers,pools=pools)
 
 
@@ -99,29 +110,42 @@ def roll_attributes(slot, pools):
     return tuple(dict.fromkeys(row['myAttribute'] for uid in slot['pools'] for row in pools[uid]))
 
 
-def constant_roll(slot, uid, quality, settings):
-    # Specialist presets outside the normal percentile range require independent evidence.
-    preset = float(slot['preset_percentage']) if slot['preset_percentage'] is not None else -1
-    if preset != -1 and not 0 <= preset <= 100:
-        return None
-    values = set()
-    for key in slot['pools']:
-        for row in settings['pools'][key]:
-            if row['myAttribute'] != uid:
-                continue
-            qualities = row.get('myQualityModifiers',{})
-            if isinstance(qualities,str):
-                qualities = settings['quality_modifiers'][roll_reference(qualities)]
-            for field in ('myRangeMin','myRangeMax'):
-                curve = row[field]
-                if isinstance(curve,str):
-                    curve = settings['curves'][roll_reference(curve)]
-                try:
-                    # Keep native units here. Display rounding and percentages belong to the Reader projection.
-                    values.add(constant_value(dict(brackets=curve,qualities=qualities),quality,'FlatValue'))
-                except ValueError:
-                    return None
-    return values.pop() if len(values)==1 else None
+def roll_range(row, slot, quality, settings):
+    def resolve(field, catalog, default=None):
+        value = row.get(field, default)
+        return settings[catalog][roll_reference(value)] if isinstance(value,str) else value
+
+    def endpoint(field, power):
+        for bracket in resolve(field, 'curves'):
+            if bracket['max_power']==-1 or power <= bracket['max_power']:
+                return generation_curve_value(power,bracket['a'],bracket['b'],bracket['c'])
+        raise ValueError('No skill modifier curve at Power '+str(power))
+
+    low_power, high_power = settings['power_range']
+    low, high = endpoint('myRangeMin',low_power), endpoint('myRangeMax',high_power)
+    multiplier = f32(resolve('myQualityModifiers','quality_modifiers',{}).get(quality,1))
+    preset = slot['preset_percentage']
+    def value(t):
+        return f32(f32(low + f32(f32(high-low)*t))*multiplier)
+    if preset is not None and float(preset)>=0:
+        result = value(f32(f32(preset)*f32(.01)))
+        return result,result
+    return value(0),value(1)
+
+
+def roll_values(slots, quality, settings):
+    result = {}
+    for slot in slots:
+        for pool in slot['pools']:
+            for row in settings['pools'][pool]:
+                uid = row['myAttribute']
+                if slot['preset'] and slot['preset']!=uid:
+                    continue
+                bounds = roll_range(row,slot,quality,settings)
+                if uid in result and bounds!=result[uid]:
+                    raise ValueError('Ambiguous skill modifier curve '+uid)
+                result[uid] = bounds
+    return result
 
 
 def attach(source, families):
@@ -185,7 +209,7 @@ def attach(source, families):
             if node['header'].startswith('SkillVFXModItem '):
                 if slot['slot'] != 'SkillSkin':
                     raise ValueError('VFX item outside skin socket ' + uid)
-                item['art'] = image_path(node,'myIcon') or image_path(node,'myLogoTexture')
+                item['art'] = image_path(node,'myLogoTexture')
                 family['skins'].append(item)
                 continue
             link = scalar(node,'myItemGenerationConfig')
@@ -199,6 +223,16 @@ def attach(source, families):
                     attr = scalar(bonus,'myAttributeUID')
                     item.setdefault('fixed_bonuses',[]).append(dict(attribute=attr,value=float(scalar(bonus,'myValue'))))
                     source.used.add(attr)
+            if item['specialization']:
+                item['preset_level'] = float(scalar(node,'myPrescriptedLevel'))
+                if int(item['preset_level']) != settings['level']:
+                    raise ValueError('Specialization mod level changed: '+uid)
+            if uid in DEVELOPMENT_ITEMS:
+                if item['specialization'] or 'Loot' in item['tags'] or item['qualities']:
+                    raise ValueError('Development item acquisition changed: '+uid)
+                item['availability'] = DEVELOPMENT_ITEMS[uid]
+            elif not item['specialization'] and 'Loot' not in item['tags']:
+                item['availability'] = 'unconfirmed'
             slot['mods'].append(item)
             for slots in (quality or {}).values():
                 for selection in slots:

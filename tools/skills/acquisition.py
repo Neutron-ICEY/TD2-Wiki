@@ -1,4 +1,5 @@
 """Resolve reviewed mission and Guardian rewards against the quartermaster's item identities."""
+import re
 from tools.equipment import native_tree as tree
 from .native import block, identity, scalar
 
@@ -7,6 +8,7 @@ MISSION_FILES = ('mm31_tombs', 'mm32_lowline', 'mm33_wall_street', 'mm34_tanker'
 AREA = JUICE+'pearl/pearl_dru.mpearlarea'
 TUTORIAL = JUICE+'ui/loadingtips/hunter_fullscreen_tip_boo_quartermaster_first_time.mloadingtip'
 QUARTERMASTER_UI = 'hunter/nodes/compounds/boo_skillsetdetails.mcompoundnode.decompiled'
+CENTRAL_PARK_PICKUP = 'hunter/scripts/scr_dru_mm53_thepearl_beat09.mscript.decompiled'
 
 
 def item_reward(source, owner, reference, variant):
@@ -16,6 +18,54 @@ def item_reward(source, owner, reference, variant):
             scalar(reward,'myIsRewardUsedAsTeaser','FALSE')!='FALSE'):
         raise ValueError('Skill reward does not grant the expected item: '+path)
     return dict(reward_uid=identity(reward), reward_source=path)
+
+
+def central_park_pickup(source, by_boo):
+    mission_path = JUICE+'mission/mm53_thepearl.mmission'
+    mission = source.item(mission_path,'Mission')
+    graph = source.native.file(CENTRAL_PARK_PICKUP).read_text('utf8')
+    group = re.search(r'^\t\t\[124281\] = \{(.*?)^\t\t\},',graph,re.M|re.S)
+    if not group or 'myMissionUID = #'+identity(mission)+',' not in graph:
+        raise ValueError('Central Park pickup mission or script group changed')
+    body = group[1]
+    def node(number, kind):
+        match = re.search(r'^\t{5}\['+str(number)+r'\] = \{(.*?)^\t{5}\},',body,re.M|re.S)
+        if not match or '"'+kind+'"' not in match[1]:
+            raise ValueError('Central Park pickup node changed: '+str(number))
+        return match[1]
+    # The prop interaction iterates players, checks the owned BOO variant and
+    # wires the successful branch to a specific RewardItem (not the mission reward).
+    wires = {s.strip().rstrip(',') for s in body.splitlines()}
+    expected = {'124339 0 124284 20','124285 -101 124321 50','124321 75 125933 0','125935 0 125933 1',
+                '125933 10 125936 1','125936 3 124342 2','124343 0 124342 1','124321 75 124342 0'}
+    if not expected<=wires:
+        raise ValueError('Central Park skill interaction or reward connections changed')
+    node(124284,'Script:ScriptPropSpawn')
+    node(124285,'script/prop interaction listener')
+    node(124321,'Script:AgentIterator')
+    node(125933,'Script:BaseOfOperationHasSkillModNode')
+    node(125936,'native:ImpulseSelect')
+    node(124342,'Script:Reward')
+    boo_uid = re.search(r'#&([0-9A-F]{32}),',node(125935,'RShared:BOOSkillMod'))[1]
+    if boo_uid not in by_boo:
+        if any(v['mod_tag']=='Pulse_Howl' for v,_ in by_boo.values()):
+            raise ValueError('Central Park pickup no longer grants the reviewed BOO variant')
+        return
+    v,grant = by_boo[boo_uid]
+    reward = item_reward(source,v['boo_source'],grant,v)
+    if '#&'+reward['reward_uid']+',' not in node(124343,'RShared:Reward'):
+        raise ValueError('Central Park skill pickup reward identity changed')
+    prop_name = re.search(r'value = "([^"]+)"',node(124339,'native:Constant'))[1]
+    prop, = [n for n in source.read(JUICE+'dynamicpropspawn/dynamicpropspawnlist.juice')['children']
+             if n['header'].partition(' < uid=')[0]=='DynamicSpecificInteractionPropSpawnInfo '+prop_name]
+    interaction = scalar(prop,'myInteraction')
+    interaction_set, = source.read(interaction)['children']
+    entry, = block(interaction_set,'myList')['children']
+    ref = tree.reference(scalar(entry,'myParams'))
+    params = source.item(JUICE+'interaction/interactionpresets.juice','InteractionParams',ref['uid'])
+    action = source.localized(block(block(params,'myActionList'),'InteractionAction Interact'),'myUILabel')
+    v['pickup'] = dict(source=CENTRAL_PARK_PICKUP,mission_source=mission_path,mission_uid=identity(mission),
+                       mission_name=source.localized(mission,'myHeadingText'),prop=prop_name,action=action,**reward)
 
 
 def bind_acquisition(source, families):
@@ -31,6 +81,7 @@ def bind_acquisition(source, families):
                     raise ValueError('Ambiguous skill reward identity '+uid)
                 by_reward[uid] = v
 
+    central_park_pickup(source,by_boo)
     for name in MISSION_FILES:
         path = JUICE+'mission/'+name+'.mmission'
         mission = source.item(path,'Mission')

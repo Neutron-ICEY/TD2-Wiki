@@ -10,19 +10,29 @@ from tools.equipment.native import richtext
 from tools.equipment.wikitext import named_argument, segments
 from tools.generation import plan, apply
 from tools.identity import raw_json
-from .attachments import constant_roll, roll_attributes
+from .attachments import roll_values
 from .catalog import OWNER, RECORDS
 
 UNITS = {'Value':'', 'HP':'HP', 'Seconds':'秒', 'Meters':'米', 'HPPerSecond':'HP/秒'}
+# Some Value entries feed typed timers, radii, angles or multipliers. The
+# catalog retains the dictionary's original type and the consuming sources.
+VALUE_UNITS = {
+    'pulse_howl_cooldown_Final':'秒', 'pulse_howl_mark_radius_Final':'米',
+    'pulse_howl_mark_duration_Final':'秒', 'pulse_howl_shock_duration_Final':'秒',
+    'pulse_banshee_coneWidth_Final':'°', 'shield_buff_radius_Final':'°',
+    'pvp_ui_shield_ballistic_damage_taken_final':'倍', 'pvp_ui_shield_rifle_damage_taken_final':'倍',
+    'pvp_ui_shield_ricochet_damage_taken_final':'倍',
+    'firefly_platform_speed_Final':'倍', 'drone_bombardier_bomb_radius_flat_Bonus':'米',
+}
 
 
 def label(text):
-    return (text or {}).get('zh') or (text or {}).get('embedded') or '名称待确认'
+    return (text or {}).get('zh') or (text or {}).get('embedded') or (text or {}).get('en') or '—'
 
 
 def display(value, attr, change=False):
     if value is None:
-        return '待确认'
+        return '—'
     v = Decimal(str(value)) * (100 if attr['bonus']=='Percentage' else 1)
     # Native bonuses and final values are kept at full precision in records.json.
     # Apply display rounding in the attribute's UI unit only at the Reader boundary.
@@ -32,7 +42,8 @@ def display(value, attr, change=False):
         step, method = rounding[attr['rounding']]
         step = Decimal(step)
         v = (v/step).quantize(Decimal(1),rounding=method)*step
-    places = attr['decimals']
+    timed_or_distance = unit(attr) in ('秒','米') and attr['key']!='pulse_howl_mark_radius_Final'
+    places = max(attr['decimals'], 1 if not change and timed_or_distance else 0)
     v = v.quantize(Decimal(1).scaleb(-places),rounding=ROUND_HALF_UP)
     if change:
         number = format(v,'f')
@@ -44,7 +55,9 @@ def display(value, attr, change=False):
 
 
 def unit(attr):
-    return '%' if attr['bonus']=='Percentage' else UNITS[attr['unit']]
+    if attr['bonus']=='Percentage':
+        return '%'
+    return UNITS[attr['unit']] or VALUE_UNITS.get(attr['key'],'')
 
 
 def controls(rows):
@@ -59,18 +72,22 @@ def mod_bonuses(item, attrs, settings):
     for bonus in item.get('fixed_bonuses',[]):
         uid = bonus['attribute']
         lines.append(display(bonus['value'],attrs[uid],True)+unit(attrs[uid])+' '+name(uid))
-    groups = {}
-    for quality, slots in (item['qualities'] or {}).items():
-        layout = tuple(tuple((uid,constant_roll(slot,uid,quality,settings)) for uid in roll_attributes(slot,settings['pools']))
-                       for slot in slots)
-        groups.setdefault(layout,[]).append(quality)
-    colors = {'Grey':'灰色','Green':'绿色','Blue':'蓝色','Purple':'紫色','Orange':'橙色'}
-    for layout,qualities in groups.items():
-        prefix = '、'.join(colors.get(q,q) for q in qualities)+'品质 · ' if len(groups)>1 else ''
-        for options in layout:
-            effect = '、'.join((display(value,attrs[uid],True)+unit(attrs[uid])+' ' if value is not None else '')+name(uid)
-                              for uid,value in options) or '词条待确认'
-            lines.append(prefix+effect)
+    qualities = item['qualities'] or {}
+    orange = roll_values(qualities.get('Orange',[]),'Orange',settings)
+    def formatted(uid, value):
+        return display(value,attrs[uid])+unit(attrs[uid])
+    for uid,(low,high) in orange.items():
+        lo, hi = formatted(uid,low), formatted(uid,high)
+        lines.append((lo if lo==hi else lo+' 至 '+hi)+' '+name(uid))
+
+    # Preserve lower-quality fixed counts such as the hive's +1/+2/+3 charges.
+    for quality,color in [('Grey','灰色'),('Green','绿色'),('Blue','蓝色'),('Purple','紫色')]:
+        counts = []
+        for uid,(low,high) in roll_values(qualities.get(quality,[]),quality,settings).items():
+            if low==high and uid in orange and orange[uid][0]==orange[uid][1] and low!=orange[uid][0]:
+                counts.append(formatted(uid,low)+' '+name(uid))
+        if counts:
+            lines.append(color+'品质 · '+'、'.join(counts))
     return lines
 
 
@@ -98,19 +115,28 @@ def mode_table(v, mode, attrs):
     native = tiers['pvp_override'] if mode=='pvp' and tiers['pvp_override'] is not None else tiers['pve']
     values = v['stats']['values'][mode]
     rows = native[:len(values)-1]
-    columns = list(dict.fromkeys(k for r in rows for k in r['effects']))
-    def bonuses(row, uid):
-        a = attrs[uid]
-        return ' / '.join(display(value,a,True)+unit(a) for value in row['effects'].get(uid,[])) or '—'
+    effects = [{uid:display(effect['value'],attrs[uid],True)+unit(attrs[uid])
+                for uid,effect in row['effects'].items()} for row in rows]
+    columns = list(dict.fromkeys(uid for cells in effects for uid in cells))
     stats = []
     for col,uid in enumerate(v['stats']['attributes']):
         a = attrs[uid]
         stats.append(dict(uid=uid,name=label(a['label']),unit=unit(a),
                           values=[display(row[col],a) for row in values]))
-    return dict(stats=stats, columns=[label(attrs[u]['label']) for u in columns],
-                rows=[['—' for _ in columns]]+[[bonuses(r,u) for u in columns] for r in rows],
-                talents=[[dict(id=t['uid'].lower(),name=label(t['name']),description=t['description'])
-                          for t in r['talents']] for r in rows])
+    headings = [label(attrs[u]['label']) for u in columns]
+    # Burster's exclusive and platform-wide bonuses feed two different terms of
+    # the same final target count. The dictionary gives both the same UI label.
+    scopes = {'firefly_magnetic_maxTargets_flat_Bonus':label(v['name']),
+              'firefly_platform_maxTargets_flat_Bonus':'平台'}
+    headings = [text+'（'+scopes[attrs[u]['key']]+'）' if headings.count(text)>1 and attrs[u]['key'] in scopes else text
+                for text,u in zip(headings,columns)]
+    if len(headings)!=len(set(headings)):
+        raise ValueError('Unqualified tier columns in '+v['uid'])
+    result = dict(stats=stats, columns=headings,
+                  rows=[['—' for _ in columns]]+[[cells.get(key,'—') for key in columns] for cells in effects],
+                  talents=[[dict(id=t['uid'].lower(),name=label(t['name']),description=t['description'])
+                            for t in r['talents']] for r in rows])
+    return result
 
 
 def projection(records, entries, expertise_cap):
@@ -127,12 +153,13 @@ def projection(records, entries, expertise_cap):
         page = pages[id]['title']
         key = f['uid'].lower()
         family = dict(name=label(f['name']), english=f['platform_name']['en'].strip(), banner=assets[f['banner_ref']],
-                      symbol=assets[f['symbol_ref']], page=page, order=len(catalog)+1,
+                      page=page, tier_note_id=key+'-tiers', mod_level=records['attachments']['level'],
                       expertise_cap=expertise_cap, meter_style=meter_style,
                       variants=[], mods=[], skins=[], controls=controls(f['controls']))
         catalog[id] = family
         nav_labels.append((key,'[['+page+'|'+family['name']+']]'))
         sections[key] = []
+        by_uid = {v['uid']:v for v in f['variants']}
         for v in f['variants']:
             name = label(v['name'])
             uid = v['uid'].lower()
@@ -145,16 +172,24 @@ def projection(records, entries, expertise_cap):
                 if a or c or e['type']!='UpgradeBonusType_Percentage' or e['minimum']!=1 or e['maximum']!=-1:
                     raise ValueError('New expertise formula requires review: '+uid)
                 expertise.append(dict(value=f'{b*100:+g}%',name=label(attrs[e['attribute']]['label'])))
-            overview = dict(id=uid, name=name, english=v['name']['en'].strip(), icon=icon, art=assets[v['art_ref']],
+            actions = list(v['controls'])
+            if 'deployment_controls' in v:
+                deployment = v['deployment_controls']
+                donor = {r['action']['guid']:r for r in by_uid[deployment['variant']]['controls']}
+                actions.extend(donor[guid] for guid in deployment['actions'])
+            overview = dict(id=uid, name=name, english=v['name']['en'].strip(), icon=icon,
                             aliases=[a for a in aliases(f,v) if a!=name],
                             description=richtext(v['description']['zh']), status=status, expertise=expertise,
-                            controls=controls(v['controls']), modes={m:mode_table(v,m,attrs) for m in ('pve','pvp')})
+                            controls=controls(actions), modes={m:mode_table(v,m,attrs) for m in ('pve','pvp')})
             for m,data in overview['modes'].items():
                 native = v['tiers']['pvp_override'] if m=='pvp' and v['tiers']['pvp_override'] is not None else v['tiers']['pve']
                 data['segments'] = len(native)-meter['excluded_unlocks']
             if specialization:
                 overview.update(spec=label(specialization['name']), spec_icon=assets[specialization['asset_ref']])
                 overview['source'] = dict(icon=overview['spec_icon'],text=overview['spec']+' · 专长树')
+            elif v.get('pickup'):
+                action = re.sub(r'^<gameaction src=\{0\}>\s*','',label(v['pickup']['action']))
+                overview['source'] = dict(text='任务 · '+label(v['pickup']['mission_name'])+'，'+action+name)
             elif v.get('mission'):
                 text = '任务 · '+label(v['mission']['name'])
                 if v.get('campaign'):
@@ -171,7 +206,7 @@ def projection(records, entries, expertise_cap):
                                           icon=assets[cost['asset_ref']],
                                           text=label(cost['name'])+' × '+str(cost['amount']))
             else:
-                overview['source'] = dict(text='获取方式待确认')
+                overview['source'] = dict(text='—')
             family['variants'].append(overview)
             sections[key].append(dict(name=name,target=page+'#'+name,icon=icon,slot_icon=overview.get('spec_icon','')))
             redirects['skill-variant-'+uid] = '#REDIRECT [['+page+'#'+name+']]\n'
@@ -179,12 +214,14 @@ def projection(records, entries, expertise_cap):
             if slot['slot']=='SkillSkin':
                 continue
             family['mods'].append(dict(name=' / '.join(label(t) for t in slot['names']),
-                attributes=[dict(name=label(attrs[u]['label']).rstrip('：: '), variants=[v.lower() for v in linked])
+                attributes=[dict(name=label(attrs[u]['label']).rstrip('：: '), variants=[v.lower() for v in linked],
+                                 **({'inactive':True,'note_id':u.lower()} if u in slot.get('inactive_attributes',[]) else {}))
                             for u,linked in slot['panel_links'].items()],
                 models=[dict(name=label(m['name']), bonuses=mod_bonuses(m,attrs,records['attachments']),
+                             availability=m.get('availability',''),
                              spec=label(m['specialization']['name']) if m['specialization'] else '',
                              spec_icon=assets[m['specialization']['asset_ref']] if m['specialization'] else '')
-                        for m in slot['mods']]))
+                        for m in slot['mods'] if m.get('availability') not in ('developer_item','developer_cache')]))
         family['skins'] = [dict(name=label(s['name']),image=assets[s['asset_ref']]) for s in f['skins']]
     nav = markup(sections, section_labels=nav_labels, grouped=(), label='技能导航', image_size=None, watermark_size=None)
     nav = nav.replace('class="td2-navbox"', 'class="td2-navbox td2-skill-nav" data-anchor-current="true"',1)

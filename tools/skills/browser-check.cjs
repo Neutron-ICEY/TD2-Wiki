@@ -5,7 +5,7 @@ const path = require('node:path');
 const {chromium} = require('playwright');
 
 async function main() {
-  const [url, output] = process.argv.slice(2);
+  const [url, output, weaponPage] = process.argv.slice(2);
   const base = new URL(url);
   assert.equal(base.hostname, '127.0.0.1');
   const root = path.resolve(__dirname, '../..');
@@ -15,15 +15,18 @@ async function main() {
   const read = (file) => JSON.parse(fs.readFileSync(path.join(root,file),'utf8'));
   const records = read('data/skills/records.json');
   const entries = read('publishing/registry.json').entries;
+  const modFixture = read('evidence/skills/build-26862566/mods.json');
+  const expectedMods = Object.fromEntries(modFixture.ordinary.flatMap(group=>group.models.map(uid=>[uid,group.bonuses])));
+  for(const [uid,line] of Object.entries(modFixture.specializations)) expectedMods[uid]=[line];
   const expertiseLimit = read('data/brand-sets/equipment-base-rules.json').expertise.max_level;
   const families = Object.values(records.families);
-  const iconIds = families.flatMap(f=>[f.symbol_ref, ...f.variants.flatMap(v=>
-    v.specialization ? [v.symbol_ref,v.specialization.asset_ref] : [v.symbol_ref])]);
+  const iconIds = families.flatMap(f=>f.variants.flatMap(v=>
+    v.specialization ? [v.symbol_ref,v.specialization.asset_ref] : [v.symbol_ref]));
   const assets = new Map(entries.filter(r=>r.kind==='assets').map(r=>[r.id,r]));
   const assetNames = Object.fromEntries(Object.keys(records.media).map(id=>[id,path.basename(assets.get(id).source)]));
   const browser = await chromium.launch({channel:'msedge'});
   const faults = [], pictures = new Set();
-  const results = {families:0, variants:0, tierSelections:0, statReadings:0, unresolved:0, models:0, treeRewards:0, skins:0, maxSegmentOffsetPx:0};
+  const results = {families:0, variants:0, tierSelections:0, statReadings:0, tierCells:0, unresolved:0, models:0, treeRewards:0, skins:0, phoenixes:0, notes:0, maxSegmentOffsetPx:0};
   try {
     const context = await browser.newContext({viewport:{width:1440,height:1000}, deviceScaleFactor:2, reducedMotion:'reduce'});
     await context.route('**/*',route => new URL(route.request().url()).origin===base.origin ? route.continue() : route.abort());
@@ -33,12 +36,26 @@ async function main() {
     await page.goto(base.href);
     const collectImages = async () => {
       const loaded = await page.locator('.mw-parser-output img').evaluateAll(async images=>{
-        await Promise.all(images.map(img=>img.decode()));
+        await Promise.all(images.map(async img=>{
+          try { await img.decode(); }
+          catch(error) { throw Error(document.title+' image '+img.src+' '+error.message); }
+        }));
         return images.map(img=>new URL(img.currentSrc).pathname);
       });
       loaded.forEach(src=>pictures.add(src));
     };
     await collectImages();
+    assert.equal(await page.locator('.mw-parser-output > .td2-navbox-grid, #toc').count(),0,'index contains only the navigation');
+    const groups=page.locator('.td2-navbox-linked-heading > a');
+    assert.equal(await groups.count(),12,'clickable family headings');
+    for(const link of await groups.all()){
+      const label=await link.textContent();
+      assert.equal(decodeURIComponent((await link.getAttribute('href')).split('#')[0]),'技能-'+label+'.html');
+      const button=link.locator('..').getByRole('button');
+      await button.click();
+      assert.equal(await button.getAttribute('aria-expanded'),'false');
+      await button.click();
+    }
     const indexIcons = await page.locator('.td2-navbox-icon img, .td2-navbox-slot-watermark img').evaluateAll(images=>
       images.map(img=>({url:img.currentSrc, size:[img.naturalWidth,img.naturalHeight], display:img.getBoundingClientRect().width})));
     const originals = new Map(iconIds.map(id=>{
@@ -62,12 +79,49 @@ async function main() {
       await page.goto(address.href);
       await page.waitForSelector('.td2-skills.td2-skill-ready');
       await collectImages();
-      const checks = await page.evaluate(({family,attrs,pools,meter,expertiseLimit,assetNames})=>{
+      const manual=fs.readFileSync(path.join(root,entries.find(r=>r.related_entity===id && r.kind==='pages').source),'utf8');
+      const notes=Object.fromEntries([...manual.matchAll(/^\|天赋脚注:([^:]+):通用=(.+)$/gmu)].map(m=>[m[1],m[2].trim()]));
+      const checks = await page.evaluate(({family,attrs,pools,meter,expertiseLimit,assetNames,notes,expectedMods})=>{
         const all=(selector,node=document)=>Array.from(node.querySelectorAll(selector));
         const require=(condition,message)=>{if(!condition)throw Error(family.name.zh+' '+message);};
         const assetIs=(img,id)=>img && decodeURIComponent(new URL(img.currentSrc).pathname).endsWith('/images/'+assetNames[id]);
-        const tally={states:0,readings:0,missing:0,models:0,rewards:0,skins:0,maxOffset:0};
+        const tally={states:0,readings:0,tierCells:0,missing:0,models:0,rewards:0,skins:0,phoenixes:0,notes:0,maxOffset:0};
+        const suffix=a=>{
+          if(a.bonus==='Percentage') return '%';
+          if(a.unit!=='Value') return {Seconds:'秒',Meters:'米',HP:'HP',HPPerSecond:'HP/秒'}[a.unit];
+          if(a.key.startsWith('pulse_howl_') && a.key.endsWith('_Final')){
+            return {'冷却时间':'秒','范围':'米','标记持续时间':'秒','电击效果持续时间':'秒'}[a.label.zh] || '';
+          }
+          if(['锥角','增益效果角度'].includes(a.label.zh)) return '°';
+          if(['PvP 承受伤害修改器','速度'].includes(a.label.zh)) return '倍';
+          return a.key==='drone_bombardier_bomb_radius_flat_Bonus'?'米':'';
+        };
         const tabs=all('[role=tab]'), root=document.querySelector('.td2-skills');
+        const chapters=['改造模块',...(family.skins.length?['技能皮肤']:[]),'制作与获取',...(Object.keys(notes).length?['注释']:[]),'技能导航'];
+        const toc=all('#toc li a');
+        require(JSON.stringify(toc.map(a=>decodeURIComponent(a.hash.slice(1))))===JSON.stringify(chapters),'public sections only in the TOC');
+        for(const a of toc) require(document.getElementById(decodeURIComponent(a.hash.slice(1))),'TOC destination');
+        const noteRows=all('.mw-references-wrap .reference-text',root);
+        require(noteRows.length===Object.keys(notes).length,'one footnote body per manual note');
+        for(const [id,text] of Object.entries(notes)){
+          const target='cite_note-td2-note-'+id+'-shared',item=document.getElementById(target);
+          require(item?.querySelector('.reference-text').textContent===text,'published footnote text '+id);
+          const marks=all('sup.reference a[href="#'+target+'"]',root);
+          const variant=family.variants.find(v=>v.uid.toLowerCase()===id);
+          if(variant){
+            require(marks.length===1 && marks[0].closest('.td2-skill-overview')?.closest('[data-panel]').id===variant.name.zh,'description annotation '+id);
+          }else if(id.endsWith('-tiers')){
+            require(marks.length===family.variants.length*2 && marks.every(a=>a.closest('.td2-skill-tiers-head')),'tier gate references');
+          }else{
+            require(marks.length===1 && marks[0].closest('.td2-bonus-line')?.textContent.includes('当前版本未生效') &&
+              !marks[0].closest('.td2-bonus-line').hasAttribute('data-linked-variants'),'inactive battery reference');
+          }
+          for(const mark of marks) require(item.querySelector('a[href="#'+mark.parentElement.id+'"]'),'footnote return link');
+          tally.notes++;
+        }
+        const ids=all('[id]').map(e=>e.id);
+        require(ids.length===new Set(ids).size,'duplicate HTML anchor');
+        require(!root.querySelector('[data-panel] :is(h2,h3,h4),[data-panel] .td2-skill-overview .td2-talent-icon'),'variant TOC or duplicate artwork');
         require(tabs.length===family.variants.length,'tab count');
         require(!root.querySelector('.td2-skill-rail details') && !root.textContent.includes('手柄操作'),'keyboard controls only');
         const gallery=all('.td2-weapon-skin-card',root);
@@ -76,8 +130,26 @@ async function main() {
           const art=card.querySelector('.td2-weapon-skin-art'), img=art.querySelector('img');
           const rect=art.getBoundingClientRect(), pic=img.getBoundingClientRect();
           require(assetIs(img,family.skins[i].asset_ref) && img.naturalWidth===img.naturalHeight,'original square canvas');
+          const ring=getComputedStyle(art,'::before'), style=getComputedStyle(img);
           require(rect.width>0 && Math.abs(rect.width-rect.height)<1 &&
-            Math.abs(rect.x-pic.x)<1 && Math.abs(rect.width-pic.width)<1 && Math.abs(rect.height-pic.height)<1,'edge-to-edge skin art');
+            Math.abs(rect.width*.95-pic.width)<1 && Math.abs(rect.height*.95-pic.height)<1 &&
+            Math.abs(pic.left+pic.right-rect.left-rect.right)<1 && Math.abs(pic.top+pic.bottom-rect.top-rect.bottom)<1 &&
+            ring.borderRadius==='50%' && ring.backgroundColor!=='rgba(0, 0, 0, 0)' &&
+            style.maskImage.includes('97%') && style.maskImage.includes('100%'),'centered circular skin and soft edge');
+          if(['skill-skin-skill-skin-shield-shd','skill-skin-skill-skin-drone-shd'].includes(family.skins[i].asset_ref)){
+            const canvas=document.createElement('canvas');
+            canvas.width=img.naturalWidth; canvas.height=img.naturalHeight;
+            const ctx=canvas.getContext('2d');
+            ctx.drawImage(img,0,0);
+            const pixels=ctx.getImageData(0,0,canvas.width,canvas.height).data;
+            let red=0;
+            for(let j=0;j<pixels.length;j+=4){
+              require(pixels[j+1]===0 && pixels[j+2]===0 && pixels[j+3]===255,'red phoenix original RGB and alpha');
+              if(pixels[j]>150) red++;
+            }
+            require(red>canvas.width*canvas.height*.05,'visible original phoenix');
+            tally.phoenixes++;
+          }
           tally.skins++;
         });
         const definitions=family.sockets.filter(s=>s.slot!=='SkillSkin'), mods=all('.td2-weapon-mod',root);
@@ -95,9 +167,11 @@ async function main() {
           const details=mod.querySelector('details');
           details.open=true;
           const items=all('li',details);
-          require(items.length===slot.mods.length,'model count');
+          const models=slot.mods.filter(m=>!['developer_item','developer_cache'].includes(m.availability));
+          require(items.length===models.length,'player model count');
+          require(details.querySelector('.td2-skill-mod-context')?.textContent==='40 级 · 橙色品质','level and quality');
           items.forEach((li,j)=>{
-            const model=slot.mods[j], label=li.querySelector('.td2-skill-mod-name'), effect=li.querySelector('.td2-skill-mod-effects');
+            const model=models[j], label=li.querySelector('.td2-skill-mod-name'), effect=li.querySelector('.td2-skill-mod-effects');
             const spec=label.querySelector('.td2-icon');
             require(label.textContent===(model.name.zh || model.name.embedded),'model name on its own');
             require(Boolean(spec)===Boolean(model.specialization),'specialization reward identity');
@@ -111,13 +185,16 @@ async function main() {
               tally.rewards++;
             }
             require(!effect.textContent.includes('随机一项'),'model bonuses without a pool prefix');
+            const lines=effect.innerText.split('\n'), oracle=expectedMods[model.uid];
+            require(oracle && oracle.every((s,k)=>s===lines[k]),'approved model panel '+model.uid+' '+lines.join(' | '));
+            require(lines.includes('获取来源未证实')===(model.availability==='unconfirmed'),'unconfirmed model acquisition');
             const rolls=Object.values(model.qualities||{}).flat(), fixed=model.fixed_bonuses||[];
             for(const a of fixed) require(effect.textContent.includes(attrs[a.attribute].label.zh),'fixed attribute');
             for(const r of rolls){
               const keys=r.preset?[r.preset]:r.pools.flatMap(p=>pools[p].map(a=>a.myAttribute));
               for(const id of keys) require(effect.textContent.includes(attrs[id].label.zh.replace(/[：: ]+$/u,'')),'model attribute');
             }
-            if(!rolls.length && !fixed.length) require(effect.textContent==='词条待确认','unknown mod');
+            if(!rolls.length && !fixed.length) require(effect.textContent==='—','unbound mod');
             tally.models++;
           });
           details.open=false;
@@ -125,7 +202,7 @@ async function main() {
         const sources=all('.td2-acquisition-result',root);
         require(sources.length===tabs.length,'acquisition entry count');
         for(const mark of all('.td2-skill-tab:not(.td2-navbox-current) .td2-navbox-slot-watermark',root)){
-          require(getComputedStyle(mark).opacity==='0.16' && getComputedStyle(mark.querySelector('img')).filter==='none',
+          require(Number(getComputedStyle(mark).opacity)>=.3 && getComputedStyle(mark.querySelector('img')).filter==='none',
             'unselected tab watermark');
         }
         for (const [i,v] of family.variants.entries()) {
@@ -134,7 +211,7 @@ async function main() {
           const active=root.querySelector('[data-panel]:not([hidden])');
           require(active.id===v.name.zh && active.dataset.panel===v.uid.toLowerCase(),'active panel');
           const rail=root.querySelector('[data-for-variant]:not([hidden])');
-          require(rail.dataset.forVariant===active.dataset.panel,'active controls');
+          require(rail.dataset.forVariant===active.dataset.panel && rail.querySelector('.td2-skill-action'),'active controls');
           const expertise=rail.querySelector('.td2-expertise-card');
           require(v.expertise.length ? expertise?.textContent.endsWith('等级上限：'+expertiseLimit+'级') : !expertise,'expertise level cap');
           const nav=document.querySelector('.td2-skill-nav .td2-navbox-current'), card=tabs[i].closest('.td2-navbox-card');
@@ -147,6 +224,7 @@ async function main() {
           const reward=v.specialization || (!v.campaign && !v.expansion && !v.specialization_only && v.cost?.amount ? v.cost : null);
           require(reward?assetIs(sourceIcon,reward.asset_ref):!sourceIcon,'acquisition source icon');
           const sourceText=sources[i].textContent;
+          if(v.pickup) require(sourceText.includes('中央公园，拾取嚎叫'),'interactive pickup reward');
           if(v.mission) require(sourceText.includes(v.mission.name.zh),'direct mission reward');
           if(v.guardian) require(sourceText.includes(v.guardian.area.zh) && sourceText.includes(v.guardian.name.zh),'guardian reward');
           if(reward && reward===v.cost){
@@ -170,7 +248,7 @@ async function main() {
             const block=active.querySelector('.td2-skill-mode:not([hidden])');
             require(block.dataset.skillMode===mode,'mode');
             const scroll=block.querySelector('.td2-skill-scroll'), tierHeading=scroll.previousElementSibling;
-            require(tierHeading.textContent.trim()==='技能分阶' && !tierHeading.querySelector('img'),'tier heading without a core icon');
+            require(tierHeading.firstChild.textContent==='技能分阶' && !tierHeading.querySelector('img'),'tier heading without a core icon');
             const statsHead=block.querySelector('.td2-skill-stats-head');
             require(statsHead.textContent.trim()==='数值' && !statsHead.querySelector('img,.td2-skill-meter') &&
               statsHead.nextElementSibling.matches('.td2-weapon-stats'),'standalone stats heading');
@@ -178,6 +256,9 @@ async function main() {
             const radios=all('[role=radio]',block), stats=all('[data-attribute]',block);
             const expected=v.stats.values[mode], columns=v.stats.attributes;
             require(radios.length===expected.length && stats.length===columns.length,'native matrix dimensions');
+            const nativeTiers=mode==='pvp' && v.tiers.pvp_override ? v.tiers.pvp_override : v.tiers.pve;
+            const headers=all('th[scope=col]',block).slice(1).map(th=>th.textContent);
+            require(headers.length===new Set(headers).size,'unique tier column names');
             const track=tierHeading.querySelector('.td2-skill-meter');
             require(track && tierHeading.firstChild.textContent==='技能分阶' && !scroll.querySelector('.td2-skill-meter') &&
               all('.td2-skill-meter',block).length===1,'one meter after the tier heading text');
@@ -204,14 +285,41 @@ async function main() {
               const overcharged=tier>segments.length, state=overcharged?'超载':'分阶 '+tier;
               require(track.getAttribute('aria-label')===state && track.title===state &&
                 track.classList.contains('is-overcharged')===overcharged,'current tier and overcharge');
+              const native=tier?nativeTiers[tier-1]:null, bonuses=new Map();
+              for(const [uid,effect] of Object.entries(native?.effects||{})){
+                const attr=attrs[uid];
+                let label=attr.label.zh;
+                if(v.name.zh==='瞬发' && label==='最大目标数'){
+                  label+=attr.key.includes('_platform_')?'（平台）':'（瞬发）';
+                }
+                require(!bonuses.has(label) && headers.includes(label),'native tier effect '+uid);
+                const value=effect.components ? effect.components.reduce((n,r)=>n+r.value,0) : effect.value;
+                bonuses.set(label,[value,attr]);
+              }
+              all('td',radios[tier]).forEach((td,k)=>{
+                const native=bonuses.get(headers[k]),text=td.textContent;
+                if(!native) require(text==='—','absent tier effect');
+                else {
+                  const [raw,attr]=native,units=suffix(attr);
+                  const num=/^[+-]?[\d,.]+/u.exec(text)?.[0] || '';
+                  require(num && text.slice(num.length)===units && !text.includes(' / '),'tier suffix '+headers[k]);
+                  require(Math.abs(Number(num.replaceAll(',',''))-raw*(attr.bonus==='Percentage'?100:1))<=.5*10**(-attr.decimals)+1e-7,
+                    'tier amount '+headers[k]+' '+text);
+                }
+                tally.tierCells++;
+              });
               for(const [j,raw] of row.entries()) {
                 const a=attrs[columns[j]], cell=stats[j];
                 const actual=cell.querySelector('[data-tier-values]').textContent;
                 require(cell.dataset.attribute===columns[j] && cell.querySelector('dt').textContent===a.label.zh,'field order');
                 if(raw===null) {
-                  require(actual==='待确认','unresolved value');
+                  require(actual==='—' && !cell.querySelector('small:not([hidden])'),'unresolved value with no suffix');
                   tally.missing++;
                 } else {
+                  const units=suffix(a);
+                  require((cell.querySelector('small:not([hidden])')?.textContent||'')===units,'panel unit '+a.key);
+                  const digits=Math.max(a.decimals,['秒','米'].includes(units) && a.key!=='pulse_howl_mark_radius_Final'?1:0);
+                  require((actual.split('.')[1]||'').length===digits,'panel precision '+a.key);
                   const steps={Ceiling:1,Floor:1,Nearest:1,NearestTenth:.1,NearestHalf:.5};
                   let n=raw*(a.bonus==='Percentage'?100:1);
                   const step=steps[a.rounding];
@@ -229,16 +337,30 @@ async function main() {
           }
         }
         return tally;
-      },{family,attrs:records.attributes,pools:records.attachments.pools,meter:records.tier_meter,expertiseLimit,assetNames});
+      },{family,attrs:records.attributes,pools:records.attachments.pools,meter:records.tier_meter,expertiseLimit,assetNames,notes,expectedMods});
       results.families++; results.variants+=family.variants.length;
-      results.tierSelections+=checks.states; results.statReadings+=checks.readings; results.unresolved+=checks.missing;
+      results.tierSelections+=checks.states; results.statReadings+=checks.readings; results.tierCells+=checks.tierCells; results.unresolved+=checks.missing;
       results.models+=checks.models; results.treeRewards+=checks.rewards; results.skins+=checks.skins;
+      results.phoenixes+=checks.phoenixes; results.notes+=checks.notes;
       results.maxSegmentOffsetPx=Math.max(results.maxSegmentOffsetPx,checks.maxOffset);
     }
+    assert.deepEqual([results.families,results.variants,results.statReadings,results.unresolved,results.models,
+      results.treeRewards,results.skins,results.phoenixes,results.notes],[12,49,3990,0,113,12,62,4,8]);
+    await captureReleaseEvidence(page,base,dir,records,weaponPage,results);
     const shield = new URL('技能-护盾.html',base);
-    await page.goto(shield.href+'#'+encodeURIComponent('反弹护盾'));
     const active = page.locator('[data-panel]:not([hidden])');
+    await page.route(shield.href, async route=>{
+      const response=await route.fetch();
+      const html=(await response.text()).replace('</head>', '<link rel="canonical" href="'+shield.href+'#突袭者"></head>');
+      await route.fulfill({response,body:html});
+    });
+    await page.goto(shield.href);
+    assert.equal(new URL(page.url()).hash,'');
+    assert.equal(await active.getAttribute('id'),'突袭者','Huiji redirect fragment precedes the address bar update');
+    await page.goto('about:blank');
+    await page.goto(shield.href+'#'+encodeURIComponent('反弹护盾'));
     assert.equal(await active.getAttribute('id'),'偏移');
+    await page.unroute(shield.href);
     const bulwark=page.getByRole('tab',{name:'堡垒',exact:true});
     await bulwark.click();
     const pointer=await bulwark.evaluate(link=>{
@@ -275,7 +397,43 @@ async function main() {
     await page.evaluate(()=>window.scrollTo(0,0));
     await page.screenshot({path:path.join(dir,'护盾-桌面.png')});
     await active.locator('[data-skill-mode=pve] .td2-skill-tiers').screenshot({path:path.join(dir,'技能分阶-护盾.png')});
-    const widths=[320,390,456,457,482,499,600,678,747,768,960,1024];
+    for(const width of [1440,1100]){
+      await page.setViewportSize({width,height:950});
+      await page.goto(base.href);
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'index width '+width);
+      await page.screenshot({path:path.join(dir,'技能索引-'+width+'.png')});
+      for(const [family,variant] of [['脉冲','扫描'],['脉冲','嚎叫'],['蜂窝','恢复'],['护盾','堡垒']]){
+        await page.goto(new URL('技能-'+family+'.html#'+encodeURIComponent(variant),base).href);
+        await page.waitForSelector('.td2-skill-ready');
+        await page.evaluate(()=>window.scrollTo(0,0));
+        assert.equal(await active.getAttribute('id'),variant);
+        assert(await page.locator('#toc').isVisible(),'desktop sidebar '+width);
+        const layout=await page.locator('.td2-skill-tabs').evaluate(t=>{
+          const tabs=[...t.children],rows=new Map();
+          for(const child of tabs){const top=child.getBoundingClientRect().top;rows.set(top,(rows.get(top)||0)+1);}
+          const area=document.querySelector('#content').getBoundingClientRect();
+          return {rows:[...rows.values()],overflow:document.documentElement.scrollWidth>innerWidth,
+            clipped:t.getBoundingClientRect().right>area.right+1 || t.scrollWidth>t.clientWidth+1};
+        });
+        assert(!layout.overflow && !layout.clipped,family+' content bounds '+width);
+        if(family==='脉冲'||family==='蜂窝') assert(layout.rows.every(n=>n===layout.rows[0]),'balanced six variants '+width);
+        if(variant==='嚎叫'){
+          const block=active.locator('[data-skill-mode=pve]');
+          await block.locator('tr[data-tier="1"]').evaluate(row=>row.click());
+          assert.deepEqual((await block.locator('th[scope=col]').allTextContents()).slice(1),['标记范围','电击效果持续时间','装甲伤害','神经过载']);
+          assert.equal(await block.locator('tr[data-tier="1"] td').first().textContent(),'+24%');
+        }
+        await page.screenshot({path:path.join(dir,family+'-'+variant+'-'+width+'.png')});
+        if(variant==='嚎叫') await active.locator('[data-skill-mode=pve] .td2-skill-tiers').screenshot({path:path.join(dir,'嚎叫-分阶表-'+width+'.png')});
+        if(variant==='扫描'){
+          const block=active.locator('[data-skill-mode=pve]'), title=block.locator('.td2-talent-title').first();
+          assert.equal(await title.evaluate(el=>getComputedStyle(el).color),'rgb(255, 255, 255)');
+          await block.locator('tr[data-tier="7"]').evaluate(row=>row.click());
+          assert.equal(await title.evaluate(el=>getComputedStyle(el).color),await block.locator('dd').first().evaluate(el=>getComputedStyle(el).color));
+        }
+      }
+    }
+    const widths=[320,390,456,457,482,499,600,678,747,768,960,1024,1100];
     results.maxRailEdgeOffsetPx=0;
     for(const width of widths) {
       await page.setViewportSize({width,height:850});
@@ -296,7 +454,8 @@ async function main() {
           const first=cards[0], last=cards.at(-1), where=name+' '+index+' @ '+width;
           assert(cards.length>0 && cards.every((card,i)=>!i ||
             (card.left===first.left && card.right===first.right && cards[i-1].bottom<card.top)),'stacked variant cards '+where);
-          if(width<=456 || width>960) {
+          const contentWidth=await page.locator('.td2-skills').evaluate(el=>el.clientWidth);
+          if(contentWidth<=432 || contentWidth>912) {
             assert(hero.bottom<first.top && hero.left===first.left && hero.right===first.right,'three-card column '+where);
           } else {
             const offset=Math.max(Math.abs(hero.top-first.top),Math.abs(hero.bottom-last.bottom));
@@ -331,9 +490,98 @@ async function main() {
     results.viewports=[...widths,1440];
     results.keyboard=results.history=results.alias=results.beforematch=results.print=results.noJavaScript=true;
     fs.writeFileSync(path.join(dir,'result.json'),JSON.stringify(results,null,2)+'\n');
+    const images=fs.readdirSync(dir).filter(f=>f.endsWith('.png')).sort((a,b)=>a.localeCompare(b,'zh-CN',{numeric:true}));
+    const links=images.map(f=>'<figure><a href="'+encodeURIComponent(f)+'"><img loading="lazy" src="'+
+      encodeURIComponent(f)+'" alt="'+f.slice(0,-4)+'"><figcaption>'+f.slice(0,-4)+'</figcaption></a></figure>').join('');
+    fs.writeFileSync(path.join(dir,'index.html'),'<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" '+
+      'content="width=device-width, initial-scale=1"><title>技能页面 · Edge 验收截图</title><style>body{background:#191919;color:#eee;'+
+      'font:16px/1.5 system-ui,sans-serif;margin:2rem}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1.2rem}'+
+      'figure{margin:0}img{width:100%;height:12rem;object-fit:contain;background:#121212}a{color:#ffab51}</style>'+
+      '<h1>技能页面 · Edge 验收截图</h1><p><a href="result.json">查看核对统计</a></p><main>'+links+'</main></html>');
     console.log(JSON.stringify(results));
   } finally {
     await browser.close();
   }
 }
+async function captureReleaseEvidence(page,base,dir,records,weaponPage,results) {
+  const shot=(element,name)=>element.screenshot({path:path.join(dir,name+'.png'),animations:'disabled'});
+  const visit=async(family,variant)=>{
+    const url=new URL('技能-'+family+'.html',base);
+    if(variant) url.hash=variant;
+    await page.goto(url.href);
+    await page.waitForSelector('.td2-skill-ready');
+    await page.locator('.mw-parser-output img').evaluateAll(imgs=>Promise.all(imgs.map(img=>img.decode())));
+  };
+  await visit('脉冲','嚎叫');
+  for(const [mode,radii] of [['PvE',[20,25,29,34,39,44,49,66]],['PvP',[10,12,15,17,20,22,24]]]){
+    await page.locator('.td2-brand-mode-controls button').filter({hasText:new RegExp('^'+mode+'$')}).click();
+    const panel=page.locator('[data-panel]:not([hidden]) .td2-skill-mode:visible');
+    const radius=panel.locator('[data-attribute="9E75F5EF69B2AF79000375E7DD855100"]');
+    for(const [i,n] of radii.entries()){
+      await panel.locator('[role=radio]').nth(i).evaluate(row=>row.click());
+      assert.equal(await radius.locator('[data-tier-values]').textContent(),String(n));
+      assert.equal(await radius.locator('small').textContent(),'米');
+      await shot(panel,'嚎叫-'+mode+'-'+(i===7?'超载':'分阶'+i));
+    }
+  }
+  await page.locator('.td2-brand-mode-controls button').filter({hasText:'PvE'}).click();
+  for(const family of ['护盾','无人机']){
+    await visit(family);
+    await shot(page.locator('.td2-weapon-skins'),family+'-圆框皮肤');
+  }
+  for(const [family,slotName] of [['脉冲','线圈槽位'],['化学物质发射器','']]){
+    await visit(family);
+    const target=slotName?page.locator('.td2-weapon-mod').filter({hasText:slotName}).filter({hasText:'指向型发射器'}):
+      page.locator('.td2-weapon-mod').filter({hasText:'碳黑填料'});
+    assert.equal(await target.count(),1,family+' modifier evidence');
+    await target.locator('details').evaluate(el=>{el.open=true;});
+    await shot(target,family+'-插件型号与加成');
+  }
+  const owners=Object.values(records.families);
+  for(const owner of owners){
+    const family=owner.name.zh;
+    if(!['脉冲','蜂窝','无人机','萤火虫','智能掩护'].includes(family)) continue;
+    await visit(family);
+    const refs=page.locator('.mw-references-wrap').filter({has:page.locator('.reference-text')});
+    await shot(refs,family+'-注释正文');
+    const backrefs=await refs.locator('li').evaluateAll(rows=>rows.map(row=>row.querySelector('.mw-cite-backlink a').hash));
+    for(const hash of backrefs){
+      await refs.locator('a[href="'+hash+'"]').click();
+      const mark=page.locator(hash);
+      assert(await mark.isVisible(),'backlink opens annotated panel '+hash);
+      const section=mark.locator('xpath=ancestor::*[contains(@class,"td2-skill-overview") or contains(@class,"td2-skill-tiers-head") or contains(@class,"td2-bonus-line")][1]');
+      const variant=await mark.evaluate(el=>el.closest('[data-panel]')?.id);
+      await shot(section,family+'-'+(variant||'偏离持续时间')+'-脚注位置');
+      const body=await mark.locator('a').getAttribute('href');
+      await mark.locator('a').click();
+      assert(await page.locator(body).isVisible(),'forward note link '+body);
+    }
+  }
+  if(weaponPage){
+    const url=new URL(weaponPage,base);
+    assert.equal(url.origin,base.origin);
+    await page.goto(url.href);
+    const gallery=page.locator('.td2-weapon-skins').first();
+    assert(await gallery.isVisible(),'weapon skin gallery');
+    await gallery.locator('img').evaluateAll(imgs=>Promise.all(imgs.map(img=>img.decode())));
+    const before=await shot(gallery,'武器皮肤-对照');
+    const widths=await gallery.locator('.td2-weapon-skin-art').evaluateAll(arts=>arts.map(art=>{
+      const img=art.querySelector('img'),s=getComputedStyle(img);
+      return [s.maskImage,s.borderRadius,Math.abs(img.getBoundingClientRect().width-art.getBoundingClientRect().width)];
+    }));
+    assert(widths.length && widths.every(([mask,radius,delta])=>mask==='none' && radius==='0px' && delta<1));
+    const count=await page.evaluate(()=>{
+      const sheet=[...document.styleSheets].find(s=>s.href?.endsWith('/reader.css'));
+      const rules=[...sheet.cssRules];
+      let count=0;
+      for(let i=rules.length-1;i>=0;i--) if(rules[i].selectorText?.includes('.td2-skills .td2-weapon-skin')){
+        sheet.deleteRule(i);count++;
+      }
+      return count;
+    });
+    assert(count>0 && before.equals(await gallery.screenshot({animations:'disabled'})),'weapon gallery pixels before and after removing all skill-skin selectors');
+    results.weaponControl={page:weaponPage,skins:widths.length,identicalPixels:true};
+  }
+}
+
 main().catch(e=>{console.error(e);process.exitCode=1;});

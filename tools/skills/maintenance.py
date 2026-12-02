@@ -51,7 +51,7 @@ def enroll(records,media,registry,root):
     mapping = register(row('skill-data','modules','wiki/modules/TD2技能映射.lua','Module:TD2技能映射',828,generated=True))
     register(row('skill-navigation','templates','wiki/templates/TD2技能导航.wiki','模板:TD2技能导航',10,generated=True))
     register(row('skill-index','pages','wiki/pages/skills/技能索引.wiki','技能索引',0),
-             '__NOTOC__\n{{#invoke:TD2技能|index}}\n{{TD2技能导航|索引=1}}\n')
+             '__NOTOC__\n{{TD2技能导航|索引=1}}\n')
     for id,f in records['families'].items():
         title = '技能-'+f['name']['zh']
         page = register(row('skill-family-'+f['uid'].lower(),'pages','wiki/pages/skills/'+title+'.wiki',title,0,id),

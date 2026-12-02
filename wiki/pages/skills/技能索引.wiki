@@ -1,3 +1,2 @@
 __NOTOC__
-{{#invoke:TD2技能|index}}
 {{TD2技能导航|索引=1}}

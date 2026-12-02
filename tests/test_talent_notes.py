@@ -4,6 +4,7 @@ import unittest
 import html
 from pathlib import Path
 from tools.equipment.wikitext import WikiSubset
+from tools.skills.editor import note_catalog
 
 ROOT=Path(__file__).resolve().parents[1]
 class TalentNotesTests(unittest.TestCase):
@@ -30,10 +31,14 @@ class TalentNotesTests(unittest.TestCase):
         pages={e['related_entity']:e for e in entries if e['kind']=='pages'
                and (e['related_entity'] or '').startswith('skill_family:')}
         self.assertEqual(set(pages),{uid for uid,e in catalog.items() if e['template']=='技能信息'})
+        from_projection=note_catalog(ROOT)
+        from_export={uid:e for uid,e in catalog.items() if e['template']=='技能信息'}
+        self.assertEqual(from_projection,from_export)
+        self.assertEqual(list(from_projection),list(from_export))
         for uid,page in pages.items():
             markup=reader.expand((ROOT/page['source']).read_text('utf8'),{})
-            refs=set(re.findall(r'<ref [^>]*name="td2-note-([a-f0-9-]+)-(pve|pvp)"',markup))
-            fields=[(t['id'],t['mode'].lower()) for t in catalog[uid]['talents']]
+            refs=set(re.findall(r'<ref [^>]*name="td2-note-([^"]+)-(pve|pvp|shared)"',markup))
+            fields=[(t['id'],'shared' if t['mode']=='通用' else t['mode'].lower()) for t in catalog[uid]['talents']]
             self.assertCountEqual(fields,refs,page['title'])
     def test_existing_pve_note_is_on_name_and_absent_from_pvp(self):
         raw=(ROOT/'wiki/pages/gear-sets/装备组-烈焰大炮.wiki').read_text('utf8')
