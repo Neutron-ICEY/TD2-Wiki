@@ -21,13 +21,16 @@ async function main() {
   const expertiseLimit = read('data/brand-sets/equipment-base-rules.json').expertise.max_level;
   const families = Object.values(records.families);
   async function checkWorkbenchGap(page) {
-    const {gap, expected}=await page.evaluate(()=>{
+    const {above, below, rem}=await page.evaluate(()=>{
       const heading=document.getElementById('技能属性').closest('h2');
-      const card=document.querySelector('.td2-skill-family');
-      return {gap:card.getBoundingClientRect().top-heading.getBoundingClientRect().bottom,
-        expected:.8*parseFloat(getComputedStyle(document.documentElement).fontSize)};
+      const english=document.querySelector('.td2-skill-english').getBoundingClientRect();
+      const card=document.querySelector('.td2-skill-family').getBoundingClientRect();
+      const box=heading.getBoundingClientRect();
+      return {above:box.top+parseFloat(getComputedStyle(heading).paddingTop)-english.bottom,
+        below:card.top-box.bottom, rem:parseFloat(getComputedStyle(document.documentElement).fontSize)};
     });
-    assert(Math.abs(gap-expected)<1,'weapon chapter spacing above skill cards: '+gap);
+    assert(Math.abs(above-1.25*rem)<1,'identity to first chapter: '+above);
+    assert(Math.abs(below-.8*rem)<1,'weapon chapter spacing above skill cards: '+below);
   }
   const iconIds = families.flatMap(f=>f.variants.flatMap(v=>
     v.specialization ? [v.symbol_ref,v.specialization.asset_ref] : [v.symbol_ref]));

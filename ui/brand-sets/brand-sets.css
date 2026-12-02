@@ -3,6 +3,7 @@
 .td2-brand {
   --td2-icon-size: 24px;
   --td2-content-divider: 1px solid #404040;
+  --td2-first-chapter-gap: 1.25rem;
   display: flow-root; min-width: 0; line-height: 1.6; overflow-wrap: anywhere;
 }
 /* The shared information card keeps its frame and quality treatment; only
@@ -690,8 +691,14 @@ html:has(body.ns-0.action-view, .td2-brand, [data-td2-js-editor]) body::before {
 #wiki-body .td2-brand .td2-brand-bonus-header { display: contents; }
 #wiki-body .td2-brand .td2-brand-bonus-header > .td2-brand-infobox-frame { grid-column: 2; grid-row: 1; align-self: start; margin-block: 0; }
 #wiki-body .td2-brand .td2-brand-bonus-header > h2,
-#wiki-body .td2-brand .td2-brand-bonus-header > .mw-heading2 { grid-column: 1 / -1; grid-row: 2; margin-block-start: 1.25rem; }
+#wiki-body .td2-brand .td2-brand-bonus-header > .mw-heading2 { grid-column: 1 / -1; grid-row: 2; margin-block-start: var(--td2-first-chapter-gap); }
 #wiki-body .td2-brand .td2-brand-bonuses { grid-column: 1 / -1; grid-row: 3; }
+/* 首章也可能在身份卡外，隔着简介或旧锚点。仅在此处替换灰机标题的 50px 顶距。 */
+#wiki-body .td2-brand > :is(.td2-skill-english, .td2-brand-top:not(:has(h2))) ~ :nth-child(1 of h2, .mw-heading2) {
+  margin-block-start: var(--td2-first-chapter-gap);
+  padding-block-start: 0;
+  & > h2 { margin-block-start: 0; padding-block-start: 0; }
+}
 @media (max-width: 640px) {
   #wiki-body .td2-brand .td2-brand-top { grid-template-columns: minmax(0, 1fr); }
   #wiki-body .td2-brand .td2-brand-bonus-header > .td2-brand-infobox-frame { grid-column: 1; grid-row: 2; margin-block-start: .75rem; }
@@ -820,7 +827,7 @@ html:has(body.ns-0.action-view, .td2-brand, [data-td2-js-editor]) body::before {
 .td2-skill-nav .td2-navbox-card:not(.td2-navbox-current) > .td2-navbox-slot-watermark,
 .td2-skills .td2-skill-tab:not(.td2-navbox-current) > .td2-navbox-slot-watermark { opacity:.36; }
 .td2-skills .td2-frame > .td2-frame-corners { display:contents; }
-.td2-skills .td2-skill-english { margin:0 0 .85rem; color:#bcbcbc; }
+.td2-skills .td2-skill-english { color:#bcbcbc; }
 .td2-skills .td2-skill-workbench { display:grid; grid-template-columns:220px minmax(0,1fr); gap:clamp(16px,2.4vw,32px); align-items:start; margin-block-start:.8rem; }
 .td2-skills .td2-skill-rail, .td2-skills .td2-skill-rail-variant { display:grid; gap:14px; min-width:0; }
 .td2-skills .td2-skill-rail-variant { grid-template-columns:minmax(0,1fr); }
