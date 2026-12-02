@@ -103,7 +103,9 @@ local function tierTable(frame, args, v, data, mode, meterStyle, tierNote)
     return table.concat(out)
 end
 local function workbench(frame,args,f,corners)
-    local out = {'<div class="td2-skill-workbench">',rail(frame,f,corners),'<div class="td2-skill-main"><div class="td2-skill-tabs td2-control-palette" aria-label="技能变体">'}
+    local out = {'<div class="td2-skill-workbench">',rail(frame,f,corners),'<div class="td2-skill-main">',
+        '<div class="td2-skill-workbench-heading">',title('技能属性'),'</div>',
+        '<div class="td2-skill-tabs td2-control-palette" aria-label="技能变体">'}
     for _,v in ipairs(f.variants) do
         local spec = v.spec_icon and '<span class="td2-navbox-slot-watermark">' .. picture(v.spec_icon,nil,v.spec) .. '</span>' or ''
         out[#out+1] = '<div class="td2-navbox-card td2-frame td2-skill-tab" data-variant="' .. v.id .. '">' .. corners ..

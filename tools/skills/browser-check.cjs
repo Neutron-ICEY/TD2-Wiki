@@ -97,7 +97,7 @@ async function main() {
           return a.key==='drone_bombardier_bomb_radius_flat_Bonus'?'米':'';
         };
         const tabs=all('[role=tab]'), root=document.querySelector('.td2-skills');
-        const chapters=['改造模块',...(family.skins.length?['技能皮肤']:[]),'制作与获取',...(Object.keys(notes).length?['注释']:[]),'技能导航'];
+        const chapters=['技能属性','改造模块',...(family.skins.length?['技能皮肤']:[]),'制作与获取',...(Object.keys(notes).length?['注释']:[]),'技能导航'];
         const toc=all('#toc li a');
         require(JSON.stringify(toc.map(a=>decodeURIComponent(a.hash.slice(1))))===JSON.stringify(chapters),'public sections only in the TOC');
         for(const a of toc) require(document.getElementById(decodeURIComponent(a.hash.slice(1))),'TOC destination');
@@ -338,6 +338,17 @@ async function main() {
         }
         return tally;
       },{family,attrs:records.attributes,pools:records.attachments.pools,meter:records.tier_meter,expertiseLimit,assetNames,notes,expectedMods});
+      const lastTab=page.getByRole('tab').last();
+      await lastTab.click();
+      const contents=page.locator('#toc a');
+      await contents.last().click();
+      assert(await page.locator('.td2-skill-tabs').evaluate(el=>el.getBoundingClientRect().bottom<0),'scrolled below tabs');
+      await contents.first().click();
+      await page.waitForFunction(()=>decodeURIComponent(location.hash)==='#技能属性' &&
+        document.querySelector('.td2-skill-tabs').getBoundingClientRect().top>=-1 &&
+        document.querySelector('.td2-skill-tabs').getBoundingClientRect().top<innerHeight/2);
+      assert.equal(await lastTab.getAttribute('aria-selected'),'true','TOC preserves selected variant');
+      assert(await page.locator('.td2-skill-tabs').evaluate(el=>Math.abs(el.getBoundingClientRect().top-el.parentElement.getBoundingClientRect().top)<1),'no added heading row');
       results.families++; results.variants+=family.variants.length;
       results.tierSelections+=checks.states; results.statReadings+=checks.readings; results.tierCells+=checks.tierCells; results.unresolved+=checks.missing;
       results.models+=checks.models; results.treeRewards+=checks.rewards; results.skins+=checks.skins;
