@@ -209,6 +209,12 @@
   function revealSectionTarget(target) {
     if (!target || !target.closest('.td2-brand')) return false;
     var changed = false;
+    var skill = target.closest('.td2-skill-variant');
+    var skills = skill && skill.closest('.td2-skills');
+    if (skills && skills._td2SkillSelect && skill.hasAttribute('hidden')) {
+      skills._td2SkillSelect(skill);
+      changed = true;
+    }
     var panel = target.closest('.td2-brand-panel');
     if (panel && panel.hidden && modeControls) {
       modeControls.choose(panel.classList.contains('td2-brand-pvp') ? 'PvP' : 'PvE');
@@ -266,7 +272,9 @@
       var body = heading.nextElementSibling;
       var button = scope.createElement('button');
       button.type = 'button';
-      button.textContent = label.textContent;
+      var destination = label.querySelector('a[href]');
+      if (destination) button.setAttribute('aria-label', '展开或收起' + destination.textContent);
+      else button.textContent = label.textContent;
       body.id = 'td2-navbox-' + panel.getAttribute('data-section');
       button.setAttribute('aria-controls', body.id);
       var animations = [];
@@ -350,7 +358,10 @@
       }
       setOpen((panel.getAttribute('data-default-open') || box.getAttribute('data-default-open')) !== 'false');
       button.addEventListener('click', function () { setOpen(button.getAttribute('aria-expanded') !== 'true', true); });
-      label.replaceChildren(button);
+      if (destination) {
+        label.classList.add('td2-navbox-linked-heading');
+        label.appendChild(button);
+      } else label.replaceChildren(button);
     });
     var reader = content.querySelector('.td2-brand');
     var title = typeof mw !== 'undefined' && mw.config ? mw.config.get('wgPageName') : reader && reader.getAttribute('data-brand');
@@ -363,7 +374,7 @@
       var target = card.getAttribute('data-target').split('#');
       var active = pageName(target[0]) === normalized;
       if (active && box.hasAttribute('data-anchor-current')) {
-        var currentAnchor = pageName(location.hash.slice(1));
+        var currentAnchor = reader && reader.classList.contains('td2-skills') ? reader.getAttribute('data-current-variant') : pageName(location.hash.slice(1));
         active = pageName(target[1]) === currentAnchor || !target[1] && currentAnchor === '武器概览';
       }
       card.classList.toggle('td2-navbox-current', active);
@@ -840,10 +851,121 @@
     }};
   }
 
+
+  function mountSkills(scope) {
+    Array.from(scope.querySelectorAll('.td2-skills')).forEach(function (root) {
+      if (root._td2SkillSelect) return;
+      var panels = Array.from(root.querySelectorAll('[data-panel]'));
+      var cards = Array.from(root.querySelectorAll('.td2-skill-tab'));
+      if (!cards.length) return;
+      var tabs = cards.map(function (card) { return card.querySelector('.td2-navbox-name a'); });
+      function select(index, writeHash) {
+        if (index < 0 || index >= panels.length) return;
+        var id = panels[index].getAttribute('data-panel');
+        panels.forEach(function (panel, i) {
+          if (i === index) panel.removeAttribute('hidden');
+          else panel.setAttribute('hidden', 'until-found');
+          tabs[i].setAttribute('aria-selected', String(i === index));
+          tabs[i].tabIndex = i === index ? 0 : -1;
+          cards[i].classList.toggle('td2-navbox-current', i === index);
+        });
+        Array.from(root.querySelectorAll('[data-for-variant]')).forEach(function (part) {
+          part.hidden = part.getAttribute('data-for-variant') !== id;
+        });
+        Array.from(root.querySelectorAll('[data-linked-variants]')).forEach(function (row) {
+          row.classList.toggle('td2-skill-muted', row.getAttribute('data-linked-variants').split(' ').indexOf(id) < 0);
+        });
+        if (writeHash && sectionTarget(location.hash) !== panels[index]) {
+          history.pushState(null, '', '#' + encodeURIComponent(panels[index].id));
+        }
+        root.setAttribute('data-current-variant', panels[index].id);
+        mountEquipmentNavigation(scope);
+      }
+      function movement(key,index,count,back,forward) {
+        if (key === back) return (index+count-1)%count;
+        if (key === forward) return (index+1)%count;
+        if (key === 'Home') return 0;
+        if (key === 'End') return count-1;
+        if (key === ' ' || key === 'Enter') return index;
+        return -1;
+      }
+      root._td2SkillSelect = function (panel) { select(panels.indexOf(panel), false); };
+      root.querySelector('.td2-skill-tabs').setAttribute('role', 'tablist');
+      cards.forEach(function (card, index) {
+        var tab = tabs[index], panel = panels[index];
+        tab.id = 'skill-tab-' + card.getAttribute('data-variant');
+        tab.setAttribute('role', 'tab');
+        tab.setAttribute('aria-controls', panel.id);
+        panel.setAttribute('role', 'tabpanel');
+        panel.setAttribute('aria-labelledby', tab.id);
+        card.addEventListener('click', function (e) {
+          if (e.button || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
+          e.preventDefault();
+          select(index,true);
+          tab.focus({preventScroll:true});
+        });
+        tab.addEventListener('keydown', function (e) {
+          var next = movement(e.key,index,tabs.length,'ArrowLeft','ArrowRight');
+          if (next < 0) return;
+          e.preventDefault();
+          select(next,true);
+          tabs[next].focus();
+        });
+        panel.addEventListener('beforematch', function () { select(index,true); });
+      });
+      Array.from(root.querySelectorAll('.td2-skill-mode')).forEach(function (block) {
+        var rows = Array.from(block.querySelectorAll('tr[data-tier]'));
+        var readings = Array.from(block.querySelectorAll('[data-tier-values]'));
+        var meter = block.querySelector('.td2-skill-meter');
+        var segments = Array.from(meter.children);
+        var table = rows[0].closest('table');
+        var header = table.rows[0];
+        table.createTHead().appendChild(header);
+        rows[0].parentElement.setAttribute('role','radiogroup');
+        rows[0].parentElement.setAttribute('aria-label',table.getAttribute('aria-label'));
+        function setTier(index) {
+          rows.forEach(function (r,i) {
+            r.setAttribute('aria-checked',String(i===index));
+            r.tabIndex = i===index ? 0 : -1;
+          });
+          readings.forEach(function (n) {
+            n.textContent = n.getAttribute('data-tier-values').split('|')[index];
+            if (n.nextElementSibling) n.nextElementSibling.hidden = n.textContent === '—';
+          });
+          var label = rows[index].querySelector('.td2-skill-tier-label').textContent;
+          meter.setAttribute('aria-label',label);
+          meter.title = label;
+          meter.classList.toggle('is-overcharged',index > segments.length);
+          segments.forEach(function (segment,i) { segment.classList.toggle('filled',i < index); });
+          Array.from(block.querySelectorAll('[data-talent-tier]')).forEach(function (n) {
+            n.classList.toggle('td2-skill-boost', Number(n.getAttribute('data-talent-tier')) === index);
+          });
+        }
+        rows.forEach(function (row,i) {
+          row.setAttribute('role','radio');
+          row.addEventListener('click',function () { setTier(i); row.focus({preventScroll:true}); });
+          row.addEventListener('keydown',function (e) {
+            var next=movement(e.key,i,rows.length,'ArrowUp','ArrowDown');
+            if (next < 0) return;
+            e.preventDefault();
+            setTier(next);
+            rows[next].focus();
+          });
+        });
+        setTier(0);
+      });
+      root.classList.add('td2-skill-ready');
+      // 灰机按片段重定向时，canonical 已指向变体，地址栏会稍后才更新。
+      var canonical = scope.querySelector('link[rel="canonical"]');
+      var target = sectionTarget(location.hash || (canonical && new URL(canonical.href).hash));
+      select(Math.max(0,panels.indexOf(target && target.closest('[data-panel]'))),false);
+    });
+  }
   function initBrandSets(root) {
     var node = root && root[0] ? root[0] : root;
     var scope = node && node.ownerDocument ? node.ownerDocument : document;
     updateHomeSeasons(scope);
+    mountSkills(scope);
     mountHomeEvents(scope);
     mountEquipmentNavigation(scope);
     if (document._td2NavboxMotion) document._td2NavboxMotion();
@@ -913,7 +1035,13 @@
   if (typeof ResizeObserver !== "undefined") positionObserver = new ResizeObserver(updateModePosition);
   if (document.defaultView) document.defaultView.addEventListener("resize", updateModePosition);
   if (document.defaultView) document.defaultView.addEventListener('hashchange', function () { mountEquipmentNavigation(document); revealSectionHash(); });
-  if (document.defaultView) document.defaultView.addEventListener('popstate', revealSectionHash);
+  if (document.defaultView) document.defaultView.addEventListener('popstate', function () {
+    if (!location.hash) {
+      var skills = document.querySelector('.td2-skills');
+      if (skills && skills._td2SkillSelect) skills._td2SkillSelect(skills.querySelector('[data-panel]'));
+    }
+    revealSectionHash();
+  });
   document.addEventListener('click', function (event) {
     if (event.button !== 0 || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
     var element = event.target.nodeType === 1 ? event.target : event.target.parentElement;
@@ -926,6 +1054,7 @@
     }
     var link = element.closest('a[href]');
     if (!link || link.download || (link.target && link.target !== '_self') || link.origin !== location.origin || link.pathname !== location.pathname || link.search !== location.search) return;
+    if (link.closest('.td2-skill-tabs')) return;
     var target = sectionTarget(link.hash);
     var changed = revealSectionTarget(target);
     if (changed) scrollSectionTarget(target);

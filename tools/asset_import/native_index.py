@@ -85,7 +85,21 @@ def _build(root, output, index):
     require([{k: v for k, v in s.items() if k not in ('parsed', 'parser_rule')} for s in old_defs['files']] == old_refs['files'],
             'NATIVE_INDEX_SCOPE_CONFLICT')
     require(len({s['file'] for s in old_defs['files']}) == len(old_defs['files']), 'DUPLICATE_NATIVE_DEFINITION_FILE')
-    requested = {'raw_files/' + source_name(s) for s in old_defs['files'] + old_defs.get('schema_evidence', [])}
+    scope = list(old_defs['files'])
+    skill_catalog = 'data/skills/records.json'
+    if (root/skill_catalog).is_file():
+        skills = json_document(read(skill_catalog))['families']
+        selected = set()
+        for family in skills.values():
+            selected.update(family[key] for key in ('source','platform_source','script_source'))
+            for variant in family['variants']:
+                selected.update((variant['source'],variant['boo_source'],*variant['tiers']['sources']))
+            selected.update(s['source'] for s in family['skins'])
+            selected.update(m['source'] for slot in family['sockets'] for m in slot['mods'])
+        known = {source_name(s) for s in scope}
+        scope.extend(dict(resource_name=p,file='resources/game/current/raw_files/'+p,sha256=None,parser_rule=RULES[-1])
+                     for p in sorted(selected-known))
+    requested = {'raw_files/' + source_name(s) for s in scope + old_defs.get('schema_evidence', [])}
     requested.update('raw_files/' + s['locale']['namespace'] for s in registered['sources'] if s.get('format') == 'menus_csv')
     manifest, unselected_examples = {}, []
     manifest_count = manifest_bytes = unselected_count = 0
@@ -141,7 +155,7 @@ def _build(root, output, index):
                            else 'INPUT_UNREADABLE' if isinstance(error, OSError) else 'INVALID_NATIVE_INPUT'))
 
     definitions, references = [], []
-    for i, previous in enumerate(old_defs['files']):
+    for i, previous in enumerate(scope):
         try:
             rule = previous.get('parser_rule', old_defs['parser_rule'])
             require(rule in RULES, 'UNSUPPORTED_NATIVE_DEFINITION_RULE')
@@ -237,7 +251,7 @@ def _build(root, output, index):
             issue(error, file)
     report = dict(schema_version=1, status='BLOCKED' if issues else 'REVIEW_CANDIDATE',
                   registration_sha256=sha256(registered_blob), candidate_sha256=sha256(json_bytes(candidate)) if not issues else None,
-                  source_manifest_sha256=manifest_sha, selected_definition_files=len(old_defs['files']),
+                  source_manifest_sha256=manifest_sha, selected_definition_files=len(scope),
                   parsed_definition_files=len(definitions), changes=changed, issues=issues,
                   unselected_current_raw_file_count=unselected_count, unselected_current_raw_files=unselected_examples,
                   unselected_examples_truncated=unselected_count > len(unselected_examples),

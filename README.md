@@ -25,7 +25,7 @@
 ## <img src="docs/readme-assets/icons/modules.png" width="20" height="20" align="absmiddle" alt=""> 核心构成
 
 - **站点首页与动态日程**：维护首页栏目导航框架、赛季进度环与倒计时、当日活动轮播，以及站点统计组件。
-- **结构化资料与词条内容**：维护装备、武器（含基础数值、精准度散布、后坐力轨迹与射程衰减模型）、材料、制作与战利品指南，以及机制与规则词条。
+- **结构化资料与词条内容**：维护装备、武器（含基础数值、精准度散布、后坐力轨迹与射程衰减模型）、技能、材料、制作与战利品指南，以及机制与规则词条。
 - **Lua Reader 与 HUD 样式**：独立运行于灰机 Wiki 的展示层，沿用游戏深色 HUD 视觉基线，提供统一品质资料卡、PvE / PvP 模式切换、分类导航箱与公共页面操作。
 - **浏览器端 JS Editor**：面向管理员的站内表单编辑器，按稳定身份加载资料，编辑天赋脚注、其他资料、补充正文与编辑摘要；局部写回时保留未改动原文，并在保存前校验最新修订冲突。
 - **离线预览与发布工具链**：发布工具采用 MANUAL 模式。`build` 生成本地审核包，`prepare` 复核包内容。Wiki 写入经授权后由维护者在浏览器中完成。配合原生差异导入、本地 Lua 预览、依赖校验和双仓同步，可在离线环境核对修改。
@@ -43,7 +43,7 @@
 | 目录 | 职责与文档入口 |
 | --- | --- |
 | `data/` | 装备与武器记录、制作关系、原生基准与武器图表<br>[装备维护](docs/equipment-maintenance.md) |
-| `wiki/` | 首页、各类词条、重定向、模板、Lua 与站点样式<br>[首页维护](docs/homepage.md) · [组件关系](docs/td2-reader-component-architecture.md) |
+| `wiki/` | 首页、各类词条、重定向、模板、Lua 与站点样式<br>[首页维护](docs/homepage.md) · [技能维护](docs/skills-maintenance.md) · [组件关系](docs/td2-reader-component-architecture.md) |
 | `ui/` | Reader 样式脚本、JS Editor 源码与构建锁文件<br>[组件关系](docs/td2-reader-component-architecture.md) · [Editor 构建](ui/editor/production/README.md) |
 | `publishing/` | 稳定 ID、Wiki 标题、本地路径与发布基准<br>[发布契约](docs/publishing-contract.md) · [图片命名](docs/IMAGE-NAMING-STANDARD.md) |
 | `tools/` | 原生导入、生成器、本地预览、发布准备与双仓同步<br>[资源查询](tools/asset_import/README.md) · [部署流程](docs/deployment.md) |

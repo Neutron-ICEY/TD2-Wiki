@@ -34,10 +34,10 @@ def render_definition_lists(markup):
     return re.sub(r'^(?:[;:][^\n]*(?:\n|$))+',block,markup,flags=re.M)
 
 
-def render(raw, directory, page_urls=None, *, today=None):
+def render(raw, directory, page_urls=None, *, today=None, sources=None):
     images=directory/'images'
     names={p.name for p in images.glob('*') if p.is_file()}
-    result=WikiSubset(ROOT,existing_files={'File:'+name for name in names},today=today).expand(raw,{})
+    result=WikiSubset(ROOT,existing_files={'File:'+name for name in names},today=today,sources=sources).expand(raw,{})
 
     @lru_cache(maxsize=None)
     def thumbnail(name, size):

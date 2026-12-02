@@ -10,9 +10,11 @@ function equipment(root){
   root=workspace(root);
   const recordFile=fs.statSync(path.join(root,'data/equipment/records.json'));
   const registryFile=fs.statSync(path.join(root,'publishing/registry.json'));
-  const stamp=root+':'+recordFile.mtimeMs+':'+recordFile.size+':'+registryFile.mtimeMs+':'+registryFile.size;
+  const skillFile=fs.statSync(path.join(root,'data/skills/records.json'),{throwIfNoEntry:false})
+    ||fs.statSync(path.join(root,'wiki/modules/TD2技能映射.lua'),{throwIfNoEntry:false});
+  const stamp=[root,recordFile.mtimeMs,recordFile.size,registryFile.mtimeMs,registryFile.size,skillFile?.mtimeMs,skillFile?.size].join(':');
   if(cached?.stamp===stamp)return cached.data;
-  const data={catalog:require(path.join(root,'tools/equipment/projection.cjs')).editor(require(path.join(root,'tools/equipment/database.cjs')).load(root))};
+  const data={catalog:require(path.join(root,'tools/equipment/catalog.cjs')).data(root).options.equipmentCatalog};
   cached={stamp,data};return data;
 }
 module.exports={workspace,equipment};

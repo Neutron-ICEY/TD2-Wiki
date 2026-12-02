@@ -10,6 +10,7 @@
 | 页面效果 | `page-effects.js`；`TD2资料记录.lua` | 统一效果传输合同、关联与 Reader 展示 |
 | 装备领域 | `mapped-domain.js`、`page-fields.js`、`mapped-ui.js` | 共用身份、人工字段与表单 |
 | Reader | `TD2资料映射.lua`、`TD2品牌投影.lua`、`TD2装备组投影.lua`、`TD2奇特装备.lua`、`TD2武器.lua` | 组合共享模板与各系列结构，独立于 Editor 运行 |
+| 技能 Reader | `TD2技能.lua`、`TD2技能映射.lua`、`技能信息`、`TD2技能导航` | 原生身份绑定变体、分阶与美术，复用控制色、边框、数值行、模式切换及共用或分模式脚注。[技能维护](skills-maintenance.md) |
 | 公共展示 | `TD2装备槽行`、`TD2主属性列表`、`TD2天赋资料`、`品牌图纸列表`、`TD2材料行`、`TD2图标` | 属性、天赋、图纸、材料与图标格式 |
 | 站点编辑 | `site-session.js`、`mediawiki-adapter.js`、`site-entry.js` | 最新修订读取、预览、冲突保护、保存与重开 |
 | 共享目录加载 | `tools/equipment/catalog.cjs`、`TD2编辑数据值.lua`、`TD2编辑数据.lua` | 独立发布共享资料，Editor 打开时加载 |

@@ -163,9 +163,9 @@ class HomepageIndexTests(unittest.TestCase):
         rows = {row["id"]: row for row in registry(ROOT)}
         navigation = wiki.template("TD2首页导航", {})
         labels = [n.text for n in nodes(navigation, "td2-navbox-name")]
-        self.assertEqual(labels, ["[[装备索引|装备]]", "[[武器索引|武器]]", "天赋", "技能", "获取与制作",
+        self.assertEqual(labels, ["[[装备索引|装备]]", "[[武器索引|武器]]", "天赋", "[[技能索引|技能]]", "获取与制作",
                                   "专精", "玩法与活动", "世界资料", "实用工具", "感谢名单"])
-        self.assertEqual(len(nodes(navigation, "td2-navbox-card")), 2)
+        self.assertEqual(len(nodes(navigation, "td2-navbox-card")), 3)
         self.assertEqual(len(nodes(navigation, "td2-home-spare")), 3)
         self.assertFalse(nodes(navigation, "td2-navbox"))
         for tile in nodes(navigation, "td2-home-tile"):

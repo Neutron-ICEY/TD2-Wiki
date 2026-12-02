@@ -13,6 +13,9 @@ IMPORT_INPUTS = {
     'test_text_extract': 'tests/fixtures/resource-corpus.zip',
 }
 PRIVATE_TESTS = {
+    'private skill-native catalog data/skills/records.json': (
+        'test_skills.SkillPagesTests',
+    ),
     'tests/fixtures/resource-corpus.zip': (
         'test_asset_library.ExistingCorpusTests',
         'test_reader_bonus_identity.ReaderBonusIdentityTests.test_native_identity_and_locale_evidence_do_not_merge_threat_variants',
@@ -109,6 +112,7 @@ def run(root, output, python, node, dependency_check, run_step):
         ('python-tests', python + ['-m', 'tools.public_checks', str(inventory)]),
     ]
     not_applicable = [
+        dict(name='skill-generation', reason='Requires the maintained skill-native catalog; Reader projection and Editor fields are checked separately'),
         dict(name='identity', reason='Full registry validation reads registered Wiki image files'),
         dict(name='publish-build', reason='The complete content bundle requires registered binaries and publication history'),
         dict(name='publish-prepare', reason='Requires the complete content bundle'),

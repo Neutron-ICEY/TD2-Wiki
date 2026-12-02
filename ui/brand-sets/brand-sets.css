@@ -3,6 +3,7 @@
 .td2-brand {
   --td2-icon-size: 24px;
   --td2-content-divider: 1px solid #404040;
+  --td2-first-chapter-gap: 1.25rem;
   display: flow-root; min-width: 0; line-height: 1.6; overflow-wrap: anywhere;
 }
 /* The shared information card keeps its frame and quality treatment; only
@@ -142,6 +143,9 @@
 .td2-navbox-heading button[aria-expanded="false"]::after { transform: rotate(135deg); }
 :is(#wiki-body, .td2-navbox) .td2-navbox-panel[data-section="all"] > .td2-navbox-heading { margin: 0; padding: 0; border: 0; color: inherit; font-family: inherit; font-size: 30px; font-weight: 500; line-height: 1.1; }
 .td2-navbox-heading > .mw-headline { display: block; font: inherit; scroll-margin-top: 4rem; }
+.td2-navbox .td2-navbox-linked-heading { display:flex; align-items:center; gap:.5rem; }
+.td2-navbox .td2-navbox-linked-heading > a { color:inherit; font:inherit; }
+.td2-navbox .td2-navbox-linked-heading > button { flex:1; width:auto; justify-content:flex-end; min-height:2.4rem; }
 .td2-navbox-panel[data-section="all"] > .td2-navbox-body > .td2-navbox-panel { margin-block-start: 12px; }
 .td2-navbox-panel[data-section="all"] > .td2-navbox-body > .td2-navbox-panel > .td2-navbox-heading { border-block-start: 1px solid rgba(184, 184, 184, .35); }
 .td2-navbox-body[hidden] { display: none; }
@@ -159,7 +163,7 @@
 .td2-navbox-name { min-width: 0; line-height: 1.3; font-size: .9rem; overflow-wrap: anywhere; }
 .td2-navbox-panel[data-section="named"] .td2-navbox-card:not(.td2-navbox-current) .td2-navbox-name { color: var(--td2-text-named); }
 .td2-navbox-panel[data-section="exotics"] .td2-navbox-card:not(.td2-navbox-current) .td2-navbox-name { color: var(--td2-quality-exotic-accent); }
-.td2-navbox .td2-navbox-name a, .td2-navbox .td2-navbox-name a:visited { color: inherit; text-decoration: none; }
+:is(.td2-navbox, .td2-skill-tab) .td2-navbox-name a, :is(.td2-navbox, .td2-skill-tab) .td2-navbox-name a:visited { color: inherit; text-decoration: none; }
 .td2-navbox .td2-navbox-name .selflink { font-weight: normal; }
 .td2-navbox-name a::after { content: ""; position: absolute; inset: 0; border-radius: 0; }
 .td2-navbox-card:hover, .td2-navbox-card:focus-within { border-color: #b8b8b8; background: var(--td2-control-hover); }
@@ -169,9 +173,9 @@
 .td2-navbox button:focus-visible, .td2-navbox-name a:focus-visible::after { outline: 2px solid var(--td2-navbox-selected); outline-offset: 2px; }
 .td2-navbox-card > .td2-frame-corners { display: contents; }
 .td2-navbox .td2-navbox-icon, .td2-navbox .td2-navbox-name { z-index: 1; }
-.td2-navbox .td2-navbox-slot-watermark { position: absolute; right: 6px; top: 9px; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; opacity: .16; pointer-events: none; z-index: 0; }
-.td2-navbox .td2-navbox-slot-watermark img { display: block; width: auto; height: auto; max-width: 40px; max-height: 40px; object-fit: contain; }
-.td2-navbox .td2-navbox-current .td2-navbox-slot-watermark img { filter: brightness(0); }
+.td2-navbox-card > .td2-navbox-slot-watermark { position: absolute; right: 6px; top: 9px; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; opacity: .16; pointer-events: none; z-index: 0; }
+.td2-navbox-slot-watermark img { display: block; width: auto; height: auto; max-width: 40px; max-height: 40px; object-fit: contain; }
+.td2-navbox-current .td2-navbox-slot-watermark img { filter: brightness(0); }
 .td2-weapon-navbox .td2-navbox-slot-watermark.td2-navbox-talent { opacity: .85; }
 .td2-weapon-navbox .td2-navbox-card:has(> .td2-navbox-talent) { padding-inline-end: 48px; }
 .mw-parser-output:has(.td2-brand) .td2-navbox-card:has(> .td2-navbox-slot-watermark) { grid-template-columns:var(--td2-nav-art-width, 40px) minmax(0, 1fr) 32px; column-gap:6px; padding-inline-end:6px; }
@@ -185,7 +189,7 @@
   .mw-parser-output:has(.td2-brand) .td2-navbox-card { padding-block:0; }
 }
 
-.td2-navbox .td2-navbox-name a:focus-visible { outline: none; }
+:is(.td2-navbox, .td2-skill-tab) .td2-navbox-name a:focus-visible { outline: none; }
 @media (prefers-reduced-motion: reduce) { .td2-navbox-card, .td2-navbox-heading button::after { transition: none; } }
 
 .td2-equipment { overflow-wrap: anywhere; min-width: 0; }
@@ -687,8 +691,14 @@ html:has(body.ns-0.action-view, .td2-brand, [data-td2-js-editor]) body::before {
 #wiki-body .td2-brand .td2-brand-bonus-header { display: contents; }
 #wiki-body .td2-brand .td2-brand-bonus-header > .td2-brand-infobox-frame { grid-column: 2; grid-row: 1; align-self: start; margin-block: 0; }
 #wiki-body .td2-brand .td2-brand-bonus-header > h2,
-#wiki-body .td2-brand .td2-brand-bonus-header > .mw-heading2 { grid-column: 1 / -1; grid-row: 2; margin-block-start: 1.25rem; }
+#wiki-body .td2-brand .td2-brand-bonus-header > .mw-heading2 { grid-column: 1 / -1; grid-row: 2; margin-block-start: var(--td2-first-chapter-gap); }
 #wiki-body .td2-brand .td2-brand-bonuses { grid-column: 1 / -1; grid-row: 3; }
+/* 首章也可能在身份卡外，隔着简介或旧锚点。仅在此处替换灰机标题的 50px 顶距。 */
+#wiki-body .td2-brand > :is(.td2-skill-english, .td2-brand-top:not(:has(h2))) ~ :nth-child(1 of h2, .mw-heading2) {
+  margin-block-start: var(--td2-first-chapter-gap);
+  padding-block-start: 0;
+  & > h2 { margin-block-start: 0; padding-block-start: 0; }
+}
 @media (max-width: 640px) {
   #wiki-body .td2-brand .td2-brand-top { grid-template-columns: minmax(0, 1fr); }
   #wiki-body .td2-brand .td2-brand-bonus-header > .td2-brand-infobox-frame { grid-column: 1; grid-row: 2; margin-block-start: .75rem; }
@@ -703,6 +713,28 @@ html:has(body.ns-0.action-view, .td2-brand, [data-td2-js-editor]) body::before {
 #wiki-body #td2-threat-content > h2::after { content:""; position:absolute; bottom:-1.5px; width:2px; height:2px; background:#b8b8b8; pointer-events:none; }
 #wiki-body #td2-threat-content > h2::before { left:-1px; }
 #wiki-body #td2-threat-content > h2::after { right:-1px; }
+
+/* Threat article: tables, formulas, and modular modifier entries. */
+.td2-threat [id^="threat-"], .td2-threat-entry { scroll-margin-top:4.5rem; }
+.td2-threat-table-wrap { overflow-x:auto; margin:1.35em 0; }
+.td2-threat .td2-threat-data { width:100%; border-collapse:collapse; background:transparent; color:inherit; line-height:1.65; }
+.td2-threat .td2-threat-data tr:has(> th) { border-bottom:1px solid #484848; background:transparent; }
+.td2-threat .td2-threat-data th { padding:.6em .85em; font-size:.875em; font-weight:500; color:#b4b4b4; text-align:left; vertical-align:bottom; white-space:nowrap; }
+.td2-threat .td2-threat-data td { padding:.6875em .75em; text-align:left; vertical-align:top; }
+.td2-threat .td2-threat-data .td2-threat-num { text-align:right; font-weight:600; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.td2-threat .td2-threat-data th.td2-threat-num { font-weight:500; }
+.td2-threat .td2-threat-data .td2-threat-nowrap { white-space:nowrap; }
+.td2-threat .td2-threat-data tbody:has(> tr > th) > tr:not(:has(> th)):nth-child(even),
+.td2-threat .td2-threat-data tbody:not(:has(> tr > th)) > tr:nth-child(odd) { background:#1d1d1d; }
+.td2-threat .td2-threat-data:has([rowspan]) tbody > tr:not(:has(> th)) { background:transparent; border-bottom:1px solid #2e2e2e; }
+.td2-threat-data-sub { display:block; font-size:.875em; color:#aaa; margin-top:.125em; }
+.td2-threat-data a, .td2-threat-entry-title a, .td2-threat-entry-body a, .td2-threat-link a { text-decoration:underline; text-underline-offset:.15em; }
+.td2-threat .td2-threat-formula { margin:1em 0; padding:.5em .85em; border-left:3px solid #ff6912; font-family:Cambria,"Times New Roman",serif; font-size:1.12em; line-height:1.9; }
+.td2-threat-entry { margin:1.35em 0 1.75em; }
+.td2-threat-entry-head { padding:0 0 .35em; border-bottom:1px solid #404040; }
+.td2-threat-entry-title { font-size:1.06em; font-weight:600; color:#f5f5f5; }
+.td2-threat-entry-title a { color:inherit; }
+.td2-threat-entry-body { padding:.75em 0 0; }
 
 /* Threat article: interactive vision comparison. */
 
@@ -789,3 +821,122 @@ html:has(body.ns-0.action-view, .td2-brand, [data-td2-js-editor]) body::before {
 .td2-chart-panels .recoil-line { stroke-width:2; }
 .td2-chart-panels .recoil-dots circle { r:1px; }
 .td2-chart-panels .representative circle { r:1.5px; }
+
+/* Skill family pages share the Reader's frames, control palette, talent and stat components. */
+.td2-skills { container:td2-skill-page / inline-size; min-width:0; max-width:100%; }
+.td2-skill-nav .td2-navbox-card:not(.td2-navbox-current) > .td2-navbox-slot-watermark,
+.td2-skills .td2-skill-tab:not(.td2-navbox-current) > .td2-navbox-slot-watermark { opacity:.36; }
+.td2-skills .td2-frame > .td2-frame-corners { display:contents; }
+.td2-skills .td2-skill-english { color:#bcbcbc; }
+.td2-skills .td2-skill-workbench { display:grid; grid-template-columns:220px minmax(0,1fr); gap:clamp(16px,2.4vw,32px); align-items:start; margin-block-start:.8rem; }
+.td2-skills .td2-skill-rail, .td2-skills .td2-skill-rail-variant { display:grid; gap:14px; min-width:0; }
+.td2-skills .td2-skill-rail-variant { grid-template-columns:minmax(0,1fr); }
+.td2-skills .td2-skill-rail-variant[hidden] { display:none; }
+@media (min-width:961px) and (min-height:750px) {
+  .td2-skills .td2-skill-rail { position:sticky; top:1rem; }
+}
+.td2-skills .td2-skill-family { display:flex; flex-direction:column; height:304px; }
+.td2-skills .td2-skill-card-head { display:flex; align-items:center; justify-content:space-between; gap:.5rem; padding:.45rem .8rem; border-block-end:1px solid var(--td2-control-border); color:#ccc; line-height:1.35; }
+.td2-skills .td2-skill-family > .td2-skill-card-head { justify-content:center; font-size:1.16rem; color:#f5f5f5; }
+.td2-skills .td2-skill-banner { min-height:0; flex:1; overflow:hidden; display:grid; grid-template: minmax(0,1fr) / minmax(0,1fr); place-items:center; }
+.td2-skills .td2-skill-banner img { width:100%; max-width:none; height:100%; object-fit:cover; object-position:50% 42%; }
+.td2-skills .td2-skill-banner > span { display:contents; }
+.td2-skills .td2-skill-card-body { padding:.65rem .8rem; }
+.td2-brand.td2-skills .td2-expertise-card { padding-inline-start:0; }
+.td2-skills .td2-skill-card-head .td2-icon { --td2-icon-size:20px; }
+.td2-skills .td2-skill-card-body strong { color:#f7c869; }
+.td2-skills .td2-skill-action { display:flex; justify-content:space-between; align-items:baseline; gap:.55rem; line-height:1.45; }
+.td2-skills .td2-skill-action + .td2-skill-action { margin-block-start:.3rem; }
+.td2-skills .td2-skill-action > :last-child { color:var(--td2-text-emphasis); text-align:end; }
+.td2-skills summary { cursor:pointer; }
+.td2-skills .td2-skill-main { min-width:0; container:td2-skill-main / inline-size; }
+.td2-skills .td2-skill-tabs { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,9.2rem),1fr)); gap:8px; }
+.td2-skills .td2-skill-tabs:has(> :nth-child(4)) { grid-template-columns:repeat(2,minmax(0,1fr)); }
+@container td2-skill-main (min-width:28rem) {
+  .td2-skills .td2-skill-tabs:has(> :is(:nth-child(5),:nth-child(6)):last-child) { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
+@container td2-skill-main (min-width:38rem) {
+  .td2-skills .td2-skill-tabs:has(> :is(:nth-child(4),:nth-child(7)):last-child) { grid-template-columns:repeat(4,minmax(0,1fr)); }
+}
+@container td2-skill-main (min-width:48rem) {
+  .td2-skills .td2-skill-tabs:has(> :nth-child(5):last-child) { grid-template-columns:repeat(5,minmax(0,1fr)); }
+}
+@container td2-skill-main (min-width:58rem) {
+  .td2-skills .td2-skill-tabs:has(> :nth-child(6):last-child) { grid-template-columns:repeat(6,minmax(0,1fr)); }
+}
+@container td2-skill-main (min-width:68rem) {
+  .td2-skills .td2-skill-tabs:has(> :nth-child(7):last-child) { grid-template-columns:repeat(7,minmax(0,1fr)); }
+}
+.td2-skills .td2-skill-tab { --td2-nav-art-width:34px; height:auto; min-height:62px; gap:.55rem; padding:.45rem .6rem; cursor:pointer; }
+.td2-skills .td2-skill-tab .td2-navbox-icon, .td2-skills .td2-skill-tab .td2-navbox-icon img { width:var(--td2-nav-art-width); height:var(--td2-nav-art-width); }
+.td2-skills .td2-skill-tab .td2-navbox-name { font-size:1rem; line-height:1.25; }
+.td2-skills .td2-skill-tab .td2-navbox-name a { font-weight:600; }
+.td2-skills .td2-skill-tab small { display:block; margin-top:.14rem; color:#bcbcbc; font-size:.76rem; }
+.td2-skills .td2-skill-tab.td2-navbox-current small { color:#29211b; }
+.td2-skills .td2-skill-tab .td2-navbox-name a:focus-visible::after { outline-color:var(--td2-control-hover-ink); }
+.td2-skills .td2-skill-tiers tr:focus-visible { outline:2px solid var(--td2-control-hover-ink); outline-offset:-2px; }
+.td2-skills .td2-skill-overview { margin:.8rem 0; }
+.td2-skills .td2-skill-tier-talent .td2-talent-title { color:var(--td2-quality-heading-text); font-weight:600; }
+.td2-skills .td2-skill-tier-talent.td2-skill-boost .td2-talent-title { color:var(--td2-text-emphasis); }
+.td2-skills .td2-skill-status { font-size:.84rem; color:#bcbcbc; }
+.td2-skills .td2-skill-mode { padding:0; }
+.td2-skills .td2-weapon-stats { padding:.25rem .5rem .5rem; gap:.65rem 1rem; }
+.td2-skills .td2-weapon-stat dd { font-size:1.38rem; overflow-wrap:anywhere; }
+.td2-skills .td2-skill-scroll { min-width:0; max-width:100%; overflow-x:auto; }
+.td2-skills .td2-skill-tiers { border-collapse:collapse; width:100%; margin:.25rem 0; font-size:.9rem; font-variant-numeric:tabular-nums; }
+.td2-skills .td2-skill-tiers :is(th,td) { padding:.42rem .72rem; text-align:right; border:0; border-block-end:1px solid rgba(180,180,180,.23); }
+.td2-skills .td2-skill-tiers th { font-weight:500; }
+.td2-skills .td2-skill-tiers th[scope=col] { background:rgba(127,127,127,.12); }
+.td2-skills .td2-skill-tiers th:first-child { width:1%; text-align:start; white-space:nowrap; }
+.td2-skills .td2-skill-tiers td { white-space:nowrap; }
+.td2-skills .td2-skill-tiers tbody tr:nth-child(odd) { background:rgba(127,127,127,.06); }
+.td2-skills .td2-skill-tiers tr[role=radio] { cursor:pointer; }
+.td2-skills .td2-skill-tiers tr[role=radio]:hover { background:var(--td2-control-hover); }
+.td2-skills .td2-skill-tiers tr[aria-checked=true] { box-shadow:inset 3px 0 var(--td2-text-emphasis); background:rgba(255,105,18,.15); }
+.td2-skills .td2-skill-tier-row { display:inline-flex; gap:.5rem; align-items:center; }
+.td2-skills .td2-skill-meter { display:inline-grid; vertical-align:middle; margin-inline-start:.6rem; grid-auto-flow:column; grid-auto-columns:1fr; gap:1px; width:6.875rem; aspect-ratio:var(--td2-tier-aspect); }
+.td2-skills .td2-skill-meter i { background:var(--td2-tier-empty); }
+.td2-skills .td2-skill-meter .filled { background:var(--td2-tier-filled); }
+.td2-skills .td2-skill-meter.is-overcharged .filled { background:var(--td2-text-emphasis); }
+.td2-skills tr[data-tier="7"] .td2-skill-tier-label { color:var(--td2-text-emphasis); }
+.td2-skills .td2-skill-indicator { display:none; }
+.td2-skills.td2-skill-ready .td2-skill-indicator { display:inline-block; border:1px solid #909090; width:8px; height:8px; }
+.td2-skills [aria-checked=true] .td2-skill-indicator { background:var(--td2-text-emphasis); border-color:var(--td2-text-emphasis); }
+.td2-skills .td2-skill-boost { color:var(--td2-text-emphasis); }
+.td2-skills.td2-skill-ready .td2-skill-fallback-name { display:none; }
+.td2-skills .td2-skill-muted { opacity:.55; }
+.td2-skills .td2-skill-mod-variants { display:inline-flex; gap:.18rem; vertical-align:middle; flex-wrap:wrap; }
+.td2-skills .td2-skill-mod-name { display:inline-flex; align-items:center; gap:.35rem; max-width:100%; vertical-align:middle; }
+.td2-skills :is(.td2-skill-mod-variants,.td2-skill-mod-name) .td2-icon { --td2-icon-size:22px; margin:0; }
+.td2-skills .td2-skill-mod-context { color:#bcbcbc; font-size:.88rem; margin:.45rem 0; }
+.td2-skills .td2-skill-mod-effects { display:block; color:#ccc; }
+.td2-skills .td2-weapon-skins { grid-template-columns:repeat(auto-fill,minmax(min(100%,10rem),1fr)); }
+.td2-skills .td2-weapon-skin-art { position:relative; aspect-ratio:1; isolation:isolate; }
+.td2-skills .td2-weapon-skin-art::before { content:""; position:absolute; inset:0; z-index:-1; border-radius:50%; background:var(--td2-control-border); }
+.td2-skills .td2-weapon-skin-art img { display:block; width:95%; height:auto; margin-inline:auto; border-radius:50%; mask-image:radial-gradient(circle closest-side, #000 97%, transparent 100%); }
+.td2-skills .td2-weapon-skin-name { flex:1; margin-top:0; font-size:1rem; border-block-start:1px solid var(--td2-control-border); }
+@container td2-skill-page (max-width:57rem) {
+  .td2-skills .td2-skill-workbench { grid-template-columns:minmax(0,1fr); gap:1rem; }
+  .td2-skills .td2-skill-rail { position:static; grid-template-columns:minmax(110px,160px) minmax(0,1fr); }
+  .td2-skills .td2-skill-rail-variant { grid-column:-2 / -1; }
+  .td2-skills .td2-skill-family { height:auto; min-height:210px; }
+  .td2-skills .td2-skill-banner { contain:size; }
+}
+@container td2-skill-page (max-width:36rem) {
+  .td2-skills .td2-skill-rail { grid-template-columns:minmax(90px,32%) minmax(0,1fr); gap:10px; }
+  .td2-skills .td2-skill-meter { width:5.5rem; }
+  .td2-skills .td2-skill-tiers :is(th,td) { padding:.35rem .45rem; }
+}
+@container td2-skill-page (max-width:27rem) {
+  .td2-skills .td2-skill-rail { grid-template-columns:minmax(0,1fr); }
+  .td2-skills .td2-skill-family { height:clamp(210px,70cqi,304px); }
+}
+@media print {
+  .td2-skills .td2-skill-workbench { display:block; }
+  .td2-skills .td2-skill-rail { position:static; }
+  .td2-skills .td2-skill-tabs { display:none; }
+  .td2-skills.td2-skill-ready .td2-skill-fallback-name,
+  .td2-skills .td2-skill-mode[hidden], .td2-skills .td2-skill-variant[hidden],
+  .td2-skills .td2-skill-rail-variant[hidden] { display:block !important; content-visibility:visible; }
+  .td2-skills .td2-skill-muted { opacity:1; }
+}

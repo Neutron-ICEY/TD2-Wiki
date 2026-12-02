@@ -14,6 +14,7 @@ from .knowledge import COLORS, raster
 from .icons import ROW_KEYS, STATE_KEYS, OPTIONAL_STATE_KEYS
 
 SLOT_VISUAL_KEYS = {slot: slot for slot in EQUIPMENT_SLOTS}
+BASE_RULES = 'data/brand-sets/equipment-base-rules.json'
 
 COUNT_FIELDS = {"major_core_slots": "主属性槽数", "minor_attribute_slots": "次属性槽数", "talent_slot_count": "天赋位数", "mod_slot_count": "插件槽数"}
 EXCEPTION_FLAGS = {"minor_attribute_slots": "次属性槽例外", "talent_slot_count": "天赋位例外", "mod_slot_count": "插件槽例外"}
@@ -183,6 +184,10 @@ def validate_ui(data):
     return data
 
 
+def load_base_rules(root):
+    return validate_base(read_json(root / BASE_RULES))
+
+
 def load_equipment(root):
     import hashlib
     from tools.publish.bundle import is_within
@@ -200,7 +205,7 @@ def load_equipment(root):
                 path = root / asset['source']
                 require(is_within(path, root / 'assets') and path.is_file() and not path.is_symlink(), 'LOCAL_ICON_MISSING_OR_UNSAFE')
                 require(hashlib.sha256(path.read_bytes()).hexdigest() == asset['sha256'], 'LOCAL_ICON_BYTES_CHANGED')
-    return (validate_base(read_json(root / "data/brand-sets/equipment-base-rules.json")), ui)
+    return (load_base_rules(root), ui)
 
 
 IMAGE_CATEGORIES = {'Brand','GearSet','Talent','Attribute','Weapon','Gear','Skill','Material','UI','Status'}

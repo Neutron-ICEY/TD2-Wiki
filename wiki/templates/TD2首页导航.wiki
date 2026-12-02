@@ -2,7 +2,7 @@
 {{TD2首页入口|名称=装备|图标=TD2-Gear-Chest-Icon.png|目标=装备索引}}
 {{TD2首页入口|名称=武器|图标=TD2-UI-MainWeapon-Icon.png|目标=武器索引}}
 {{TD2首页入口|名称=天赋|图标=TD2-UI-TalentSlot-Icon.png}}
-{{TD2首页入口|名称=技能|图标=TD2-UI-ModUtility-Icon.png}}
+{{TD2首页入口|名称=技能|图标=TD2-UI-ModUtility-Icon.png|目标=技能索引}}
 {{TD2首页入口|名称=获取与制作|图标=TD2-UI-Craft-Icon.png}}
 {{TD2首页入口|名称=专精|图标=TD2-UI-Research-Icon.png}}
 {{TD2首页入口|名称=玩法与活动|图标=TD2-UI-MissionMain-Icon.png}}

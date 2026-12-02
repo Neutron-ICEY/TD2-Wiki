@@ -46,4 +46,5 @@ tests/fixtures/equipment-native/rogue/** -text -whitespace
 /data/asset-import/batches.json td2-manual
 /data/asset-import/ui-project-copies.json td2-manual
 /docs/equipment-maintenance.md td2-manual
+/docs/skills-maintenance.md td2-manual
 /docs/readme-assets/** td2-manual
