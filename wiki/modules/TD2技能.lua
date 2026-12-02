@@ -104,7 +104,6 @@ local function tierTable(frame, args, v, data, mode, meterStyle, tierNote)
 end
 local function workbench(frame,args,f,corners)
     local out = {'<div class="td2-skill-workbench">',rail(frame,f,corners),'<div class="td2-skill-main">',
-        '<div class="td2-skill-workbench-heading">',title('技能属性'),'</div>',
         '<div class="td2-skill-tabs td2-control-palette" aria-label="技能变体">'}
     for _,v in ipairs(f.variants) do
         local spec = v.spec_icon and '<span class="td2-navbox-slot-watermark">' .. picture(v.spec_icon,nil,v.spec) .. '</span>' or ''
@@ -180,7 +179,7 @@ function p.render(frame)
     if not f then error('技能族资料身份未配置') end
     local corners = frame:expandTemplate{title='TD2边框角节点',args={}}
     local out = {'<div class="td2-brand td2-skills td2-control-palette" data-brand="' .. esc(f.page) .. '"><div class="td2-skill-english" lang="en">' ..
-        esc(f.english) .. '</div>', workbench(frame,args,f,corners), attachments(frame,args,f)}
+        esc(f.english) .. '</div>', title('技能属性'), workbench(frame,args,f,corners), attachments(frame,args,f)}
     if f.skins[1] then
         out[#out+1] = title('技能皮肤') .. '<ul class="td2-weapon-skins">'
         for _,s in ipairs(f.skins) do

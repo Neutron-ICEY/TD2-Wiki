@@ -842,11 +842,7 @@ html:has(body.ns-0.action-view, .td2-brand, [data-td2-js-editor]) body::before {
 .td2-skills .td2-skill-action + .td2-skill-action { margin-block-start:.3rem; }
 .td2-skills .td2-skill-action > :last-child { color:var(--td2-text-emphasis); text-align:end; }
 .td2-skills summary { cursor:pointer; }
-.td2-skills .td2-skill-main { position:relative; min-width:0; container:td2-skill-main / inline-size; }
-/* Keep the native TOC destination level with the tabs when the rail stacks above them. */
-.td2-skills .td2-skill-workbench-heading { position:absolute; inset-block-start:0; width:1px; height:1px; clip-path:inset(50%); overflow:hidden; white-space:nowrap; }
-#wiki-body .td2-skill-workbench-heading h2 { margin:0; padding:0; border:0; font-size:1px; line-height:1; }
-.td2-skills .td2-skill-workbench-heading [id] { scroll-margin-block-start:6rem; }
+.td2-skills .td2-skill-main { min-width:0; container:td2-skill-main / inline-size; }
 .td2-skills .td2-skill-tabs { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,9.2rem),1fr)); gap:8px; }
 .td2-skills .td2-skill-tabs:has(> :nth-child(4)) { grid-template-columns:repeat(2,minmax(0,1fr)); }
 @container td2-skill-main (min-width:28rem) {

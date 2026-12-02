@@ -340,15 +340,27 @@ async function main() {
       },{family,attrs:records.attributes,pools:records.attachments.pools,meter:records.tier_meter,expertiseLimit,assetNames,notes,expectedMods});
       const lastTab=page.getByRole('tab').last();
       await lastTab.click();
+      const heading=page.getByRole('heading',{level:2,name:/^技能属性/});
+      const workbench=page.locator('.td2-skill-workbench');
+      const headingBox=await heading.boundingBox(), benchBox=await workbench.boundingBox();
+      const englishBox=await page.locator('.td2-skill-english').boundingBox();
+      assert(headingBox && benchBox && englishBox && englishBox.y+englishBox.height<=headingBox.y &&
+        headingBox.y+headingBox.height<=benchBox.y && Math.abs(headingBox.x-benchBox.x)<1 &&
+        Math.abs(headingBox.width-benchBox.width)<1,'visible full-width chapter between English name and workbench');
+      const toggle=heading.getByRole('button',{name:'收起技能属性'});
+      assert.equal(await toggle.getAttribute('aria-controls'),await workbench.getAttribute('id'));
+      await toggle.click();
+      assert.equal(await workbench.isVisible(),false,'collapses the entire workbench');
+      assert(await page.getByRole('heading',{level:2,name:/^改造模块/}).isVisible(),'next chapter stays visible');
       const contents=page.locator('#toc a');
       await contents.last().click();
-      assert(await page.locator('.td2-skill-tabs').evaluate(el=>el.getBoundingClientRect().bottom<0),'scrolled below tabs');
+      assert(await heading.evaluate(el=>el.getBoundingClientRect().bottom<0),'scrolled below the chapter');
       await contents.first().click();
       await page.waitForFunction(()=>decodeURIComponent(location.hash)==='#技能属性' &&
-        document.querySelector('.td2-skill-tabs').getBoundingClientRect().top>=-1 &&
-        document.querySelector('.td2-skill-tabs').getBoundingClientRect().top<innerHeight/2);
+        document.getElementById('技能属性').getBoundingClientRect().top>=-1 &&
+        document.getElementById('技能属性').getBoundingClientRect().top<innerHeight/2);
+      assert(await workbench.isVisible(),'the first TOC item reopens the chapter');
       assert.equal(await lastTab.getAttribute('aria-selected'),'true','TOC preserves selected variant');
-      assert(await page.locator('.td2-skill-tabs').evaluate(el=>Math.abs(el.getBoundingClientRect().top-el.parentElement.getBoundingClientRect().top)<1),'no added heading row');
       results.families++; results.variants+=family.variants.length;
       results.tierSelections+=checks.states; results.statReadings+=checks.readings; results.tierCells+=checks.tierCells; results.unresolved+=checks.missing;
       results.models+=checks.models; results.treeRewards+=checks.rewards; results.skins+=checks.skins;
