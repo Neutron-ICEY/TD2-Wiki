@@ -9,10 +9,3 @@
 | Unicode, Inc.，Unicode Character Database | `tools/title-casefold.json` 记录 Unicode 大小写折叠与普通小写转换不同的映射，用于校验 Wiki 标题。 | 原始映射标注 © 2022 Unicode, Inc.。保留 Unicode 数据许可和声明。[Unicode 15.0 CaseFolding](https://www.unicode.org/Public/15.0.0/ucd/CaseFolding.txt) · [Unicode 许可全文](LICENSES/Unicode-3.0.txt) |
 | Babel 贡献者与 Facebook，`@babel/helpers` | Editor 的 Runtime 与 Entry 内嵌构建时加入的辅助代码，产物附带完整 MIT 许可与 regenerator 署名。 | [Node 锁文件](ui/editor/tooling/package-lock.json) · [Babel Helpers 许可](https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE) |
 | Babel 构建工具、Lua 测试运行时 Lupa、Pillow | 开发和测试依赖。 | [Node 锁文件](ui/editor/tooling/package-lock.json) · [Lua 测试依赖](tests/requirements-lua.txt) · [Python 测试依赖](tests/requirements.txt) |
-
-## 已公开版本的来源署名
-
-- `div2hub/game-data` 贡献者。旧版以该项目的品牌表和属性分类建立映射，曾筛选条目并关联中文名称和稳定 ID。其汇编采用 CC BY 4.0。[固定版本及许可](https://github.com/div2hub/game-data/tree/60b7f02839eeb1c24099bf010c1e92219cf6ad2b#license)
-- Division2BuildTool 作者。旧版装备映射使用过武器词条参考值，旧版部分图档使用过应用提取图片。[作者说明](https://github.com/Division2BuildTool/division2buildtool.github.io)
-
-当前维护版的对应数据与图标依据游戏原生资源独立重建。两张旧自制图的原字节留作内部证据。

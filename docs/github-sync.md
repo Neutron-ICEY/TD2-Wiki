@@ -37,6 +37,6 @@ git config --local td2sync.full ../../Workspace/WEB-TD2-Wiki
 
 资源批次的历史根目录只在完整工程配置。共享来源字段使用仓库相对路径或固定版本的上游链接；本机解包路径、Steam 安装路径和剪贴板路径留在完整工程。
 
-同步工具沿协作仓原有允许列表和 `td2-manual` 规则处理共享源。Registry 登记的 Wiki 图片二进制、原始解包库、第三方应用提取及内部对照资料留在完整工程。已确认的第三方旧图按摘要隔离，已受管的内部路径列为 `distribution-hold`。协作仓原有 README 配图与图表验证夹具按原范围维护。[分发登记](publishing-contract.md#分发登记)
+同步工具沿协作仓原有允许列表和 `td2-manual` 规则处理共享源。Registry 登记的 Wiki 图片二进制、原始解包库、第三方应用提取及内部对照资料留在完整工程。隔离按分发登记的摘要和内部路径执行。协作仓原有 README 配图与图表验证夹具按原范围维护。[分发登记](publishing-contract.md#分发登记)
 
 Wiki 页面和前端资源的生成、登记、灰机发布及回退仍由原工具负责。[装备维护](equipment-maintenance.md) · [部署](deployment.md)

@@ -737,6 +737,29 @@
       "change_reason": "首页使用游戏界面的原生图标。"
     },
     {
+      "id": "ui-home-skills",
+      "kind": "assets",
+      "source": "assets/TD2-UI-Skills-Icon.png",
+      "title": "File:TD2-UI-Skills-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "UI",
+        "subtype": "",
+        "english_label": "Skills",
+        "evidence": [
+          "resources/game/current/raw_files/hunter/ui/spritesheets/ui_loot_spritesheet.spritesheet.decompiled — skills",
+          "resources/game/current/images/hunter/baked/ui/spritesheets/ui_loot_spritesheet.png#skills — crop (896, 128, 1024, 256); white RGB, source grayscale as alpha"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "40d45b3b3d2c088ac493d11127da33651d70e5b694a9c194f02f0133ac3f5661",
+      "change_reason": "首页技能入口使用原生技能分类图标。"
+    },
+    {
       "id": "ui-loadout-11",
       "kind": "assets",
       "source": "assets/TD2-UI-Loadout11-Icon.png",
@@ -34492,29 +34515,6 @@
         "status": "ready"
       },
       "content_sha256": "3f2365b7ac05b74c13ff1bc22d713d5b6f6475526b5fd3a39f30788df68850a3"
-    },
-    {
-      "id": "ui-home-skills",
-      "kind": "assets",
-      "source": "assets/TD2-UI-Skills-Icon.png",
-      "title": "File:TD2-UI-Skills-Icon.png",
-      "namespace": 6,
-      "related_entity": null,
-      "ownership": "manual",
-      "asset_relationships": [],
-      "naming": {
-        "scheme": "td2-en-v1",
-        "category": "UI",
-        "subtype": "",
-        "english_label": "Skills",
-        "evidence": [
-          "resources/game/current/raw_files/hunter/ui/spritesheets/ui_loot_spritesheet.spritesheet.decompiled — skills",
-          "resources/game/current/images/hunter/baked/ui/spritesheets/ui_loot_spritesheet.png#skills — crop (896, 128, 1024, 256); white RGB, source grayscale as alpha"
-        ],
-        "status": "ready"
-      },
-      "content_sha256": "40d45b3b3d2c088ac493d11127da33651d70e5b694a9c194f02f0133ac3f5661",
-      "change_reason": "首页技能入口使用原生技能分类图标。"
     }
   ]
 }
