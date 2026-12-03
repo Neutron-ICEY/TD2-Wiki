@@ -45,7 +45,7 @@
 
 ## 分发登记
 
-`publishing/distribution-holds.json` 记录已确认须隔离的社区第三方原字节及其历史稳定 ID。匹配依据为该历史文件的 SHA-256，改名后仍能识别。同一 File 地址可登记独立来源的新版本。`local_only_paths` 记录完整维护仓专用的内部路径。
+`publishing/distribution-holds.json` 按原文件的 SHA-256 和稳定 ID 登记隔离对象，改名后仍能识别。退役图可以只留摘要、来源、原文件名与替换关系。同一 File 地址可登记独立来源的新版本。`local_only_paths` 记录完整维护仓专用的内部路径。
 
 灰机按原有 Registry 构建资产及文本。实际匹配隔离摘要的文件及其已登记消费者列为 `distribution_holds`。`prepare` 核对隔离登记及包中实际摘要。Reader 与 Editor 的内容组装使用同一资产判定，Entry 绑定以实际 Runtime 回读为准。GitHub 同步另依协作仓的既有公开规则。[双仓同步](github-sync.md)
 

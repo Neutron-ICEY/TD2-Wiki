@@ -132,6 +132,18 @@ class LibraryTests(unittest.TestCase):
         self.assertEqual(item['uses'][0]['current_filename'],'New.png')
         self.assertTrue(library.verify([item])[0]['verification']['passed'])
 
+        self.write('publishing/registry.json', {'entries': [dict(id='wiki-stable', kind='assets',
+            source='assets/New.png', title='File:New.png', content_sha256=sha256(self.b))]})
+        self.put('assets/New.png', self.b)
+        library = self.load()
+        self.assertFalse(library.issues)
+        self.assertEqual([], library.search('wiki-stable', 'id'))
+        self.assertFalse(any(r['batch_id'] == 'published' for r in library.active_records))
+        self.assertFalse(any(r['batch_id'] == 'published' for g in library.duplicates() for r in g['members']))
+        archived, = library.search('wiki-stable', 'id', batch_ids=['published'])
+        self.assertEqual('previous_file_version', archived['uses'][0]['status'])
+        self.assertIsNone(archived['path'])
+
     def test_publication_without_label_preserves_use_and_evidence(self):
         rows = [dict(registry_id='fixture-labelled', wiki_filename='labelled.png',
                      source_sha256=sha256(self.a), approved_label='已登记名称'),

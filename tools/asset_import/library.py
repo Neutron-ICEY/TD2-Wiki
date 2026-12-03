@@ -1,4 +1,4 @@
-"""Read-only lookup over explicitly registered historical resource records.
+"""Read-only lookup over registered resources and explicitly selected historical batches.
 
 No extraction, discovery walk, persistent cache, identity promotion or write path.
 Byte/pixel groups retain every observation and never choose a preferred asset.
@@ -271,13 +271,17 @@ class Library:
                 and ('asset_id' not in selector or item['asset_id'] == selector['asset_id'])
                 and ('sprite_name' not in selector or (item['sprite'] or {}).get('name') == selector['sprite_name']))
 
+    @property
+    def active_records(self):
+        return (item for item in self.records if not item.get('historical_observation'))
+
     def search(self, query='', field='any', batch_ids=()):
         ids = {b['id'] for b in self.index['batches']}
         if set(batch_ids) - ids:
             raise ValueError('UNKNOWN_BATCH_ID')
         needle = query.casefold().replace('\\', '/')
         result = []
-        for item in self.records:
+        for item in (self.records if batch_ids else self.active_records):
             if batch_ids and item['batch_id'] not in batch_ids:
                 continue
             sprite = item['sprite'] or {}
@@ -306,7 +310,7 @@ class Library:
                          key=g['digest'], entities=g['confirmed_application_entities'],
                          members=[by_id[m] for m in g['members']], evidence=config['file']) for g in selected]
         groups = defaultdict(list)
-        for item in self.records:
+        for item in self.active_records:
             if item['record_type'] == 'sprite':
                 continue  # Sprite observations share one atlas file; they are not copies.
             if kind == 'source':
@@ -356,7 +360,7 @@ def main(argv=None):
     search.add_argument('--batch', action='append', default=[])
     duplicates = commands.add_parser('duplicates')
     duplicates.add_argument('--kind', choices=('bytes', 'pixels', 'source', 'shared'), default='bytes')
-    targets = commands.add_parser('targets')
+    targets = commands.add_parser('targets', help='Read targets from an explicit review index')
     targets.add_argument('target', nargs='?')
     for command in (search, duplicates):
         command.add_argument('--limit', type=int, default=20)
@@ -371,6 +375,8 @@ def main(argv=None):
         else:
             library = Library(args.root, args.index)
             if args.command == 'targets':
+                if 'targets' not in library.index:
+                    raise ValueError('UI_TARGETS_REQUIRE_REVIEW_INDEX')
                 output = library.document(library.index['targets'])
                 output = dict(output, targets=[t for t in output['targets'] if not args.target or t['id'] == args.target])
                 if args.target and not output['targets']:
