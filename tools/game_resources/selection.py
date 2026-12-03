@@ -216,10 +216,7 @@ def dependencies(root, selection, *, required_output=None):
 
     images = RegisteredImages(root)
     require(not images.issues, 'IMAGE_DEPENDENCY_REGISTRATION_UNAVAILABLE: ' + json.dumps(images.issues))
-    for record in images.records:
-        if (selection['profile'] == 'daily' and record.get('historical_observation')
-                and not (record['uses'] or record['wiki_asset_id'] or record['target_matches'])):
-            continue
+    for record in images.active_records:
         visit(record, image_evidence=True)
         # Only selected observations, never entire historical batch arrays.
         for evidence in record['evidence']:

@@ -49,6 +49,8 @@ Reader 按实际途径逐行显示。普通、定向和开放世界活动奖励�
 
 原始资源更新见 [game-resources.md](game-resources.md)。`tools.equipment.native` 读取当前导出的定义、本地化文本、参数和模式覆盖，按 `data/equipment/native-map.json` 的已确认映射生成投影。
 
+导入时分别核对原生字段、显示值和实测口径。社区数值、公式和名称映射留在研究对照中。无法确认的新字段保持未知，已有独立证据的维护值按导入规则保留。[来源使用规则](../AGENTS.md)
+
 从仓库根目录运行，`$py` 按 [README](../README.md) 或 [AGENTS](../AGENTS.md#python-与验证) 指向项目 Python 3.12+ 解释器（单独执行 `import.cjs --write` 且未激活 `.venv` 时，先设置 `$env:TD2_PYTHON = $py`）：
 
 ```powershell

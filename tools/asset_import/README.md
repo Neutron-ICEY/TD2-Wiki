@@ -12,10 +12,9 @@
 & $py -B -m tools.asset_import.library batches
 & $py -B -m tools.asset_import.library search ui_inventory_spritesheet --field path --verify
 & $py -B -m tools.asset_import.library duplicates --kind bytes --limit 20
-& $py -B -m tools.asset_import.library targets backpack-gear
 ```
 
-检索默认只读元数据，使用 `--verify` 核对命中文件。支持路径、SHA、资源 ID、名称、类别、批次和 Sprite 检索。`duplicates` 可按 bytes、pixels、source、shared 查看已有证据分组。图标相同的装备仍按各自身份登记。完整维护环境使用 `ui-targets.json` 查询历史界面候选的来源和可用性。
+检索默认只读活跃观察的元数据，使用 `--verify` 核对命中文件。支持路径、SHA、资源 ID、名称、类别、批次和 Sprite 检索。`duplicates` 可按 bytes、pixels、source、shared 查看已有证据分组。图标相同的装备仍按各自身份登记。需要查阅仍在索引中登记的旧版本时，显式使用 `search --batch <批次>`。旧应用图片批次和 UI 候选只保留在完整维护环境的历史证据中。
 
 ## 既有文本资源查询
 
@@ -33,6 +32,8 @@
 `text_evidence.py` 解析已登记定义，`native_index.py` 在原始库更新后重建显式审核候选。它需要现有 `text-sources.json` 登记索引及已初始化的资源 `manifest.jsonl` / `source.json`，按现有登记范围重建，不自动发现或映射新增定义。候选保留来源 SHA、覆盖范围、引用关系和未纳入资源统计，不自动替换 `data/asset-import/text-sources.json`。完整命令和接入方法见 [资源更新流程](../../docs/game-resources.md#更新后审查-wiki-输入)。父文件变化时，旧派生片段返回 `DERIVED_INPUT_REQUIRES_REVIEW`，不能沿用旧偏移去解释新字节。
 
 Hunter 定向导出使用 [现有 GUI 桥接](../../docs/hunter-cli.md)；本目录 `hunter.py` 只处理离线来源和映射门禁，不启动 Hunter。图片冻结名称及正式素材维护按 [图片命名规范](../../docs/IMAGE-NAMING-STANDARD.md)。
+
+正式图档优先用游戏原生素材独立提取、生成或组合。第三方图像和识别结果用于内部对照。确需直接使用第三方素材时，按[来源使用规则](../../AGENTS.md)确认具体用途与许可。
 
 完整维护环境可用 `tools.asset_import.native_icons` 读取原生装备、天赋定义和图集，沿已登记的 UID 与 `myIconSprite` 生成 Wiki 图档。`review dist/icon-review` 生成图片及原始输入摘要，`install dist/icon-review` 复算并替换对应本地资产及来源记录，`check` 核对已安装字节。确认改动后才执行 install。文件名和稳定 ID 沿用 Registry。标准版本审查会在 `native-icons/` 生成图档候选，缺失或变化的原生绑定单列在审查结果中。
 
