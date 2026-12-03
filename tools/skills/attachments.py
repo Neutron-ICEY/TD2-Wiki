@@ -2,7 +2,8 @@
 import re
 from tools.asset_import.text_evidence import metadata_literal_value
 from tools.equipment import native_tree as tree
-from tools.equipment.weapon_damage import SETTINGS, f32, generation_curve_value, level_power
+from tools.equipment.weapon_damage import SETTINGS, f32, generation_curve_value, level_power_bounds
+from tools.equipment.native_attributes import roll_value
 from .native import TAGS, block, identity, image_path, refs, scalar, sprite, tags
 
 
@@ -100,7 +101,7 @@ def mod_configs(source):
     definitions, = [n for n in tree.walk(source.read(SETTINGS)) if n['header']=='myPowerDefinitions']
     level = 40
     return configs, dict(config_source=path,pool_source=pools_path,curve_source=curves_path,level=level,
-                         power_source=SETTINGS, power_range=[level_power(definitions,level),level_power(definitions,level+1)-1],
+                         power_source=SETTINGS, power_range=list(level_power_bounds(definitions, level)),
                          curves=curves,quality_modifiers=modifiers,pools=pools)
 
 
@@ -125,12 +126,11 @@ def roll_range(row, slot, quality, settings):
     low, high = endpoint('myRangeMin',low_power), endpoint('myRangeMax',high_power)
     multiplier = f32(resolve('myQualityModifiers','quality_modifiers',{}).get(quality,1))
     preset = slot['preset_percentage']
-    def value(t):
-        return f32(f32(low + f32(f32(high-low)*t))*multiplier)
+    bounds = (low, high, multiplier)
     if preset is not None and float(preset)>=0:
-        result = value(f32(f32(preset)*f32(.01)))
+        result = roll_value(bounds, f32(f32(preset)*f32(.01)))
         return result,result
-    return value(0),value(1)
+    return roll_value(bounds, 0), roll_value(bounds, 1)
 
 
 def roll_values(slots, quality, settings):

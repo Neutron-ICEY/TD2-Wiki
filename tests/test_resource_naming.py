@@ -16,6 +16,9 @@ class ResourceNamingTests(unittest.TestCase):
 
     def test_compiled_runtime_and_entry_share_the_formal_export_and_version(self):
         resources = candidate() / 'resources'
+        license_text = (EDITOR / 'tooling/node_modules/@babel/helpers/LICENSE').read_text(encoding='utf8').strip()
+        for name in ('TD2EditorRuntime.js', 'TD2EditorEntry.js'):
+            self.assertTrue((resources / name).read_text(encoding='utf8').startswith('/*! @babel/helpers\n' + license_text))
         source = """
 const fs=require('fs'),vm=require('vm'),assert=require('assert/strict');
 const dir=process.argv[1],manifest=JSON.parse(fs.readFileSync(dir+'/manifest.json','utf8'));
@@ -33,10 +36,13 @@ assert.equal(reader.mw.td2EditorEntryPolicy.forms[0].runtime.exportName,'td2Edit
         output = candidate()
         plan = json.loads((output / 'resource-plan.json').read_text(encoding='utf8'))
         config = json.loads((ROOT / 'publishing/reader-editor-production.json').read_text(encoding='utf8'))
-        self.assertEqual(len(plan), len(config['content_ids']) + 4 + len(config['resource_naming']['gadgets']) * 2)
+        resources = [r for r in plan if not r['source'].startswith('wiki/')]
+        self.assertEqual(len(resources), 4 + len(config['resource_naming']['gadgets']) * 2)
+        self.assertEqual(len(plan)-len(resources), len(config['content_ids']))
         sources={row['source'] for row in plan}
         for name in ('TD2效果映射','TD2装备属性数据','TD2奇特装备'):
             self.assertIn('wiki/modules/'+name+'.lua',sources)
+        self.assertIn('wiki/modules/TD2编辑数据值.lua', sources)
         scripts, styles = [], []
         for row in plan:
             data = (output / row['file']).read_bytes()

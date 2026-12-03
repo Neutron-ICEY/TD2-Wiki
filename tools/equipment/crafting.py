@@ -421,5 +421,8 @@ class Crafting:
         from .native_source_rules import project as source_rules
         source_rules(self,known,blueprints,records)
         from .native_attributes import project as attributes
-        attributes(self)
+        mapping = json.loads((self.root / 'data/equipment/native-map.json').read_text('utf8'))
+        attributes(self, db['entities'], mapping)
+        from tools.brand_sets.brands import project_native as brands
+        brands(self)
         return {'catalogs':self.units,'unavailable':self.unavailable,'items':known,'blueprints':blueprints,'deconstruction':deconstruction,'currencies':currencies}

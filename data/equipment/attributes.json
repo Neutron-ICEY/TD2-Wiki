@@ -32,13 +32,38 @@
       "display_max": "8",
       "constant": false,
       "scope": "level_40_Orange_Exotic",
-      "verification": "原生普通池、品质修正与 UI 小数类型；百分比取 31–40 上界并按一位小数显示。整数属性端点尚未确认，保持空值。",
+      "verification": "40 级原生生成池与品质曲线。曲线端点用于审查生成范围。",
       "evidence": [
-        "dist/brand-bulk-20261022-001/manual-export-inbox/raw_files/hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data23.mitemgenerationattributelists:262",
-        "dist/brand-bulk-20261022-001/manual-export-inbox/raw_files/hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data23.mitemgenerationattributelists:268"
+        "hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data24.mitemgenerationattributelists"
       ],
-      "native_range": {
-        "myRangeMax": "= Percent_1_to_5 00000000000000000000000000000000"
+      "native_roll": {
+        "generation": "code1_data24",
+        "power": [
+          3358,
+          3777
+        ],
+        "pool_uids": [
+          "B00501356AD0DA6C000F735EA6D8ACDE",
+          "B00501356AD0DA6C000F735F30EBF279",
+          "B00501356AD0DA6C000F736006D9AAFE"
+        ],
+        "sources": [
+          "hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data24.mitemgenerationattributelists"
+        ],
+        "curve_endpoints": {
+          "Orange": [
+            "1.5",
+            "8"
+          ],
+          "Exotic": [
+            "1.5",
+            "8"
+          ],
+          "GearSet": [
+            "1.5",
+            "8"
+          ]
+        }
       }
     },
     {
@@ -49,13 +74,38 @@
       "display_max": "6",
       "constant": false,
       "scope": "level_40_Orange_Exotic",
-      "verification": "原生普通池、品质修正与 UI 小数类型；百分比取 31–40 上界并按一位小数显示。整数属性端点尚未确认，保持空值。",
+      "verification": "40 级原生生成池与品质曲线。曲线端点用于审查生成范围。",
       "evidence": [
-        "dist/brand-bulk-20261022-001/manual-export-inbox/raw_files/hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data23.mitemgenerationattributelists:262",
-        "dist/brand-bulk-20261022-001/manual-export-inbox/raw_files/hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data23.mitemgenerationattributelists:324"
+        "hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data24.mitemgenerationattributelists"
       ],
-      "native_range": {
-        "myRangeMax": "= Percent_1_to_5 00000000000000000000000000000000"
+      "native_roll": {
+        "generation": "code1_data24",
+        "power": [
+          3358,
+          3777
+        ],
+        "pool_uids": [
+          "B00501356AD0DA6C000F735EA6D8ACDE",
+          "B00501356AD0DA6C000F735F30EBF279",
+          "B00501356AD0DA6C000F736006D9AAFE"
+        ],
+        "sources": [
+          "hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data24.mitemgenerationattributelists"
+        ],
+        "curve_endpoints": {
+          "Orange": [
+            "1.2",
+            "6"
+          ],
+          "Exotic": [
+            "1.2",
+            "6"
+          ],
+          "GearSet": [
+            "1.2",
+            "6"
+          ]
+        }
       }
     },
     {
@@ -66,14 +116,38 @@
       "display_max": "12",
       "constant": false,
       "scope": "level_40_Orange_Exotic",
-      "verification": "原生普通池、品质修正与 UI 小数类型；百分比取 31–40 上界并按一位小数显示。整数属性端点尚未确认，保持空值。",
+      "verification": "40 级原生生成池与品质曲线。曲线端点用于审查生成范围。",
       "evidence": [
-        "dist/brand-bulk-20261022-001/manual-export-inbox/raw_files/hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data23.mitemgenerationattributelists:262",
-        "dist/brand-bulk-20261022-001/manual-export-inbox/raw_files/hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data23.mitemgenerationattributelists:379"
+        "hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data24.mitemgenerationattributelists"
       ],
-      "native_range": {
-        "myRangeMin": "= Percent_1_to_5 00000000000000000000000000000000",
-        "myRangeMax": "= Percent_1_to_10 00000000000000000000000000000000"
+      "native_roll": {
+        "generation": "code1_data24",
+        "power": [
+          3358,
+          3777
+        ],
+        "pool_uids": [
+          "B00501356AD0DA6C000F735EA6D8ACDE",
+          "B00501356AD0DA6C000F735F30EBF279",
+          "B00501356AD0DA6C000F736006D9AAFE"
+        ],
+        "sources": [
+          "hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data24.mitemgenerationattributelists"
+        ],
+        "curve_endpoints": {
+          "Orange": [
+            "6",
+            "12"
+          ],
+          "Exotic": [
+            "6",
+            "12"
+          ],
+          "GearSet": [
+            "6",
+            "12"
+          ]
+        }
       }
     },
     {
@@ -84,13 +158,38 @@
       "display_max": "10",
       "constant": false,
       "scope": "level_40_Orange_Exotic",
-      "verification": "原生普通池、品质修正与 UI 小数类型；百分比取 31–40 上界并按一位小数显示。整数属性端点尚未确认，保持空值。",
+      "verification": "40 级原生生成池与品质曲线。曲线端点用于审查生成范围。",
       "evidence": [
-        "dist/brand-bulk-20261022-001/manual-export-inbox/raw_files/hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data23.mitemgenerationattributelists:262",
-        "dist/brand-bulk-20261022-001/manual-export-inbox/raw_files/hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data23.mitemgenerationattributelists:428"
+        "hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data24.mitemgenerationattributelists"
       ],
-      "native_range": {
-        "myRangeMax": "= Percent_1_To_8 00000000000000000000000000000000"
+      "native_roll": {
+        "generation": "code1_data24",
+        "power": [
+          3358,
+          3777
+        ],
+        "pool_uids": [
+          "B00501356AD0DA6C000F735EA6D8ACDE",
+          "B00501356AD0DA6C000F735F30EBF279",
+          "B00501356AD0DA6C000F736006D9AAFE"
+        ],
+        "sources": [
+          "hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data24.mitemgenerationattributelists"
+        ],
+        "curve_endpoints": {
+          "Orange": [
+            "1.2",
+            "10"
+          ],
+          "Exotic": [
+            "1.2",
+            "10"
+          ],
+          "GearSet": [
+            "1.2",
+            "10"
+          ]
+        }
       }
     },
     {
@@ -101,13 +200,38 @@
       "display_max": "10",
       "constant": false,
       "scope": "level_40_Orange_Exotic",
-      "verification": "原生普通池、品质修正与 UI 小数类型；百分比取 31–40 上界并按一位小数显示。整数属性端点尚未确认，保持空值。",
+      "verification": "40 级原生生成池与品质曲线。曲线端点用于审查生成范围。",
       "evidence": [
-        "dist/brand-bulk-20261022-001/manual-export-inbox/raw_files/hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data23.mitemgenerationattributelists:484",
-        "dist/brand-bulk-20261022-001/manual-export-inbox/raw_files/hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data23.mitemgenerationattributelists:490"
+        "hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data24.mitemgenerationattributelists"
       ],
-      "native_range": {
-        "myRangeMax": "= Percent_1_To_8 00000000000000000000000000000000"
+      "native_roll": {
+        "generation": "code1_data24",
+        "power": [
+          3358,
+          3777
+        ],
+        "pool_uids": [
+          "B00501356AD0DA6C000F735EA6D8ACDE",
+          "B00501356AD0DA6C000F735F30EBF279",
+          "B00501356AD0DA6C000F736006D9AAFE"
+        ],
+        "sources": [
+          "hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data24.mitemgenerationattributelists"
+        ],
+        "curve_endpoints": {
+          "Orange": [
+            "1.2",
+            "10"
+          ],
+          "Exotic": [
+            "1.2",
+            "10"
+          ],
+          "GearSet": [
+            "1.2",
+            "10"
+          ]
+        }
       }
     },
     {
@@ -118,14 +242,38 @@
       "display_max": "20",
       "constant": false,
       "scope": "level_40_Orange_Exotic",
-      "verification": "原生普通池、品质修正与 UI 小数类型；百分比取 31–40 上界并按一位小数显示。整数属性端点尚未确认，保持空值。",
+      "verification": "40 级原生生成池与品质曲线。曲线端点用于审查生成范围。",
       "evidence": [
-        "dist/brand-bulk-20261022-001/manual-export-inbox/raw_files/hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data23.mitemgenerationattributelists:484",
-        "dist/brand-bulk-20261022-001/manual-export-inbox/raw_files/hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data23.mitemgenerationattributelists:545"
+        "hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data24.mitemgenerationattributelists"
       ],
-      "native_range": {
-        "myRangeMin": "= Percent_1_To_8 00000000000000000000000000000000",
-        "myRangeMax": "= Percent_1_To_20 00000000000000000000000000000000"
+      "native_roll": {
+        "generation": "code1_data24",
+        "power": [
+          3358,
+          3777
+        ],
+        "pool_uids": [
+          "B00501356AD0DA6C000F735EA6D8ACDE",
+          "B00501356AD0DA6C000F735F30EBF279",
+          "B00501356AD0DA6C000F736006D9AAFE"
+        ],
+        "sources": [
+          "hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data24.mitemgenerationattributelists"
+        ],
+        "curve_endpoints": {
+          "Orange": [
+            "7.8",
+            "20"
+          ],
+          "Exotic": [
+            "7.8",
+            "20"
+          ],
+          "GearSet": [
+            "7.8",
+            "20"
+          ]
+        }
       }
     },
     {
@@ -136,14 +284,38 @@
       "display_max": "12",
       "constant": false,
       "scope": "level_40_Orange_Exotic",
-      "verification": "原生普通池、品质修正与 UI 小数类型；百分比取 31–40 上界并按一位小数显示。整数属性端点尚未确认，保持空值。",
+      "verification": "40 级原生生成池与品质曲线。曲线端点用于审查生成范围。",
       "evidence": [
-        "dist/brand-bulk-20261022-001/manual-export-inbox/raw_files/hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data23.mitemgenerationattributelists:484",
-        "dist/brand-bulk-20261022-001/manual-export-inbox/raw_files/hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data23.mitemgenerationattributelists:559"
+        "hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data24.mitemgenerationattributelists"
       ],
-      "native_range": {
-        "myRangeMin": "= Percent_1_to_5 00000000000000000000000000000000",
-        "myRangeMax": "= Percent_1_to_10 00000000000000000000000000000000"
+      "native_roll": {
+        "generation": "code1_data24",
+        "power": [
+          3358,
+          3777
+        ],
+        "pool_uids": [
+          "B00501356AD0DA6C000F735EA6D8ACDE",
+          "B00501356AD0DA6C000F735F30EBF279",
+          "B00501356AD0DA6C000F736006D9AAFE"
+        ],
+        "sources": [
+          "hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data24.mitemgenerationattributelists"
+        ],
+        "curve_endpoints": {
+          "Orange": [
+            "6",
+            "12"
+          ],
+          "Exotic": [
+            "6",
+            "12"
+          ],
+          "GearSet": [
+            "6",
+            "12"
+          ]
+        }
       }
     },
     {
@@ -154,14 +326,38 @@
       "display_max": "10",
       "constant": false,
       "scope": "level_40_Orange_Exotic",
-      "verification": "原生普通池、品质修正与 UI 小数类型；百分比取 31–40 上界并按一位小数显示。整数属性端点尚未确认，保持空值。",
+      "verification": "40 级原生生成池与品质曲线。曲线端点用于审查生成范围。",
       "evidence": [
-        "dist/brand-bulk-20261022-001/manual-export-inbox/raw_files/hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data23.mitemgenerationattributelists:484",
-        "dist/brand-bulk-20261022-001/manual-export-inbox/raw_files/hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data23.mitemgenerationattributelists:608"
+        "hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data24.mitemgenerationattributelists"
       ],
-      "native_range": {
-        "myRangeMin": "= Percent_1_to_5 00000000000000000000000000000000",
-        "myRangeMax": "= Percent_1_to_10 00000000000000000000000000000000"
+      "native_roll": {
+        "generation": "code1_data24",
+        "power": [
+          3358,
+          3777
+        ],
+        "pool_uids": [
+          "B00501356AD0DA6C000F735EA6D8ACDE",
+          "B00501356AD0DA6C000F735F30EBF279",
+          "B00501356AD0DA6C000F736006D9AAFE"
+        ],
+        "sources": [
+          "hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data24.mitemgenerationattributelists"
+        ],
+        "curve_endpoints": {
+          "Orange": [
+            "5",
+            "10"
+          ],
+          "Exotic": [
+            "5",
+            "10"
+          ],
+          "GearSet": [
+            "5",
+            "10"
+          ]
+        }
       }
     },
     {
@@ -172,15 +368,38 @@
       "display_max": "4925",
       "constant": false,
       "scope": "level_40_Orange_Exotic",
-      "verification": "2026-11-01 用户40级游戏截图及当前实测确认显示上限；与原生UID、普通/奇特特殊身份、单位和UI取整规则交叉核对。Power区间端点及生成阶段取整算法尚未独立闭合，不影响截图已确认的显示上限。",
+      "verification": "40 级原生生成池与品质曲线。曲线端点用于审查生成范围。",
       "evidence": [
-        "dist/brand-bulk-20261022-001/manual-export-inbox/raw_files/hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data23.mitemgenerationattributelists:623",
-        "dist/brand-bulk-20261022-001/manual-export-inbox/raw_files/hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data23.mitemgenerationattributelists:629",
-        "dist/exotic-attribute-caps-20261101-001/evidence/confirmation.json"
+        "hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data24.mitemgenerationattributelists"
       ],
-      "native_range": {
-        "myRangeMin": "= ArmorRegenMin 00000000000000000000000000000000",
-        "myRangeMax": "= ArmorRegenMax 00000000000000000000000000000000"
+      "native_roll": {
+        "generation": "code1_data24",
+        "power": [
+          3358,
+          3777
+        ],
+        "pool_uids": [
+          "B00501356AD0DA6C000F735EA6D8ACDE",
+          "B00501356AD0DA6C000F735F30EBF279",
+          "B00501356AD0DA6C000F736006D9AAFE"
+        ],
+        "sources": [
+          "hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data24.mitemgenerationattributelists"
+        ],
+        "curve_endpoints": {
+          "Orange": [
+            "1689",
+            "4925"
+          ],
+          "Exotic": [
+            "1689",
+            "4925"
+          ],
+          "GearSet": [
+            "1689",
+            "4925"
+          ]
+        }
       }
     },
     {
@@ -191,14 +410,38 @@
       "display_max": "10",
       "constant": false,
       "scope": "level_40_Orange_Exotic",
-      "verification": "原生普通池、品质修正与 UI 小数类型；百分比取 31–40 上界并按一位小数显示。整数属性端点尚未确认，保持空值。",
+      "verification": "40 级原生生成池与品质曲线。曲线端点用于审查生成范围。",
       "evidence": [
-        "dist/brand-bulk-20261022-001/manual-export-inbox/raw_files/hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data23.mitemgenerationattributelists:623",
-        "dist/brand-bulk-20261022-001/manual-export-inbox/raw_files/hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data23.mitemgenerationattributelists:643"
+        "hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data24.mitemgenerationattributelists"
       ],
-      "native_range": {
-        "myRangeMin": "= Percent_1_to_5 00000000000000000000000000000000",
-        "myRangeMax": "= Percent_1_to_10 00000000000000000000000000000000"
+      "native_roll": {
+        "generation": "code1_data24",
+        "power": [
+          3358,
+          3777
+        ],
+        "pool_uids": [
+          "B00501356AD0DA6C000F735EA6D8ACDE",
+          "B00501356AD0DA6C000F735F30EBF279",
+          "B00501356AD0DA6C000F736006D9AAFE"
+        ],
+        "sources": [
+          "hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data24.mitemgenerationattributelists"
+        ],
+        "curve_endpoints": {
+          "Orange": [
+            "5",
+            "10"
+          ],
+          "Exotic": [
+            "5",
+            "10"
+          ],
+          "GearSet": [
+            "5",
+            "10"
+          ]
+        }
       }
     },
     {
@@ -209,13 +452,39 @@
       "display_max": "18935",
       "constant": false,
       "scope": "level_40_Orange_Exotic",
-      "verification": "2026-11-01 用户40级游戏截图及当前实测确认显示上限；与原生UID、普通/奇特特殊身份、单位和UI取整规则交叉核对。Power区间端点及生成阶段取整算法尚未独立闭合，不影响截图已确认的显示上限。",
+      "verification": "40 级原生生成池与品质曲线。曲线端点用于审查生成范围。",
       "evidence": [
-        "dist/brand-bulk-20261022-001/manual-export-inbox/raw_files/hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data23.mitemgenerationattributelists:623",
-        "dist/brand-bulk-20261022-001/manual-export-inbox/raw_files/hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data23.mitemgenerationattributelists:657",
-        "dist/exotic-attribute-caps-20261101-001/evidence/confirmation.json"
+        "hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data24.mitemgenerationattributelists"
       ],
-      "native_range": {}
+      "native_roll": {
+        "generation": "code1_data24",
+        "power": [
+          3358,
+          3777
+        ],
+        "pool_uids": [
+          "B00501356AD0DA6C000F735EA6D8ACDE",
+          "B00501356AD0DA6C000F735F30EBF279",
+          "B00501356AD0DA6C000F736006D9AAFE"
+        ],
+        "sources": [
+          "hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data24.mitemgenerationattributelists"
+        ],
+        "curve_endpoints": {
+          "Orange": [
+            "8405",
+            "18935"
+          ],
+          "Exotic": [
+            "8405",
+            "18935"
+          ],
+          "GearSet": [
+            "8405",
+            "18935"
+          ]
+        }
+      }
     },
     {
       "id": "ordinary_minor_explosive_resistance",
@@ -225,12 +494,39 @@
       "display_max": "10",
       "constant": false,
       "scope": "level_40_Orange_Exotic",
-      "verification": "原生普通池、品质修正与 UI 小数类型；百分比取 31–40 上界并按一位小数显示。整数属性端点尚未确认，保持空值。",
+      "verification": "40 级原生生成池与品质曲线。曲线端点用于审查生成范围。",
       "evidence": [
-        "dist/brand-bulk-20261022-001/manual-export-inbox/raw_files/hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data23.mitemgenerationattributelists:623",
-        "dist/brand-bulk-20261022-001/manual-export-inbox/raw_files/hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data23.mitemgenerationattributelists:685"
+        "hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data24.mitemgenerationattributelists"
       ],
-      "native_range": {}
+      "native_roll": {
+        "generation": "code1_data24",
+        "power": [
+          3358,
+          3777
+        ],
+        "pool_uids": [
+          "B00501356AD0DA6C000F735EA6D8ACDE",
+          "B00501356AD0DA6C000F735F30EBF279",
+          "B00501356AD0DA6C000F736006D9AAFE"
+        ],
+        "sources": [
+          "hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data24.mitemgenerationattributelists"
+        ],
+        "curve_endpoints": {
+          "Orange": [
+            "1",
+            "10"
+          ],
+          "Exotic": [
+            "1",
+            "10"
+          ],
+          "GearSet": [
+            "1",
+            "10"
+          ]
+        }
+      }
     },
     {
       "id": "core_armor",
@@ -239,16 +535,38 @@
       "kind": "core",
       "constant": false,
       "scope": "level_40_Orange_Exotic",
-      "verification": "身份与数值曲线保留原生证据；40级显示值复用 equipment-base-rules.json 的 major_display_values，名称复用 equipment-ui.json 的 major_names。",
+      "verification": "40 级原生生成池与品质曲线。曲线端点用于审查生成范围。",
       "evidence": [
-        "dist/brand-bulk-20261022-001/manual-export-inbox/raw_files/hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data23.mitemgenerationattributelists:728",
-        "dist/brand-bulk-20261022-001/manual-export-inbox/raw_files/hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data23.mitemgenerationattributelists:734"
+        "hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data24.mitemgenerationattributelists"
       ],
-      "native_range": {
-        "myRangeMin": "= CoreArmorMin 00000000000000000000000000000000",
-        "myRangeMax": "= CoreArmorMax 00000000000000000000000000000000"
-      },
-      "core_type": "blue"
+      "core_type": "blue",
+      "native_roll": {
+        "generation": "code1_data24",
+        "power": [
+          3358,
+          3777
+        ],
+        "pool_uids": [
+          "B00501356AD0DA6C000F736111909306"
+        ],
+        "sources": [
+          "hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data24.mitemgenerationattributelists"
+        ],
+        "curve_endpoints": {
+          "Orange": [
+            "16594",
+            "170000"
+          ],
+          "Exotic": [
+            "16594",
+            "170000"
+          ],
+          "GearSet": [
+            "16594",
+            "170000"
+          ]
+        }
+      }
     },
     {
       "id": "core_skill_tier",
@@ -257,13 +575,38 @@
       "kind": "core",
       "constant": true,
       "scope": "level_40_Orange_Exotic",
-      "verification": "身份与数值曲线保留原生证据；40级显示值复用 equipment-base-rules.json 的 major_display_values，名称复用 equipment-ui.json 的 major_names。",
+      "verification": "40 级原生生成池与品质曲线。曲线端点用于审查生成范围。",
       "evidence": [
-        "dist/brand-bulk-20261022-001/manual-export-inbox/raw_files/hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data23.mitemgenerationattributelists:728",
-        "dist/brand-bulk-20261022-001/manual-export-inbox/raw_files/hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data23.mitemgenerationattributelists:788"
+        "hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data24.mitemgenerationattributelists"
       ],
-      "native_range": {},
-      "core_type": "yellow"
+      "core_type": "yellow",
+      "native_roll": {
+        "generation": "code1_data24",
+        "power": [
+          3358,
+          3777
+        ],
+        "pool_uids": [
+          "B00501356AD0DA6C000F736111909306"
+        ],
+        "sources": [
+          "hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data24.mitemgenerationattributelists"
+        ],
+        "curve_endpoints": {
+          "Orange": [
+            "1",
+            "1"
+          ],
+          "Exotic": [
+            "1",
+            "1"
+          ],
+          "GearSet": [
+            "1",
+            "1"
+          ]
+        }
+      }
     },
     {
       "id": "core_weapon_damage",
@@ -272,15 +615,38 @@
       "kind": "core",
       "constant": false,
       "scope": "level_40_Orange_Exotic",
-      "verification": "身份与数值曲线保留原生证据；40级显示值复用 equipment-base-rules.json 的 major_display_values，名称复用 equipment-ui.json 的 major_names。",
+      "verification": "40 级原生生成池与品质曲线。曲线端点用于审查生成范围。",
       "evidence": [
-        "dist/brand-bulk-20261022-001/manual-export-inbox/raw_files/hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data23.mitemgenerationattributelists:728",
-        "dist/brand-bulk-20261022-001/manual-export-inbox/raw_files/hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data23.mitemgenerationattributelists:814"
+        "hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data24.mitemgenerationattributelists"
       ],
-      "native_range": {
-        "myRangeMax": "= Percent_1_to_10 00000000000000000000000000000000"
-      },
-      "core_type": "red"
+      "core_type": "red",
+      "native_roll": {
+        "generation": "code1_data24",
+        "power": [
+          3358,
+          3777
+        ],
+        "pool_uids": [
+          "B00501356AD0DA6C000F736111909306"
+        ],
+        "sources": [
+          "hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data24.mitemgenerationattributelists"
+        ],
+        "curve_endpoints": {
+          "Orange": [
+            "1.5",
+            "15"
+          ],
+          "Exotic": [
+            "1.5",
+            "15"
+          ],
+          "GearSet": [
+            "1.5",
+            "15"
+          ]
+        }
+      }
     },
     {
       "id": "exotic_minor_incoming_repairs",
@@ -290,12 +656,29 @@
       "display_max": "20.0",
       "constant": false,
       "scope": "level_40_Exotic",
-      "verification": "2026-11-01 用户40级游戏截图及当前实测确认显示上限；与原生UID、普通/奇特特殊身份、单位和UI取整规则交叉核对。Power区间端点及生成阶段取整算法尚未独立闭合，不影响截图已确认的显示上限。",
+      "verification": "40 级原生生成池与品质曲线。曲线端点用于审查生成范围。",
       "evidence": [
-        "dist/brand-bulk-20261022-001/manual-export-inbox/raw_files/hunter/game system data/juice/itemgeneration/configs/configs_exotics_code1_data23.mitemgenerationconfigs:844",
-        "dist/brand-bulk-20261022-001/manual-export-inbox/raw_files/rogue/game system data/juice/attribute/dictionary/_bonus_dictionary.mdict:1039",
-        "dist/exotic-attribute-caps-20261101-001/evidence/confirmation.json"
-      ]
+        "hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data24.mitemgenerationattributelists"
+      ],
+      "native_roll": {
+        "generation": "code1_data24",
+        "power": [
+          3358,
+          3777
+        ],
+        "pool_uids": [
+          "B00501356AD0DA6C000F737C7F1902F9"
+        ],
+        "sources": [
+          "hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data24.mitemgenerationattributelists"
+        ],
+        "curve_endpoints": {
+          "Exotic": [
+            "9.7",
+            "20.0"
+          ]
+        }
+      }
     }
   ],
   "pools": [
@@ -309,8 +692,12 @@
         "core_weapon_damage"
       ],
       "evidence": [
-        "dist/brand-bulk-20261022-001/manual-export-inbox/raw_files/hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data23.mitemgenerationattributelists:728"
-      ]
+        "hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data24.mitemgenerationattributelists"
+      ],
+      "native_pool_uids": [
+        "B00501356AD0DA6C000F736111909306"
+      ],
+      "native_generation": "code1_data24"
     },
     {
       "id": "pool_maskoffense_investor",
@@ -322,8 +709,12 @@
         "ordinary_minor_critical_hit_damage"
       ],
       "evidence": [
-        "dist/brand-bulk-20261022-001/manual-export-inbox/raw_files/hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data23.mitemgenerationattributelists:2902"
-      ]
+        "hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data24.mitemgenerationattributelists"
+      ],
+      "native_pool_uids": [
+        "B00501356AD0DA6C000F737E39ED0B4D"
+      ],
+      "native_generation": "code1_data24"
     },
     {
       "id": "pool_maskdefensive_investor",
@@ -335,8 +726,12 @@
         "ordinary_minor_explosive_resistance"
       ],
       "evidence": [
-        "dist/brand-bulk-20261022-001/manual-export-inbox/raw_files/hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data23.mitemgenerationattributelists:3069"
-      ]
+        "hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data24.mitemgenerationattributelists"
+      ],
+      "native_pool_uids": [
+        "B00501356AD0DA6C000F737F535CCC09"
+      ],
+      "native_generation": "code1_data24"
     },
     {
       "id": "pool_maskutility_investor",
@@ -348,8 +743,12 @@
         "ordinary_minor_status_effects"
       ],
       "evidence": [
-        "dist/brand-bulk-20261022-001/manual-export-inbox/raw_files/hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data23.mitemgenerationattributelists:3146"
-      ]
+        "hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data24.mitemgenerationattributelists"
+      ],
+      "native_pool_uids": [
+        "B00501356AD0DA6C000F7380E4E50251"
+      ],
+      "native_generation": "code1_data24"
     },
     {
       "id": "pool_investor_minor",
@@ -367,10 +766,14 @@
         "ordinary_minor_status_effects"
       ],
       "evidence": [
-        "dist/brand-bulk-20261022-001/manual-export-inbox/raw_files/hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data23.mitemgenerationattributelists:2902",
-        "dist/brand-bulk-20261022-001/manual-export-inbox/raw_files/hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data23.mitemgenerationattributelists:3069",
-        "dist/brand-bulk-20261022-001/manual-export-inbox/raw_files/hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data23.mitemgenerationattributelists:3146"
-      ]
+        "hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data24.mitemgenerationattributelists"
+      ],
+      "native_pool_uids": [
+        "B00501356AD0DA6C000F737E39ED0B4D",
+        "B00501356AD0DA6C000F737F535CCC09",
+        "B00501356AD0DA6C000F7380E4E50251"
+      ],
+      "native_generation": "code1_data24"
     },
     {
       "id": "pool_minor",
@@ -391,22 +794,14 @@
         "ordinary_minor_explosive_resistance"
       ],
       "evidence": [
-        "dist/brand-bulk-20261022-001/manual-export-inbox/raw_files/hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data23.mitemgenerationattributelists:262",
-        "dist/brand-bulk-20261022-001/manual-export-inbox/raw_files/hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data23.mitemgenerationattributelists:268",
-        "dist/brand-bulk-20261022-001/manual-export-inbox/raw_files/hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data23.mitemgenerationattributelists:324",
-        "dist/brand-bulk-20261022-001/manual-export-inbox/raw_files/hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data23.mitemgenerationattributelists:379",
-        "dist/brand-bulk-20261022-001/manual-export-inbox/raw_files/hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data23.mitemgenerationattributelists:428",
-        "dist/brand-bulk-20261022-001/manual-export-inbox/raw_files/hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data23.mitemgenerationattributelists:484",
-        "dist/brand-bulk-20261022-001/manual-export-inbox/raw_files/hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data23.mitemgenerationattributelists:490",
-        "dist/brand-bulk-20261022-001/manual-export-inbox/raw_files/hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data23.mitemgenerationattributelists:545",
-        "dist/brand-bulk-20261022-001/manual-export-inbox/raw_files/hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data23.mitemgenerationattributelists:559",
-        "dist/brand-bulk-20261022-001/manual-export-inbox/raw_files/hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data23.mitemgenerationattributelists:608",
-        "dist/brand-bulk-20261022-001/manual-export-inbox/raw_files/hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data23.mitemgenerationattributelists:623",
-        "dist/brand-bulk-20261022-001/manual-export-inbox/raw_files/hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data23.mitemgenerationattributelists:629",
-        "dist/brand-bulk-20261022-001/manual-export-inbox/raw_files/hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data23.mitemgenerationattributelists:643",
-        "dist/brand-bulk-20261022-001/manual-export-inbox/raw_files/hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data23.mitemgenerationattributelists:657",
-        "dist/brand-bulk-20261022-001/manual-export-inbox/raw_files/hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data23.mitemgenerationattributelists:685"
-      ]
+        "hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data24.mitemgenerationattributelists"
+      ],
+      "native_pool_uids": [
+        "B00501356AD0DA6C000F735EA6D8ACDE",
+        "B00501356AD0DA6C000F736006D9AAFE",
+        "B00501356AD0DA6C000F735F30EBF279"
+      ],
+      "native_generation": "code1_data24"
     },
     {
       "id": "pool_minor_offense",
@@ -419,12 +814,12 @@
         "ordinary_minor_headshot_damage"
       ],
       "evidence": [
-        "dist/brand-bulk-20261022-001/manual-export-inbox/raw_files/hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data23.mitemgenerationattributelists:262",
-        "dist/brand-bulk-20261022-001/manual-export-inbox/raw_files/hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data23.mitemgenerationattributelists:268",
-        "dist/brand-bulk-20261022-001/manual-export-inbox/raw_files/hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data23.mitemgenerationattributelists:324",
-        "dist/brand-bulk-20261022-001/manual-export-inbox/raw_files/hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data23.mitemgenerationattributelists:379",
-        "dist/brand-bulk-20261022-001/manual-export-inbox/raw_files/hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data23.mitemgenerationattributelists:428"
-      ]
+        "hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data24.mitemgenerationattributelists"
+      ],
+      "native_pool_uids": [
+        "B00501356AD0DA6C000F735EA6D8ACDE"
+      ],
+      "native_generation": "code1_data24"
     },
     {
       "id": "pool_minor_defense",
@@ -437,12 +832,12 @@
         "ordinary_minor_explosive_resistance"
       ],
       "evidence": [
-        "dist/brand-bulk-20261022-001/manual-export-inbox/raw_files/hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data23.mitemgenerationattributelists:623",
-        "dist/brand-bulk-20261022-001/manual-export-inbox/raw_files/hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data23.mitemgenerationattributelists:629",
-        "dist/brand-bulk-20261022-001/manual-export-inbox/raw_files/hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data23.mitemgenerationattributelists:643",
-        "dist/brand-bulk-20261022-001/manual-export-inbox/raw_files/hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data23.mitemgenerationattributelists:657",
-        "dist/brand-bulk-20261022-001/manual-export-inbox/raw_files/hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data23.mitemgenerationattributelists:685"
-      ]
+        "hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data24.mitemgenerationattributelists"
+      ],
+      "native_pool_uids": [
+        "B00501356AD0DA6C000F736006D9AAFE"
+      ],
+      "native_generation": "code1_data24"
     },
     {
       "id": "pool_minor_utility",
@@ -455,70 +850,12 @@
         "ordinary_minor_status_effects"
       ],
       "evidence": [
-        "dist/brand-bulk-20261022-001/manual-export-inbox/raw_files/hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data23.mitemgenerationattributelists:484",
-        "dist/brand-bulk-20261022-001/manual-export-inbox/raw_files/hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data23.mitemgenerationattributelists:490",
-        "dist/brand-bulk-20261022-001/manual-export-inbox/raw_files/hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data23.mitemgenerationattributelists:545",
-        "dist/brand-bulk-20261022-001/manual-export-inbox/raw_files/hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data23.mitemgenerationattributelists:559",
-        "dist/brand-bulk-20261022-001/manual-export-inbox/raw_files/hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data23.mitemgenerationattributelists:608"
-      ]
-    }
-  ],
-  "native_named_slots": [
-    {
-      "config": "player_gear_kneepads_l_01_named_config",
-      "slots": [
-        {
-          "attribute_uid": "4F5DDEA253EB6DD100001F28FCDEFA52",
-          "rule": "ordinary_minor_critical_hit_chance",
-          "preset_percentage": "100.0",
-          "is_named": false,
-          "is_core": false,
-          "recalibration": "unverified_native_flag_only"
-        },
-        {
-          "attribute_uid": "4F5DDEA253EB6DD100001F292673DC62",
-          "rule": "ordinary_minor_critical_hit_damage",
-          "preset_percentage": "100.0",
-          "is_named": false,
-          "is_core": false,
-          "recalibration": "unverified_native_flag_only"
-        },
-        {
-          "attribute_uid": "43A2C97052209A23000004CDD0FB54EC",
-          "rule": "core_weapon_damage",
-          "preset_percentage": "-1",
-          "is_named": false,
-          "is_core": true,
-          "recalibration": "unverified_native_flag_only"
-        }
+        "hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data24.mitemgenerationattributelists"
       ],
-      "evidence": [
-        "dist/brand-bulk-20261022-001/manual-export-inbox/raw_files/hunter/game system data/juice/itemgeneration/configs/configs_gear_kneepads_code1_data23.mitemgenerationconfigs:5931"
-      ]
-    },
-    {
-      "config": "player_gear_mask_i_named_01_config",
-      "slots": [
-        {
-          "attribute_uid": "43A2C97052209A23000004CDD0FB54EC",
-          "rule": "core_weapon_damage",
-          "preset_percentage": "-1",
-          "is_named": false,
-          "is_core": true,
-          "recalibration": "unverified_native_flag_only"
-        },
-        {
-          "attribute_uid": "10E5BD55558185C100000891ED2BA4F1",
-          "rule": "fixed_minor_punch_drunk_headshot_damage",
-          "preset_percentage": "214.0",
-          "is_named": true,
-          "is_core": false,
-          "recalibration": "unverified_native_flag_only"
-        }
+      "native_pool_uids": [
+        "B00501356AD0DA6C000F735F30EBF279"
       ],
-      "evidence": [
-        "dist/brand-bulk-20261022-001/manual-export-inbox/raw_files/hunter/game system data/juice/itemgeneration/configs/configs_gear_mask_code1_data23.mitemgenerationconfigs:2223"
-      ]
+      "native_generation": "code1_data24"
     }
   ],
   "identities": {
@@ -533,7 +870,11 @@
         "myUnit": "Value",
         "myUINumDecimals": "1",
         "myRoundMode": "NearestTenth"
-      }
+      },
+      "category": "defense",
+      "native_category": "Defensive",
+      "native_locale_guid": "5D4179F15BF55A3700032C68CD0B668E",
+      "native_available": true
     },
     "minor_attribute_hazard_protection": {
       "zh_name": "危害防护",
@@ -546,7 +887,11 @@
         "myUnit": "Value",
         "myUINumDecimals": "1",
         "myRoundMode": "NearestTenth"
-      }
+      },
+      "category": "defense",
+      "native_category": "Defensive",
+      "native_locale_guid": "5D312600585001980000A333B096AC5E",
+      "native_available": true
     },
     "minor_attribute_skill_damage": {
       "zh_name": "技能伤害",
@@ -559,7 +904,11 @@
         "myUnit": "Value",
         "myUINumDecimals": "1",
         "myRoundMode": "NearestTenth"
-      }
+      },
+      "category": "utility",
+      "native_category": "Support",
+      "native_locale_guid": "346395BC5CB862280006116846AD6347",
+      "native_available": true
     },
     "minor_attribute_repair_skills": {
       "zh_name": "修复技能",
@@ -567,13 +916,16 @@
       "unit_type": "percent",
       "native_uid": "F34855CA5BC83C550002F18385E855C9",
       "native_source": "rogue/game system data/juice/attribute/dictionary/player_skill_dictionary.mdict",
-      "display_alias": "技能修复",
       "native_format": {
         "myBonusType": "Percentage",
         "myUnit": "Value",
         "myUINumDecimals": "1",
         "myRoundMode": "NearestTenth"
-      }
+      },
+      "category": "utility",
+      "native_category": "Support",
+      "native_locale_guid": "1C021E955DBC440D000608B0987E3E3E",
+      "native_available": true
     },
     "minor_attribute_skill_haste": {
       "zh_name": "技能加速",
@@ -586,7 +938,11 @@
         "myUnit": "Value",
         "myUINumDecimals": "1",
         "myRoundMode": "NearestTenth"
-      }
+      },
+      "category": "utility",
+      "native_category": "Support",
+      "native_locale_guid": "4F5DDEA253EC9B7600001A1FB0DE33FD",
+      "native_available": true
     },
     "minor_attribute_critical_hit_damage": {
       "zh_name": "暴击伤害",
@@ -599,7 +955,11 @@
         "myUnit": "Value",
         "myUINumDecimals": "1",
         "myRoundMode": "NearestTenth"
-      }
+      },
+      "category": "offense",
+      "native_category": "Offensive",
+      "native_locale_guid": "4F5DDEA253EB62A800001EE577BC4AA5",
+      "native_available": true
     },
     "minor_attribute_critical_hit_chance": {
       "zh_name": "暴击机率",
@@ -607,13 +967,16 @@
       "unit_type": "percent",
       "native_uid": "4F5DDEA253EB6DD100001F28FCDEFA52",
       "native_source": "rogue/game system data/juice/attribute/dictionary/_bonus_dictionary.mdict",
-      "display_alias": "暴击几率",
       "native_format": {
         "myBonusType": "Percentage",
         "myUnit": "Value",
         "myUINumDecimals": "1",
         "myRoundMode": "NearestTenth"
-      }
+      },
+      "category": "offense",
+      "native_category": "Offensive",
+      "native_locale_guid": "4F5DDEA2533EB1280000028F0C08EC34",
+      "native_available": true
     },
     "minor_attribute_weapon_handling": {
       "zh_name": "武器控制力",
@@ -621,13 +984,16 @@
       "unit_type": "percent",
       "native_uid": "3797E3755BAE97C30002BED1E9D83E8B",
       "native_source": "rogue/game system data/juice/attribute/dictionary/_bonus_dictionary.mdict",
-      "display_alias": "武器控制",
       "native_format": {
         "myBonusType": "Percentage",
         "myUnit": "Value",
         "myUINumDecimals": "1",
         "myRoundMode": "NearestHalf"
-      }
+      },
+      "category": "offense",
+      "native_category": "Offensive",
+      "native_locale_guid": "346395BC5C3759A2000350129F36772E",
+      "native_available": true
     },
     "minor_attribute_headshot_damage": {
       "zh_name": "爆头伤害",
@@ -640,7 +1006,11 @@
         "myUnit": "Value",
         "myUINumDecimals": "1",
         "myRoundMode": "NearestTenth"
-      }
+      },
+      "category": "offense",
+      "native_category": "Offensive",
+      "native_locale_guid": "10E5BD55558185B20000089074F3A74B",
+      "native_available": true
     },
     "minor_attribute_explosive_resistance": {
       "zh_name": "爆炸抗性",
@@ -653,7 +1023,11 @@
         "myUnit": "Value",
         "myUINumDecimals": "1",
         "myRoundMode": "NearestTenth"
-      }
+      },
+      "category": "defense",
+      "native_category": "Defensive",
+      "native_locale_guid": "4F5DDEA253E24CDC00000FB51D5DFA6F",
+      "native_available": true
     },
     "minor_attribute_status_effects": {
       "zh_name": "状态效果",
@@ -666,7 +1040,11 @@
         "myUnit": "Value",
         "myUINumDecimals": "1",
         "myRoundMode": "NearestTenth"
-      }
+      },
+      "category": "utility",
+      "native_category": "Support",
+      "native_locale_guid": "1C021E955DBC3A3A000545ECD11D3013",
+      "native_available": true
     },
     "minor_attribute_health": {
       "zh_name": "生命值",
@@ -679,7 +1057,11 @@
         "myUnit": "Value",
         "myUINumDecimals": "0",
         "myRoundMode": "Ceiling"
-      }
+      },
+      "category": "defense",
+      "native_category": "Defensive",
+      "native_locale_guid": "4F5DDEA25294F0D2000007472211974F",
+      "native_available": true
     },
     "minor_attribute_rate_of_fire": {
       "zh_name": "射速",
@@ -692,7 +1074,11 @@
         "myUnit": "Value",
         "myUINumDecimals": "1",
         "myRoundMode": "NearestTenth"
-      }
+      },
+      "category": "utility",
+      "native_category": "Support",
+      "native_locale_guid": "43A2C97052209A20000004CB44FAC990",
+      "native_available": true
     },
     "minor_attribute_health_damage": {
       "zh_name": "生命值伤害",
@@ -705,7 +1091,11 @@
         "myUnit": "Value",
         "myUINumDecimals": "1",
         "myRoundMode": "NearestHalf"
-      }
+      },
+      "category": "offense",
+      "native_category": "Offensive",
+      "native_locale_guid": "5D4179F15B07D10900D9DDBC5D3A5AEF",
+      "native_available": true
     },
     "minor_attribute_scanner_pulse_haste": {
       "zh_name": "扫描脉冲加速",
@@ -718,7 +1108,11 @@
         "myUnit": "Value",
         "myUINumDecimals": "1",
         "myRoundMode": "NearestTenth"
-      }
+      },
+      "category": "utility",
+      "native_category": "Support",
+      "native_locale_guid": "5B17B22F5C446D2B00032225BA551255",
+      "native_available": true
     },
     "minor_attribute_shield_health": {
       "zh_name": "护盾生命值",
@@ -731,7 +1125,11 @@
         "myUnit": "Value",
         "myUINumDecimals": "1",
         "myRoundMode": "NearestTenth"
-      }
+      },
+      "category": "utility",
+      "native_category": "Support",
+      "native_locale_guid": "5B17B22F5BD07B510002F5A8810B73DB",
+      "native_available": true
     },
     "minor_attribute_damage_to_armor": {
       "zh_name": "对装甲的伤害",
@@ -744,7 +1142,11 @@
         "myUnit": "Value",
         "myUINumDecimals": "1",
         "myRoundMode": "Ceiling"
-      }
+      },
+      "category": "offense",
+      "native_category": "Offensive",
+      "native_locale_guid": "5D4179F15BF55AC900032C6DBB66F74A",
+      "native_available": true
     },
     "minor_attribute_optimal_range": {
       "zh_name": "有效射程",
@@ -757,7 +1159,11 @@
         "myUnit": "Value",
         "myUINumDecimals": "1",
         "myRoundMode": "NearestHalf"
-      }
+      },
+      "category": "utility",
+      "native_category": "Support",
+      "native_locale_guid": "4F5DDEA253EB82B3000020D9B5CE1526",
+      "native_available": true
     },
     "minor_attribute_dmg_to_target_out_of_cover": {
       "zh_name": "对离开掩体目标的伤害",
@@ -770,7 +1176,11 @@
         "myUnit": "Value",
         "myUINumDecimals": "0",
         "myRoundMode": "Ceiling"
-      }
+      },
+      "category": "offense",
+      "native_category": "Offensive",
+      "native_locale_guid": "5D31260057343ACC000096DA66338863",
+      "native_available": true
     },
     "minor_attribute_reduced_threat": {
       "zh_name": "降低威胁度",
@@ -783,7 +1193,11 @@
         "myUnit": "Value",
         "myUINumDecimals": "0",
         "myRoundMode": "NearestHalf"
-      }
+      },
+      "category": "utility",
+      "native_category": "Support",
+      "native_locale_guid": "4F5DDEA2543FCB4500000DEE8BC6CE8B",
+      "native_available": true
     },
     "minor_attribute_accuracy": {
       "zh_name": "准确度",
@@ -796,7 +1210,11 @@
         "myUnit": "Value",
         "myUINumDecimals": "1",
         "myRoundMode": "NearestTenth"
-      }
+      },
+      "category": "offense",
+      "native_category": "Offensive",
+      "native_locale_guid": "5D4179F15BF5575900032C5384B03CC1",
+      "native_available": true
     },
     "minor_attribute_ammo_capacity": {
       "zh_name": "弹药容量",
@@ -809,7 +1227,11 @@
         "myUnit": "Value",
         "myUINumDecimals": "1",
         "myRoundMode": "NearestTenth"
-      }
+      },
+      "category": "offense",
+      "native_category": "Offensive",
+      "native_locale_guid": "4F5DDEA25294F2380000075C97135CDB",
+      "native_available": true
     },
     "minor_attribute_skill_health": {
       "zh_name": "技能生命值",
@@ -822,7 +1244,11 @@
         "myUnit": "Value",
         "myUINumDecimals": "1",
         "myRoundMode": "NearestTenth"
-      }
+      },
+      "category": "utility",
+      "native_category": "Support",
+      "native_locale_guid": "346395BC5C375CD40003564A0E5CB653",
+      "native_available": true
     },
     "minor_attribute_melee_damage": {
       "zh_name": "近战伤害",
@@ -835,7 +1261,11 @@
         "myUnit": "Value",
         "myUINumDecimals": "0",
         "myRoundMode": "NearestHalf"
-      }
+      },
+      "category": "offense",
+      "native_category": "Offensive",
+      "native_locale_guid": "5D4179F15C13BC6E00033F98A2ED640A",
+      "native_available": true
     },
     "minor_attribute_pistol_damage": {
       "zh_name": "手枪伤害",
@@ -848,7 +1278,11 @@
         "myUnit": "Value",
         "myUINumDecimals": "1",
         "myRoundMode": "NearestTenth"
-      }
+      },
+      "category": "offense",
+      "native_category": "Offensive",
+      "native_locale_guid": "5D31260057DBA909000093F401B35AAB",
+      "native_available": true
     },
     "minor_attribute_armor_regen": {
       "zh_name": "装甲回复",
@@ -861,7 +1295,11 @@
         "myUnit": "Value",
         "myUINumDecimals": "1",
         "myRoundMode": "NearestTenth"
-      }
+      },
+      "category": "defense",
+      "native_category": "Defensive",
+      "native_locale_guid": "346395BC5DE7AAD40006A23B7DD30F74",
+      "native_available": true
     },
     "minor_attribute_weapon_damage": {
       "zh_name": "武器伤害",
@@ -874,7 +1312,11 @@
         "myUnit": "Value",
         "myUINumDecimals": "1",
         "myRoundMode": "NearestTenth"
-      }
+      },
+      "category": "offense",
+      "native_category": "Offensive",
+      "native_locale_guid": "43A2C97052245E57000004EEF03AB76F",
+      "native_available": true
     },
     "minor_attribute_armor_regen_flat": {
       "zh_name": "装甲回复",
@@ -887,7 +1329,11 @@
         "myUnit": "HPPerSecond",
         "myUINumDecimals": "0",
         "myRoundMode": "Nearest"
-      }
+      },
+      "category": "defense",
+      "native_category": "Defensive",
+      "native_locale_guid": "1C021E955DF8AF5D0013AEFD842AE847",
+      "native_available": true
     },
     "minor_attribute_incoming_repairs": {
       "zh_name": "受到修复",
@@ -900,7 +1346,11 @@
         "myUnit": "Value",
         "myUINumDecimals": "1",
         "myRoundMode": "NearestTenth"
-      }
+      },
+      "category": "defense",
+      "native_category": "Defensive",
+      "native_locale_guid": "4F5DDEA253F8A5C900000E14BE6A8DD0",
+      "native_available": true
     },
     "core_attribute_weapon_damage": {
       "zh_name": "武器伤害",
@@ -913,7 +1363,11 @@
         "myUnit": "Value",
         "myUINumDecimals": "1",
         "myRoundMode": "NearestTenth"
-      }
+      },
+      "category": "offense",
+      "native_category": "Offensive",
+      "native_locale_guid": "43A2C97052245E57000004EEF03AB76F",
+      "native_available": true
     },
     "core_attribute_armor": {
       "zh_name": "装甲",
@@ -926,7 +1380,11 @@
         "myUnit": "Value",
         "myUINumDecimals": "0",
         "myRoundMode": "NearestTenth"
-      }
+      },
+      "category": "defense",
+      "native_category": "Defensive",
+      "native_locale_guid": "5D4179F15CB45041001482F968E2E42E",
+      "native_available": true
     },
     "core_attribute_skill_tier": {
       "zh_name": "技能分阶",
@@ -939,7 +1397,11 @@
         "myUnit": "Value",
         "myUINumDecimals": "1",
         "myRoundMode": "NearestHalf"
-      }
+      },
+      "category": "utility",
+      "native_category": "Support",
+      "native_locale_guid": "1C021E955DF8DBF2001596F648756ECE",
+      "native_available": true
     },
     "minor_attribute_health_percent": {
       "zh_name": "生命值",
@@ -949,204 +1411,49 @@
       "native_source": "rogue/game system data/juice/attribute/dictionary/_bonus_dictionary.mdict",
       "native_format": {
         "myBonusType": "Percentage",
+        "myUnit": "Value",
         "myUINumDecimals": "1",
         "myRoundMode": "NearestTenth"
-      }
+      },
+      "category": "defense",
+      "native_category": "Defensive",
+      "native_locale_guid": "4F5DDEA25294F030000007412BA65F0C",
+      "native_available": true
     }
   },
   "native_profile": {
-    "attribute_list": "hunter/game system data/juice/itemgeneration/attributelists/attributelist_code1_data24.mitemgenerationattributelists",
-    "constant_rules": [
-      {
-        "id": "ordinary_minor_weapon_handling",
-        "attribute_id": "minor_attribute_weapon_handling",
-        "pool_uid": "B00501356AD0DA6C000F735EA6D8ACDE",
-        "quality": "Orange",
-        "after_power": 930,
-        "file": "data/equipment/attributes.json",
-        "path": [
-          "rules",
-          {
-            "key": "id",
-            "value": "ordinary_minor_weapon_handling"
-          },
-          "display_max"
-        ]
-      },
-      {
-        "id": "ordinary_minor_critical_hit_chance",
-        "attribute_id": "minor_attribute_critical_hit_chance",
-        "pool_uid": "B00501356AD0DA6C000F735EA6D8ACDE",
-        "quality": "Orange",
-        "after_power": 930,
-        "file": "data/equipment/attributes.json",
-        "path": [
-          "rules",
-          {
-            "key": "id",
-            "value": "ordinary_minor_critical_hit_chance"
-          },
-          "display_max"
-        ]
-      },
-      {
-        "id": "core_skill_tier",
-        "attribute_id": "core_attribute_skill_tier",
-        "pool_uid": "B00501356AD0DA6C000F736111909306",
-        "quality": "Orange",
-        "file": "data/brand-sets/equipment-base-rules.json",
-        "path": [
-          "major_display_values",
-          "yellow"
-        ]
-      },
-      {
-        "id": "fixed_minor_visionario_optimal_range",
-        "attribute_id": "minor_attribute_optimal_range",
-        "pool_uid": "B00501356AD0DA6C000F737C7F1902F9",
-        "quality": "Orange",
-        "items": [
-          {
-            "uid": "B0050135668CEF6A00056314FEDB1CF9",
-            "source": "hunter/game system data/juice/item/player_gear_mask_d1_01_named.mitem"
-          }
+    "category_source": "hunter/game system data/rejuice/itemgenerationsettings.rejuice",
+    "pools": {
+      "ordinary": {
+        "uids": [
+          "B00501356AD0DA6C000F735EA6D8ACDE",
+          "B00501356AD0DA6C000F735F30EBF279",
+          "B00501356AD0DA6C000F736006D9AAFE"
         ],
-        "file": "data/brand-sets/fixed-minor-presets.json",
-        "path": [
-          "presets",
-          {
-            "key": "id",
-            "value": "fixed_minor_visionario_optimal_range"
-          },
-          "value"
+        "qualities": [
+          "Orange",
+          "Exotic",
+          "GearSet"
         ]
       },
-      {
-        "id": "fixed_minor_spot_on_accuracy",
-        "attribute_id": "minor_attribute_accuracy",
-        "pool_uid": "B00501356AD0DA6C000F737C7F1902F9",
-        "quality": "Orange",
-        "items": [
-          {
-            "uid": "B0050135685375DC0003707F8ABE3249",
-            "source": "hunter/game system data/juice/item/player_gear_holster_g1_01_named.mitem"
-          }
+      "core": {
+        "uids": [
+          "B00501356AD0DA6C000F736111909306"
         ],
-        "file": "data/brand-sets/fixed-minor-presets.json",
-        "path": [
-          "presets",
-          {
-            "key": "id",
-            "value": "fixed_minor_spot_on_accuracy"
-          },
-          "value"
+        "qualities": [
+          "Orange",
+          "Exotic",
+          "GearSet"
         ]
       },
-      {
-        "id": "fixed_minor_salvo_rate_of_fire",
-        "attribute_id": "minor_attribute_rate_of_fire",
-        "pool_uid": "B00501356AD0DA6C000F737C7F1902F9",
-        "quality": "Orange",
-        "items": [
-          {
-            "uid": "E03CE5EA68FA19DC00037267410869CE",
-            "source": "hunter/game system data/juice/item/player_gear_holster_h1_named_01.mitem"
-          }
+      "exotic_special": {
+        "uids": [
+          "B00501356AD0DA6C000F737C7F1902F9"
         ],
-        "file": "data/brand-sets/fixed-minor-presets.json",
-        "path": [
-          "presets",
-          {
-            "key": "id",
-            "value": "fixed_minor_salvo_rate_of_fire"
-          },
-          "value"
-        ]
-      },
-      {
-        "id": "fixed_minor_emperor_s_guard_armor_regen",
-        "attribute_id": "minor_attribute_armor_regen",
-        "pool_uid": "B00501356AD0DA6C000F737C7F1902F9",
-        "quality": "Orange",
-        "items": [
-          {
-            "uid": "5D4179F15D7B4F05000674DC363791C3",
-            "source": "hunter/game system data/juice/item/player_gear_kneepads_s_named_01.mitem"
-          }
-        ],
-        "file": "data/brand-sets/fixed-minor-presets.json",
-        "path": [
-          "presets",
-          {
-            "key": "id",
-            "value": "fixed_minor_emperor_s_guard_armor_regen"
-          },
-          "value"
-        ]
-      },
-      {
-        "id": "fixed_minor_nightwatcher_scanner_pulse_haste",
-        "attribute_id": "minor_attribute_scanner_pulse_haste",
-        "pool_uid": "B00501356AD0DA6C000F737C7F1902F9",
-        "quality": "Orange",
-        "items": [
-          {
-            "uid": "5D4179F15D77A63C0003585CFC11179A",
-            "source": "hunter/game system data/juice/item/player_gear_mask_b_named_01.mitem"
-          }
-        ],
-        "file": "data/brand-sets/fixed-minor-presets.json",
-        "path": [
-          "presets",
-          {
-            "key": "id",
-            "value": "fixed_minor_nightwatcher_scanner_pulse_haste"
-          },
-          "value"
-        ]
-      },
-      {
-        "id": "fixed_minor_p_caro_s_holster_weapon_damage",
-        "attribute_id": "minor_attribute_weapon_damage",
-        "pool_uid": "B00501356AD0DA6C000F737C7F1902F9",
-        "quality": "Orange",
-        "items": [
-          {
-            "uid": "F58BDD5662CEC0CE0007DE8BFD40B1C2",
-            "source": "hunter/game system data/juice/item/player_gear_holster_x_01_named.mitem"
-          }
-        ],
-        "file": "data/brand-sets/fixed-minor-presets.json",
-        "path": [
-          "presets",
-          {
-            "key": "id",
-            "value": "fixed_minor_p_caro_s_holster_weapon_damage"
-          },
-          "value"
-        ]
-      },
-      {
-        "id": "fixed_minor_cloak_reduced_threat",
-        "attribute_id": "minor_attribute_reduced_threat",
-        "pool_uid": "B00501356AD0DA6C000F737C7F1902F9",
-        "quality": "Orange",
-        "items": [
-          {
-            "uid": "E03CE5EA67F4D3750003701C794AEEDE",
-            "source": "hunter/game system data/juice/item/player_gear_kneepads_f1_01_named.mitem"
-          }
-        ],
-        "file": "data/brand-sets/fixed-minor-presets.json",
-        "path": [
-          "presets",
-          {
-            "key": "id",
-            "value": "fixed_minor_cloak_reduced_threat"
-          },
-          "value"
+        "qualities": [
+          "Exotic"
         ]
       }
-    ]
+    }
   }
 }

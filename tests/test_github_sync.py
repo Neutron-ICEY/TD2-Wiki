@@ -1,5 +1,6 @@
 import contextlib
 import io
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -23,6 +24,11 @@ class CheckoutSyncTests(unittest.TestCase):
             (root / 'image.bin').write_bytes(b'\0\r\n')
             git(root, 'add', '.')
             git(root, 'commit', '-qm', 'initial')
+        publishing = self.full / 'publishing'
+        publishing.mkdir()
+        (publishing / 'registry.json').write_text(json.dumps({'entries': []}), encoding='utf8')
+        (publishing / 'distribution-holds.json').write_text(json.dumps(
+            {'schema_version': 1, 'asset_holds': [], 'local_only_paths': []}), encoding='utf8')
         self.run_sync('checkpoint')
 
     def run_sync(self, action, *paths):

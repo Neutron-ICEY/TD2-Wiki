@@ -91,14 +91,14 @@ class WeaponResourceTests(unittest.TestCase):
         self.assertNotEqual(self.row('艺术家工具')['stats']['damage_max'],self.row('SIG 716')['stats']['damage_max'])
 
     def test_level40_grants_and_named_core_comparison(self):
-        for name,base,secondary in [('Maxim 9',125413.9140625,9),('犀牛左轮手枪特殊版',198306.03125,9.3),
-                ('生存专家 D50',189171.609375,8),('精准射手 93R',52977.828125,9.3),
-                ('火种',635715.125,7.5),('P320 XCompact',87541.0546875,5)]:
+        for name,base,secondary,maximum in [('Maxim 9',125413.9140625,9,10),('犀牛左轮手枪特殊版',198306.03125,9.3,12),
+                ('生存专家 D50',189171.609375,8,10),('精准射手 93R',52977.828125,9.3,12),
+                ('火种',635715.125,7.5,9.5),('P320 XCompact',87541.0546875,5,6)]:
             with self.subTest(name=name):
                 row=self.row(name)
                 self.assertEqual([a['granted'] for a in row['attributes']],[11.6,secondary])
                 self.assertEqual(row['attributes'][0]['maximum'],15)
-                self.assertNotIn('maximum',row['attributes'][1])
+                self.assertEqual(row['attributes'][1]['maximum'],maximum)
                 stats=row['stats']
                 self.assertEqual(stats['base_damage'],base)
                 self.assertNotIn('damage_precision',stats)
@@ -111,6 +111,7 @@ class WeaponResourceTests(unittest.TestCase):
         self.assertEqual(boom['stats']['damage_with_mods'],648429.4275)
         enforcer=self.row('打手')
         self.assertEqual([a['name'] for a in enforcer['attributes']],['霰弹枪伤害','对装甲的伤害'])
+        self.assertEqual([a['granted'] for a in enforcer['attributes']],[8.3,7])
         self.assertNotIn('damage_with_mods',enforcer['stats'])
         self.assertAlmostEqual(enforcer['stats']['dps'],389936.34375*160/60)
         bad=copy.deepcopy(self.bindings['火种'])
@@ -234,10 +235,13 @@ class WeaponResourceTests(unittest.TestCase):
         self.assertNotIn('dps',incomplete)
 
     def test_named_attribute_literals_preserve_percent_and_flat_units(self):
-        for weapon,label,value,unit in [('白色死神','爆头伤害',137,'%'),('拖把','击杀时回复装甲',10,'%'),('“Kard”定制 TDI','技能分阶',1,'')]:
+        for weapon,label,value,unit in [('白色死神','爆头伤害',111,'%'),('拖把','击杀时回复装甲',10,'%'),('“Kard”定制 TDI','技能分阶',1,'')]:
             with self.subTest(weapon=weapon):
                 attr=next(a for a in self.row(weapon)['attributes'] if a['name']==label)
                 self.assertEqual((attr['maximum'],attr['unit']),(value,unit))
+        for weapon in ('白色死神', '圣诞颂歌'):
+            attr = next(row for row in self.row(weapon)['attributes'] if row['name'] == '爆头伤害')
+            self.assertEqual(attr['granted'], 137)
 
     def test_omitted_zero_keeps_tooltip_parameter_positions(self):
         source='hunter/game system data/juice/talent/talent_weapon_reload_from_empty_increases_mag_capacity_perfect.mtalent'

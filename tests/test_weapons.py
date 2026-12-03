@@ -8,25 +8,6 @@ from tools.identity import read_json, asset
 from tools import identity
 from tools.brand_sets.icons import weapon_talent_icons
 from reader_test_html import weapon_unit
-from tools.equipment.weapon_projection import WeaponProjection
-
-
-class ReviewedWeaponMaximaTests(unittest.TestCase):
-    def test_only_matching_slots_inherit_an_adopted_maximum(self):
-        projection = WeaponProjection.__new__(WeaponProjection)
-        slot = dict(id='attribute', core=True, named=False, percentile='-1')
-        adopted = dict(maximum=15, unit='%', reference_field='reviewed source')
-        projection.reviewed_attributes = {('weapon', 'normal'): [{**slot, **adopted}]}
-        attributes = [dict(slot), dict(slot, maximum=12), dict(slot, named=True), dict(slot, granted=7)]
-        projection.retain_reviewed_maxima('weapon', 'normal', attributes)
-        self.assertEqual(attributes[0], {**slot, **adopted})
-        self.assertEqual(attributes[1], {**slot, 'maximum': 12})
-        self.assertNotIn('maximum', attributes[2])
-        self.assertNotIn('maximum', attributes[3])
-        for uid, kind in [('new weapon', 'normal'), ('weapon', 'exotic')]:
-            new = [dict(slot)]
-            projection.retain_reviewed_maxima(uid, kind, new)
-            self.assertEqual(new, [slot])
 
 
 class WeaponsTests(unittest.TestCase):
@@ -36,6 +17,24 @@ class WeaponsTests(unittest.TestCase):
         cls.bindings={b['name']:b for e in cls.mapping for b in e['items']}
         cls.database=read_json(ROOT/'data/equipment/records.json')['entities']
         cls.wiki=WikiSubset(ROOT)
+
+    def test_public_weapon_maxima_require_native_pool_evidence(self):
+        for entity in self.database.values():
+            for record in entity.get('collections', {}).get('武器型号资料', {}).get('rows', []):
+                model = record['data']
+                for roll in model['attributes']:
+                    with self.subTest(uid=model['装备UID'], attribute=roll.get('id')):
+                        self.assertNotIn('reference_field', roll)
+                        if 'maximum' in roll:
+                            self.assertTrue(roll['native_roll']['pools'])
+                            self.assertRegex(roll['native_roll']['generation'], r'^code1_data[0-9]+$')
+
+    def test_removed_native_talent_does_not_reappear_in_either_mode(self):
+        owner = 'weapon_4cdce5b25d822df500034910eb268d71'
+        entity = next(row for row in self.database.values() if any(
+            effect.get('所属装备') == owner for effect in row['effects']))
+        talents = [effect['效果ID'].removeprefix(owner + '_') for effect in entity['effects'] if effect.get('所属装备') == owner]
+        self.assertEqual(talents, ['0b88a6bc5e259cd600064dd608feb35d'] * 2)
 
     def test_fixed_talent_images_match_the_shared_uid_catalog_in_both_modes(self):
         icons=weapon_talent_icons(ROOT)

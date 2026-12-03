@@ -15,7 +15,7 @@
 & $py -B -m tools.asset_import.library targets backpack-gear
 ```
 
-检索默认只读元数据，文件完整性为 `not_checked`；`--verify` 才核对命中文件。支持路径、SHA、资源 ID、名称、类别、批次和 Sprite 检索；`duplicates` 可按 bytes、pixels、source、shared 查看已有证据分组。同图标不证明同装备，资源身份不等于 Wiki 实体映射。`ui-targets.json` 的可用性与来源状态按记录查询。
+检索默认只读元数据，使用 `--verify` 核对命中文件。支持路径、SHA、资源 ID、名称、类别、批次和 Sprite 检索。`duplicates` 可按 bytes、pixels、source、shared 查看已有证据分组。图标相同的装备仍按各自身份登记。完整维护环境使用 `ui-targets.json` 查询历史界面候选的来源和可用性。
 
 ## 既有文本资源查询
 
@@ -26,13 +26,17 @@
 & $py -B -m tools.asset_import.text_library --resource B00501356A6B4D4E001AF7AFF1F451F3 --related-depth 2 --limit 60
 ```
 
-简体原生来源为 `game-simplifiedchinese-menus`，英文为 `game-english-menus`。业务 Catalog 与原生本地化保持来源和语言区分。查询结果保留未知和冲突，不自行推断获取方式、公式或最终游戏效果。
+简体原生来源为 `game-simplifiedchinese-menus`，英文为 `game-english-menus`。现行品牌和品牌加成目录按读取时的文件摘要记录，品牌名称定位到正式装备实体字段。原生导出及历史快照沿用登记的固定摘要。查询结果保留未知和冲突，不自行推断获取方式、公式或最终游戏效果。
 
 ## 原生定义与更新候选
 
 `text_evidence.py` 解析已登记定义，`native_index.py` 在原始库更新后重建显式审核候选。它需要现有 `text-sources.json` 登记索引及已初始化的资源 `manifest.jsonl` / `source.json`，按现有登记范围重建，不自动发现或映射新增定义。候选保留来源 SHA、覆盖范围、引用关系和未纳入资源统计，不自动替换 `data/asset-import/text-sources.json`。完整命令和接入方法见 [资源更新流程](../../docs/game-resources.md#更新后审查-wiki-输入)。父文件变化时，旧派生片段返回 `DERIVED_INPUT_REQUIRES_REVIEW`，不能沿用旧偏移去解释新字节。
 
 Hunter 定向导出使用 [现有 GUI 桥接](../../docs/hunter-cli.md)；本目录 `hunter.py` 只处理离线来源和映射门禁，不启动 Hunter。图片冻结名称及正式素材维护按 [图片命名规范](../../docs/IMAGE-NAMING-STANDARD.md)。
+
+完整维护环境可用 `tools.asset_import.native_icons` 读取原生装备、天赋定义和图集，沿已登记的 UID 与 `myIconSprite` 生成 Wiki 图档。`review dist/icon-review` 生成图片及原始输入摘要，`install dist/icon-review` 复算并替换对应本地资产及来源记录，`check` 核对已安装字节。确认改动后才执行 install。文件名和稳定 ID 沿用 Registry。标准版本审查会在 `native-icons/` 生成图档候选，缺失或变化的原生绑定单列在审查结果中。
+
+`TD2-UI-Random-Icon.png` 在 Registry 登记为 `wiki_composite`，由游戏原生四段属性圆环和 `ui_loot_spritesheet_2::question_mark`（Sprite ID `-568211101`）组合生成。问号等比缩放并居中。`TD2-Gear-Improvised-Icon.png` 登记为 `game_native`，从 `ui_map_spritesheet_234` 的 128 像素材格读取交叉工具并居中。裁格、原生输入摘要及生成方式随资产来源记录保存。
 
 `investigate` / `pipeline` 保留应用包静态提取能力，必须显式传入 `--apk <新包路径>`、`--windows <新包路径>` 和 `--pwsh <PowerShell路径>`，输出使用全新目录；没有旧包默认路径，不运行安装包。所有输入先验证存在且位于输出目录之外，再生成产物；前后 SHA 检查保持不变。`pipeline.stage_plan` / `stage_images` 通过稳定实体 ID 与 asset_ref 解析 Registry 当前地址，分别检查本地解析兼容性、来源和发布状态。应用包中文或英文名称只产生审核候选，不能自动批准实体关联；品牌来源键通过 entity_ref 连接游戏实体，历史来源记录不承担当前地址。
 

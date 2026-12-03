@@ -3,11 +3,11 @@
 |minor_attribute_armor_on_kill=击杀时回复装甲
 |minor_attribute_hazard_protection=危害防护
 |minor_attribute_skill_damage=技能伤害
-|minor_attribute_repair_skills=技能修复
+|minor_attribute_repair_skills=修复技能
 |minor_attribute_skill_haste=技能加速
 |minor_attribute_critical_hit_damage=暴击伤害
-|minor_attribute_critical_hit_chance=暴击几率
-|minor_attribute_weapon_handling=武器控制
+|minor_attribute_critical_hit_chance=暴击机率
+|minor_attribute_weapon_handling=武器控制力
 |minor_attribute_headshot_damage=爆头伤害
 |minor_attribute_explosive_resistance=爆炸抗性
 |minor_attribute_status_effects=状态效果

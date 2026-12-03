@@ -93,7 +93,11 @@ def equipment_sources(base, ui, core_icons=None, include_resolver=True, brand_ca
     logo = "{{#if:" + guard + '|<span class="td2-logo-image">[[File:' + convention + '|80x80px|link=|alt=' + label + ']]</span>}}'
     slot_switch = "{{#switch:" + parameter("部位") + "".join("|" + k + "=" + v for k,v in slot_images.items()) + "|#default=}}"
     composed = '<span class="td2-equipment-visual">' + slot_switch + logo + '</span>'
-    major = {c: '<span class="td2-major-option">' + call('state', c) + ('<span class="td2-text-orange">' + base['major_display_values'][c] + '</span> ' if base.get('major_display_values') else '') + name + '</span>' for c,name in ui["major_names"].items()}
+    major = {}
+    for color, name in ui['major_names'].items():
+        value = base.get('major_display_values', {}).get(color)
+        number = '<span class="td2-text-orange">' + value + '</span> ' if value is not None else ''
+        major[color] = '<span class="td2-major-option">' + call('state', color) + number + name + '</span>'
     visual_note = '组合视觉通过实体 ID 和 Registry 解析；部位图来自 equipment-ui.json。'
     brand_note = '品牌参数是稳定实体 ID，Registry 是唯一地址源。未知身份不显示图片。'
     sources = {

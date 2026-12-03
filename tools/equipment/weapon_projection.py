@@ -8,7 +8,7 @@ from functools import cached_property
 from decimal import Decimal
 from .weapons_native import WeaponNative, GROUPS, ROOT
 from .native import richtext, number, parameter
-from .native_attributes import constant_value
+from .native_attributes import AttributeRolls, display_roll, roll_value
 from . import weapon_damage, weapon_range
 from .rules import EquipmentRules
 from tools.brand_sets.native_structure import contexts
@@ -164,7 +164,7 @@ class WeaponProjection:
         self.skin_assets={r['uid']:r['asset_ref'] for r in skin_catalog['skins']}
         self.unreleased_skin_uids=set(skin_catalog.get('unreleased',{}))
         self.slot_names={}
-        self.pool_documents={};self.art_bounds={}
+        self.attribute_rolls=AttributeRolls(self.rules);self.art_bounds={}
         self.signatures=native.signature_weapons()
         self.talent_icons=weapon_talent_icons(ROOT)
         from . import native_tree as tree
@@ -178,27 +178,9 @@ class WeaponProjection:
                 if label:self.slot_names[tag]=label
 
     @cached_property
-    def reviewed_attributes(self):
-        entities = json.loads((ROOT / 'data/equipment/records.json').read_text('utf8'))['entities']
-        reviewed = {}
-        for entity in entities.values():
-            if entity['template'] == '武器信息':
-                for row in entity['collections']['武器型号资料']['rows']:
-                    model = row['data']
-                    reviewed[model['装备UID'], model['kind']] = model['attributes']
-        return reviewed
-
-    def retain_reviewed_maxima(self, uid, kind, attributes):
-        previous = self.reviewed_attributes.get((uid, kind), [])
-        slot = ('id', 'core', 'named', 'percentile', 'granted')
-        for attr in attributes:
-            if not attr.get('id') or 'maximum' in attr:
-                continue
-            # Keep an adopted ceiling only for the same model and native slot.
-            matches = [a for a in previous if a.get('reference_field') and 'maximum' in a and 'unit' in a
-                       and all(a.get(k) == attr.get(k) for k in slot)]
-            if len(matches) == 1:
-                attr.update({k: matches[0][k] for k in ('maximum', 'unit', 'reference_field')})
+    def attribute_generation(self):
+        from .native_tree import item_generation_version
+        return item_generation_version(self.n)
 
     @cached_property
     def attribute_rows(self):
@@ -321,6 +303,8 @@ class WeaponProjection:
         slots=[]
         for ctx in dict_contexts(props,refs,'ItemAttributeSlot'):
             values={p['field']:p['raw_value'] for p in props if p['context']==ctx}
+            if values.get('myIsRemoved') == 'TRUE':
+                continue
             uid=values.get('myPresetAttribute','0'*32)
             if uid!='0'*32:
                 row=self.attribute_rows[uid]
@@ -335,51 +319,37 @@ class WeaponProjection:
                     if (quality!='Orange' or not entry['named'] or float(entry['percentile'])!=preset['percentile']
                             or pools!=[grant['pool']]):
                         raise ValueError('Level-40 grant no longer matches its native slot: '+uid)
-                    entry.update(granted=grant['value'],unit='%')
-                if entry['percentile'] in ('-1','-1.0','100','100.0'):
-                    bound=self.attribute_maximum(uid,pools,quality)
-                    if bound is not None:entry['maximum']=bound;entry['unit']='%'
+                percentile = Decimal(entry['percentile'])
+                try:
+                    bounds = self.attribute_rolls.range(uid, pools, quality)
+                    definition = self.n.attribute(uid)
+                    bound, unit = display_roll(roll_value(bounds, 1), definition)
+                    entry.update(maximum=float(bound), unit=unit,
+                                 native_roll={'generation': self.attribute_generation, 'pools': pools, 'quality': quality})
+                    if percentile not in (-1, 100) and entry['named']:
+                        fraction = weapon_damage.f32(weapon_damage.f32(percentile) * weapon_damage.f32(.01))
+                        grant, _ = display_roll(roll_value(bounds, fraction), definition)
+                        entry['granted'] = float(grant)
+                except (ValueError, KeyError, OSError) as error:
+                    self.unavailable(item['resource_uid'], 'attribute-maximum:' + uid, error)
+                if percentile not in (-1, 100) and 'granted' not in entry:
+                    entry['instance_value_pending'] = True
                 slots.append(entry)
             else:
                 pools=sorted({r['target_uid'] for r in refs if r['field']=='AttributeListContainer' and r['context'][:len(ctx)]==ctx})
                 slots.append({'name':'随机属性','core':values.get('myIsCoreAttribute')=='TRUE','pools':pools})
-        if preset and set(preset['attributes'])!={a['id'] for a in slots if 'granted' in a}:
+        if preset and not set(preset['attributes']).issubset(a.get('id') for a in slots):
             raise ValueError('Level-40 grant missing its native attribute')
         return slots
 
-    def attribute_maximum(self,uid,pools,quality):
-        # Reuse the closed, constant high-level interval contract. Never choose
-        # a Power endpoint for a sloped curve; apply the attribute's UI rounding.
-        from . import native_tree as tree
-        if self.n.attribute(uid).get('myBonusType')!='Percentage':return None
-        results=[]
-        for pool in pools:
-            if pool not in self.rules.pools:continue
-            path,_=self.rules.pools[pool]
-            if path not in self.pool_documents:self.pool_documents[path]=tree.parse(path.read_text('utf-8-sig'))
-            doc=self.pool_documents[path]
-            containers=[r for r in tree.walk(doc) if ('uid='+pool) in r['header']]
-            if len(containers)!=1:continue
-            defs=[r for r in tree.walk(containers[0]) if r['header'].startswith('AttributeData ') and tree.prop(r,'myAttribute')==uid]
-            for definition in defs:
-                curve=tree.child(definition,'myRangeMax')
-                if curve is None:
-                    ref=tree.prop(definition,'myRangeMax','')
-                    name=ref[2:].rsplit(' ',1)[0] if ref.startswith('= ') else ''
-                    curve=next((r for r in doc['children'] if r['header'].split(' ',1)[-1].split(' <')[0].strip('"')==name),None)
-                if curve is None:continue
-                data={'brackets':[{'max_power':int(tree.prop(r,'myMaxPower','-1')),**{k.lower():tree.prop(r,'my'+k,'0') for k in ('A','B','C')}} for r in curve['children']],
-                      'qualities':{tree.prop(r,'myQuality','Grey'):tree.prop(r,'myModifier','1') for r in (tree.child(definition,'myQualityModifiers') or {'children':[]})['children']}}
-                try:value=constant_value(data,quality,'Percentage',930 if any(r['max_power']==930 for r in data['brackets']) else None)
-                except ValueError:continue
-                results.append(float(parameter({'raw':value,'type':'FlatValue','round':self.n.attribute(uid).get('myRoundMode','None')})))
-        return results[0] if results and len(set(results))==1 else None
-
     def talents(self,item,quality,owner):
         props,refs=self.config(item,quality,'myTalentSlots','QualityTalentSlots')
-        if any(r['field']=='myPresetTalent' and not r['target_uid'] for r in refs):
+        removed = [p['context'] for p in props if p['field']=='myIsRemoved' and p['raw_value']=='TRUE']
+        active = [r for r in refs if r['field']=='myPresetTalent' and
+                  not any(r['context'][:len(ctx)] == ctx for ctx in removed)]
+        if any(not r['target_uid'] for r in active):
             raise ValueError('Fixed talent reference unavailable')
-        preset={r['target_uid']:r for r in refs if r['field']=='myPresetTalent' and r['target_uid']}
+        preset={r['target_uid']:r for r in active}
         effects=[];fixed={}
         for uid,ref in preset.items():
             row=self.external(ref['target_name'],uid,'talent','.mtalent')
@@ -551,7 +521,6 @@ class WeaponProjection:
         preset=binding.get('level40_preset')
         try:row['attributes']=self.attributes(item,quality,preset)
         except (ValueError,KeyError,OSError) as error:row['attributes']=[];self.unavailable(uid,'attributes',error)
-        self.retain_reviewed_maxima(uid, row['kind'], row['attributes'])
         try:effects,row['random_talent'],fixed=self.talents(item,quality,row['stable_id'])
         except (ValueError,KeyError,OSError,IndexError) as error:effects=[];fixed={};self.unavailable(uid,'talents',error)
         try:row['sockets']=self.sockets(item,quality)
@@ -563,8 +532,8 @@ class WeaponProjection:
         except (ValueError,KeyError,OSError) as error:row['expertise']=[];self.unavailable(uid,'expertise',error)
         bonuses=dict(fixed)
         control_presets = {
-            '43A2C97052209A23000004D8D5EC4528': 'stability_compare',
-            '43A2C97052209A23000004DB8AF701B4': 'reload_ui',
+            '43A2C97052209A23000004D8D5EC4528': ('stability_compare',),
+            '43A2C97052209A23000004DB8AF701B4': ('reload_ui', 'reload_with_mods', 'reload_empty_with_mods'),
         }
         unresolved_controls = set()
         for attr in row['attributes']:
@@ -572,11 +541,13 @@ class WeaponProjection:
             if attribute not in control_presets:
                 continue
             # A fixed roll modifies the same attribute as an installed attachment.
-            value=attr.get('granted',attr.get('maximum'))
+            value = attr.get('granted')
+            if value is None and not attr.get('instance_value_pending') and Decimal(attr['percentile']) == 100:
+                value = attr.get('maximum')
             if attr.get('named') and attr.get('unit') == '%' and value is not None:
                 bonuses[attribute] = bonuses.get(attribute, 0) + value / 100
             else:
-                unresolved_controls.add(control_presets[attribute])
+                unresolved_controls.update(control_presets[attribute])
         for socket in row['sockets']:
             if not socket.get('fixed'):continue
             for mod in socket['mods']:
@@ -589,9 +560,8 @@ class WeaponProjection:
         if rpm_bonus and 'rpm' in stats:
             stats['rpm_with_mods'] = float(Decimal(str(stats['rpm'])) * max(0, 1 + rpm_bonus))
         damage_bonus=Decimal(str(bonuses.get('43A2C97052209A23000004CDD0FB54EC',0)))
-        # A named damage roll can be preset at e.g. 50, 75 or 115 percent
-        # of its generation interval. The simulator's shared maximum does
-        # not establish the actual granted value of that item.
+        # The granted value of a named damage roll affects the default damage.
+        # Its ordinary pool ceiling is only the reference for the excess case.
         type_stat=TYPE_DAMAGE.get(row['group'],'')+'DamageModBonus'
         prescribed=[a for a in row['attributes'] if a.get('named') and float(a['percentile'])>=0
                     and self.attribute_rows.get(a.get('id'),{}).get('internal_name')==type_stat]
@@ -607,8 +577,7 @@ class WeaponProjection:
             damage_bonus+=(Decimal(str(core['granted']))-Decimal(str(core['maximum'])))/100
         elif (prescribed or preset) and not (reviewed and basis=='ordinary'):
             stats['default_damage_pending']=True
-            for attr in prescribed:attr['instance_value_pending']=True
-            self.unavailable(uid,'default_damage','Named damage roll: level-40 granted value at its native preset percentile is unresolved')
+            self.unavailable(uid,'default_damage','Level-40 default damage comparison inputs are unresolved')
         if not stats.get('default_damage_pending') and (damage_bonus or extra_pellets) and 'base_damage' in stats:
             volley=Decimal(str(stats['base_damage']))*max(0,1+damage_bonus)
             if extra_pellets and stats.get('pellets'):
@@ -636,7 +605,8 @@ class WeaponProjection:
         head_attributes=[a for a in row['attributes'] if a.get('id') in head_uids]
         # Weapon.DamageMultiplierHead is a multiplier. Add only this item's
         # fixed headshot attribute/mods; character watch/gear bonuses stay out.
-        head_values=[a.get('granted',a.get('maximum')) for a in head_attributes]
+        head_values=[a.get('granted',a.get('maximum')) if not a.get('instance_value_pending') else None
+                     for a in head_attributes]
         if head is not None and all(v is not None for v in head_values):
             multiplier=float(head)+sum(head_values)/100+sum(bonuses.get(uid,0) for uid in head_uids)
             stats['headshot']=(multiplier*max(0,1+bonuses.get('4F5DDEA253EB764D0000204A2E0F1BEE',0))-1)*100
@@ -665,7 +635,10 @@ class WeaponProjection:
             stats['reload_per_round']=True
             if initial>=0 and 'reload_with_mods' in stats:
                 stats['reload_ui']=stats['reload_with_mods']*(stats['magazine_with_mods']-1)+max(0,initial-reload_flat)/max(.00001,1+reload_bonus)
-        else:stats['reload_ui']=stats.get('reload_empty_with_mods',stats.get('reload_with_mods'))
+        else:
+            reload = stats.get('reload_empty_with_mods', stats.get('reload_with_mods'))
+            if reload is not None:
+                stats['reload_ui'] = reload
         if bonuses.get('544DB9085DF111890003721C5E047536',0)>0:
             stats['reload_unnecessary']=True
         # itemdetail_stats consumes CompareUI, not Weapon.AccuracyUI (which
@@ -704,7 +677,8 @@ class WeaponProjection:
                 unit['clear']=[field for field in ('specialization','art_fit') if field not in row]
                 unit['clear'] += ['stats.'+key for key in STATS if key not in row['stats']]
                 unit['clear'] += ['stats.'+key for key in ('base_damage','damage_ui','base_rpm','rpm_with_mods','damage_with_mods',
-                                  'optimal_with_mods','long_with_mods','pellets_with_mods','reload_per_round','reload_unnecessary',
+                                  'optimal_with_mods','long_with_mods','pellets_with_mods','headshot','reload_per_round','reload_unnecessary',
+                                  'reload_ui','reload_with_mods','reload_empty_with_mods','stability_compare',
                                   'default_damage_pending','fixed_secondary','dps','dps_range','damage_precision','fire_cycle') if key not in row['stats']]
                 if b['kind'] == 'signature' and 'base_explosion_damage' not in row['stats']:
                     unit['clear'].append('stats.base_explosion_damage')

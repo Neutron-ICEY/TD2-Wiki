@@ -9,9 +9,30 @@
         "死亡之握",
         "Deathgrips"
       ],
-      "verification": "2026-10-18 用户批准游戏截图为正式依据；见 docs/READER-511-NAMED-DATA-REQUEST.md",
+      "verification": "40 级顶级具名本体的原生槽位、候选池、预设百分位和品质曲线。",
       "sources": [],
-      "active": true
+      "active": true,
+      "native_roll": {
+        "generation": "code1_data24",
+        "attribute_uid": "5D4179F15BF55A5200032C69B6DF1572",
+        "power": [
+          3358,
+          3777
+        ],
+        "quality": "Orange",
+        "items": [
+          {
+            "uid": "5D4179F15D7789A50003580F023071EC",
+            "source": "hunter/game system data/juice/item/player_gear_gloves_511_named_01.mitem",
+            "config_uid": "5D4179F15D7904EA000344862B57279F",
+            "config_source": "hunter/game system data/juice/itemgeneration/configs/configs_gear_gloves_code1_data24.mitemgenerationconfigs",
+            "percentile": "100.0",
+            "pools": [
+              "B00501356AD0DA6C000F737C7F1902F9"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "fixed_minor_salvo_rate_of_fire",
@@ -21,9 +42,30 @@
         "齐射",
         "Salvo"
       ],
-      "verification": "原生Orange配置、固定100%与NamedAttributes常数上限闭环；当前游戏版本待核实",
+      "verification": "40 级顶级具名本体的原生槽位、候选池、预设百分位和品质曲线。",
       "sources": [],
-      "active": true
+      "active": true,
+      "native_roll": {
+        "generation": "code1_data24",
+        "attribute_uid": "43A2C97052209A23000004DC3D85D0C7",
+        "power": [
+          3358,
+          3777
+        ],
+        "quality": "Orange",
+        "items": [
+          {
+            "uid": "E03CE5EA68FA19DC00037267410869CE",
+            "source": "hunter/game system data/juice/item/player_gear_holster_h1_named_01.mitem",
+            "config_uid": "E03CE5EA68FA7A0D00037265505D913F",
+            "config_source": "hunter/game system data/juice/itemgeneration/configs/configs_gear_holster_code1_data24.mitemgenerationconfigs",
+            "percentile": "100.0",
+            "pools": [
+              "B00501356AD0DA6C000F737C7F1902F9"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "fixed_minor_the_hollow_man_health_damage",
@@ -33,11 +75,30 @@
         "空心人",
         "The Hollow Man"
       ],
-      "verification": "2026-10-29 用户当前游戏内观察确认空心人为14%生命伤害，与现有14.0显示一致；原生物品与固定属性UID已闭合，但百分位145.0到最终UI值的等级/power、插值及舍入链尚未完整核实，导出game_build及运行选择未知。旧TU22公告仅保留为历史维护溯源，不用于裁决现行数值。",
-      "sources": [
-        "https://trello.com/c/qppi7bfc"
-      ],
-      "active": true
+      "verification": "40 级顶级具名本体的原生槽位、候选池、预设百分位和品质曲线。",
+      "sources": [],
+      "active": true,
+      "native_roll": {
+        "generation": "code1_data24",
+        "attribute_uid": "5D4179F15B07D15900DC9EFAF5347F67",
+        "power": [
+          3358,
+          3777
+        ],
+        "quality": "Orange",
+        "items": [
+          {
+            "uid": "5D4179F15D7B7D0500047CB22917AE91",
+            "source": "hunter/game system data/juice/item/player_gear_mask_dz_named_01.mitem",
+            "config_uid": "5D4179F15D7B7E5A00047CC2B8DC9601",
+            "config_source": "hunter/game system data/juice/itemgeneration/configs/configs_gear_mask_code1_data24.mitemgenerationconfigs",
+            "percentile": "145.0",
+            "pools": [
+              "B00501356AD0DA6C000F737C7F1902F9"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "fixed_minor_nightwatcher_scanner_pulse_haste",
@@ -47,9 +108,30 @@
         "守夜者",
         "Nightwatcher"
       ],
-      "verification": "当前Orange固定配置、100%和NamedAttributes常数上限及单位闭合；发行build与active选择未确定",
+      "verification": "40 级顶级具名本体的原生槽位、候选池、预设百分位和品质曲线。",
       "sources": [],
-      "active": true
+      "active": true,
+      "native_roll": {
+        "generation": "code1_data24",
+        "attribute_uid": "5B17B22F5B3F23690003ECBDC6B8ECCC",
+        "power": [
+          3358,
+          3777
+        ],
+        "quality": "Orange",
+        "items": [
+          {
+            "uid": "5D4179F15D77A63C0003585CFC11179A",
+            "source": "hunter/game system data/juice/item/player_gear_mask_b_named_01.mitem",
+            "config_uid": "5D4179F15D77A75600035867BCC79484",
+            "config_source": "hunter/game system data/juice/itemgeneration/configs/configs_gear_mask_code1_data24.mitemgenerationconfigs",
+            "percentile": "100.0",
+            "pools": [
+              "B00501356AD0DA6C000F737C7F1902F9"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "fixed_minor_forge_shield_health",
@@ -59,9 +141,30 @@
         "锻炼",
         "Forge"
       ],
-      "verification": "当前原生成员/固定属性UID与独立应用29.0.0显式Value对应；未将生成百分比缩放猜作数值；发行版本适用范围待核实",
+      "verification": "40 级顶级具名本体的原生槽位、候选池、预设百分位和品质曲线。",
       "sources": [],
-      "active": true
+      "active": true,
+      "native_roll": {
+        "generation": "code1_data24",
+        "attribute_uid": "F34855CA5BCF0A2F0002FFD59E693E69",
+        "power": [
+          3358,
+          3777
+        ],
+        "quality": "Orange",
+        "items": [
+          {
+            "uid": "5D4179F15D7B72A100044CC4A897EFEE",
+            "source": "hunter/game system data/juice/item/player_gear_holster_c_named_02.mitem",
+            "config_uid": "5D4179F15D7B741B00044CD40910A3F8",
+            "config_source": "hunter/game system data/juice/itemgeneration/configs/configs_gear_holster_code1_data24.mitemgenerationconfigs",
+            "percentile": "900.0",
+            "pools": [
+              "B00501356AD0DA6C000F737C7F1902F9"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "fixed_minor_eagle_s_grasp_weapon_handling",
@@ -71,9 +174,32 @@
         "雄鹰之握",
         "Eagle's Grasp"
       ],
-      "verification": "当前原生成员/固定属性UID与独立应用29.0.0显式Value对应；未将生成百分比缩放猜作数值；发行版本适用范围待核实",
+      "verification": "40 级顶级具名本体的原生槽位、候选池、预设百分位和品质曲线。",
       "sources": [],
-      "active": true
+      "active": true,
+      "native_roll": {
+        "generation": "code1_data24",
+        "attribute_uid": "3797E3755BAE97C30002BED1E9D83E8B",
+        "power": [
+          3358,
+          3777
+        ],
+        "quality": "Orange",
+        "items": [
+          {
+            "uid": "B005013565D71AF3001062D52634AA3E",
+            "source": "hunter/game system data/juice/item/player_gear_gloves_c1_01_named.mitem",
+            "config_uid": "B005013565D71BAA0010631F85DD033F",
+            "config_source": "hunter/game system data/juice/itemgeneration/configs/configs_gear_gloves_code1_data24.mitemgenerationconfigs",
+            "percentile": "210.0",
+            "pools": [
+              "B00501356AD0DA6C000F737168250AC9",
+              "B00501356AD0DA6C000F7372668BA53F",
+              "B00501356AD0DA6C000F737388E9993F"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "fixed_minor_contractor_s_gloves_damage_to_armor",
@@ -85,9 +211,40 @@
         "幽灵手套",
         "Specter's Gloves"
       ],
-      "verification": "当前原生成员/固定属性UID与独立应用29.0.0显式Value对应；未将生成百分比缩放猜作数值；发行版本适用范围待核实；2026-11-10 用户确认幽灵手套“对装甲伤害 具体数值和承包商一致”，在普通 Orange 具名口径下复用此 8.0 显示值；原生生成百分位 130.0 / Prototype 183.75 不作为 UI 数值。 2026-11-12 已核对幽灵与承包商的属性 UID、池 UID、两品质固定百分位完全一致；8.0 仍为确认值，不宣称已闭合百分位换算及 UI 取整。 本地核对证据：evidence/equipment/new-equipment-sources-20261112.json。",
+      "verification": "40 级顶级具名本体的原生槽位、候选池、预设百分位和品质曲线。",
       "sources": [],
-      "active": true
+      "active": true,
+      "native_roll": {
+        "generation": "code1_data24",
+        "attribute_uid": "5D4179F15BF55AD400032C6E0119EB78",
+        "power": [
+          3358,
+          3777
+        ],
+        "quality": "Orange",
+        "items": [
+          {
+            "uid": "5D4179F15D7B6B6500046C70E550206F",
+            "source": "hunter/game system data/juice/item/player_gear_gloves_d_named_01.mitem",
+            "config_uid": "5D4179F15D7B6BDC00046C79985DB951",
+            "config_source": "hunter/game system data/juice/itemgeneration/configs/configs_gear_gloves_code1_data24.mitemgenerationconfigs",
+            "percentile": "130.0",
+            "pools": [
+              "B00501356AD0DA6C000F73631D5A3FBC"
+            ]
+          },
+          {
+            "uid": "B00501356A96AE0E0009BCFE54AFCA07",
+            "source": "hunter/game system data/juice/item/player_gear_gloves_t_01_named.mitem",
+            "config_uid": "B00501356A96ADED000990AC44CAE06C",
+            "config_source": "hunter/game system data/juice/itemgeneration/configs/configs_gear_gloves_code1_data24.mitemgenerationconfigs",
+            "percentile": "130.0",
+            "pools": [
+              "B00501356AD0DA6C000F73631D5A3FBC"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "fixed_minor_visionario_optimal_range",
@@ -97,9 +254,30 @@
         "远见",
         "Visionario"
       ],
-      "verification": "当前Orange固定配置、100%和NamedAttributes常数上限及单位闭合；发行build与active选择未确定",
+      "verification": "40 级顶级具名本体的原生槽位、候选池、预设百分位和品质曲线。",
       "sources": [],
-      "active": true
+      "active": true,
+      "native_roll": {
+        "generation": "code1_data24",
+        "attribute_uid": "43A2C97052209FAE000004F9BA3A9FAA",
+        "power": [
+          3358,
+          3777
+        ],
+        "quality": "Orange",
+        "items": [
+          {
+            "uid": "B0050135668CEF6A00056314FEDB1CF9",
+            "source": "hunter/game system data/juice/item/player_gear_mask_d1_01_named.mitem",
+            "config_uid": "B0050135668CEF430005630FD8EC4A4A",
+            "config_source": "hunter/game system data/juice/itemgeneration/configs/configs_gear_mask_code1_data24.mitemgenerationconfigs",
+            "percentile": "100.0",
+            "pools": [
+              "B00501356AD0DA6C000F737C7F1902F9"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "fixed_minor_grease_status_effects",
@@ -109,9 +287,40 @@
         "紧实握手",
         "Firm Handshake"
       ],
-      "verification": "当前原生成员/固定属性UID与独立应用29.0.0显式Value对应；未将生成百分比缩放猜作数值；发行版本适用范围待核实",
+      "verification": "40 级顶级具名本体的原生槽位、候选池、预设百分位和品质曲线。",
       "sources": [],
-      "active": true
+      "active": true,
+      "native_roll": {
+        "generation": "code1_data24",
+        "attribute_uid": "1C021E955DBC3AA6000545F36FB05AB2",
+        "power": [
+          3358,
+          3777
+        ],
+        "quality": "Orange",
+        "items": [
+          {
+            "uid": "5D4179F15D7B764D00043200572CF840",
+            "source": "hunter/game system data/juice/item/player_gear_gloves_p_named_01.mitem",
+            "config_uid": "5D4179F15D7B77A200043215C50DB05E",
+            "config_source": "hunter/game system data/juice/itemgeneration/configs/configs_gear_gloves_code1_data24.mitemgenerationconfigs",
+            "percentile": "220.0",
+            "pools": [
+              "B00501356AD0DA6C000F737388E9993F"
+            ]
+          },
+          {
+            "uid": "B0050135678548C300060C4A19CD8D4B",
+            "source": "hunter/game system data/juice/item/player_gear_kneepads_e1_01_named.mitem",
+            "config_uid": "B005013567862DB400036D82DF35BFD9",
+            "config_source": "hunter/game system data/juice/itemgeneration/configs/configs_gear_kneepads_code1_data24.mitemgenerationconfigs",
+            "percentile": "220.0",
+            "pools": [
+              "B00501356AD0DA6C000F737388E9993F"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "fixed_minor_fox_s_prayer_dmg_to_target_out_of_cover",
@@ -121,9 +330,30 @@
         "散兵坑祷词",
         "Fox's Prayer"
       ],
-      "verification": "当前原生成员/固定属性UID与独立应用29.0.0显式Value对应；未将生成百分比缩放猜作数值；发行版本适用范围待核实",
+      "verification": "40 级顶级具名本体的原生槽位、候选池、预设百分位和品质曲线。",
       "sources": [],
-      "active": true
+      "active": true,
+      "native_roll": {
+        "generation": "code1_data24",
+        "attribute_uid": "5D31260057343AFB000096DB6D9D0179",
+        "power": [
+          3358,
+          3777
+        ],
+        "quality": "Orange",
+        "items": [
+          {
+            "uid": "5D4179F15D7B64B3000519A333E11BE3",
+            "source": "hunter/game system data/juice/item/player_gear_kneepads_f_named_01.mitem",
+            "config_uid": "5D4179F15D7B6512000519A74521CE4D",
+            "config_source": "hunter/game system data/juice/itemgeneration/configs/configs_gear_kneepads_code1_data24.mitemgenerationconfigs",
+            "percentile": "100.0",
+            "pools": [
+              "B00501356AD0DA6C000F737C7F1902F9"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "fixed_minor_cloak_reduced_threat",
@@ -133,9 +363,30 @@
         "斗篷",
         "Cloak"
       ],
-      "verification": "当前Orange固定配置、100%和NamedAttributes常数上限及单位闭合；发行build与active选择未确定",
+      "verification": "40 级顶级具名本体的原生槽位、候选池、预设百分位和品质曲线。",
       "sources": [],
-      "active": true
+      "active": true,
+      "native_roll": {
+        "generation": "code1_data24",
+        "attribute_uid": "4F5DDEA2543FCB9300000DF59A13A4FB",
+        "power": [
+          3358,
+          3777
+        ],
+        "quality": "Orange",
+        "items": [
+          {
+            "uid": "E03CE5EA67F4D3750003701C794AEEDE",
+            "source": "hunter/game system data/juice/item/player_gear_kneepads_f1_01_named.mitem",
+            "config_uid": "E03CE5EA67F4D36C00037019E9601291",
+            "config_source": "hunter/game system data/juice/itemgeneration/configs/configs_gear_kneepads_code1_data24.mitemgenerationconfigs",
+            "percentile": "100.0",
+            "pools": [
+              "B00501356AD0DA6C000F737C7F1902F9"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "fixed_minor_spot_on_accuracy",
@@ -145,9 +396,30 @@
         "精确无误",
         "Spot-on"
       ],
-      "verification": "当前Orange固定配置、100%和NamedAttributes常数上限及单位闭合；发行build与active选择未确定",
+      "verification": "40 级顶级具名本体的原生槽位、候选池、预设百分位和品质曲线。",
       "sources": [],
-      "active": true
+      "active": true,
+      "native_roll": {
+        "generation": "code1_data24",
+        "attribute_uid": "5D4179F15BF557AA00032C570AF8C977",
+        "power": [
+          3358,
+          3777
+        ],
+        "quality": "Orange",
+        "items": [
+          {
+            "uid": "B0050135685375DC0003707F8ABE3249",
+            "source": "hunter/game system data/juice/item/player_gear_holster_g1_01_named.mitem",
+            "config_uid": "B0050135685D488100037090FA1C5B0E",
+            "config_source": "hunter/game system data/juice/itemgeneration/configs/configs_gear_holster_code1_data24.mitemgenerationconfigs",
+            "percentile": "100.0",
+            "pools": [
+              "B00501356AD0DA6C000F737C7F1902F9"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "fixed_minor_ammo_dump_ammo_capacity",
@@ -157,9 +429,30 @@
         "弹药堆",
         "Ammo Dump"
       ],
-      "verification": "当前原生成员/固定属性UID与独立应用29.0.0显式Value对应；未将生成百分比缩放猜作数值；发行版本适用范围待核实",
+      "verification": "40 级顶级具名本体的原生槽位、候选池、预设百分位和品质曲线。",
       "sources": [],
-      "active": true
+      "active": true,
+      "native_roll": {
+        "generation": "code1_data24",
+        "attribute_uid": "4F5DDEA25284F3E00000062692378107",
+        "power": [
+          3358,
+          3777
+        ],
+        "quality": "Orange",
+        "items": [
+          {
+            "uid": "346395BC5DB97B9C000395EEFF9D4C99",
+            "source": "hunter/game system data/juice/item/player_gear_holster_h_named_01.mitem",
+            "config_uid": "346395BC5DB97DE3000397EAAB52865E",
+            "config_source": "hunter/game system data/juice/itemgeneration/configs/configs_gear_holster_code1_data24.mitemgenerationconfigs",
+            "percentile": "100.0",
+            "pools": [
+              "B00501356AD0DA6C000F737C7F1902F9"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "fixed_minor_punch_drunk_headshot_damage",
@@ -169,9 +462,30 @@
         "昏头胀脑",
         "Punch Drunk"
       ],
-      "verification": "当前原生成员/固定属性UID与独立应用29.0.0显式Value对应；未将生成百分比缩放猜作数值；发行版本适用范围待核实",
+      "verification": "40 级顶级具名本体的原生槽位、候选池、预设百分位和品质曲线。",
       "sources": [],
-      "active": true
+      "active": true,
+      "native_roll": {
+        "generation": "code1_data24",
+        "attribute_uid": "10E5BD55558185C100000891ED2BA4F1",
+        "power": [
+          3358,
+          3777
+        ],
+        "quality": "Orange",
+        "items": [
+          {
+            "uid": "5D4179F15D779C9A00035844F2135F71",
+            "source": "hunter/game system data/juice/item/player_gear_mask_i_named_01.mitem",
+            "config_uid": "5D4179F15D7A263F0003448C4DAB0414",
+            "config_source": "hunter/game system data/juice/itemgeneration/configs/configs_gear_mask_code1_data24.mitemgenerationconfigs",
+            "percentile": "214.0",
+            "pools": [
+              "B00501356AD0DA6C000F7365438259D5"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "fixed_minor_motherly_love_skill_health",
@@ -181,9 +495,30 @@
         "母性之爱",
         "Motherly Love"
       ],
-      "verification": "当前原生成员/固定属性UID与独立应用29.0.0显式Value对应；未将生成百分比缩放猜作数值；发行版本适用范围待核实",
+      "verification": "40 级顶级具名本体的原生槽位、候选池、预设百分位和品质曲线。",
       "sources": [],
-      "active": true
+      "active": true,
+      "native_roll": {
+        "generation": "code1_data24",
+        "attribute_uid": "F34855CA5BC757B600057D70CAB3DD2C",
+        "power": [
+          3358,
+          3777
+        ],
+        "quality": "Orange",
+        "items": [
+          {
+            "uid": "4CDCE5B25D822C960002D48AE7B3D644",
+            "source": "rogue/game system data/juice/item/player_gear_gloves_k_01_named_specializationadventure.mitem",
+            "config_uid": "4CDCE5B25D822CA7000349117EF37AA4",
+            "config_source": "hunter/game system data/juice/itemgeneration/configs/configs_gear_gloves_code1_data24.mitemgenerationconfigs",
+            "percentile": "400.0",
+            "pools": [
+              "B00501356AD0DA6C000F737C7F1902F9"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "fixed_minor_claws_out_melee_damage",
@@ -193,9 +528,30 @@
         "张牙舞爪",
         "Claws Out"
       ],
-      "verification": "当前原生成员/固定属性UID与独立应用29.0.0显式Value对应；未将生成百分比缩放猜作数值；发行版本适用范围待核实",
+      "verification": "40 级顶级具名本体的原生槽位、候选池、预设百分位和品质曲线。",
       "sources": [],
-      "active": true
+      "active": true,
+      "native_roll": {
+        "generation": "code1_data24",
+        "attribute_uid": "5D4179F15C13BC9000033F9CC5D321EC",
+        "power": [
+          3358,
+          3777
+        ],
+        "quality": "Orange",
+        "items": [
+          {
+            "uid": "5D4179F15D7B791D0004706AE4806729",
+            "source": "hunter/game system data/juice/item/player_gear_holster_m_named_02.mitem",
+            "config_uid": "5D4179F15D7B7AFE0004707B2EEEFE5B",
+            "config_source": "hunter/game system data/juice/itemgeneration/configs/configs_gear_holster_code1_data24.mitemgenerationconfigs",
+            "percentile": "400.0",
+            "pools": [
+              "B00501356AD0DA6C000F737C7F1902F9"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "fixed_minor_claws_out_pistol_damage",
@@ -205,9 +561,30 @@
         "张牙舞爪",
         "Claws Out"
       ],
-      "verification": "当前原生成员/固定属性UID与独立应用29.0.0显式Value对应；未将生成百分比缩放猜作数值；发行版本适用范围待核实",
+      "verification": "40 级顶级具名本体的原生槽位、候选池、预设百分位和品质曲线。",
       "sources": [],
-      "active": true
+      "active": true,
+      "native_roll": {
+        "generation": "code1_data24",
+        "attribute_uid": "5D31260057DBA943000093FA19FA4002",
+        "power": [
+          3358,
+          3777
+        ],
+        "quality": "Orange",
+        "items": [
+          {
+            "uid": "5D4179F15D7B791D0004706AE4806729",
+            "source": "hunter/game system data/juice/item/player_gear_holster_m_named_02.mitem",
+            "config_uid": "5D4179F15D7B7AFE0004707B2EEEFE5B",
+            "config_source": "hunter/game system data/juice/itemgeneration/configs/configs_gear_holster_code1_data24.mitemgenerationconfigs",
+            "percentile": "125.0",
+            "pools": [
+              "B00501356AD0DA6C000F737C7F1902F9"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "fixed_minor_emperor_s_guard_armor_regen",
@@ -217,9 +594,30 @@
         "御前护卫",
         "Emperor's Guard"
       ],
-      "verification": "当前Orange固定配置、100%和NamedAttributes常数上限及单位闭合；发行build与active选择未确定",
+      "verification": "40 级顶级具名本体的原生槽位、候选池、预设百分位和品质曲线。",
       "sources": [],
-      "active": true
+      "active": true,
+      "native_roll": {
+        "generation": "code1_data24",
+        "attribute_uid": "3797E3755C586D5B000327B8721BEF4D",
+        "power": [
+          3358,
+          3777
+        ],
+        "quality": "Orange",
+        "items": [
+          {
+            "uid": "5D4179F15D7B4F05000674DC363791C3",
+            "source": "hunter/game system data/juice/item/player_gear_kneepads_s_named_01.mitem",
+            "config_uid": "5D4179F15D7B55E00003449823B0E150",
+            "config_source": "hunter/game system data/juice/itemgeneration/configs/configs_gear_kneepads_code1_data24.mitemgenerationconfigs",
+            "percentile": "100.0",
+            "pools": [
+              "B00501356AD0DA6C000F737C7F1902F9"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "fixed_minor_p_caro_s_holster_weapon_damage",
@@ -229,37 +627,120 @@
         "痞子枪套",
         "Pícaro's Holster"
       ],
-      "verification": "当前Orange固定配置、100%和NamedAttributes常数上限及单位闭合；发行build与active选择未确定",
+      "verification": "40 级顶级具名本体的原生槽位、候选池、预设百分位和品质曲线。",
       "sources": [],
-      "active": true
+      "active": true,
+      "native_roll": {
+        "generation": "code1_data24",
+        "attribute_uid": "43A2C97052209A23000004CDD0FB54EC",
+        "power": [
+          3358,
+          3777
+        ],
+        "quality": "Orange",
+        "items": [
+          {
+            "uid": "F58BDD5662CEC0CE0007DE8BFD40B1C2",
+            "source": "hunter/game system data/juice/item/player_gear_holster_x_01_named.mitem",
+            "config_uid": "F58BDD5662CEBE230007DE84339E89C8",
+            "config_source": "hunter/game system data/juice/itemgeneration/configs/configs_gear_holster_code1_data24.mitemgenerationconfigs",
+            "percentile": "100.0",
+            "pools": [
+              "B00501356AD0DA6C000F737C7F1902F9"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "fixed_minor_incoming_repairs_y8s4",
       "minor_attribute_id": "minor_attribute_incoming_repairs",
-      "value": "",
+      "value": "30",
       "search_aliases": [
         "强力磁铁",
         "Magnet",
         "虹吸",
         "Siphon"
       ],
-      "verification": "data24 Orange 具名属性 UID 4F5DDEA253F8A5EA00000E15E4C7E82D；原生预设百分位 196.5，显示值待核实。",
+      "verification": "40 级顶级具名本体的原生槽位、候选池、预设百分位和品质曲线。",
       "sources": [],
-      "active": true
+      "active": true,
+      "native_roll": {
+        "generation": "code1_data24",
+        "attribute_uid": "4F5DDEA253F8A5EA00000E15E4C7E82D",
+        "power": [
+          3358,
+          3777
+        ],
+        "quality": "Orange",
+        "items": [
+          {
+            "uid": "B00501356AF0C6970003867243D48CB2",
+            "source": "hunter/game system data/juice/item/player_gear_kneepads_511_01_named.mitem",
+            "config_uid": "B00501356AF0C75D00038685AA7B5737",
+            "config_source": "hunter/game system data/juice/itemgeneration/configs/configs_gear_kneepads_code1_data24.mitemgenerationconfigs",
+            "percentile": "196.5",
+            "pools": [
+              "B00501356AD0DA6C000F737C7F1902F9"
+            ]
+          },
+          {
+            "uid": "B00501356AF0CB93000A5B84FCF2BAF9",
+            "source": "hunter/game system data/juice/item/player_gear_holster_u_01_named.mitem",
+            "config_uid": "B00501356AF0CC13000C9D19F353BEC3",
+            "config_source": "hunter/game system data/juice/itemgeneration/configs/configs_gear_holster_code1_data24.mitemgenerationconfigs",
+            "percentile": "196.5",
+            "pools": [
+              "B00501356AD0DA6C000F737C7F1902F9"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "fixed_minor_health_percent_y8s4",
       "minor_attribute_id": "minor_attribute_health_percent",
-      "value": "",
+      "value": "50",
       "search_aliases": [
         "健壮",
         "Thrive",
         "热情",
         "Hearty"
       ],
-      "verification": "data24 Orange 具名属性 UID 4F5DDEA25285EFCC00000781F23CF595；原生预设百分位 196.5，显示值待核实。",
+      "verification": "40 级顶级具名本体的原生槽位、候选池、预设百分位和品质曲线。",
       "sources": [],
-      "active": true
+      "active": true,
+      "native_roll": {
+        "generation": "code1_data24",
+        "attribute_uid": "4F5DDEA25285EFCC00000781F23CF595",
+        "power": [
+          3358,
+          3777
+        ],
+        "quality": "Orange",
+        "items": [
+          {
+            "uid": "B00501356AF0DF6B0018AEE047D39945",
+            "source": "hunter/game system data/juice/item/player_gear_gloves_b_01_named.mitem",
+            "config_uid": "B00501356AF0E0AC0019D1EFDDFFC77E",
+            "config_source": "hunter/game system data/juice/itemgeneration/configs/configs_gear_gloves_code1_data24.mitemgenerationconfigs",
+            "percentile": "196.5",
+            "pools": [
+              "B00501356AD0DA6C000F737C7F1902F9"
+            ]
+          },
+          {
+            "uid": "B00501356AF10E500003868FC0C51030",
+            "source": "hunter/game system data/juice/item/player_gear_holster_b1_01_named.mitem",
+            "config_uid": "B00501356AF10DAF00038683DCF88E84",
+            "config_source": "hunter/game system data/juice/itemgeneration/configs/configs_gear_holster_code1_data24.mitemgenerationconfigs",
+            "percentile": "196.5",
+            "pools": [
+              "B00501356AD0DA6C000F737C7F1902F9"
+            ]
+          }
+        ]
+      }
     }
   ]
 }

@@ -41,6 +41,10 @@ def level_power(definitions, level):
     raise ValueError('Level exceeds native power definitions')
 
 
+def level_power_bounds(definitions, level):
+    return level_power(definitions, level), level_power(definitions, level + 1) - 1
+
+
 def generation_curve_value(power, a, b, c):
     # The native bracket evaluator uses Power*A*A + Power*B + C, in binary32.
     a, b, c = map(f32, (a, b, c))

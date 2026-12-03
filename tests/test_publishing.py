@@ -39,6 +39,10 @@ class PublishingTests(unittest.TestCase):
         self.registry["entries"].append(row)
         return row
 
+    def bundle_report(self):
+        verify_bundle(self.output)
+        return (self.output / "publish-report.md").read_text(encoding="utf-8")
+
     def state(self, row, content=None):
         data = (self.root / row["source"]).read_bytes() if content is None else content
         state = {"title": row["title"], "namespace": row["namespace"], "content_hash": digest(data),
@@ -61,6 +65,39 @@ class PublishingTests(unittest.TestCase):
                     self.run_build()
                 self.assertFalse(self.output.exists())
 
+    def test_distribution_hold_excludes_renamed_bytes_and_indirect_consumers(self):
+        image = self.add('held', 'assets', 'File:Held.png', 6, b'local evidence', suffix='.png')
+        self.add('copy', 'assets', 'File:Copy.png', 6, b'local evidence', suffix='.png')
+        template = self.add('helper', 'templates', 'Template:Helper', 10, '[[File:Copy.png]]')
+        page = self.add('consumer', text='{{Helper}}')
+        self.baseline['entries'] = [self.state(row) for row in (image, template, page)]
+        self.add('independent', title='Independent')
+        self.add('native', 'assets', 'File:Native.png', 6, b'new game source', suffix='.png')
+        policy = self.root / 'publishing/distribution-holds.json'
+        policy.parent.mkdir()
+        value = {'schema_version': 1, 'asset_holds': [{'reason': 'Local research',
+                                                     'assets': {'held': image['content_sha256']}}],
+                 'local_only_paths': []}
+        self.write_json(policy, value)
+        manifest = self.run_build()
+        self.assertEqual([item['id'] for item in manifest['entries']], ['native','independent'])
+        self.assertEqual({row['id'] for row in manifest['distribution_holds']}, {'held', 'copy', 'helper', 'consumer'})
+        self.assertEqual(manifest['delete_candidates'], [])
+        self.assertEqual([p.name for p in (self.output / 'assets').iterdir()], ['native.png'])
+        verify_bundle(self.output, self.root)
+        value['local_only_paths'].append('evidence/research')
+        self.write_json(policy, value)
+        with self.assertRaisesRegex(ValueError, 'Distribution policy changed'):
+            ManualPublisher().prepare(self.output, root=self.root)
+        replacement = b'new native icon at the same address'
+        (self.root / image['source']).write_bytes(replacement)
+        image['content_sha256'] = digest(replacement)
+        self.output = self.root/'dist/rebuilt'
+        manifest = self.run_build()
+        self.assertIn('held', {row['id'] for row in manifest['entries']})
+        self.assertEqual({row['id'] for row in manifest['distribution_holds']}, {'copy','helper','consumer'})
+        self.assertIn('MANUAL', ManualPublisher().prepare(self.output, root=self.root))
+
     def test_huiji_asset_rejects_svg_source_or_file_title_before_build(self):
         self.registry["target"] = self.baseline["target"] = "huijiwiki-td2"
         for suffix, title in [(".svg", "File:Art.png"), (".png", "File:Art.SVG")]:
@@ -75,7 +112,7 @@ class PublishingTests(unittest.TestCase):
     def test_svg_bundle_for_another_target_cannot_be_prepared_for_huiji(self):
         self.add("art", "assets", "File:Art.svg", 6, b"<svg/>", suffix=".svg")
         manifest = self.run_build()
-        self.assertIn("File:Art.svg", ManualPublisher().prepare(self.output))
+        self.assertIn("File:Art.svg", self.bundle_report())
         manifest["target"] = "huijiwiki-td2"
         for suffix in (".svg", ".png"):
             with self.subTest(declared_suffix=suffix):
@@ -83,7 +120,7 @@ class PublishingTests(unittest.TestCase):
                 manifest["entries"][0].update(source="assets/art" + suffix, title="File:Art" + suffix)
                 self.reseal_for_test(manifest)
                 with self.assertRaisesRegex(ValueError, "SVG"):
-                    ManualPublisher().prepare(self.output)
+                    self.bundle_report()
 
     def test_equipment_lua_image_fields_resolve_registered_weapons_and_skins(self):
         images = [self.add(key, 'assets', 'File:'+filename, 6, key.encode(), suffix='.png')
@@ -122,7 +159,7 @@ class PublishingTests(unittest.TestCase):
             self.assertLess(order.index(image['id']), position)
             self.assertLess(position, order.index(ordinary_page['id']))
             self.assertEqual(source['asset_relationships'], [])
-        report = ManualPublisher().prepare(self.output).split('## CREATE')[0]
+        report = self.bundle_report().split('## CREATE')[0]
         self.assertLess(report.index(image['title']), report.index(nav['title']))
 
     def test_new_and_removed_file_links_follow_the_next_candidate(self):
@@ -168,7 +205,7 @@ class PublishingTests(unittest.TestCase):
         image, consumer = by_id['image'], by_id['consumer']
         self.assertTrue(image['pending_move_from'])
         self.assertEqual(consumer['asset_relationships'], ['image'])
-        report = ManualPublisher().prepare(self.output).split('## CREATE')[0]
+        report = self.bundle_report().split('## CREATE')[0]
         self.assertLess(report.index(image['title']), report.index(consumer['title']))
         for change, diagnostic in [('omit', '依赖与来源不符'), ('extra', '依赖与来源不符'), ('reverse', '依赖顺序')]:
             with self.subTest(change=change):
@@ -182,7 +219,7 @@ class PublishingTests(unittest.TestCase):
                     manifest['entries'].reverse()
                 self.reseal_for_test(manifest)
                 with self.assertRaisesRegex(ValueError, diagnostic):
-                    ManualPublisher().prepare(self.output)
+                    self.bundle_report()
 
     def reseal_for_test(self, manifest):
         self.write_json(self.output / 'manifest.json', manifest)
@@ -212,7 +249,7 @@ class PublishingTests(unittest.TestCase):
         self.assertIsNone(manifest['address_moves'][0]['target_observation'])
         self.assertIn('ADDRESS_MIGRATION_REQUIRES_REVIEW',manifest['entries'][0]['conflicts'])
         self.assertEqual(json.loads(self.baseline_path.read_text('utf8'))['entries'],[old])
-        self.assertIn('`Item` → `类型-Item`',ManualPublisher().prepare(self.output))
+        self.assertIn('`Item` → `类型-Item`',self.bundle_report())
 
     def add_move(self, entry_id, namespace):
         asset = namespace == 6
@@ -242,7 +279,7 @@ class PublishingTests(unittest.TestCase):
         self.assertTrue(all(r['move_options']['preserve_history'] and r['move_options']['reason'] == '' for r in moves.values()))
         self.assertEqual(manifest['file_write_policy']['summary'], '')
         self.assertEqual(manifest['file_write_policy']['new_description'], '')
-        report = ManualPublisher().prepare(self.output)
+        report = self.bundle_report()
         self.assertNotIn('TD2-image', report.split('## UPLOAD\n', 1)[1].split('## UNCHANGED', 1)[0])
         self.assertNotIn('类型-page', report.split('## CREATE\n', 1)[1].split('## UPDATE', 1)[0])
 
@@ -287,11 +324,11 @@ class PublishingTests(unittest.TestCase):
             with self.subTest(entry=entry_id):
                 self.assertEqual(moves[entry_id]['execution_action'], 'HOLD_SOURCE_DRIFT')
                 self.assertIn('MOVE_SOURCE_DRIFT', entries[entry_id]['conflicts'])
-        self.assertIn('HOLD_SOURCE_DRIFT', ManualPublisher().prepare(self.output))
+        self.assertIn('HOLD_SOURCE_DRIFT', self.bundle_report())
         moves['revision']['execution_action'] = moves['matched']['execution_action']
         self.reseal_for_test(manifest)
         with self.assertRaisesRegex(ValueError, 'Move action'):
-            ManualPublisher().prepare(self.output)
+            self.bundle_report()
 
     def test_offline_validation_requires_explicit_false_approval(self):
         self.add()
@@ -302,7 +339,7 @@ class PublishingTests(unittest.TestCase):
             with self.subTest(approval=approval):
                 self.write_json(path, {**{k: v for k,v in original.items() if k != 'production_approved'}, **approval})
                 with self.assertRaisesRegex(ValueError, 'production_approved'):
-                    ManualPublisher().prepare(self.output)
+                    self.bundle_report()
 
     def test_prepare_rejects_unsafe_move_contract_even_with_resealed_hashes(self):
         original = self.run_build(list(self.add_move('image', 6)))
@@ -323,7 +360,7 @@ class PublishingTests(unittest.TestCase):
                 validation['manifest_hash'] = digest((self.output / 'manifest.json').read_bytes())
                 self.write_json(self.output / 'validation.json', validation)
                 with self.assertRaises(ValueError):
-                    ManualPublisher().prepare(self.output)
+                    self.bundle_report()
 
     def test_retained_retired_baseline_does_not_become_deletion_candidate(self):
         self.add()
@@ -370,7 +407,7 @@ class PublishingTests(unittest.TestCase):
         self.assertEqual([(entry['id'], entry['operation']) for entry in result['entries']], [('item', 'create')])
         self.assertEqual({(entry['title'], entry['namespace']) for entry in result['delete_candidates']}, set(removed))
         self.assertEqual(json.dumps(json.loads(self.baseline_path.read_text(encoding='utf8')), ensure_ascii=False), original)
-        self.assertIn('零件:Old.js', ManualPublisher().prepare(self.output))
+        self.assertIn('零件:Old.js', self.bundle_report())
 
     def test_removed_formal_mapping_remains_a_deletion_candidate(self):
         row = self.add()
@@ -397,7 +434,7 @@ class PublishingTests(unittest.TestCase):
         self.assertEqual(len(manifest["entries"]), 6)
         self.assertEqual((self.root / manual["source"]).read_bytes(), original)
         self.assertTrue(all(r["conflicts"] == ["REMOTE_UNVERIFIED"] for r in manifest["entries"]))
-        report = ManualPublisher().prepare(self.output)
+        report = self.bundle_report()
         for heading in ("CREATE", "UPDATE", "UPLOAD", "UNCHANGED", "CONFLICT", "DELETE"):
             self.assertIn(f"## {heading}", report)
         self.assertIn("File:Item.png", report)
@@ -491,7 +528,7 @@ class PublishingTests(unittest.TestCase):
         self.assertEqual(before["delete_candidates"], after["delete_candidates"])
         self.assertTrue(all(row["operation"] == "unchanged" for row in after["entries"]))
         self.assertTrue(all(row["conflicts"] == ["REMOTE_UNVERIFIED"] for row in after["entries"]))
-        ManualPublisher().prepare(self.output)
+        self.bundle_report()
         validation = json.loads((self.output / "validation.json").read_text(encoding="utf8"))
         self.assertFalse(validation["production_approved"])
 
@@ -544,7 +581,7 @@ class PublishingTests(unittest.TestCase):
         manifest = self.run_build()
         (self.output / manifest["entries"][0]["file"]).write_bytes(b"tampered")
         with self.assertRaises(ValueError):
-            ManualPublisher().prepare(self.output)
+            self.bundle_report()
 
     def test_extra_file_rejected(self):
         self.run_build()

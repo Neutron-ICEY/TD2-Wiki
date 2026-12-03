@@ -15,6 +15,9 @@ from .locations import SourceLocations
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_INDEX = 'data/asset-import/text-sources.json'
+MAINTAINED_CATALOGS = {'business_brands': 'data/brand-sets/brands.json',
+                       'business_bonuses': 'data/brand-sets/bonuses.json'}
+EQUIPMENT_RECORDS = 'data/equipment/records.json'
 RULE_VERSION = 1
 MISSING = object()
 RESOURCE_NAMESPACE = 'Division2BuildTool.Resources.Resx.AppResources'
@@ -95,9 +98,10 @@ class TextLibrary:
         self.definition_spec = data.get('native_definitions')
         self.definitions_loaded = None
 
-    def _read(self, spec):
-        require(isinstance(spec, dict) and isinstance(spec.get('sha256'), str)
-                and re.fullmatch('[0-9a-f]{64}', spec['sha256']), 'INVALID_INPUT_REFERENCE')
+    def _read(self, spec, maintained=False):
+        if not maintained:
+            require(isinstance(spec, dict) and isinstance(spec.get('sha256'), str)
+                    and re.fullmatch('[0-9a-f]{64}', spec['sha256']), 'INVALID_INPUT_REFERENCE')
         name = spec.get('file')
         try:
             data = self.locations.resolve(local_file(self.root, name)).read_bytes()
@@ -105,13 +109,14 @@ class TextLibrary:
             raise TextError('INPUT_MISSING', name) from None
         except OSError:
             raise TextError('INPUT_UNREADABLE', name) from None
-        if sha256(data) != spec['sha256']:
+        digest = sha256(data)
+        if not maintained and digest != spec['sha256']:
             raise TextError('INPUT_HASH_MISMATCH', name)
         try:
             text = data.decode('utf-8-sig')
         except UnicodeError:
             raise TextError('INVALID_UTF8', name) from None
-        info = dict(file=name, sha256=spec['sha256'], bytes=len(data), encoding='utf-8',
+        info = dict(file=name, sha256=digest, bytes=len(data), encoding='utf-8',
                     bom=data.startswith(b'\xef\xbb\xbf'), crlf=data.count(b'\r\n'),
                     lf_without_cr=data.count(b'\n') - data.count(b'\r\n'),
                     cr_without_lf=data.count(b'\r') - data.count(b'\r\n'))
@@ -442,10 +447,32 @@ class TextLibrary:
         return records,dict(input_records=len(data['records']),dictionary_entries_recovered=recovered,
                             already_registered=excluded,unique_alias_pairs=len({(r['key'],r['dictionary_output_key']) for r in records}))
 
-    def _business(self, source, data):
+    def _business(self, source, data, docs):
         brands = source['format'] == 'business_brands'
         collection = 'brands' if brands else 'attributes'
         require(isinstance(data, dict) and isinstance(data.get(collection), list), 'INVALID_BUSINESS_CATALOG')
+        if brands and data.get('schema_version') == 2:
+            equipment = docs['equipment_records']['entities']
+            spec = source['evidence']['equipment_records']
+            actual = dict(source, file=spec['file'], sha256=spec['sha256'])
+            records = []
+            for row in data['brands']:
+                uid, native = row['entity_ref'], row['native']
+                require(row.get('native_available') is not False and uid == 'set:' + native['uid'].lower(),
+                        'NATIVE_BRAND_IDENTITY_UNVERIFIED')
+                fields = equipment[uid]['fields']
+                for field, language in (('套装全称', 'zh'), ('英文原名', 'en')):
+                    context = dict(namespace='wiki_business/brands', source_kind='reviewed_business_name',
+                                   language=language, culture=None, application_version=None, game_version=None,
+                                   revision=actual['sha256'])
+                    where = dict(pointer='/entities/' + pointer(uid) + '/fields/' + pointer(field))
+                    record = self._record(actual, context, row['entity_key'], fields[field], where,
+                                          'business_name', verification=native)
+                    record['relations'].append(dict(kind='native_guid_reference', status='maintained_entity_binding',
+                                                    resource_file=native['source'], resource_uid=native['uid'],
+                                                    locale_guid=native['locale_guid']))
+                    records.append(record)
+            return records, dict(input_records=len(data['brands']))
         records = []
         for i, row in enumerate(data[collection]):
             if brands:
@@ -501,13 +528,16 @@ class TextLibrary:
         inputs = []
         current_file = source.get('file')
         try:
-            snapshot={k:source.get(k) for k in ('id','file','sha256','format','batch_ref','evidence')}
-            if 'locale' in source: snapshot['locale']=source['locale']
-            source = dict(source, snapshot_id=identity(snapshot))
             fmt = source.get('format')
             require(fmt in ('menus_csv', 'app_names', 'app_resources', 'app_dictionary', 'attributes_json', 'business_brands', 'business_bonuses', 'native_literals'),
                     'UNSUPPORTED_TEXT_FORMAT')
-            raw, text, info = self._read(source)
+            maintained = source.get('maintained_catalog') is True
+            if maintained:
+                require(MAINTAINED_CATALOGS.get(fmt) == source['file'], 'UNSUPPORTED_MAINTAINED_CATALOG')
+                raw, text, info = self._read(source, maintained=True)
+                source = dict(source, sha256=info['sha256'])
+            else:
+                raw, text, info = self._read(source)
             inputs.append(dict(info, role='text_input'))
             docs = {}
             for role, spec in source.get('evidence', {}).items():
@@ -515,6 +545,17 @@ class TextLibrary:
                 data, _, metadata = self._read(spec)
                 docs[role] = json_document(data)
                 inputs.append(dict(metadata, role=role))
+            if maintained and fmt == 'business_brands':
+                current_file = EQUIPMENT_RECORDS
+                data, _, metadata = self._read({'file': EQUIPMENT_RECORDS}, maintained=True)
+                docs['equipment_records'] = json_document(data)
+                inputs.append(dict(metadata, role='equipment_records'))
+                source['evidence'] = {**source.get('evidence', {}), 'equipment_records':
+                                      {'file': EQUIPMENT_RECORDS, 'sha256': metadata['sha256']}}
+            snapshot = {k: source.get(k) for k in ('id','file','sha256','format','batch_ref','evidence')}
+            if 'locale' in source:
+                snapshot['locale'] = source['locale']
+            source = dict(source, snapshot_id=identity(snapshot))
             current_file = source['file']
             if fmt == 'menus_csv':
                 records, stats = self._menus(source, text, docs)
@@ -531,7 +572,7 @@ class TextLibrary:
                 elif fmt == 'native_literals':
                     records, stats = self._native_literals(source, data)
                 else:
-                    records, stats = self._business(source, data)
+                    records, stats = self._business(source, data, docs)
             recovery_issues = stats.pop('recovery_issues', [])
             return dict(source_id=source['id'], records=records, stats=dict(stats, observations=len(records)),
                         inputs=inputs, issues=recovery_issues)

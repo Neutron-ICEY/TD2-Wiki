@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "asset_holds": [
+    {
+      "reason": "历史社区应用自制图形，当前 Wiki 地址已改用可追溯的游戏图标。旧图用于内部证据。",
+      "assets": {
+        "reader-image-621650561e9cda80": "1c019782d2106511ac0eb2c50cb5eb1702b38df319d874df53e1ab1d3b4a635a",
+        "equipment-improvised-icon": "7172977f8c1f814b393db237789f88b7e6a572f4b2b57b2a33e8c79494f0a5d4"
+      }
+    }
+  ],
+  "local_only_paths": [
+    "data/asset-import/native-icons.json",
+    "data/asset-import/ui-project-copies.json",
+    "data/asset-import/ui-targets.json",
+    "data/equipment/weapon-reference.json",
+    "dist",
+    "docs/audit",
+    "docs/research",
+    "evidence/asset-import/inputs",
+    "evidence/asset-import/native",
+    "evidence/asset-import/records/asset-import",
+    "evidence/research/community-source-closeout-20261203",
+    "evidence/research/native-provenance-20261203",
+    "incoming",
+    "publishing/image-publications.json",
+    "reference",
+    "resources",
+    "tests/fixtures/resource-corpus.json",
+    "tests/fixtures/resource-corpus.zip"
+  ]
+}

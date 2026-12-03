@@ -75,7 +75,6 @@
 !/tests/fixtures/huiji-gadget-site-contract.json
 !/tests/fixtures/infobox-native-reference.json
 !/tests/fixtures/phase16-pf55-final.json
-!/tests/fixtures/resource-corpus.json
 !/tests/fixtures/equipment-native/sources.json
 !/tests/fixtures/exotic-gear/*.evidence.json
 !/tests/fixtures/exotic-gear/*.wiki
@@ -142,3 +141,4 @@ _netrc
 auth.json
 session.json
 token.json
+!/publishing/distribution-holds.json

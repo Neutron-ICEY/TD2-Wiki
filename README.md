@@ -1,6 +1,6 @@
 ![TD2 Wiki — 《全境封锁2》中文社区 Wiki](docs/readme-assets/header-phoenix.png)
 
-本仓库维护《全境封锁2》中文社区灰机 Wiki 的开源站点内容、结构化资料、Lua Reader、浏览器端表单编辑器，以及离线预览与发布工具链。
+本仓库维护《全境封锁2》中文社区灰机 Wiki 的开源站点内容、结构化资料、Lua Reader、浏览器端表单编辑器，以及离线预览与发布工具链。正式游戏资料依据游戏原生定义、本地化与独立验证维护。
 
 <p>
   <a href="https://td2.huijiwiki.com/"><img src="docs/readme-assets/buttons/btn-wiki.png" width="104" height="32" alt="访问 Wiki"></a>

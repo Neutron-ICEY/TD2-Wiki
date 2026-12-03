@@ -250,6 +250,9 @@ def report_for(manifest):
              "", "模式：MANUAL。此报告不执行任何线上写入。",
              "操作是相对最后一次确认发布的 baseline 计算的本地意图；不是线上状态结论。",
              "远端快照仅供审核，可能过期。编辑前必须再次检查实际 revision / 文件版本。", ""]
+    if manifest.get('distribution_holds'):
+        holds = manifest['distribution_holds']
+        lines.extend(['## 暂停分发', '', f'{len(holds)} 项未导出。资产及其消费者详见 manifest.json。', ''])
     lines.extend(["## 资产依赖顺序", "",
                   "manifest.json 的 entries 按资产前置关系排序。以下列出本批需变更或移动的前置文件及其消费者。操作分类见后文。", ""])
     changed_assets = {r["id"] for r in manifest["entries"] if r["kind"] == "assets"
@@ -288,10 +291,10 @@ def report_for(manifest):
         lines.extend('- `' + md(m['from_title']) + '` → `' + md(m['to_title']) + '`（' + md(m['id']) + '）— ' + md(m['execution_action']) + '; noredirect=' + str(m['move_options']['noredirect']).lower() + '; NOT_EXECUTED' for m in manifest['address_moves'])
         lines.append('')
     lines.extend(["## 人工审核和发布步骤", "",
-                  "1. 检查 Git diff、修改原因、entity 映射、资产授权、模板/Lua 依赖及页面预览。",
+                  "1. 核对 Git 差异、实体映射、资产来源、模板与 Lua 依赖及页面预览。",
                   "2. 读取线上当前内容及 revision。无 baseline 的现有页面先人工对账；有 drift 时先将人工修改回收到 Git，再重建审核包。",
                   "3. 解决本批冲突，按依赖先发布资产、数据、模块和模板，再发布引用页面。",
-                  "4. 按已审核的操作保存文本或首次上传图片；图片摘要、原因和新文件简介留空，不额外填说明。移动保留原有文件简介与历史，不复制上传已有图片替代移动。删除走独立人工流程。",
+                  "4. 按已审核的操作保存文本、首次上传图片或在原 File 地址上传新版本。图片摘要、原因和新文件简介留空。上传新版本及原生移动均保留现有文件简介与历史。删除走独立人工流程。",
                   "5. 核对实际保存结果并更新成功项的 baseline 和回执；文本记录实际内容与 revision，文件以浏览器上传成功状态及必要轻量确认为准。",
                   "6. 部分失败只记录已验证成功的项，停止并重新核对其余项。", ""])
     return "\n".join(lines)
@@ -312,6 +315,7 @@ def formal_resource_titles(root):
 
 
 def build(root, registry_path, baseline_path, output, snapshot_path=None):
+    from . import distribution
     registry = read_json(registry_path)
     require(registry.get("schema_version") == 1, "不支持的 registry 版本")
     require(registry.get("mode") == "MANUAL", "当前仅实现 MANUAL，不支持生产 API 发布")
@@ -321,6 +325,8 @@ def build(root, registry_path, baseline_path, output, snapshot_path=None):
     baseline = load_state(baseline_path, target, root=root)
     remote = load_state(snapshot_path, target, snapshot=True)
     entries, blobs, titles, ids = [], {}, set(), set()
+    distribution_digest, holds, _ = distribution.load(root)
+    reasons = distribution.asset_reasons(registry['entries'], holds)
     prefixes = registry.get("namespace_prefixes", {})
     for source in registry["entries"]:
         entry_id, kind = source["id"], source["kind"]
@@ -352,6 +358,9 @@ def build(root, registry_path, baseline_path, output, snapshot_path=None):
         path = safe_path(root, source["source"])
         expected_root = (root / ("assets" if kind == "assets" else f"wiki/{kind}")).resolve()
         require(is_within(path, expected_root), "源文件不在对应 wiki/<kind> 或 assets 目录")
+        if entry_id in reasons:
+            entries.append(source)
+            continue
         require(path.is_file(), "源文件不存在")
         require(not any(part.startswith(".") for part in Path(source["source"]).parts), "不导出隐藏文件")
         data = path.read_bytes()
@@ -391,6 +400,15 @@ def build(root, registry_path, baseline_path, output, snapshot_path=None):
         entries.append(row)
         blobs[relative] = data
     assets = AssetDependencies(entries, lambda row: blobs[row["file"]].decode("utf-8"))
+    blocked = distribution.blocked_entries(entries, assets, reasons)
+    distribution_holds = []
+    for row in entries:
+        if row['id'] in blocked:
+            distribution_holds.append({'id': row['id'], 'title': row['title'], 'namespace': row['namespace'],
+                                       'assets': sorted(blocked[row['id']]), 'reason': reasons.get(row['id'])})
+            if 'file' in row:
+                del blobs[row['file']]
+    entries = [r for r in entries if r['id'] not in blocked]
     for row in entries:
         if row["asset_relationships"]:
             row["declared_asset_relationships"] = row["asset_relationships"]
@@ -406,6 +424,7 @@ def build(root, registry_path, baseline_path, output, snapshot_path=None):
     for move in pending_moves:
         require(isinstance(move, dict) and set(move) == {'id', 'namespace', 'from_title', 'from_source'},
                 'Pending move fields must not override the native move policy')
+        require(move['id'] not in blocked, 'Move requires distribution review: ' + move['id'])
         require(move['id'] in current_by_id, 'Move references unknown registry ID')
         require(move['id'] not in move_ids, 'Duplicate move registration ID')
         move_ids.add(move['id'])
@@ -438,6 +457,7 @@ def build(root, registry_path, baseline_path, output, snapshot_path=None):
     manifest = {"schema_version": 1, "mode": "MANUAL", "target": target,
                 "built_at": datetime.now(timezone.utc).isoformat(), "hash_algorithm": "sha256",
                 "address_moves": move_plan, "file_write_policy": file_write_policy(),
+                "distribution_policy_sha256": distribution_digest, "distribution_holds": distribution_holds,
                 "comparison": "last_confirmed_baseline", "entries": entries,
                 "delete_candidates": [baseline[k] for k in sorted(baseline)
                                       if k not in maintained_titles and baseline[k].get("retired") is not True]}
@@ -459,7 +479,7 @@ def build(root, registry_path, baseline_path, output, snapshot_path=None):
     return manifest
 
 
-def verify_bundle(bundle):
+def verify_bundle(bundle, root=None):
     manifest = read_json(bundle / "manifest.json")
     validation = read_json(bundle / "validation.json")
     require(validation.get("status") == "passed" and validation.get("scope") == "offline_publish_contract",
@@ -471,6 +491,19 @@ def verify_bundle(bundle):
     require(manifest.get('file_write_policy') == file_write_policy(), 'File write policy is missing or unsafe')
     rows = {row['id']: row for row in manifest['entries']}
     require(len(rows) == len(manifest['entries']), '包内重复登记 ID')
+    blocked = manifest.get('distribution_holds', [])
+    excluded = {row['id'] for row in blocked}
+    require(len(excluded) == len(blocked) and not (excluded & rows.keys()), 'Held item present in publication bundle')
+    excluded_titles = {title_key(row['title'], row['namespace']) for row in blocked}
+    require(not any(title_key(row['title'], row['namespace']) in excluded_titles for row in manifest['delete_candidates']),
+            'Held item listed as a deletion candidate')
+    if root is not None:
+        from . import distribution
+        distribution_digest, held, _ = distribution.load(root)
+        require(distribution_digest == manifest.get('distribution_policy_sha256'),
+                'Distribution policy changed. Build a fresh publication bundle.')
+        require(not any(row['kind'] == 'assets' and row['content_hash'] in held for row in rows.values()),
+                'Third-party file is blocked in the current distribution policy')
     moves = manifest.get('address_moves')
     require(isinstance(moves, list), 'Missing address move contract')
     move_ids = set()
@@ -553,7 +586,7 @@ def main():
             print(f"MANUAL: {len(manifest['entries'])} entries exported to {output}")
         else:
             from .publisher import ManualPublisher
-            print(ManualPublisher().prepare(args.bundle.resolve()))
+            print(ManualPublisher().prepare(args.bundle.resolve(), root=Path.cwd()))
     except PublishError as error:
         parser.exit(1, f"发布流程失败：{error}\n")
     except (ValueError, OSError, KeyError, TypeError, AttributeError) as error:

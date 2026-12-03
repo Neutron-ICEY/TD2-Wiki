@@ -41,8 +41,10 @@ class Media:
         self.payloads = {}
         self.atlases = {}
 
-    def atlas(self, path):
-        if path not in self.atlases:
+    def atlas(self, path, wanted=(), preferred=None):
+        preferred = preferred or {}
+        key = path, tuple(sorted(wanted)), tuple(sorted(preferred.items()))
+        if key not in self.atlases:
             text = (self.current/'raw_files'/(path+'.decompiled')).read_text('utf8')
             texture = 'images/'+str(PurePosixPath(re.search(r'myTexture = "([^"]+)"',text)[1].lower()).with_suffix('.png'))
             data = (self.current/texture).read_bytes()
@@ -51,20 +53,29 @@ class Media:
             dimensions = tuple(int(re.search('myTexture'+key+r' = (\d+)',text)[1]) for key in ('Width','Height'))
             if image.size != dimensions:
                 raise ValueError('Atlas texture dimensions changed ' + path)
-            for cell in re.findall(r'\{([^{}]*\bmyName = "[^"]+"[^{}]*)\}',text):
+            cells = re.findall(r'\{([^{}]*\bmyName = "[^"]+"[^{}]*)\}',text)
+            if len(cells) != int(re.search(r'mySpriteCount = (\d+)',text)[1]):
+                raise ValueError('Incomplete native atlas ' + path)
+            for cell in cells:
                 name = re.search(r'myName = "([^"]+)"',cell)[1]
+                uid = sprite_id(name)
+                # Some older atlas cells retain mixed case in the export. A
+                # targeted lookup accepts only matches to the declared native ID.
+                ids = {uid, sprite_id(name.lower())}.intersection(wanted) if wanted else {uid}
+                if not ids:
+                    continue
                 x,y,w,h = [float(re.search(r'my'+key+r' = ([^,\s}]+)',cell)[1]) for key in 'XYWH']
                 rect = tuple(round(v*n) for v,n in zip((x,y,x+w,y+h),dimensions*2))
                 if not (0 <= rect[0] < rect[2] <= image.width and 0 <= rect[1] < rect[3] <= image.height):
                     raise ValueError('Invalid native atlas bounds for ' + name)
-                uid = sprite_id(name)
-                if uid in glyphs:
-                    raise ValueError('Ambiguous sprite ID ' + name)
-                glyphs[uid] = (name, rect)
-            if len(glyphs) != int(re.search(r'mySpriteCount = (\d+)',text)[1]):
-                raise ValueError('Incomplete native atlas ' + path)
-            self.atlases[path] = image, texture, glyphs
-        return self.atlases[path]
+                for uid in ids:
+                    if uid in preferred and rect != preferred[uid]:
+                        continue
+                    if uid in glyphs:
+                        raise ValueError('Ambiguous sprite ID ' + name)
+                    glyphs[uid] = (name, rect)
+            self.atlases[key] = image, texture, glyphs
+        return self.atlases[key]
 
     def add(self, kind, key, label, owner, provenance, content):
         digest = hashlib.sha256(content).hexdigest()

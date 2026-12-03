@@ -24,6 +24,10 @@ PRIVATE_TESTS = {
         'test_text_library.HistoricalTextInputTests.test_archived_inputs_fail_closed_without_current_data_fallback',
         'test_text_library.HistoricalTextInputTests.test_changed_snapshot_registry_is_rejected',
     ),
+    'historical application image mapping': (
+        'test_brand_publication.BrandPublicationTests.test_historical_source_name_approval_and_mapping_are_required_independently',
+        'test_brand_publication.BrandPublicationTests.test_preflight_separates_all_required_states',
+    ),
     'tests/fixtures/equipment-native/hunter and rogue': (
         'test_equipment_native.NativeImportTests.test_generation_version_is_read_from_native_table',
         'test_equipment_native.NativeImportTests.test_memento_talent_relation_is_followed_and_missing_target_is_unavailable',
