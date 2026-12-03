@@ -163,6 +163,10 @@ class Library:
                                      selected_raw_path=row.get('selected_raw_path'),
                                      semantic_identity_scope=row.get('semantic_identity_scope'))]
                 item['source'] = source({})
+                current = (self.wiki_assets or {}).get(row['registry_id'], {}).get('content_sha256')
+                if current and current != row['source_sha256']:
+                    item.update(path=None, file_state='historical', historical_observation=True)
+                    item['uses'][0]['status'] = 'previous_file_version'
             else:
                 # Historical source_sha256 here may mean the PARENT, never the output.
                 digest = row.get('derived_sha256') or row.get('native_crop_sha256') or row.get('sha256')

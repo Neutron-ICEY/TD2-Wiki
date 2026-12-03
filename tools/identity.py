@@ -62,8 +62,13 @@ def read_json(path):
             material=(g.get('material') or {}).get('display',{})
             material['brand_ref']=g['id']
         return data
-    # Application source identity/evidence remains intact; current addresses are derived.
+    # Brand names and addresses use the same maintained fields as the Reader.
     for b in data['brands']:
+        if data.get('schema_version') == 2:
+            record = records[b['entity_ref']]
+            b.update(zh_name=display_name(record), en_name=record['fields']['英文原名'])
+            if record.get('visuals', {}).get('logo') != b['asset_ref']:
+                raise ValueError('BRAND_LOGO_REFERENCE_MISMATCH: ' + b['entity_ref'])
         a=by_id[b['asset_ref']];b['wiki_filename']=a['title'].split(':',1)[-1]
         b['published_icon']={'wiki_file':b['wiki_filename'],'confirmed_on_wiki':(6,b['wiki_filename']) in published,'local_available':(root/a['source']).is_file()}
     data['entity_names']={id:display_name(e) for id,e in records.items()}

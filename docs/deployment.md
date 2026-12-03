@@ -8,6 +8,8 @@ Wiki 页面、模板、Lua、图片以 `publishing/registry.json` 登记；前�
 
 先按 [装备维护](equipment-maintenance.md) 回收本批线上修改、导入并生成资料。上游完成字段、关系及代表页面验证，发布工具负责路径、目标、所有权和产物一致性。
 
+命中分发登记的现行文件及其消费者列入 `distribution_holds`。原生图档按 Registry 正常进入审核包。[分发登记](publishing-contract.md#分发登记)
+
 从仓库根目录运行，`$py` 按 [README](../README.md) 或 [AGENTS](../AGENTS.md#python-与验证) 指向项目 Python 3.12+ 解释器：
 
 ```powershell
@@ -18,7 +20,7 @@ node ui/editor/production/build.cjs dist/frontend-review
 & $py -B -m tools.brand_sets.production --output dist/frontend-review
 ```
 
-每次使用新输出目录。Reader / Editor 组装检查当前完整输入清单、工具链及产物；该检查不重复编译。`--resources-only` 可仅组装前端资源与 Gadget 登记。
+每次使用新输出目录。Reader / Editor 组装检查当前完整输入清单、工具链及产物。`--resources-only` 可仅组装前端资源与 Gadget 登记。
 
 按 `publish-report.md` 的“资产依赖顺序”核对本批文件与消费者。每个消费者的完整前置资产 ID 在 `manifest.json` 的 `asset_relationships` 中。Reader / Editor 完整组装的 `resource-plan.json` 也列出对应 File 标题。导航新增链接时，先就绪目标页面及具名装备等章节锚点，再更新导航模板。
 
@@ -31,6 +33,8 @@ Runtime 和 Entry 分别位于 `Gadget:TD2EditorRuntime.js`、`Gadget:TD2EditorE
 `publishing/baseline.json` 记录真实确认的线上文本 hash、revision，以及文件的上传版本。它用于发布比较；`data/equipment/native-baseline.json` 用于原生语义比较，两者不能互相替代。首次纳管线上对象时记录实际状态，不把本地预期内容登记成已发布。
 
 保存成功后核对结果，只更新实际成功对象的 baseline 和回执。文件上传使用浏览器成功状态和必要轻量确认，不例行重新下载原图。Wiki Edit summary、文件简介和上传摘要默认留空；仅按用户要求、站点强制项或必要版权署名填写，不添加哈希、素材提取、测试、审核或发布过程等技术记录。文件简介清理不通过重新上传、删除文件或隐藏历史实现。
+
+同名原生图档替换按 `UPLOAD` 的 `update` 候选处理。核对现行文件修订和站内前置关系，获批后在原 File 地址上传新版本，保留描述页和文件历史。文件现行版本已与候选一致时只核实回执。
 
 构建报告里的 create / update / unchanged 是本地意图。没有新远端观察时会报告未核实；删除仅列候选，不执行。完整字段见 [发布契约](publishing-contract.md)。
 

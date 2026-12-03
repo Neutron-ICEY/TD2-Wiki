@@ -81,7 +81,7 @@ class ImageNamingTests(unittest.TestCase):
         self.assertEqual(len({title_key(r['title'],r['namespace']) for r in rows}),len(rows))
     def test_display_rename_cannot_change_asset_resolution(self):
         base,ui=load_equipment(ROOT);catalog=copy.deepcopy(load_catalog(ROOT));row=catalog['brands'][0]
-        filename=row['wiki_filename'];row['zh_name']='NON-GAME-FACT renamed';row['source_names']['source_full_chinese_name']=row['zh_name']
+        filename=row['wiki_filename'];row['zh_name']='NON-GAME-FACT renamed'
         wiki=WikiSubset(ROOT,existing_files=['File:'+filename],sources=equipment_sources(base,ui,brand_catalog=catalog))
         self.assertIn('File:'+filename+'|',wiki.template('TD2品牌图片',{'品牌':row['entity_ref']}))
         self.assertNotIn('File:',wiki.template('TD2品牌图片',{'品牌':row['zh_name']}))

@@ -43,6 +43,12 @@
 
 路径不允许越界、隐藏文件、跨根符号链接；标题采用保守归一化查重，发布前核对实际规范标题。未登记文件不会导出。
 
+## 分发登记
+
+`publishing/distribution-holds.json` 记录已确认须隔离的社区第三方原字节及其历史稳定 ID。匹配依据为该历史文件的 SHA-256，改名后仍能识别。同一 File 地址可登记独立来源的新版本。`local_only_paths` 记录完整维护仓专用的内部路径。
+
+灰机按原有 Registry 构建资产及文本。实际匹配隔离摘要的文件及其已登记消费者列为 `distribution_holds`。`prepare` 核对隔离登记及包中实际摘要。Reader 与 Editor 的内容组装使用同一资产判定，Entry 绑定以实际 Runtime 回读为准。GitHub 同步另依协作仓的既有公开规则。[双仓同步](github-sync.md)
+
 ## 身份和待执行地址迁移
 
 Registry `id`、`related_entity`、`title`、`source` 分别表示登记身份、业务实体、Wiki 地址与本地文件。它们不能互相推导。资产额外记录 `content_sha256` 与 `naming` 英文语义命名及证据。消费目录以 `asset_ref` 指向资产 ID，派生模板不属于第二套维护映射。

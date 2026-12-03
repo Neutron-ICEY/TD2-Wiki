@@ -1,11 +1,12 @@
 """Compare the full checkout and the collaboration checkout against a local Git ref."""
 import argparse
+import hashlib
 import os
 import shutil
 import subprocess
 import sys
 import tempfile
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 from tools.asset_import.static_formats import safe_relative
 
@@ -62,17 +63,23 @@ def baseline_files(repo, ref):
     return items
 
 
-def shared_names(repo, candidates, explicit):
+def shared_names(repo, candidates, explicit, local_only=()):
     for name in candidates:
         check_name(name)
     data = names_input(candidates)
     ignored = set(fields(git(repo, 'check-ignore', '--no-index', '-z', '--stdin', data=data, allowed=(0, 1))))
     attrs = fields(git(repo, 'check-attr', '-z', '--stdin', 'td2-manual', data=data))
     manual = {name for name, _, value in zip(attrs[::3], attrs[1::3], attrs[2::3]) if value == 'set'}
-    excluded = ignored | manual
+    private = restricted_paths(candidates, local_only)
+    excluded = ignored | manual | private
     if rejected := excluded.intersection(explicit):
         raise ValueError('Local or manually maintained: ' + ', '.join(sorted(rejected)))
     return sorted(set(candidates) - excluded)
+
+
+def restricted_paths(names, local_only):
+    boundaries = tuple(PurePosixPath(path.as_posix().casefold()) for path in local_only)
+    return {name for name in names if any(PurePosixPath(name.casefold()).is_relative_to(path) for path in boundaries)}
 
 
 def transfer(src, dst, name, original, target):
@@ -113,7 +120,18 @@ def sync(repo, full, action, selected):
     old = baseline_files(repo, base or head)
     indexed = fields(git(repo, 'ls-files', '--cached', '-z'))
     candidates = selected or sorted(set(indexed) | old.keys())
-    names = shared_names(repo, candidates, selected)
+    from tools.publish import distribution
+    from tools.identity import registry
+    _, held, local = distribution.load(full)
+    registry_path = full / 'publishing/registry.json'
+    assets = (PurePosixPath(row['source']) for row in registry(full) if row['kind'] == 'assets') if registry_path.is_file() else ()
+    private = (*local, *assets)
+    pending = restricted_paths(indexed, private)
+    for name in sorted(pending):
+        print('distribution-hold', name)
+    if pending and action == 'checkpoint':
+        raise ValueError('The collaboration checkout still tracks distribution holds.')
+    names = shared_names(repo, candidates, selected, private)
     left, right = fingerprints(full, names), fingerprints(repo, names)
     changes = []
     for name in names:
@@ -131,6 +149,11 @@ def sync(repo, full, action, selected):
             direction = 'conflict'
         if direction != 'conflict' and (a if direction == 'export' else b) is None:
             direction = 'review-deletion'
+        if direction == 'export' and held:
+            with (full / name).open('rb') as stream:
+                digest = hashlib.file_digest(stream, 'sha256').hexdigest()
+            if digest in held:
+                direction = 'distribution-hold'
         changes.append((direction, name))
         print(direction, name)
     if action == 'checkpoint':
@@ -139,7 +162,8 @@ def sync(repo, full, action, selected):
         git(repo, 'update-ref', BASE_REF, head, base or '0' * len(head))
         print('Checkpoint', head)
     elif action in ('export', 'import'):
-        if any(label in ('conflict', 'review-deletion') for label, _ in changes):
+        if any(label in ('conflict', 'review-deletion') or action == 'export' and label == 'distribution-hold'
+               for label, _ in changes):
             raise ValueError('Resolve the listed paths or select the independent files to transfer.')
         for label, name in changes:
             if label == action:

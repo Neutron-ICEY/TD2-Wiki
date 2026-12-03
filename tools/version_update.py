@@ -159,6 +159,15 @@ def review(root, output, previous_ids=None, previous_review=None, resource_build
             skills = dict(status='unavailable',reason=str(error),fields=[],unavailable=[])
             (output/'skills').mkdir()
             write_json(output/'skills/review.json',skills)
+        from tools.asset_import import native_icons
+        icons = None
+        if (root / native_icons.CATALOG).is_file():
+            try:
+                candidates = timing.call('native_icons', native_icons.stage, root, output/'native-icons')['assets']
+                icons = dict(status='reviewed', assets=len(candidates), changed=sum(
+                    row['sha256'] != row['previous_sha256'] for row in candidates.values()))
+            except (OSError, ValueError, KeyError, IndexError) as error:
+                icons = dict(status='unavailable', reason=str(error))
         registry = json.loads((root/'publishing/registry.json').read_bytes())['entries']
         pages = {r.get('related_entity'):r['title'] for r in registry if r['kind']=='pages'}
         rows = [{'id':r['id'],'title':pages.get(r['id'],r['source']),'fields':r['fields']}
@@ -179,7 +188,7 @@ def review(root, output, previous_ids=None, previous_review=None, resource_build
                       talent_observations=version_review.talent_references(migration['talent_references']) if migration else None,
                       identity_delta=version_review.changes(json.loads(previous_ids.read_bytes()),ids) if previous_ids else None,
                       indexed_definitions=native_index['parsed_definition_files'], changed_equipment_pages=rows,
-                      changed_catalog_fields=projection['catalogs'], skills=skills, unavailable=unavailable,
+                      changed_catalog_fields=projection['catalogs'], skills=skills, native_icons=icons, unavailable=unavailable,
                       unavailable_comparison=version_review.unknowns(old_unknowns,unavailable) if old_unknowns is not None else None,
                       chart_evidence=version_review.chart_evidence(root,resource_build))
     result['timings'] = timing.result()

@@ -31,7 +31,7 @@ def validate_catalog(data, minor_catalog):
     minor = minor_by_id(minor_catalog)
     seen, facts = set(), set()
     for row in data["presets"]:
-        require(isinstance(row, dict) and set(row) == {
+        require(isinstance(row, dict) and set(row) - {'native_roll'} == {
             "id", "minor_attribute_id", "value", "search_aliases", "verification", "sources", "active"
         }, "固定预设字段不完整或存在未知字段")
         key = row["id"]

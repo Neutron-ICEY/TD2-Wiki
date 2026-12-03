@@ -737,6 +737,29 @@
       "change_reason": "首页使用游戏界面的原生图标。"
     },
     {
+      "id": "ui-home-skills",
+      "kind": "assets",
+      "source": "assets/TD2-UI-Skills-Icon.png",
+      "title": "File:TD2-UI-Skills-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "UI",
+        "subtype": "",
+        "english_label": "Skills",
+        "evidence": [
+          "resources/game/current/raw_files/hunter/ui/spritesheets/ui_loot_spritesheet.spritesheet.decompiled — skills",
+          "resources/game/current/images/hunter/baked/ui/spritesheets/ui_loot_spritesheet.png#skills — crop (896, 128, 1024, 256); white RGB, source grayscale as alpha"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "40d45b3b3d2c088ac493d11127da33651d70e5b694a9c194f02f0133ac3f5661",
+      "change_reason": "首页技能入口使用原生技能分类图标。"
+    },
+    {
       "id": "ui-loadout-11",
       "kind": "assets",
       "source": "assets/TD2-UI-Loadout11-Icon.png",
@@ -1932,7 +1955,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "e1bda8c1c4944e31cc8db5fae513ae5ac541a4fcda1649a23485d10a1078c41f"
+      "content_sha256": "ad9f32d9eb673b0d2a81c62e1526cbc819d6c7503ef47e1b34359ec882c552b9",
+      "native_image_source": "data/asset-import/native-icons.json#td2-state-red"
     },
     {
       "id": "td2-state-blue",
@@ -1954,7 +1978,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "81aacb27e97640eff529749056ef2bf04e7d0366f2e1746c8864b56a7dbc85a5"
+      "content_sha256": "98e53c1c56919f12c0db5682aacb8474ddee65b1668b8fb65ba4750237a29103",
+      "native_image_source": "data/asset-import/native-icons.json#td2-state-blue"
     },
     {
       "id": "td2-state-yellow",
@@ -1976,7 +2001,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "5fb0ad29933179b25b25d12ae00e27d9ec57321dff2878c222bed671d4a419a8"
+      "content_sha256": "0c0b3ea34bf7b291930ba924f3922a869672466842ce33813e549acb3d5020cc",
+      "native_image_source": "data/asset-import/native-icons.json#td2-state-yellow"
     },
     {
       "asset_relationships": [],
@@ -1998,7 +2024,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "7408a98f7a230f8b0695c37b448774902ac618aeb185adedffbc77bb6bf6821e"
+      "content_sha256": "ea18b7fb24a28c9fe31dda749c1850d145f8c9d16f8ebb9f52643a15a9675b07",
+      "native_image_source": "data/asset-import/native-icons.json#brand-logo-2ce9ba134f8b75ee85b8"
     },
     {
       "asset_relationships": [],
@@ -2020,7 +2047,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "a432513b8e6b1cb8b8cd23c2a54e1d4081785d56f163437b1c9f0f9c6de91875"
+      "content_sha256": "b37f1cc8d0a9026c3769a42ede036accf660c98ff691d1ed31b8cb05d67d799e",
+      "native_image_source": "data/asset-import/native-icons.json#brand-logo-33cef57d9be868c792e8"
     },
     {
       "asset_relationships": [],
@@ -2042,7 +2070,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "d2390bcf9021c0545a44d8c8694b28ab86eba428c4b4c99bad9c001299e0af87"
+      "content_sha256": "a8c75062ca89834c595a33da72496f6dc701dc0c9b86d61b87ad1715bb646d0d",
+      "native_image_source": "data/asset-import/native-icons.json#brand-logo-15c3c29b2cb78b0b29ac"
     },
     {
       "asset_relationships": [],
@@ -2064,7 +2093,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "2f34dfeb411a93a7d5a9bc071f5fda6a55f47c256a322a33dafc38329ff4eb87"
+      "content_sha256": "f2915afa2f8c8db72ce191b2041838da1ba038de4d7cfd5cbecc65894e9e6098",
+      "native_image_source": "data/asset-import/native-icons.json#brand-logo-0ee1e3f170ebb61fc3fe"
     },
     {
       "asset_relationships": [],
@@ -2086,7 +2116,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "9b65a8dc42464309e0388966bdea026e124d33fd077f4d97275e0a4897e92d3a"
+      "content_sha256": "eff4bc475bbf197178392060b8a1da3298757b6d836eed6520b14d705863aa9b",
+      "native_image_source": "data/asset-import/native-icons.json#brand-logo-69bb43058075814c19de"
     },
     {
       "asset_relationships": [],
@@ -2108,7 +2139,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "b7bb9f7872745adcf4523ee8726e4a3ad345985807e535eb59cf4ecb09016150"
+      "content_sha256": "68b635f923fab7202db054bdff2e9deea98b4fd2a64036a6924fb8ce693053f8",
+      "native_image_source": "data/asset-import/native-icons.json#brand-logo-de64e330e3d13ecdda86"
     },
     {
       "asset_relationships": [],
@@ -2130,7 +2162,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "aad24358f8fa0badbfbdc289d0d6b4231640864f0ba20f07bf64e275dd7fcb29"
+      "content_sha256": "63c1f0bea7180215adb8b0ed396e877d8f394e0fef7c6a00aa8b99913f1afb10",
+      "native_image_source": "data/asset-import/native-icons.json#brand-logo-d5d384cf5a2c41ef12e3"
     },
     {
       "asset_relationships": [],
@@ -2152,7 +2185,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "939ac43ef77cc0ccca022407c86e9011925be73bc977ca9b580d4a347aeac78b"
+      "content_sha256": "b8b65781347b7c9431d57522d82a75c06a0fc725874ae000a99ce69d274104ec",
+      "native_image_source": "data/asset-import/native-icons.json#brand-logo-65f4c9d6efea5f6fcc0b"
     },
     {
       "asset_relationships": [],
@@ -2174,7 +2208,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "8ac42555f67c5ad42967fc576af670dfcc64d28986ff37edece3c57856f00865"
+      "content_sha256": "d3aec8f4cca7ac66f3f01bf274ad15b62e61931028d598c8b5b87881e74d237c",
+      "native_image_source": "data/asset-import/native-icons.json#brand-logo-8d7b458708f0eb7297a8"
     },
     {
       "asset_relationships": [],
@@ -2196,7 +2231,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "7cac8ec0c7f66abe526e173549b9003dd03246f6a8719b42e5b830b9206bed48"
+      "content_sha256": "43925ef00db628bd892695e7874dea4bd19dcf62c393ab65a06d25e655d3e088",
+      "native_image_source": "data/asset-import/native-icons.json#brand-logo-d7a1e9da34ca756d5727"
     },
     {
       "asset_relationships": [],
@@ -2218,7 +2254,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "6111c635be441ff3f89e73cec0fa74bd95c3b529f95da361fce63cf90fc94ff1"
+      "content_sha256": "4e2c1dff79b063337a42c66719af71c876aa65709c1b66f20dc9248bf738ce33",
+      "native_image_source": "data/asset-import/native-icons.json#brand-logo-25971621776f614671b7"
     },
     {
       "asset_relationships": [],
@@ -2240,7 +2277,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "bd0c4486aeb21e1def6e551a7b38439533d9673d3d5b60b4fb503d0cc0d38dca"
+      "content_sha256": "0140de01f13c75e4913a24ca0d5ca1c66fa8f6cd4d7685cc0b6ce052e7ce8463",
+      "native_image_source": "data/asset-import/native-icons.json#brand-logo-8b0c6aa9e1b5da447c52"
     },
     {
       "asset_relationships": [],
@@ -2262,7 +2300,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "9b9edc15b640ada3e96e52c90cde326d220a0d04e46b7eca4d42da177b4bf350"
+      "content_sha256": "cfa9f601b76cd851bef520a792ff1e392748856ceb3998ed9a23a89dd01a7853",
+      "native_image_source": "data/asset-import/native-icons.json#brand-logo-0f7059b98ade11d1a3d7"
     },
     {
       "asset_relationships": [],
@@ -2284,7 +2323,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "90ac122238024d73032ce89ee21b1d1406bfb61f5e80baab1c6638256d6c3f2a"
+      "content_sha256": "207dece73d034b660b4572b35d7f3c07ae6cf97a0bb212da6f0d29c90ae70494",
+      "native_image_source": "data/asset-import/native-icons.json#brand-logo-405f62cb98693bac2c7e"
     },
     {
       "asset_relationships": [],
@@ -2306,7 +2346,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "7cc40cbb7697d5700ae51de2c6e65d5c7be991724b9403c1ce2427c9ed8af7fb"
+      "content_sha256": "08bc6ca8091d9ad495cb2656553dbafb1715436ab1960bf1bfc9e9a2f6e86ca2",
+      "native_image_source": "data/asset-import/native-icons.json#brand-logo-1f7f0bae51581f3a4fd9"
     },
     {
       "asset_relationships": [],
@@ -2328,7 +2369,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "545d43341b2373f7d79ecae4bcba4fb0fd14c354d57ffb9197ed7e98bda79b7e"
+      "content_sha256": "22154881b5aa0190418d78f5e4582195e50b6da6b3a30ad47cf875921dcd7a73",
+      "native_image_source": "data/asset-import/native-icons.json#brand-logo-b11df7f9ea86a95780b5"
     },
     {
       "asset_relationships": [],
@@ -2350,7 +2392,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "6f75f632566106a64bdf97c5c1b82b9e3588153fcbebd692bd4abcd3b127ba43"
+      "content_sha256": "f2e2571dbf0aa23f2f08b9133d417b9d613a8ec009ead7c47579793e0c0d9a16",
+      "native_image_source": "data/asset-import/native-icons.json#brand-logo-6b3a1e280908a5195a39"
     },
     {
       "asset_relationships": [],
@@ -2372,7 +2415,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "e0937006835960665d1816a5fb6de958aa2b9991d63818062c88e59d9268d163"
+      "content_sha256": "77067dbbe7c859ca14fe8b993b0bf00e45f258a1edd41a38be5220ce6722529c",
+      "native_image_source": "data/asset-import/native-icons.json#brand-logo-5851c55f8bec3a5d84f7"
     },
     {
       "asset_relationships": [],
@@ -2394,7 +2438,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "68f0bfca699a411549b9cf3e5bd6f17f84fae8fcf70c9d42916275dae859964c"
+      "content_sha256": "e1761f3676ce67fc0ca3f3de2a7cba57bfcebe195055672170bccbe4d434b281",
+      "native_image_source": "data/asset-import/native-icons.json#brand-logo-c21761c1c3683c5054e2"
     },
     {
       "asset_relationships": [],
@@ -2416,7 +2461,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "798a89b803f91c75b6fd232f8a4a5eea5b141e336ed0aa05656ca21a4217e2d6"
+      "content_sha256": "fddf8465d6ee4751dd70e1ba3f787a260140270cffa8f1cab937a4c7b4605721",
+      "native_image_source": "data/asset-import/native-icons.json#brand-logo-a14f13f25374d83d268f"
     },
     {
       "asset_relationships": [],
@@ -2438,7 +2484,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "2ba2df27becb77dec9e7dc1502329c6080d06c33f1730ca5dfb6f4bc152934b6"
+      "content_sha256": "ded0d96f9bdf6e76d1a92a5b96caac98e5bcd6e670920f1b922955d11bd1ca66",
+      "native_image_source": "data/asset-import/native-icons.json#brand-logo-c155463933a032c7d60c"
     },
     {
       "asset_relationships": [],
@@ -2460,7 +2507,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "785ac6c2100e2f5d968931a12b716c48f1421ea0a4ba329cef1640fa43256512"
+      "content_sha256": "52ce60bbf6c4d9f4086051b0c9776e0bf85cd9e0e9f7e3380e302b2eef9911ba",
+      "native_image_source": "data/asset-import/native-icons.json#brand-logo-6ebd3796a733f750bce6"
     },
     {
       "asset_relationships": [],
@@ -2482,7 +2530,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "857aaada0f83cd4dcea0dc4ec5e04a8ec46c23a807ef5dfb03945664c1ea40e2"
+      "content_sha256": "232c791398febf8411ac008bb3ce60543993d514770d7d008c5f3a31e8ee35c7",
+      "native_image_source": "data/asset-import/native-icons.json#brand-logo-ab3fc46bcb76acb696ef"
     },
     {
       "asset_relationships": [],
@@ -2504,7 +2553,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "73f7c1233a7866fd941fbcc84338789353d16cb1f402977649b2a8df782249de"
+      "content_sha256": "65def1148d8a206d4eb829346b0385bca9df07ea62d3b3c4df6763b29e6bbcda",
+      "native_image_source": "data/asset-import/native-icons.json#brand-logo-9a6308114cbd4b3c5403"
     },
     {
       "asset_relationships": [],
@@ -2526,7 +2576,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "5b02b131b0d4d36b819975e5665f9a392251bc67206b80ab8df5bac8a84a15ba"
+      "content_sha256": "6b4a217c89d3a04cd710e3b96f77347264175a12dcb55d00e3b293d4a3a4ee78",
+      "native_image_source": "data/asset-import/native-icons.json#brand-logo-efca93383679a00d9822"
     },
     {
       "asset_relationships": [],
@@ -2548,7 +2599,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "3c51de43cc221b33dc0ee1d73b2b4cae6f9993ee870bebd5416c2d20e6b239ec"
+      "content_sha256": "22504150208b1edabbdb0ad125e547fe1b7179dabb2ab0b8019c9741ecda1757",
+      "native_image_source": "data/asset-import/native-icons.json#brand-logo-7430e3905d05b9305022"
     },
     {
       "id": "uploadfiles-info",
@@ -2593,7 +2645,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "51c6b74912944c560c9817cb1fe0011b72095cef23d7770e8fb2150b7dafbb68"
+      "content_sha256": "7f93713bcc9038fd15115cfe3e098fab613621856fd56bc8b5971eca03b2a615",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-1bb59cc9dd7f707f"
     },
     {
       "id": "reader-image-0b62e86e27fc3fc1",
@@ -2615,7 +2668,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "7adc4de5a9894d7a3d6161b1929e7647746884adeb98165f6ed20555976a0a1a"
+      "content_sha256": "cefebd777e020ec9af76ed84077561fc53f839b3d916e59d6930ead186e6293f",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-0b62e86e27fc3fc1"
     },
     {
       "id": "reader-image-f9ed4cb10546d970",
@@ -2637,7 +2691,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "250d4693fe5ec526b9b19e8c7e23c4a4c765f64b9501f12ee093c355436b122b"
+      "content_sha256": "3b025bd9a1367a38488bec1b7889d70ec08d2e58d4a830949dcba4264a0f6b38",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-f9ed4cb10546d970"
     },
     {
       "id": "reader-image-f695f74286766d3c",
@@ -2659,7 +2714,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "8d04013776d9f3581531f26edb5df46cfb2af09828598a01375bc8ce7b98ae28"
+      "content_sha256": "958856190df80f04627dc9e5c949454b8971feec553b7ec665973a05add4d3c9",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-f695f74286766d3c"
     },
     {
       "id": "reader-image-bf3822f106c2fb4b",
@@ -2681,7 +2737,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "79ec17393967f46d0be10020c846e836ffb7ab22de8c6ec84cb8a02eb89d5a7a"
+      "content_sha256": "077ccde5a7de9e3380aa3115048eeaf7d3685028aa2e52b894f8b0edf30d04e6",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-bf3822f106c2fb4b"
     },
     {
       "id": "reader-image-136d9ef6f272a7c4",
@@ -2703,7 +2760,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "d9723b3a6d1e49117c501e598875f1214d241961ec2630056a9510ae830ccf4a"
+      "content_sha256": "c3721231973baa7eb10484281d2a750c731928b2b0c48dfe04ca60875d2c3ba6",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-136d9ef6f272a7c4"
     },
     {
       "id": "reader-image-621650561e9cda80",
@@ -2714,7 +2772,7 @@
       "related_entity": "state/random",
       "ownership": "manual",
       "asset_relationships": [],
-      "change_reason": "2026-10-14：用户授权全部可靠确认图片规范上传；原始PNG与静态Name/Image或UI角色证据；无Catalog的资源不创建领域身份",
+      "change_reason": "随机词条图标是基于游戏原生构件组合生成的 Wiki 图标，使用四段属性圆环和原生 question_mark。",
       "naming": {
         "scheme": "td2-en-v1",
         "category": "UI",
@@ -2725,7 +2783,9 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "1c019782d2106511ac0eb2c50cb5eb1702b38df319d874df53e1ab1d3b4a635a"
+      "content_sha256": "5645aa5ae7d9ab3818391c65786d97834283cadbb8a7218c1c1f81f9f42a3d17",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-621650561e9cda80",
+      "image_source_kind": "wiki_composite"
     },
     {
       "id": "reader-image-8228c4a11a410e44",
@@ -2747,7 +2807,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "60c25f7652baa7149cb8051b548093142453eb90e439c5282d6246a3075de007"
+      "content_sha256": "52541ef10088543d7b2b4fb702e849b62831db36d43131995b71221ecd2d5bd1",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-8228c4a11a410e44"
     },
     {
       "id": "reader-image-44f5d9a6ae3ea1c5",
@@ -2769,7 +2830,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "2dac1b6cfb8ff95ccad8edac2f6426a2e3a5b1a1ecd1379c1a7a6d837fdb56e1"
+      "content_sha256": "2bee07e56d71135b4bbfafd0a3afe9824e82a16fbf8150b3f051effdb04e5817",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-44f5d9a6ae3ea1c5"
     },
     {
       "id": "reader-image-2e50e6bd367e2d51",
@@ -2791,7 +2853,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "900a7819673d40d6a6270d68368a3a99f6cfd46b91090112408aff0efbc2300c"
+      "content_sha256": "7784f4b8ef0866c7e34c3c547dbcdb6d3d6d2d2b8a5886812ca757e7291e038a",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-2e50e6bd367e2d51"
     },
     {
       "id": "reader-image-de4a76d80ea6698b",
@@ -2813,7 +2876,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "4d799f5a357dc5d709a98629f1ea8ee31ca1c7026247f5aedee85b47abcca6c8"
+      "content_sha256": "38b9a3922cfff3122792dae27640bbb5dfc905e7d2d0b51ce4095cd9db2dc047",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-de4a76d80ea6698b"
     },
     {
       "id": "reader-image-78d66feec1d62f5d",
@@ -2835,7 +2899,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "e19f62204f093ca7fcb8bb8df11eb22c9851bbc61f5bc20c076336e0a3719545"
+      "content_sha256": "b8612250daf081d6a381c199125f6621629c81f908478378d81242038369fd09",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-78d66feec1d62f5d"
     },
     {
       "id": "reader-image-3a3401745e86d088",
@@ -2857,7 +2922,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "81f0c60a0d5dec781602d1dbca1203d8fe94d9e3fcfb1ac7526698f387ff107a"
+      "content_sha256": "0d3792e05b0b367d1bcab235e085ceb44f408d7b0b2b74e4d32d7dca8fc97e33",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-3a3401745e86d088"
     },
     {
       "id": "reader-image-18f68bf7d5b36764",
@@ -2879,7 +2945,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "5081c37344cdbbf8a8326620098c9754a7914647ae9d68c051ac39ddfc319cdb"
+      "content_sha256": "81c3a1c2b53a68d619046b718bd890227f8d87f08d785a839760a5fce4a1c89c",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-18f68bf7d5b36764"
     },
     {
       "id": "reader-image-8b67ccd03f2f2fdd",
@@ -2901,7 +2968,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "c1137afba9d881eba164eadcb856c6655a15bdd1ed61bd86638cdb1f88156e1e"
+      "content_sha256": "a6bbee828ec4c8c58d80c35004e05ddd4f82397cc2429f9a9e68f97490ca122e",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-8b67ccd03f2f2fdd"
     },
     {
       "id": "reader-image-ef3579ba6371aaeb",
@@ -2923,7 +2991,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "fc53a509e44b50e5ff3fe00f5506c73d857c89091ef2b1d557b7fda0f97e9093"
+      "content_sha256": "8161286b3ec38dec4612c29f6f076ae1709f638c8ece006d496e0d74f1a096dd",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-ef3579ba6371aaeb"
     },
     {
       "id": "reader-image-9c593aebd649bb7a",
@@ -2945,7 +3014,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "32385a39798128d089d2c1ffd551a56151015b867f30b41974f414867bcb1ee1"
+      "content_sha256": "3da14235d1060280f7bcb5cce7d71d818d00f885bbadf69fa3743dad48a876b0",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-9c593aebd649bb7a"
     },
     {
       "id": "reader-image-a2fe58df6230db67",
@@ -2967,7 +3037,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "649b2ba7941b56b28739a164dd306b0044a8f559803c07e5dbd372fa18578699"
+      "content_sha256": "1e5dd3d7b7bf62e838a0aa25176cfeedd825ade33ed92c9d197883b3c3f18638",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-a2fe58df6230db67"
     },
     {
       "id": "reader-image-1c3dd0154bd99fb1",
@@ -2989,7 +3060,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "3c9e8d1cccea73fc9b0d106be7c9bd9cfc0ab37cbc1a95519f7664ad0860eb78"
+      "content_sha256": "eaf519cb5824971077b476532603bb133d317937356cd83f452d1a5e394881fc",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-1c3dd0154bd99fb1"
     },
     {
       "id": "reader-image-2cf22c75046dfdb0",
@@ -3011,7 +3083,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "a9ee023c44ed705ee0ced5d009178c3f29d920bf4772ac6eb6fb69febfcbeb95"
+      "content_sha256": "275fe5e61dc49e94b0cc5f316818daf6d7213ecc311509c7b5f0f90ebe65ec94",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-2cf22c75046dfdb0"
     },
     {
       "id": "reader-image-b160c979a9142bc6",
@@ -3033,7 +3106,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "1a55f199d758a82f5bd637c5bb6d7154fa53a162f8ca9629dced934fa9bdbb54"
+      "content_sha256": "b9b4a081ba94b6be661687a6721fd4a48ead9cf7a7ec89f0cae6a7d0889c956b",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-b160c979a9142bc6"
     },
     {
       "id": "reader-image-411ec3c1747adccb",
@@ -3055,7 +3129,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "8565959c8abe1428d4637853c852f05dead1806a151e9ebc9359a9af0c2078b0"
+      "content_sha256": "e92926737c78abcd36c4aa0650ff9e809f41149cf57825f8807abb77808ed05d",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-411ec3c1747adccb"
     },
     {
       "id": "reader-image-681ecb342e65d622",
@@ -3077,7 +3152,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "e73c0cf31d57222de42e4a9bf74d771361c463ee3960036ed9c7d6bb8363252c"
+      "content_sha256": "ef7eb5ffcc4511fa66afdd12737044e72c4ad912428452da325df0fc9682cc7c",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-681ecb342e65d622"
     },
     {
       "id": "reader-image-f108bf22e9ed073a",
@@ -3099,7 +3175,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "f7fd7813804a1bb2bed886014922219f8569855b5569a64ae410d593588e5dbe"
+      "content_sha256": "b70a3330caa5bc1fe5e68ee1b84b22630763011d3d0da914dc85082cf0e0f77e",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-f108bf22e9ed073a"
     },
     {
       "id": "reader-image-99b4709bd7ed412e",
@@ -3121,7 +3198,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "ee95017e61c8de2d3b94fa015262ac6597333df2ba7ae1b763431d1ba8fe4fa1"
+      "content_sha256": "84442db5a0f57b36f6366ba26e220de09fa14495705c6b7f539cc0e46ba5b0ca",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-99b4709bd7ed412e"
     },
     {
       "id": "reader-image-9c9ebd81488b58db",
@@ -3143,7 +3221,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "dc41f84ad79ea42622db9f63ee87d71cb23bd269838e458cdb7f1d80f58bc128"
+      "content_sha256": "93cc4c2236fcbd4fdf2da90c053edcb873b6f00cb4de54fd9ea303d692053dbb",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-9c9ebd81488b58db"
     },
     {
       "id": "reader-image-3459c6333ec90266",
@@ -3165,7 +3244,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "7101b0ee234902f0ed4b426d7cf20a11e6361a251866006af55aec89aa323e5c"
+      "content_sha256": "96c93eec7ff87ccc321e28a323a7ee0ca6abaeccf7f0fb28aef10200e22e82a3",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-3459c6333ec90266"
     },
     {
       "id": "reader-image-4d35075985aa536d",
@@ -3187,7 +3267,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "efa6252969c0b27cf18a98d36d07d99319b4928ea24963cde0b9669de18bf3c1"
+      "content_sha256": "3c2c040a5f8b727859db1aa91d64ed9db80eedebf26254fcd80d11575e6c22b6",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-4d35075985aa536d"
     },
     {
       "id": "reader-image-adfff76a49be93a0",
@@ -3209,7 +3290,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "ea57f9fc4638b8f6cadcf97509a341b838231f3ae9f3d3a765032ad0e4a4fa2b"
+      "content_sha256": "53c730dd75b2bc05708ea1dd8ba1e7c2e4a95f6358268a9fec613c5b2a35fb11",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-adfff76a49be93a0"
     },
     {
       "id": "reader-image-3ca0462ba0395098",
@@ -3231,7 +3313,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "5302de87ca5b824ea09abc090d0c9ac11e1b5d35ed8e7e85132b6381968c0318"
+      "content_sha256": "343cdb4a602d18168571a9a83c8a0f6251b6d91e7720c43d892eaf9ddd04b5f1",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-3ca0462ba0395098"
     },
     {
       "id": "reader-image-815aefa6e4e384ae",
@@ -3253,7 +3336,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "754735d783fc6827e57b391243759c9768df4b038f90933646a35ee00f69c895"
+      "content_sha256": "3a292fc74d1775ed48854daf133eb6fb09cfd4ffe9da44bec03a6238789a1c55",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-815aefa6e4e384ae"
     },
     {
       "id": "reader-image-1fa8cac88deb6963",
@@ -3275,7 +3359,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "bba602bd6dc48c417e76cb6fc5809a38071b9a14b8db1f709700f47bb8bbda14"
+      "content_sha256": "dd17b8d5b567154df0d375991e5c1ba550ee1aa6efb3a572afc22911ac10fc30",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-1fa8cac88deb6963"
     },
     {
       "id": "reader-image-9c67697c509802cc",
@@ -3297,7 +3382,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "d1d3c5828c1b744da11c75907c36d1da329699160ef068b4ddd6cb48c92bd6ea"
+      "content_sha256": "d6aa66f6bbd01e486291723a4e54cdf210bfd1aeda45c4ee7f2a39a086e01693",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-9c67697c509802cc"
     },
     {
       "id": "reader-image-0c30e4c76edcb889",
@@ -3319,7 +3405,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "93cd976662e3bbc9623125b3c42c64281d65a7819400bd18207413c63563a43b"
+      "content_sha256": "8d61b0823a5b8270f3e2785b931d098d0f65d64bfb3a1f54d020460f0c43fd8b",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-0c30e4c76edcb889"
     },
     {
       "id": "reader-image-1c91b8eb1d4cce0a",
@@ -3341,7 +3428,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "f0aef40259c3aacd9ab6c2098434b6d1490de4f32939fcb7601429c891ad78d5"
+      "content_sha256": "6cbff863aa212b8638f1848233a7dc18879356abe5b7a215c848667eb887bf67",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-1c91b8eb1d4cce0a"
     },
     {
       "id": "reader-image-96025879dc81fcc9",
@@ -3363,7 +3451,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "cd0a52034ef64c97e768c5117bf79e754a522a2053646b9c3a91406fbaac5740"
+      "content_sha256": "74cc0737775e56293f6dca54cabd00ef55757d5ead7576d432f82ef0db123f9c",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-96025879dc81fcc9"
     },
     {
       "id": "reader-image-aa6a84a1872abd2c",
@@ -3385,7 +3474,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "c33b337abc810c7c37993b3d9b6525221da345a4c1391f053b8890ad2d149fb1"
+      "content_sha256": "0d7091cbfd1da1b001dfc12d5ed3a2318880c69d4a7a78056691e4491c2b8b1b",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-aa6a84a1872abd2c"
     },
     {
       "id": "reader-image-8ce47cb65e1339a5",
@@ -3407,7 +3497,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "8c225aad2c43dac803ceccd3c6f30560b7b7f71d041f6b07cd1439f42e0b213a"
+      "content_sha256": "e45834452b2d3e93707732cd73edb97ea2d6edcc6a6134e7a68e74c0d8ed8a54",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-8ce47cb65e1339a5"
     },
     {
       "id": "reader-image-1f4ee86d8a0baef7",
@@ -3429,7 +3520,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "aaa1a2764cb88e0f789f8e4e0d912ce6714c83b877c2006882f9ac3f9cb8e513"
+      "content_sha256": "7903f10b67bd5c486bc33d6d6ce50e8eb29ae21c2cb29d29267737ae021f2a53",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-1f4ee86d8a0baef7"
     },
     {
       "id": "reader-image-17eb014429550003",
@@ -3451,7 +3543,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "d964e693e01ff91cb49d4115cd5d7f54f6efa654c29b63d89d1585c902f290db"
+      "content_sha256": "3135495c56253e30b5e1eef9e180e538b43e6379aa935cb493774940069ea8f4",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-17eb014429550003"
     },
     {
       "id": "reader-image-bfb87641984c3a69",
@@ -3473,7 +3566,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "258d2c8e38b38f40073a5f0805fec5e1fcd1d20d2b481f56aefa467c6c541aed"
+      "content_sha256": "fba33c874b4b8fc49617ac77e3c37ff2e9f8491f50263e8b79fbb8c7c7fe3014",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-bfb87641984c3a69"
     },
     {
       "id": "reader-image-0cc6a99e740ef80d",
@@ -3495,7 +3589,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "69ce5cead0b4089ea3e459c3973e1dffbfa4fca67c00cc08ca6f4dba4dec2ed3"
+      "content_sha256": "e4a348e3ee4a49f143fc48c7d76a2a1d3d81a6b24d125d5c45b258c95f1d5b8d",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-0cc6a99e740ef80d"
     },
     {
       "id": "reader-image-e6e8342dfd5270b9",
@@ -3517,7 +3612,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "d62e364891032b196008140075de111e59fceb214a320d4926f0ad3ef378a3d7"
+      "content_sha256": "dc51fd0fd2dd14e739cfd9f4748d06f321143d6405addfda6053f1ef3f35dac5",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-e6e8342dfd5270b9"
     },
     {
       "id": "reader-image-bcfea193a4996478",
@@ -3539,7 +3635,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "e3cf1e859710560c65d8816fd0a5adbf219c85363092e278702e6a1ce65f1f9e"
+      "content_sha256": "f551767628b5f5c6a1909ee6e56dfdc4a5b636141f6ce3c26e7e1016a62704e5",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-bcfea193a4996478"
     },
     {
       "id": "reader-image-4c33b7cdaf06d61f",
@@ -3561,7 +3658,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "a4cb54a36ddfc1d29768d3960b332bd4bc2bb589a5ef677840589001c7406dd5"
+      "content_sha256": "a0ba996c30928a626ba87ae028c81d88469ad4a3e10cedaa15f78cc64d4a392f",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-4c33b7cdaf06d61f"
     },
     {
       "id": "reader-image-5e8c46b2b7ac215b",
@@ -3583,7 +3681,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "bb304ae1d89980e5d346904cda6795d6aeff27e44477b2cab11cdf77f3dc1503"
+      "content_sha256": "d0bea84a6c1c45a7220e62182824c5292b538b0103b615833b09104ecdbf7470",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-5e8c46b2b7ac215b"
     },
     {
       "id": "reader-image-f7646359b8a56168",
@@ -3605,7 +3704,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "e10afcbaadff62ad78654196345fdd68e840e0e5d107d2f0381d1709b4fb49f0"
+      "content_sha256": "909210565dc564338640b56430f4acbb5b0d0c3287dcfedaf4449187e73f2dd3",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-f7646359b8a56168"
     },
     {
       "id": "reader-image-16e5f8097335112b",
@@ -3627,7 +3727,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "8a8b7d6b4dfc3a5abd548a5f9b46bbe917501bf5f0c33cb5a3108aed339476cb"
+      "content_sha256": "e616738ea1f15f8de02d194169ff9ab2f1f10b128a40cf57c786ab13276353e3",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-16e5f8097335112b"
     },
     {
       "id": "reader-image-d08d6dd6c450d390",
@@ -3649,7 +3750,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "a18ae83d77e47681b8f25c9e283c4aa60158f13d4238dcff0d5f07ef786f92bd"
+      "content_sha256": "79db741fee555ec6ab4631aad312e853847a7a77c9db4f08e543a00588c0409d",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-d08d6dd6c450d390"
     },
     {
       "id": "reader-image-59e6831f75162cdb",
@@ -3671,7 +3773,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "58e54c032a2ef6ca78b6a7524230b3aff11be84e3e1ef12300aae38574c3603e"
+      "content_sha256": "c30fc9c49d6e3c581bbc538b1bbdf64841f088a9f2a5ac69e1a5250f476f0496",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-59e6831f75162cdb"
     },
     {
       "id": "reader-image-0911e066449b4a6e",
@@ -3693,7 +3796,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "f6eff5f45e1a28cb405d2af07d1d3bfa5fcb20c486822671e13a447edb4b32af"
+      "content_sha256": "c598f2cd73afb92ed0a02104204f3b02974d1c599ce897b7346e97fa20ea113e",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-0911e066449b4a6e"
     },
     {
       "id": "reader-image-ddb978b76b48dfe1",
@@ -3715,7 +3819,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "c87ebf99dafdc8e0c8fb91d801887741b23ed9be1ca4df985af0d55570ed35d7"
+      "content_sha256": "97e2c09a894aa873bfc995d00f8b05221c7ccefc370723ce78910b47c7b1fe84",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-ddb978b76b48dfe1"
     },
     {
       "id": "reader-image-8a65a46a1ac6b789",
@@ -3737,7 +3842,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "18cf2ec7b62e48cbf70363bb097e5a6efa9dedce5fc81b6f71ac816d18f79b87"
+      "content_sha256": "009702687d82f8d9dfbf06f3a808ff2a08ee9f241992dfc9eb345cfd4bf0f213",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-8a65a46a1ac6b789"
     },
     {
       "id": "reader-image-0aafa4ad773ab986",
@@ -3759,7 +3865,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "1595fd058dc48803b4bfa0c3701c811f21f6e8d1706c0a63287856b271f8f258"
+      "content_sha256": "c00382f1cb1e849ac930c03d9695ada27251c654c92d52c52cbab8c8dba0fcaa",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-0aafa4ad773ab986"
     },
     {
       "id": "reader-image-17332116c7508fd2",
@@ -3781,7 +3888,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "20b71a224507dcfca35310e9121a050dde60844e67513ebdd528f28150aad284"
+      "content_sha256": "75a259940f086896909a2275e3a2ee9b2200b888c1cdf7f487acd27549cb449e",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-17332116c7508fd2"
     },
     {
       "id": "reader-image-b18cbc18f180ad29",
@@ -3803,7 +3911,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "6ebe8bef003bcc9699c3e2c065260d18c5081030d7ddcb61ad8bf05befc27117"
+      "content_sha256": "3d62f5ccb3081aac945546249dee654715618fa6b354c4b402052911b9802982",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-b18cbc18f180ad29"
     },
     {
       "id": "reader-image-a34e9adc72a200e9",
@@ -3825,7 +3934,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "1a93a4d0e10527c3c2a74e35069d758b1ce16c14657618d33411eae74fec3488"
+      "content_sha256": "4e928b66d32e3eef998bb8efbf307fea81419c1163e65a479f8ff88054f5d894",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-a34e9adc72a200e9"
     },
     {
       "id": "reader-image-4ba6e7ad2db396a2",
@@ -3847,7 +3957,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "da7fd3d5607c3895652daa1cfea40d36fdc0b837bc1daccb42c52efb9c8a5404"
+      "content_sha256": "4ab39384f639f1db0c9a4bd2e69d5bf3485325ebc9f8b570723a71553704de77",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-4ba6e7ad2db396a2"
     },
     {
       "id": "reader-image-a9587e03b35c07df",
@@ -3869,7 +3980,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "6017219bcbcf905a7bb406ec089c2697a48eb290df7e4651376f6a609d17e799"
+      "content_sha256": "fbf89a359af3ce7066a281adb0e21a69eb1647c765885aaaa12921e998df5903",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-a9587e03b35c07df"
     },
     {
       "id": "reader-image-5dfea0d84abfa709",
@@ -3891,7 +4003,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "81c1607b30b9cb10797f1cf768e32e8a722a580e84c219d1446ef4d10e0c596f"
+      "content_sha256": "3fd581efe09748b1def139402c7231d308ab64dcc4f13c33c38747a376d89429",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-5dfea0d84abfa709"
     },
     {
       "id": "reader-image-9e7226f4608be4ad",
@@ -3913,7 +4026,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "d685a85285a88e18102b40cf3223de81f40a6db25b4208b7688f166f0981762b"
+      "content_sha256": "1cd530d15cdb912cc68f435a0117ae62b7a203cfbec04b45774a2b88f1b05485",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-9e7226f4608be4ad"
     },
     {
       "id": "reader-image-2a62fc1392bb47b5",
@@ -3935,7 +4049,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "7badfef4a9f1e069e64818f3f93ad04f87f051ec343d9ebafc485bc2a9c4efa5"
+      "content_sha256": "e990079411152626d7e1679fb2a483b313b6a2a4629d87932a6dd5bc8bd92c82",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-2a62fc1392bb47b5"
     },
     {
       "id": "reader-image-e9df7126c51765b6",
@@ -3957,7 +4072,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "b14f149cd6b94b03e7fc3dbcea6f22b4a8da91ed96ede56ff1aeef6bfc844d1a"
+      "content_sha256": "1a6525e98da0cbfff170226b583285c50fc374e902cdcb436c6dda3d0709cd45",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-e9df7126c51765b6"
     },
     {
       "id": "reader-image-c8002b3dbaca20a9",
@@ -3979,7 +4095,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "79b8e2236f8f14e2576191fc0f550a087aaf952dcf80ccfd3bdde352268552cc"
+      "content_sha256": "8a400c6618d17188a80dd741613d6dac9c87dccbfa98ae88ea10fd2fb2f711fe",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-c8002b3dbaca20a9"
     },
     {
       "id": "reader-image-91e4aa0fc96924d2",
@@ -4001,7 +4118,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "7304f0f70607232ce2b3f55e84d339ea74c5043e5e087f62cb8b51114f13dcf8"
+      "content_sha256": "e673be9bfef9b97e1473d6d6890375dbfd45baac0a383ca95a47c41cf51717fb",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-91e4aa0fc96924d2"
     },
     {
       "id": "reader-image-c012abf1b216efa1",
@@ -4023,7 +4141,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "d95591d44e7a3ff31bf9b7719657d3cfcbae30869d63efeed2da5f6730928f48"
+      "content_sha256": "283efca6a4b05a2492ce0af349c4bdb64103c978e80bef3244cb03230e5b1076",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-c012abf1b216efa1"
     },
     {
       "id": "reader-image-c04f4f1d51e346fe",
@@ -4045,7 +4164,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "884031e71753b28fe696621aa9ae7ed0268c48fb019fde063ac5ab1f37f06186"
+      "content_sha256": "ff6b3a47087d35e05173cf588fb8f66947c6f67904f33706dc057239474367e1",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-c04f4f1d51e346fe"
     },
     {
       "id": "reader-image-cc355220f79efa51",
@@ -4067,7 +4187,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "de3b265517b43fe3d56a993e3d47ffa346face3e10fb4558491681b5e5854404"
+      "content_sha256": "550f26cdbd25bb65643cc63b7ca04088f9120a65efaecff70de7e45a6de9d8cf",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-cc355220f79efa51"
     },
     {
       "id": "reader-image-1d68b1e3e1c55bd6",
@@ -4089,7 +4210,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "7c4dae66641a1afe5c0f96251534eac9605f5dbe98d9bedd7d53a65e5a57570e"
+      "content_sha256": "98f0f766e61e610d74c1bcb4c475cb994b7545ca36df0fa290394ddc7f77b7ef",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-1d68b1e3e1c55bd6"
     },
     {
       "id": "reader-image-45f90f5b3d5390ab",
@@ -4111,7 +4233,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "8c8cd8a771e3158c08d13bc56c53614bb0f6cb4ae5166f4d0b7efc03671abac6"
+      "content_sha256": "bf06cbc9e49463cbb75c15beade7aa7df03526f4395fa2e8108ec4cc1aae1b5a",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-45f90f5b3d5390ab"
     },
     {
       "id": "reader-image-bc623eb06a47a088",
@@ -4133,7 +4256,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "c45033aac6a5f2c068fa44e51fcc0d61d62f6c57f75a53236d0203c02a298bcb"
+      "content_sha256": "2f3e80b037cd112c7c9131b85b702149d55541530c4defff293c9276c082a131",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-bc623eb06a47a088"
     },
     {
       "id": "reader-image-0b6da8bf4d1169a8",
@@ -4155,7 +4279,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "e56eff0a1e086582308214572597dcbb6a09f55e75f02d4bdbcecf97f4738fdb"
+      "content_sha256": "396ebb7b87123f50caf854029399d748950076156fd027ec514c50039a70a42c",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-0b6da8bf4d1169a8"
     },
     {
       "id": "reader-image-b15d7a1bbb1f4b1a",
@@ -4177,7 +4302,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "b67038a7fd78bceb4a631d1b37ca846852043c4335305a0686e7984cb1431966"
+      "content_sha256": "7b91c4a3ea5b95cf70d2aeb8a70f6212bbff0741090f1b92058533cf12714b0d",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-b15d7a1bbb1f4b1a"
     },
     {
       "id": "reader-image-00f1f92578cb0fb7",
@@ -4199,7 +4325,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "3ebc173c87452593a7a4f2d2e9481a07a82b99bccbd2fb995410901f3e74ac2b"
+      "content_sha256": "ee5799bb8d671bc193257dbfeb1cf7b722643aae2ca01ad07708b62a43295741",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-00f1f92578cb0fb7"
     },
     {
       "id": "reader-image-37b139106e84a697",
@@ -4221,7 +4348,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "7011411d164f05f6449e1dc44481adf7691736b933db7a527033da0fcfe35820"
+      "content_sha256": "a1c37764228e0b66c85b3305eabc64fb2a66b6712f5c3200ca8e46023de48f93",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-37b139106e84a697"
     },
     {
       "id": "reader-image-5509104544436191",
@@ -4243,7 +4371,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "7a93b289854006f20ac4efb61c2f1f46482ae2deb49470b12ea1e437686d9518"
+      "content_sha256": "a7e2fe8a3b8c88c44152f59c65998d4b6d05c457d6aef51139b24017f2790889",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-5509104544436191"
     },
     {
       "id": "reader-image-150105325570c075",
@@ -4265,7 +4394,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "d0c41be1b41d45624ec210518013a6f84dae78b211420960b723e87a8e08279d"
+      "content_sha256": "ec06ec2c27a2a3ee2c7378af8d773feb5d0fb5707e1abeeec0e2e24532dff84f",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-150105325570c075"
     },
     {
       "id": "reader-image-987ce72a0281ac34",
@@ -4287,7 +4417,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "d002a77c0b8fd005600211dfbf530aa2447b157d799b3611ff7cc8a08583dd48"
+      "content_sha256": "f692009fa1b8374aa51b73f388fa9216afca58b830489e711b9a3a2f7d60a27d",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-987ce72a0281ac34"
     },
     {
       "id": "reader-image-0a79f41984785238",
@@ -4309,7 +4440,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "fe722b08848f1b7b3c6ae66d72446a4696d70870ad7556d82c0921c292d5bc23"
+      "content_sha256": "2e6978622843dbd6ce568df51920c7e607205007e2c08bee93c1545202dc67a7",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-0a79f41984785238"
     },
     {
       "id": "reader-image-71c566b2ab6292b8",
@@ -4331,7 +4463,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "e4ad0abb6bbbb91ada2ed133a53c55bcb625ff7bf00885da57e3a85f89813f13"
+      "content_sha256": "363f6c55b852804be8003491a6089597d6865f47c3dd1ce9bff9c391d264c2e1",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-71c566b2ab6292b8"
     },
     {
       "id": "reader-image-d4bf7cdb594666c5",
@@ -4353,7 +4486,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "1d93c374a22590614773ed1431c75292b69baf86dfa7f535aeb738b5e5e20620"
+      "content_sha256": "e8a207976ce562a768a79b99ae0de6738169f7c1e5ef6f63d070b3bce007efe9",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-d4bf7cdb594666c5"
     },
     {
       "id": "reader-image-c9e0e66e53ea09eb",
@@ -4375,7 +4509,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "564536d3c8ee96d7f42803fa077f4fe64549f4d476a9b847c700b21670656400"
+      "content_sha256": "69c5c1c9823949d81bea9ac947173732f1ba6fac25222f83bb38c2d3385c1e13",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-c9e0e66e53ea09eb"
     },
     {
       "id": "reader-image-da698e2d66fd9faa",
@@ -4397,7 +4532,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "21b6e37ae3e2c19d8badee5575a21b930c6a1a54fcc4149fcfd1c98208c17d46"
+      "content_sha256": "b840a1c9511bf6a59afde3830a30a627b55e783d96f32807e1b32673ecf8eab6",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-da698e2d66fd9faa"
     },
     {
       "id": "reader-image-329f466491a7e46e",
@@ -4419,7 +4555,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "cef8902eb198c8138834ac6da2be0bf8ec339fcba54985b71056b8f95ba2d6b4"
+      "content_sha256": "b9e49b7a6d849a68adb110f3a3b9059b1fa97f9fc44dff4e7c3689f0b14a58e9",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-329f466491a7e46e"
     },
     {
       "id": "reader-image-b587f367256a50fc",
@@ -4441,7 +4578,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "b85205b60bde3e9af2045a16a9d73eb37460644c36bb0b5cd8469ca7c18a28ee"
+      "content_sha256": "e497f679201d7b02916957bfd6ffc40e41bc8b109b11f7b091a83c46bcf6a95b",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-b587f367256a50fc"
     },
     {
       "id": "reader-image-38e68c2a2958f993",
@@ -4463,7 +4601,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "3902ade90e839df7502cdc29d7d103e6ed4f18d65d402d7cb611800fb7916b2c"
+      "content_sha256": "74099b70ebc0730a33336f7a4bff3916f59a9ad67fbfbce3caa00a0fd2aca90b",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-38e68c2a2958f993"
     },
     {
       "id": "reader-image-04dd3e082229b4ea",
@@ -4485,7 +4624,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "9d44260f42c45d3ca800908a8dde7b151dcfcfaca3d8a1d4c1b459f435413632"
+      "content_sha256": "ed7fed8652ba25f6f0d2b9a23078dddfab730b2f22a458fde4d6a4030890105f",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-04dd3e082229b4ea"
     },
     {
       "id": "reader-image-6898f8975b6d8083",
@@ -4507,7 +4647,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "67d02cefe1712f99230a028082f36b3811a4a8f120f8e0be81f72cfcac2e3f0f"
+      "content_sha256": "093ce79c13ef9acbbba3ffb3f2572a578ed4a4d6049c1d1d78df14a938839783",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-6898f8975b6d8083"
     },
     {
       "id": "reader-image-872b222c0904bf7a",
@@ -4529,7 +4670,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "684348f77b9071c1b43686781b8c95fef915592b2e6edf8fc5b1f27937d9c730"
+      "content_sha256": "d89ac5e08b55d451091f1ce485baeed937ed4674e8538b1bf2a24f257a748847",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-872b222c0904bf7a"
     },
     {
       "id": "reader-image-8cc667ed68a81a21",
@@ -4551,7 +4693,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "ff1da5ccdc4b4824e32ec010474048362d9e75395f6eeb443500effd067dd29c"
+      "content_sha256": "a696495a4fa428a04a0eb40f89016459f4f331e0f297e717a559fe105b90b5f2",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-8cc667ed68a81a21"
     },
     {
       "id": "reader-image-80f4c3a437da7e2c",
@@ -4573,7 +4716,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "546726f7815397d54337a9a06ec731bef96a80ae802f9f98b359f1ed0a9d94ef"
+      "content_sha256": "b82773ddeb95ff23fd2e4f15861d62d426d2b59373babdcc31d7839839a79e9e",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-80f4c3a437da7e2c"
     },
     {
       "id": "reader-image-37aacadff6188d22",
@@ -4595,7 +4739,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "80af72f55cb998847b69ae62791ad0cbad5c9712fd56a3b8b136f1ac301c361c"
+      "content_sha256": "2defbbb5b6b54301e8058f54b0e89ff5f9eed9e7d4317b1374c44904a57c7e64",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-37aacadff6188d22"
     },
     {
       "id": "reader-image-8b584bda79590690",
@@ -4617,7 +4762,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "39e64536db7ecea6c59956478ffd0c7dbf79dba97227cee2077b3bb1eacd5381"
+      "content_sha256": "8e2edd958f2d82833004f268f4115927e74ab1fb5104ddb160b9dc81da668d74",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-8b584bda79590690"
     },
     {
       "id": "reader-image-ce218a3879b7abee",
@@ -4639,7 +4785,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "9394b6c6c0c80bda800c25b3be812161e48eabee49c32a3f8fc2828efcf18092"
+      "content_sha256": "5f79b8fad7736962c252ee5d78de155a818563cd3ed727c84d6b0853bcadc14c",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-ce218a3879b7abee"
     },
     {
       "id": "reader-image-c5138f2d903bc125",
@@ -4661,7 +4808,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "2bf9bb76fcc5c84cd569264737dd0965cfeb3ffaed19d6f503b0d84c7b17d3aa"
+      "content_sha256": "239c8e60da8fa2e0616c7649edaa7a4d57c911abe30afa6d7f6b9921ec70d10f",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-c5138f2d903bc125"
     },
     {
       "id": "reader-image-ce0797d4e623841e",
@@ -4683,7 +4831,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "15682527044e6ef8190f32c7fe09ea753a00e3d808e63e69d6e8fee9e1b7502d"
+      "content_sha256": "30903debfa2c7c18a85466b1362a85c836afcbf040ba19c07b66020904e76c8c",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-ce0797d4e623841e"
     },
     {
       "id": "reader-image-4ee063e09325bb68",
@@ -4705,7 +4854,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "a162ef90948d78a4afc172477018f2ab030f8f9bc5c19d3048f8af0f62b575ba"
+      "content_sha256": "a953643317549d0ef71168921ecbb728f6b4a9a64532363fa046906a034e9dcc",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-4ee063e09325bb68"
     },
     {
       "id": "reader-image-22c25072f451980a",
@@ -4727,7 +4877,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "4cad1d8d4a22b1234c10a60bdac537950488fbe8d3d9fea33768f963075c0e00"
+      "content_sha256": "d637a8c07ae03d154191a39d385e245216af3a3c86acb82d026758bcf3dac5e2",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-22c25072f451980a"
     },
     {
       "id": "reader-image-ff7d6096bb8962b2",
@@ -4749,7 +4900,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "44b9767fc5a65ff581b7b277bf1ce8ea509f4385906ca98c60f219af1849d0bc"
+      "content_sha256": "e2d31b14034f78f5b5386633016b1f75c02f4eeab9fe0f635c457bd68e33675d",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-ff7d6096bb8962b2"
     },
     {
       "id": "reader-image-3094f172ddec3066",
@@ -4771,7 +4923,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "0a776b390a5f0805dc02000f66ab90e0f270102f9155bdfcf2ebe5fc39d8319f"
+      "content_sha256": "79a16328068df509d41a46410a6c57f6442ef962a1a87ba5bb864db7be86886a",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-3094f172ddec3066"
     },
     {
       "id": "reader-image-700e4e3e75cdd00d",
@@ -4793,7 +4946,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "652e66f832bd1c5c090f2cafe7a7c76263307e3a28d9f2819990b614e015bb90"
+      "content_sha256": "5a07ee7d4699f4801fad6ba1624e76300bf17077ab4cc82830dbf45cf059bc71",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-700e4e3e75cdd00d"
     },
     {
       "id": "reader-image-7ac09745bb818371",
@@ -4815,7 +4969,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "b526aa1442eef2992da3b42688d0f8cb397dbc4ab3271b4a346fe57ef5012915"
+      "content_sha256": "19877f0b379bc9dff05b5797b28eec2c89708212f2a09da25d23e21cf516d181",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-7ac09745bb818371"
     },
     {
       "id": "reader-image-6de91a33ef8c303e",
@@ -4837,7 +4992,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "ba990086f0ed60c4046e5f07d542205de9c5e54242b2b57e493b6bd80dfa87f6"
+      "content_sha256": "d87223fc6f7cdb281e7e5c026985be70fe2c0385c79bc52bbe764cb273eb8a74",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-6de91a33ef8c303e"
     },
     {
       "id": "reader-image-1bc5af748a1f2118",
@@ -4859,7 +5015,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "69df57397f3140606367a5edb13a1ea3a669f5022bf8aaad14db77bfb2690253"
+      "content_sha256": "36129753d04201aacd88e46a3aaa2472677c6c90bbc5ed4c2cc2d6ba68063308",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-1bc5af748a1f2118"
     },
     {
       "id": "reader-image-0ccfa0109aa6f442",
@@ -4881,7 +5038,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "3b301b4339575b7a028ab52cefe544e57cde6e1ad7e10284b6a016b47ea50348"
+      "content_sha256": "ddddb4b4e9eb2d445050448e0476960d1a317544d106eabd29bbc76726c6287c",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-0ccfa0109aa6f442"
     },
     {
       "id": "reader-image-24069e86166c2dc7",
@@ -4903,7 +5061,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "475ce0d199ce470d9f953a182a6eb63aa1de2f908b90d581ba925fbc88014de0"
+      "content_sha256": "c7dad80c8f5cb2f60f2d992ab41c662d9778b0da0131eaa007a1bda5767deca3",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-24069e86166c2dc7"
     },
     {
       "id": "reader-image-8569454a8c2073a8",
@@ -4925,7 +5084,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "3133d44647e66a7872fa7709bfe7380592a76da0402b3a09e75131289833dc26"
+      "content_sha256": "c4b607fc7be11b7ea41d7a63779f856b5e327b6b417861f36eb7ab8c0cad3fbe",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-8569454a8c2073a8"
     },
     {
       "id": "reader-image-24e5b8a3a77d402b",
@@ -4947,7 +5107,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "e6fc20aae54444f51971792c8c3b9b93505ad713b8baed1b32fda5bfbb5e2140"
+      "content_sha256": "6f60ea79f2a8cc2429dfeb47a988ac83a7dfe850a43ab81a6a6840ec5666bf44",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-24e5b8a3a77d402b"
     },
     {
       "id": "reader-image-f372942a0b454b28",
@@ -4969,7 +5130,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "84511ae539756f225e1b24f09253200ea09e8242fe369cad24301bf5d8ac5da6"
+      "content_sha256": "97cb16bb1aed0e669992432f4ecd137c6076a2d7f90861332c7a9fb2e271d60a",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-f372942a0b454b28"
     },
     {
       "id": "reader-image-c28a7150a8758b5e",
@@ -4991,7 +5153,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "8d08d90d7fe26ad488b45ee81373a4b79327a562ae19f43552145d25ab7758bd"
+      "content_sha256": "51e994b384cbd57b2018e5cf81c6fd48255d6d49b3024fc1daaba247c2d26991",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-c28a7150a8758b5e"
     },
     {
       "id": "reader-image-c07adfbd3315f0aa",
@@ -5013,7 +5176,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "8cf61c8ff4c482b21c26946a48ae16fe2a89d7e5a7336166491e49db5ee1b007"
+      "content_sha256": "53c9695894cb48b633492a2e05fa1f28cf3805eb587381c805543b6b81ad3e4c",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-c07adfbd3315f0aa"
     },
     {
       "id": "reader-image-c3640b19ecce8ba9",
@@ -5035,7 +5199,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "392db04c033eb57c0ec9ae659805c93d22b2c1460df764c7b3fcb473b72635d6"
+      "content_sha256": "0d260ae1fdcb6236e9b2d955fbf18141ae55e5465aa829dc5d83cf1f654851ad",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-c3640b19ecce8ba9"
     },
     {
       "id": "reader-image-7f6a36877428ef6f",
@@ -5057,7 +5222,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "bf2914b1cc184d2ec29658d2b3592c9b2a1107862254d2ffe9faf2d8a1443234"
+      "content_sha256": "d0b720937367c57d682e45b93249f52517c305b31dff11f76912ab69b697c58b",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-7f6a36877428ef6f"
     },
     {
       "id": "reader-image-e32dce722c936033",
@@ -5079,7 +5245,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "2ab853e829d128629b1a2166c96281e84018fc43c0e5a0e3a2c77e27fc56c0e7"
+      "content_sha256": "d92af84235169c946874ccf4c9823959797c3d3415c795175e64433ec6aa2ac9",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-e32dce722c936033"
     },
     {
       "id": "reader-image-825d221817538e0e",
@@ -5101,7 +5268,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "7309a2f835a7878e794c2d6cd462d4d1c07ed3a1c9b0d304d8a61a3cd0c2d923"
+      "content_sha256": "fe82e8b1e4bdf6e1c84c7fa1e66f67dde6fcd2416421145d9fa2770bc1c8c078",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-825d221817538e0e"
     },
     {
       "id": "reader-image-6a449a8038a43c61",
@@ -5123,7 +5291,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "a3f0c948d9020106732893b2ac42fff9af577dc7c0809391e34d8279cfcf7c21"
+      "content_sha256": "5b635688c3f913f45b2b2978710c56877dabc9720df014ccb94e400577e46c80",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-6a449a8038a43c61"
     },
     {
       "id": "reader-image-c8d8a5de73b3c332",
@@ -5145,7 +5314,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "32fb069161a2d48050fc162f4c2b05c282dc3f88522fc9ce8102817d27c27395"
+      "content_sha256": "05c4f2c148b8bf0f96f4c8695546c2c81b91640b0003eab81e34841c470e6e01",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-c8d8a5de73b3c332"
     },
     {
       "id": "reader-image-59adbfcbb5f4f793",
@@ -5167,7 +5337,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "04cb53e016d2eff6d1a9a13cbb4f066e4fb533c949ffe495eac94a1663fec029"
+      "content_sha256": "9ac4898b79a8242fa9f342e9ef0bccfe3c923f9bdf6b0491189611bed3e52e1f",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-59adbfcbb5f4f793"
     },
     {
       "id": "reader-image-cd137c70f20dbb14",
@@ -5189,7 +5360,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "556891d9ee2bce535972417dd5548573e1e153a4131c45e3ac8653fad97ef67e"
+      "content_sha256": "d705bcfef50860a9efa3cb31d830f711a0cb20bfd203463e5568f200ed8d64ed",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-cd137c70f20dbb14"
     },
     {
       "id": "reader-image-ba8345cbf2d60665",
@@ -5211,7 +5383,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "726d9dccc342983d7aef6b4f9b6f07c7858e6834fb45c46bc581d35acbfd65ea"
+      "content_sha256": "a98c551d17b6407b290d4bcd8e86b732b02079d7c2f3f03af230e729bb55e234",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-ba8345cbf2d60665"
     },
     {
       "id": "reader-image-73a91273da01023d",
@@ -5233,7 +5406,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "5ee3b2bc14d6b13c8106667b4d1b686a3180b931faa3c186039bb8730120c898"
+      "content_sha256": "041cd7b0fb2a46e40d0a8675318376c3d3f1ed49ae9a38b0a9681b7af3a6dcff",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-73a91273da01023d"
     },
     {
       "id": "reader-image-e262ab07e1b94010",
@@ -5255,7 +5429,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "3821c8756596e2a58ea72861d6db6d81b0ffbb8c837985c10362d75f94298c74"
+      "content_sha256": "c2d2d2d7984eb63331a94c73198668d2d4c4cda284b60d86905f53f5bd3c7c60",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-e262ab07e1b94010"
     },
     {
       "id": "reader-image-a58472d9f4f233d6",
@@ -5277,7 +5452,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "1c5bb33b5dbf61cda280ebb0e75261947f53c8348b417b129005eb42d81e638d"
+      "content_sha256": "42818a68ec1cd33c4019674c34df3ac0ee644e9466c84fcd930844cfb6abdd3d",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-a58472d9f4f233d6"
     },
     {
       "id": "reader-image-8a5dc664e8caf652",
@@ -5299,7 +5475,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "0792258a6c5bd4b999aa4ef456738a4ab1f8d30ab11ae636c4b204204b6e0ca9"
+      "content_sha256": "c417f3a5bb0e105a5273b93887d2740a4f627a82abfa5f682ce05b552e9e2a40",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-8a5dc664e8caf652"
     },
     {
       "id": "reader-image-4c188ab7799c00e6",
@@ -5321,7 +5498,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "414c7573de9aadac84a6c6fcc7c114df81e821f935871dcb93106ddf6653a9c6"
+      "content_sha256": "710af992dcb5b4aa12ce26a363d603b0b4dc3b114adb1c67cbdea7de50dfa71f",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-4c188ab7799c00e6"
     },
     {
       "id": "reader-image-c2e55e41cf961fbb",
@@ -5343,7 +5521,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "f86edf85c93c97ea5171b12381aa178275f1c6b7cf363ecbcd1c18743b04582c"
+      "content_sha256": "6dc73040fe99294e3235edfb4f1b4ec25a5987edc33910166168d82728ffe813",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-c2e55e41cf961fbb"
     },
     {
       "id": "reader-image-27200e4aae56c91f",
@@ -5365,7 +5544,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "2c6ac852556730836d62d0a92b2113eb0e74a9e36415bb35cc2d07f7dd3ef3f9"
+      "content_sha256": "a26ca614332797076fc14d27dc3af550ef615525d0dbb153a062683759c7695a",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-27200e4aae56c91f"
     },
     {
       "id": "reader-image-b1a07703eddc4c25",
@@ -5387,7 +5567,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "fb78d06a228611aa9838b41fa21e00547c73c8d8f9db7eaa8600d7687d507673"
+      "content_sha256": "b61836ea0aa07a701c49822c728554021ca8d18f894069b82daff7f2e9c09a89",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-b1a07703eddc4c25"
     },
     {
       "id": "reader-image-b6076107dea7883a",
@@ -5409,7 +5590,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "d9807ecf20b2f0ed5f263636bf05e0484daf613655626bce4f8a0ed68a971ee2"
+      "content_sha256": "1bf8f403a0431e12f0b026e670e6feb57a08ff62d587f969bda055fa20a61277",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-b6076107dea7883a"
     },
     {
       "id": "reader-image-9c82cf97cdf0a61b",
@@ -5431,7 +5613,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "09790735e9e1e1a01151ba1dfcede8807059a54aad4b5e642818c446a9ceafb6"
+      "content_sha256": "afb360f8be2f51d7b648f7b01c7eb8dfccb0b97d6531da7345f55577484ecf6c",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-9c82cf97cdf0a61b"
     },
     {
       "id": "reader-image-80d8e255994bfad2",
@@ -5453,7 +5636,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "d0878175a003de51125fda96091726cc430ecc1609ff46da09e88002e162d13f"
+      "content_sha256": "3f6f3e0539e71dbf63be2f7d3cd35cb2b8768d312c93bb677cf150714bc052bf",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-80d8e255994bfad2"
     },
     {
       "id": "reader-image-a1e2f3dcf5109df1",
@@ -5475,7 +5659,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "2f7614dd0d928517ec80273fd88d3f0868c41bd5d879a3538ff8bc6ee6197fe1"
+      "content_sha256": "58fdfe8d0441df99bad50866d10f55dec738d3b8d8fee24c6e17e54b7295267b",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-a1e2f3dcf5109df1"
     },
     {
       "id": "reader-image-c2b6090ccef9a63e",
@@ -5497,7 +5682,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "2b8638c19b69e1e15cb95961af1888275a12c4c2e62f6effaddede7f9fe33dec"
+      "content_sha256": "daedd4ad2c97c25355cc2b127e47c2fea95cefca9bb961f72f5060fa01b64b6d",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-c2b6090ccef9a63e"
     },
     {
       "id": "reader-image-5e4b4ea7bd150970",
@@ -5515,11 +5701,12 @@
         "subtype": "ExoticWeapon",
         "english_label": "Eagle's Strike & Tenacity",
         "evidence": [
-          "publishing/image-publications.json#reader-image-5e4b4ea7bd150970 typed application Name/Image binding"
+          "hunter/game system data/juice/talent/talent_exotic_assault_rifle_mk1_b.mtalent#3797E3755C42422C000321D0FDAF9B80"
         ],
         "status": "ready"
       },
-      "content_sha256": "e3381731c2e27c79804cb1745b4bcd85d0769ae1ed5409312d3dc9ad34221f8d"
+      "content_sha256": "c11e8c83b9c869ac5a285acd48d557cd032550619c656700e11d9e75ac0ce5b7",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-5e4b4ea7bd150970"
     },
     {
       "id": "reader-image-820f3ed5f1687a13",
@@ -5541,7 +5728,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "39b7fc95bfe8c6152249b66bc287ad4724678588330f50135ac740c0cefa45b1"
+      "content_sha256": "e5c96760af9f4fb14a9cf0f0375c33bc71ac9e121f2e20816551b5548e6b33ae",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-820f3ed5f1687a13"
     },
     {
       "id": "reader-image-74cfdc986616824e",
@@ -5563,7 +5751,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "44708c14b9cb3c6b10167d117e4d8cf8e3cb35e5183e96c51c90c2ff1ebd89a4"
+      "content_sha256": "81c308486feaa049e6a6179f2dad55e5e92684d40e529814f13b1fa37f749c12",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-74cfdc986616824e"
     },
     {
       "id": "reader-image-d42da0c9ca165305",
@@ -5585,7 +5774,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "4e09c35cb0c59301296e89b99874ca7965802573cb5aa24a5003a23193a95b26"
+      "content_sha256": "3e80b457e0c1f9928a4fb7b6b566e1f364449bad7ae6540347c1dd632844f856",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-d42da0c9ca165305"
     },
     {
       "id": "reader-image-1344ddd34b93f6d7",
@@ -5607,7 +5797,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "b225014bc7e9f918ef0c6ab6d5d648cd0a3ad460dcad8ec922e47a7288fae24f"
+      "content_sha256": "01cfa129b88f4315a96d9481ac330fd535c2217a3aa62dc6c3549eee2f1c34ed",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-1344ddd34b93f6d7"
     },
     {
       "id": "reader-image-0f79093d818fb838",
@@ -5629,7 +5820,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "573cf344457e4196008ea0d5693efe8ff252ac507820c006beb053f372eee5bc"
+      "content_sha256": "813b54338980ed4b793c909dbf826c247340dad4bb6cbab9fb0a314e4f2f4132",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-0f79093d818fb838"
     },
     {
       "id": "reader-image-c16bc74ad111db9d",
@@ -5651,7 +5843,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "769a40fd25b70265b432f170da2611817778abf3735c46c2ef0d7ac8a52248f1"
+      "content_sha256": "46aa91dd1088144da324b482e01a509f93191aaeed441f17e4fe502141c165b4",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-c16bc74ad111db9d"
     },
     {
       "id": "reader-image-b3c504be28fa959e",
@@ -5673,7 +5866,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "96dbd1c302e006b694d57591bb3320e8f757893a74ee2a523ed6d29b28ce8592"
+      "content_sha256": "4ebd4cfef0e3d85e5b673edae775ecb02820501a816daa95d1131cf27069d04f",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-b3c504be28fa959e"
     },
     {
       "id": "reader-image-a42b507ce009d004",
@@ -5695,7 +5889,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "1d3bee3d6f2f4cd82e2787a1578f46c58cc7ea437246cd4f5426691b9e839749"
+      "content_sha256": "c78dd5dbc0a4b3596e8954ea51fe060fc476063ab2d541fd743f95aac34a98e0",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-a42b507ce009d004"
     },
     {
       "id": "reader-image-b5d07ad5b4168fbb",
@@ -5717,7 +5912,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "ff0609a17dc15d30ef7346798d65947e45fda3066c869fb8b631d13e4be7fc3a"
+      "content_sha256": "5a40a019b3d464fc104d50bf3b8e8298cbbf026f35fa2c0382ba791cbe161896",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-b5d07ad5b4168fbb"
     },
     {
       "id": "reader-image-fb6fe771e7650c87",
@@ -5739,7 +5935,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "35d1c2a9c95699c818c27d832b91da80ec47550ce43cccec62d17ea94c66e3af"
+      "content_sha256": "f7ef5e53f0f37b40a696daa8cbfe84dbe3ce9123e1e16abc6f402b2a5edaa006",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-fb6fe771e7650c87"
     },
     {
       "id": "reader-image-e4a554b9ac8e7559",
@@ -5761,7 +5958,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "30eb32abe64a62529ae7a7c26ddc2b55b982a36fa238369cbaa5ec074f08fa75"
+      "content_sha256": "8a5d916345ff4998a9e02f551d1e22a52ddf9fd9aa7c8235838f5f40f2b49cb4",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-e4a554b9ac8e7559"
     },
     {
       "id": "reader-image-e113f4a96c4a6a5b",
@@ -5783,7 +5981,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "7dae2b4088f2db8562f976997b54ee3b026b9fdbde77920bdaea0a749e1656d4"
+      "content_sha256": "0905b18e0c64a0da86af147238e18d8520bf5f48182b95cc1630e95966709667",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-e113f4a96c4a6a5b"
     },
     {
       "id": "reader-image-fad43d15587be5f3",
@@ -5805,7 +6004,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "3873311e8b9a34c20cc264651132c6d1b5ffcc07f2bbb21095c9bc23e508066c"
+      "content_sha256": "cbb3d52aa24330935c4f9ac4dac594010be3d12b78137310b6efea882bff1705",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-fad43d15587be5f3"
     },
     {
       "id": "reader-image-e305db2b3da62314",
@@ -5827,7 +6027,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "1f9ec55a1aab25797f9effe4b2184f49ced04ebf75407d6ce5059bf166dd052e"
+      "content_sha256": "7d38765f5e7cc7c1f4d3ec3e3be67866fc596124d81e335cd27c01911bbf320b",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-e305db2b3da62314"
     },
     {
       "id": "reader-image-20df2e308d8bd1fd",
@@ -5849,7 +6050,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "1742b0aaf821da61a267a671360670086416f78a9781495a52de6d303f36f2f8"
+      "content_sha256": "be03f2771a7e12c18969735b471bffe7e16dba2cd681b4705b8782cb667eb8df",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-20df2e308d8bd1fd"
     },
     {
       "id": "reader-image-7c807916fcdfebeb",
@@ -5871,7 +6073,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "d49fab01e3b10884d33cbe1bd1068680c755b58d19bc2faf105c01b031d6e185"
+      "content_sha256": "3226e01d3470d87c19cc6deeae71b77bcb664eb4c817d3c2304b93acd7d2e0a6",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-7c807916fcdfebeb"
     },
     {
       "id": "reader-image-4b5b10f697a633e0",
@@ -5893,7 +6096,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "d83fec838319ef85bcddfe11ad720680829d97b57dfba70ebea8ce43db0340c5"
+      "content_sha256": "2e72dc244b81b76a7980e24bc220a14dde01569eec2fa37ddb3f043c2de13b99",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-4b5b10f697a633e0"
     },
     {
       "id": "reader-image-df84b76a1af12feb",
@@ -5915,7 +6119,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "813ee747af26fd536a7b76903b612af9519a58d5b78f49d1f59123042111b442"
+      "content_sha256": "d41e376b69cabba43a17db4927a585ce3577bdf41ad0815ea99a586c606c4b39",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-df84b76a1af12feb"
     },
     {
       "id": "reader-image-287f8ca1bf443fa6",
@@ -5937,7 +6142,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "5d17793f302443b7199e95c90086bba51e3e88ff022692aac116dfa5fe71fedd"
+      "content_sha256": "5b6d23c912785233c7052c1670b76d573391e79edeaccc8fbb2dc2464409f8b8",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-287f8ca1bf443fa6"
     },
     {
       "id": "reader-image-dafa49884a8c62a2",
@@ -5959,7 +6165,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "1d0087c5b6376cd0ee51eb40e8809320c48dc598e2c977f152d57e492bed0ede"
+      "content_sha256": "b9ef81d14605430322344e29e4669ab673cc530f9c175c8a6e51b69d7e962c36",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-dafa49884a8c62a2"
     },
     {
       "id": "reader-image-73b1d3f0367833f7",
@@ -5981,7 +6188,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "6f613cc42f73fcba13319f2eceb97214b608657ab7fee7957b7b212b82646e89"
+      "content_sha256": "8a04b5a7ef4cc006a8eb1b36559721a9407a289a444f711cb196e0a98c184e40",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-73b1d3f0367833f7"
     },
     {
       "id": "reader-image-1bf45dba04005859",
@@ -6003,7 +6211,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "d88d0a3b47965edaa21049b2cdd8ba2844a876881287539f9eec457711b42fd3"
+      "content_sha256": "e73a9ae26d56783b86c95f284a0e8a6231d80087317180b85825888dfe219025",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-1bf45dba04005859"
     },
     {
       "id": "reader-image-b82ef5f483e89b30",
@@ -6025,7 +6234,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "701a13502d00876149c53692fc3b2b03f08921d33104dfed0eb42f47c9dd859b"
+      "content_sha256": "51e58a7de59979170df4525fcd70d4833f177990a0fd797db1395bf6850087d5",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-b82ef5f483e89b30"
     },
     {
       "id": "reader-image-3a4f8ea914fe79b3",
@@ -6047,7 +6257,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "29774c8bbfc5343114b3b583cc4ef16ead187e75cfa46a9373b97b138e7a7474"
+      "content_sha256": "80a0ea323c4496e779d4917b66f8b3daaa2974fafc1f9d992a4a8c8a89615a74",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-3a4f8ea914fe79b3"
     },
     {
       "id": "reader-image-271e67121d5f2a89",
@@ -6069,7 +6280,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "5ca4bf148339358a681b93299bc35f53362a6888ed2312010afd26de5f41d66d"
+      "content_sha256": "4d5aad16402866d483348625bd8a766646c15fe7b405c8003538cacdb1128941",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-271e67121d5f2a89"
     },
     {
       "id": "reader-image-0e77926e545872f2",
@@ -6091,7 +6303,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "19301ff4e3fba74b9083d7ae4a63ed37f1967ea58d25d54a377076586dd15a2c"
+      "content_sha256": "ed8af3f16add8df1ec2c52d0955fa1e3faa4aa2615317b28ed397aa4cfecda18",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-0e77926e545872f2"
     },
     {
       "id": "reader-image-e6e62e11330a4dc0",
@@ -6113,7 +6326,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "9660539f0d6c692811eee73b59524c31004eb5152ee58d74db3a34da0419a35b"
+      "content_sha256": "909938a8d630cbe2d4ab299ae36f816f062359c15efd7a5a6fff2d5615a5bb0c",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-e6e62e11330a4dc0"
     },
     {
       "id": "reader-image-307701f9095aedb0",
@@ -6135,7 +6349,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "1b403e34811f1363fb4a8fc3bde89859fe3efdf93595cccd8404c28d7923dc2c"
+      "content_sha256": "edc73e0e8976572b37c0c68ccfa86409746de9987dbad0800f9ee5cde01020a0",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-307701f9095aedb0"
     },
     {
       "id": "reader-image-1e7212555ff93998",
@@ -6157,7 +6372,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "103834e657dc8faee68a95b4252a5f314c7dd033a68be3279d9cfade033ec1ba"
+      "content_sha256": "390d74d3fd6a7ff65d8e5546b0c73464d08333140c6eb08c09cd658d0f7efa6e",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-1e7212555ff93998"
     },
     {
       "id": "reader-image-a2068eb7d9d0328d",
@@ -6179,7 +6395,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "a3a49d3332db8cfc37f79eecf172d6ab0f3b6f212a3a4f1f78aea78a6c176c0d"
+      "content_sha256": "c586babf74bc380cbd4246995d4c8c9d189dadf3b3c928616c11d3d60470cba2",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-a2068eb7d9d0328d"
     },
     {
       "id": "reader-image-e1bbcdf593ddbf11",
@@ -6197,11 +6414,12 @@
         "subtype": "ExoticWeapon",
         "english_label": "You Can Look but you can't touch",
         "evidence": [
-          "publishing/image-publications.json#reader-image-e1bbcdf593ddbf11 typed application Name/Image binding"
+          "hunter/game system data/juice/talent/talent_exotic_weapon_prima_donna.mtalent#EACD811D6A43BDA50003D47A0AD25C45"
         ],
         "status": "ready"
       },
-      "content_sha256": "56c45a7c2515b503aa1da339b2e5d98a8560e41211a01fb82912f0d7ce7833ba"
+      "content_sha256": "93106a76803dc036f5162d1414e7b567b374d0e89ec571ee7f1ae6074459b432",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-e1bbcdf593ddbf11"
     },
     {
       "id": "reader-image-aef5d9ac592ca5a6",
@@ -6223,7 +6441,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "bb9c108257657550625bc356dc6c727aef3522d70f5479f95399dae855cfffd5"
+      "content_sha256": "63a197a696eb9a3f5bb5663d4af33033d4fd0e01f8c641817e0eadf139a91e40",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-aef5d9ac592ca5a6"
     },
     {
       "id": "reader-image-faa29dd3ea6127fd",
@@ -6245,7 +6464,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "fe4fb950e5d0c67089607a271b1858e5554c705c4ccb2993ee56e311c55d9618"
+      "content_sha256": "2c3af88686d1f4dde52bbcfe8bb3c703b4345325f68de46432f0023e0444060e",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-faa29dd3ea6127fd"
     },
     {
       "id": "reader-image-08561c7f3ca622d8",
@@ -6267,7 +6487,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "fe3ca085ae383e49d158a8f044addb12b80730727ae5e25c6900f35c56a5276d"
+      "content_sha256": "2cbf64036e4ba7cb6f67e2d19d498d906b855c1f8d9c0ed71fcf9fa568394a17",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-08561c7f3ca622d8"
     },
     {
       "id": "reader-image-9d37b2e389c6b501",
@@ -6289,7 +6510,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "a25d686404323bee505da619a47f5480e4e846e8939bfb49f3fcbd2f24f86ce5"
+      "content_sha256": "a3e66c8c6577ee9546ca671392f818089b620ca74dfe3b53931df75659cb8f82",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-9d37b2e389c6b501"
     },
     {
       "id": "reader-image-10729355d18e1526",
@@ -6311,7 +6533,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "9f182546149e1914ef0c0ea8f0c4fa51b3d5b11423eb7fa20f72bc13a4bf8531"
+      "content_sha256": "f9a9183285402d6205e5f14c09753bcfcc0cce5af7b4a98b1ab5b9ac64906fe2",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-10729355d18e1526"
     },
     {
       "id": "reader-image-8a33b62a31ea7e45",
@@ -6333,7 +6556,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "44e73473ecfc8f6a9aaf927de5b36c377d532230884384c16dcdc76d0f3971c8"
+      "content_sha256": "ec830fb2d08dbb3a5187aaf5677e707db064a3d85e0329b90d81d98c19f24300",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-8a33b62a31ea7e45"
     },
     {
       "id": "reader-image-4d27151d7dec025e",
@@ -6355,7 +6579,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "fce529abb99b7496291b77e5195936d83136c412efab0ef7036b60322ff58f09"
+      "content_sha256": "259302a829cacb2054e667df7862455e6c853b1e5321235e49b401ec1ff6f883",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-4d27151d7dec025e"
     },
     {
       "id": "reader-image-6e06a6b6b927fc20",
@@ -6377,7 +6602,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "e56acf2d1cc81e2d311a5a121816dcdac3806055148c0515fcffade5f677a97f"
+      "content_sha256": "85fc783154ebfa0b6f76422c1fc12a5170c505b70fe424185dee4dc48fc2f0ad",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-6e06a6b6b927fc20"
     },
     {
       "id": "reader-image-56fd57b0e0bf882f",
@@ -6399,7 +6625,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "45071da1e12bb12c9a8118e4e4bb2ec0d39e8fd60ab24a4b8ead658f9c807727"
+      "content_sha256": "8c02749e23d91074711856735105e9e707dbad7ec7eb3357ecd26f767de3a193",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-56fd57b0e0bf882f"
     },
     {
       "id": "reader-image-5da407b678aacbc4",
@@ -6421,7 +6648,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "b8289d47f283b5c4a64b5c175e044bc59e7a579b49475bfffed6e7a9d6292fbe"
+      "content_sha256": "9ea906fb0a010d7a3c1ef05e09ec03ea338fc1f62cd4448326f9ba13f4040272",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-5da407b678aacbc4"
     },
     {
       "id": "reader-image-e7ca86fe95892ee8",
@@ -6443,7 +6671,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "a479ded1984c946fa10f7dbd6643acb86787927da411bf9d517d6a41b06eb95e"
+      "content_sha256": "5a43b46a79aef67f49d85cef9e3c76e184386d6583a2d39be01c64268ea2f694",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-e7ca86fe95892ee8"
     },
     {
       "id": "reader-image-42edfe5488d85531",
@@ -6465,7 +6694,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "8f4386c673b4d173c24625900e3bb4a57e109335323016eb998a21f7498412c5"
+      "content_sha256": "721978442689a5200c1051715c7cc8d66f84438a8400bae9954647bac4d4fe31",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-42edfe5488d85531"
     },
     {
       "id": "reader-image-9d9cb8e467039b3c",
@@ -6489,7 +6719,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "926c56150210ddcefc3948caa05555f9e1614354e0d6d14603c1a8137374ca69"
+      "content_sha256": "5d40ff19f07846a66bde21264a8fe2ee3e2b9713b50d0704ffaa288929119ab3",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-9d9cb8e467039b3c"
     },
     {
       "id": "reader-image-2450d5ef6988ef68",
@@ -6513,7 +6744,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "2dd4a5c955863ed8c3eb14e3df29afbfba07010c5d9595bb2b0f3e1ccb53cf42"
+      "content_sha256": "642a588e22d9c0182e7fc1bb48e2e0e87f5268892d243500a8fddd447f8fee88",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-2450d5ef6988ef68"
     },
     {
       "id": "reader-image-8470a0ce3bac9a3c",
@@ -6537,7 +6769,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "fa9e3922315fb597ed752997e075f79ac24a23796ede077f244b41ad706c6c50"
+      "content_sha256": "645f32529b4b62f724fa62ae5a00155fdefa499857d0d5725eb90eaa42623e08",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-8470a0ce3bac9a3c"
     },
     {
       "id": "reader-image-188fa37337f6433d",
@@ -6562,7 +6795,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "eb1e25ad36c921209d85e8ed0cbe9d6a923adda8cea9a2d9f4ea2faaf5aa7d17"
+      "content_sha256": "9f37fd5b63a4691b4a300764faa2eaab222fe48dd4b06c650837a1788a845899",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-188fa37337f6433d"
     },
     {
       "id": "reader-image-8d1a1f94801f6f73",
@@ -6586,7 +6820,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "00d81f447c95dca9311006f1069997a3b238949f2cb7ca997b3f589bfd5b5de0"
+      "content_sha256": "021710ed2585a39bd58928ac4cc00caccf69ed045db920205f98aeba5a36880c",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-8d1a1f94801f6f73"
     },
     {
       "id": "reader-image-789a9a7b4d89dc0a",
@@ -6610,7 +6845,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "db4315783de40e33bb7aeda218d528b3b737482f5df63f1dcd7d753ce2082414"
+      "content_sha256": "f04306f0a13cbabc49e652e535d134027e10d086d4ff5bf5a219867336176b61",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-789a9a7b4d89dc0a"
     },
     {
       "id": "reader-image-1ed15d1a068b2fca",
@@ -6634,7 +6870,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "9daab565aef53e27b466979fef3e4f8ba0182aed7ec34b13b1367a2423b04632"
+      "content_sha256": "9aa86dce46de8a5582739394b9fecd5de53eeaebe1d3728ac2fc14ef02da1ec4",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-1ed15d1a068b2fca"
     },
     {
       "id": "reader-image-39be2ae9da05a96a",
@@ -6659,7 +6896,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "5ccf2038ae57f10415f7361adec46051efa5d382dc332237bb33c3b073f3e23b"
+      "content_sha256": "d6529ff3b5fc02dc8e7c4d8726823b09d9be73e466c04a1573d9ad2f7604ebea",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-39be2ae9da05a96a"
     },
     {
       "id": "reader-image-e2b966a2f56fd65e",
@@ -6684,7 +6922,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "c18363db0369aea4cb477632c0b9e8a2e653b34165c2d93e15896465c2f956cf"
+      "content_sha256": "cd5f4edf853a81cf2c4304a05190a056f79bcbc0230b535bab823fa6f0e78b7f",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-e2b966a2f56fd65e"
     },
     {
       "id": "reader-image-d786560c4f0dafe9",
@@ -6708,7 +6947,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "7d4d73491af292ac93a347215fd0b2382e15b6ef9f15163fee7c473f80480d8a"
+      "content_sha256": "c37b5da54aecf2ecc9a30674e5486158615fea9025893a9973c2a883e1b466d4",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-d786560c4f0dafe9"
     },
     {
       "id": "reader-image-d79a65ea05ec9e86",
@@ -6733,7 +6973,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "92723f1b6fd464a17746919b22d058a7533ac8942ad80da282d21126cee7f329"
+      "content_sha256": "d9d7eb3583353f7203e5c71eb6527bdb8b7c6241ba33348162969f7be534d092",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-d79a65ea05ec9e86"
     },
     {
       "id": "reader-image-07e74504b42a286a",
@@ -6758,7 +6999,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "73ac0a555896bd3d0f4c74c26f1c91fa1a34659364276f060bfde5a8811fe736"
+      "content_sha256": "75b6162631ca6c9370b34cf09580d88d9e925f438e680033dd547a8f51f139a7",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-07e74504b42a286a"
     },
     {
       "id": "reader-image-b93c0f21e84f893e",
@@ -6783,7 +7025,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "dd06036f7eae80a4764dc5de7ee954b6f1257ae3a93d73dfbf11c0fa63cd00eb"
+      "content_sha256": "4eb91a1cbe45e71413479a400ab34782c6167415070cb95cf59f25dfcb8ff135",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-b93c0f21e84f893e"
     },
     {
       "id": "reader-image-f353a086945ce5d4",
@@ -6808,7 +7051,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "e99fa9ca9369db6d9b29348513f66f36a31ff7ca1082b8f0d0296422abd3763a"
+      "content_sha256": "6d05a4cc89e5f3756d3eb13f1ca7d2e7bad105ad939961e761844b352e9ec1d4",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-f353a086945ce5d4"
     },
     {
       "id": "reader-image-6d14cf9e0536c78e",
@@ -6833,7 +7077,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "33d2481937cb7f2329991f3b9a2eeed1942edf7b0c94a285e96ede8946741167"
+      "content_sha256": "5c964ad699a59405614fb6166c033ac166c43997bf9bf013f1b9bf88b3962517",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-6d14cf9e0536c78e"
     },
     {
       "id": "reader-image-260399632746ac76",
@@ -6858,7 +7103,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "46d9f4cdcc8e235458012c420e9c3a3d5fc061e35cb2390eb1f695cc7b241c41"
+      "content_sha256": "ea7413fff98dc82581da66f12a458b381a1953dbd1abf224143e8bdd54d3deeb",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-260399632746ac76"
     },
     {
       "id": "reader-image-f7d731b6aa350bd6",
@@ -6907,7 +7153,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "8414e5318ccbc686d2e5eea478e0f7416d9408fda4b88632b7598ac98afbad65"
+      "content_sha256": "67ce1fc3650e9371de577648ab95effa08501d3fb7f3303339c4eda0cbbc25ec",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-d7a842c793390074"
     },
     {
       "id": "reader-image-56b0030a59e35061",
@@ -6930,7 +7177,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "d4acca5e993eaea3ac581dc3b89559f2b6b1fc0f6bd7bc5aec8dac3202a3ace0"
+      "content_sha256": "b4d506b95d47643cd56261137daabb7cda08595ddcf4a01b43fb20eb1c0d2bde",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-56b0030a59e35061"
     },
     {
       "id": "reader-image-16956195d525aee9",
@@ -6953,7 +7201,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "4919eddd878e21e9d1ca8329f2f43c45be3739a0ab2a3f7a832340bbeceb082f"
+      "content_sha256": "351574c21535e512bd651ef6b1c5a7db0084876ec9e5e2f92bdff93c524c7aed",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-16956195d525aee9"
     },
     {
       "id": "reader-image-a7f7e8d5e2c54f5e",
@@ -6977,7 +7226,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "8114c138887da27f4cb04281f9d62762367dfb0a65d5cd8d2b4bbdba25672785"
+      "content_sha256": "2f98a24ac542d408ddb8882f87bb9f2987f4011a2d7c2020400df6b7fb3b155c",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-a7f7e8d5e2c54f5e"
     },
     {
       "id": "reader-image-574f12faa5614615",
@@ -7001,7 +7251,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "d7635a41a99212f67fe75ac043135736f6bc6edbc8fab0b268ab911953dbe592"
+      "content_sha256": "231d098e255c698ae0c6e7b0b9087f1615d8a592199f08ee628f1c89971ab896",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-574f12faa5614615"
     },
     {
       "id": "reader-image-cce6997fcb69a970",
@@ -7025,7 +7276,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "727781a2242ea08de373ab58f238902e0e09a4817cdfbbbe8fff6cbab15f5d2d"
+      "content_sha256": "07a8da1c07dd1c67fcb50c1222ccd800c49b964e6e66192e8a1780eaa09e5adb",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-cce6997fcb69a970"
     },
     {
       "id": "reader-image-5606fed78d0d2aa4",
@@ -7049,7 +7301,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "5dfc6bac87a96df29021a7086f208ff1b51ee1906cff5120d3fc9aebb25b4126"
+      "content_sha256": "269436738983443f881a081546b75d7ecd82ef677f8380ea4481b3f6eb3e48ac",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-5606fed78d0d2aa4"
     },
     {
       "id": "reader-image-974824dca5afc586",
@@ -7071,7 +7324,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "c05b554b8fe09b967464f4c880f4a30d2565e55252afdc958b33ec819ddb1563"
+      "content_sha256": "f1b816ac02615c390f9863e5509010cea9fc64dcfcd9f24652f6e9503d341e3d",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-974824dca5afc586"
     },
     {
       "id": "reader-image-ad79acae04c118a2",
@@ -7093,7 +7347,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "e3bf49b674770d45d97c312c9de789af49254819809005254ada771114f5c110"
+      "content_sha256": "3ac16cc3bc64331bffaf18d325833caa33bc42e21bad068dc6fe87267f5e6edf",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-ad79acae04c118a2"
     },
     {
       "id": "reader-image-2efea1104f3bee89",
@@ -7115,7 +7370,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "c0851b4b1e248c8009185e740c77848e63f012ded9b49950b0c836c9b5b17a5c"
+      "content_sha256": "6c6beb9464ea2b06227dcfe828d69cb22275a71e375967251af948ee35247606",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-2efea1104f3bee89"
     },
     {
       "id": "reader-image-1fb2f35fec9b857b",
@@ -7137,7 +7393,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "bfa18a38d67439291638c3a9e4a953a0e579c6f58404042507a02207219d0cf2"
+      "content_sha256": "1f498373d5fb2aa5c8c92eb0e9bfaf7f467a86fc0ba5dbb2ae09ccba32ae25e2",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-1fb2f35fec9b857b"
     },
     {
       "id": "reader-image-08b099796185dde5",
@@ -7159,7 +7416,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "4e489e7a692cbce5ed96f8c860e1ebea320079ec5ecfbb69c42319e4e58a0e4a"
+      "content_sha256": "8d408cca7f771cdaea3ffa438b9790098c4ccfd46880439deda64e9dfddec522",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-08b099796185dde5"
     },
     {
       "id": "reader-image-61be98861cf00987",
@@ -7181,7 +7439,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "d577f142782f77e3e665c3b90c19cb005669a9eec0929cd7850c5116fc2ecf27"
+      "content_sha256": "14f722f521b010b44ad9f192346639cffb3dc0299758d9f2756e315dc2700b15",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-61be98861cf00987"
     },
     {
       "id": "reader-image-ed87087800fa53ac",
@@ -7203,7 +7462,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "e0f4a712bffc428ec40af2ba35841a8806fa690a2aae06b848ed3939a8324f7e"
+      "content_sha256": "c8e13af316aa540bea6da05ac4a904301845e40cd19ad8923c43dec88130c52b",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-ed87087800fa53ac"
     },
     {
       "id": "reader-image-3bd39feb2f402261",
@@ -7225,7 +7485,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "af6134fb3f596464a5b575ef4cdd72e91af946b091be13fd5fa5834e859ad386"
+      "content_sha256": "5dedaff382b58adee6f3e75d679785b2ac857cf82f58c880060a66fba3bf43bd",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-3bd39feb2f402261"
     },
     {
       "id": "reader-image-ab624586abfaef3f",
@@ -7247,7 +7508,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "3c2d8b29feac9d98263faa337d311441e450006cf7b26d146928a361853b6468"
+      "content_sha256": "d09e0a38302e1d4758903ea3460c0d665c8431b94ba239da06d33ee0390debb0",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-ab624586abfaef3f"
     },
     {
       "id": "reader-image-82ae4bb2976cf7c9",
@@ -7269,7 +7531,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "1d7fd0ceae17fb8714aa95032cfca4cab04815beb6f7d4a3b163039895d0111a"
+      "content_sha256": "8b325948497f6b3104bdd979288554b19d37f6ec2e599f90fd8e03c9a92bb1ec",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-82ae4bb2976cf7c9"
     },
     {
       "id": "reader-image-89640f63b29fed36",
@@ -7291,7 +7554,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "256ecec7ac1bf4dc7d81d0ce34ec5a5b12f64988ca594f15607b6430d8993f36"
+      "content_sha256": "90e60bb0b4027a048252cefc42bfe4e9c628a5134a545029f45282c712d45922",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-89640f63b29fed36"
     },
     {
       "id": "reader-image-085b321c54da413f",
@@ -7313,7 +7577,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "ba827c6bf01ed1dba36798acf7b8e74c163db8b42d328b5e782329bc374732c8"
+      "content_sha256": "0e57cb343d9c4fe74983879b16ed41c1d83f24bdb7aca405ccb4e3a1b16d51aa",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-085b321c54da413f"
     },
     {
       "id": "reader-image-c32a671c4b380f53",
@@ -7335,7 +7600,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "612acc0c39e6235598f68a97f8308470b90814e3c02884a92d5531f0c43862c8"
+      "content_sha256": "46c46e5110876a3849e8a058d7e220a0708e1f3b11fa729c2a3aa39c3c32f0f5",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-c32a671c4b380f53"
     },
     {
       "id": "reader-image-fab8a5059ba2ea4d",
@@ -7353,11 +7619,12 @@
         "subtype": "Weapon",
         "english_label": "Swift",
         "evidence": [
-          "publishing/image-publications.json#reader-image-fab8a5059ba2ea4d typed application Name/Image binding"
+          "hunter/game system data/juice/talent/talent_weapon_cover_to_cover_increase_damage.mtalent#3797E3755D79634D012E834E6043F136"
         ],
         "status": "ready"
       },
-      "content_sha256": "69b33179c698800a41ce1d93f992a46f275ac781a7953869286d9dd57e1eec8f"
+      "content_sha256": "b057540697d61ca53a4e71fd10c020103d77721f0c4a2ddb79ee1b8b77198b64",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-fab8a5059ba2ea4d"
     },
     {
       "id": "reader-image-bced6f1a0397fc8e",
@@ -7379,7 +7646,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "48c42b0c8b5e2f930a020a4f2b550c7a0ea806c2900d45bb2d201732b0ffe0e5"
+      "content_sha256": "d8124a31b83bda066feb61659339e1977059ff29f73e8a4d950dd6d6bee1cf8e",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-bced6f1a0397fc8e"
     },
     {
       "id": "reader-image-99728322457d57ac",
@@ -7401,7 +7669,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "e8b1012f16a7c0a81edf99671c9b9070b5a43cd55eb64d4f9ab8ca6a025647c0"
+      "content_sha256": "c2153f77e11087fcb078ae38527fa83bef29791e3700e30cc87fec4405a66d0f",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-99728322457d57ac"
     },
     {
       "id": "reader-image-b3ba070cf59524f4",
@@ -7423,7 +7692,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "476c0f75f5822ef5099e3c9ef631194a8a7c5e03975e4640bd3b20d751469635"
+      "content_sha256": "d240ad53330fdec1c799af57d95571773a8001b76be6cdf461c88e6bc0262bd3",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-b3ba070cf59524f4"
     },
     {
       "id": "reader-image-15738e2191281c89",
@@ -7445,7 +7715,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "e70daed15b47eee27226fb9b4c46222bb5482f633377206ef9cd7cfc97d6c3aa"
+      "content_sha256": "a64d0eabe7ec9c74b1aeef35aed17fde6a1427bda1256f42cae0d30ceeee0816",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-15738e2191281c89"
     },
     {
       "id": "reader-image-63ce457c5a28184c",
@@ -7467,7 +7738,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "617cfd6f0b794a25ef870e1296af32c50a8755989f1b1f15cfbb3e9163b6e1c8"
+      "content_sha256": "2d612f46dad8784cf9a74ea9f43c46a41ce4e6298a1a8daaa092a20487c8ea02",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-63ce457c5a28184c"
     },
     {
       "id": "reader-image-dac75229ae3b6c8b",
@@ -7489,7 +7761,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "bedaa28f3b31fd86057323f138d4d0c8e2280b0e3487a78bc3b50ed93e0b4f62"
+      "content_sha256": "8cc80135ac5b0446c0974d74441f61648860ff1b0ba390006e5f846001dd3f68",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-dac75229ae3b6c8b"
     },
     {
       "id": "reader-image-d57379c7d7a2af9e",
@@ -7507,11 +7780,12 @@
         "subtype": "Prototype",
         "english_label": "Trapper",
         "evidence": [
-          "publishing/image-publications.json#reader-image-d57379c7d7a2af9e typed application Name/Image binding"
+          "hunter/game system data/juice/talent/talent_augment_trapper.mtalent#C541AEEB69240AB50003C6697CE2BB20"
         ],
         "status": "ready"
       },
-      "content_sha256": "64bd1a0f1354138ee1ee2242d5d7268a58fc9e16a3c2f62be17bd7530941a3b5"
+      "content_sha256": "a78bbce25b57a9c21a87fb032a3b7356670e01d2fedb74b753bd79b56a200b98",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-d57379c7d7a2af9e"
     },
     {
       "id": "reader-image-278b496230330b75",
@@ -7533,7 +7807,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "754dce52a8d974513881815cac702dacb4dc42c4dbbc8df9e9996744540fa688"
+      "content_sha256": "7a2a9d31984d9ba05fcb800e1fca41b47c13e2d28291a12c6a1a3250f59effbb",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-278b496230330b75"
     },
     {
       "id": "reader-image-6a37ad0997688e9f",
@@ -7555,7 +7830,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "91af9bfd23c5f2683a6ceb65f11482fba88fe4a8f1f7411da34ea056324dab3a"
+      "content_sha256": "12fe045ec828c965723fcd62a08bf44ee5a574ef17fa652eeebafea0626e3b78",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-6a37ad0997688e9f"
     },
     {
       "id": "reader-image-585e634419534814",
@@ -7577,7 +7853,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "552dd74f35c779ec58a952530f80201ecd78adb65fb4024e08e64426faee2f23"
+      "content_sha256": "c1a5bd2db28f6fd510af90c516bf28ae45277b541d8e3fff5fcb576759a1dd47",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-585e634419534814"
     },
     {
       "id": "reader-image-a73601551a515f2a",
@@ -7599,7 +7876,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "1240b0b88146f6f52bb40f6894661762320591e01a58f8f5cece515a24393e78"
+      "content_sha256": "d7d4a36ce04ede720bf3ab8b6219a4dda699cc51bba15ccbe7606fb114d4d82d",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-a73601551a515f2a"
     },
     {
       "id": "reader-image-be8a6426c0ccc057",
@@ -7621,7 +7899,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "ebba42fa845ba9881dc82be4eff94b82032160804c61fa6047836896ae951e62"
+      "content_sha256": "6ec02f0394eb5ec573a5bd1568d084394b864a925b56b3f36db9a36d781739d8",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-be8a6426c0ccc057"
     },
     {
       "id": "reader-image-56eacdb6e849f49d",
@@ -7643,7 +7922,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "20cf62f1aa15dc996cdce430ca5d0c5901c20736ec001ff90b293137724b6d71"
+      "content_sha256": "c29c48e8a63184be72de6f360024de2e4e7768a2e65c82ef3d7a92d0f089ef7e",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-56eacdb6e849f49d"
     },
     {
       "id": "reader-image-620a36cd33b58896",
@@ -7665,7 +7945,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "9484dc2fd7d373cc377b05c873d63093cc9b695b03a32b47282ee9eb0cf5edea"
+      "content_sha256": "01b9ac983ee8acce872cd67da4f410e95b165e9c781101d33b2534d8e84083b3",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-620a36cd33b58896"
     },
     {
       "id": "reader-image-760d18426b9652a4",
@@ -7687,7 +7968,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "7376cd93ec33663b10601c3554d21eeb6d7b150148669853108e8b849e822512"
+      "content_sha256": "5793e675df816b4c55f006bb7f0a5fa9299c4b91e5e8de3ceba2630daa9fb4b6",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-760d18426b9652a4"
     },
     {
       "id": "reader-image-937eb14665046765",
@@ -7709,7 +7991,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "64e7671058c4ce1ee53c7018461be5b50edd245212e1cbf7463cc6839ad834d5"
+      "content_sha256": "b3553903d0d4609e305538265b6b89cba37eab2c0588e90b845324de340756dc",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-937eb14665046765"
     },
     {
       "id": "reader-image-c7d4a00750dda7e1",
@@ -7731,7 +8014,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "03341a9b2ab1ddfb1471dc8d4f1ff183ff1b22e39a707a4fc4a10941b9edf3f7"
+      "content_sha256": "c334e87f3df5fc50be7155489d6462ea8c67f421e4b6aa462047205567d7ea70",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-c7d4a00750dda7e1"
     },
     {
       "id": "reader-image-8c7a467bdbd13cd9",
@@ -7753,7 +8037,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "89763a28b756070b293310250835ee83b81f1dd7da49664250b3c0310899b094"
+      "content_sha256": "e68d0e0beb80087ea4d0e619e030a917163938d99367916449f235236fe742b6",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-8c7a467bdbd13cd9"
     },
     {
       "id": "reader-image-f454518e25741d33",
@@ -7775,7 +8060,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "39334cea3f7b1af1e8d24aa88ad27084c5b1c241f51feb59e920b8d070163d19"
+      "content_sha256": "32a4a97130e35b22f545ec8eb505cdca50701ddd39b4ab7bea836d7f2dcb1e5c",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-f454518e25741d33"
     },
     {
       "id": "reader-image-80f4fe8e8dd4cd9b",
@@ -7797,7 +8083,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "66d0042f5b2b373e1b67088a6ebca27892e217bf6f5bb15810686fb881eaa2e0"
+      "content_sha256": "2039f0f1ddb933a08972959805c82432c2e3cd4ecf9b088786d18e7f5adbc1a1",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-80f4fe8e8dd4cd9b"
     },
     {
       "id": "reader-image-dfec2d23e4f67635",
@@ -7819,7 +8106,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "857921e33418c7c00a2dc0baab07bcb5d7844740dba781a4c6df9db34c772f14"
+      "content_sha256": "37af412f9405aef20fe99b8c94268454387c6ff45679248b23dec481cd609211",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-dfec2d23e4f67635"
     },
     {
       "id": "reader-image-9b22417715c962fd",
@@ -7841,7 +8129,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "750d4c0d6984fc17136c2440960695fe6a2850b94f0e263f0611437d25c954e5"
+      "content_sha256": "a821520f93ad065b1f16cfc5a33f261cd963252d3a65d81d39a7f707e1c75762",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-9b22417715c962fd"
     },
     {
       "id": "reader-image-dd20361e471ee474",
@@ -7863,7 +8152,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "b98ed063615a5ea6ff433c9846eb81ba0d14d0103bb0b9a82d7ac6ac64673bd9"
+      "content_sha256": "964532fbe538d301e630ac3c0207bb4f8ddec65e10e9fe0247cf4755f15dff0e",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-dd20361e471ee474"
     },
     {
       "id": "reader-image-c208996810f19a4f",
@@ -7885,7 +8175,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "5365117fc4b0e2963867f15c989665c35d4e4264bec7027afa09b99cae5d5098"
+      "content_sha256": "40f89b6117497955f6f0920dde9711692ee4d5e47c0c1f9be88ab4df63b3b396",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-c208996810f19a4f"
     },
     {
       "id": "reader-image-cf5c15b805812e80",
@@ -7907,7 +8198,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "0ea7740e4bbdd8e95ba3d95a4a642856b39f494b48a0c98d4d989604154864f2"
+      "content_sha256": "74a76f4ca932e93fc549fec44c4fa2c3b0a9c1f9283670a7543b6ea633acfe4a",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-cf5c15b805812e80"
     },
     {
       "id": "reader-image-dc6543717800607b",
@@ -7929,7 +8221,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "8c6b9614ac09740c255a69e176baccb3b63194bcacae4f04251ca64ee05b99ac"
+      "content_sha256": "32bdcffcb3e4cd0be85e7d9a9a60753a721c605c6f5600cb7a4300bcc60f8d08",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-dc6543717800607b"
     },
     {
       "id": "reader-image-cb8852a0dd891678",
@@ -7951,7 +8244,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "08ff3cded9cffd50cc67e6bd1b80307b189a16381acf5c7a12cbd5203cfcf7ca"
+      "content_sha256": "73266c5d1d54c4cac9306d763ddddee45584594e492cc130e6aa760a7edf27f4",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-cb8852a0dd891678"
     },
     {
       "id": "reader-image-a44a23bfa675af17",
@@ -7973,7 +8267,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "96a4f87cf4476e1b4df90843f264dbaa54b78f2ce797d60da7c9a977da602653"
+      "content_sha256": "84205fe5868421e328111c9454f23e6f6ed77a9080daaca2d28e9144cf7e792a",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-a44a23bfa675af17"
     },
     {
       "id": "reader-image-f8452a65c4e8b9d7",
@@ -7995,7 +8290,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "3ef47d378a7788fc6b8599c7cd6a58632f8dde68c5b2e01a15319d2ca9025ecd"
+      "content_sha256": "756eb2e35715e9a6c61ee2ec4ab4b37c2f37083def0d86dcbf3f80b9d5a06822",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-f8452a65c4e8b9d7"
     },
     {
       "id": "reader-image-52676be7a7392e93",
@@ -8017,7 +8313,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "1236a91ca6a312111e70db8159ada8d364adfe7554c54399c2f5de7c60332d9a"
+      "content_sha256": "3ea51517e3ba5a2f914a1f5cce86719643366fae7182142333c841f73662cf9d",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-52676be7a7392e93"
     },
     {
       "id": "reader-image-8e3fd823f73450d1",
@@ -8039,7 +8336,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "ded065af7c0ad1819837ea555f4f2ad5d5e86cd70558e09216785b2aeb508925"
+      "content_sha256": "6c64ca71acbe0b6a8a59845bbf8afd4de529e25350ca395612e4bf05674d243a",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-8e3fd823f73450d1"
     },
     {
       "id": "reader-image-4f26bd413114c78c",
@@ -8061,7 +8359,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "c7e00732d2b6c9ebee925a30ee20ef465688bbfbb8c66dc7af8aab3b9b83a443"
+      "content_sha256": "4d94e1ba0d1a56e1ba1b933dcfa21dc928a4201e29f657b1aaa32411fcbb80c7",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-4f26bd413114c78c"
     },
     {
       "id": "reader-image-e9050f5659bea4ae",
@@ -8083,7 +8382,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "dff18a13bb2a7e205514d728f3bf8003db424867eb632bcc1117a29a155b09e3"
+      "content_sha256": "00270290e1914c1d4b34d6fc4f713d870b596aa7e251914a0785483285e61ea1",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-e9050f5659bea4ae"
     },
     {
       "id": "reader-image-2dc8fddbc1ba715d",
@@ -8105,7 +8405,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "170b6f1969fc2bfb59fa90ff1223e38392b76b9833f8329301778aac2685ac57"
+      "content_sha256": "e0ff4a7a9cc41123dae9d77ec23fa2d013b062a7133c2c1d199e0dd67d26490e",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-2dc8fddbc1ba715d"
     },
     {
       "id": "reader-image-69fe38565bfc60a5",
@@ -8123,11 +8424,12 @@
         "subtype": "Weapon",
         "english_label": "Precision Strike",
         "evidence": [
-          "publishing/image-publications.json#reader-image-69fe38565bfc60a5 typed application Name/Image binding"
+          "hunter/game system data/juice/talent/talent_weapon_precision_strike.mtalent#C487423D66850A4E0003C1DF43D1B56F"
         ],
         "status": "ready"
       },
-      "content_sha256": "591ee0fc46f3c8f819ce4e9ff063b9133b5e1206c53a96da2827b713af0cd8c9"
+      "content_sha256": "d8dd7cda1156a688757edd520efca9657e840668bd82950434c3a066cbd57319",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-69fe38565bfc60a5"
     },
     {
       "id": "reader-image-7d1d2f8aa37ea92f",
@@ -8149,7 +8451,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "c91f211bfb881adb58c2c0be0b7818c18d7e7d3e823449494035eebae911ec54"
+      "content_sha256": "d5b7ab98542e36b12bb2f884e4069010777aaba08911ece787df0b364cdfe65f",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-7d1d2f8aa37ea92f"
     },
     {
       "id": "reader-image-7c1f8e4b6fde872c",
@@ -8171,7 +8474,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "99036a526aa5cb64c41a8ddac140c5958a46cd39143f7aa85e1bc09c7a5b6dce"
+      "content_sha256": "96e57e130a97f218dcddf480a6f0a1503c381925efca24e8b98077d77f4e59d2",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-7c1f8e4b6fde872c"
     },
     {
       "id": "reader-image-9af3f6ec9d621628",
@@ -8193,7 +8497,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "5d390692689c510760d0900389f1dc020458f295f33ef0b30223c2c3829b8ab2"
+      "content_sha256": "dc0a58522c7e8f0856e89858df289237c21d47d3a2dbddb3d7215da44cc64aa7",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-9af3f6ec9d621628"
     },
     {
       "id": "reader-image-61f8cefac52e082b",
@@ -8215,7 +8520,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "65927b556867cb58e5cb1b56b24e2da291fb8724ebc5787620e7917baf8a5280"
+      "content_sha256": "133d1a34d3857c79fb20ae90bd358692c5495e3d3c47aa6bc2daa28045052004",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-61f8cefac52e082b"
     },
     {
       "id": "reader-image-cf308982fe5c52cf",
@@ -8237,7 +8543,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "9a76ce46ecbf257feff5c7da8446dd0fa811f5b90159e2127155b72ce64f327d"
+      "content_sha256": "326a89cf831037b8ae17cb04ff75db2717284dab349a08c60d2a5e679391e1cd",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-cf308982fe5c52cf"
     },
     {
       "id": "reader-image-bac830b5b8b6c099",
@@ -8259,7 +8566,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "5b19ce0709940701198f364eca623767bcbecc09888690dca77526f284696f59"
+      "content_sha256": "ba9b87d02ab6140c4b6c964e0f2442c3c75b55e5daf63efb28e2f060ac6ae010",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-bac830b5b8b6c099"
     },
     {
       "id": "reader-image-7d247994c0bfdfd8",
@@ -8281,7 +8589,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "860eaeda44d84b275ddac0452beaf43d9282fbc3f72b35c58d3204afc9af9513"
+      "content_sha256": "83e94842febbf418e6bed84de500682093716d371d2f369173aca1c6ce34b0a5",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-7d247994c0bfdfd8"
     },
     {
       "id": "reader-image-ff093728f6a2a280",
@@ -8303,7 +8612,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "d78d6b67ca474359040310dbeed05b5893480f81948b029108674c51054fba46"
+      "content_sha256": "8a54ffc685afae09c030dc07ea24922c6ff0abfdf8f2b3a61d00d1cdba8610ef",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-ff093728f6a2a280"
     },
     {
       "id": "reader-image-e771c94c9f1616f7",
@@ -8325,7 +8635,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "f8ed177c38a489e6bab17ef2dcb7008f63d6c2073f3809e83a95d01e30d79cd6"
+      "content_sha256": "16a37fe7d671388c6c7f6fef1c03e24bd27864d49d1553a50670921e076597cd",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-e771c94c9f1616f7"
     },
     {
       "id": "reader-image-023115e45e8ddc72",
@@ -8347,7 +8658,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "343f189f9bec8d352bae3353a5ad01c2644279f4568ae91cbcdf26f43ac3cd0d"
+      "content_sha256": "ff8c4dda9e49b7966eea1c21ba31fc5896d8fb999554c431b979b3556ceed7a6",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-023115e45e8ddc72"
     },
     {
       "id": "reader-image-f8439778b274ef19",
@@ -8369,7 +8681,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "41a24387326df75e57b57ab39d667932d58fc1d763e823df6c85acb836171286"
+      "content_sha256": "c17c11718166a67072502a07e6941aef2be5947bdc6b1a08068e67631567678d",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-f8439778b274ef19"
     },
     {
       "id": "reader-image-3e6bbbf0027f83ee",
@@ -8391,7 +8704,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "1bbc446fb7daf495ebf4619a3d32cf5ceeb413d182fa65ed27501d829f03a8dd"
+      "content_sha256": "8a7c51b8675f8a4ee06bcf343ed0a3e0a800ed191f84a89d9f344cdc04544082",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-3e6bbbf0027f83ee"
     },
     {
       "id": "reader-image-23da2cab05ee7809",
@@ -8413,7 +8727,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "e06d040626b53877a923bf0b4df6a1c2a9386af57e83dd22c28ea1504a800953"
+      "content_sha256": "9f9168566085532be48c27871fac126964f753c6bed03a385c956f5bbabdfeae",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-23da2cab05ee7809"
     },
     {
       "id": "reader-image-8dfa77a4a3c2d62b",
@@ -8435,7 +8750,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "764eb8054802a6f31388a56c09a2d2b2867e0fcb8aa134910da58f4c591af8fb"
+      "content_sha256": "69584460f6be0ab687e6af85fd3f042103d2a3e8b66d8f6e76f15c3136e4f3fd",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-8dfa77a4a3c2d62b"
     },
     {
       "id": "reader-image-d7c2d3f044e9dbd6",
@@ -8457,7 +8773,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "9e5ed7bf1331d823f3813b502b162c537b25c7e7c6e1d6c176374262fab6476d"
+      "content_sha256": "f59aeecdd3eb7379ee01db78f47ec9b0a41bc67619c9e65fa2c50f850877c701",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-d7c2d3f044e9dbd6"
     },
     {
       "id": "reader-image-aaedb0b924875fd5",
@@ -8479,7 +8796,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "e7bd2324733cbf88165ec3abfd65525507daf0b7325a7273fda405e23f61eb88"
+      "content_sha256": "f3944d43bb2a73f5422af524c44fdd573a0fd48c5935d8dbc5af48ff52b00b29",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-aaedb0b924875fd5"
     },
     {
       "id": "reader-image-59e5e1e15d124fda",
@@ -8501,7 +8819,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "ee149956f4d9a8df78ae1c0dda51eff34e1f5164cb2d148c91409c3f36e299f0"
+      "content_sha256": "cf7e41ac65924be4546c18da805ddd4b24e445a3950724ee03ed98f62ff461a4",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-59e5e1e15d124fda"
     },
     {
       "id": "reader-image-e443e3be6e38e59e",
@@ -8523,7 +8842,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "b24c035aa073a5e7d29412d72118c0ecb374ce9ed6935edfeacf82b455c601ce"
+      "content_sha256": "be95b15e9a897dcc90d9d0b500d83bb7be383cefb11443caca4bb05cac6b84ce",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-e443e3be6e38e59e"
     },
     {
       "id": "reader-image-282fda441b2de35e",
@@ -8545,7 +8865,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "02406d3983b9cded9fd5db4f343f656d22e014a2411f4cdcd645c92b1a615f42"
+      "content_sha256": "6c3d15da5772f8a0fb349aaeb7e9136d15f6237cd849dec369b0d2261b6f58e6",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-282fda441b2de35e"
     },
     {
       "id": "reader-image-1bccf7c025a5166a",
@@ -8567,7 +8888,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "ff98cc89ff574da8037b9de1ae9c93e02a65e783b53a6486a2214a9286222093"
+      "content_sha256": "d3c0429384ab0c85f699b461560c10f38ae86a353c8d10ef32295d4bcf3945b5",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-1bccf7c025a5166a"
     },
     {
       "id": "reader-image-f1a1dda397dbbaca",
@@ -8589,7 +8911,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "b8003ea5ce3594b745ab98bb66320552f8d347a9d9dd62ce239f42d4688c954f"
+      "content_sha256": "c559b872e44e3082a423e2e441fa96ca3f3e924b1888f299aaa49d91db69cda8",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-f1a1dda397dbbaca"
     },
     {
       "id": "reader-image-98559256159963cb",
@@ -8611,7 +8934,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "675d5160cbfb8a8d6b90a93c6d977bab43b859c99628c69ead3e4c2033eb053f"
+      "content_sha256": "2d2961d6f914d9ee9790fe1349023d95adae6bd492e450f505046a04fed204d9",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-98559256159963cb"
     },
     {
       "id": "reader-image-be025212d9a5ce15",
@@ -8633,7 +8957,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "9f9fe0d60c4f775e03ffe68788e8911138e588203907fde4e8fe6070687a3d3f"
+      "content_sha256": "14160b4ea9fd6938fe5938e85977c469ee702b650f1e6a348d344cf989501d00",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-be025212d9a5ce15"
     },
     {
       "id": "reader-image-99b8c273c44482a8",
@@ -8651,11 +8976,12 @@
         "subtype": "Weapon",
         "english_label": "Finisher",
         "evidence": [
-          "publishing/image-publications.json#reader-image-99b8c273c44482a8 typed application Name/Image binding"
+          "hunter/game system data/juice/talent/talent_pistol_killing_downed_increases_crit_on_next_swap.mtalent#3797E3755BB525EE000517157A02436D"
         ],
         "status": "ready"
       },
-      "content_sha256": "a74138f8a13a6ef706a8c62e06c1ddd598a5369cffd72b9cc34e6c40cd125cce"
+      "content_sha256": "b238b8365542e9d387febfaca1afd7d1cce84c729236b7d81cefe136f61f094f",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-99b8c273c44482a8"
     },
     {
       "id": "reader-image-6acdec0cc6ca5d3b",
@@ -8677,7 +9003,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "6fec1a0b0f2224f40338be64d09b1c5bbfef77220714ed2903d49f0d2986f26e"
+      "content_sha256": "e7dd5e97afd287434ec40f85929cbb74f5c5e00550011b2ca6116a0ad56e5d74",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-6acdec0cc6ca5d3b"
     },
     {
       "id": "reader-image-fe8eb867ce3ddfc4",
@@ -8699,7 +9026,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "5ca2e71642729f134ec59d0ffdf347a3eed3578b31a008ee8158d411f6db8b4b"
+      "content_sha256": "ceefc37812457588958994519b340e8ee1f6b8199e8fb98b67076d5a20b851b6",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-fe8eb867ce3ddfc4"
     },
     {
       "id": "reader-image-6655f4f136a7b35b",
@@ -8721,7 +9049,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "c35cbfca948db554b6491d9cb1181315c936a850289ccd710f7329a45605c5d5"
+      "content_sha256": "d6dd742191ed563999e54b4021720abec6549d0bb3d93a4eba391f36dafa9595",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-6655f4f136a7b35b"
     },
     {
       "id": "reader-image-d9eba4f1794896b9",
@@ -8743,7 +9072,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "5dc006956504ad83404b579250e6bd95af38eb06a7bfbafdbeb3e20639bc15a8"
+      "content_sha256": "a515bddf3214afe76a0502bf06a7141127875720f70caae7829ae9eccde3a89f",
+      "native_image_source": "data/asset-import/native-icons.json#reader-image-d9eba4f1794896b9"
     },
     {
       "id": "material-image-ed131bf2541f1d25",
@@ -9176,7 +9506,8 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "fb78d06a228611aa9838b41fa21e00547c73c8d8f9db7eaa8600d7687d507673"
+      "content_sha256": "b61836ea0aa07a701c49822c728554021ca8d18f894069b82daff7f2e9c09a89",
+      "native_image_source": "data/asset-import/native-icons.json#project-ui-major-attribute"
     },
     {
       "id": "project-ui-backpack-gear",
@@ -9925,7 +10256,7 @@
       "ownership": "manual",
       "related_entity": "equipment:improvised",
       "asset_relationships": [],
-      "change_reason": "批准使用与用户截图一致的200x200原始透明图标；来源windows:d30d2a13abbcee65d388，素材原样复制，见本批精确清单。",
+      "change_reason": "临时制作图标直接裁切游戏图集中的高分辨率交叉工具 Sprite。",
       "naming": {
         "scheme": "td2-en-v1",
         "category": "Gear",
@@ -9936,7 +10267,9 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "7172977f8c1f814b393db237789f88b7e6a572f4b2b57b2a33e8c79494f0a5d4"
+      "content_sha256": "5e1cbda15d020f409fe4d29e0b3ae4e9ca0c6b7b9d1ebba19969fc479026514d",
+      "native_image_source": "data/asset-import/native-icons.json#equipment-improvised-icon",
+      "image_source_kind": "game_native"
     },
     {
       "id": "random-crafting-data",

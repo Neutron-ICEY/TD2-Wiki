@@ -51,7 +51,7 @@ def parameter(value):
 
 class Native:
     def __init__(self,root):
-        self.root=Path(root).resolve();self.cache={};self.texts={};self.attributes={}
+        self.root=Path(root).resolve();self.cache={};self.texts={};self.attributes={};self.attribute_records={}
 
     def file(self,path):
         target=(self.root/path).resolve()
@@ -189,7 +189,18 @@ class Native:
                 for file in directory.glob('*.mdict'):
                     for row in self.document(file.relative_to(self.root).as_posix())['resources']:
                         self.attributes[row['resource_uid']]={p['field']:p['raw_value'] for p in row['properties'] if p['context'][-1].get('resource_uid')==row['resource_uid']}
+                        self.attribute_records[row['resource_uid']]=row
         return self.attributes[uid]
+
+    def attribute_record(self, uid):
+        self.attribute(uid)
+        return self.attribute_records[uid]
+
+    def attribute_locale(self, uid):
+        row = self.attribute_record(uid)
+        guid, = (field['guid'] for field in row['fields']
+                 if field['field'] == 'myUIName' and field['context'][-1]['resource_uid'] == uid)
+        return guid
 
     def talent(self,record,mode):
         if mode not in ('PvE','PvP'):raise ValueError('Unknown talent mode')
@@ -281,6 +292,10 @@ class Native:
                         labels=mapping.get('bonus_attributes',{}).get(semantic['attribute'])
                         if binding.get('slot'):
                             if labels is None:raise ValueError('Native bonus attribute is not mapped: '+semantic['attribute'])
+                            if labels.get('属性ID', '').startswith('bonus_'):
+                                locale = self.attribute_locale(semantic['attribute'])
+                                labels = {**labels, '属性': self.localization()[locale].strip()}
+                                labels['单位'] = '%' if semantic['type'] == 'Percentage' else ''
                             for field,label in labels.items():
                                 units.append(dict(target={**binding['target'],'field':field},value=label,semantic={'attribute':semantic['attribute'],'value':label}))
                     else:raise ValueError('Unknown binding kind')

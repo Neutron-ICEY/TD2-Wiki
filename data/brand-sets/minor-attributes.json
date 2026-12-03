@@ -1,9 +1,7 @@
 {
   "schema_version": 2,
   "_维护说明": [
-    "装备次属性分类、图标与审核说明的维护入口；名称、单位由 data/equipment/attributes.json.identities 派生。",
-    "id 和图标键保持稳定；名称、单位与中文显示别名只修改统一身份目录。",
-    "单位与校验属于Minor领域，不继承Bonus的PvE/PvP或件数规则。修改后运行python -m tools.brand_sets generate。"
+    "属性身份、英简名称、单位及分类由 data/equipment/attributes.json 的原生身份投影。"
   ],
   "attributes": [
     {
@@ -13,7 +11,7 @@
       "category": "defense",
       "unit_type": "percent",
       "active": true,
-      "verification": "2026-10-18 用户批准；来源见 docs/READER-511-NAMED-DATA-REQUEST.md",
+      "verification": "原生属性词典、简体与英文菜单、物品生成分类表。",
       "sources": []
     },
     {
@@ -23,11 +21,8 @@
       "category": "defense",
       "unit_type": "percent",
       "active": true,
-      "verification": "应用29.0.0文字与社区commit 60b7f02839eeb1c24099bf010c1e92219cf6ad2b快照；当前游戏版本未验证；范围与数值留在review候选，非正式数值规则；APP29_SNAPSHOT；应用分类与固定commit社区单位语义分别获批；不是当前客户端证明",
-      "sources": [
-        "https://github.com/div2hub/game-data/blob/60b7f02839eeb1c24099bf010c1e92219cf6ad2b/attributes.csv",
-        "https://github.com/div2hub/game-data/blob/60b7f02839eeb1c24099bf010c1e92219cf6ad2b/stats.csv"
-      ],
+      "verification": "原生属性词典、简体与英文菜单、物品生成分类表。",
+      "sources": [],
       "search_aliases": [
         "HazardProtect",
         "Hazard Protection"
@@ -40,11 +35,8 @@
       "category": "utility",
       "unit_type": "percent",
       "active": true,
-      "verification": "应用29.0.0文字与社区commit 60b7f02839eeb1c24099bf010c1e92219cf6ad2b快照；当前游戏版本未验证；范围与数值留在review候选，非正式数值规则；COMMUNITY_CORROBORATED；分类依据固定commit社区快照；未直接恢复应用Yellow列表",
-      "sources": [
-        "https://github.com/div2hub/game-data/blob/60b7f02839eeb1c24099bf010c1e92219cf6ad2b/attributes.csv",
-        "https://github.com/div2hub/game-data/blob/60b7f02839eeb1c24099bf010c1e92219cf6ad2b/stats.csv"
-      ],
+      "verification": "原生属性词典、简体与英文菜单、物品生成分类表。",
+      "sources": [],
       "search_aliases": [
         "Skill DMG",
         "Skill Damage"
@@ -52,16 +44,13 @@
     },
     {
       "id": "minor_attribute_repair_skills",
-      "zh_name": "技能修复",
+      "zh_name": "修复技能",
       "en_name": "Repair Skills",
       "category": "utility",
       "unit_type": "percent",
       "active": true,
-      "verification": "应用29.0.0文字与社区commit 60b7f02839eeb1c24099bf010c1e92219cf6ad2b快照；当前游戏版本未验证；范围与数值留在review候选，非正式数值规则；COMMUNITY_CORROBORATED；分类依据固定commit社区快照；未直接恢复应用Yellow列表",
-      "sources": [
-        "https://github.com/div2hub/game-data/blob/60b7f02839eeb1c24099bf010c1e92219cf6ad2b/attributes.csv",
-        "https://github.com/div2hub/game-data/blob/60b7f02839eeb1c24099bf010c1e92219cf6ad2b/stats.csv"
-      ],
+      "verification": "原生属性词典、简体与英文菜单、物品生成分类表。",
+      "sources": [],
       "search_aliases": [
         "RepairSkills",
         "Repair Skills"
@@ -74,11 +63,8 @@
       "category": "utility",
       "unit_type": "percent",
       "active": true,
-      "verification": "应用29.0.0文字与社区commit 60b7f02839eeb1c24099bf010c1e92219cf6ad2b快照；当前游戏版本未验证；范围与数值留在review候选，非正式数值规则；COMMUNITY_CORROBORATED；分类依据固定commit社区快照；未直接恢复应用Yellow列表",
-      "sources": [
-        "https://github.com/div2hub/game-data/blob/60b7f02839eeb1c24099bf010c1e92219cf6ad2b/attributes.csv",
-        "https://github.com/div2hub/game-data/blob/60b7f02839eeb1c24099bf010c1e92219cf6ad2b/stats.csv"
-      ],
+      "verification": "原生属性词典、简体与英文菜单、物品生成分类表。",
+      "sources": [],
       "search_aliases": [
         "SkillHaste",
         "Skill Haste"
@@ -91,11 +77,8 @@
       "category": "offense",
       "unit_type": "percent",
       "active": true,
-      "verification": "应用29.0.0文字与社区commit 60b7f02839eeb1c24099bf010c1e92219cf6ad2b快照；当前游戏版本未验证；范围与数值留在review候选，非正式数值规则；APP29_SNAPSHOT；应用分类与固定commit社区单位语义分别获批；不是当前客户端证明",
-      "sources": [
-        "https://github.com/div2hub/game-data/blob/60b7f02839eeb1c24099bf010c1e92219cf6ad2b/attributes.csv",
-        "https://github.com/div2hub/game-data/blob/60b7f02839eeb1c24099bf010c1e92219cf6ad2b/stats.csv"
-      ],
+      "verification": "原生属性词典、简体与英文菜单、物品生成分类表。",
+      "sources": [],
       "search_aliases": [
         "CH DMG",
         "Critical Hit Damage"
@@ -103,16 +86,13 @@
     },
     {
       "id": "minor_attribute_critical_hit_chance",
-      "zh_name": "暴击几率",
+      "zh_name": "暴击机率",
       "en_name": "Critical Hit Chance",
       "category": "offense",
       "unit_type": "percent",
       "active": true,
-      "verification": "应用29.0.0文字与社区commit 60b7f02839eeb1c24099bf010c1e92219cf6ad2b快照；当前游戏版本未验证；范围与数值留在review候选，非正式数值规则；APP29_SNAPSHOT；应用分类与固定commit社区单位语义分别获批；不是当前客户端证明",
-      "sources": [
-        "https://github.com/div2hub/game-data/blob/60b7f02839eeb1c24099bf010c1e92219cf6ad2b/attributes.csv",
-        "https://github.com/div2hub/game-data/blob/60b7f02839eeb1c24099bf010c1e92219cf6ad2b/stats.csv"
-      ],
+      "verification": "原生属性词典、简体与英文菜单、物品生成分类表。",
+      "sources": [],
       "search_aliases": [
         "CH Chance",
         "Critical Hit Chance"
@@ -120,16 +100,13 @@
     },
     {
       "id": "minor_attribute_weapon_handling",
-      "zh_name": "武器控制",
+      "zh_name": "武器控制力",
       "en_name": "Weapon Handling",
       "category": "offense",
       "unit_type": "percent",
       "active": true,
-      "verification": "应用29.0.0文字与社区commit 60b7f02839eeb1c24099bf010c1e92219cf6ad2b快照；当前游戏版本未验证；范围与数值留在review候选，非正式数值规则；APP29_SNAPSHOT；应用分类与固定commit社区单位语义分别获批；不是当前客户端证明",
-      "sources": [
-        "https://github.com/div2hub/game-data/blob/60b7f02839eeb1c24099bf010c1e92219cf6ad2b/attributes.csv",
-        "https://github.com/div2hub/game-data/blob/60b7f02839eeb1c24099bf010c1e92219cf6ad2b/stats.csv"
-      ],
+      "verification": "原生属性词典、简体与英文菜单、物品生成分类表。",
+      "sources": [],
       "search_aliases": [
         "Handling",
         "Weapon Handling"
@@ -142,11 +119,8 @@
       "category": "offense",
       "unit_type": "percent",
       "active": true,
-      "verification": "应用29.0.0文字与社区commit 60b7f02839eeb1c24099bf010c1e92219cf6ad2b快照；当前游戏版本未验证；范围与数值留在review候选，非正式数值规则；APP29_SNAPSHOT；应用分类与固定commit社区单位语义分别获批；不是当前客户端证明",
-      "sources": [
-        "https://github.com/div2hub/game-data/blob/60b7f02839eeb1c24099bf010c1e92219cf6ad2b/attributes.csv",
-        "https://github.com/div2hub/game-data/blob/60b7f02839eeb1c24099bf010c1e92219cf6ad2b/stats.csv"
-      ],
+      "verification": "原生属性词典、简体与英文菜单、物品生成分类表。",
+      "sources": [],
       "search_aliases": [
         "HS DMG",
         "Headshot Damage"
@@ -159,11 +133,8 @@
       "category": "defense",
       "unit_type": "percent",
       "active": true,
-      "verification": "应用29.0.0文字与社区commit 60b7f02839eeb1c24099bf010c1e92219cf6ad2b快照；当前游戏版本未验证；范围与数值留在review候选，非正式数值规则；APP29_SNAPSHOT；应用分类与固定commit社区单位语义分别获批；不是当前客户端证明",
-      "sources": [
-        "https://github.com/div2hub/game-data/blob/60b7f02839eeb1c24099bf010c1e92219cf6ad2b/attributes.csv",
-        "https://github.com/div2hub/game-data/blob/60b7f02839eeb1c24099bf010c1e92219cf6ad2b/stats.csv"
-      ],
+      "verification": "原生属性词典、简体与英文菜单、物品生成分类表。",
+      "sources": [],
       "search_aliases": [
         "ExploResist",
         "Explosive Resistance"
@@ -176,11 +147,8 @@
       "category": "utility",
       "unit_type": "percent",
       "active": true,
-      "verification": "应用29.0.0文字与社区commit 60b7f02839eeb1c24099bf010c1e92219cf6ad2b快照；当前游戏版本未验证；范围与数值留在review候选，非正式数值规则；COMMUNITY_CORROBORATED；分类依据固定commit社区快照；未直接恢复应用Yellow列表",
-      "sources": [
-        "https://github.com/div2hub/game-data/blob/60b7f02839eeb1c24099bf010c1e92219cf6ad2b/attributes.csv",
-        "https://github.com/div2hub/game-data/blob/60b7f02839eeb1c24099bf010c1e92219cf6ad2b/stats.csv"
-      ],
+      "verification": "原生属性词典、简体与英文菜单、物品生成分类表。",
+      "sources": [],
       "search_aliases": [
         "StatusEffects",
         "Status Effects"
@@ -193,11 +161,8 @@
       "category": "defense",
       "unit_type": "number",
       "active": true,
-      "verification": "应用29.0.0文字与社区commit 60b7f02839eeb1c24099bf010c1e92219cf6ad2b快照；当前游戏版本未验证；范围与数值留在review候选，非正式数值规则；APP29_SNAPSHOT；应用分类与固定commit社区单位语义分别获批；不是当前客户端证明",
-      "sources": [
-        "https://github.com/div2hub/game-data/blob/60b7f02839eeb1c24099bf010c1e92219cf6ad2b/attributes.csv",
-        "https://github.com/div2hub/game-data/blob/60b7f02839eeb1c24099bf010c1e92219cf6ad2b/stats.csv"
-      ],
+      "verification": "原生属性词典、简体与英文菜单、物品生成分类表。",
+      "sources": [],
       "search_aliases": [
         "Health"
       ]
@@ -209,7 +174,7 @@
       "category": "utility",
       "unit_type": "percent",
       "active": true,
-      "verification": "本地同GUID双语名称与原生具名固定属性已对应；游戏版本适用范围待核实",
+      "verification": "原生属性词典、简体与英文菜单、物品生成分类表。",
       "sources": [],
       "search_aliases": []
     },
@@ -220,7 +185,7 @@
       "category": "offense",
       "unit_type": "percent",
       "active": true,
-      "verification": "原生属性UID及同GUID简体/英文menus；见dist/brand-yaahl-20261021-001/catalog-additions.json；攻击为Wiki显示分类",
+      "verification": "原生属性词典、简体与英文菜单、物品生成分类表。",
       "sources": [],
       "search_aliases": []
     },
@@ -231,7 +196,7 @@
       "category": "utility",
       "unit_type": "percent",
       "active": true,
-      "verification": "当前原生属性UID与同GUID简英文本、单位已对应；分类为Wiki显示语义，不宣称游戏槽位颜色",
+      "verification": "原生属性词典、简体与英文菜单、物品生成分类表。",
       "sources": [],
       "search_aliases": []
     },
@@ -242,7 +207,7 @@
       "category": "utility",
       "unit_type": "percent",
       "active": true,
-      "verification": "当前原生属性UID与同GUID简英文本、单位已对应；分类为Wiki显示语义，不宣称游戏槽位颜色",
+      "verification": "原生属性词典、简体与英文菜单、物品生成分类表。",
       "sources": [],
       "search_aliases": []
     },
@@ -253,7 +218,7 @@
       "category": "offense",
       "unit_type": "percent",
       "active": true,
-      "verification": "当前原生属性UID与同GUID简英文本、单位已对应；分类为Wiki显示语义，不宣称游戏槽位颜色",
+      "verification": "原生属性词典、简体与英文菜单、物品生成分类表。",
       "sources": [],
       "search_aliases": []
     },
@@ -261,10 +226,10 @@
       "id": "minor_attribute_optimal_range",
       "zh_name": "有效射程",
       "en_name": "Optimal Range",
-      "category": "offense",
+      "category": "utility",
       "unit_type": "percent",
       "active": true,
-      "verification": "当前原生属性UID与同GUID简英文本、单位已对应；分类为Wiki显示语义，不宣称游戏槽位颜色",
+      "verification": "原生属性词典、简体与英文菜单、物品生成分类表。",
       "sources": [],
       "search_aliases": []
     },
@@ -275,7 +240,7 @@
       "category": "offense",
       "unit_type": "percent",
       "active": true,
-      "verification": "当前原生属性UID与同GUID简英文本、单位已对应；分类为Wiki显示语义，不宣称游戏槽位颜色",
+      "verification": "原生属性词典、简体与英文菜单、物品生成分类表。",
       "sources": [],
       "search_aliases": []
     },
@@ -286,7 +251,7 @@
       "category": "utility",
       "unit_type": "percent",
       "active": true,
-      "verification": "当前原生属性UID与同GUID简英文本、单位已对应；分类为Wiki显示语义，不宣称游戏槽位颜色",
+      "verification": "原生属性词典、简体与英文菜单、物品生成分类表。",
       "sources": [],
       "search_aliases": []
     },
@@ -297,7 +262,7 @@
       "category": "offense",
       "unit_type": "percent",
       "active": true,
-      "verification": "当前原生属性UID与同GUID简英文本、单位已对应；分类为Wiki显示语义，不宣称游戏槽位颜色",
+      "verification": "原生属性词典、简体与英文菜单、物品生成分类表。",
       "sources": [],
       "search_aliases": []
     },
@@ -305,10 +270,10 @@
       "id": "minor_attribute_ammo_capacity",
       "zh_name": "弹药容量",
       "en_name": "Ammo Capacity",
-      "category": "utility",
+      "category": "offense",
       "unit_type": "percent",
       "active": true,
-      "verification": "当前原生属性UID与同GUID简英文本、单位已对应；分类为Wiki显示语义，不宣称游戏槽位颜色",
+      "verification": "原生属性词典、简体与英文菜单、物品生成分类表。",
       "sources": [],
       "search_aliases": []
     },
@@ -319,7 +284,7 @@
       "category": "utility",
       "unit_type": "percent",
       "active": true,
-      "verification": "当前原生属性UID与同GUID简英文本、单位已对应；分类为Wiki显示语义，不宣称游戏槽位颜色",
+      "verification": "原生属性词典、简体与英文菜单、物品生成分类表。",
       "sources": [],
       "search_aliases": []
     },
@@ -330,7 +295,7 @@
       "category": "offense",
       "unit_type": "percent",
       "active": true,
-      "verification": "当前原生属性UID与同GUID简英文本、单位已对应；分类为Wiki显示语义，不宣称游戏槽位颜色",
+      "verification": "原生属性词典、简体与英文菜单、物品生成分类表。",
       "sources": [],
       "search_aliases": []
     },
@@ -341,7 +306,7 @@
       "category": "offense",
       "unit_type": "percent",
       "active": true,
-      "verification": "当前原生属性UID与同GUID简英文本、单位已对应；分类为Wiki显示语义，不宣称游戏槽位颜色",
+      "verification": "原生属性词典、简体与英文菜单、物品生成分类表。",
       "sources": [],
       "search_aliases": []
     },
@@ -352,7 +317,7 @@
       "category": "defense",
       "unit_type": "percent",
       "active": true,
-      "verification": "当前原生属性UID与同GUID简英文本、单位已对应；分类为Wiki显示语义，不宣称游戏槽位颜色",
+      "verification": "原生属性词典、简体与英文菜单、物品生成分类表。",
       "sources": [],
       "search_aliases": []
     },
@@ -363,7 +328,7 @@
       "category": "offense",
       "unit_type": "percent",
       "active": true,
-      "verification": "当前原生属性UID与同GUID简英文本、单位已对应；分类为Wiki显示语义，不宣称游戏槽位颜色",
+      "verification": "原生属性词典、简体与英文菜单、物品生成分类表。",
       "sources": [],
       "search_aliases": []
     },
@@ -374,7 +339,7 @@
       "category": "defense",
       "unit_type": "number",
       "active": true,
-      "verification": "当前原生 ArmorRegenFlatBonus UID 5D4179F15BF55D4400032C84760C945E，FlatValue / HPPerSecond；与既有百分比装甲回复分开。",
+      "verification": "原生属性词典、简体与英文菜单、物品生成分类表。",
       "sources": []
     },
     {
@@ -384,7 +349,7 @@
       "category": "defense",
       "unit_type": "percent",
       "active": true,
-      "verification": "原生 UID 4F5DDEA253F8A5EA00000E15E4C7E82D、Percentage 及简体名称；净化固定属性。数值上限尚未独立核实，不填数值。",
+      "verification": "原生属性词典、简体与英文菜单、物品生成分类表。",
       "sources": []
     },
     {
@@ -394,13 +359,9 @@
       "category": "defense",
       "unit_type": "percent",
       "active": true,
-      "verification": "rogue/game system data/juice/attribute/dictionary/_bonus_dictionary.mdict#4F5DDEA25285EFCC00000781F23CF595",
+      "verification": "原生属性词典、简体与英文菜单、物品生成分类表。",
       "sources": [],
       "search_aliases": []
     }
-  ],
-  "_本地来源": {
-    "evidence": "dist/brand-page-pilot-20261021-002/catalog-additions.json",
-    "scope": "射速作为独立Minor Attribute；不与Bonus ID混用。NamedAttributes的Utility列表引用已核实。"
-  }
+  ]
 }

@@ -200,6 +200,19 @@ class ImageAndApprovalTests(unittest.TestCase):
     def test_approved_only_staging_preserves_existing_sandbox(self):
         staging = self.root / 'dist/huiji-updater'; (staging / 'sandbox').mkdir(parents=True)
         sentinel = staging / 'sandbox/manual.wiki'; sentinel.write_bytes(b'preserve')
+        publishing = self.root / 'publishing'
+        publishing.mkdir(exist_ok=True)
+        digest = sha256(self.data)
+        asset = dict(id='fixture', kind='assets', title='File:' + self.filename, content_sha256=digest)
+        registry = publishing / 'registry.json'
+        registry.write_text(json.dumps(dict(entries=[])), encoding='utf8')
+        policy = dict(schema_version=1, asset_holds=[], local_only_paths=[])
+        path = publishing / 'distribution-holds.json'
+        path.write_text(json.dumps(policy), encoding='utf8')
+        with self.assertRaisesRegex(ValueError, 'ASSET_DISTRIBUTION_REVIEW_REQUIRED'):
+            stage_images(self.root, self.out, staging, [self.asset], self.contract)
+        self.assertFalse((staging / 'image-manifest.json').exists())
+        registry.write_text(json.dumps(dict(entries=[asset])), encoding='utf8')
         result = stage_images(self.root, self.out, staging, [self.asset], self.contract)
         self.assertEqual(result['approved_image_count'], 1)
         self.assertEqual((staging / 'images' / self.filename).read_bytes(), self.data)

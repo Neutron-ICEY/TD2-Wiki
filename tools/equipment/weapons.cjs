@@ -14,6 +14,14 @@ function rows(entity,workspace=root,blueprints){
   const baseSkins=new Set(modelSkins(base).map(skin=>skin.uid));
   return models.map(record=>{
     const r=structuredClone(record.data),uids=[r.装备UID,...(r.variants||[]).map(v=>v.uid)];
+    for(const roll of r.attributes||[]){
+      const numbers=['maximum','granted'].filter(field=>Object.hasOwn(roll,field));
+      if(Object.hasOwn(roll,'reference_field')||(numbers.length&&
+          (numbers.some(field=>!Number.isFinite(roll[field]))||!roll.native_roll?.pools?.length||
+           !roll.native_roll.quality||!/^code1_data[0-9]+$/.test(roll.native_roll.generation))))
+        throw new Error('Weapon attribute requires native roll evidence: '+r.装备UID+' / '+roll.id);
+      delete roll.native_roll;
+    }
     if(r.asset_ref)r.image=identity.asset(r.asset_ref,workspace).title.split(':').slice(1).join(':');
     r.skins=modelSkins(r).filter(skin=>r.kind!=='named'||skin.preattached||!baseSkins.has(skin.uid)).map(skin=>{
       const card={name:skin.name};

@@ -6,8 +6,10 @@ from .bundle import verify_bundle
 
 
 class ManualPublisher:
-    def prepare(self, bundle: Path) -> str:
-        verify_bundle(bundle)
+    def prepare(self, bundle: Path, root: Path | None = None) -> str:
+        if root is None:
+            root = Path(__file__).resolve().parents[2]
+        verify_bundle(bundle, root=root)
         return (bundle / "publish-report.md").read_text(encoding="utf-8")
 
     def publish(self, bundle: Path, approved_plan: Path) -> None:

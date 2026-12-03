@@ -54,7 +54,7 @@ local function stats(r,base)
     if not dps and s.dps_range then
         local function endpoint(v) return num(dpsStep and math.floor(v/dpsStep+0.5)*dpsStep or math.floor(v)) end
         dps=(dpsStep and '约 ' or '')..endpoint(s.dps_range[1])..'–'..endpoint(s.dps_range[2])
-    elseif not dps and r.kind~='signature' and not s.fire_cycle and s.base_damage and s.base_rpm then
+    elseif not dps and r.kind~='signature' and not s.default_damage_pending and not s.fire_cycle and s.base_damage and s.base_rpm then
         -- The previous published mapping supplied these two inputs instead of a projected DPS.
         dps=s.base_damage*s.base_rpm/60
     end

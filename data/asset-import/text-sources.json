@@ -54,14 +54,14 @@
       "id": "business-brands",
       "format": "business_brands",
       "file": "data/brand-sets/brands.json",
-      "sha256": "93757d5f343289a7b47df3afe00859d1c33fdfae1f7b8e7d1babe8865ab78646",
+      "maintained_catalog": true,
       "batch_ref": null
     },
     {
       "id": "business-bonuses",
       "format": "business_bonuses",
       "file": "data/brand-sets/bonuses.json",
-      "sha256": "33c8639e7fea23976b9dda114482dc63236f915b9f7a25e33ac72bd3e62a7034",
+      "maintained_catalog": true,
       "batch_ref": null
     },
     {

@@ -5,6 +5,7 @@ assert(rootFlag<0||process.argv[rootFlag+1],'--root requires a workspace');
 const root=path.resolve(rootFlag<0?path.resolve(base,'../..'):process.argv[rootFlag+1]);
 const hash=value=>crypto.createHash('sha256').update(value).digest('hex');
 const bindings={runtime:{file:'TD2EditorRuntime.js',title:'Gadget:TD2EditorRuntime.js'},entry:{file:'TD2EditorEntry.js',title:'Gadget:TD2EditorEntry.js'}};
+const helpersLicense='ui/editor/tooling/node_modules/@babel/helpers/LICENSE';
 const names=["parser","body-domain","text-boundary","contract","state","source-patches","page-fields","mapped-domain","local-session","ui-primitives","mapped-ui","editor-view","reader-preview","page-scope","mediawiki-adapter","site-session","site-expanded-bootstrap"];
 const version=(inputs,toolchain)=>'editor-'+hash(JSON.stringify(inputs)+JSON.stringify(toolchain)).slice(0,16);
 if(process.argv[2]==='--bind-entry'){
@@ -34,7 +35,7 @@ if(process.argv[2]==='--bind-entry'){
   if(!verifying)assert(!fs.existsSync(out),'Use a fresh candidate directory');
   if(verifying){
     const saved=JSON.parse(fs.readFileSync(path.join(editor,'manifest.json'),'utf8'));
-    const expected=new Set(['ui/editor/editor.css',...names.map(n=>'ui/editor/src/'+n+'.js'),'ui/editor/src/site-entry-policy.js','ui/editor/src/site-entry.js','ui/editor/tooling/package.json','ui/editor/production/build.cjs','ui/editor/tooling/package-lock.json']);
+    const expected=new Set(['ui/editor/editor.css',...names.map(n=>'ui/editor/src/'+n+'.js'),'ui/editor/src/site-entry-policy.js','ui/editor/src/site-entry.js','ui/editor/tooling/package.json','ui/editor/production/build.cjs','ui/editor/tooling/package-lock.json',helpersLicense]);
     assert.equal(saved.inputs.length,expected.size,'Editor input set differs');
     assert.deepEqual(new Set(saved.inputs.map(i=>i.source)),expected,'Editor input set differs');
     assert.equal(saved.version,version(saved.inputs,saved.toolchain),'Editor input identity/version differs');
@@ -56,6 +57,9 @@ if(process.argv[2]==='--bind-entry'){
   read(path.join(base,'tooling/package.json'));read(__filename);
   const lock=read(path.join(base,'tooling/package-lock.json')),locked=JSON.parse(lock).packages;
   for(const [name,definition] of Object.entries(locked))if(name&&definition.version)assert.equal(JSON.parse(fs.readFileSync(path.join(base,'tooling',name,'package.json'),'utf8')).version,definition.version,'Installed toolchain differs from lock: '+name);
+  const license=read(path.join(root,helpersLicense)).trim();
+  assert(!license.includes('*/')&&license.startsWith('MIT License'),'Unexpected @babel/helpers license');
+  const banner='/*! @babel/helpers\n'+license+'\n*/\n';
   const toolchain={node:process.versions.node,babel:require('../tooling/node_modules/@babel/core/package.json').version};
   const inputIdentity=[...new Map(inputs.map(i=>[i.source,i])).values()];
   config.version=version(inputIdentity,toolchain);
@@ -64,7 +68,7 @@ if(process.argv[2]==='--bind-entry'){
   const runtime='(function(module,exports,require){'+guard+'mw.td2EditorRuntime={version:'+JSON.stringify(config.version)+',open:async function(opts){var adapter;var globalThis={};\n'+bootstrap+'\nadapter=globalThis.TD2EditorLab.mediawikiAdapter.create(new mw.Api(),{origin:location.origin,target:mw.config.get("wgPageName").replace(/_/g," "),pageid:mw.config.get("wgArticleId"),enableWrites:true,contractPages:true});\n'+runtimeModules+'\nvar config='+JSON.stringify(config)+';config.target=mw.config.get("wgPageName").replace(/_/g," ");config.pageid=mw.config.get("wgArticleId");config.standardURL=mw.util.getUrl(config.target,{action:"edit"});return globalThis.TD2EditorLab.siteHost.mount({document:document,window:window,lab:globalThis.TD2EditorLab,config:config,adapter:adapter,onExit:opts.onExit});}};}());';
   const babel=require('../tooling/node_modules/@babel/core'),preset=require.resolve('../tooling/node_modules/@babel/preset-env');
   // The IE 11 target lowers syntax for Huiji ResourceLoader's ES5 minifier. Runtime still uses modern browser APIs.
-  const compile=source=>'(function(){\n'+babel.transformSync(source,{presets:[[preset,{targets:{ie:'11'},modules:false}]],sourceType:'script',babelrc:false,configFile:false}).code+'\n}());';
+  const compile=source=>banner+'(function(){\n'+babel.transformSync(source,{presets:[[preset,{targets:{ie:'11'},modules:false}]],sourceType:'script',babelrc:false,configFile:false}).code+'\n}());';
   const entry=compile('(function(module,exports,require){var globalThis={};\n'+entrySources.replace(/REEDIT_BUILD_VERSION/g,config.version).replace(/ENTRY_BUILD_ID/g,config.version+'-entry')+'\n}());');
   const files={[bindings.runtime.file]:compile(runtime),[bindings.entry.file]:entry};
   const manifest={version:config.version,releaseMode:'formal',production_approved:false,resourceBindings:bindings,toolchain,inputs:inputIdentity,files:Object.entries(files).map(([name,content])=>({name,sha256:hash(content)}))};

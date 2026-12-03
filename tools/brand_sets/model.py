@@ -48,13 +48,15 @@ def validate_catalog_records(catalog, icons, prefix, distinct_units=False):
     ids, names, labels = set(), set(), set()
     for item in catalog["attributes"]:
         required = {"id", "zh_name", "en_name", "category", "unit_type", "active", "verification", "sources"}
-        require(isinstance(item, dict) and required <= set(item) and not set(item) - required - {"search_aliases"}, "词条字段不完整或存在拼写错误，请复制完整条目")
+        optional = {"search_aliases", "native"} if prefix == 'bonus_' else {"search_aliases"}
+        require(isinstance(item, dict) and required <= set(item) and not set(item) - required - optional, "词条字段不完整或存在拼写错误，请复制完整条目")
         from .knowledge import aliases
         aliases(item)
         key = item.get("id", "")
         require(isinstance(key, str) and re.fullmatch(r"[a-z][a-z0-9_]*", key), "词条 id 应为可读英文标识")
         require(key.startswith(prefix) and key != "special" and key not in ids, "词条 ID 领域错误、重复或占用特殊标识")
         ids.add(key)
+        require('native' not in item or item['native'] is not None, '原生加成属性身份待核实 ' + key)
         name = plain(item.get("zh_name"), "中文名称")
         name_key = (name, item.get('unit_type')) if distinct_units else name
         require(name and name_key not in names and "," not in name, "中文名称为空、同单位重复或含列表分隔符")

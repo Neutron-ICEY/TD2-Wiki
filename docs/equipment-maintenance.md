@@ -164,8 +164,6 @@ node tools/equipment/catalog.cjs
 
 特有武器的「面板基础伤害」按实际发放物品的指定等级读取同一 UI 公式。三种爆炸事件按 40 级角色的技能曲线另存 `base_explosion_damage`。六把特有武器中，只有迷你炮按普通全自动射击计算基础 DPS。P-017 的导弹发射由专属事件控制，词条保留标称射速和单枚爆炸伤害。参见六把特有武器的原件与算式（完整维护环境的 `audit/2026-11-25/signature-weapon-damage.md`）。
 
-武器导入优先采用原生词条上限。原生数据未闭合时，仅对同一物品 UID、品质类别和同一词条槽的 ID、核心／具名标志、百分位、固定授予值，沿用正式 `records.json` 已采纳且带 `reference_field` 来源的上限。新型号和变化的词条缺乏依据时留空。固定百分位词条按实例授予值登记，原生常量区间可用 `native_attributes.constant_value` 复核。
-
 配装工具 29.2.0 的 `data/equipment/weapon-reference.json` 和 `evidence/equipment/weapon-reference-29.2.0-bindings.json` 留在本地，与截图一样供人工核对。常规导入、页面生成和预览均不读取这两份文件。
 
 40 级固定授予值按物品 UID 登记在 `level40_preset`。导入核对橙色配置的原生属性 ID、属性池、具名标志和预设百分位，将实物值写入 `granted`。共享上限仍用 `maximum`。专长奖励的固定伤害核心全额计入，普通核心沿用同类比较基线；具名强化核心只计超出同类普通核心的百分点。截图中的可变词条只作样本。目标限定的生命值、装甲与离开掩体增伤各自保留在词条里。

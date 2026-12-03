@@ -13,10 +13,12 @@ from tools.asset_import.brand_publication import publication_status
 from tools.asset_import.contract import compatible_brand_filename, detect_contract, subset
 from tools.asset_import.pipeline import stage_plan
 from tools.asset_import.resource_references import effective_image_reference
+from tools.asset_import.static_formats import image_metadata
 from tools.brand_sets.brands import load_catalog, validate_catalog
 from tools.publish.bundle import load_state, title_key
 
 ROOT = Path(__file__).resolve().parents[1]
+LEGACY = ROOT / 'evidence/research/native-provenance-20261203/legacy-brand-sources.json'
 
 
 class BrandPublicationTests(unittest.TestCase):
@@ -56,7 +58,7 @@ class BrandPublicationTests(unittest.TestCase):
         for item in self.catalog['brands']:
             asset = identity_catalog.asset(item['asset_ref'])
             filename = asset['title'].split(':', 1)[1]
-            self.assertIsNone(item['game_internal_id'])
+            self.assertEqual(item['entity_ref'], 'set:' + item['native']['uid'].lower())
             self.assertEqual(item['published_icon']['confirmed_on_wiki'], title_key(asset['title'], 6) in published)
             self.assertTrue(item['published_icon']['local_available'])
             self.assertEqual(filename, item['wiki_filename'])
@@ -77,19 +79,20 @@ class BrandPublicationTests(unittest.TestCase):
 
     def test_no_new_chinese_primary_key_or_duplicate_brand_id(self):
         keys = [b['entity_key'] for b in self.catalog['brands']]
-        self.assertEqual(len(keys), 26)
-        self.assertEqual(len(set(keys)), 26)
+        self.assertEqual(len(keys), 37)
+        self.assertEqual(len(set(keys)), len(keys))
         for key in keys:
-            self.assertRegex(key, '^brand_source:[0-9a-f]{20}$')
+            self.assertRegex(key, '^(brand_source:[0-9a-f]{20}|brand_native:[0-9a-f]{32})$')
 
-    def test_source_name_approval_and_mapping_are_required_independently(self):
+    def test_historical_source_name_approval_and_mapping_are_required_independently(self):
+        catalog = json.loads(LEGACY.read_text(encoding='utf8'))
         for field, value in [('entity_verified', False), ('catalog_ready', False), ('zh_name', '虚构名称')]:
-            bad = copy.deepcopy(self.catalog); bad['brands'][0][field] = value
+            bad = copy.deepcopy(catalog); bad['brands'][0][field] = value
             with self.subTest(field=field), self.assertRaises(ValueError):
                 validate_catalog(bad, self.ui)
-        bad = copy.deepcopy(self.catalog); bad['brands'][0]['name_policy']['business_name_approved'] = False
+        bad = copy.deepcopy(catalog); bad['brands'][0]['name_policy']['business_name_approved'] = False
         with self.assertRaises(ValueError): validate_catalog(bad, self.ui)
-        bad = copy.deepcopy(self.catalog); bad['brands'][0]['asset_mapping']['mapping_verified'] = False
+        bad = copy.deepcopy(catalog); bad['brands'][0]['asset_mapping']['mapping_verified'] = False
         with self.assertRaises(ValueError): validate_catalog(bad, self.ui)
 
     def test_reject_duplicate_keys_and_false_page_identity(self):
@@ -107,20 +110,21 @@ class BrandPublicationTests(unittest.TestCase):
         self.assertFalse(compatible_brand_filename(ROOT, self.item['entity_key'], 'wrong.png'))
 
     def test_preflight_separates_all_required_states(self):
+        item = json.loads(LEGACY.read_text(encoding='utf8'))['brands'][0]
         ready = dict(ns=6, title='文件:' + self.item['wiki_filename'], missing=True, imagerepository='', protection=[])
         rights = {'read', 'edit', 'createpage', 'upload'}
-        self.assertEqual(publication_status(self.item, ready, rights, True), 'READY_TO_UPLOAD')
+        self.assertEqual(publication_status(item, ready, rights, True), 'READY_TO_UPLOAD')
         unknowns = [None, {}, dict(ready, protection=[{'type': 'upload', 'level': 'sysop'}]), dict(ready, imagerepository='shared')]
-        for page in unknowns: self.assertEqual(publication_status(self.item, page, rights, True), 'REMOTE_UNKNOWN')
-        self.assertEqual(publication_status(self.item, ready, rights - {'upload'}, True), 'REMOTE_UNKNOWN')
-        self.assertEqual(publication_status(self.item, ready, rights, False), 'REMOTE_UNKNOWN')
-        present = dict(pageid=1, protection=[], imageinfo=[{'sha1': self.item['asset_mapping']['selected_source_sha1']}])
-        self.assertEqual(publication_status(self.item, present, rights, True), 'ALREADY_PRESENT')
+        for page in unknowns: self.assertEqual(publication_status(item, page, rights, True), 'REMOTE_UNKNOWN')
+        self.assertEqual(publication_status(item, ready, rights - {'upload'}, True), 'REMOTE_UNKNOWN')
+        self.assertEqual(publication_status(item, ready, rights, False), 'REMOTE_UNKNOWN')
+        present = dict(pageid=1, protection=[], imageinfo=[{'sha1': item['asset_mapping']['selected_source_sha1']}])
+        self.assertEqual(publication_status(item, present, rights, True), 'ALREADY_PRESENT')
         present['imageinfo'][0]['sha1'] = '0' * 40
-        self.assertEqual(publication_status(self.item, present, rights, True), 'FILE_CONFLICT')
-        bad = copy.deepcopy(self.item); bad['catalog_ready'] = False
+        self.assertEqual(publication_status(item, present, rights, True), 'FILE_CONFLICT')
+        bad = copy.deepcopy(item); bad['catalog_ready'] = False
         self.assertEqual(publication_status(bad, ready, rights, True), 'ENTITY_NOT_READY')
-        bad = copy.deepcopy(self.item); bad['asset_mapping']['mapping_verified'] = False
+        bad = copy.deepcopy(item); bad['asset_mapping']['mapping_verified'] = False
         self.assertEqual(publication_status(bad, ready, rights, True), 'MAPPING_NOT_VERIFIED')
 
     def test_reference_overrides_are_exact_and_do_not_promote_mapping(self):
@@ -142,7 +146,13 @@ class BrandPublicationTests(unittest.TestCase):
             shutil.copytree(ROOT / 'wiki/templates', root / 'wiki/templates')
             (root / 'tests').mkdir(); shutil.copy2(ROOT / 'tests/wiki_subset.py', root / 'tests/wiki_subset.py')
             (root / 'publishing').mkdir(exist_ok=True); shutil.copy2(ROOT / 'publishing/registry.json', root / 'publishing/registry.json')
-            item = copy.deepcopy(self.item); item['asset_mapping']['selected_raw_path'] = 'raw/brand.png'
+            item = json.loads(LEGACY.read_text(encoding='utf8'))['brands'][0]
+            item['wiki_filename'] = identity_catalog.asset(item['asset_ref'])['title'].split(':', 1)[1]
+            blob = (ROOT / 'assets' / item['wiki_filename']).read_bytes()
+            checksum = hashlib.sha256(blob).hexdigest()
+            item['asset_mapping'].update(selected_raw_path='raw/brand.png', selected_source_sha256=checksum,
+                selected_source_sha1=hashlib.sha1(blob).hexdigest(), source_sha256=[checksum],
+                decoded_pixel_hash=image_metadata(blob)['pixel_hash'])
             # This fixture represents a new, preflighted upload regardless of the
             # selected real brand's current publication lifecycle.
             item['publication_status'] = 'READY_TO_UPLOAD'; item['publication_ready'] = True
@@ -150,7 +160,6 @@ class BrandPublicationTests(unittest.TestCase):
             item['published_icon'] = {'wiki_file': '', 'confirmed_on_wiki': False}
             item.pop('publication_receipt', None)
             (root / 'data/brand-sets/brands.json').write_text(json.dumps(dict(schema_version=1, brands=[item]), ensure_ascii=False), encoding='utf-8')
-            blob = (ROOT / 'assets' / item['wiki_filename']).read_bytes()
             (root / 'raw').mkdir(); (root / 'raw/brand.png').write_bytes(blob)
             out = root / 'review'; (out / 'normalized').mkdir(parents=True); (out / 'normalized' / item['wiki_filename']).write_bytes(blob)
             asset = dict(status='approved', confidence='exact', stable_id=item['entity_key'], icon_key='TD2品牌图片|品牌='+item['entity_ref'],

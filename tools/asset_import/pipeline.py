@@ -32,14 +32,26 @@ def normalize_bytes(data, filename):
 
 
 def stage_plan(root, out, manifest, contract, source_root=None, resolver_sources=None):
+    from tools.publish import distribution
     source_root = source_root or out
     locations = SourceLocations(root)
+    policy, held_digests, _ = distribution.load(root)
+    registered_files = None
+    if policy is not None:
+        from tools.identity import registry
+        registered_files = {row['title'].split(':', 1)[-1].casefold(): row['content_sha256']
+                            for row in registry(root) if row['kind'] == 'assets'}
     rows = []; payloads = {}
     evidence_file = out / 'mapping-evidence.json'
     proof_index = {r['evidence_id']: r for r in read(out, 'mapping-evidence.json')['mappings']} if evidence_file.is_file() else {}
     for asset in manifest:
         if asset['status'] != 'approved':
             continue
+        normalized = asset.get('normalized_sha256')
+        filename = asset.get('intended_wiki_filename', '').casefold()
+        if (asset.get('source_sha256') in held_digests or normalized in held_digests
+                or registered_files is not None and (not normalized or registered_files.get(filename) != normalized)):
+            raise ValueError('ASSET_DISTRIBUTION_REVIEW_REQUIRED')
         if asset['confidence'] != 'exact' or not asset['stable_id'] or not asset['icon_key']:
             raise ValueError('APPROVAL_GATE_FAILED')
         brand = asset.get('resolver_contract') == 'brand_image'
@@ -89,12 +101,12 @@ def stage_plan(root, out, manifest, contract, source_root=None, resolver_sources
 
 
 def stage_images(root, out, staging, manifest, contract, source_root=None, resolver_sources=None):
-    rows, payloads = stage_plan(root, out, manifest, contract, source_root, resolver_sources)
     image_dir = staging / 'images'
     if image_dir.exists() and any(image_dir.iterdir()):
         raise ValueError('STAGING_NOT_FRESH')
     if (staging / 'image-manifest.json').exists():
         raise ValueError('STAGING_MANIFEST_EXISTS_USE_FRESH_DIRECTORY')
+    rows, payloads = stage_plan(root, out, manifest, contract, source_root, resolver_sources)
     # No interaction with the existing Sandbox directory or its manifest/README.
     image_dir.mkdir(parents=True, exist_ok=True)
     for data, name in payloads.values():

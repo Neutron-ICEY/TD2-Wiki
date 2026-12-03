@@ -5661,9 +5661,13 @@
           "fields": {
             "数值": {
               "kind": "bonus",
-              "attribute": "4F5DDEA253EB6DD100001F292673DC62",
+              "attribute": "10E5BD55558185C100000891ED2BA4F1",
               "count": 1,
-              "mode": "PvE"
+              "mode": "PvE",
+              "slot": {
+                "PvE": "\"New BonusAttributeRef (0)\"",
+                "PvP": "\"New BonusAttributeRef (0)\""
+              }
             }
           }
         },
@@ -5683,9 +5687,13 @@
           "fields": {
             "数值": {
               "kind": "bonus",
-              "attribute": "4F5DDEA253EB6DD100001F292673DC62",
+              "attribute": "10E5BD55558185C100000891ED2BA4F1",
               "count": 1,
-              "mode": "PvP"
+              "mode": "PvP",
+              "slot": {
+                "PvE": "\"New BonusAttributeRef (0)\"",
+                "PvP": "\"New BonusAttributeRef (0)\""
+              }
             }
           }
         },
@@ -5733,6 +5741,58 @@
               "kind": "bonus",
               "attribute": "4F5DDEA253EB6DD100001F28FCDEFA52",
               "count": 2,
+              "mode": "PvP",
+              "slot": {
+                "PvE": "\"New BonusAttributeRef (0)\"",
+                "PvP": "\"New BonusAttributeRef (0)\""
+              }
+            }
+          }
+        },
+        {
+          "source": "hunter/game system data/juice/item/gear_brand_set_g.mgearset",
+          "uid": "4cdce5b25aaa433f0004b8cee95d08ec",
+          "records": [
+            {
+              "field": "效果资料",
+              "id": {
+                "效果ID": "brand_bonus_3",
+                "模式": "PvE"
+              },
+              "template": "装备效果"
+            }
+          ],
+          "fields": {
+            "数值": {
+              "kind": "bonus",
+              "attribute": "4F5DDEA253EB6DD100001F292673DC62",
+              "count": 3,
+              "mode": "PvE",
+              "slot": {
+                "PvE": "\"New BonusAttributeRef (0)\"",
+                "PvP": "\"New BonusAttributeRef (0)\""
+              }
+            }
+          }
+        },
+        {
+          "source": "hunter/game system data/juice/item/gear_brand_set_g.mgearset",
+          "uid": "4cdce5b25aaa433f0004b8cee95d08ec",
+          "records": [
+            {
+              "field": "效果资料",
+              "id": {
+                "效果ID": "brand_bonus_3",
+                "模式": "PvP"
+              },
+              "template": "装备效果"
+            }
+          ],
+          "fields": {
+            "数值": {
+              "kind": "bonus",
+              "attribute": "4F5DDEA253EB6DD100001F292673DC62",
+              "count": 3,
               "mode": "PvP",
               "slot": {
                 "PvE": "\"New BonusAttributeRef (0)\"",
@@ -51771,193 +51831,117 @@
   },
   "bonus_attributes": {
     "5D31260055F145480000064D6A3B97D0": {
-      "属性": "对精英的防御",
-      "单位": "%",
       "属性ID": "bonus_protection_from_elites"
     },
     "4F5DDEA254886BEB00003ADA117FFB91": {
-      "属性": "提升威胁度",
-      "单位": "%",
       "属性ID": "bonus_increased_threat"
     },
     "5D312600585001E10000A3345EA4FF51": {
-      "属性": "危害防护",
-      "单位": "%",
       "属性ID": "bonus_hazard_protection"
     },
     "1C021E955DBC3AA6000545F266703932": {
-      "属性": "爆裂物伤害",
-      "单位": "%",
       "属性ID": "bonus_explosives_damage"
     },
     "1C021E955DBC3AA6000545F36FB05AB2": {
-      "属性": "状态效果",
-      "单位": "%",
       "属性ID": "bonus_status_effects"
     },
     "5D4179F15BF8174500032BB71F9E39D3": {
-      "属性": "技能加速",
-      "单位": "%",
       "属性ID": "bonus_skill_haste"
     },
     "43A2C97052209A23000004DA32591EE2": {
-      "属性": "弹匣容量",
-      "单位": "%",
       "属性ID": "bonus_magazine_size"
     },
     "5D4179F15BBCABF80002CFCC158C2A27": {
-      "属性": "步枪伤害",
-      "单位": "%",
       "属性ID": "bonus_rifle_damage"
     },
     "3797E3755BAE97C30002BED1E9D83E8B": {
-      "属性": "武器控制力",
-      "单位": "%",
       "属性ID": "bonus_weapon_handling"
     },
     "5D4179F15996CE00000035FD0AA3A56A": {
-      "属性": "总装甲值",
-      "单位": "%",
       "属性ID": "bonus_total_armor"
     },
     "5D4179F15BF55A5200032C69B6DF1572": {
-      "属性": "击杀时回复装甲",
-      "单位": "%",
       "属性ID": "bonus_armor_on_kill"
     },
     "5D31260057DBA943000093FC69C82CC8": {
-      "属性": "冲锋枪伤害",
-      "单位": "%",
       "属性ID": "bonus_smg_damage"
     },
     "43A2C97052209FAE000004F9BA3A9FAA": {
-      "属性": "有效射程",
-      "单位": "%",
       "属性ID": "bonus_optimal_range"
     },
     "43A2C97052209A23000004DB8AF701B4": {
-      "属性": "装弹速度",
-      "单位": "%",
       "属性ID": "bonus_reload_speed"
     },
     "5D31260057DBA943000093F801EF3A02": {
-      "属性": "轻机枪伤害",
-      "单位": "%",
       "属性ID": "bonus_lmg_damage"
     },
     "10E5BD55558185C100000891ED2BA4F1": {
-      "属性": "爆头伤害",
-      "单位": "%",
       "属性ID": "bonus_headshot_damage"
     },
     "5D31260057DBA943000093F962E3FFF9": {
-      "属性": "射手步枪伤害",
-      "单位": "%",
       "属性ID": "bonus_marksman_rifle_damage"
     },
     "F34855CA5BC757B600057D6FB9386EA1": {
-      "属性": "技能伤害",
-      "单位": "%",
       "属性ID": "bonus_skill_damage"
     },
     "43A2C97052209A23000004CDD0FB54EC": {
-      "属性": "武器伤害",
-      "单位": "%",
       "属性ID": "bonus_weapon_damage"
     },
     "4F5DDEA253EB6DD100001F292673DC62": {
-      "属性": "爆头伤害",
-      "单位": "%",
       "属性ID": "bonus_critical_hit_damage"
     },
     "4F5DDEA253EB6DD100001F28FCDEFA52": {
-      "属性": "暴击机率",
-      "单位": "%",
       "属性ID": "bonus_critical_hit_chance"
     },
     "F34855CA5BC757B600057D70CAB3DD2C": {
-      "属性": "技能生命值",
-      "单位": "%",
       "属性ID": "bonus_skill_health"
     },
     "BFAAA1FC5F217966000364C26142FCAA": {
-      "属性": "技能效率",
-      "单位": "%",
       "属性ID": "bonus_skill_efficiency"
     },
     "F34855CA5BC757B600057D71F47C6DDA": {
-      "属性": "技能持续时间",
-      "单位": "%",
       "属性ID": "bonus_skill_duration"
     },
     "4F5DDEA25284F3E00000062692378107": {
-      "属性": "弹药容量",
-      "单位": "%",
       "属性ID": "bonus_ammo_capacity"
     },
     "4F5DDEA25333E552000007BA1FEBF73F": {
-      "属性": "爆炸抗性",
-      "单位": "%",
       "属性ID": "bonus_explosive_resistance"
     },
     "3797E3755C586D5B000327B8721BEF4D": {
-      "属性": "装甲回复",
-      "单位": "%",
       "属性ID": "bonus_armor_regen"
     },
     "43A2C97052209A23000004DC3D85D0C7": {
-      "属性": "射速",
-      "单位": "%",
       "属性ID": "bonus_rate_of_fire"
     },
     "5D31260057DBA943000093F79A124DE9": {
-      "属性": "突击步枪伤害",
-      "单位": "%",
       "属性ID": "bonus_assault_rifle_damage"
     },
     "5D31260057DBA943000093FB118F3BD1": {
-      "属性": "霰弹枪伤害",
-      "单位": "%",
       "属性ID": "bonus_shotgun_damage"
     },
     "F34855CA5BC83C550002F18385E855C9": {
-      "属性": "修复技能",
-      "单位": "%",
       "属性ID": "bonus_repair_skills"
     },
     "5D4179F15BF80F4E00032B980881308F": {
-      "属性": "技能分阶",
-      "单位": "",
       "属性ID": "bonus_skill_tier"
     },
     "5D4179F15BF55AD400032C6E0119EB78": {
-      "属性": "对装甲的伤害",
-      "单位": "%",
       "属性ID": "bonus_damage_to_armor"
     },
     "5D4179F15BF55B2B00032C77D132BC4A": {
-      "属性": "对生命值的伤害",
-      "单位": "%",
       "属性ID": "bonus_damage_to_health"
     },
     "5D31260057DBA943000093FA19FA4002": {
-      "属性": "手枪伤害",
-      "单位": "%",
       "属性ID": "bonus_pistol_damage"
     },
     "5D4179F15BF557AA00032C570AF8C977": {
-      "属性": "准确度",
-      "单位": "%",
       "属性ID": "bonus_accuracy"
     },
     "544DB9085D88919C00034A9DF62337E2": {
-      "属性": "脉冲抗性",
-      "单位": "%",
       "属性ID": "bonus_pulse_resistance"
     },
     "43A2C97052209A23000004D8D5EC4528": {
-      "属性": "稳定度",
-      "单位": "%",
       "属性ID": "bonus_stability"
     },
     "5D4179F15BC1F72C0002FCD003F26495": {
@@ -52731,12 +52715,10 @@
             "percentile": 75.0,
             "attributes": {
               "5D31260057DBA943000093FA19FA4002": {
-                "pool": "B00501356AD0DA6C000F7362724D73B6",
-                "value": 11.6
+                "pool": "B00501356AD0DA6C000F7362724D73B6"
               },
               "5D31260055A5251C00000585050F2BC4": {
-                "pool": "B00501356AD0DA6C000F73631D5A3FBC",
-                "value": 9
+                "pool": "B00501356AD0DA6C000F73631D5A3FBC"
               }
             }
           }
@@ -52780,12 +52762,10 @@
             "percentile": 75.0,
             "attributes": {
               "5D31260057DBA943000093FA19FA4002": {
-                "pool": "B00501356AD0DA6C000F7362724D73B6",
-                "value": 11.6
+                "pool": "B00501356AD0DA6C000F7362724D73B6"
               },
               "43A2C97052209A23000004D8D5EC4528": {
-                "pool": "B00501356AD0DA6C000F73631D5A3FBC",
-                "value": 9.3
+                "pool": "B00501356AD0DA6C000F73631D5A3FBC"
               }
             }
           }
@@ -52829,12 +52809,10 @@
             "percentile": 75.0,
             "attributes": {
               "5D31260057DBA943000093FA19FA4002": {
-                "pool": "B00501356AD0DA6C000F7362724D73B6",
-                "value": 11.6
+                "pool": "B00501356AD0DA6C000F7362724D73B6"
               },
               "5D4179F15BF55AD400032C6E0119EB78": {
-                "pool": "B00501356AD0DA6C000F73631D5A3FBC",
-                "value": 5
+                "pool": "B00501356AD0DA6C000F73631D5A3FBC"
               }
             }
           }
@@ -53118,12 +53096,10 @@
             "percentile": 75.0,
             "attributes": {
               "5D31260057DBA943000093FB118F3BD1": {
-                "pool": "B00501356AD0DA6C000F7362724D73B6",
-                "value": 11.6
+                "pool": "B00501356AD0DA6C000F7362724D73B6"
               },
               "5D4179F15B07D15900DC9EFAF5347F67": {
-                "pool": "B00501356AD0DA6C000F73631D5A3FBC",
-                "value": 7.5
+                "pool": "B00501356AD0DA6C000F73631D5A3FBC"
               }
             }
           }
@@ -54820,12 +54796,10 @@
             "percentile": 75.0,
             "attributes": {
               "5D31260057DBA943000093FA19FA4002": {
-                "pool": "B00501356AD0DA6C000F7362724D73B6",
-                "value": 11.6
+                "pool": "B00501356AD0DA6C000F7362724D73B6"
               },
               "43A2C97052209A23000004DB8AF701B4": {
-                "pool": "B00501356AD0DA6C000F73631D5A3FBC",
-                "value": 9.3
+                "pool": "B00501356AD0DA6C000F73631D5A3FBC"
               }
             }
           }
@@ -54880,12 +54854,10 @@
             "percentile": 75.0,
             "attributes": {
               "5D31260057DBA943000093FA19FA4002": {
-                "pool": "B00501356AD0DA6C000F7362724D73B6",
-                "value": 11.6
+                "pool": "B00501356AD0DA6C000F7362724D73B6"
               },
               "5D31260057343AFB000096DB6D9D0179": {
-                "pool": "B00501356AD0DA6C000F73631D5A3FBC",
-                "value": 8
+                "pool": "B00501356AD0DA6C000F73631D5A3FBC"
               }
             }
           }
@@ -55935,8 +55907,7 @@
             "percentile": 115.0,
             "attributes": {
               "5D31260057DBA943000093FB118F3BD1": {
-                "pool": "B00501356AD0DA6C000F7362724D73B6",
-                "value": 17
+                "pool": "B00501356AD0DA6C000F7362724D73B6"
               }
             }
           }

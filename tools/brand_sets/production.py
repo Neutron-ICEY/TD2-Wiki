@@ -6,6 +6,7 @@ from pathlib import Path
 
 from tools.publish.bundle import json_bytes, read_json, require, safe_path, load_state, title_key, wiki_text
 from tools.publish.asset_dependencies import AssetDependencies
+from tools.publish import distribution
 from .dependencies import dependencies
 
 
@@ -19,6 +20,7 @@ def assemble(root, output, resources_only=False):
     config = read_json(root / 'publishing/reader-editor-production.json')
     registry = read_json(root / 'publishing/registry.json')
     baseline = load_state(root / 'publishing/baseline.json', registry['target'], root=root)
+    _, holds, _ = distribution.load(root)
     prefixes = {p.casefold(): int(ns) for ns, names in registry['namespace_prefixes'].items() for p in names}
     prefixes.update({'gadget': 2300, '零件': 2300, 'gadget definition': 2302, '零件定义': 2302})
     migration = config['resource_naming']
@@ -85,7 +87,11 @@ def assemble(root, output, resources_only=False):
             return texts[row['id']]
 
         assets = AssetDependencies(registry['entries'], source_text)
+        reasons = distribution.asset_reasons(registry['entries'], holds)
+        blocked = distribution.blocked_entries(registry['entries'], assets, reasons)
         for entry_id in config['content_ids']:
+            if entry_id in blocked:
+                continue
             row = registered[entry_id]
             text = source_text(row)
             deps = [('Module:' if k == 'module' else '模板:') + n for k, n in sorted(dependencies(text))]
@@ -96,7 +102,8 @@ def assemble(root, output, resources_only=False):
         (destination / filename).write_bytes(content)
     (destination / 'manifest.json').write_bytes(json_bytes(dict(
         version=manifest['version'], releaseMode=manifest['releaseMode'], production_approved=False,
-        resourceBindings=bindings, files=[dict(name=r['file'].split('/')[-1], sha256=r['sha256']) for r in rows]
+        resourceBindings=bindings,
+        files=[dict(name=r['file'].split('/')[-1], sha256=r['sha256']) for r in rows]
     )))
     (output / 'resource-plan.json').write_bytes(json_bytes(rows))
     return rows

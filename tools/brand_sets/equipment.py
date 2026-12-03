@@ -80,7 +80,8 @@ def validate_base(data):
         values = data["major_display_values"]
         require(isinstance(values, dict) and set(values) == set(COLORS), "主属性展示值须对应三种既有核心")
         for value in values.values():
-            require(plain(value, "主属性展示值").strip(), "主属性展示值不能为空")
+            if value is not None:
+                require(plain(value, "主属性展示值").strip(), "主属性展示值缺证时使用 null")
     # Legacy rule documents may omit expertise; never infer numbers from slot notes.
     if "expertise" in data:
         expertise = data["expertise"]

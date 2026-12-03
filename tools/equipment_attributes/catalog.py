@@ -1,15 +1,23 @@
-"""Shared equipment attribute rules; legacy named presets remain authoritative."""
+"""Shared equipment attribute identities and value rules."""
 import json
 
 
 def load(root):
-    return json.loads((root / 'data/equipment/attributes.json').read_text(encoding='utf8'))
+    data = json.loads((root / 'data/equipment/attributes.json').read_text(encoding='utf8'))
+    for row in data.get('pools', ()):
+        if 'native_pool_uids' in row and not row.get('native_generation'):
+            raise ValueError('Native attribute pool needs review: ' + row['id'])
+    return data
 
 
 def identity(row, catalog):
-    native = catalog.get('identities', {}).get(row['id'])
-    if not native: return row
-    return {**row, **{key:native[key] for key in ('en_name','unit_type')},
+    identities = catalog.get('identities')
+    if identities is None:
+        return row
+    native = identities[row['id']]
+    if native.get('native_available') is False:
+        raise ValueError('Native attribute identity needs review: ' + row['id'])
+    return {**row, **{key:native[key] for key in ('en_name', 'unit_type', 'category')},
             'zh_name':native.get('display_alias') or native['zh_name']}
 
 

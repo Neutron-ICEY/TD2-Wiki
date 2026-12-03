@@ -28,10 +28,13 @@ class CommonResourceTests(unittest.TestCase):
         return build(self.root,self.root/'registry.json',self.root/'baseline.json',self.root/'dist/review')
 
     def test_css_manual_export_and_prepare(self):
+        policy = self.root/'publishing/distribution-holds.json'
+        policy.parent.mkdir()
+        policy.write_text(json.dumps(dict(schema_version=1, asset_holds=[], local_only_paths=[])), encoding='utf8')
         m=self.candidate();self.assertEqual(m['entries'][0]['content_model'],'css')
         self.assertEqual(m['entries'][0]['conflicts'],['REMOTE_UNVERIFIED'])
         verify_bundle(self.root/'dist/review')
-        self.assertIn('MANUAL',ManualPublisher().prepare(self.root/'dist/review'))
+        self.assertIn('MANUAL',ManualPublisher().prepare(self.root/'dist/review',root=self.root))
 
     def test_js_explicit_model(self):
         self.assertEqual(self.candidate('.js')['entries'][0]['content_model'],'javascript')

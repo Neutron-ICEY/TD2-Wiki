@@ -16,8 +16,6 @@ function protectedFields(missing,completeTalents){
     else if(field==='base_damage') ['stats.base_damage','stats.damage_with_mods','stats.damage_ui','stats.damage_precision','stats.dps','stats.dps_range','stats.fire_cycle'].forEach(f=>held.add(f));
     else if(field==='signature_discharge') ['stats.base_explosion_damage','stats.dps','stats.dps_range'].forEach(f=>held.add(f));
     else if(field==='myAimDirectionRecoil'||field==='myCameraRecoil')held.add('recoil');
-    else if(field==='reload_ui')['stats.reload_ui','stats.reload_with_mods','stats.reload_empty_with_mods'].forEach(f=>held.add(f));
-    else if(field==='stability_compare')held.add('stats.stability_compare');
     else if(field==='distance_damage')held.add('stats.distance_damage');
     else if(['装备名称','英文原名','description','skins','expertise'].includes(field))held.add(field);
   }

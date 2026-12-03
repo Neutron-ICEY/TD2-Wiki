@@ -8,13 +8,13 @@
 |bonus_explosives_damage=offense
 |bonus_status_effects=utility
 |bonus_skill_haste=utility
-|bonus_rate_of_fire=offense
+|bonus_rate_of_fire=utility
 |bonus_assault_rifle_damage=offense
-|bonus_magazine_size=utility
+|bonus_magazine_size=offense
 |bonus_pulse_resistance=defense
 |bonus_explosive_resistance=defense
 |bonus_armor_regen=defense
-|bonus_reload_speed=offense
+|bonus_reload_speed=utility
 |bonus_lmg_damage=offense
 |bonus_weapon_handling=offense
 |bonus_total_armor=defense
@@ -22,9 +22,9 @@
 |bonus_skill_tier=utility
 |bonus_repair_skills=utility
 |bonus_rifle_damage=offense
-|bonus_ammo_capacity=utility
+|bonus_ammo_capacity=offense
 |bonus_smg_damage=offense
-|bonus_optimal_range=offense
+|bonus_optimal_range=utility
 |bonus_skill_duration=utility
 |bonus_accuracy=offense
 |bonus_pistol_damage=offense
@@ -34,7 +34,7 @@
 |bonus_critical_hit_damage=offense
 |bonus_marksman_rifle_damage=offense
 |bonus_shotgun_damage=offense
-|bonus_stability=offense
+|bonus_stability=utility
 |bonus_skill_damage=utility
 |bonus_damage_to_armor=offense
 |bonus_damage_to_health=offense

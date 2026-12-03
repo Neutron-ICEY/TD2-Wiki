@@ -2,7 +2,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const {fingerprint,key}=require('./merge.cjs');
 const files=['data/equipment/crafting.json','data/brand-sets/acquisition-methods.json','data/brand-sets/equipment-base-rules.json','data/brand-sets/equipment-ui.json','data/gear-sets/sets.json','data/gear-sets/dismantle-rules.json'];
-files.push('data/equipment/attributes.json','data/brand-sets/minor-attributes.json','data/brand-sets/fixed-minor-presets.json');
+files.push('data/equipment/attributes.json','data/brand-sets/minor-attributes.json','data/brand-sets/fixed-minor-presets.json','data/brand-sets/brands.json','data/brand-sets/bonuses.json');
 function load(root){return Object.fromEntries(files.map(file=>[file,fs.existsSync(path.join(root,file))?JSON.parse(fs.readFileSync(path.join(root,file),'utf8')):null]));}
 function cell(root,steps,create=false){
   assert(Array.isArray(steps)&&steps.length,'Empty catalog target');let obj=root;
@@ -27,7 +27,13 @@ function plan(units,baseline,current){
     const document=catalogs[unit.file]??={schema_version:1},before=cell(document,unit.path),value=before?.obj[before.key],digest=fingerprint(unit.semantic);
     const samePresetValue=unit.file==='data/brand-sets/fixed-minor-presets.json'&&unit.path[0]==='presets'&&unit.path.at(-1)==='value'&&
       [value,unit.value].every(v=>typeof v==='string'&&/^-?\d+(?:\.\d+)?$/.test(v))&&Number(value)===Number(unit.value);
-    if((value===undefined||hashes[id]!==undefined)&&hashes[id]!==digest&&!samePresetValue&&fingerprint(value??null)!==fingerprint(unit.value)){
+    const nativeOwned=(unit.file==='data/equipment/attributes.json'&&['identities','rules','pools'].includes(unit.path[0]))
+      ||unit.file==='data/brand-sets/fixed-minor-presets.json'&&['value','native_roll'].includes(unit.path.at(-1))
+      ||unit.file==='data/brand-sets/equipment-base-rules.json'&&unit.path[0]==='major_display_values'
+      ||unit.file==='data/brand-sets/bonuses.json'&&['zh_name','en_name','unit_type','category','native'].includes(unit.path.at(-1))
+      ||unit.file==='data/brand-sets/brands.json'&&['native','native_available'].includes(unit.path.at(-1));
+    if((nativeOwned||(value===undefined||hashes[id]!==undefined)&&hashes[id]!==digest)
+        &&!samePresetValue&&fingerprint(value??null)!==fingerprint(unit.value)){
       const target=cell(document,unit.path,true);target.obj[target.key]=structuredClone(unit.value);changes.push({file:unit.file,path:unit.path});
     }
     hashes[id]=digest;
@@ -63,7 +69,7 @@ function plan(units,baseline,current){
     const assign=(file,steps,value)=>{const target=cell(catalogs[file],steps,true);if(target.obj[target.key]!==value){target.obj[target.key]=value;changes.push({file,path:steps,derived:true});}};
     for(const [file,collection,rows] of [['data/equipment/attributes.json','core_attributes',attributes.core_attributes],['data/brand-sets/minor-attributes.json','attributes',catalogs['data/brand-sets/minor-attributes.json'].attributes]]){
       for(const row of rows){const identity=attributes.identities[row.id];assert(identity,'Public attribute identity missing');
-        for(const field of ['zh_name','en_name','unit_type'])assign(file,[collection,{key:'id',value:row.id},field],field==='zh_name'?identity.display_alias||identity.zh_name:identity[field]);
+        for(const field of ['zh_name','en_name','unit_type','category'])assign(file,[collection,{key:'id',value:row.id},field],field==='zh_name'?identity.display_alias||identity.zh_name:identity[field]);
       }
     }
     for(const rule of attributes.rules.filter(r=>r.kind==='core'))assign('data/brand-sets/equipment-ui.json',['major_names',rule.core_type],attributes.identities[rule.attribute_id].display_alias||attributes.identities[rule.attribute_id].zh_name);
