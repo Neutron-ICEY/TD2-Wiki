@@ -6,6 +6,9 @@
     "0": [
       ""
     ],
+    "4": [
+      "Project"
+    ],
     "6": [
       "File",
       "Image",
@@ -2624,6 +2627,61 @@
       "change_reason": "Theme release candidate: retain existing Common rules; opt-in Light/Auto with default Dark. Not deployed. 2026-10-27: 全站拉丁字母及数字 Sansation Regular；仅字体增量发布为 r1798，保留未发布主题规则；见 publishing/history/site-sansation-live-20261027-001.json。",
       "asset_relationships": [],
       "content_model": "css"
+    },
+    {
+      "id": "site-copyright",
+      "kind": "pages",
+      "source": "wiki/pages/site/著作权.wiki",
+      "title": "著作权",
+      "namespace": 0,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "站点版权链接指向的分项授权与署名说明。",
+      "asset_relationships": []
+    },
+    {
+      "id": "project-copyright",
+      "kind": "redirects",
+      "source": "wiki/redirects/project/版权.wiki",
+      "title": "Project:版权",
+      "namespace": 4,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "投稿提示链接到同一份站点著作权说明。",
+      "asset_relationships": []
+    },
+    {
+      "id": "project-copyright-alias",
+      "kind": "redirects",
+      "source": "wiki/redirects/project/著作权.wiki",
+      "title": "Project:著作权",
+      "namespace": 4,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "接通现有编写规范引用的著作权页面及图像指导锚点。",
+      "asset_relationships": []
+    },
+    {
+      "id": "project-writing-guide-alias",
+      "kind": "redirects",
+      "source": "wiki/redirects/project/规范.wiki",
+      "title": "Project:规范",
+      "namespace": 4,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "接通编写规范中的第三方引用与署名章节链接。",
+      "asset_relationships": []
+    },
+    {
+      "id": "site-footer",
+      "kind": "pages",
+      "source": "wiki/pages/system/Footer.wiki",
+      "title": "MediaWiki:Footer",
+      "namespace": 8,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "通过灰机站点自定义页脚汇总 Wiki 授权、工具致谢、协作和站内入口。",
+      "asset_relationships": []
     },
     {
       "id": "reader-image-1bb59cc9dd7f707f",

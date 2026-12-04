@@ -1,11 +1,11 @@
 ![TD2 Wiki — 《全境封锁2》中文社区 Wiki](docs/readme-assets/header-phoenix.png)
 
-本仓库维护《全境封锁2》中文社区灰机 Wiki 的开源站点内容、结构化资料、Lua Reader、浏览器端表单编辑器，以及离线预览与发布工具链。正式游戏资料依据游戏原生定义、本地化与独立验证维护。
+本仓库维护《全境封锁2》中文社区灰机 Wiki 的站点内容、结构化资料、Lua Reader、浏览器端表单编辑器，以及离线预览与发布工具链。正式游戏资料依据游戏原生定义、本地化与独立验证维护。
 
 <p>
   <a href="https://td2.huijiwiki.com/"><img src="docs/readme-assets/buttons/btn-wiki.png" width="104" height="32" alt="访问 Wiki"></a>
   <br>
-  <a href="RIGHTS.md"><img src="docs/readme-assets/buttons/btn-license.png" width="297" height="32" alt="License: MIT · CC BY-SA 3.0 · CC BY 4.0"></a>
+  <a href="RIGHTS.md"><img src="docs/readme-assets/buttons/btn-license.png" width="297" height="32" alt="MIT · CC BY-NC-SA 4.0 分项授权"></a>
   <a href="#-从源码运行"><img src="docs/readme-assets/buttons/btn-runtime.png" width="263" height="32" alt="Runtime: Python 3.12+ · Node.js"></a>
   <br>
   <a href="AGENTS.md"><img src="docs/readme-assets/buttons/btn-guide.png" width="157" height="32" alt="工程约定"></a>
@@ -121,9 +121,8 @@ git config --local td2sync.full ../../Workspace/WEB-TD2-Wiki
 
 | 许可 | 适用范围与说明 |
 | --- | --- |
-| **MIT** | 原创软件、测试与配套文档（`tools/`、`ui/`）<br>全文见 [LICENSES/MIT.txt](LICENSES/MIT.txt) · 分项索引见 [LICENSE](LICENSE) |
-| **CC BY-SA 3.0** | Wiki 贡献者原创的页面、模板与站内创作（Unported）<br>已在灰机发表且项目拥有完整权利的原创程序逻辑可在 MIT 与 CC BY-SA 3.0 间选择 |
-| **CC BY 4.0** | 项目有权授权的数据选取、编排与原创图表数据（`data/`）<br>署名与外部依据见 [RIGHTS.md](RIGHTS.md) · [THIRD_PARTY.md](THIRD_PARTY.md) |
-| **原权利人保留** | 引用的游戏名称、文本、图标、美术与商标归 Ubisoft 及相应权利人所有，不随上述开源许可再授权 |
+| **MIT** | 原创软件、计算核心、维护工具、测试代码及配套软件文档，允许商用。[MIT 全文](LICENSES/MIT.txt) |
+| **CC BY-NC-SA 4.0 International** | 项目有权授权的原创 Wiki 正文、机制研究、独立数据选取与编排及原创图表。[CC 许可全文](LICENSES/CC-BY-NC-SA-4.0.txt) · [分项索引](LICENSE) · [署名说明](RIGHTS.md) |
+| **原权利人保留** | 游戏名称、文本、美术、商标及第三方组件按各自的权利和许可使用。[第三方署名](THIRD_PARTY.md) |
 
 README 中的页头、按钮与章节图标（共 14 张 PNG）取自《全境封锁2》加载界面的凤凰图标及游戏 UI / 天赋图标，经着色与扁平按钮排版，用于非商业社区展示，原素材权利归 Ubisoft 及相应权利人所有；系统架构图（`architecture-*.png`）为项目原创绘制。详见[第三方署名](THIRD_PARTY.md)。
