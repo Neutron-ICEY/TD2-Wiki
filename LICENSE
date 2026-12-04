@@ -1,9 +1,8 @@
 TD2 Wiki
 
-本仓库按作品来源和用途授权。
+本项目按作品内容分项授权。
 
-• 项目原创软件、测试和配套软件说明采用 MIT。版权所有 © 2026 Neutron-ICEY 及 TD2 Wiki 贡献者。完整文本见 LICENSES/MIT.txt。
-• TD2 Wiki 的原创页面、模板内容和站内贡献采用 Creative Commons Attribution-ShareAlike 3.0 Unported（CC BY-SA 3.0）。完整文本见 LICENSES/CC-BY-SA-3.0.txt。
-• 本项目有权授权的独立数据选取、编排、映射和原创图表数据采用 Creative Commons Attribution 4.0 International（CC BY 4.0）。署名 TD2 Wiki 贡献者。完整文本见 LICENSES/CC-BY-4.0.txt。
+• 原创软件、计算核心、维护工具、测试代码和配套软件文档采用 MIT，允许商业使用。版权所有 © 2026 Neutron-ICEY 及 TD2 Wiki 贡献者。完整文本见 LICENSES/MIT.txt。
+• 项目有权授权的原创 Wiki 正文、模板文案、游戏机制研究、独立数据选取与编排、原创图表及其他资料采用 Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International（CC BY-NC-SA 4.0）。完整文本见 LICENSES/CC-BY-NC-SA-4.0.txt。
 
-已发布到灰机的原创程序可按 RIGHTS.md 选择许可。其他贡献者的站内改动、游戏原文和美术、第三方数据以及软件依赖各自适用其来源条款。具体文件范围与署名见 RIGHTS.md、THIRD_PARTY.md。
+游戏素材、原文、商标和第三方依赖按各自的权利与许可使用。署名、混合内容和既有贡献的适用范围见 RIGHTS.md，第三方来源见 THIRD_PARTY.md。

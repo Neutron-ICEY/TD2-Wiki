@@ -1,4 +1,5 @@
 * text=auto
+/LICENSES/CC-BY-NC-SA-4.0.txt text eol=lf
 *.py text eol=lf
 *.md text eol=lf
 *.json text eol=lf

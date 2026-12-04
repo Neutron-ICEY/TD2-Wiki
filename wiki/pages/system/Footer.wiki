@@ -1,0 +1,26 @@
+<div class="td2-site-footer plainlinks">
+<div>
+<div class="td2-site-footer-heading" role="heading" aria-level="2">Tom Clancy’s The Division 2</div>
+<p>由玩家共同维护的非官方游戏资料站。</p>
+<p>Wiki 原创内容采用 [https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans CC BY-NC-SA 4.0] 协议。</p>
+<p>游戏名称、文案、美术及商标的权利归 Ubisoft 及相应权利人。</p>
+<p><span class="td2-site-footer-tools">工具致谢</span>[https://dtzxporter.com/tools/hunter Hunter（DTZxPorter）] · [https://python-pillow.org/ Pillow] · [https://babeljs.io/ Babel]</p>
+</div>
+<div role="navigation" aria-label="协作与反馈">
+<div class="td2-site-footer-heading" role="heading" aria-level="2">协作与反馈</div>
+<ul>
+<li><span class="fa fa-github" aria-hidden="true"></span> [https://github.com/Neutron-ICEY/TD2-Wiki GitHub 仓库]</li>
+<li><span class="fa fa-github" aria-hidden="true"></span> [https://github.com/Neutron-ICEY/TD2-Wiki/blob/main/RIGHTS.md 授权说明]</li>
+<li><span class="fa fa-github" aria-hidden="true"></span> [https://github.com/Neutron-ICEY/TD2-Wiki/blob/main/THIRD_PARTY.md 第三方署名]</li>
+</ul>
+</div>
+<div role="navigation" aria-label="站内链接">
+<div class="td2-site-footer-heading" role="heading" aria-level="2">站内链接</div>
+<ul>
+<li>[[首页]]</li>
+<li>[[装备索引]]</li>
+<li>[[武器索引]]</li>
+<li>[[技能索引]]</li>
+</ul>
+</div>
+</div>
