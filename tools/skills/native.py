@@ -11,7 +11,7 @@ from .formulas import Dictionary, Unknown
 BOO = 'hunter/game system data/juice/base of operations/'
 SHD = 'hunter/game system data/juice/shdresearch/shdresearch.juice'
 TAGS = 'hunter/game system data/rejuice/itemmodtaghierarchy.rejuice'
-UID = re.compile(r'<\s*uid=([0-9A-F]{32})\s*>')
+UID = re.compile(r'<\s*uid=([0-9A-F]{32})\s*>',re.I)
 GUID = re.compile(r'guid = #([0-9A-F]{32})', re.I)
 EMPTY = {'children': [], 'properties': []}
 
@@ -25,7 +25,7 @@ def scalar(node, field, default=''):
 
 
 def identity(node):
-    return UID.search(node['header'])[1]
+    return UID.search(node['header'])[1].upper()
 
 
 def refs(node):

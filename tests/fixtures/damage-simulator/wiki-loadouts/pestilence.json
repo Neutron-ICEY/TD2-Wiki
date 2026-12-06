@@ -1,0 +1,173 @@
+{
+  "schema": 1,
+  "build": "26862566",
+  "id": "全火 · 鼠疫",
+  "kind": "loadout",
+  "weapons": {
+    "primary": {
+      "uid": "5D4179F15BD313790003152FD2D219F2",
+      "quality": "Exotic",
+      "rolls": [
+        {
+          "id": "5D31260057DBA943000093F801EF3A02",
+          "value": 15
+        },
+        {
+          "id": "5D31260057343AFB000096DB6D9D0179",
+          "value": 12
+        },
+        {
+          "id": "5D4179F15BF55AD400032C6E0119EB78",
+          "value": 6
+        }
+      ],
+      "mods": {},
+      "expertise": 30
+    }
+  },
+  "gear": {
+    "mask": {
+      "uid": "4CDCE5B25D5518E40003409A83B246B0",
+      "rolls": [
+        {
+          "rule": "ordinary_minor_critical_hit_chance",
+          "value": 6
+        },
+        {
+          "rule": "ordinary_minor_critical_hit_damage",
+          "value": 12
+        },
+        {
+          "rule": "core_weapon_damage",
+          "value": 15
+        }
+      ],
+      "mods": [
+        {
+          "id": "4F5DDEA253EB6DD100001F292673DC62",
+          "value": 12
+        }
+      ]
+    },
+    "chest": {
+      "uid": "4CDCE5B25A9FB69D0008686157EE729B",
+      "rolls": [
+        {
+          "rule": "core_weapon_damage",
+          "value": 15
+        },
+        {
+          "rule": "ordinary_minor_critical_hit_damage",
+          "value": 12
+        },
+        {
+          "rule": "ordinary_minor_critical_hit_chance",
+          "value": 6
+        }
+      ],
+      "mods": [
+        {
+          "id": "4F5DDEA253EB6DD100001F292673DC62",
+          "value": 12
+        }
+      ],
+      "talent": "0B88A6BC5DFCC663000F4D9A62BED3A6"
+    },
+    "backpack": {
+      "uid": "346395BC5DE8BF840006DF742346E99B",
+      "rolls": [
+        {
+          "rule": "core_weapon_damage",
+          "value": 15
+        },
+        {
+          "rule": "ordinary_minor_critical_hit_damage",
+          "value": 12
+        },
+        {
+          "rule": "ordinary_minor_critical_hit_chance",
+          "value": 6
+        }
+      ],
+      "mods": [
+        {
+          "id": "4F5DDEA253EB6DD100001F292673DC62",
+          "value": 12
+        }
+      ],
+      "talent": "3797E3755D699C6800056B7F3EC2A0C5"
+    },
+    "gloves": {
+      "uid": "5D4179F15D7B6B6500046C70E550206F",
+      "rolls": [
+        {
+          "rule": "core_weapon_damage",
+          "value": 15
+        },
+        {
+          "rule": "fixed_minor_contractor_s_gloves_damage_to_armor",
+          "value": 8
+        },
+        {
+          "rule": "ordinary_minor_critical_hit_damage",
+          "value": 12
+        }
+      ],
+      "mods": []
+    },
+    "holster": {
+      "uid": "4CDCE5B25AA10D1A0006265B2DDA0163",
+      "rolls": [
+        {
+          "rule": "core_weapon_damage",
+          "value": 15
+        },
+        {
+          "rule": "ordinary_minor_critical_hit_damage",
+          "value": 12
+        },
+        {
+          "rule": "ordinary_minor_critical_hit_chance",
+          "value": 6
+        }
+      ],
+      "mods": []
+    },
+    "kneepads": {
+      "uid": "5D4179F15D7B64B3000519A333E11BE3",
+      "rolls": [
+        {
+          "rule": "core_weapon_damage",
+          "value": 15
+        },
+        {
+          "rule": "fixed_minor_fox_s_prayer_dmg_to_target_out_of_cover",
+          "value": 8
+        },
+        {
+          "rule": "ordinary_minor_critical_hit_damage",
+          "value": 12
+        }
+      ],
+      "mods": []
+    }
+  },
+  "active": "primary",
+  "watch": {
+    "BFAAA1FC5DB9837E00036490D3286403": 50,
+    "BFAAA1FC5DB988C5000364954694D1AD": 50,
+    "BFAAA1FC5DB997AD000364B6F93351C6": 50,
+    "BFAAA1FC5DB99949000364B855BE14ED": 50,
+    "BFAAA1FC5DB9A33A000364CEDED6BDB4": 50,
+    "BFAAA1FC5DB9A45E000364CFCD70993E": 50,
+    "BFAAA1FC5DBAAC61000364994DBAF5B0": 50
+  },
+  "specialization": {
+    "uid": "346395BC5CC2B99600036014FF5641E9",
+    "talents": [
+      "5D4179F15BC1E5B60002E520255BFB86",
+      "346395BC5CDEB84600084EA0A9F8B3B9"
+    ]
+  },
+  "talents": []
+}

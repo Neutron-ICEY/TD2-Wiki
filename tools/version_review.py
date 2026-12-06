@@ -5,7 +5,7 @@ import shutil
 import subprocess
 
 
-HEADER = re.compile(r'^(ArmorItem|WeaponItem|CraftingBlueprintItem|GearSet|GearBrand|Talent|BOOSkillSet|BOOSkillMod|SkillTier|SkillVFXModItem|WeaponModifierItem|ShieldModifierItem) (.+?) <\s*uid=([0-9A-Fa-f]{32})\s*>')
+HEADER = re.compile(r'^(ArmorItem|WeaponItem|CraftingBlueprintItem|PrototypeLayout|GearSet|GearBrand|Talent|BOOSkillSet|BOOSkillMod|SkillTier|SkillVFXModItem|WeaponModifierItem|ShieldModifierItem) (.+?) <\s*uid=([0-9A-Fa-f]{32})\s*>')
 SUFFIXES = ('.mitem', '.mgearset', '.mgearbrand', '.mtalent', '.mbooskillset', '.mbooskillmod', '.mskilltier')
 
 

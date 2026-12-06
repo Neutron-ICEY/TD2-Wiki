@@ -49,3 +49,5 @@ tests/fixtures/equipment-native/rogue/** -text -whitespace
 /docs/equipment-maintenance.md td2-manual
 /docs/skills-maintenance.md td2-manual
 /docs/readme-assets/** td2-manual
+/simulator/data-build.mjs text eol=lf
+/simulator/wiki-ui/compatibility.mjs td2-manual

@@ -221,3 +221,5 @@ node ui/editor/production/build.cjs dist/editor-review --local-preview
 ```
 
 浏览器打开 `http://127.0.0.1:8767/index.html`，选择样本后点击“编辑”。本地预览运行实际模板和 Lua，Editor 修改与保存使用内存中的样本，不写源文件或 Wiki；返回阅读页或切换样本会保留本次保存，刷新浏览器恢复原始样本，可用“导出 WikiText”下载当前内容。Lua 依赖使用已有 `.cache/python/` 时，启动前设置 `$env:TD2_LUA_TEST_PATH="$PWD\.cache\python"`。服务只绑定本机；审核后 Ctrl+C 结束。页面独立 HTML 也在同一目录。站点基础 Infobox、资源加载与最终 MediaWiki 行为在获准发布时核对。
+
+原型装备的强化、词条范围与制作变体按物品 UID 查询。[原型装备数据与更新](equipment-prototypes.md)

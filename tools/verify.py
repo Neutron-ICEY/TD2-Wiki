@@ -121,6 +121,7 @@ def main(argv=None):
     ]
     if args.resources:
         steps += [
+            ('prototype-resources', python + ['-m','tools.equipment.prototypes','check']),
             ('weapon-resources', python + ['-m', 'unittest', 'discover', '-s', 'tests', '-p', 'resource_*.py', '-v']),
             ('resource-manifest', python + ['-m', 'tools.game_resources', 'status']),
             ('registered-resources', python + ['-c', integration]),

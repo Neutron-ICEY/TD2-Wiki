@@ -1,0 +1,155 @@
+{
+  "schema": 1,
+  "build": "26862566",
+  "id": "突袭者胸甲（200层）",
+  "kind": "loadout",
+  "weapons": {
+    "primary": {
+      "uid": "F58BDD56642A763000036F1B3F08C4AE",
+      "quality": "Exotic",
+      "rolls": [
+        {
+          "id": "5D31260057DBA943000093F79A124DE9",
+          "value": 15
+        },
+        {
+          "id": "5D4179F15B07D15900DC9EFAF5347F67",
+          "value": 21
+        },
+        {
+          "id": "5D31260057343AFB000096DB6D9D0179",
+          "value": 10
+        }
+      ],
+      "mods": {},
+      "expertise": 30
+    }
+  },
+  "gear": {
+    "mask": {
+      "uid": "4CDCE5B25D5518E40003409A83B246B0",
+      "rolls": [
+        {
+          "rule": "ordinary_minor_critical_hit_chance",
+          "value": 6
+        },
+        {
+          "rule": "ordinary_minor_critical_hit_damage",
+          "value": 12
+        },
+        {
+          "rule": "core_weapon_damage",
+          "value": 15
+        }
+      ],
+      "mods": [
+        {
+          "id": "4F5DDEA253EB6DD100001F292673DC62",
+          "value": 12
+        }
+      ]
+    },
+    "chest": {
+      "uid": "346395BC5DE12D72000E6D5134CD60CB",
+      "rolls": [
+        {
+          "rule": "core_weapon_damage",
+          "value": 15
+        },
+        {
+          "rule": "ordinary_minor_critical_hit_damage",
+          "value": 12
+        }
+      ],
+      "mods": [
+        {
+          "id": "4F5DDEA253EB6DD100001F292673DC62",
+          "value": 12
+        }
+      ]
+    },
+    "backpack": {
+      "uid": "346395BC5DE12CA2000E695CCB4BF920",
+      "rolls": [
+        {
+          "rule": "core_weapon_damage",
+          "value": 15
+        },
+        {
+          "rule": "ordinary_minor_critical_hit_damage",
+          "value": 12
+        }
+      ],
+      "mods": [
+        {
+          "id": "4F5DDEA253EB6DD100001F292673DC62",
+          "value": 12
+        }
+      ]
+    },
+    "gloves": {
+      "uid": "346395BC5DE12DB7000E725097CE40D3",
+      "rolls": [
+        {
+          "rule": "core_weapon_damage",
+          "value": 15
+        },
+        {
+          "rule": "ordinary_minor_critical_hit_damage",
+          "value": 12
+        }
+      ],
+      "mods": []
+    },
+    "holster": {
+      "uid": "346395BC5DE12DA6000E714F3EF68D63",
+      "rolls": [
+        {
+          "rule": "core_weapon_damage",
+          "value": 15
+        },
+        {
+          "rule": "ordinary_minor_critical_hit_damage",
+          "value": 12
+        }
+      ],
+      "mods": []
+    },
+    "kneepads": {
+      "uid": "5D4179F15D7B64B3000519A333E11BE3",
+      "rolls": [
+        {
+          "rule": "core_weapon_damage",
+          "value": 15
+        },
+        {
+          "rule": "fixed_minor_fox_s_prayer_dmg_to_target_out_of_cover",
+          "value": 8
+        },
+        {
+          "rule": "ordinary_minor_critical_hit_chance",
+          "value": 6
+        }
+      ],
+      "mods": []
+    }
+  },
+  "active": "primary",
+  "watch": {
+    "BFAAA1FC5DB9837E00036490D3286403": 50,
+    "BFAAA1FC5DB988C5000364954694D1AD": 50,
+    "BFAAA1FC5DB997AD000364B6F93351C6": 50,
+    "BFAAA1FC5DB99949000364B855BE14ED": 50,
+    "BFAAA1FC5DB9A33A000364CEDED6BDB4": 50,
+    "BFAAA1FC5DB9A45E000364CFCD70993E": 50,
+    "BFAAA1FC5DBAAC61000364994DBAF5B0": 50
+  },
+  "specialization": {
+    "uid": "346395BC5CC2B99600036014FF5641E9",
+    "talents": [
+      "5D4179F15BC83D2600030420E23740B2",
+      "346395BC5CDEB84600084EA0A9F8B3B9"
+    ]
+  },
+  "talents": []
+}

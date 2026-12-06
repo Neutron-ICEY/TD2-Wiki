@@ -1,0 +1,141 @@
+{
+  "build": "26862566",
+  "sourceStudies": [
+    "native-damage-26862566-20261203-001",
+    "native-damage-26862566-20261203-002",
+    "dps-feature-study-26862566-20261203"
+  ],
+  "npc": {
+    "96C6A7A35D134AAA0004A48F86DA8D2A": [
+      {
+        "level": 30,
+        "difficulty": 1,
+        "party": 1,
+        "health": 125402.7280888284,
+        "nativeArmor": 0.0
+      },
+      {
+        "level": 40,
+        "difficulty": 4,
+        "party": 1,
+        "health": 1285014.5335889098,
+        "nativeArmor": 0.0
+      },
+      {
+        "level": 40,
+        "difficulty": 4,
+        "party": 4,
+        "health": 2223075.143108814,
+        "nativeArmor": 0.0
+      }
+    ],
+    "96C6A7A35D135CDF0004E2E63D5B1016": [
+      {
+        "level": 30,
+        "difficulty": 1,
+        "party": 1,
+        "health": 250805.4561776568,
+        "nativeArmor": 313506.820222071
+      },
+      {
+        "level": 40,
+        "difficulty": 4,
+        "party": 1,
+        "health": 2570029.0671778196,
+        "nativeArmor": 3212536.3339722743
+      },
+      {
+        "level": 40,
+        "difficulty": 4,
+        "party": 4,
+        "health": 5011556.680996748,
+        "nativeArmor": 5461311.767752866
+      }
+    ],
+    "6B33C8FE5A1FC8650000C07B8DAED9CE": [
+      {
+        "level": 30,
+        "difficulty": 1,
+        "party": 1,
+        "health": 248192.89934247287,
+        "nativeArmor": 156753.4101110355
+      },
+      {
+        "level": 40,
+        "difficulty": 4,
+        "party": 1,
+        "health": 2543257.9310613843,
+        "nativeArmor": 1606268.1669861372
+      },
+      {
+        "level": 40,
+        "difficulty": 4,
+        "party": 4,
+        "health": 4399836.220736194,
+        "nativeArmor": 2570029.0671778196
+      }
+    ]
+  },
+  "ledger": {
+    "A": [
+      {
+        "t_us": 0,
+        "resolved": 100,
+        "health": 100,
+        "overkill": 0
+      },
+      {
+        "t_us": 1000000,
+        "resolved": 100,
+        "health": 100,
+        "overkill": 0
+      },
+      {
+        "t_us": 2000000,
+        "resolved": 100,
+        "health": 50,
+        "overkill": 50
+      }
+    ],
+    "B": [
+      {
+        "t_us": 500000,
+        "resolved": 30,
+        "health": 30,
+        "overkill": 0
+      },
+      {
+        "t_us": 1500000,
+        "resolved": 90,
+        "health": 90,
+        "overkill": 0
+      },
+      {
+        "t_us": 2500000,
+        "resolved": 160,
+        "health": 130,
+        "overkill": 30
+      }
+    ]
+  },
+  "joint": {
+    "probabilities": {
+      "miss": 0.2,
+      "body": 0.3,
+      "crit_body": 0.2,
+      "head": 0.2,
+      "crit_head": 0.1
+    },
+    "factors": {
+      "miss": 0,
+      "body": 1,
+      "crit_body": 2,
+      "head": 1.5,
+      "crit_head": 2.5
+    },
+    "base": 100,
+    "expected_per_trigger": 125.0,
+    "expected_per_hit": 156.25
+  },
+  "firstBLeadUs": 3500000
+}

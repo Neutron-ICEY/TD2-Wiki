@@ -55,7 +55,7 @@ Registry `id`、`related_entity`、`title`、`source` 分别表示登记身份�
 
 可选 `publishing/pending-moves.json` 使用 `status: LOCAL_ONLY_NOT_PUBLISHED` 和 `entries`，每项包含 `id`、`namespace`、`from_title`、`from_source`。目标来自相同 ID 的 Registry 项。build 生成 `address_moves`，每项状态为 `NOT_EXECUTED`，包含已有 baseline 和本次快照中实际存在的源/目标观察。条目带 `ADDRESS_MIGRATION_REQUIRES_REVIEW`，旧标题从删除候选中排除。地址迁移不是新建/上传授权。
 
-迁移项只接受上述四个输入字段，不允许覆盖移动策略。发布包每项 `move_options` 明确记录 `method: native_move`、`preserve_history: true`、`reason: ""`：正文 `noredirect: false`，保留旧标题重定向；File `noredirect: true`，不创建旧文件名重定向。源存在、已知源基准相符且目标不存在时，`execution_action` 分别为 `MOVE_PAGE_KEEP_REDIRECT` / `MOVE_FILE_NO_REDIRECT_KEEP_HISTORY`。源没有历史基准时仍须观察两端。未知观察为 `HOLD_ADDRESS_PREFLIGHT`，目标占用为 `HOLD_TARGET_OCCUPIED`。两端均确认不存在且源无历史基准时，才列首次创建或上传待批。
+主命名空间页面可另填 `suppress_page_redirect: true`，表示此次移动取消旧标题重定向。发布包每项 `move_options` 固定使用 `method: native_move`、`preserve_history: true`、`reason: ""`。正文默认 `noredirect: false`，显式取消时为 `true`，File 一律为 `true`。源存在、已知源基准相符且目标不存在时，对应的 `execution_action` 为 `MOVE_PAGE_KEEP_REDIRECT`、`MOVE_PAGE_NO_REDIRECT_KEEP_HISTORY` 或 `MOVE_FILE_NO_REDIRECT_KEEP_HISTORY`。源没有历史基准时仍须观察两端。未知观察为 `HOLD_ADDRESS_PREFLIGHT`，目标占用为 `HOLD_TARGET_OCCUPIED`。两端均确认不存在且源无历史基准时，才列首次创建或上传待批。
 
 迁移项的 `source_baseline` 保存原地址的最近确认修订、内容摘要及适用的文件版本。目标为空时，源观察与已知基准相异或原地址已消失，行动为 `HOLD_SOURCE_DRIFT`，冲突为 `MOVE_SOURCE_DRIFT`。prepare 用同一规则复核。
 

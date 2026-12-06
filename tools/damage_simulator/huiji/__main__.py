@@ -1,0 +1,147 @@
+"""Build the offline Huiji candidate from the same verified inputs as the Wiki preview."""
+import argparse
+import base64
+import gzip
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+from tempfile import TemporaryDirectory
+
+from tools.damage_simulator import wiki_ui
+from tools.publish import distribution
+from tools.publish.bundle import load_state, title_key
+from .art import prepare
+
+ROOT = wiki_ui.ROOT
+HERE = Path(__file__).parent
+LIMIT = 2 * 1024 * 1024
+GUIDE = '指南-配装伤害模拟器'
+
+
+def digest(b):
+    return hashlib.sha256(b).hexdigest()
+
+
+def js(value):
+    return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(',', ':')).encode()
+
+
+def build(out, stage_art=False):
+    out = out.resolve()
+    if not out.is_relative_to((ROOT / 'dist').resolve()) or out == ROOT / 'dist' or out.exists():
+        raise ValueError('Choose a fresh directory under dist')
+    allowed = wiki_ui.build()
+    registrations = json.loads(wiki_ui.REGISTRY.read_bytes())
+    entries = registrations['entries']
+    registry = {e['title']:e for e in entries}
+    _, held, _ = distribution.load(ROOT)
+    preview = wiki_ui.DEST
+    data = {}
+    pages = {}
+    manifest = json.loads((preview / 'data/assets-manifest.json').read_bytes())
+    art, additions = prepare(preview, manifest, entries)
+    art_dir = ROOT / 'assets/site/damage-simulator'
+    if stage_art:
+        art_dir.mkdir(exist_ok=True)
+        for name, body in additions.items():
+            wiki_ui.write_bytes_if_changed(body, art_dir / name)
+        return
+    files = {}
+    for name in sorted(set(art['files'].values()) | set(additions)):
+        row = registry['File:' + name]
+        body = additions.get(name)
+        if body is None:
+            body = (ROOT / row['source']).read_bytes()
+        if digest(body) != row['content_sha256'] or digest(body) in held:
+            raise ValueError('Image identity or distribution mismatch: ' + name)
+        files[name] = row
+    manifest['huijiArt'] = art
+    for name in ('projection.json','combat.json','prototypes.json','assets-manifest.json','talent-display.json','game-updates.json'):
+        if 'data/' + name not in allowed:
+            raise ValueError('Unverified build input: ' + name)
+        body = js(manifest) if name == 'assets-manifest.json' else (preview / 'data' / name).read_bytes()
+        packed = js(base64.b64encode(gzip.compress(body, mtime=0)).decode())
+        title = 'Gadget:TD2DamageSimulatorData-' + digest(packed)[:20] + '.js'
+        pages[title] = packed
+        data[name] = dict(title=title, sha256=digest(body))
+    with TemporaryDirectory(dir=ROOT / 'dist') as temporary:
+        tmp = Path(temporary)
+        def bundle(entry, name, config=None):
+            dest = tmp / (name + '.js')
+            cmd = ['node',str(HERE/'bundle.mjs'),str(ROOT/'simulator'/entry),str(dest)]
+            if config:
+                args = tmp/'release.json'
+                args.write_bytes(js(config))
+                cmd.append(str(args))
+            subprocess.run(cmd,cwd=ROOT,check=True)
+            body = dest.read_bytes()
+            title = f'Gadget:TD2DamageSimulator{name}-' + digest(body)[:20] + '.js'
+            pages[title] = body
+            return title
+        worker = bundle('worker.mjs','Worker')
+        runtime = bundle('wiki-ui/app.mjs','Runtime',dict(worker=worker, data=data))
+    css = (wiki_ui.UI_DIR/'sim.css').read_text('utf8')
+    start = css.index('.simulator-preview {')
+    css = css[:start] + css[css.index('.td2-simulator {',start):]
+    css += '\n.td2-simulator .td2-weapon-art-image svg.inventory-item-image {display:block;width:100%;height:auto}\n'
+    style = 'Gadget:TD2DamageSimulatorStyle-' + digest(css.encode())[:20] + '.css'
+    pages[style] = css.encode()
+    boot = (HERE/'entry.js').read_text('utf8').replace('__RUNTIME__', runtime).replace('__STYLE__', style)
+    pages['Gadget:TD2DamageSimulator.js'] = boot.encode()
+    existing = json.loads((ROOT/'publishing/reader-editor-production.json').read_bytes())
+    for dependency in existing['resource_naming']['reader']:
+        pages[dependency['title']] = (ROOT / dependency['source']).read_bytes()
+    reader = next(g for g in existing['resource_naming']['gadgets'] if g['name']=='TD2P16SandboxScripts')
+    definition = reader['definition']
+    definition['module'] = {**definition['module'],'scripts':['TD2DamageSimulator.js'],'dependencies':['mediawiki.util']}
+    pages['Gadget definition:TD2DamageSimulator'] = js(definition)
+    pages['MediaWiki:Gadget-TD2DamageSimulator'] = '配装伤害模拟器'.encode()
+    for title in ('配装伤害模拟器',GUIDE):
+        pages[title] = (ROOT/registry[title]['source']).read_bytes()
+    for row in entries:
+        if row['source'].startswith('assets/site/damage-simulator-guide/') or row['id'] == 'damage-simulator-background':
+            files[row['title'][5:]] = row
+    if any(len(body) >= LIMIT for body in pages.values()):
+        raise ValueError('Wiki page exceeds maxarticlesize')
+    baseline = load_state(ROOT/'publishing/baseline.json', registrations['target'], root=ROOT)
+    rows = []
+    payloads = {}
+    for title,body in pages.items():
+        ext = '.json' if title.startswith('Gadget definition:') else '' if title.startswith('Gadget:') else '.wiki'
+        path = 'pages/'+title.split(':')[-1]+ext
+        payloads[path] = body
+        namespace = {'Gadget':2300, 'Gadget definition':2302, 'MediaWiki':8}.get(title.partition(':')[0],0)
+        old = baseline.get(title_key(title,namespace),{})
+        rows.append(dict(title=title,path=path,sha256=digest(body),bytes=len(body),
+                         baseline_revision=old.get('revision_id'),baseline_matches=old.get('content_hash') == digest(body)))
+    for name,row in sorted(files.items()):
+        title = row['title']
+        old = baseline.get(title_key(title,6),{})
+        body = (ROOT/row['source']).read_bytes()
+        if len(body)>10485760 or digest(body) != row['content_sha256'] or digest(body) in held:
+            raise ValueError('Invalid File payload: '+name)
+        current = old.get('content_hash') == digest(body)
+        path = None if current else 'files/'+name
+        if path:
+            payloads[path] = body
+        rows.append(dict(title=title,id=row['id'],source=row['source'],path=path,sha256=digest(body),
+                         bytes=len(body),baseline_revision=old.get('revision_id'),baseline_matches=current))
+    payloads['manifest.json'] = js(dict(mode='MANUAL',entry='Gadget:TD2DamageSimulator.js',runtime=runtime,
+        worker=worker,style=style,data=data,targets=rows))
+    with TemporaryDirectory(dir=out.parent) as staging:
+        staged = Path(staging) / 'candidate'
+        (staged / 'pages').mkdir(parents=True)
+        (staged / 'files').mkdir()
+        for relative, body in payloads.items():
+            (staged / relative).write_bytes(body)
+        staged.rename(out)
+    print(f'{len(pages)} pages, {len(files)} File dependencies, {sum(bool(r["path"]) for r in rows)-len(pages)} File candidates -> {out}')
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--output',required=True,type=Path)
+    parser.add_argument('--stage-art',action='store_true',help='Generate native PNG atlas sources for registration')
+    args = parser.parse_args()
+    build(args.output,args.stage_art)

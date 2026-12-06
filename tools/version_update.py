@@ -160,6 +160,13 @@ def review(root, output, previous_ids=None, previous_review=None, resource_build
             (output/'skills').mkdir()
             write_json(output/'skills/review.json',skills)
         from tools.asset_import import native_icons
+        from tools.equipment.prototypes.catalog import review as review_prototypes
+        try:
+            prototypes = timing.call('prototypes',review_prototypes,root,output/'prototypes',None if discovery_raw else ids)
+        except (OSError,ValueError,KeyError,IndexError) as error:
+            prototypes = dict(status='unavailable',reason=str(error),fields=[])
+            (output/'prototypes').mkdir(exist_ok=True)
+            write_json(output/'prototypes/review.json',prototypes)
         icons = None
         if (root / native_icons.CATALOG).is_file():
             try:
@@ -188,7 +195,7 @@ def review(root, output, previous_ids=None, previous_review=None, resource_build
                       talent_observations=version_review.talent_references(migration['talent_references']) if migration else None,
                       identity_delta=version_review.changes(json.loads(previous_ids.read_bytes()),ids) if previous_ids else None,
                       indexed_definitions=native_index['parsed_definition_files'], changed_equipment_pages=rows,
-                      changed_catalog_fields=projection['catalogs'], skills=skills, native_icons=icons, unavailable=unavailable,
+                      changed_catalog_fields=projection['catalogs'], skills=skills, prototypes=prototypes, native_icons=icons, unavailable=unavailable,
                       unavailable_comparison=version_review.unknowns(old_unknowns,unavailable) if old_unknowns is not None else None,
                       chart_evidence=version_review.chart_evidence(root,resource_build))
     result['timings'] = timing.result()
@@ -218,6 +225,7 @@ def review(root, output, previous_ids=None, previous_review=None, resource_build
         lines += ['',f'按内容去重后，新增未知 {len(u["introduced"])} 项，延续 {len(u["carried"])} 项，已解决 {len(u["resolved"])} 项。']
     skill_summary = '技能候选缺少完整输入，保留现有资料。' if skills.get('status')=='unavailable' else f'技能资料字段变化 {len(skills["fields"])} 项，未闭合的属性与模式组合 {len(skills["unavailable"])} 项。'
     lines+=['',skill_summary+'详见 [技能比较](skills/review.json)。',
+            '',('原型资料输入不完整。' if prototypes.get('status')=='unavailable' else f'原型资料字段变化 {len(prototypes["fields"])} 项。')+'详见 [原型资料比较](prototypes/review.json)。',
             '',f'未确认装备投影字段 {len(unavailable)} 项。完整字段、目录变化、原生身份比较和后坐轨迹的版本见 [review.json](review.json)。']
     (output/'review.md').write_text('\n'.join(lines)+'\n',encoding='utf8',newline='\n')
     return result

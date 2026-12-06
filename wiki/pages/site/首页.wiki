@@ -18,6 +18,22 @@ __NOTITLE____NOTOC____NOEDITSECTION____NOCOMMENT____NOREC__
 <div class="td2-home-main">
 {{TD2分割线}}
 {{TD2首页导航}}
+<div class="td2-home-dual td2-control-palette">
+<div class="td2-home-dual-grid">
+<div class="td2-home-col-section">{{TD2分割线}}
+<h2 class="td2-home-guides-head">游戏机制</h2>
+<ul class="td2-home-guide-list">
+<li class="td2-home-guide-item td2-frame">{{TD2边框角节点}}<span class="td2-home-guide-icon" aria-hidden="true">[[File:TD2-UI-EnemySniper-Icon.png|22px|link=|alt=]]</span><span class="td2-home-guide-title">[[威胁度]]</span></li>
+</ul>
+</div>
+<div class="td2-home-col-section">{{TD2分割线}}
+<h2 class="td2-home-guides-head">实用工具</h2>
+<ul class="td2-home-guide-list">
+<li class="td2-home-guide-item td2-frame">{{TD2边框角节点}}<span class="td2-home-guide-icon" aria-hidden="true">[[File:TD2-UI-CoreAttributeWeapon-Icon.png|22px|link=|alt=]]</span><span class="td2-home-guide-title">[[配装伤害模拟器]]</span></li>
+</ul>
+</div>
+</div>
+</div>
 <div class="td2-home-recent">
 {{TD2分割线}}
 <h2>最近更改</h2>

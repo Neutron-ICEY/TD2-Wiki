@@ -17,13 +17,15 @@ test('approved core footnote remains independent of central text through edits',
 });
 test('Navbox cycle keeps forward speed and both holds then returns continuously',()=>{
   const source=fs.readFileSync(path.join(root,'ui/brand-sets/brand-sets.js'),'utf8');
-  const segment=source.slice(source.indexOf('var travel = distance / 22'),source.indexOf('\n        }',source.indexOf('var travel = distance / 22')));
-  let frames,options;vm.runInNewContext(segment,{distance:110,entry:{text:{animate:(f,o)=>{frames=f;options=o;return {};}}}});
-  assert.equal(options.duration,8300);assert.equal(frames[0].transform,frames.at(-1).transform);
-  assert.equal(frames[1].offset*options.duration,1500);
+  const start=source.indexOf('var travel = distance');
+  assert.ok(start>=0);
+  const segment=source.slice(start,source.indexOf('\n        }',start));
+  let frames,options;vm.runInNewContext(segment,{distance:70,entry:{text:{animate:(f,o)=>{frames=f;options=o;return {};}}}});
+  assert.equal(options.duration,9100);assert.equal(frames[0].transform,frames.at(-1).transform);
+  assert.equal(Math.round(frames[1].offset*options.duration),1800);
   assert.equal(Math.round((frames[2].offset-frames[1].offset)*options.duration),5000);
-  assert.equal(Math.round((frames[3].offset-frames[2].offset)*options.duration),1500);
-  assert.equal(Math.round((1-frames[3].offset)*options.duration),300);
+  assert.equal(Math.round((frames[3].offset-frames[2].offset)*options.duration),1800);
+  assert.equal(Math.round((1-frames[3].offset)*options.duration),500);
   assert.equal(frames[3].easing,'ease-in-out');assert.equal(options.easing,'linear');
 });
 test('formal build version changes for recipe-only changes and records lock',()=>{

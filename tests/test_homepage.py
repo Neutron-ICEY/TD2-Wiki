@@ -21,6 +21,15 @@ class HomepageIndexTests(unittest.TestCase):
             self.assertIn('href="weapons.html"', page)
             self.assertIn("—", nodes(page, "td2-home-reading")[0].text)
             self.assertNotIn("homepage-preview-avatar", page)
+            self.assertNotRegex(page, r"<h2\b[^>]*>游戏资料</h2>")
+            guides, = nodes(page, "td2-home-dual-grid")
+            columns = [child for child in guides.children if not isinstance(child, str)]
+            self.assertEqual([column.tag for column in columns], ["div", "div"])
+            for column, title in zip(columns, ("游戏机制", "实用工具")):
+                divider, heading, cards = [child for child in column.children if not isinstance(child, str)]
+                self.assertIn("td2-hud-divider", divider.attrs["class"].split())
+                self.assertEqual((heading.tag, heading.text), ("h2", title))
+                self.assertIn("td2-home-guide-list", cards.attrs["class"].split())
 
     def test_homepage_uses_the_game_calendar_and_its_registered_images(self):
         with TemporaryDirectory() as tmp:
@@ -164,12 +173,30 @@ class HomepageIndexTests(unittest.TestCase):
         navigation = wiki.template("TD2首页导航", {})
         labels = [n.text for n in nodes(navigation, "td2-navbox-name")]
         self.assertEqual(labels, ["[[装备索引|装备]]", "[[武器索引|武器]]", "天赋", "[[技能索引|技能]]", "获取与制作",
-                                  "专精", "玩法与活动", "世界资料", "实用工具", "感谢名单"])
-        self.assertEqual(len(nodes(navigation, "td2-navbox-card")), 3)
+                                  "专精", "活动", "地图", "敌人图鉴",
+                                  "[https://www.ubisoft.com/zh-cn/game/the-division/the-division-2/status 服务器状态]"])
+        self.assertEqual(len(nodes(navigation, "td2-navbox-card")), 4)
+        server, = nodes(navigation, "plainlinks")
+        self.assertEqual(server.text, labels[-1])
+        potato, = nodes(navigation, "td2-home-potato")
+        self.assertEqual(potato.children, ["🥔"])
+        self.assertEqual(potato.attrs["aria-hidden"], "true")
+        home_source = (ROOT / rows["td2-home"]["source"]).read_text("utf8")
+        self.assertEqual([n.text for n in nodes(home_source, "td2-home-guide-title")], ["[[威胁度]]", "[[配装伤害模拟器]]"])
+        _, tool = nodes(home_source, "td2-home-guide-item")
+        self.assertNotIn("td2-home-guide-muted", tool.attrs["class"].split())
+        icon, = tool.find_all("td2-home-guide-icon")
+        self.assertEqual(icon.children, ["[[File:TD2-UI-CoreAttributeWeapon-Icon.png|22px|link=|alt=]]"])
+        self.assertNotIn("分类:游戏机制", home_source)
         self.assertEqual(len(nodes(navigation, "td2-home-spare")), 3)
         self.assertFalse(nodes(navigation, "td2-navbox"))
         for tile in nodes(navigation, "td2-home-tile"):
             self.assertEqual(len(tile.find_all("td2-corner-node")), 4)
+        self.assertEqual(nodes(navigation, "td2-home-tile")[9].attrs["data-potato-label"], "土豆熟度")
+
+        external_only = wiki.template("TD2首页入口", {"名称": "外部", "图标": "test.png", "外链": "https://example.com"})
+        self.assertEqual(nodes(external_only, "plainlinks")[0].text, "[https://example.com 外部]")
+        self.assertFalse(nodes(external_only, "td2-home-potato"))
 
         pairs = (("equipment-index", "equipment-navbox", {"brands", "gear_sets", "named", "exotics"}),
                  ("weapon-index", "weapon-navigation", {"normal", "named", "exotics", "signature"}))

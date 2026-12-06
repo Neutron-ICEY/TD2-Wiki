@@ -1,0 +1,1814 @@
+{
+  "build": "26862566",
+  "generation": {
+    "code": 1,
+    "data": 24
+  },
+  "sourceId": "hunter-export-all-steam-26862566-20261126-001",
+  "research": {
+    "native-damage-26862566-20261203-001": "cc3025a219c28a006397c15142009d9255e359c82deccd9a52137a7868ae83a7",
+    "native-damage-26862566-20261203-002": "bccada9e972d7f90d26f16e134489ee65a942bccac8006b5942ac6bc0d481aa6",
+    "dps-feature-study-26862566-20261203": "30148f4dd1d4c5884cb2ebd25754d0097363ae7ae7043ac79527e2f6dd115f01"
+  },
+  "formulas": {
+    "WeaponBaseDamageUI": {
+      "uid": "5D4179F15D79F51B0003448BC1D2418B",
+      "sha256": "ff2265f30c0d2c8ecb9659eee74106a4668dfdb62cd144afe21b637fc3e6549a",
+      "branchSignature": "8afc1ec06e14e2d0ac848c5868b9133906dcf7ed9a53d6a94daaeab35c44fd8a"
+    },
+    "PhysicalDamageMaxFinal": {
+      "uid": "43A2C970514C36AF0000001733636F2B",
+      "sha256": "06272806a26360a2a7e386a36f60df4bd3119463c8501cbe2987715aa042704f",
+      "branchSignature": "aadddfc61e703b8021a22b5650e740f562551e03b6f194255ba5a4375fb0ccda"
+    },
+    "PhysicalDamageMinFinal": {
+      "uid": "43A2C970514C36AF00000016738079F2",
+      "sha256": "605077e8d1909a50bed90b271ff5883be5dde4f361a6e37b64382679b4f91af4",
+      "branchSignature": "0e687bb4d5803a3966824754e954e284ac5de103f833c83fa6abd2fd93af21a2"
+    },
+    "WeaponCriticalHitChanceFinal": {
+      "uid": "4F5DDEA252DE46B4000007941EFF485E",
+      "sha256": "1ef894a5371cf4b2e6b4d675706f92d19b63a0caced4b32ddea3d0b6f39cc30d",
+      "branchSignature": "94e2d34f12514e0eaf551d9b1f8f7a199670dc26d188d2a73e141894b56a234b"
+    },
+    "WeaponCriticalHitChanceCap": {
+      "uid": "699180B9570B64E400000F65F1A9A352",
+      "sha256": "463f80e6961e6dcd6faaebace07edb6acff3e6ea5d0c33bba9f29c86716acaf5",
+      "branchSignature": "305d98bdc322f661c41fdcc1379f3bc52eeb31e417ec24d4bb15a44059ca07ac"
+    },
+    "WeaponCriticalHitDamageModFinal": {
+      "uid": "4F5DDEA252DE46B400000795B4BFBA42",
+      "sha256": "91b4fa5db64ff714770542c09e566a27b92546058a7484f066ed2cfdb9c8c5c8",
+      "branchSignature": "8954f8537d07a6e2acec5ccedb265221b61d3c30f7f5ad5fa901677b9db3f257"
+    },
+    "DamageMultiplierHeadFinal": {
+      "uid": "43A2C970514C1EC800000396626568DF",
+      "sha256": "abd9ec815f671bf2ea38c8f7f4d1f050e8a4ef9183485799b5b4ae90f6d455da",
+      "branchSignature": "debcfa055304acac0ff07fa0f09ca64c3b29dfd08fbe21b50ea1e3e6c7b11ae6"
+    },
+    "WeaponDamageHeadCAPFinal": {
+      "uid": "F34855CA578F65BF0012F5965926A74E",
+      "sha256": "82936befae6875f429c2d6b47a8ecdf5d5a9f6ae11c27fa3e67e260023fcde16",
+      "branchSignature": "305d98bdc322f661c41fdcc1379f3bc52eeb31e417ec24d4bb15a44059ca07ac"
+    },
+    "NPCArmorDamageModifierFinal": {
+      "uid": "4F5DDEA25481792400003536ACBB8875",
+      "sha256": "609a9d7653dcc96e89a093da373031130d04361c41842fb6235cdd47f4778092",
+      "branchSignature": "305d98bdc322f661c41fdcc1379f3bc52eeb31e417ec24d4bb15a44059ca07ac"
+    },
+    "DamageToPlayerArmorModFinal": {
+      "uid": "5D4179F15BF55AD600032C6FCBC94C16",
+      "sha256": "bc76dacbab48df27cbf1cfb133b4ecb491f76bf8d69d9d11511266d5423b6090",
+      "branchSignature": "305d98bdc322f661c41fdcc1379f3bc52eeb31e417ec24d4bb15a44059ca07ac"
+    },
+    "DamageToHealthModFinal": {
+      "uid": "5D4179F15BF55B0300032C7512EA2643",
+      "sha256": "7db77d7bae278b9a25193cdb4cc44826df3bceac7a8893083428277fd3aa5e96",
+      "branchSignature": "305d98bdc322f661c41fdcc1379f3bc52eeb31e417ec24d4bb15a44059ca07ac"
+    },
+    "TargetOutOfCoverDamageModFinal": {
+      "uid": "4F5DDEA253E20F1900000E5DA5477D28",
+      "sha256": "b6b599a5759c3e7728429f02317ce00856055115fa79f507598d8e3fb4b1ec2e",
+      "branchSignature": "305d98bdc322f661c41fdcc1379f3bc52eeb31e417ec24d4bb15a44059ca07ac"
+    },
+    "RPMFinal": {
+      "uid": "43A2C970514C1EC8000003D8C0E2EF1A",
+      "sha256": "6633c3a9a075cd78698dfff8152fde2d0ce65e9ca717fce28d4452ae554fef6a",
+      "branchSignature": "305d98bdc322f661c41fdcc1379f3bc52eeb31e417ec24d4bb15a44059ca07ac"
+    },
+    "ClipSizeFinal": {
+      "uid": "43A2C970514C1EC8000003D699BEF7F3",
+      "sha256": "6d30b4c708f82ec0f5c0a7958346a475dcc3c796a32282fd33e9a5f2b1d81ef8",
+      "branchSignature": "d7e03779a029b15ec43f15d706825c7b5d3adae09aa639ab0acdcea3179f50f9"
+    },
+    "ReloadTimeMSCalc": {
+      "uid": "43A2C970514C1EC8000003DA9ED22651",
+      "sha256": "fa418f21890c6c4bb85af4045c0c0fa09689436288a34c90318c36cf20dc8392",
+      "branchSignature": "305d98bdc322f661c41fdcc1379f3bc52eeb31e417ec24d4bb15a44059ca07ac"
+    },
+    "ReloadTimeMSFinal": {
+      "uid": "43A2C970514C1EC8000003D732633641",
+      "sha256": "23ebb4abb0f0902efb76b270e600e35ee2b273366f496fc81e7640996d76da81",
+      "branchSignature": "305d98bdc322f661c41fdcc1379f3bc52eeb31e417ec24d4bb15a44059ca07ac"
+    },
+    "EmptyClipFirstRoundReloadTimeMSFinal": {
+      "uid": "10E5BD5554F9CF7500004F12547ED9C7",
+      "sha256": "0dad2162bcbb8c8ed1f7b886af2e1a4277393d61d695aaaf2379eca18888299c",
+      "branchSignature": "445518687972a1d2de67b211520f19dcff6ad975690d5c4ac92f2b1b13f11306"
+    },
+    "WeaponReloadTimeMSModBonus": {
+      "uid": "43A2C97052209A23000004DB8AF701B4",
+      "sha256": "807730927d43486fc85da6185940f263694e791bcbfd09e9cfa3eeeb452665e5",
+      "branchSignature": "523ef0927fbc756d11c489a6e0c7a5257c73ac36a0e918851ec5750d63db2fea"
+    },
+    "RangeOptimalFinal": {
+      "uid": "43A2C970514C1EC80000039EFABE8DA3",
+      "sha256": "79262036a886bc290f66201a1582bf236728b044a39a0eac4eb291e60ab52271",
+      "branchSignature": "305d98bdc322f661c41fdcc1379f3bc52eeb31e417ec24d4bb15a44059ca07ac"
+    },
+    "RangeLongFinal": {
+      "uid": "43A2C970514C1EC80000039FFD449BC7",
+      "sha256": "0d71ebc386545caaf84b3a7c2622163252eb8946b74aa565ff59e8874cf74d9c",
+      "branchSignature": "305d98bdc322f661c41fdcc1379f3bc52eeb31e417ec24d4bb15a44059ca07ac"
+    }
+  },
+  "npcSources": {
+    "96C6A7A35D134AAA0004A48F86DA8D2A": "hunter/game system data/juice/ai/npc/cle_assault.mnpc",
+    "96C6A7A35D135CDF0004E2E63D5B1016": "hunter/game system data/juice/ai/npc/cle_tank.mnpc",
+    "6B33C8FE5A1FC8650000C07B8DAED9CE": "hunter/game system data/juice/ai/npc/end_bigdog.mnpc"
+  },
+  "npcCommonInputs": {
+    "agent.coopbuff": 0,
+    "game.currentmodescalinglevel": 0,
+    "agent.israidnpc": 0,
+    "agent.isplayingreaper": 0,
+    "agent.isspecopnpc": 0,
+    "agent.iscompanion": 0,
+    "agent.isimmersion": 0,
+    "agent.isownedbyplayer": 0,
+    "agent.iscompound": 0,
+    "agent.istargetpoint": 0,
+    "game.isspecop": 0,
+    "agent.isplayer": 0,
+    "agent.isindarkzone": 0,
+    "agent.isplayinginvasion": 0,
+    "agent.isplayingpearl": 0,
+    "agent.isplayingraid": 0,
+    "agent.inraid": 0,
+    "agent.isinoccupiedzone": 0,
+    "agent.isinconflict": 0,
+    "game.ispvp": 0,
+    "agent.isinbattleground": 0,
+    "agent.isinorganizedpvp": 0,
+    "agent.innormalizedzone": 0,
+    "game.isdarkzoneblackouthardcore": 0,
+    "game.dungeonlevel": 0,
+    "game.challengeleveldarkzone": 0,
+    "game.isblackoutdarkzone": 0,
+    "agent.isinpvpzone": 0,
+    "agent.isnpc": 1,
+    "infinitedifficulty.currenthpscale": 1,
+    "infinitedifficulty.currentarmorscale": 1,
+    "infinitedifficulty.currentdamagescale": 1,
+    "soloplayerstorymissiondeathcountfinal": 0,
+    "playerspawnedagentbool": 0,
+    "npc_isarchetypesniper": 0,
+    "npc_isarchetyperusher": 0,
+    "npc_isarchetypeboss": 0,
+    "npc_isfactionthug": 0
+  },
+  "npcConditions": [
+    [
+      30,
+      1,
+      1
+    ],
+    [
+      40,
+      4,
+      1
+    ],
+    [
+      40,
+      4,
+      4
+    ]
+  ],
+  "talentSources": {
+    "hunter/game system data/juice/talent/ninja_backpack_talent_exotic.mtalent": [
+      "F58BDD56639C3A58000C8CA3D6E181FD"
+    ],
+    "hunter/game system data/juice/talent/specialization_ammo_crossbow.mtalent": [
+      "5D4179F15ABB487D000066DC1AE992E4"
+    ],
+    "hunter/game system data/juice/talent/specialization_ammo_crossbow_group.mtalent": [
+      "5D4179F15BC82FF00002FF58D68D2DC7"
+    ],
+    "hunter/game system data/juice/talent/specialization_ammo_demolitionist_group.mtalent": [
+      "5D4179F15BC7074A0002F9EE645E7B8E"
+    ],
+    "hunter/game system data/juice/talent/specialization_ammo_flamethrower.mtalent": [
+      "346395BC5D94AAA00003886D620512C6"
+    ],
+    "hunter/game system data/juice/talent/specialization_ammo_gl.mtalent": [
+      "5D4179F15AB8C079000525D85D2F4862"
+    ],
+    "hunter/game system data/juice/talent/specialization_ammo_minigun.mtalent": [
+      "346395BC5CD18C95000892890E97C744"
+    ],
+    "hunter/game system data/juice/talent/specialization_ammo_sharpshooter_group.mtalent": [
+      "5D4179F15BBC77310003BB2EEF30B603"
+    ],
+    "hunter/game system data/juice/talent/specialization_ammo_sharpshooter_solo.mtalent": [
+      "5D4179F15BBC93070002CFA21EBE6907"
+    ],
+    "hunter/game system data/juice/talent/specialization_ammo_technician.mtalent": [
+      "346395BC5D0B2DE800039D6FAACAEB67"
+    ],
+    "hunter/game system data/juice/talent/specialization_bonus_ar_dmg_tier1.mtalent": [
+      "5D4179F15BC8392D0002FF79A11185B5"
+    ],
+    "hunter/game system data/juice/talent/specialization_bonus_ar_dmg_tier2.mtalent": [
+      "5D4179F15BC83D110003041D161B9CAE"
+    ],
+    "hunter/game system data/juice/talent/specialization_bonus_ar_dmg_tier3.mtalent": [
+      "5D4179F15BC83D2600030420E23740B2"
+    ],
+    "hunter/game system data/juice/talent/specialization_bonus_demolitionist_signature_tier1.mtalent": [
+      "346395BC5C6BC7BD000357D231DAFEB3"
+    ],
+    "hunter/game system data/juice/talent/specialization_bonus_demolitionist_signature_tier2.mtalent": [
+      "346395BC5C6BC7D2000358B5FFB88AA7"
+    ],
+    "hunter/game system data/juice/talent/specialization_bonus_demolitionist_signature_tier3.mtalent": [
+      "346395BC5C6BC7E100035998C7C10EEC"
+    ],
+    "hunter/game system data/juice/talent/specialization_bonus_demolitionist_signature_tier4.mtalent": [
+      "346395BC5C6BC7F900035A7B1AD135F2"
+    ],
+    "hunter/game system data/juice/talent/specialization_bonus_flamethrower_signature_tier1.mtalent": [
+      "346395BC5D94BA78000561AFD8DCC4AA"
+    ],
+    "hunter/game system data/juice/talent/specialization_bonus_flamethrower_signature_tier2.mtalent": [
+      "346395BC5D94BA8F000562AEE37F4BE9"
+    ],
+    "hunter/game system data/juice/talent/specialization_bonus_flamethrower_signature_tier3.mtalent": [
+      "346395BC5D94BAA4000563AD3BB522A0"
+    ],
+    "hunter/game system data/juice/talent/specialization_bonus_flamethrower_signature_tier4.mtalent": [
+      "346395BC5D94BABB000564AC1649722D"
+    ],
+    "hunter/game system data/juice/talent/specialization_bonus_gunner_signature_tier1.mtalent": [
+      "346395BC5CE24FE700036A430D3AAC31"
+    ],
+    "hunter/game system data/juice/talent/specialization_bonus_gunner_signature_tier2.mtalent": [
+      "346395BC5CE2504800036B9EDBBA94A2"
+    ],
+    "hunter/game system data/juice/talent/specialization_bonus_gunner_signature_tier3.mtalent": [
+      "346395BC5CE2508B00036C4D70C8A7B1"
+    ],
+    "hunter/game system data/juice/talent/specialization_bonus_gunner_signature_tier4.mtalent": [
+      "346395BC5CE2509F00036CFC2F558144"
+    ],
+    "hunter/game system data/juice/talent/specialization_bonus_headshot_t1.mtalent": [
+      "5D4179F15BBC723C00038E1F07DE9C52"
+    ],
+    "hunter/game system data/juice/talent/specialization_bonus_headshot_t2.mtalent": [
+      "5D4179F15BBC724E00038E224AC1E36B"
+    ],
+    "hunter/game system data/juice/talent/specialization_bonus_headshot_t3.mtalent": [
+      "5D4179F15BBC726400038E25C2F70FC9"
+    ],
+    "hunter/game system data/juice/talent/specialization_bonus_headshot_t4.mtalent": [
+      "5D4179F15BBC72D600038E286D70A642"
+    ],
+    "hunter/game system data/juice/talent/specialization_bonus_headshot_t5.mtalent": [
+      "5D4179F15BBC72E100038E2B4B34793C"
+    ],
+    "hunter/game system data/juice/talent/specialization_bonus_lmg_dmg_tier1.mtalent": [
+      "5D4179F15BC1E4DF0002E51A2D979CAA"
+    ],
+    "hunter/game system data/juice/talent/specialization_bonus_lmg_dmg_tier2.mtalent": [
+      "5D4179F15BC1E57D0002E51DC528F62C"
+    ],
+    "hunter/game system data/juice/talent/specialization_bonus_lmg_dmg_tier3.mtalent": [
+      "5D4179F15BC1E5B60002E520255BFB86"
+    ],
+    "hunter/game system data/juice/talent/specialization_bonus_marksman_dmg_tier1.mtalent": [
+      "346395BC5CD3E82B00044641E42E0A9B"
+    ],
+    "hunter/game system data/juice/talent/specialization_bonus_marksman_dmg_tier2.mtalent": [
+      "346395BC5CD3E9FB0003699EDD0B8090"
+    ],
+    "hunter/game system data/juice/talent/specialization_bonus_marksman_dmg_tier3.mtalent": [
+      "346395BC5CD3EA4900036AF9AE5964C8"
+    ],
+    "hunter/game system data/juice/talent/specialization_bonus_outoginghealing_tier1.mtalent": [
+      "346395BC5C46DEBD0003535857E81D9A"
+    ],
+    "hunter/game system data/juice/talent/specialization_bonus_outoginghealing_tier2.mtalent": [
+      "346395BC5C46DEE4000355FCFA2C89C6"
+    ],
+    "hunter/game system data/juice/talent/specialization_bonus_outoginghealing_tier3.mtalent": [
+      "346395BC5C46DEF3000356E032E07661"
+    ],
+    "hunter/game system data/juice/talent/specialization_bonus_protectionfromelites_tier1.mtalent": [
+      "346395BC5C46DF94000359856EAECE14"
+    ],
+    "hunter/game system data/juice/talent/specialization_bonus_protectionfromelites_tier2.mtalent": [
+      "346395BC5C46E1E400035EC88062C8F8"
+    ],
+    "hunter/game system data/juice/talent/specialization_bonus_protectionfromelites_tier3.mtalent": [
+      "346395BC5C46E20A0003616B7ACB01E3"
+    ],
+    "hunter/game system data/juice/talent/specialization_bonus_rifle_dmg_tier1.mtalent": [
+      "5D4179F15BBCAC640002CFCFE23FA832"
+    ],
+    "hunter/game system data/juice/talent/specialization_bonus_rifle_dmg_tier2.mtalent": [
+      "5D4179F15BBCAC720002CFD2BB2EC1B8"
+    ],
+    "hunter/game system data/juice/talent/specialization_bonus_rifle_dmg_tier3.mtalent": [
+      "5D4179F15BBCAC7E0002CFD5312CBB4E"
+    ],
+    "hunter/game system data/juice/talent/specialization_bonus_sharpshooter_signature_tier1.mtalent": [
+      "346395BC5C6BC85A00035EEADF93F5C4"
+    ],
+    "hunter/game system data/juice/talent/specialization_bonus_sharpshooter_signature_tier2.mtalent": [
+      "346395BC5C6BC86B00035FCD14470A5B"
+    ],
+    "hunter/game system data/juice/talent/specialization_bonus_sharpshooter_signature_tier3.mtalent": [
+      "346395BC5C6BC87E000360B044D8FC22"
+    ],
+    "hunter/game system data/juice/talent/specialization_bonus_sharpshooter_signature_tier4.mtalent": [
+      "346395BC5C6BC88F000361931F7123BD"
+    ],
+    "hunter/game system data/juice/talent/specialization_bonus_shotgun_dmg_tier1.mtalent": [
+      "5D4179F15BC87F8C0003062D351C8196"
+    ],
+    "hunter/game system data/juice/talent/specialization_bonus_shotgun_dmg_tier2.mtalent": [
+      "5D4179F15BC8816C0003063027AFAC18"
+    ],
+    "hunter/game system data/juice/talent/specialization_bonus_shotgun_dmg_tier3.mtalent": [
+      "5D4179F15BC88186000306335014B1CA"
+    ],
+    "hunter/game system data/juice/talent/specialization_bonus_sidearm_damage_tier1.mtalent": [
+      "5D4179F15BC7083A0002F9F8A9F99FA2"
+    ],
+    "hunter/game system data/juice/talent/specialization_bonus_sidearm_damage_tier2.mtalent": [
+      "5D4179F15BC708720002F9FB8B789BEB"
+    ],
+    "hunter/game system data/juice/talent/specialization_bonus_sidearm_damage_tier3.mtalent": [
+      "5D4179F15BC708820002F9FE566461D6"
+    ],
+    "hunter/game system data/juice/talent/specialization_bonus_smg_dmg_tier1.mtalent": [
+      "5D4179F15BC70182000305AB8A052B76"
+    ],
+    "hunter/game system data/juice/talent/specialization_bonus_smg_dmg_tier2.mtalent": [
+      "5D4179F15BC70234000305AE7B033781"
+    ],
+    "hunter/game system data/juice/talent/specialization_bonus_smg_dmg_tier3.mtalent": [
+      "5D4179F15BC7024C000305B158A375DB"
+    ],
+    "hunter/game system data/juice/talent/specialization_bonus_stability_tier1.mtalent": [
+      "5D4179F15BBDDD4D0002D77160E399C6"
+    ],
+    "hunter/game system data/juice/talent/specialization_bonus_stability_tier2.mtalent": [
+      "5D4179F15BBDDE140002D7746464C951"
+    ],
+    "hunter/game system data/juice/talent/specialization_bonus_stability_tier3.mtalent": [
+      "5D4179F15BBDDE260002D77784EC7235"
+    ],
+    "hunter/game system data/juice/talent/specialization_bonus_survivalist_signature_tier1.mtalent": [
+      "346395BC5C6BC81300035B5E51D9F5FC"
+    ],
+    "hunter/game system data/juice/talent/specialization_bonus_survivalist_signature_tier2.mtalent": [
+      "346395BC5C6BC82100035C414C84A480"
+    ],
+    "hunter/game system data/juice/talent/specialization_bonus_survivalist_signature_tier3.mtalent": [
+      "346395BC5C6BC83200035D241B1098AA"
+    ],
+    "hunter/game system data/juice/talent/specialization_bonus_survivalist_signature_tier4.mtalent": [
+      "346395BC5C6BC84200035E078C27EF66"
+    ],
+    "hunter/game system data/juice/talent/specialization_bonus_technician_signature_tier1.mtalent": [
+      "346395BC5D19CCE700055160655C7BFF"
+    ],
+    "hunter/game system data/juice/talent/specialization_bonus_technician_signature_tier2.mtalent": [
+      "346395BC5D19CD1D0005525FECE94B12"
+    ],
+    "hunter/game system data/juice/talent/specialization_bonus_technician_signature_tier3.mtalent": [
+      "346395BC5D19CD340005535ECB1C85AA"
+    ],
+    "hunter/game system data/juice/talent/specialization_bonus_technician_signature_tier4.mtalent": [
+      "346395BC5D19CD4B0005545DF16D23F3"
+    ],
+    "hunter/game system data/juice/talent/specialization_burnresist.mtalent": [
+      "5D4179F15BC704660002F9E4D23910A8"
+    ],
+    "hunter/game system data/juice/talent/specialization_demolitionist_sustain.mtalent": [
+      "5D4179F15BC6F54E0003059806D774E9"
+    ],
+    "hunter/game system data/juice/talent/specialization_explosives_tier1.mtalent": [
+      "5D4179F15BC1DF0D0002E50E927F6996"
+    ],
+    "hunter/game system data/juice/talent/specialization_explosives_tier2.mtalent": [
+      "5D4179F15BC1E0060002E511BC802778"
+    ],
+    "hunter/game system data/juice/talent/specialization_explosives_tier3.mtalent": [
+      "5D4179F15BC1E1FF0002E5151E4BDA41"
+    ],
+    "hunter/game system data/juice/talent/specialization_medkit_demolitionist.mtalent": [
+      "5D4179F15AB8DC8C000525EEAB7B7FA5"
+    ],
+    "hunter/game system data/juice/talent/specialization_medkit_gunner.mtalent": [
+      "346395BC5CD55F190004E9D17F7CAB60"
+    ],
+    "hunter/game system data/juice/talent/specialization_medkit_sharpshooter.mtalent": [
+      "346395BC5BD1B52C000EEA4E0A07F52D"
+    ],
+    "hunter/game system data/juice/talent/specialization_medkit_survivalist.mtalent": [
+      "5D4179F15BC82EA50002FF53CFE13F0C"
+    ],
+    "hunter/game system data/juice/talent/specialization_pulse_resist.mtalent": [
+      "346395BC5D8A24370003878739B97D8F"
+    ],
+    "hunter/game system data/juice/talent/specialization_sharpshooter_cover.mtalent": [
+      "5D4179F15BBDEBE60002F402706B7FF6"
+    ],
+    "hunter/game system data/juice/talent/specialization_sharpshooter_sustain.mtalent": [
+      "5D4179F15BBDEC660002F4053EC8D64C"
+    ],
+    "hunter/game system data/juice/talent/specialization_stagger_resist.mtalent": [
+      "5D4179F15BC70057000305A2D006838B"
+    ],
+    "hunter/game system data/juice/talent/specialization_survivalist_haste.mtalent": [
+      "5D4179F15BC833610002FF6EB4B12EEE"
+    ],
+    "hunter/game system data/juice/talent/specialization_survivalist_sustain.mtalent": [
+      "5D4179F15BC882310003064220FEF481"
+    ],
+    "hunter/game system data/juice/talent/specialization_tac_link_1.mtalent": [
+      "5D4179F15BBDEB440002F3FC8A23FB8C"
+    ],
+    "hunter/game system data/juice/talent/specialization_tac_link_2.mtalent": [
+      "5D4179F15BC5B3330002E62C66BABB65"
+    ],
+    "hunter/game system data/juice/talent/specialization_tac_link_3.mtalent": [
+      "5D4179F15BC853CD0002FF6F3C6EF436"
+    ],
+    "hunter/game system data/juice/talent/specialization_tac_link_4.mtalent": [
+      "346395BC5CDD445300036967374A9C84"
+    ],
+    "hunter/game system data/juice/talent/specialization_technician_skillpower_tier1.mtalent": [
+      "346395BC5D0B2CB9000395695AA13C6A"
+    ],
+    "hunter/game system data/juice/talent/talent_assault_rifle_full_reload_increases_handling.mtalent": [
+      "3797E3755BB3F1E70004C9D68098822C"
+    ],
+    "hunter/game system data/juice/talent/talent_assault_rifle_full_reload_increases_handling_perfect.mtalent": [
+      "BFAAA1FC5D8A0E2A00034519C4D63A41"
+    ],
+    "hunter/game system data/juice/talent/talent_assault_rifle_weapon_stability_increase_optimal_range_reduced.mtalent": [
+      "3797E3755BAA3C9C0002AE8C37337040"
+    ],
+    "hunter/game system data/juice/talent/talent_assault_rifle_weapon_stability_increase_optimal_range_reduced_perfect.mtalent": [
+      "0B88A6BC5E2083D100069BDB17B48C3A"
+    ],
+    "hunter/game system data/juice/talent/talent_augment_amalgam.mtalent": [
+      "C541AEEB69240AF50003C83F1FBE7F1A"
+    ],
+    "hunter/game system data/juice/talent/talent_augment_anomaly.mtalent": [
+      "C541AEEB69240A800003C493A0907911"
+    ],
+    "hunter/game system data/juice/talent/talent_augment_atomize.mtalent": [
+      "C541AEEB69315CD10010BEFC98058590"
+    ],
+    "hunter/game system data/juice/talent/talent_augment_echo.mtalent": [
+      "C541AEEB69315D340010C1CB1056BDD8"
+    ],
+    "hunter/game system data/juice/talent/talent_augment_entropy.mtalent": [
+      "C541AEEB69240A990003C57EE3AC2922"
+    ],
+    "hunter/game system data/juice/talent/talent_augment_paradox.mtalent": [
+      "C541AEEB691EC6F70003C4739B76B4AD"
+    ],
+    "hunter/game system data/juice/talent/talent_augment_quantum.mtalent": [
+      "C541AEEB69315D830010C49A146612F7"
+    ],
+    "hunter/game system data/juice/talent/talent_augment_synesthesia.mtalent": [
+      "C541AEEB69240ACE0003C7543CC5D162"
+    ],
+    "hunter/game system data/juice/talent/talent_augment_trapper.mtalent": [
+      "C541AEEB69240AB50003C6697CE2BB20"
+    ],
+    "hunter/game system data/juice/talent/talent_back_hoarder_grenade_enhancements.mtalent": [
+      "C487423D649D33D2000384BCACF0FCA0"
+    ],
+    "hunter/game system data/juice/talent/talent_back_kills_increases_healing_done.mtalent": [
+      "3797E3755BB3DDB100041CAA1DFEC1E1"
+    ],
+    "hunter/game system data/juice/talent/talent_back_kills_increases_healing_done_perfect.mtalent": [
+      "B005013569F99ECB000D6BF727221DA3"
+    ],
+    "hunter/game system data/juice/talent/talent_back_skill_damage_increases_weapon_damage.mtalent": [
+      "3797E3755D699C4C000568309C352A09"
+    ],
+    "hunter/game system data/juice/talent/talent_back_skill_damage_increases_weapon_damage_perfect.mtalent": [
+      "5D4179F15D7A121100066AB52BE20482"
+    ],
+    "hunter/game system data/juice/talent/talent_back_skill_kills_increase_skill_duration_and_damage.mtalent": [
+      "3797E3755C1A655F000325EAF99D18CA"
+    ],
+    "hunter/game system data/juice/talent/talent_back_skill_kills_increase_skill_duration_and_damage_perfect.mtalent": [
+      "5D4179F15D7A03290004E1A031D63B9D"
+    ],
+    "hunter/game system data/juice/talent/talent_back_skill_kills_reset_skill_cooldowns.mtalent": [
+      "3797E3755B7AE4AC000C952018507FEA"
+    ],
+    "hunter/game system data/juice/talent/talent_back_skill_kills_reset_skill_cooldowns_perfect.mtalent": [
+      "346395BC5F6DD10000175C3D0A6972CC"
+    ],
+    "hunter/game system data/juice/talent/talent_back_when_no_armor_has_chance_to_not_consume_armor_kit.mtalent": [
+      "3797E3755B7AE340000C9519969971CD"
+    ],
+    "hunter/game system data/juice/talent/talent_back_when_no_armor_has_chance_to_not_consume_armor_kit_perfect.mtalent": [
+      "BFAAA1FC5F171762000C1DBEFED983B3"
+    ],
+    "hunter/game system data/juice/talent/talent_backpack_status_effects_spread_perfect.mtalent": [
+      "6CFEC5E663750EC80003657072D81FE7"
+    ],
+    "hunter/game system data/juice/talent/talent_basic_increase_accuracy_perfect.mtalent": [
+      "0B88A6BC5E259F3000064DDC95A93AF1"
+    ],
+    "hunter/game system data/juice/talent/talent_basic_increase_handling_perfect.mtalent": [
+      "0B88A6BC5E25A21300064DE0FB00D10D"
+    ],
+    "hunter/game system data/juice/talent/talent_basic_increase_magazine_capacity_perfect.mtalent": [
+      "BFAAA1FC5D8CB46B000345D0632C30B9"
+    ],
+    "hunter/game system data/juice/talent/talent_basic_increase_optimal_range_perfect.mtalent": [
+      "0B88A6BC5E259CD600064DD608FEB35D"
+    ],
+    "hunter/game system data/juice/talent/talent_basic_increase_rate_of_fire_perfect.mtalent": [
+      "BFAAA1FC5D88BB2B000344F0B78F2BDD"
+    ],
+    "hunter/game system data/juice/talent/talent_basic_increase_reload_speed_perfect.mtalent": [
+      "BFAAA1FC5D8CB170000345CB92028F94"
+    ],
+    "hunter/game system data/juice/talent/talent_chest_bonus_health_increases_life_on_kill.mtalent": [
+      "3797E3755B734352000279D897477EE9"
+    ],
+    "hunter/game system data/juice/talent/talent_chest_bonus_health_increases_life_on_kill_perfect.mtalent": [
+      "BFAAA1FC5F1718CD000C1DC304411670"
+    ],
+    "hunter/game system data/juice/talent/talent_chest_grenade_kills_refund_grenade_and_increased_radius.mtalent": [
+      "3797E3755B84021500021000B1BCFB3B"
+    ],
+    "hunter/game system data/juice/talent/talent_chest_grenade_kills_refund_grenade_and_increased_radius_perfect.mtalent": [
+      "C487423D64ABA3D300036F05E7A083FB"
+    ],
+    "hunter/game system data/juice/talent/talent_chest_headshots_blind_target_perfect.mtalent": [
+      "6CFEC5E663750EFE00036571FD5E3CE8"
+    ],
+    "hunter/game system data/juice/talent/talent_chest_increased_weapon_damage_while_not_getting_hit.mtalent": [
+      "3797E3755D699C6800056B7F3EC2A0C5"
+    ],
+    "hunter/game system data/juice/talent/talent_chest_increased_weapon_damage_while_not_getting_hit_perfect.mtalent": [
+      "5D4179F15D6FB8E00003438FE18CA9E5"
+    ],
+    "hunter/game system data/juice/talent/talent_chest_kills_increase_weapon_damage_based_on_armor.mtalent": [
+      "3797E3755B7179D70001C29CD3C7457A"
+    ],
+    "hunter/game system data/juice/talent/talent_chest_kills_increase_weapon_damage_based_on_armor_perfect.mtalent": [
+      "C487423D64ABA40C00036F06F8265BB9"
+    ],
+    "hunter/game system data/juice/talent/talent_chest_when_armor_breaks_get_free_repair_and_armor_kit.mtalent": [
+      "3797E3755B84020000020FFA5E331A15"
+    ],
+    "hunter/game system data/juice/talent/talent_chest_when_armor_breaks_get_free_repair_and_armor_kit_perfect.mtalent": [
+      "5D4179F15D7A0C54000A71261FD7AFF8"
+    ],
+    "hunter/game system data/juice/talent/talent_damage_from_skills_repairs_armor.mtalent": [
+      "9E75F5EF673DFCB40005BFEAC661959A"
+    ],
+    "hunter/game system data/juice/talent/talent_event_weapon_oh_carol.mtalent": [
+      "6CFEC5E66361268500036AB7D52A32BF"
+    ],
+    "hunter/game system data/juice/talent/talent_exotic_abridged.mtalent": [
+      "B005013567F8E1220003701D06C0FED4"
+    ],
+    "hunter/game system data/juice/talent/talent_exotic_ardent.mtalent": [
+      "C487423D649D45380003D97B6C70D494"
+    ],
+    "hunter/game system data/juice/talent/talent_exotic_assault_rifle_caduceus.mtalent": [
+      "19373B006A01A2C90003CE7D2508985A"
+    ],
+    "hunter/game system data/juice/talent/talent_exotic_assault_rifle_magpulpdr.mtalent": [
+      "346395BC5F460D4F0003AC4AEF5AD9C2"
+    ],
+    "hunter/game system data/juice/talent/talent_exotic_assault_rifle_mk1_a.mtalent": [
+      "3797E3755C42421D000321CD898B1835"
+    ],
+    "hunter/game system data/juice/talent/talent_exotic_assault_rifle_mk1_b.mtalent": [
+      "3797E3755C42422C000321D0FDAF9B80"
+    ],
+    "hunter/game system data/juice/talent/talent_exotic_assault_rifle_pandoran_harmony.mtalent": [
+      "C541AEEB698B3FE10003C8E1779E48CD"
+    ],
+    "hunter/game system data/juice/talent/talent_exotic_assault_rifle_vector_mk2.mtalent": [
+      "3797E3755D9F6A9B00082F6CDF99F051"
+    ],
+    "hunter/game system data/juice/talent/talent_exotic_backpack_adaptation.mtalent": [
+      "C487423D696F74060003DB4A02B760F1"
+    ],
+    "hunter/game system data/juice/talent/talent_exotic_backpack_quick_fix_combat_medic.mtalent": [
+      "9E75F5EF674D67FB00036CE8A287DE16"
+    ],
+    "hunter/game system data/juice/talent/talent_exotic_backpack_redmoon.mtalent": [
+      "04B83DF56A9028560003DA7D55B857E6"
+    ],
+    "hunter/game system data/juice/talent/talent_exotic_bob_and_weave.mtalent": [
+      "C487423D67ED02ED0003D122B1E51493"
+    ],
+    "hunter/game system data/juice/talent/talent_exotic_chest_bond.mtalent": [
+      "B0050135690056DA00038878357409E6"
+    ],
+    "hunter/game system data/juice/talent/talent_exotic_chest_firm_intent.mtalent": [
+      "19373B006A5F73B200037C841656C534"
+    ],
+    "hunter/game system data/juice/talent/talent_exotic_chest_provocator_challenger.mtalent": [
+      "C487423D668FD52C000C7DA558572B9E"
+    ],
+    "hunter/game system data/juice/talent/talent_exotic_escape_plan.mtalent": [
+      "C487423D660A9B8F000533725F1E1594"
+    ],
+    "hunter/game system data/juice/talent/talent_exotic_g36_enhanced_assault_rifle.mtalent": [
+      "04B83DF56ACDF1CE001C96DC9CB8EDA3"
+    ],
+    "hunter/game system data/juice/talent/talent_exotic_gear_loaded_for_bear.mtalent": [
+      "19373B006A7ACFB10003947EBEE22443"
+    ],
+    "hunter/game system data/juice/talent/talent_exotic_gloves_decrease_recoil_while_not_aiming.mtalent": [
+      "6CFEC5E6653FB4DA000A61749FA20DFC"
+    ],
+    "hunter/game system data/juice/talent/talent_exotic_gloves_exodus_gloves_smoke_screen.mtalent": [
+      "9E75F5EF6751740C0003B91B22ABDB0D"
+    ],
+    "hunter/game system data/juice/talent/talent_exotic_gloves_mk1_a.mtalent": [
+      "3797E3755CF58568000446686CD74524"
+    ],
+    "hunter/game system data/juice/talent/talent_exotic_gloves_over_the_top.mtalent": [
+      "6CFEC5E662BB0F9B0003ADF34EA615DA"
+    ],
+    "hunter/game system data/juice/talent/talent_exotic_holster_ac.mtalent": [
+      "346395BC5F6353AA000BCAE9A26CC4CD"
+    ],
+    "hunter/game system data/juice/talent/talent_exotic_holster_equalizer_counterpoise.mtalent": [
+      "C487423D667C0ED8000747C2A2BD2390"
+    ],
+    "hunter/game system data/juice/talent/talent_exotic_holster_mk1_a.mtalent": [
+      "3797E3755CBF595900041283DAED5671"
+    ],
+    "hunter/game system data/juice/talent/talent_exotic_holster_shocker_punch_defibrillator.mtalent": [
+      "6CFEC5E6641B0A730005505300EC33DE"
+    ],
+    "hunter/game system data/juice/talent/talent_exotic_kneepads_impervious.mtalent": [
+      "B00501356A0A87410003784819D70A9E"
+    ],
+    "hunter/game system data/juice/talent/talent_exotic_kneepads_mk1_a.mtalent": [
+      "32D246155C900E15000327F5F9F7E77E"
+    ],
+    "hunter/game system data/juice/talent/talent_exotic_lmg_mk1_a.mtalent": [
+      "3797E3755C42424B000321D629C3EF3C"
+    ],
+    "hunter/game system data/juice/talent/talent_exotic_lmg_rpk74_pakhan.mtalent": [
+      "A2264A1667F4E3900003C125506699CD"
+    ],
+    "hunter/game system data/juice/talent/talent_exotic_lmg_startling.mtalent": [
+      "19373B006A8D8A4C000713413BC7BD98"
+    ],
+    "hunter/game system data/juice/talent/talent_exotic_marksman_mk1.mtalent": [
+      "32D246155BE9D11900033223F3D344FF"
+    ],
+    "hunter/game system data/juice/talent/talent_exotic_mask_aiming_pulses_and_increases_damage.mtalent": [
+      "205305C86ACE17830003E47CBC3E21A2"
+    ],
+    "hunter/game system data/juice/talent/talent_exotic_mask_invested.mtalent": [
+      "19373B006995D6580003DAF13F9F6702"
+    ],
+    "hunter/game system data/juice/talent/talent_exotic_mask_weakest_link.mtalent": [
+      "A2264A166852B2020003C1328E549C87"
+    ],
+    "hunter/game system data/juice/talent/talent_exotic_mmr_high_priority_target.mtalent": [
+      "A2264A16685D5DD0000AF692ED0CDCB5"
+    ],
+    "hunter/game system data/juice/talent/talent_exotic_ostracize.mtalent": [
+      "A2264A1668EE337D0003BFCE09D46322"
+    ],
+    "hunter/game system data/juice/talent/talent_exotic_pistol_faster_than_reloading.mtalent": [
+      "A2264A16698B3CCE0036027ABCADB172"
+    ],
+    "hunter/game system data/juice/talent/talent_exotic_pistol_mk1_a.mtalent": [
+      "32D246155C421AAF00051B2F8109EF43"
+    ],
+    "hunter/game system data/juice/talent/talent_exotic_pistol_overhere.mtalent": [
+      "C487423D653135560008615A02E4F93F"
+    ],
+    "hunter/game system data/juice/talent/talent_exotic_pistol_restrained.mtalent": [
+      "A2264A166863CB97000D8318DF841A6F"
+    ],
+    "hunter/game system data/juice/talent/talent_exotic_rifle_mk1.mtalent": [
+      "3797E3755C4F35C30023A59634C05FA8"
+    ],
+    "hunter/game system data/juice/talent/talent_exotic_rifle_mk3_a.mtalent": [
+      "3797E3755CE55F660005718344612BE1"
+    ],
+    "hunter/game system data/juice/talent/talent_exotic_rifle_transfusion.mtalent": [
+      "B0050135690055B30003886C8B23DA97"
+    ],
+    "hunter/game system data/juice/talent/talent_exotic_shotgun_autentico.mtalent": [
+      "B00501356909F39F0003728F82D71651"
+    ],
+    "hunter/game system data/juice/talent/talent_exotic_shotgun_cryesix12.mtalent": [
+      "346395BC5F4F45010003AD3641C7C0A6"
+    ],
+    "hunter/game system data/juice/talent/talent_exotic_shotgun_mk2.mtalent": [
+      "32D246155BE9F7C10003323D23B202F9"
+    ],
+    "hunter/game system data/juice/talent/talent_exotic_smg_gangland_hit.mtalent": [
+      "B00501356A0A8A9E000378577F34C716"
+    ],
+    "hunter/game system data/juice/talent/talent_exotic_smg_mk1.mtalent": [
+      "32D246155BE9D85E00033230A89C866E"
+    ],
+    "hunter/game system data/juice/talent/talent_exotic_smg_mpx.mtalent": [
+      "346395BC5EEB2ECA0005DB204DD1596D"
+    ],
+    "hunter/game system data/juice/talent/talent_exotic_smg_tool_breaker.mtalent": [
+      "40EFA9D56AD88E96000385EE26D3D998"
+    ],
+    "hunter/game system data/juice/talent/talent_exotic_weapon_big_alejandro.mtalent": [
+      "C541AEEB6971D42F0003C6639B620F04"
+    ],
+    "hunter/game system data/juice/talent/talent_exotic_weapon_busy_little_bee.mtalent": [
+      "6CFEC5E662C2DD54000713FCC849985E"
+    ],
+    "hunter/game system data/juice/talent/talent_exotic_weapon_capitulate.mtalent": [
+      "C487423D65F815400003B68322795820"
+    ],
+    "hunter/game system data/juice/talent/talent_exotic_weapon_confirm_execute.mtalent": [
+      "04B83DF56A3D15EB0009EC7E260E8DC9"
+    ],
+    "hunter/game system data/juice/talent/talent_exotic_weapon_doctor_home.mtalent": [
+      "6CFEC5E662C53DB0000862EB0D1B1120"
+    ],
+    "hunter/game system data/juice/talent/talent_exotic_weapon_dragons_breath.mtalent": [
+      "C541AEEB6A5E14D80005BED8E6109DF5"
+    ],
+    "hunter/game system data/juice/talent/talent_exotic_weapon_ouroboros.mtalent": [
+      "C487423D64AD5EE100036F37A52F7FD7"
+    ],
+    "hunter/game system data/juice/talent/talent_exotic_weapon_prima_donna.mtalent": [
+      "EACD811D6A43BDA50003D47A0AD25C45"
+    ],
+    "hunter/game system data/juice/talent/talent_exotic_weapon_prima_donna_02.mtalent": [
+      "B00501356A46875E00037922C2B385C7"
+    ],
+    "hunter/game system data/juice/talent/talent_exotic_weapon_strega_unnerve.mtalent": [
+      "C487423D669622F80003C20A9B139C11"
+    ],
+    "hunter/game system data/juice/talent/talent_exotic_weapon_the_senate_actum_est.mtalent": [
+      "6CFEC5E6641C6CDD000AD91900EA2AEE"
+    ],
+    "hunter/game system data/juice/talent/talent_exotic_weapon_the_trap.mtalent": [
+      "6CFEC5E663496E550005657D0BC0D090"
+    ],
+    "hunter/game system data/juice/talent/talent_exotic_weapon_vindicator.mtalent": [
+      "C487423D6543A5020003C691CE398459"
+    ],
+    "hunter/game system data/juice/talent/talent_exotic_weapon_voracious.mtalent": [
+      "CA8A359B6A325E160003DCAE4E136588"
+    ],
+    "hunter/game system data/juice/talent/talent_gear_back_firecrackers.mtalent": [
+      "C487423D6508521000036F9930477382"
+    ],
+    "hunter/game system data/juice/talent/talent_gearset_acesandeights_5piece.mtalent": [
+      "346395BC5C94CF7D00062C5905B79E64"
+    ],
+    "hunter/game system data/juice/talent/talent_gearset_acesandeights_warlock_backpack.mtalent": [
+      "346395BC5DF25CF7001A33F68A4B870F"
+    ],
+    "hunter/game system data/juice/talent/talent_gearset_acesandeights_warlock_chest.mtalent": [
+      "346395BC5DF25C52001A2D0B22E93AC8"
+    ],
+    "hunter/game system data/juice/talent/talent_gearset_apex_protocol_4piece.mtalent": [
+      "CA8A359B6A8E8F0A00037E34B42EB64F"
+    ],
+    "hunter/game system data/juice/talent/talent_gearset_apex_protocol_backpack.mtalent": [
+      "CA8A359B6A8E8F2600037E354C84BB95"
+    ],
+    "hunter/game system data/juice/talent/talent_gearset_apex_protocol_chest.mtalent": [
+      "CA8A359B6A8E8F8C00037E360B49219D"
+    ],
+    "hunter/game system data/juice/talent/talent_gearset_backpack_over_engineered.mtalent": [
+      "9E75F5EF6746E6690006350AD7A6DD63"
+    ],
+    "hunter/game system data/juice/talent/talent_gearset_breaking_point_4pc.mtalent": [
+      "C487423D6602D3100003B14DF82420A4"
+    ],
+    "hunter/game system data/juice/talent/talent_gearset_breaking_point_back.mtalent": [
+      "C487423D660D470C0006171762723186"
+    ],
+    "hunter/game system data/juice/talent/talent_gearset_breaking_point_chest.mtalent": [
+      "C487423D660D46D20006153F01DDBC45"
+    ],
+    "hunter/game system data/juice/talent/talent_gearset_camaraderie_4pc.mtalent": [
+      "B0050135690053950003884221F10D3B"
+    ],
+    "hunter/game system data/juice/talent/talent_gearset_camaraderie_back.mtalent": [
+      "B00501356900548C0003885C29208A2C"
+    ],
+    "hunter/game system data/juice/talent/talent_gearset_camaraderie_chest.mtalent": [
+      "B0050135690054100003884FC4132496"
+    ],
+    "hunter/game system data/juice/talent/talent_gearset_chest_increased_interest.mtalent": [
+      "9E75F5EF6746E50300063242AF0AD8AD"
+    ],
+    "hunter/game system data/juice/talent/talent_gearset_contagion_4pc.mtalent": [
+      "346395BC5E81A0FE0007437DA9594D8E"
+    ],
+    "hunter/game system data/juice/talent/talent_gearset_contagion_backpack.mtalent": [
+      "346395BC5E81D88C000AFE9D1DA2A4D9"
+    ],
+    "hunter/game system data/juice/talent/talent_gearset_contagion_chest.mtalent": [
+      "346395BC5E81D820000AFBA4483DC6C9"
+    ],
+    "hunter/game system data/juice/talent/talent_gearset_courtesy_4pc.mtalent": [
+      "C487423D6998214200037C60DD862516"
+    ],
+    "hunter/game system data/juice/talent/talent_gearset_courtesy_backpack.mtalent": [
+      "C487423D69982FA70003D148AD4C5A12"
+    ],
+    "hunter/game system data/juice/talent/talent_gearset_courtesy_chest.mtalent": [
+      "C487423D69982E170003D05D5425E5CD"
+    ],
+    "hunter/game system data/juice/talent/talent_gearset_field_general_4pc.mtalent": [
+      "C541AEEB6ACCE0A000038D387CE4163C"
+    ],
+    "hunter/game system data/juice/talent/talent_gearset_field_general_backpack.mtalent": [
+      "C541AEEB6ACCE0F300038D3A8070FDB3"
+    ],
+    "hunter/game system data/juice/talent/talent_gearset_field_general_chest.mtalent": [
+      "C541AEEB6ACCE0DE00038D39261974B3"
+    ],
+    "hunter/game system data/juice/talent/talent_gearset_foundrybulwark_warlock.mtalent": [
+      "346395BC5DF0A8730003B13EB87C96B0"
+    ],
+    "hunter/game system data/juice/talent/talent_gearset_foundrybulwark_warlock_backpack.mtalent": [
+      "346395BC5DF0F0D0000F24D82C92E76F"
+    ],
+    "hunter/game system data/juice/talent/talent_gearset_foundrybulwark_warlock_chest.mtalent": [
+      "346395BC5DF0F025000F1DEE1459FD7F"
+    ],
+    "hunter/game system data/juice/talent/talent_gearset_from_the_shadows_into_the_light.mtalent": [
+      "6CFEC5E662CD8230000B2F8F77E16516"
+    ],
+    "hunter/game system data/juice/talent/talent_gearset_from_the_shadows_into_the_light_backpack.mtalent": [
+      "6CFEC5E662D524BA000913F5ED27BD20"
+    ],
+    "hunter/game system data/juice/talent/talent_gearset_from_the_shadows_into_the_light_chest.mtalent": [
+      "6CFEC5E662D52202000913EB3048ED24"
+    ],
+    "hunter/game system data/juice/talent/talent_gearset_futureiniative_warlock.mtalent": [
+      "346395BC5DF1FA12000E3A06BFC5AF95"
+    ],
+    "hunter/game system data/juice/talent/talent_gearset_futureiniative_warlock_backpack.mtalent": [
+      "346395BC5DF22EC30003A5442758B7F3"
+    ],
+    "hunter/game system data/juice/talent/talent_gearset_futureiniative_warlock_chest.mtalent": [
+      "346395BC5DF21A8A0003A24BC32C952F"
+    ],
+    "hunter/game system data/juice/talent/talent_gearset_hardwired_6piece.mtalent": [
+      "346395BC5BF2C7870003B563745659B6"
+    ],
+    "hunter/game system data/juice/talent/talent_gearset_hardwired_warlock_backpack.mtalent": [
+      "346395BC5DF282950026B59F973EF473"
+    ],
+    "hunter/game system data/juice/talent/talent_gearset_hardwired_warlock_chest.mtalent": [
+      "346395BC5DF28021001FD8B2D7B4E5FA"
+    ],
+    "hunter/game system data/juice/talent/talent_gearset_hotshot_headache.mtalent": [
+      "6CFEC5E66374FE9F0003656879110B57"
+    ],
+    "hunter/game system data/juice/talent/talent_gearset_hotshot_headache_backpack.mtalent": [
+      "6CFEC5E66384DC330029E38F1843AD8A"
+    ],
+    "hunter/game system data/juice/talent/talent_gearset_hotshot_headache_chest.mtalent": [
+      "6CFEC5E66384DC420029E390EBE4B7E4"
+    ],
+    "hunter/game system data/juice/talent/talent_gearset_minionmancer_4pc.mtalent": [
+      "346395BC5F6A09A8000978D9406DF60E"
+    ],
+    "hunter/game system data/juice/talent/talent_gearset_minionmancer_backpack.mtalent": [
+      "346395BC5F6CAD5F000660BFF1173D0E"
+    ],
+    "hunter/game system data/juice/talent/talent_gearset_minionmancer_chest.mtalent": [
+      "346395BC5F6CADD900066556E93D8A3B"
+    ],
+    "hunter/game system data/juice/talent/talent_gearset_negotiatorsdilemma_6piece.mtalent": [
+      "346395BC5C94D0FD000631CADE63B7A1"
+    ],
+    "hunter/game system data/juice/talent/talent_gearset_negotiatorsdilemma_warlock_backpack.mtalent": [
+      "346395BC5DEE21710003B7C1172C30DC"
+    ],
+    "hunter/game system data/juice/talent/talent_gearset_negotiatorsdilemma_warlock_chest.mtalent": [
+      "346395BC5DEE1B62000411B23DB929A2"
+    ],
+    "hunter/game system data/juice/talent/talent_gearset_ongoingdirective_5piece.mtalent": [
+      "346395BC5BF2C2A30003AC7A67935F35"
+    ],
+    "hunter/game system data/juice/talent/talent_gearset_ongoingdirective_6piece.mtalent": [
+      "346395BC5BF2C3160003AD679873311F"
+    ],
+    "hunter/game system data/juice/talent/talent_gearset_ongoingdirective_chest.mtalent": [
+      "346395BC5DDFD7880003A51684CA6E18"
+    ],
+    "hunter/game system data/juice/talent/talent_gearset_ortizexuro_4pc.mtalent": [
+      "C487423D64A51F510003B453C930D7AD"
+    ],
+    "hunter/game system data/juice/talent/talent_gearset_ortizexuro_back.mtalent": [
+      "C487423D64ABA5CF00036F0858C32A15"
+    ],
+    "hunter/game system data/juice/talent/talent_gearset_ortizexuro_chest.mtalent": [
+      "C487423D64ABA5AA00036F077B219BB1"
+    ],
+    "hunter/game system data/juice/talent/talent_gearset_ortizreficere_4pc.mtalent": [
+      "B00501356A0A80A6000378192F2F8D16"
+    ],
+    "hunter/game system data/juice/talent/talent_gearset_ortizreficere_back.mtalent": [
+      "B00501356A0A84B70003783BA37112AA"
+    ],
+    "hunter/game system data/juice/talent/talent_gearset_ortizreficere_chest.mtalent": [
+      "B00501356A0A83E40003782EDEBD3A80"
+    ],
+    "hunter/game system data/juice/talent/talent_gearset_paladin_charger.mtalent": [
+      "6CFEC5E66411EFD100036664D6F9CD9A"
+    ],
+    "hunter/game system data/juice/talent/talent_gearset_paladin_charger_backpack.mtalent": [
+      "6CFEC5E6641476390017FB77CDD48196"
+    ],
+    "hunter/game system data/juice/talent/talent_gearset_paladin_charger_chest.mtalent": [
+      "6CFEC5E6641476230017E60B38E47169"
+    ],
+    "hunter/game system data/juice/talent/talent_gearset_season08_4pc.mtalent": [
+      "B3CF2E92615702BC000363B5F99EFCAE"
+    ],
+    "hunter/game system data/juice/talent/talent_gearset_season08_backpack.mtalent": [
+      "B3CF2E9261570367000363BB8370C508"
+    ],
+    "hunter/game system data/juice/talent/talent_gearset_season08_chest.mtalent": [
+      "B3CF2E92615703A5000363C2005879B6"
+    ],
+    "hunter/game system data/juice/talent/talent_gearset_shocktrooper_4pc.mtalent": [
+      "346395BC5EE9BDD60003B025550D7CA9"
+    ],
+    "hunter/game system data/juice/talent/talent_gearset_shocktrooper_backpack.mtalent": [
+      "346395BC5EE9D4DD0005C5CB98A4771B"
+    ],
+    "hunter/game system data/juice/talent/talent_gearset_shocktrooper_chest.mtalent": [
+      "346395BC5EE9D62D0005C7CFD25B7A0A"
+    ],
+    "hunter/game system data/juice/talent/talent_gearset_spontaneous_combustion_4pc.mtalent": [
+      "EACD811D6A6078E90003D606F22B0AA5"
+    ],
+    "hunter/game system data/juice/talent/talent_gearset_spontaneous_combustion_back.mtalent": [
+      "EACD811D6A622CD400037D5421FED41C"
+    ],
+    "hunter/game system data/juice/talent/talent_gearset_spontaneous_combustion_chest.mtalent": [
+      "EACD811D6A622C8100037D501D924C0C"
+    ],
+    "hunter/game system data/juice/talent/talent_gearset_stoic_4pc.mtalent": [
+      "C487423D652D21000003B99926EDEB05"
+    ],
+    "hunter/game system data/juice/talent/talent_gearset_stoic_back.mtalent": [
+      "C487423D652E83DD000596558B318D88"
+    ],
+    "hunter/game system data/juice/talent/talent_gearset_stoic_chest.mtalent": [
+      "C487423D652E76880003AEB0CDECDA24"
+    ],
+    "hunter/game system data/juice/talent/talent_gearset_strikersbattlegear_warlock.mtalent": [
+      "346395BC5DF0F6AC0003B6A0421E2DD2"
+    ],
+    "hunter/game system data/juice/talent/talent_gearset_strikersbattlegear_warlock_backpack.mtalent": [
+      "346395BC5DF10FBA000D10F573F447AA"
+    ],
+    "hunter/game system data/juice/talent/talent_gearset_strikersbattlegear_warlock_chest.mtalent": [
+      "346395BC5DF10D9F000BFCBAA795641E"
+    ],
+    "hunter/game system data/juice/talent/talent_gearset_systemcorruption_warlock.mtalent": [
+      "346395BC5DEF90F40003A78E581EB7FD"
+    ],
+    "hunter/game system data/juice/talent/talent_gearset_systemcorruption_warlock_backpack.mtalent": [
+      "346395BC5DF3648A0003AF36C5F01495"
+    ],
+    "hunter/game system data/juice/talent/talent_gearset_systemcorruption_warlock_chest.mtalent": [
+      "346395BC5DF363880003A74C17D61304"
+    ],
+    "hunter/game system data/juice/talent/talent_gearset_team_fortress_4piece.mtalent": [
+      "9E75F5EF67ED2D1E0003BFAC896B8685"
+    ],
+    "hunter/game system data/juice/talent/talent_gearset_team_fortress_backpack.mtalent": [
+      "9E75F5EF67F7CE200011215B7FB484CE"
+    ],
+    "hunter/game system data/juice/talent/talent_gearset_team_fortress_chest.mtalent": [
+      "9E75F5EF67F7CDB700112154DC07C582"
+    ],
+    "hunter/game system data/juice/talent/talent_gearset_throttle_control_4pc.mtalent": [
+      "A2264A166863EDD9000378F630E76F0A"
+    ],
+    "hunter/game system data/juice/talent/talent_gearset_throttle_control_back.mtalent": [
+      "A2264A166863F33400037901EBA7BAD6"
+    ],
+    "hunter/game system data/juice/talent/talent_gearset_throttle_control_chest.mtalent": [
+      "A2264A166863F328000378FDFCC472F2"
+    ],
+    "hunter/game system data/juice/talent/talent_gearset_tipofthespear_6piece.mtalent": [
+      "346395BC5C94A8D7000355DBA2996D0D"
+    ],
+    "hunter/game system data/juice/talent/talent_gearset_tipofthespear_warlock_backpack.mtalent": [
+      "346395BC5DEE74140005FB8927891A47"
+    ],
+    "hunter/game system data/juice/talent/talent_gearset_tipofthespear_warlock_chest.mtalent": [
+      "346395BC5DEE73720005F2A9AFDBBA35"
+    ],
+    "hunter/game system data/juice/talent/talent_gearset_truepatriot_5piece.mtalent": [
+      "346395BC5BEC2D500003582DACE4FC10"
+    ],
+    "hunter/game system data/juice/talent/talent_gearset_truepatriot_warlock_backpack.mtalent": [
+      "346395BC5DE659EB0003A8733FC0A43D"
+    ],
+    "hunter/game system data/juice/talent/talent_gearset_truepatriot_warlock_chest.mtalent": [
+      "346395BC5DE522010006F442C993B360"
+    ],
+    "hunter/game system data/juice/talent/talent_gearset_virtuoso_4pc.mtalent": [
+      "C487423D6698C9A90003D0CB0F7BB8D6"
+    ],
+    "hunter/game system data/juice/talent/talent_gearset_virtuoso_back.mtalent": [
+      "C487423D669F74830003C1F3AB866833"
+    ],
+    "hunter/game system data/juice/talent/talent_gearset_virtuoso_chest.mtalent": [
+      "C487423D669F73480003BD571F99620C"
+    ],
+    "hunter/game system data/juice/talent/talent_gimmick_weapon.mtalent": [
+      "04B83DF56A7C3CC80003DAB7ABD450B4"
+    ],
+    "hunter/game system data/juice/talent/talent_gloves_damage_done_crits_restore_health_and_armor.mtalent": [
+      "32D246155B71A64F0003B9F37CD0B9D4"
+    ],
+    "hunter/game system data/juice/talent/talent_gloves_damage_done_crits_restore_health_and_armor_perfect.mtalent": [
+      "5D4179F15D7906E400034494C812F816"
+    ],
+    "hunter/game system data/juice/talent/talent_gloves_damage_done_increased_to_status_affected.mtalent": [
+      "32D246155B6CA691000267D9D333BF30"
+    ],
+    "hunter/game system data/juice/talent/talent_gloves_damage_done_increased_to_status_affected_perfect.mtalent": [
+      "5D4179F15D7B76C00004320E2FC76FAF"
+    ],
+    "hunter/game system data/juice/talent/talent_gloves_destroy_weakpoint_increases_damage_done_from_all_sources.mtalent": [
+      "32D246155B71DE1B0004F1B6A755C4BC"
+    ],
+    "hunter/game system data/juice/talent/talent_gloves_destroy_weakpoint_increases_damage_done_from_all_sources_perfect.mtalent": [
+      "BFAAA1FC5D833D9E000344F61F0718C1"
+    ],
+    "hunter/game system data/juice/talent/talent_holster_kill_status_effected_random_chance_grant_special_ammo.mtalent": [
+      "32D246155B75CD110001E5B1994D4B82"
+    ],
+    "hunter/game system data/juice/talent/talent_holster_kill_status_effected_random_chance_grant_special_ammo_perfect.mtalent": [
+      "BFAAA1FC5DB8438C00034AA273D82574"
+    ],
+    "hunter/game system data/juice/talent/talent_holster_swap_weapons_after_kill_increases_weapon_damage.mtalent": [
+      "32D246155B75F29B000371B7E6D4A941"
+    ],
+    "hunter/game system data/juice/talent/talent_holster_swap_weapons_after_kill_increases_weapon_damage_perfect.mtalent": [
+      "5D4179F15D7B7A37000470762D029AD8"
+    ],
+    "hunter/game system data/juice/talent/talent_kneepads_headshots_in_cover_gives_armor.mtalent": [
+      "32D246155B7C88880017A0DC070EF69B"
+    ],
+    "hunter/game system data/juice/talent/talent_kneepads_headshots_in_cover_gives_armor_perfect.mtalent": [
+      "5D4179F15D7B65FE000519B506BA9C60"
+    ],
+    "hunter/game system data/juice/talent/talent_kneepads_increase_total_damage_while_in_cover.mtalent": [
+      "3797E3755D7962A801268A1961AE4471"
+    ],
+    "hunter/game system data/juice/talent/talent_kneepads_increase_total_damage_while_in_cover_perfect.mtalent": [
+      "B005013569A58E9700158B612CC26177"
+    ],
+    "hunter/game system data/juice/talent/talent_kneepads_increase_weapon_handling_after_entering_cover.mtalent": [
+      "32D246155B8043DA0002E392897C3EFC"
+    ],
+    "hunter/game system data/juice/talent/talent_kneepads_increase_weapon_handling_after_entering_cover_perfect.mtalent": [
+      "346395BC5E21B86600094D69479263AF"
+    ],
+    "hunter/game system data/juice/talent/talent_kneepads_kills_in_cover_reduce_skill_cooldowns.mtalent": [
+      "3797E3755BE5A079000334B46B9F273C"
+    ],
+    "hunter/game system data/juice/talent/talent_kneepads_kills_in_cover_reduce_skill_cooldowns_perfect.mtalent": [
+      "346395BC5F6DCFBE001755D1E0AF775E"
+    ],
+    "hunter/game system data/juice/talent/talent_kneepads_turmoil_bewildered.mtalent": [
+      "C487423D67B5A8BB000C671ABB080A1B"
+    ],
+    "hunter/game system data/juice/talent/talent_lmg_reloading_from_empty_increases_damage_and_fire_rate.mtalent": [
+      "3797E3755BE5A647000334C3C6608A55"
+    ],
+    "hunter/game system data/juice/talent/talent_lmg_reloading_from_empty_increases_damage_and_fire_rate_perfect.mtalent": [
+      "BFAAA1FC5D8B8AC4001D366A9013E772"
+    ],
+    "hunter/game system data/juice/talent/talent_lmg_weapon_damage_and_optimal_range_increase_handling_decrease.mtalent": [
+      "3797E3755BB4FA470003D6D3E9642573"
+    ],
+    "hunter/game system data/juice/talent/talent_lmg_weapon_damage_and_optimal_range_increase_handling_decrease_perfect.mtalent": [
+      "BFAAA1FC5D8B8259000820B9202FCA01"
+    ],
+    "hunter/game system data/juice/talent/talent_mask_headshots_blind_target.mtalent": [
+      "3797E3755B71DDD0002018DC77B088C7"
+    ],
+    "hunter/game system data/juice/talent/talent_mask_headshots_increase_headshot_damage.mtalent": [
+      "3797E3755D699C31000564DA7109746C"
+    ],
+    "hunter/game system data/juice/talent/talent_mask_headshots_increase_headshot_damage_perfect.mtalent": [
+      "B00501356A7AC33900117A8AAA212E74"
+    ],
+    "hunter/game system data/juice/talent/talent_mask_hits_reduce_cooldown.mtalent": [
+      "3797E3755CE54C0D000429995352B899"
+    ],
+    "hunter/game system data/juice/talent/talent_mask_hits_reduce_cooldown_perfect.mtalent": [
+      "B00501356A6B043C00161FC3C772203B"
+    ],
+    "hunter/game system data/juice/talent/talent_mask_increased_damage_to_pulsed.mtalent": [
+      "3797E3755B84022900021006DA9271CA"
+    ],
+    "hunter/game system data/juice/talent/talent_mask_increased_damage_to_pulsed_perfect.mtalent": [
+      "5D4179F15D77A9010003587574F1EF9F"
+    ],
+    "hunter/game system data/juice/talent/talent_mask_status_effects_spread.mtalent": [
+      "3797E3755BA27F2B0005A65412451F60"
+    ],
+    "hunter/game system data/juice/talent/talent_mmr_first_shot_deals_increased_body_damage.mtalent": [
+      "3797E3755BAD16470003EB7D5AEE0BE3"
+    ],
+    "hunter/game system data/juice/talent/talent_mmr_first_shot_deals_increased_body_damage_perfect.mtalent": [
+      "BFAAA1FC5D8CEBDA000345479D2D62E4"
+    ],
+    "hunter/game system data/juice/talent/talent_mmr_no_armor_increases_headshot_damage.mtalent": [
+      "3797E3755BAD263A00035B755460D40F"
+    ],
+    "hunter/game system data/juice/talent/talent_mmr_no_armor_increases_headshot_damage_perfect.mtalent": [
+      "BFAAA1FC5D8CEF78000345349F71878D"
+    ],
+    "hunter/game system data/juice/talent/talent_pistol_killing_downed_increases_crit_on_next_swap.mtalent": [
+      "3797E3755BB525EE000517157A02436D"
+    ],
+    "hunter/game system data/juice/talent/talent_pistol_killing_downed_increases_crit_on_next_swap_perfect.mtalent": [
+      "BFAAA1FC5D8CAF8A000345C4C3C3955B"
+    ],
+    "hunter/game system data/juice/talent/talent_pistol_kills_have_chance_to_refill_magazine.mtalent": [
+      "3797E3755BAD265A0003636FD19C9677"
+    ],
+    "hunter/game system data/juice/talent/talent_pistol_kills_have_chance_to_refill_magazine_perfect.mtalent": [
+      "BFAAA1FC5D8CADEC000345BDF616ADD6"
+    ],
+    "hunter/game system data/juice/talent/talent_rifle_critical_hits_bullets_return.mtalent": [
+      "3797E3755BE5A68C000334C8AB1920E4"
+    ],
+    "hunter/game system data/juice/talent/talent_rifle_critical_hits_bullets_return_perfect.mtalent": [
+      "BFAAA1FC5D8B939E002EBDDB8E09CED0"
+    ],
+    "hunter/game system data/juice/talent/talent_rifle_headshots_increase_weapon_damage.mtalent": [
+      "3797E3755BABE8EB0006A6CC2ACBA03C"
+    ],
+    "hunter/game system data/juice/talent/talent_rifle_headshots_increase_weapon_damage_perfect.mtalent": [
+      "BFAAA1FC5D8B90A50028219731261D00"
+    ],
+    "hunter/game system data/juice/talent/talent_shotgun_body_kills_refill_magazine_and_increase_damage.mtalent": [
+      "3797E3755BB3B21D000697F539AACF8A"
+    ],
+    "hunter/game system data/juice/talent/talent_shotgun_body_kills_refill_magazine_and_increase_damage_perfect.mtalent": [
+      "BFAAA1FC5D8CB668000345D7C22B9C92"
+    ],
+    "hunter/game system data/juice/talent/talent_shotgun_reload_increases_damage_based_on_number_of_shells.mtalent": [
+      "3797E3755BB3F2F50005195A4B1FB23A"
+    ],
+    "hunter/game system data/juice/talent/talent_shotgun_reload_increases_damage_based_on_number_of_shells_perfect.mtalent": [
+      "0B88A6BC5E207BD600069BCF7AEB2684"
+    ],
+    "hunter/game system data/juice/talent/talent_signature_50cal_aoe.mtalent": [
+      "5D4179F15AEABC2700048D8BD35E9E61"
+    ],
+    "hunter/game system data/juice/talent/talent_signature_explosive_bolt.mtalent": [
+      "5D4179F15AFD61EC00008D8D2C56D406"
+    ],
+    "hunter/game system data/juice/talent/talent_signature_gl.mtalent": [
+      "5D4179F15AFD6A3600191BE556681603"
+    ],
+    "hunter/game system data/juice/talent/talent_signature_technician.mtalent": [
+      "346395BC5D7B4AEE0010BE8ED85037C8"
+    ],
+    "hunter/game system data/juice/talent/talent_slot_equipped_armor_increased_while_reloading.mtalent": [
+      "3797E3755BE5B51E000334E7A9CE9EA9"
+    ],
+    "hunter/game system data/juice/talent/talent_slot_equipped_armor_increased_while_reloading_perfect.mtalent": [
+      "B00501356863A0280019183DD894BF85"
+    ],
+    "hunter/game system data/juice/talent/talent_smg_rpm_decrease_optimal_range_increase_based_on_ammo_remaining.mtalent": [
+      "3797E3755BAD268100036E20B51AEACE"
+    ],
+    "hunter/game system data/juice/talent/talent_smg_rpm_decrease_optimal_range_increase_based_on_ammo_remaining_perfect.mtalent": [
+      "BFAAA1FC5D8CBCF1000345DFD6EDA826"
+    ],
+    "hunter/game system data/juice/talent/talent_smg_swap_to_this_increases_weapon_stability.mtalent": [
+      "3797E3755BB2932F00099CD416DE73A9"
+    ],
+    "hunter/game system data/juice/talent/talent_smg_swap_to_this_increases_weapon_stability_perfect.mtalent": [
+      "0B88A6BC5E207DB500069BD5F0F1E3F1"
+    ],
+    "hunter/game system data/juice/talent/talent_snowmaker_flurry.mtalent": [
+      "B00501356724B14400036CA53C7D0710"
+    ],
+    "hunter/game system data/juice/talent/talent_specialization_flamethrower_armorbreak.mtalent": [
+      "346395BC5DA8672C00049377AC7D946C"
+    ],
+    "hunter/game system data/juice/talent/talent_specialization_flamethrower_armorkit.mtalent": [
+      "346395BC5DA431720009D81A6F5D48F5"
+    ],
+    "hunter/game system data/juice/talent/talent_specialization_flamethrower_burnduration_tier1.mtalent": [
+      "346395BC5DA853B20015BD9F3F200C94"
+    ],
+    "hunter/game system data/juice/talent/talent_specialization_flamethrower_burnduration_tier2.mtalent": [
+      "346395BC5DA853DD001682CAD889345E"
+    ],
+    "hunter/game system data/juice/talent/talent_specialization_flamethrower_burnduration_tier3.mtalent": [
+      "346395BC5DA8542E00180F76C1F261AB"
+    ],
+    "hunter/game system data/juice/talent/talent_specialization_flamethrower_burnduration_tier4.mtalent": [
+      "346395BC5DA8544800185E9098BFE559"
+    ],
+    "hunter/game system data/juice/talent/talent_specialization_flamethrower_burnduration_tier5.mtalent": [
+      "346395BC5DA854610018ADAB76F86DF7"
+    ],
+    "hunter/game system data/juice/talent/talent_specialization_flamethrower_groupammo.mtalent": [
+      "346395BC5D94AFC100038C7EAA3B0709"
+    ],
+    "hunter/game system data/juice/talent/talent_specialization_flamethrower_healthonkill_tier1.mtalent": [
+      "346395BC5DA85945000485E22BBD0EB5"
+    ],
+    "hunter/game system data/juice/talent/talent_specialization_flamethrower_healthonkill_tier2.mtalent": [
+      "346395BC5DA85D9F000489D6113EAD8E"
+    ],
+    "hunter/game system data/juice/talent/talent_specialization_flamethrower_healthonkill_tier3.mtalent": [
+      "346395BC5DA85DC400048BD2505A5686"
+    ],
+    "hunter/game system data/juice/talent/talent_specialization_flamethrower_sidearm.mtalent": [
+      "346395BC5DAEE3810007E907739023EF"
+    ],
+    "hunter/game system data/juice/talent/talent_specialization_flamethrower_signatureweapon.mtalent": [
+      "346395BC5DB05B4900070ACDE4CD42E7"
+    ],
+    "hunter/game system data/juice/talent/talent_specialization_flamethrower_sustain.mtalent": [
+      "346395BC5DA831A800038F950300C196"
+    ],
+    "hunter/game system data/juice/talent/talent_specialization_flamethrower_taclink.mtalent": [
+      "346395BC5DA482B60016110D225945B8"
+    ],
+    "hunter/game system data/juice/talent/talent_specialization_gunner_armoronkill_tier1.mtalent": [
+      "346395BC5CDEAF730010E3F3F96026C6"
+    ],
+    "hunter/game system data/juice/talent/talent_specialization_gunner_armoronkill_tier2.mtalent": [
+      "346395BC5CDEAFA70010E5503A4AF1B2"
+    ],
+    "hunter/game system data/juice/talent/talent_specialization_gunner_armoronkill_tier3.mtalent": [
+      "346395BC5CDEAFD40010E758AFE41DF6"
+    ],
+    "hunter/game system data/juice/talent/talent_specialization_gunner_barrage.mtalent": [
+      "346395BC5CDEB84600084EA0A9F8B3B9"
+    ],
+    "hunter/game system data/juice/talent/talent_specialization_gunner_coupler_tier1.mtalent": [
+      "346395BC5CE274BA0004CAD5AB051938"
+    ],
+    "hunter/game system data/juice/talent/talent_specialization_gunner_coupler_tier2.mtalent": [
+      "346395BC5CE274CF0004CB85B365B5EE"
+    ],
+    "hunter/game system data/juice/talent/talent_specialization_gunner_coupler_tier3.mtalent": [
+      "346395BC5CE274E60004CCE12597CBBE"
+    ],
+    "hunter/game system data/juice/talent/talent_specialization_gunner_emplacement.mtalent": [
+      "346395BC5CDD65F900027644CBCBEA7F"
+    ],
+    "hunter/game system data/juice/talent/talent_specialization_gunner_groupammo.mtalent": [
+      "346395BC5CE297B70003761AF5876351"
+    ],
+    "hunter/game system data/juice/talent/talent_specialization_gunner_weaponbonusarmor.mtalent": [
+      "346395BC5CDE9E8200036EF151241741"
+    ],
+    "hunter/game system data/juice/talent/talent_specialization_technician_armorkit.mtalent": [
+      "346395BC5D1C982D00077436C82DBB96"
+    ],
+    "hunter/game system data/juice/talent/talent_specialization_technician_dismantling_tier1.mtalent": [
+      "346395BC5D4C068C0004FD8DB38E6D9C"
+    ],
+    "hunter/game system data/juice/talent/talent_specialization_technician_dismantling_tier2.mtalent": [
+      "346395BC5D4C08A80005076B0281D799"
+    ],
+    "hunter/game system data/juice/talent/talent_specialization_technician_dismantling_tier3.mtalent": [
+      "346395BC5D4C08C100050967C08B2F7F"
+    ],
+    "hunter/game system data/juice/talent/talent_specialization_technician_dismantling_tier4.mtalent": [
+      "346395BC5D4C08E700050C5F6A19912E"
+    ],
+    "hunter/game system data/juice/talent/talent_specialization_technician_groupammo.mtalent": [
+      "346395BC5D1C679700038FF4D1AE61D2"
+    ],
+    "hunter/game system data/juice/talent/talent_specialization_technician_skilldamage.mtalent": [
+      "346395BC5D24604C0005280841702E4D"
+    ],
+    "hunter/game system data/juice/talent/talent_specialization_technician_skillhealing.mtalent": [
+      "346395BC5D24606000052907EEAF3157"
+    ],
+    "hunter/game system data/juice/talent/talent_specialization_technician_sustain.mtalent": [
+      "346395BC5D25CCB200038064F34DAB42"
+    ],
+    "hunter/game system data/juice/talent/talent_specialization_technician_taclink.mtalent": [
+      "346395BC5D24796B00037A5E5039C54A"
+    ],
+    "hunter/game system data/juice/talent/talent_watch_defense_armor.mtalent": [
+      "BFAAA1FC5DB99BE2000364C65B43EE75"
+    ],
+    "hunter/game system data/juice/talent/talent_watch_defense_explosiveresistance.mtalent": [
+      "BFAAA1FC5E25C7290003512A8C5B2ED4"
+    ],
+    "hunter/game system data/juice/talent/talent_watch_defense_hazardprotection.mtalent": [
+      "BFAAA1FC5DB99DD3000364C900C3B9E2"
+    ],
+    "hunter/game system data/juice/talent/talent_watch_defense_health.mtalent": [
+      "BFAAA1FC5DB99AAB000364C0F9EFE32F"
+    ],
+    "hunter/game system data/juice/talent/talent_watch_misc_accuracy.mtalent": [
+      "BFAAA1FC5DB9A33A000364CEDED6BDB4"
+    ],
+    "hunter/game system data/juice/talent/talent_watch_misc_ammocapacity.mtalent": [
+      "BFAAA1FC5DBAACD00003649A9E70759A"
+    ],
+    "hunter/game system data/juice/talent/talent_watch_misc_reloadspeed.mtalent": [
+      "BFAAA1FC5DBAAC61000364994DBAF5B0"
+    ],
+    "hunter/game system data/juice/talent/talent_watch_misc_stability.mtalent": [
+      "BFAAA1FC5DB9A45E000364CFCD70993E"
+    ],
+    "hunter/game system data/juice/talent/talent_watch_offense_criticalhitchance.mtalent": [
+      "BFAAA1FC5DB997AD000364B6F93351C6"
+    ],
+    "hunter/game system data/juice/talent/talent_watch_offense_criticalhitdamage.mtalent": [
+      "BFAAA1FC5DB99949000364B855BE14ED"
+    ],
+    "hunter/game system data/juice/talent/talent_watch_offense_headshot.mtalent": [
+      "BFAAA1FC5DB9837E00036490D3286403"
+    ],
+    "hunter/game system data/juice/talent/talent_watch_offense_weapondamage.mtalent": [
+      "BFAAA1FC5DB988C5000364954694D1AD"
+    ],
+    "hunter/game system data/juice/talent/talent_watch_utility_skilldamage.mtalent": [
+      "BFAAA1FC5DB99F13000364CA44B7CFC9"
+    ],
+    "hunter/game system data/juice/talent/talent_watch_utility_skillduration.mtalent": [
+      "BFAAA1FC5DB9A222000364CC39F45513"
+    ],
+    "hunter/game system data/juice/talent/talent_watch_utility_skillhaste.mtalent": [
+      "BFAAA1FC5DB9A2A6000364CD24E5F766"
+    ],
+    "hunter/game system data/juice/talent/talent_watch_utility_skillrepair.mtalent": [
+      "BFAAA1FC5DB9A146000364CB09635ADA"
+    ],
+    "hunter/game system data/juice/talent/talent_weapon_addle.mtalent": [
+      "B005013569F9F29900404A3C50B10D0D"
+    ],
+    "hunter/game system data/juice/talent/talent_weapon_addle_perfect.mtalent": [
+      "B005013569FAE16E000938F59006CA3C"
+    ],
+    "hunter/game system data/juice/talent/talent_weapon_back_and_forth.mtalent": [
+      "C487423D69A6EB1F0003CD880C6CAEF7"
+    ],
+    "hunter/game system data/juice/talent/talent_weapon_back_and_forth_perfect.mtalent": [
+      "C487423D69A6EB3A0003CE7660793144"
+    ],
+    "hunter/game system data/juice/talent/talent_weapon_behindyou.mtalent": [
+      "C487423D652FC4410005A6DEE39876B9"
+    ],
+    "hunter/game system data/juice/talent/talent_weapon_behindyou_perfect.mtalent": [
+      "C487423D652FC5580005AA982444D491"
+    ],
+    "hunter/game system data/juice/talent/talent_weapon_blossom_harvest.mtalent": [
+      "5E65A21969AFE0AC0003D3B0B5110108"
+    ],
+    "hunter/game system data/juice/talent/talent_weapon_bodyshots_increase_headshot_damage.mtalent": [
+      "3797E3755BA151080004DAE2C1495B81"
+    ],
+    "hunter/game system data/juice/talent/talent_weapon_bodyshots_increase_headshot_damage_perfect.mtalent": [
+      "0B88A6BC5E2063FC000621DBA017C741"
+    ],
+    "hunter/game system data/juice/talent/talent_weapon_boiling_point.mtalent": [
+      "205305C86A5F3868000EC2A3ED6219F6"
+    ],
+    "hunter/game system data/juice/talent/talent_weapon_boiling_point_perfect.mtalent": [
+      "B00501356A7160EE00037D9DACC2FC66"
+    ],
+    "hunter/game system data/juice/talent/talent_weapon_bonus_weapon_damage_to_enemies_under_status_effect.mtalent": [
+      "9E75F5EF673B430E00036D10425A6BD7"
+    ],
+    "hunter/game system data/juice/talent/talent_weapon_bonus_weapon_damage_to_enemies_under_status_effect_perfect.mtalent": [
+      "9E75F5EF673C85C100060DBC2B962D0F"
+    ],
+    "hunter/game system data/juice/talent/talent_weapon_brazen.mtalent": [
+      "C487423D65F997ED00136BF87F635536"
+    ],
+    "hunter/game system data/juice/talent/talent_weapon_brazen_perfect.mtalent": [
+      "C487423D65F9B33200168BC35E23CC67"
+    ],
+    "hunter/game system data/juice/talent/talent_weapon_cover_to_cover_increase_damage.mtalent": [
+      "3797E3755D79634D012E834E6043F136"
+    ],
+    "hunter/game system data/juice/talent/talent_weapon_critical_hit_kills_increase_weapon_damage.mtalent": [
+      "3797E3755BA16EFE0004B3FE2B22938E"
+    ],
+    "hunter/game system data/juice/talent/talent_weapon_critical_hit_kills_increase_weapon_damage_perfect.mtalent": [
+      "0B88A6BC5E205EBB000621D6F67600E4"
+    ],
+    "hunter/game system data/juice/talent/talent_weapon_critical_hits_increase_reload_speed.mtalent": [
+      "32D246155BA165CA0003DB645FB3C084"
+    ],
+    "hunter/game system data/juice/talent/talent_weapon_critical_hits_increase_reload_speed_perfect.mtalent": [
+      "BFAAA1FC5D8CC97D000345F3F51C4533"
+    ],
+    "hunter/game system data/juice/talent/talent_weapon_damage_increased_by_range.mtalent": [
+      "32D246155B96A8790002947180396F71"
+    ],
+    "hunter/game system data/juice/talent/talent_weapon_damage_increased_by_range_perfect.mtalent": [
+      "BFAAA1FC5D8CA8E9000345B6EE9A931B"
+    ],
+    "hunter/game system data/juice/talent/talent_weapon_destroying_weakpoints_grant_weapon_damage.mtalent": [
+      "A2264A1668496FD30003C784CB76B6CC"
+    ],
+    "hunter/game system data/juice/talent/talent_weapon_destroying_weakpoints_grant_weapon_damage_perfect.mtalent": [
+      "A2264A16685168EF000378B8D9E420B7"
+    ],
+    "hunter/game system data/juice/talent/talent_weapon_ensnare_headshot_summerevent_y8s2.mtalent": [
+      "C541AEEB6A352D510003D77BB121299E"
+    ],
+    "hunter/game system data/juice/talent/talent_weapon_flatline.mtalent": [
+      "6CE7E9FB624C06640013A48F3F4AB078"
+    ],
+    "hunter/game system data/juice/talent/talent_weapon_flatline_perfect.mtalent": [
+      "6CE7E9FB624C10C90003B44BC855A086"
+    ],
+    "hunter/game system data/juice/talent/talent_weapon_focused.mtalent": [
+      "6CFEC5E6639758300003ACA25E2C7C81"
+    ],
+    "hunter/game system data/juice/talent/talent_weapon_half_ammo_lowers_fire_rate_increases_weapon_damage.mtalent": [
+      "3797E3755BA16F280004BED69C004380"
+    ],
+    "hunter/game system data/juice/talent/talent_weapon_half_ammo_lowers_fire_rate_increases_weapon_damage_perfect.mtalent": [
+      "BFAAA1FC5D8B78F20003452E9F18173E"
+    ],
+    "hunter/game system data/juice/talent/talent_weapon_headshot_apply_confuse.mtalent": [
+      "346395BC5DD687320003A021FC5E6CD3"
+    ],
+    "hunter/game system data/juice/talent/talent_weapon_headshot_kills_increase_skill_duration.mtalent": [
+      "3797E3755BF4805300033BA9EFF311CD"
+    ],
+    "hunter/game system data/juice/talent/talent_weapon_headshot_kills_increase_skill_duration_perfect.mtalent": [
+      "0B88A6BC5E2079EA00069BC88AC973D4"
+    ],
+    "hunter/game system data/juice/talent/talent_weapon_headshot_kills_increase_skill_healing.mtalent": [
+      "3797E3755BF4807A00033BAE4BD59744"
+    ],
+    "hunter/game system data/juice/talent/talent_weapon_headshot_kills_increase_skill_healing_perfect.mtalent": [
+      "BFAAA1FC5D8CF31200034540EEF9B567"
+    ],
+    "hunter/game system data/juice/talent/talent_weapon_headshot_kills_increase_skill_power.mtalent": [
+      "3797E3755BE5A36D000334B9AE23FD08"
+    ],
+    "hunter/game system data/juice/talent/talent_weapon_headshot_kills_increase_skill_power_perfect.mtalent": [
+      "0B88A6BC5E20793400069BC3CB49B76E"
+    ],
+    "hunter/game system data/juice/talent/talent_weapon_hits_increase_weapon_handling.mtalent": [
+      "32D246155BA269F70003271178D3FCBD"
+    ],
+    "hunter/game system data/juice/talent/talent_weapon_hits_increase_weapon_handling_perfect.mtalent": [
+      "BFAAA1FC5D8E2D2A00034530D17DF4BB"
+    ],
+    "hunter/game system data/juice/talent/talent_weapon_immobilize.mtalent": [
+      "B005013569005766000388849C3CC0C3"
+    ],
+    "hunter/game system data/juice/talent/talent_weapon_immobilize_perfect.mtalent": [
+      "B00501356903303900148D5855F67581"
+    ],
+    "hunter/game system data/juice/talent/talent_weapon_increased_damage_to_blind.mtalent": [
+      "32D246155BF478EE00036A7CB8C7A801"
+    ],
+    "hunter/game system data/juice/talent/talent_weapon_increased_damage_to_blind_perfect.mtalent": [
+      "0B88A6BC5E206F13000621F877FBD6AD"
+    ],
+    "hunter/game system data/juice/talent/talent_weapon_increased_damage_to_burn.mtalent": [
+      "32D246155BF483830003711CF1E39D5F"
+    ],
+    "hunter/game system data/juice/talent/talent_weapon_increased_damage_to_burn_perfect.mtalent": [
+      "BFAAA1FC5D8CC742000345EDE619A46D"
+    ],
+    "hunter/game system data/juice/talent/talent_weapon_increased_damage_to_status_affected.mtalent": [
+      "32D246155BA3C9770002ADA98856671D"
+    ],
+    "hunter/game system data/juice/talent/talent_weapon_increased_damage_to_status_affected_perfect.mtalent": [
+      "0B88A6BC5E206E31000621F411CB73FE"
+    ],
+    "hunter/game system data/juice/talent/talent_weapon_kills_close_range_increases_weapon_damage.mtalent": [
+      "32D246155BA15E3A00039C9C067CF272"
+    ],
+    "hunter/game system data/juice/talent/talent_weapon_kills_close_range_increases_weapon_damage_perfect.mtalent": [
+      "BFAAA1FC5DB83F1400034A9D999FBEF1"
+    ],
+    "hunter/game system data/juice/talent/talent_weapon_kills_repair_armor.mtalent": [
+      "3797E3755BA16F490004C7BEA526A68C"
+    ],
+    "hunter/game system data/juice/talent/talent_weapon_kills_repair_armor_perfect.mtalent": [
+      "BFAAA1FC5D8CBFF8000345E67615BF23"
+    ],
+    "hunter/game system data/juice/talent/talent_weapon_low_ammo_gives_weapon_damage_buff.mtalent": [
+      "3797E3755BA16F6A0004D07A94ACECE0"
+    ],
+    "hunter/game system data/juice/talent/talent_weapon_low_ammo_gives_weapon_damage_buff_perfect.mtalent": [
+      "BFAAA1FC5D8E119E0003452FAC944C3D"
+    ],
+    "hunter/game system data/juice/talent/talent_weapon_missed_shots_in_cover_have_chance_to_return.mtalent": [
+      "3797E3755BE5A529000334BE67F43A86"
+    ],
+    "hunter/game system data/juice/talent/talent_weapon_missed_shots_in_cover_have_chance_to_return_perfect.mtalent": [
+      "0B88A6BC5E20786B00069BBE3D55F78D"
+    ],
+    "hunter/game system data/juice/talent/talent_weapon_missing_armor_increases_critical_hit_damage.mtalent": [
+      "3797E3755BA16F8B0004D90993C73342"
+    ],
+    "hunter/game system data/juice/talent/talent_weapon_missing_armor_increases_critical_hit_damage_perfect.mtalent": [
+      "0B88A6BC5E206882000621E2BF537592"
+    ],
+    "hunter/game system data/juice/talent/talent_weapon_perfectly_focused.mtalent": [
+      "6CFEC5E663975CDC000612D8CB7D174D"
+    ],
+    "hunter/game system data/juice/talent/talent_weapon_precision_strike.mtalent": [
+      "C487423D66850A4E0003C1DF43D1B56F"
+    ],
+    "hunter/game system data/juice/talent/talent_weapon_precision_strike_perfect.mtalent": [
+      "C487423D668FCEED0009DF8981D24E9C"
+    ],
+    "hunter/game system data/juice/talent/talent_weapon_reload_from_empty_increases_mag_capacity.mtalent": [
+      "32D246155CFFDC5D00033EC2E744B428"
+    ],
+    "hunter/game system data/juice/talent/talent_weapon_reload_from_empty_increases_mag_capacity_perfect.mtalent": [
+      "0B88A6BC5E2084DF00069BDFDD64FD7F"
+    ],
+    "hunter/game system data/juice/talent/talent_weapon_shield_healed_by_weapon_damage.mtalent": [
+      "9E75F5EF673CA62B0003C830230DF376"
+    ],
+    "hunter/game system data/juice/talent/talent_weapon_sledgehammer.mtalent": [
+      "6CFEC5E662BEE5150003645396C1C63E"
+    ],
+    "hunter/game system data/juice/talent/talent_weapon_sledgehammer_perfect.mtalent": [
+      "6CFEC5E662C29A9B000364548A4A662D"
+    ],
+    "hunter/game system data/juice/talent/talent_weapon_sportmode_ui.mtalent": [
+      "B005013568DFD702002EB9B5BE32544E"
+    ],
+    "hunter/game system data/juice/talent/talent_weapon_stabilize.mtalent": [
+      "6CFEC5E664958C920003B40EC85F10E5"
+    ],
+    "hunter/game system data/juice/talent/talent_weapon_stabilize_perfect.mtalent": [
+      "6CFEC5E664959234000303DDC227532F"
+    ],
+    "hunter/game system data/juice/talent/talent_weapon_status_affected_kills_increase_group_crit_chance.mtalent": [
+      "32D246155BA40F660002ADA1ADFC4564"
+    ],
+    "hunter/game system data/juice/talent/talent_weapon_status_affected_kills_increase_group_crit_chance_perfect.mtalent": [
+      "0B88A6BC5E206C8C000621EF0AC8FEA6"
+    ],
+    "hunter/game system data/juice/talent/talent_weapon_streamline.mtalent": [
+      "9E75F5EF67ECF955000D5F4D3475CE20"
+    ],
+    "hunter/game system data/juice/talent/talent_weapon_streamline_perfect.mtalent": [
+      "9E75F5EF67ECFA05000D5F4EEF038497"
+    ],
+    "hunter/game system data/juice/talent/talent_weapon_suppression_increase_weapon_damage.mtalent": [
+      "32D246155D0125ED00033EC7EE3A34B8"
+    ],
+    "hunter/game system data/juice/talent/talent_weapon_suppression_increase_weapon_damage_perfect.mtalent": [
+      "0B88A6BC5E20871C0004F5A69AFEBC45"
+    ],
+    "hunter/game system data/juice/talent/talent_weapon_technophobia.mtalent": [
+      "205305C86AD8C296000EB24B4B287A68"
+    ],
+    "hunter/game system data/juice/talent/talent_weapon_technophobia_perfected.mtalent": [
+      "205305C86AD8D0420003EC475BC30482"
+    ],
+    "hunter/game system data/juice/talent/talent_weapon_thunder_strike.mtalent": [
+      "6CFEC5E6641C6861000AC697CB159C19"
+    ],
+    "hunter/game system data/juice/talent/talent_weapon_thunder_strike_perfect.mtalent": [
+      "6CFEC5E6641C688B000AC7864E5A99AA"
+    ],
+    "hunter/game system data/juice/talent/talent_weapon_watergun.mtalent": [
+      "7D43FDEF6660517D000525A56D96AEA3"
+    ],
+    "hunter/game system data/juice/talent/virginia_talent_exotic_mask_catalyst_chemical_agent.mtalent": [
+      "6CFEC5E667D949000003C466157E40D6"
+    ],
+    "hunter/game system data/juice/talent/warlock_skill_talent_pulse_tier_7_group_buff.mtalent": [
+      "0B88A6BC5E42F31D00089C02AA3DBC53"
+    ],
+    "hunter/game system data/juice/talent/warlock_skill_talent_shield_tier_7_invulnerability.mtalent": [
+      "0B88A6BC5E42EBBE0009184453D9E03A"
+    ],
+    "hunter/game system data/juice/talent/warlock_skill_talent_trap_repair_tier_7_status_effect_immunity.mtalent": [
+      "3797E3755E862A5C0005550FDD90F71B"
+    ],
+    "hunter/game system data/juice/talent/warlock_talent_active_skills_increase_damage.mtalent": [
+      "0B88A6BC5DF3759D00039707E8F06080"
+    ],
+    "hunter/game system data/juice/talent/warlock_talent_active_skills_increase_damage_perfect.mtalent": [
+      "B00501356982E8A1000373CC942A2D84"
+    ],
+    "hunter/game system data/juice/talent/warlock_talent_armor_kits_overcharge.mtalent": [
+      "0B88A6BC5DF37581000396FD23008E81"
+    ],
+    "hunter/game system data/juice/talent/warlock_talent_armor_kits_overcharge_perfect.mtalent": [
+      "9E75F5EF673B3C1400036D0A436552EF"
+    ],
+    "hunter/game system data/juice/talent/warlock_talent_bonus_armor_grants_damage.mtalent": [
+      "3797E3755DB309A50009C8572385DC7D"
+    ],
+    "hunter/game system data/juice/talent/warlock_talent_bonus_armor_grants_damage_perfect.mtalent": [
+      "346395BC5E21AE2E0003A48C71C18DED"
+    ],
+    "hunter/game system data/juice/talent/warlock_talent_cover_to_cover_grants_group_bonus_armor.mtalent": [
+      "0B88A6BC5DC1712C00045A2D61B789F1"
+    ],
+    "hunter/game system data/juice/talent/warlock_talent_cover_to_cover_grants_group_bonus_armor_perfect.mtalent": [
+      "C487423D67EFD77F00060C8EC85BB448"
+    ],
+    "hunter/game system data/juice/talent/warlock_talent_crits_increase_damage.mtalent": [
+      "0B88A6BC5DFCC663000F4D9A62BED3A6"
+    ],
+    "hunter/game system data/juice/talent/warlock_talent_crits_increase_damage_perfect.mtalent": [
+      "B0050135690050BA00038833C1D352A5"
+    ],
+    "hunter/game system data/juice/talent/warlock_talent_damage_dealt_and_damage_taken_increased.mtalent": [
+      "0B88A6BC5DC04E8D000355B9A1AA32E1"
+    ],
+    "hunter/game system data/juice/talent/warlock_talent_damage_dealt_and_damage_taken_increased_perfect.mtalent": [
+      "346395BC5E21BFCB00095A429E654930"
+    ],
+    "hunter/game system data/juice/talent/warlock_talent_deployed_skills_boost_allies.mtalent": [
+      "0B88A6BC5DC18DFA00059940F60809D0"
+    ],
+    "hunter/game system data/juice/talent/warlock_talent_deployed_skills_boost_allies_perfected.mtalent": [
+      "F58BDD5662CE8B23000380ECA9F690AE"
+    ],
+    "hunter/game system data/juice/talent/warlock_talent_disables_grants_nearby_bonus_armor.mtalent": [
+      "3797E3755DB30A000009C85FD71EBAED"
+    ],
+    "hunter/game system data/juice/talent/warlock_talent_disables_grants_nearby_bonus_armor_perfect.mtalent": [
+      "6CFEC5E6641AD25E00036D77DB5B0FA0"
+    ],
+    "hunter/game system data/juice/talent/warlock_talent_exotic_assault_rifle_mk3.mtalent": [
+      "0B88A6BC5DEFD5A3000550D6302DED2E"
+    ],
+    "hunter/game system data/juice/talent/warlock_talent_exotic_backpack_mk1a.mtalent": [
+      "0B88A6BC5DDD2159002E9A26AB520070"
+    ],
+    "hunter/game system data/juice/talent/warlock_talent_exotic_backpack_mk1b.mtalent": [
+      "0B88A6BC5DDD22960033EFC284CCB7F7"
+    ],
+    "hunter/game system data/juice/talent/warlock_talent_exotic_backpack_mk2.mtalent": [
+      "346395BC5EFF32B00003AB84932B6FB5"
+    ],
+    "hunter/game system data/juice/talent/warlock_talent_exotic_chest_mk1.mtalent": [
+      "0B88A6BC5DDFC57700035D421EDCAD9A"
+    ],
+    "hunter/game system data/juice/talent/warlock_talent_exotic_chest_mk2.mtalent": [
+      "346395BC5F1A96AB0003B9B00BB0C71C"
+    ],
+    "hunter/game system data/juice/talent/warlock_talent_exotic_holster_mk2.mtalent": [
+      "0B88A6BC5DE782750003A5CFAD8AD522"
+    ],
+    "hunter/game system data/juice/talent/warlock_talent_exotic_kneepads_mk2.mtalent": [
+      "0B88A6BC5DDBD7D7007BF4D8AA9F6B9A"
+    ],
+    "hunter/game system data/juice/talent/warlock_talent_exotic_lmg_kac_01.mtalent": [
+      "B3CF2E9261DBFBEB0003643F424C1A62"
+    ],
+    "hunter/game system data/juice/talent/warlock_talent_exotic_lmg_mk2.mtalent": [
+      "0B88A6BC5DEFD5B7000550DB1DFBDEC5"
+    ],
+    "hunter/game system data/juice/talent/warlock_talent_exotic_marksman_mk2.mtalent": [
+      "3797E3755E99DCB60005857430558CA0"
+    ],
+    "hunter/game system data/juice/talent/warlock_talent_exotic_marksman_svd_01.mtalent": [
+      "B3CF2E92615AA7180003639A6AA023B2"
+    ],
+    "hunter/game system data/juice/talent/warlock_talent_exotic_mask_mk1.mtalent": [
+      "0B88A6BC5DE782990003A5D488D5EC75"
+    ],
+    "hunter/game system data/juice/talent/warlock_talent_exotic_mask_mk2.mtalent": [
+      "3797E3755E8C9ABF00051B8CB27E6304"
+    ],
+    "hunter/game system data/juice/talent/warlock_talent_exotic_mask_mk3.mtalent": [
+      "B3CF2E92615AB42A000363A1DD6F10B9"
+    ],
+    "hunter/game system data/juice/talent/warlock_talent_exotic_pistol_mk2.mtalent": [
+      "0B88A6BC5DEFD57D000550D159ECF6AF"
+    ],
+    "hunter/game system data/juice/talent/warlock_talent_exotic_rifle_mk4.mtalent": [
+      "0B88A6BC5DE77F280003A5CAAE694F9E"
+    ],
+    "hunter/game system data/juice/talent/warlock_talent_exotic_smg_mk2.mtalent": [
+      "0B88A6BC5DEFD5FF000550E0111F35E7"
+    ],
+    "hunter/game system data/juice/talent/warlock_talent_headshot_kills_increase_next_weapon_hit.mtalent": [
+      "3797E3755E9745BA000D87B8E0996707"
+    ],
+    "hunter/game system data/juice/talent/warlock_talent_headshot_kills_increase_next_weapon_hit_perfect.mtalent": [
+      "3797E3755E99DD6A0005A994DCC9CE2F"
+    ],
+    "hunter/game system data/juice/talent/warlock_talent_healing_allies_buffs_them.mtalent": [
+      "0B88A6BC5DF375A60003970C51F21D24"
+    ],
+    "hunter/game system data/juice/talent/warlock_talent_healing_allies_buffs_them_perfect.mtalent": [
+      "B005013569F99BAB0007E38E5D32B857"
+    ],
+    "hunter/game system data/juice/talent/warlock_talent_nearby_enemies_grant_bonus_armor.mtalent": [
+      "3797E3755E98AF2A000762E459BCB401"
+    ],
+    "hunter/game system data/juice/talent/warlock_talent_nearby_enemies_grant_bonus_armor_perfect.mtalent": [
+      "3797E3755E99DD5B0005A78F13740D3D"
+    ],
+    "hunter/game system data/juice/talent/warlock_talent_scope_aiming_increases_damage.mtalent": [
+      "0B88A6BC5DBC55F80003559BE0AF8AA5"
+    ],
+    "hunter/game system data/juice/talent/warlock_talent_scope_aiming_increases_damage_perfect.mtalent": [
+      "346395BC5E21B54600093F907666B9D0"
+    ],
+    "hunter/game system data/juice/talent/warlock_talent_shield_damage_grants_group_bonus_armor.mtalent": [
+      "3797E3755DB30A180009C8646400F59A"
+    ],
+    "hunter/game system data/juice/talent/warlock_talent_shield_damage_grants_group_bonus_armor_perfect.mtalent": [
+      "B00501356A6B4F9A001F0F6940DD0643"
+    ],
+    "hunter/game system data/juice/talent/warlock_talent_shield_grants_invulnerable_and_group_bonus_armor.mtalent": [
+      "0B88A6BC5DDB9A16000E22C12D7A6846"
+    ],
+    "hunter/game system data/juice/talent/warlock_talent_shield_grants_invulnerable_and_group_bonus_armor_perfect.mtalent": [
+      "346395BC5E21B9B500095454099C3F73"
+    ],
+    "hunter/game system data/juice/talent/warlock_talent_shock_enemies_near_deployed_skills.mtalent": [
+      "0B88A6BC5E26CBD40010293839792157"
+    ],
+    "hunter/game system data/juice/talent/warlock_talent_shock_enemies_near_deployed_skills_perfect.mtalent": [
+      "6CFEC5E665426D2D0011B67E3D5117CD"
+    ],
+    "hunter/game system data/juice/talent/warlock_talent_standing_near_allies_increases_damage.mtalent": [
+      "0B88A6BC5DFCCF3C0005A86BB2DEE698"
+    ],
+    "hunter/game system data/juice/talent/warlock_talent_standing_near_allies_increases_damage_perfect.mtalent": [
+      "6CFEC5E6641AD6050005504784CC208E"
+    ],
+    "hunter/game system data/juice/talent/warlock_talent_status_effects_increase_skill_damage_and_repair.mtalent": [
+      "0B88A6BC5DF3759200039702435FE95B"
+    ],
+    "hunter/game system data/juice/talent/warlock_talent_status_effects_increase_skill_damage_and_repair_perfect.mtalent": [
+      "346395BC5E21A91300039D9C23901054"
+    ],
+    "hunter/game system data/juice/talent/warlock_talent_staying_in_cover_grants_group_damage.mtalent": [
+      "3797E3755DB8789B00046ED82843C639"
+    ],
+    "hunter/game system data/juice/talent/warlock_talent_staying_in_cover_grants_group_damage_perfect.mtalent": [
+      "346395BC5E21B7A500094974B04BD41A"
+    ],
+    "hunter/game system data/juice/talent/warlock_talent_thrown_skills_explode.mtalent": [
+      "0B88A6BC5DFB4898000397EB75EFC16D"
+    ],
+    "hunter/game system data/juice/talent/warlock_talent_thrown_skills_explode_perfect.mtalent": [
+      "6CFEC5E66542772800120357FEB2190E"
+    ],
+    "hunter/game system data/juice/talent/warlock_talent_weapon_damage_grants_skill_damage.mtalent": [
+      "3797E3755DB30A560009C8696AA23E47"
+    ],
+    "hunter/game system data/juice/talent/warlock_talent_weapon_damage_grants_skill_damage_perfect.mtalent": [
+      "346395BC5E21AFC80003AB7A6146BEB5"
+    ],
+    "hunter/game system data/juice/talent/warlock_talent_weapon_hits_increase_skill_damage_and_skills_increase_weapon_damage.mtalent": [
+      "3797E3755E98AFA00007D53FEE341DDF"
+    ],
+    "hunter/game system data/juice/talent/warlock_talent_weapon_hits_increase_skill_damage_and_skills_increase_weapon_damage_perfect.mtalent": [
+      "3797E3755E99DD3C0005A3B40FA5C1DD"
+    ],
+    "hunter/game system data/juice/talent/warlock_talent_weapon_kills_grant_skill_tier.mtalent": [
+      "3797E3755E98AF5C00078D91DA1300EF"
+    ],
+    "hunter/game system data/juice/talent/warlock_talent_weapon_kills_grant_skill_tier_perfect.mtalent": [
+      "3797E3755E99DD4C0005A5C16AE5433B"
+    ],
+    "hunter/game system data/juice/talent/warlock_talent_weapon_swap_to_different_weapon_grants_damage.mtalent": [
+      "0B88A6BC5DC050FB000355C61BDF5F77"
+    ],
+    "hunter/game system data/juice/talent/warlock_talent_weapon_swap_to_different_weapon_grants_damage_perfect.mtalent": [
+      "C487423D6685028D0003C0E2A69D0871"
+    ]
+  }
+}

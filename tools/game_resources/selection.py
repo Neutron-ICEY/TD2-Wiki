@@ -185,6 +185,12 @@ def dependencies(root, selection, *, required_output=None):
         for path in skills['inputs']:
             required.add(relative(path))
     if selection['profile'] == 'daily':
+        if (root/'data/equipment/prototypes.json').is_file():
+            prototypes = read_document('data/equipment/prototypes.json')
+            require(prototypes.get('schema')==1 and isinstance(prototypes.get('inputs'),list),
+                    'INVALID_PROTOTYPE_DEPENDENCY_REGISTRATION')
+            for path in prototypes['inputs']:
+                required.add(relative(path))
         # Maintained recipes contain the exact map buckets and interaction files read by the projector.
         crafting = read_document('data/equipment/crafting.json')
         visit(crafting)

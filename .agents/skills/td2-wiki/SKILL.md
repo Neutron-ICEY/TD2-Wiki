@@ -16,6 +16,7 @@ description: 为 TD2 Wiki 工程任务定位维护源、发现已有工具、梳
 | JS Editor、共享数据与构建 | [组件关系](../../../docs/td2-reader-component-architecture.md)、[Editor 构建](../../../ui/editor/production/README.md)；`ui/editor/src/`、`ui/editor/production/build.cjs`；`tools/equipment/catalog.cjs` |
 | 稳定身份、页面与图片地址 | `publishing/registry.json`；`tools.identity` / `tools/identity.cjs`；[装备维护](../../../docs/equipment-maintenance.md)、[图片命名](../../../docs/IMAGE-NAMING-STANDARD.md)；当前地址从稳定 ID 解析 |
 | Wiki 首页与资料索引 | [首页维护](../../../docs/homepage.md)；`wiki/pages/site/首页.wiki`、`wiki/templates/TD2首页导航.wiki`；本地预览 `tools.homepage_preview` |
+| 伤害计算、NPC 属性投影与共享战斗事件 | [计算维护与验收](../../../docs/damage-simulator/README.md) · `tools.damage_simulator`、`simulator/index.mjs`；数据由正式装备、技能记录和当前原生资源生成 |
 | 装备导航 | `tools/brand_sets/navbox.py`、`navbox-records.cjs`；`ui/brand-sets/equipment-navbox.json` 负责排序和展开 |
 | 武器页面与导航 | [装备维护的武器资料](../../../docs/equipment-maintenance.md#武器资料)；`tools/equipment/weapon_projection.py`、`weapons.py`、`weapons_preview.py`；`TD2武器.lua` 消费共享装备记录。武器地址按顶级、具名、奇特、特有加前缀，具名入口重定向至原版页锚点，详见装备维护的「稳定身份与地址」 |
 | 图片、Sprite 和图集查询 | [资源工具](../../../tools/asset_import/README.md)；`tools.asset_import.library` 及 `data/asset-import/batches.json` |
