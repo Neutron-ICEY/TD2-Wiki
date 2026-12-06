@@ -1,0 +1,6 @@
+{
+  "name": "td2-huiji-simulator-build",
+  "private": true,
+  "version": "0.0.0",
+  "devDependencies": {"esbuild": "0.28.2"}
+}

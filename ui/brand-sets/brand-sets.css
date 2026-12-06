@@ -87,7 +87,7 @@
 }
 /* 共用展示 token 的唯一维护入口。永久组件可独立调用；不依赖页面标题。
    颜色按 TD2 组件作用域分别定义。 */
-.td2-brand, .td2-equipment-heading-card, .td2-brand-mode-controls, .td2-navbox {
+.td2-brand, .td2-equipment-heading-card, .td2-brand-mode-controls, .td2-navbox, .td2-simulator {
   --td2-quality-high-end-accent: #d6a348;
   --td2-quality-high-end-start: #95671f;
   --td2-quality-high-end-end: #242017;
@@ -177,7 +177,7 @@
 .td2-navbox-slot-watermark img { display: block; width: auto; height: auto; max-width: 40px; max-height: 40px; object-fit: contain; }
 .td2-navbox-current .td2-navbox-slot-watermark img { filter: brightness(0); }
 .td2-weapon-navbox .td2-navbox-slot-watermark.td2-navbox-talent { opacity: .85; }
-.td2-weapon-navbox .td2-navbox-card:has(> .td2-navbox-talent) { padding-inline-end: 48px; }
+.td2-navbox .td2-navbox-card:has(> .td2-navbox-slot-watermark) { padding-inline-end: 48px; }
 .mw-parser-output:has(.td2-brand) .td2-navbox-card:has(> .td2-navbox-slot-watermark) { grid-template-columns:var(--td2-nav-art-width, 40px) minmax(0, 1fr) 32px; column-gap:6px; padding-inline-end:6px; }
 .mw-parser-output:has(.td2-brand) .td2-navbox-slot-watermark { position:static; grid-column:3; grid-row:1; width:32px; height:32px; }
 .mw-parser-output:has(.td2-brand) .td2-navbox-slot-watermark img { max-width:100%; max-height:100%; }
@@ -509,9 +509,9 @@ body:has([data-td2-js-editor]) #td2-page-actions :is(a#td2-js-edit-entry, #td2-j
   .td2-brand .td2-brand-quality { line-height: 1.3; margin-block-start: 6px; }
 }
 
-.td2-brand, .td2-navbox { --td2-text-named: #FEA900; }
-.td2-navbox { --td2-quality-exotic-accent: #ff6337; }
-.td2-brand { --td2-text-quality: #FFAF10; --td2-text-emphasis: #FF6A13; }
+.td2-brand, .td2-navbox, .td2-simulator { --td2-text-named: #FEA900; }
+.td2-navbox, .td2-simulator { --td2-quality-exotic-accent: #ff6337; }
+.td2-brand, .td2-simulator { --td2-text-quality: #FFAF10; --td2-text-emphasis: #FF6A13; }
 .td2-brand .td2-named-grid .td2-equipment-heading-zh, .td2-brand .td2-named-grid .td2-equipment-heading-en, .td2-brand .td2-named-grid .td2-talent-title, .td2-brand .td2-text-gold { color: var(--td2-text-named); }
 .td2-brand .td2-text-orange { color: var(--td2-text-emphasis); }
 :is(.td2-gear-set, .td2-exotic-gear) .td2-text-red { color: red; }
@@ -603,6 +603,7 @@ html:has(body.ns-0.action-view, .td2-brand, [data-td2-js-editor]) { position:rel
 html:has(body.ns-0.action-view, .td2-brand, [data-td2-js-editor]) :is(body, #wiki-outer-body, #wiki-body) { background:transparent; }
 html:has(body.ns-0.action-view, .td2-brand, [data-td2-js-editor]) body { isolation:isolate; }
 html:has(body.ns-0.action-view, .td2-brand, [data-td2-js-editor]) body::before { content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; background:url("https://ubi-static-website-hosting-prod.ubisoft.com/division2/prod/f5ffcecf62deb64169a20a5f3c2dc35a.png") right top / auto max(100vh,1400px) no-repeat; filter:grayscale(1) invert(1) brightness(.7); mask-image:linear-gradient(to right,transparent 0%,#000 35%); }
+html body.ns-0.action-view:not(.simulator-preview):has(#td2-damage-simulator)::before { background-image:url("/wiki/Special:FilePath/TD2-UI-DamageSimulator-Background.png"); }
 
 .td2-brand .td2-attribute-grid { display: grid; grid-template-columns: var(--td2-heading-accent-width) 24px minmax(4em, 1fr) fit-content(65%); column-gap: 0; row-gap: 0; align-items: start; min-width: 0; }
 .td2-brand .td2-attribute-grid > .td2-equipment-row { display: contents; }

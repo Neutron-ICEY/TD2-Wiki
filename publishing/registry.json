@@ -2624,7 +2624,7 @@
       "namespace": 8,
       "related_entity": null,
       "ownership": "manual",
-      "change_reason": "Theme release candidate: retain existing Common rules; opt-in Light/Auto with default Dark. Not deployed. 2026-10-27: 全站拉丁字母及数字 Sansation Regular；仅字体增量发布为 r1798，保留未发布主题规则；见 publishing/history/site-sansation-live-20261027-001.json。",
+      "change_reason": "维护全站 Sansation 字体和仅作用于 TD2 自定义页脚的布局与链接样式。",
       "asset_relationships": [],
       "content_model": "css"
     },
@@ -10296,8 +10296,8 @@
     {
       "id": "equipment-page-improvised",
       "kind": "pages",
-      "source": "wiki/pages/equipment/装备规则-临时制作.wiki",
-      "title": "装备规则-临时制作",
+      "source": "wiki/pages/equipment/顶级装备-临时制作.wiki",
+      "title": "顶级装备-临时制作",
       "namespace": 0,
       "related_entity": "page:临时制作",
       "ownership": "generated",
@@ -34573,6 +34573,708 @@
         "status": "ready"
       },
       "content_sha256": "3f2365b7ac05b74c13ff1bc22d713d5b6f6475526b5fd3a39f30788df68850a3"
+    },
+    {
+      "id": "prototype-sprite-n1691713697",
+      "kind": "assets",
+      "source": "assets/prototypes/TD2-UI-MenuPrototypeCache-Icon.png",
+      "title": "File:TD2-UI-MenuPrototypeCache-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "asset_relationships": [],
+      "change_reason": "原型物品的原生界面图标。",
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "UI",
+        "subtype": null,
+        "english_label": "Menu Prototype Cache",
+        "evidence": [
+          "hunter/game system data/juice/item/sealed_cache_prototype_random_equipment.mitem#1EAD798669EB4BAC002E3B2CD536BFDA",
+          "hunter/ui/spritesheets/ui_crafting_spritesheet3.spritesheet#menu_prototype_cache"
+        ],
+        "status": "ready"
+      },
+      "native_image_source": "data/asset-import/native-icons.json#prototype-sprite-n1691713697",
+      "image_source_kind": "game_native",
+      "content_sha256": "a4a9b07cf2610cc8c0c514789dc576aa7d202f87a7d286a843093b9d5328d5af"
+    },
+    {
+      "id": "prototype-sprite-1986265405",
+      "kind": "assets",
+      "source": "assets/prototypes/TD2-Material-PrototypeCore-Icon.png",
+      "title": "File:TD2-Material-PrototypeCore-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "asset_relationships": [],
+      "change_reason": "原型物品的原生界面图标。",
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Material",
+        "subtype": null,
+        "english_label": "Prototype Core",
+        "evidence": [
+          "hunter/game system data/juice/item/ri_prototype_core.mitem#9327A0E16AFC74340003E0E70AF07FEE",
+          "hunter/ui/spritesheets/ui_crafting_spritesheet3.spritesheet#prototype_gear_material"
+        ],
+        "status": "ready"
+      },
+      "native_image_source": "data/asset-import/native-icons.json#prototype-sprite-1986265405",
+      "image_source_kind": "game_native",
+      "content_sha256": "fc562fa499526aa4628a04473cdba95be1422e2632c20e39515622f44d6d4027"
+    },
+    {
+      "id": "prototype-sprite-1094979362",
+      "kind": "assets",
+      "source": "assets/prototypes/TD2-UI-SchematicWeapon-Icon.png",
+      "title": "File:TD2-UI-SchematicWeapon-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "asset_relationships": [],
+      "change_reason": "原型物品的原生界面图标。",
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "UI",
+        "subtype": null,
+        "english_label": "Schematic Weapon",
+        "evidence": [
+          "hunter/game system data/juice/item/prototype_layout_weapon_b_1.mitem#1EAD79866A5F8210000B4BF845A9BA75",
+          "hunter/ui/spritesheets/ui_generic_menu_spritesheet_3.spritesheet#schematic_weapon"
+        ],
+        "status": "ready"
+      },
+      "native_image_source": "data/asset-import/native-icons.json#prototype-sprite-1094979362",
+      "image_source_kind": "game_native",
+      "content_sha256": "3b31cca382007115bffc6660973dcb140979d6c3c6553b457d07bec6457898d9"
+    },
+    {
+      "id": "prototype-sprite-425384859",
+      "kind": "assets",
+      "source": "assets/prototypes/TD2-UI-SchematicGear-Icon.png",
+      "title": "File:TD2-UI-SchematicGear-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "asset_relationships": [],
+      "change_reason": "原型物品的原生界面图标。",
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "UI",
+        "subtype": null,
+        "english_label": "Schematic Gear",
+        "evidence": [
+          "hunter/game system data/juice/item/prototype_layout_gearset_b_1.mitem#1EAD79866A609A98000AA8823D675971",
+          "hunter/ui/spritesheets/ui_generic_menu_spritesheet_3.spritesheet#schematic_gear"
+        ],
+        "status": "ready"
+      },
+      "native_image_source": "data/asset-import/native-icons.json#prototype-sprite-425384859",
+      "image_source_kind": "game_native",
+      "content_sha256": "6b8290c7b4401aa5f683809e24dffcdb8b49d125b806c6984f4133ca16327b01"
+    },
+    {
+      "id": "prototype-sprite-710137565",
+      "kind": "assets",
+      "source": "assets/prototypes/TD2-UI-PrototypeLayout-Icon.png",
+      "title": "File:TD2-UI-PrototypeLayout-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "asset_relationships": [],
+      "change_reason": "原型物品的原生界面图标。",
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "UI",
+        "subtype": null,
+        "english_label": "Prototype Layout",
+        "evidence": [
+          "hunter/game system data/juice/item/prototype_layout_wildcard_x_1.mitem#1EAD79866A60A842000AA8E28F144140",
+          "hunter/ui/spritesheets/ui_generic_menu_spritesheet_3.spritesheet#prototype_layout"
+        ],
+        "status": "ready"
+      },
+      "native_image_source": "data/asset-import/native-icons.json#prototype-sprite-710137565",
+      "image_source_kind": "game_native",
+      "content_sha256": "1e4ac8a528ee20f1fe0ee89e541f516a258b9f89cdc277a2a5ebe0f309ff52a4"
+    },
+    {
+      "id": "prototype-sprite-788399982",
+      "kind": "assets",
+      "source": "assets/prototypes/TD2-UI-SchematicBrand-Icon.png",
+      "title": "File:TD2-UI-SchematicBrand-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "asset_relationships": [],
+      "change_reason": "原型物品的原生界面图标。",
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "UI",
+        "subtype": null,
+        "english_label": "Schematic Brand",
+        "evidence": [
+          "hunter/game system data/juice/item/prototype_layout_brandset_b_1.mitem#1EAD79866A60A51F000AA8BE30AB4492",
+          "hunter/ui/spritesheets/ui_generic_menu_spritesheet_3.spritesheet#schematic_brand"
+        ],
+        "status": "ready"
+      },
+      "native_image_source": "data/asset-import/native-icons.json#prototype-sprite-788399982",
+      "image_source_kind": "game_native",
+      "content_sha256": "0dd0d8cda61fb87b6916f66a3829be89f7c5ee49b6375354bbf744df5fa4cf16"
+    },
+    {
+      "id": "td2-ui-damage-simulator-backpack-atlas1-icon",
+      "kind": "assets",
+      "source": "assets/site/damage-simulator/TD2-UI-DamageSimulatorBackpackAtlas1-Icon.png",
+      "title": "File:TD2-UI-DamageSimulatorBackpackAtlas1-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "generated",
+      "generator": "tools.damage_simulator.huiji --stage-art",
+      "change_reason": "模拟器游戏原生界面素材。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "UI",
+        "subtype": null,
+        "english_label": "DamageSimulatorBackpackAtlas1-Icon",
+        "evidence": [
+          "tools/damage_simulator/huiji/art.py"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "7eb8c4944dcef82971de84a2c3cfc50c5f0ef0d8a8fba8eb3203a778b881e42c"
+    },
+    {
+      "id": "td2-ui-damage-simulator-chest-atlas1-icon",
+      "kind": "assets",
+      "source": "assets/site/damage-simulator/TD2-UI-DamageSimulatorChestAtlas1-Icon.png",
+      "title": "File:TD2-UI-DamageSimulatorChestAtlas1-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "generated",
+      "generator": "tools.damage_simulator.huiji --stage-art",
+      "change_reason": "模拟器游戏原生界面素材。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "UI",
+        "subtype": null,
+        "english_label": "DamageSimulatorChestAtlas1-Icon",
+        "evidence": [
+          "tools/damage_simulator/huiji/art.py"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "960d1df1b535f4e84322f70d16176279d7469e7bd53f99fabb3fc8abc1fb19b9"
+    },
+    {
+      "id": "td2-ui-damage-simulator-equipped-primary-icon",
+      "kind": "assets",
+      "source": "assets/site/damage-simulator/TD2-UI-DamageSimulatorEquippedPrimary-Icon.png",
+      "title": "File:TD2-UI-DamageSimulatorEquippedPrimary-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "generated",
+      "generator": "tools.damage_simulator.huiji --stage-art",
+      "change_reason": "模拟器游戏原生界面素材。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "UI",
+        "subtype": null,
+        "english_label": "DamageSimulatorEquippedPrimary-Icon",
+        "evidence": [
+          "tools/damage_simulator/huiji/art.py"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "daf03bb09c2ea485c96a0106f43853a11cdd6751f98aa2c2e6e7f64363298d1f"
+    },
+    {
+      "id": "td2-ui-damage-simulator-equipped-secondary-icon",
+      "kind": "assets",
+      "source": "assets/site/damage-simulator/TD2-UI-DamageSimulatorEquippedSecondary-Icon.png",
+      "title": "File:TD2-UI-DamageSimulatorEquippedSecondary-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "generated",
+      "generator": "tools.damage_simulator.huiji --stage-art",
+      "change_reason": "模拟器游戏原生界面素材。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "UI",
+        "subtype": null,
+        "english_label": "DamageSimulatorEquippedSecondary-Icon",
+        "evidence": [
+          "tools/damage_simulator/huiji/art.py"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "e4c05c1512fcf4cc0cf7e7436ccd3b76c2bdd34420b0a803e3b2eef2376f826f"
+    },
+    {
+      "id": "td2-ui-damage-simulator-equipped-sidearm-icon",
+      "kind": "assets",
+      "source": "assets/site/damage-simulator/TD2-UI-DamageSimulatorEquippedSidearm-Icon.png",
+      "title": "File:TD2-UI-DamageSimulatorEquippedSidearm-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "generated",
+      "generator": "tools.damage_simulator.huiji --stage-art",
+      "change_reason": "模拟器游戏原生界面素材。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "UI",
+        "subtype": null,
+        "english_label": "DamageSimulatorEquippedSidearm-Icon",
+        "evidence": [
+          "tools/damage_simulator/huiji/art.py"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "b1a5fc3dffe365005a0c140ad8b4d7ac897da27e27c1a74bf317fec532ffc0a1"
+    },
+    {
+      "id": "td2-ui-damage-simulator-gloves-atlas1-icon",
+      "kind": "assets",
+      "source": "assets/site/damage-simulator/TD2-UI-DamageSimulatorGlovesAtlas1-Icon.png",
+      "title": "File:TD2-UI-DamageSimulatorGlovesAtlas1-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "generated",
+      "generator": "tools.damage_simulator.huiji --stage-art",
+      "change_reason": "模拟器游戏原生界面素材。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "UI",
+        "subtype": null,
+        "english_label": "DamageSimulatorGlovesAtlas1-Icon",
+        "evidence": [
+          "tools/damage_simulator/huiji/art.py"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "d3d009b4772bb244eb127cf6594b4483bf1cc7f6fc8bbfb76a881af0bc296eaa"
+    },
+    {
+      "id": "td2-ui-damage-simulator-holster-atlas1-icon",
+      "kind": "assets",
+      "source": "assets/site/damage-simulator/TD2-UI-DamageSimulatorHolsterAtlas1-Icon.png",
+      "title": "File:TD2-UI-DamageSimulatorHolsterAtlas1-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "generated",
+      "generator": "tools.damage_simulator.huiji --stage-art",
+      "change_reason": "模拟器游戏原生界面素材。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "UI",
+        "subtype": null,
+        "english_label": "DamageSimulatorHolsterAtlas1-Icon",
+        "evidence": [
+          "tools/damage_simulator/huiji/art.py"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "0a59091b49fccfc7aca07e1d4034378334e8690253406f80736d49ddc9c52156"
+    },
+    {
+      "id": "td2-ui-damage-simulator-information-icon",
+      "kind": "assets",
+      "source": "assets/site/damage-simulator/TD2-UI-DamageSimulatorInformation-Icon.png",
+      "title": "File:TD2-UI-DamageSimulatorInformation-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "generated",
+      "generator": "tools.damage_simulator.huiji --stage-art",
+      "change_reason": "模拟器游戏原生界面素材。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "UI",
+        "subtype": null,
+        "english_label": "DamageSimulatorInformation-Icon",
+        "evidence": [
+          "tools/damage_simulator/huiji/art.py"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "12251575fae13f1eeb20de36d25a3043153710d32af10a9b2f80c00290adeed5"
+    },
+    {
+      "id": "td2-ui-damage-simulator-kneepads-atlas1-icon",
+      "kind": "assets",
+      "source": "assets/site/damage-simulator/TD2-UI-DamageSimulatorKneepadsAtlas1-Icon.png",
+      "title": "File:TD2-UI-DamageSimulatorKneepadsAtlas1-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "generated",
+      "generator": "tools.damage_simulator.huiji --stage-art",
+      "change_reason": "模拟器游戏原生界面素材。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "UI",
+        "subtype": null,
+        "english_label": "DamageSimulatorKneepadsAtlas1-Icon",
+        "evidence": [
+          "tools/damage_simulator/huiji/art.py"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "37e0d0507a3db6acbe496680e1161fdb149941b6bbe82b59389f51512b950abd"
+    },
+    {
+      "id": "td2-ui-damage-simulator-mask-atlas1-icon",
+      "kind": "assets",
+      "source": "assets/site/damage-simulator/TD2-UI-DamageSimulatorMaskAtlas1-Icon.png",
+      "title": "File:TD2-UI-DamageSimulatorMaskAtlas1-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "generated",
+      "generator": "tools.damage_simulator.huiji --stage-art",
+      "change_reason": "模拟器游戏原生界面素材。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "UI",
+        "subtype": null,
+        "english_label": "DamageSimulatorMaskAtlas1-Icon",
+        "evidence": [
+          "tools/damage_simulator/huiji/art.py"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "347f361e39f39163e4ab9767a324d8c4f4456464d6834e11cffb50f1250ba7e9"
+    },
+    {
+      "id": "td2-ui-damage-simulator-star-icon",
+      "kind": "assets",
+      "source": "assets/site/damage-simulator/TD2-UI-DamageSimulatorStar-Icon.png",
+      "title": "File:TD2-UI-DamageSimulatorStar-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "generated",
+      "generator": "tools.damage_simulator.huiji --stage-art",
+      "change_reason": "模拟器游戏原生界面素材。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "UI",
+        "subtype": null,
+        "english_label": "DamageSimulatorStar-Icon",
+        "evidence": [
+          "tools/damage_simulator/huiji/art.py"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "3b17e7a6c38a4c2669da7a74160eeb047aa4fc34ff37de716ddaafa4edd2e480"
+    },
+    {
+      "id": "td2-ui-damage-simulator-talents-atlas1-icon",
+      "kind": "assets",
+      "source": "assets/site/damage-simulator/TD2-UI-DamageSimulatorTalentsAtlas1-Icon.png",
+      "title": "File:TD2-UI-DamageSimulatorTalentsAtlas1-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "generated",
+      "generator": "tools.damage_simulator.huiji --stage-art",
+      "change_reason": "模拟器游戏原生界面素材。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "UI",
+        "subtype": null,
+        "english_label": "DamageSimulatorTalentsAtlas1-Icon",
+        "evidence": [
+          "tools/damage_simulator/huiji/art.py"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "c36db30ebfd6729326f0a50226f1b7fa92102fd845ad45638e11ab70631ba0a2"
+    },
+    {
+      "id": "td2-ui-damage-simulator-ui-generic-menu-spritesheet3675806809-icon",
+      "kind": "assets",
+      "source": "assets/site/damage-simulator/TD2-UI-DamageSimulatorUiGenericMenuSpritesheet3675806809-Icon.png",
+      "title": "File:TD2-UI-DamageSimulatorUiGenericMenuSpritesheet3675806809-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "generated",
+      "generator": "tools.damage_simulator.huiji --stage-art",
+      "change_reason": "模拟器游戏原生界面素材。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "UI",
+        "subtype": null,
+        "english_label": "DamageSimulatorUiGenericMenuSpritesheet3675806809-Icon",
+        "evidence": [
+          "tools/damage_simulator/huiji/art.py"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "ed8424c0bfd5493fa166b965c4c62e75e531663bfd320dba62bd689feee2714c"
+    },
+    {
+      "id": "td2-ui-damage-simulator-ui-generic-menu-spritesheet3815563604-icon",
+      "kind": "assets",
+      "source": "assets/site/damage-simulator/TD2-UI-DamageSimulatorUiGenericMenuSpritesheet3815563604-Icon.png",
+      "title": "File:TD2-UI-DamageSimulatorUiGenericMenuSpritesheet3815563604-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "generated",
+      "generator": "tools.damage_simulator.huiji --stage-art",
+      "change_reason": "模拟器游戏原生界面素材。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "UI",
+        "subtype": null,
+        "english_label": "DamageSimulatorUiGenericMenuSpritesheet3815563604-Icon",
+        "evidence": [
+          "tools/damage_simulator/huiji/art.py"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "e164949884227d0ff4494814c1802c77fa9321658087bdd54cdc2cdb9285699c"
+    },
+    {
+      "id": "td2-ui-damage-simulator-ui-generic-menu-spritesheet3923041048-icon",
+      "kind": "assets",
+      "source": "assets/site/damage-simulator/TD2-UI-DamageSimulatorUiGenericMenuSpritesheet3923041048-Icon.png",
+      "title": "File:TD2-UI-DamageSimulatorUiGenericMenuSpritesheet3923041048-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "generated",
+      "generator": "tools.damage_simulator.huiji --stage-art",
+      "change_reason": "模拟器游戏原生界面素材。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "UI",
+        "subtype": null,
+        "english_label": "DamageSimulatorUiGenericMenuSpritesheet3923041048-Icon",
+        "evidence": [
+          "tools/damage_simulator/huiji/art.py"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "9274fc1fa5ed4dd77fb523b80c379c15f62f4918ab8c0ea5ed04b3802146ae76"
+    },
+    {
+      "id": "td2-ui-damage-simulator-vanitybackpacks-atlas1-icon",
+      "kind": "assets",
+      "source": "assets/site/damage-simulator/TD2-UI-DamageSimulatorVanitybackpacksAtlas1-Icon.png",
+      "title": "File:TD2-UI-DamageSimulatorVanitybackpacksAtlas1-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "generated",
+      "generator": "tools.damage_simulator.huiji --stage-art",
+      "change_reason": "模拟器游戏原生界面素材。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "UI",
+        "subtype": null,
+        "english_label": "DamageSimulatorVanitybackpacksAtlas1-Icon",
+        "evidence": [
+          "tools/damage_simulator/huiji/art.py"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "21aa127bcf89a4131394a7919dc78d720a53d166789070bb4518e71622687ff0"
+    },
+    {
+      "id": "td2-ui-damage-simulator-vanitygloves-atlas1-icon",
+      "kind": "assets",
+      "source": "assets/site/damage-simulator/TD2-UI-DamageSimulatorVanityglovesAtlas1-Icon.png",
+      "title": "File:TD2-UI-DamageSimulatorVanityglovesAtlas1-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "generated",
+      "generator": "tools.damage_simulator.huiji --stage-art",
+      "change_reason": "模拟器游戏原生界面素材。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "UI",
+        "subtype": null,
+        "english_label": "DamageSimulatorVanityglovesAtlas1-Icon",
+        "evidence": [
+          "tools/damage_simulator/huiji/art.py"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "90f4bba314aa4dc8156f1dcddd11065395eaab61fe01fafe9e2902e56401afb7"
+    },
+    {
+      "id": "td2-ui-damage-simulator-guide-loadout-batch-screenshot",
+      "kind": "assets",
+      "source": "assets/site/damage-simulator-guide/TD2-UI-DamageSimulatorGuide-LoadoutBatch-Screenshot.png",
+      "title": "File:TD2-UI-DamageSimulatorGuide-LoadoutBatch-Screenshot.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "模拟器玩家指南实机配图。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "UI",
+        "subtype": null,
+        "english_label": "DamageSimulatorGuide-LoadoutBatch-Screenshot",
+        "evidence": [
+          "tools/damage_simulator/wiki_ui.browser.test.cjs"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "67fadf2ee5dcdd45a2133dd9c7648b2a7a5f85a438d1296d20808957fd9e5b2a"
+    },
+    {
+      "id": "td2-ui-damage-simulator-guide-npc-and-charts-screenshot",
+      "kind": "assets",
+      "source": "assets/site/damage-simulator-guide/TD2-UI-DamageSimulatorGuide-NpcAndCharts-Screenshot.png",
+      "title": "File:TD2-UI-DamageSimulatorGuide-NpcAndCharts-Screenshot.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "模拟器玩家指南实机配图。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "UI",
+        "subtype": null,
+        "english_label": "DamageSimulatorGuide-NpcAndCharts-Screenshot",
+        "evidence": [
+          "tools/damage_simulator/wiki_ui.browser.test.cjs"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "8ecc201b5c04a8ae368ca61627bad00ef9416daa9fe8e907dc4fbe3657c33469"
+    },
+    {
+      "id": "td2-ui-damage-simulator-guide-overview-screenshot",
+      "kind": "assets",
+      "source": "assets/site/damage-simulator-guide/TD2-UI-DamageSimulatorGuide-Overview-Screenshot.png",
+      "title": "File:TD2-UI-DamageSimulatorGuide-Overview-Screenshot.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "模拟器玩家指南实机配图。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "UI",
+        "subtype": null,
+        "english_label": "DamageSimulatorGuide-Overview-Screenshot",
+        "evidence": [
+          "tools/damage_simulator/wiki_ui.browser.test.cjs"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "7092b77b75abf9be5ea12e7f0f238d169b5a3230858a6cad5938e5eceff37190"
+    },
+    {
+      "id": "td2-ui-damage-simulator-guide-stats-and-buffs-screenshot",
+      "kind": "assets",
+      "source": "assets/site/damage-simulator-guide/TD2-UI-DamageSimulatorGuide-StatsAndBuffs-Screenshot.png",
+      "title": "File:TD2-UI-DamageSimulatorGuide-StatsAndBuffs-Screenshot.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "模拟器玩家指南实机配图。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "UI",
+        "subtype": null,
+        "english_label": "DamageSimulatorGuide-StatsAndBuffs-Screenshot",
+        "evidence": [
+          "tools/damage_simulator/wiki_ui.browser.test.cjs"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "4eebbefd9639505d21cba759168d6c7ecfbbf2f878ad3a74bfc6487692b05ef1"
+    },
+    {
+      "id": "td2-ui-damage-simulator-guide-weapon-drawer-screenshot",
+      "kind": "assets",
+      "source": "assets/site/damage-simulator-guide/TD2-UI-DamageSimulatorGuide-WeaponDrawer-Screenshot.png",
+      "title": "File:TD2-UI-DamageSimulatorGuide-WeaponDrawer-Screenshot.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "模拟器玩家指南实机配图。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "UI",
+        "subtype": null,
+        "english_label": "DamageSimulatorGuide-WeaponDrawer-Screenshot",
+        "evidence": [
+          "tools/damage_simulator/wiki_ui.browser.test.cjs"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "bc141146de69d6229c4a4c91ba753d09f8398b79c708df8bdd86b8cba859c3cc"
+    },
+    {
+      "id": "site-damage-simulator",
+      "kind": "pages",
+      "source": "wiki/pages/site/配装伤害模拟器.wiki",
+      "title": "配装伤害模拟器",
+      "namespace": 0,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "配装模拟器工具页与玩家指南。",
+      "asset_relationships": []
+    },
+    {
+      "id": "site-damage-simulator-guide",
+      "kind": "pages",
+      "source": "wiki/pages/site/指南-配装伤害模拟器.wiki",
+      "title": "指南-配装伤害模拟器",
+      "namespace": 0,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "配装模拟器工具页与玩家指南。",
+      "asset_relationships": [
+        "td2-ui-damage-simulator-guide-loadout-batch-screenshot",
+        "td2-ui-damage-simulator-guide-npc-and-charts-screenshot",
+        "td2-ui-damage-simulator-guide-overview-screenshot",
+        "td2-ui-damage-simulator-guide-stats-and-buffs-screenshot",
+        "td2-ui-damage-simulator-guide-weapon-drawer-screenshot"
+      ]
+    },
+    {
+      "id": "damage-simulator-background",
+      "kind": "assets",
+      "source": "assets/site/damage-simulator/TD2-UI-DamageSimulator-Background.png",
+      "title": "File:TD2-UI-DamageSimulator-Background.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "工具页在灰机站内加载原有 Wiki 背景。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "UI",
+        "subtype": null,
+        "english_label": "Damage Simulator",
+        "evidence": [
+          "https://ubi-static-website-hosting-prod.ubisoft.com/division2/prod/f5ffcecf62deb64169a20a5f3c2dc35a.png",
+          "与原有预览素材逐字节一致。"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "056e7c27b2a0df9c76810f33554587c251027e4438f479432d951c969bad48ea"
     }
   ]
 }

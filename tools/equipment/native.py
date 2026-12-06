@@ -121,7 +121,7 @@ class Native:
             if not parent:return
             source=record['_source'];document=self.document(source)
             matches=[r for r in document['resources'] if r['internal_name']==parent]
-            if not matches and record['resource_type']=='WeaponItem':
+            if not matches and record['resource_type'] in ('WeaponItem','ArmorItem'):
                 inherited=self.definition(source,name=parent)
                 if inherited:matches=[inherited]
             if not matches:

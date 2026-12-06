@@ -40,3 +40,5 @@ git config --local td2sync.full ../../Workspace/WEB-TD2-Wiki
 同步工具沿协作仓原有允许列表和 `td2-manual` 规则处理共享源。Registry 登记的 Wiki 图片二进制、原始解包库、第三方应用提取及内部对照资料留在完整工程。隔离按分发登记的摘要和内部路径执行。协作仓原有 README 配图与图表验证夹具按原范围维护。[分发登记](publishing-contract.md#分发登记)
 
 Wiki 页面和前端资源的生成、登记、灰机发布及回退仍由原工具负责。[装备维护](equipment-maintenance.md) · [部署](deployment.md)
+
+模拟器兼容层的固定修订程序集、预设原件、选项字典及从字典生成的数值对照表仅留完整仓。公共构建使用 Wiki 原生单配装交换；详细范围见[分发登记](../publishing/distribution-holds.json)。

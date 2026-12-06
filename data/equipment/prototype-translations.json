@@ -1,0 +1,36 @@
+{
+  "strings": {
+    "1EAD79866AFAE27E000C9B842B3732D0": ["Advanced Attribute Schematic. Found in the Advanced Weapon Schematic caches.", "高级属性方案。可在高级武器方案贮藏箱中获得。"],
+    "1EAD79866AFAE354000CA55C52C77794": ["Experimental Attribute Schematic of the highest quality. Found in the Experimental Group A Schematic caches.", "最高品质的实验性属性方案。可在实验性 A 组方案贮藏箱中获得。"],
+    "1EAD79866AFAECDC0005E749A8A07D84": ["Advanced Attribute Schematic. Found in the Advanced Gear Schematic caches.", "高级属性方案。可在高级装备方案贮藏箱中获得。"],
+    "1EAD79866AFAECEE0005E74A83D9CF5C": ["Experimental Attribute Schematic of the highest quality. Found in the Experimental Group B Schematic caches.", "最高品质的实验性属性方案。可在实验性 B 组方案贮藏箱中获得。"],
+    "1EAD79866AFC779C0006D3C371C4FA13": ["Body Armor Talent Schematic. Part of the Body Armor Talent Schematic caches at the Prototype Requisition vendor.", "防弹衣天赋方案。可在原型征调商人处的防弹衣天赋方案贮藏箱中获得。"],
+    "1EAD79866AFC77B50006D3C4DF194507": ["Backpack Talent Schematic. Part of the Backpack Talent Schematic caches at the Prototype Requisition vendor.", "背包天赋方案。可在原型征调商人处的背包天赋方案贮藏箱中获得。"],
+    "32D246155C9D25F30004116BD66C160F": ["Weapon Balancing Cache", "武器平衡测试贮藏箱"],
+    "346395BC5D5BAB8400037EECCE058F36": ["KSG Shotgun", "KSG 霰弹枪"],
+    "40EFA9D56A9ECB1D000395B98BADFB9E": ["<color name=\"legendary_orange\">Wizard's Vest</color>", "<color name=\"legendary_orange\">巫师背心</color>"],
+    "46B416455594E7630003DF9618542A5F": ["586 Magnum", "586 马格南"],
+    "4F5DDEA253E3B36D00001E562C5671D6": ["Movement Speed", "移动速度"],
+    "4F5DDEA253F6F6BA00000DE7149D7455": ["Base Weapon Damage", "基础武器伤害"],
+    "843210E16AFEC3D9001980D9B64FA9FA": ["Blizzard", "暴风雪"],
+    "8A1D01B1670CCB8A0006FDE0CAB2A189": ["Assaultrifle Weapon Tester", "测试用突击步枪"],
+    "8A1D01B1670CDCE40008487EE243403E": ["Submachine Gun Weapon Tester", "测试用冲锋枪"],
+    "8A1D01B1670CE112000755A05625F56E": ["Light Machine Gun Weapon Tester", "测试用轻机枪"],
+    "8A1D01B1670CE20E0006C0F8F0FD68AA": ["Sidearm Weapon Tester", "测试用随身武器"],
+    "8A1D01B1670CE30A0006B1713B78CB9B": ["Shotgun Weapon Tester", "测试用霰弹枪"],
+    "8A1D01B1670CE3440006B175E691D731": ["Rifle Weapon Tester", "测试用步枪"],
+    "D51FDD3159707AD80099B936012D3ED8": ["QC Instakill", "质检用一击击杀"]
+  },
+  "attributeLabels": {
+    "04B83DF56AB3889100168D983D532B32": ["y8s4_season9_isac_core_augment_efficiency_start_value_percentage", "ISAC 核心强化效率起始值"],
+    "04B83DF56AB3889100168D99AE79EBAF": ["y8s4_season9_isac_core_augment_efficiency_end_value_percentage", "ISAC 核心强化效率终值"],
+    "3797E3755B885C61000239B175F90E8D": ["talent_chest_missing_armor_increases_weapon_damage_P1_weapon_damage", "狂战士每档武器伤害加成"],
+    "C541AEEB692EE990000A510AC83E7A43": ["talent_augment_synesthesia_cooldown_reduction_time", "通感技能冷却缩短时间"],
+    "C541AEEB692EEE9D000A5A803BA2883C": ["talent_augment_paradox_ammo_refill", "悖论弹匣装填弹数"],
+    "C541AEEB693197F40010DA9673332492": ["talent_augment_quantum_damage_resistance_duration", "量子伤害抗性持续时间"],
+    "C541AEEB69AFCA8000037CF1E1DAB34B": ["talent_augment_amalgam_cooldown", "混合体冷却时间"],
+    "C541AEEB6A16B27D0007A5C8FFF3A896": ["talent_augment_paradox_signature_weapon_activation_chance_multiplier", "悖论特有武器触发几率倍率"],
+    "C541AEEB6AD072EA00038D94FAE5DD22": ["talent_augment_quantum_roll_cooldown", "量子触发判定冷却时间"],
+    "C541AEEB6AD0731D00038D9659075761": ["talent_augment_quantum_damage_resistance", "量子伤害抗性"]
+  }
+}

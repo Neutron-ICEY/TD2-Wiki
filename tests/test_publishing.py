@@ -283,6 +283,23 @@ class PublishingTests(unittest.TestCase):
         self.assertNotIn('TD2-image', report.split('## UPLOAD\n', 1)[1].split('## UNCHANGED', 1)[0])
         self.assertNotIn('类型-page', report.split('## CREATE\n', 1)[1].split('## UPDATE', 1)[0])
 
+    def test_explicit_page_move_without_redirect_keeps_history(self):
+        source, target = self.add_move('page', 0)
+        path = self.root / 'publishing/pending-moves.json'
+        transaction = json.loads(path.read_text('utf8'))
+        transaction['entries'][0]['suppress_page_redirect'] = True
+        self.write_json(path, transaction)
+        manifest = self.run_build([source, target])
+        move, = manifest['address_moves']
+        self.assertEqual(move['execution_action'], 'MOVE_PAGE_NO_REDIRECT_KEEP_HISTORY')
+        self.assertIs(move['move_options']['noredirect'], True)
+        self.assertTrue(move['move_options']['preserve_history'])
+        verify_bundle(self.output, self.root)
+        del transaction['entries'][0]['suppress_page_redirect']
+        self.write_json(path, transaction)
+        with self.assertRaisesRegex(ValueError, 'redirect policy differs'):
+            verify_bundle(self.output, self.root)
+
     def test_missing_unobserved_and_occupied_move_sources_never_imply_copy_upload(self):
         snapshot = []
         for entry_id, namespace in [('absent-image', 6), ('absent-page', 0), ('occupied', 6), ('unknown', 6)]:

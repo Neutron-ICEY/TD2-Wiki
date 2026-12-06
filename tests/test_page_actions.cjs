@@ -36,7 +36,9 @@ function setup(options = {}) {
     wgUserGroups:options.role==='admin'?['sysop','verified']:options.role==='user'?['user','verified']:['*'], ...options.config};
   const doc = new Element('document'); doc.readyState='complete'; doc.body=doc; doc.documentElement=doc; doc.createElement=tag=>new Element(tag);
   const heading = new Element('header'); heading.id='firstHeading'; doc.appendChild(heading);
-  const native = new Element('a'); native.id='ca-edit'; native.textContent='skin edit'; heading.appendChild(native);
+  const skinSlot = new Element('div'); skinSlot.id='huiji-h1-edit-button'; skinSlot.textContent=''; heading.appendChild(skinSlot);
+  const native = new Element('a'); native.id='ca-edit'; native.textContent='skin edit'; skinSlot.appendChild(native);
+  if(options.otherHeadingAction) skinSlot.appendChild(new Element('button'));
   const canonical = new Element('link'); canonical.href='https://td2.huijiwiki.com/wiki/' + encodeURIComponent(title);
   const query = doc.querySelector.bind(doc); doc.querySelector=s=>s==='link[rel="canonical"]'?canonical:query(s);
   const calls=[], copied=[], timers=[];
@@ -75,8 +77,15 @@ test('real Editor contract supplies form entry; manual mechanism has no form', a
     const h=setup({role:'admin',form}); vm.runInNewContext(entry,h.env); await h.mw.td2EditorEntryStart; await flush(); h.init();
     assert.deepEqual(h.labels(),form?['复制链接','编辑表单','编辑源码']:['复制链接','编辑源码']);
     assert.equal(h.doc.getElementById('ca-edit').href,h.mw.util.getUrl(h.values.wgPageName,{action:'edit'}));
+    assert.equal(h.doc.getElementById('huiji-h1-edit-button'),null);
+    assert.equal(h.native.parentElement,h.row());
     const count=h.calls.length;h.init();vm.runInNewContext(reader,h.env);await flush();assert.equal(h.calls.length,count);assert.equal(h.doc.querySelectorAll('#td2-page-actions').length,1);
   }
+});
+test('moving the source edit link preserves neighbouring skin controls', async()=>{
+  const h=setup({role:'admin', otherHeadingAction:true}); await flush(); h.init();
+  assert.equal(h.doc.getElementById('huiji-h1-edit-button').children[0].tagName,'BUTTON');
+  assert.equal(h.native.parentElement,h.row());
 });
 test('server permission, group, and page identity failures never expose edit controls',async()=>{
   for(const deny of [r=>r.query.pages[0].actions.edit=false,r=>r.query.userinfo.groups=['verified'],r=>r.query.userinfo.rights=[],

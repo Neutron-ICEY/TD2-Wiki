@@ -35,7 +35,7 @@ def exotic_rows(records, talents, icons):
         require(all(ref in by_id for ref in refs), 'Unknown exotic talent reference')
         icon = by_id[refs[0]].get('icon') or {} if refs else {}
         visual = icons['slot_visuals'][slot]
-        result.append(dict(name=fields['装备名称'], target=row['title'], slot=slot,
+        result.append(dict(entity_id=fields.get('资料ID', identity), name=fields['装备名称'], target=row['title'], slot=slot,
                            icon=icon.get('wiki_file', ''), slot_icon=visual.get('wiki_file', '')))
     return sorted(result, key=lambda row: CARD_ORDER.index(row['slot']))
 
@@ -66,7 +66,7 @@ def project(root):
             if talent and talent['en_name'].startswith(('Perfect ', 'Perfectly ')):
                 named_icon = talent.get('icon', {}).get('wiki_file', '')
                 require(bool(named_icon), 'Missing perfect talent icon: ' + key)
-            result['named'].append(dict(name=item['装备名称'], slot=item['装备部位'], target=navigation(dict(parent_page=page['title'], anchor='named-' + key)),
+            result['named'].append(dict(stable_id=key, name=item['装备名称'], slot=item['装备部位'], target=navigation(dict(parent_page=page['title'], anchor='named-' + key)),
                                         brand=name, icon=named_icon,
                                         slot_icon=icons['slot_visuals'][item['装备部位']].get('wiki_file', '')))
     gear_sets = read_json(root / 'data/gear-sets/sets.json')['sets']
@@ -74,7 +74,7 @@ def project(root):
     for gear_set in gear_sets:
         require(any(row.get('related_entity') == gear_set['id'] and row['source'] == gear_set['source'] and row['title'] == gear_set['page_title'] for row in registry), 'Gear set navigation requires registered identity')
         logo = gear_set.get('logo', {})
-        result['gear_sets'].append(dict(name=gear_set['title'], target=gear_set['page_title'], icon=logo.get('wiki_file', '')))
+        result['gear_sets'].append(dict(entity_id=gear_set['id'], name=gear_set['title'], target=gear_set['page_title'], icon=logo.get('wiki_file', '')))
     order = read_json(root / CONFIG)['brand_order']
     rank = {title: index for index, title in enumerate(order)}
     result['brands'].sort(key=lambda row: rank.get(row['entity_id'], len(rank)))

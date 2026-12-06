@@ -42,3 +42,5 @@
 ## 线上发布边界
 
 - Git 合并、推送与本地离线构建均不触发灰机 Wiki 线上发布；线上保存、修订核对、摘要策略、地址迁移与验收规则见 [部署](docs/deployment.md) 与 [发布契约](docs/publishing-contract.md)。
+
+游戏版本与计算数据维护遵循[版本管理](docs/versioning.md)。

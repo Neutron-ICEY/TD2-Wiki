@@ -1,0 +1,4379 @@
+{
+  "schema": 1,
+  "build": "26862566",
+  "features": [
+    {
+      "id": "I01",
+      "name": "快速面板输入",
+      "researchPriority": "P0",
+      "researchBasis": [
+        {
+          "key": "A01",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "confirmed_local",
+          "scoped_update_002": false
+        },
+        {
+          "key": "M02",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "partial",
+          "scoped_update_002": true
+        }
+      ],
+      "study": "dist/dps-feature-study-26862566-20261203/data/feature-matrix.json#I01",
+      "roadmap": "included",
+      "milestones": [
+        "M1"
+      ],
+      "delivery": "实现",
+      "current": "快速面板进入同一单发结算。",
+      "extension": "工作台预设 grid；详细条件与限制见当前实现说明和对象支持表。",
+      "dependencies": [
+        {
+          "id": "B01",
+          "capability": "按本项验收所需子能力"
+        }
+      ],
+      "evidenceLimits": "场景/统计定义，可独立核验输入与输出。缺少精度时存显示区间。已含基础武伤锁定，未知临时增益由玩家标记",
+      "acceptance": "等价面板和型号产生相同四格、时间轴与金额",
+      "decision": "完整纳入、分期实施",
+      "presentation": "输入模式",
+      "support": {
+        "status": "complete",
+        "preset": "grid",
+        "test": "tests/test_combat_lab.cjs"
+      }
+    },
+    {
+      "id": "I02",
+      "name": "型号加手填装备汇总",
+      "researchPriority": "P0",
+      "researchBasis": [
+        {
+          "key": "M02",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "partial",
+          "scoped_update_002": true
+        },
+        {
+          "key": "M27",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "confirmed_local",
+          "scoped_update_002": false
+        }
+      ],
+      "study": "dist/dps-feature-study-26862566-20261203/data/feature-matrix.json#I02",
+      "roadmap": "included",
+      "milestones": [
+        "M1",
+        "M3"
+      ],
+      "delivery": "限定支持",
+      "current": "使用已开放型号、品质、原生端点和带来源的手填汇总。",
+      "extension": "工作台预设 ordinary；详细条件与限制见当前实现说明和对象支持表。",
+      "dependencies": [
+        {
+          "id": "B01",
+          "capability": "按本项验收所需子能力"
+        },
+        {
+          "id": "B02",
+          "capability": "locked-sockets"
+        }
+      ],
+      "evidenceLimits": "场景/统计定义，可独立核验输入与输出。用固定配件与基础武伤，逐组标记汇总是否已含天赋",
+      "acceptance": "匹配物品 UID、生成品质和固定来源且只加一次",
+      "decision": "完整纳入、分期实施",
+      "presentation": "输入模式",
+      "support": {
+        "status": "conditional",
+        "preset": "ordinary",
+        "test": "tests/test_combat_lab.cjs"
+      }
+    },
+    {
+      "id": "I03",
+      "name": "完整配装",
+      "researchPriority": "P1",
+      "researchBasis": [
+        {
+          "key": "M02",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "partial",
+          "scoped_update_002": true
+        },
+        {
+          "key": "M12",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "confirmed_local",
+          "scoped_update_002": false
+        },
+        {
+          "key": "M26",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "confirmed_local",
+          "scoped_update_002": false
+        },
+        {
+          "key": "M27",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "confirmed_local",
+          "scoped_update_002": false
+        }
+      ],
+      "study": "dist/dps-feature-study-26862566-20261203/data/feature-matrix.json#I03",
+      "roadmap": "included",
+      "milestones": [
+        "M0",
+        "M3"
+      ],
+      "delivery": "限定支持",
+      "current": "三武器、六防具槽、原生属性和天赋合法性检查，未适配的固定效果会阻止运行。",
+      "extension": "工作台预设 loadout；详细条件与限制见当前实现说明和对象支持表。",
+      "dependencies": [
+        {
+          "id": "B01",
+          "capability": "按本项验收所需子能力"
+        },
+        {
+          "id": "B02",
+          "capability": "按本项验收所需子能力"
+        },
+        {
+          "id": "B03",
+          "capability": "按本项验收所需子能力"
+        },
+        {
+          "id": "B04",
+          "capability": "按本项验收所需子能力"
+        },
+        {
+          "id": "B05",
+          "capability": "按本项验收所需子能力"
+        }
+      ],
+      "evidenceLimits": "场景/统计定义，可独立核验输入与输出。缺某组件可显式以带来源的汇总值代入",
+      "acceptance": "同一合法配装解析到共用计算输入",
+      "decision": "完整纳入、分期实施",
+      "presentation": "输入模式",
+      "support": {
+        "status": "conditional",
+        "preset": "loadout",
+        "test": "tests/test_combat_lab.cjs"
+      }
+    },
+    {
+      "id": "I04",
+      "name": "控制变量覆盖",
+      "researchPriority": "P1",
+      "researchBasis": [
+        {
+          "key": "M15",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "unresolved",
+          "scoped_update_002": true
+        },
+        {
+          "key": "M16",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "unresolved",
+          "scoped_update_002": true
+        }
+      ],
+      "study": "dist/dps-feature-study-26862566-20261203/data/feature-matrix.json#I04",
+      "roadmap": "included",
+      "milestones": [
+        "M1",
+        "M6"
+      ],
+      "delivery": "限定支持",
+      "current": "可锁定面板既有乘区，比较同刻触发、致命快照、标记转移及跨池策略。",
+      "extension": "工作台预设 timing；详细条件与限制见当前实现说明和对象支持表。",
+      "dependencies": [
+        {
+          "id": "B01",
+          "capability": "按本项验收所需子能力"
+        },
+        {
+          "id": "V03",
+          "capability": "按本项验收所需子能力"
+        }
+      ],
+      "evidenceLimits": "场景/统计定义，可独立核验输入与输出。覆盖仅属于该方案，同一字段一次取值",
+      "acceptance": "覆盖仅影响对应运行，原生定义指纹一致",
+      "decision": "完整纳入、分期实施",
+      "presentation": null,
+      "support": {
+        "status": "conditional",
+        "preset": "timing",
+        "test": "tests/test_combat_lab.cjs"
+      }
+    },
+    {
+      "id": "I05",
+      "name": "A/B 共用场景",
+      "researchPriority": "P0",
+      "researchBasis": [
+        {
+          "key": "DESIGN",
+          "path": null,
+          "kind": "模拟口径或用户需求"
+        }
+      ],
+      "study": "dist/dps-feature-study-26862566-20261203/data/feature-matrix.json#I05",
+      "roadmap": "included",
+      "milestones": [
+        "M1",
+        "M6"
+      ],
+      "delivery": "实现",
+      "current": "全部方案共享场景与种子。",
+      "extension": "工作台预设 startup；详细条件与限制见当前实现说明和对象支持表。",
+      "dependencies": [
+        {
+          "id": "C01",
+          "capability": "按本项验收所需子能力"
+        },
+        {
+          "id": "O07",
+          "capability": "time-series"
+        }
+      ],
+      "evidenceLimits": "场景/统计定义，可独立核验输入与输出。可选择独立随机流并展示方差",
+      "acceptance": "输出共同时间点和全部严格反超",
+      "decision": "完整纳入、分期实施",
+      "presentation": null,
+      "support": {
+        "status": "complete",
+        "preset": "startup",
+        "test": "tests/test_combat_lab.cjs"
+      }
+    },
+    {
+      "id": "B01",
+      "name": "伤害基准与单位",
+      "researchPriority": "P0",
+      "researchBasis": [
+        {
+          "key": "A01",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "confirmed_local",
+          "scoped_update_002": false
+        },
+        {
+          "key": "A02",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "confirmed_local",
+          "scoped_update_002": false
+        },
+        {
+          "key": "A03",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "confirmed_local",
+          "scoped_update_002": false
+        },
+        {
+          "key": "M02",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "partial",
+          "scoped_update_002": true
+        }
+      ],
+      "study": "dist/dps-feature-study-26862566-20261203/data/feature-matrix.json#B01",
+      "roadmap": "included",
+      "milestones": [
+        "M0",
+        "M1"
+      ],
+      "delivery": "限定支持",
+      "current": "武器实例和最终面板分别归一为每弹丸及齐射端点。",
+      "extension": "工作台预设 grid；详细条件与限制见当前实现说明和对象支持表。",
+      "dependencies": [],
+      "evidenceLimits": "数据定位与声明证据，作用域见引用。显示齐射只在同弹丸同条件时均分，一次加成只进一次",
+      "acceptance": "面板与物理端点分开，八弹丸仅计八次",
+      "decision": "完整纳入、分期实施",
+      "presentation": "属性来源",
+      "support": {
+        "status": "conditional",
+        "preset": "grid",
+        "test": "tests/test_combat_lab.cjs"
+      }
+    },
+    {
+      "id": "B02",
+      "name": "锁定配件与合法插槽",
+      "researchPriority": "P1",
+      "researchBasis": [
+        {
+          "key": "M27",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "confirmed_local",
+          "scoped_update_002": false
+        }
+      ],
+      "study": "dist/dps-feature-study-26862566-20261203/data/feature-matrix.json#B02",
+      "roadmap": "included",
+      "milestones": [
+        "M1",
+        "M3"
+      ],
+      "delivery": "限定支持",
+      "current": "固定配件自动计入，可换配件按原生插槽标签筛选。",
+      "extension": "工作台预设 loadout；详细条件与限制见当前实现说明和对象支持表。",
+      "dependencies": [
+        {
+          "id": "B01",
+          "capability": "按本项验收所需子能力"
+        }
+      ],
+      "evidenceLimits": "数据定位与声明证据，作用域见引用。只计已选且已解出写入的配件，皮肤单列",
+      "acceptance": "GR9 自带镜加成一次，未安装候选无写入",
+      "decision": "完整纳入、分期实施",
+      "presentation": "属性来源",
+      "support": {
+        "status": "conditional",
+        "preset": "loadout",
+        "test": "tests/test_combat_lab.cjs"
+      }
+    },
+    {
+      "id": "B03",
+      "name": "装备与分支词条",
+      "researchPriority": "P1",
+      "researchBasis": [
+        {
+          "key": "M02",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "partial",
+          "scoped_update_002": true
+        },
+        {
+          "key": "M01",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "confirmed_local",
+          "scoped_update_002": false
+        }
+      ],
+      "study": "dist/dps-feature-study-26862566-20261203/data/feature-matrix.json#B03",
+      "roadmap": "included",
+      "milestones": [
+        "M0",
+        "M3"
+      ],
+      "delivery": "限定支持",
+      "current": "按词条原生候选和品质上限计算，具名固定值和三核心分别校验。",
+      "extension": "工作台预设 loadout；详细条件与限制见当前实现说明和对象支持表。",
+      "dependencies": [
+        {
+          "id": "B01",
+          "capability": "按本项验收所需子能力"
+        }
+      ],
+      "evidenceLimits": "数据定位与声明证据，作用域见引用。可输入装备汇总，保留替换与叠加的区别",
+      "acceptance": "未知 roll 保留来源和未决状态",
+      "decision": "完整纳入、分期实施",
+      "presentation": "属性来源",
+      "support": {
+        "status": "conditional",
+        "preset": "loadout",
+        "test": "tests/test_combat_lab.cjs"
+      }
+    },
+    {
+      "id": "B04",
+      "name": "品牌套装件数与解锁",
+      "researchPriority": "P1",
+      "researchBasis": [
+        {
+          "key": "M12",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "confirmed_local",
+          "scoped_update_002": false
+        },
+        {
+          "key": "ALT",
+          "path": "dist/native-damage-26862566-20261203-002/data/alternate-effects-and-parts.json",
+          "kind": "原生字段/图的局部路径"
+        }
+      ],
+      "study": "dist/dps-feature-study-26862566-20261203/data/feature-matrix.json#B04",
+      "roadmap": "included",
+      "milestones": [
+        "M3"
+      ],
+      "delivery": "限定支持",
+      "current": "逐套计数，忍者包给已穿套装增加虚拟件数，胸背变体要求实际占槽。",
+      "extension": "工作台预设 loadout；详细条件与限制见当前实现说明和对象支持表。",
+      "dependencies": [
+        {
+          "id": "B03",
+          "capability": "按本项验收所需子能力"
+        }
+      ],
+      "evidenceLimits": "数据定位与声明证据，作用域见引用。手填已激活奖励，仅此入口写入",
+      "acceptance": "忍者包与三核心按各自来源验收",
+      "decision": "完整纳入、分期实施",
+      "presentation": "属性来源",
+      "support": {
+        "status": "conditional",
+        "preset": "loadout",
+        "test": "tests/test_combat_lab.cjs"
+      }
+    },
+    {
+      "id": "B05",
+      "name": "专精、手表与精通",
+      "researchPriority": "P1",
+      "researchBasis": [
+        {
+          "key": "M26",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "confirmed_local",
+          "scoped_update_002": false
+        },
+        {
+          "key": "M12",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "confirmed_local",
+          "scoped_update_002": false
+        }
+      ],
+      "study": "dist/dps-feature-study-26862566-20261203/data/feature-matrix.json#B05",
+      "roadmap": "included",
+      "milestones": [
+        "M3"
+      ],
+      "delivery": "部分",
+      "current": "手表投入、专精节点、武器精通公式已接入。合法精通上限和完整专精点数预算待确认。",
+      "extension": "工作台预设 loadout；详细条件与限制见当前实现说明和对象支持表。",
+      "dependencies": [
+        {
+          "id": "B01",
+          "capability": "按本项验收所需子能力"
+        }
+      ],
+      "evidenceLimits": "数据定位与声明证据，作用域见引用。使用有口径的被动汇总",
+      "acceptance": "专精资格和实际等级决定写入",
+      "decision": "完整纳入、分期实施",
+      "presentation": "属性来源",
+      "support": {
+        "status": "partial",
+        "preset": "loadout",
+        "test": "tests/test_combat_lab.cjs"
+      }
+    },
+    {
+      "id": "B06",
+      "name": "有序属性与修正作用域",
+      "researchPriority": "P0",
+      "researchBasis": [
+        {
+          "key": "M01",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "confirmed_local",
+          "scoped_update_002": false
+        },
+        {
+          "key": "M07",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "partial",
+          "scoped_update_002": true
+        },
+        {
+          "key": "M08",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "partial",
+          "scoped_update_002": true
+        },
+        {
+          "key": "M19",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "unresolved",
+          "scoped_update_002": true
+        }
+      ],
+      "study": "dist/dps-feature-study-26862566-20261203/data/feature-matrix.json#B06",
+      "roadmap": "included",
+      "milestones": [
+        "M0",
+        "M1",
+        "M2"
+      ],
+      "delivery": "限定支持",
+      "current": "配装按原生单位归集属性、核心和既有乘区；动态更新沿用对应加成组。",
+      "extension": "工作台预设 trophy；详细条件与限制见当前实现说明和对象支持表。",
+      "dependencies": [
+        {
+          "id": "B01",
+          "capability": "按本项验收所需子能力"
+        }
+      ],
+      "evidenceLimits": "数据定位与声明证据，作用域见引用。只开放已核对的链。冲突或无声明保持未知",
+      "acceptance": "加法组与装备天赋组分别通过边界样例",
+      "decision": "完整纳入、分期实施",
+      "presentation": "属性来源",
+      "support": {
+        "status": "conditional",
+        "preset": "trophy",
+        "test": "tests/test_combat_lab.cjs"
+      }
+    },
+    {
+      "id": "B07",
+      "name": "模式覆盖",
+      "researchPriority": "P2",
+      "researchBasis": [
+        {
+          "key": "A16",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "confirmed_local",
+          "scoped_update_002": false
+        },
+        {
+          "key": "M25",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "partial",
+          "scoped_update_002": true
+        }
+      ],
+      "study": "dist/dps-feature-study-26862566-20261203/data/feature-matrix.json#B07",
+      "roadmap": "included",
+      "milestones": [
+        "M0",
+        "M1"
+      ],
+      "delivery": "限定支持",
+      "current": "只开放默认普通 PvE 分支，保留模式覆盖原件。",
+      "extension": "工作台预设 grid；详细条件与限制见当前实现说明和对象支持表。",
+      "dependencies": [
+        {
+          "id": "B06",
+          "capability": "按本项验收所需子能力"
+        }
+      ],
+      "evidenceLimits": "数据定位与声明证据，作用域见引用。先限定标准 PvE，其他模式保留候选",
+      "acceptance": "PvP 输入返回不支持",
+      "decision": "部分纳入",
+      "presentation": null,
+      "support": {
+        "status": "conditional",
+        "preset": "grid",
+        "test": "tests/test_combat_lab.cjs"
+      }
+    },
+    {
+      "id": "B08",
+      "name": "被动与外部消费者",
+      "researchPriority": "P2",
+      "researchBasis": [
+        {
+          "key": "ALT",
+          "path": "dist/native-damage-26862566-20261203-002/data/alternate-effects-and-parts.json",
+          "kind": "原生字段/图的局部路径"
+        },
+        {
+          "key": "M01",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "confirmed_local",
+          "scoped_update_002": false
+        }
+      ],
+      "study": "dist/dps-feature-study-26862566-20261203/data/feature-matrix.json#B08",
+      "roadmap": "included",
+      "milestones": [
+        "M0",
+        "M2",
+        "M5"
+      ],
+      "delivery": "部分",
+      "current": "已绑定的永久原生属性写入参与面板，未绑定消费者在支持表列出。",
+      "extension": "工作台预设 loadout；详细条件与限制见当前实现说明和对象支持表。",
+      "dependencies": [
+        {
+          "id": "B06",
+          "capability": "按本项验收所需子能力"
+        }
+      ],
+      "evidenceLimits": "原生默认分支或记录已定位，运行时链仍部分开放。能确认的字段独立使用，其余输出未覆盖",
+      "acceptance": "无消费者的参数不产生增益",
+      "decision": "完整纳入、分期实施",
+      "presentation": null,
+      "support": {
+        "status": "partial",
+        "preset": "loadout",
+        "test": "tests/test_combat_lab.cjs"
+      }
+    },
+    {
+      "id": "W01",
+      "name": "扳机与射击节拍",
+      "researchPriority": "P0",
+      "researchBasis": [
+        {
+          "key": "A09",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "confirmed_local",
+          "scoped_update_002": false
+        },
+        {
+          "key": "M05",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "partial",
+          "scoped_update_002": true
+        }
+      ],
+      "study": "dist/dps-feature-study-26862566-20261203/data/feature-matrix.json#W01",
+      "roadmap": "included",
+      "milestones": [
+        "M1"
+      ],
+      "delivery": "限定支持",
+      "current": "根据当前射速、点击节奏和操作时序安排下一次发射。",
+      "extension": "工作台预设 ordinary；详细条件与限制见当前实现说明和对象支持表。",
+      "dependencies": [
+        {
+          "id": "C01",
+          "capability": "按本项验收所需子能力"
+        }
+      ],
+      "evidenceLimits": "数据定位与声明证据，作用域见引用。持键或固定点击，射击时刻由武器可用性限制",
+      "acceptance": "每次发射符合机械与输入间隔",
+      "decision": "完整纳入、分期实施",
+      "presentation": "射击和装填",
+      "support": {
+        "status": "conditional",
+        "preset": "ordinary",
+        "test": "tests/test_combat_lab.cjs"
+      }
+    },
+    {
+      "id": "W02",
+      "name": "短点射与双动扳机",
+      "researchPriority": "P1",
+      "researchBasis": [
+        {
+          "key": "M05",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "partial",
+          "scoped_update_002": true
+        }
+      ],
+      "study": "dist/dps-feature-study-26862566-20261203/data/feature-matrix.json#W02",
+      "roadmap": "included",
+      "milestones": [
+        "M5"
+      ],
+      "delivery": "限定支持",
+      "current": "短点射组内时钟及双动的按下、释放、同目标判定可执行。",
+      "extension": "工作台预设 burst；详细条件与限制见当前实现说明和对象支持表。",
+      "dependencies": [
+        {
+          "id": "W01",
+          "capability": "按本项验收所需子能力"
+        }
+      ],
+      "evidenceLimits": "原生默认分支或记录已定位，运行时链仍部分开放。给定输入脚本，仅已知时刻参与比较",
+      "acceptance": "一轮实际扳机与所有子弹逐个对时",
+      "decision": "完整纳入、分期实施",
+      "presentation": "射击和装填",
+      "support": {
+        "status": "conditional",
+        "preset": "burst",
+        "test": "tests/test_combat_lab.cjs"
+      }
+    },
+    {
+      "id": "W03",
+      "name": "蓄力、预热和降速",
+      "researchPriority": "P1",
+      "researchBasis": [
+        {
+          "key": "M05",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "partial",
+          "scoped_update_002": true
+        }
+      ],
+      "study": "dist/dps-feature-study-26862566-20261203/data/feature-matrix.json#W03",
+      "roadmap": "included",
+      "milestones": [
+        "M5"
+      ],
+      "delivery": "部分",
+      "current": "复仇女神根据满蓄时间及端点运行，铁肺按开火、停火和装填升温降温。迷你炮预热射击曲线缺少已确认端点。",
+      "extension": "工作台预设 heat；详细条件与限制见当前实现说明和对象支持表。",
+      "dependencies": [
+        {
+          "id": "W01",
+          "capability": "按本项验收所需子能力"
+        },
+        {
+          "id": "B08",
+          "capability": "charge-consumer"
+        }
+      ],
+      "evidenceLimits": "原生默认分支或记录已定位，运行时链仍部分开放。分档蓄力场景，未验证曲线保留未知",
+      "acceptance": "首发和伤害由选定释放时间决定",
+      "decision": "完整纳入、分期实施",
+      "presentation": null,
+      "support": {
+        "status": "partial",
+        "preset": "heat",
+        "test": "tests/test_combat_lab.cjs"
+      }
+    },
+    {
+      "id": "W04",
+      "name": "弹匣和后备弹药",
+      "researchPriority": "P0",
+      "researchBasis": [
+        {
+          "key": "A10",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "confirmed_local",
+          "scoped_update_002": false
+        },
+        {
+          "key": "M20",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "partial",
+          "scoped_update_002": true
+        },
+        {
+          "key": "M21",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "confirmed_local",
+          "scoped_update_002": false
+        }
+      ],
+      "study": "dist/dps-feature-study-26862566-20261203/data/feature-matrix.json#W04",
+      "roadmap": "included",
+      "milestones": [
+        "M1"
+      ],
+      "delivery": "实现",
+      "current": "保留每个武器的弹匣、有限备弹和消耗记录。",
+      "extension": "工作台预设 ordinary；详细条件与限制见当前实现说明和对象支持表。",
+      "dependencies": [
+        {
+          "id": "W01",
+          "capability": "按本项验收所需子能力"
+        }
+      ],
+      "evidenceLimits": "数据定位与声明证据，作用域见引用。无限备弹仍须模拟弹匣",
+      "acceptance": "所有发射和装填守恒",
+      "decision": "完整纳入、分期实施",
+      "presentation": "射击和装填",
+      "support": {
+        "status": "complete",
+        "preset": "ordinary",
+        "test": "tests/test_combat_lab.cjs"
+      }
+    },
+    {
+      "id": "W05",
+      "name": "整匣与自动、手动装填",
+      "researchPriority": "P0",
+      "researchBasis": [
+        {
+          "key": "A11",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "confirmed_local",
+          "scoped_update_002": false
+        },
+        {
+          "key": "M06",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "partial",
+          "scoped_update_002": true
+        },
+        {
+          "key": "M09",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "partial",
+          "scoped_update_002": true
+        }
+      ],
+      "study": "dist/dps-feature-study-26862566-20261203/data/feature-matrix.json#W05",
+      "roadmap": "included",
+      "milestones": [
+        "M1",
+        "M2"
+      ],
+      "delivery": "限定支持",
+      "current": "手动及空匣自动装填、动态速度和恢复开火独立计时。",
+      "extension": "工作台预设 fast；详细条件与限制见当前实现说明和对象支持表。",
+      "dependencies": [
+        {
+          "id": "W04",
+          "capability": "按本项验收所需子能力"
+        }
+      ],
+      "evidenceLimits": "数据定位与声明证据，作用域见引用。固定实测间隔，注明端点和适用武器",
+      "acceptance": "最后一发至下一匣首发与所选策略相符",
+      "decision": "完整纳入、分期实施",
+      "presentation": "射击和装填",
+      "support": {
+        "status": "conditional",
+        "preset": "fast",
+        "test": "tests/test_combat_lab.cjs"
+      }
+    },
+    {
+      "id": "W06",
+      "name": "逐颗装填与打断",
+      "researchPriority": "P1",
+      "researchBasis": [
+        {
+          "key": "M06",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "partial",
+          "scoped_update_002": true
+        }
+      ],
+      "study": "dist/dps-feature-study-26862566-20261203/data/feature-matrix.json#W06",
+      "roadmap": "included",
+      "milestones": [
+        "M5"
+      ],
+      "delivery": "限定支持",
+      "current": "按原生每次装入量循环，手动开火可打断装填。",
+      "extension": "工作台预设 tube；详细条件与限制见当前实现说明和对象支持表。",
+      "dependencies": [
+        {
+          "id": "W05",
+          "capability": "按本项验收所需子能力"
+        }
+      ],
+      "evidenceLimits": "原生默认分支或记录已定位，运行时链仍部分开放。无中断的固定装弹序列",
+      "acceptance": "逐颗耗时与中断后库存可追溯",
+      "decision": "完整纳入、分期实施",
+      "presentation": "射击和装填",
+      "support": {
+        "status": "conditional",
+        "preset": "tube",
+        "test": "tests/test_combat_lab.cjs"
+      }
+    },
+    {
+      "id": "W07",
+      "name": "返弹、即时装填与特殊库存",
+      "researchPriority": "P1",
+      "researchBasis": [
+        {
+          "key": "M20",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "partial",
+          "scoped_update_002": true
+        }
+      ],
+      "study": "dist/dps-feature-study-26862566-20261203/data/feature-matrix.json#W07",
+      "roadmap": "included",
+      "milestones": [
+        "M2",
+        "M5"
+      ],
+      "delivery": "部分",
+      "current": "按命中与击杀返弹、即时填匣、附近敌人数、下匣扩容及特殊弹库存改变后续发射。枪弹王者百次命中的实际补给量未知。",
+      "extension": "工作台预设 chatterbox；详细条件与限制见当前实现说明和对象支持表。",
+      "dependencies": [
+        {
+          "id": "W04",
+          "capability": "按本项验收所需子能力"
+        },
+        {
+          "id": "E01",
+          "capability": "按本项验收所需子能力"
+        }
+      ],
+      "evidenceLimits": "原生默认分支或记录已定位，运行时链仍部分开放。恒定环境下估算长周期消耗",
+      "acceptance": "全程库存守恒且返弹可定位",
+      "decision": "完整纳入、分期实施",
+      "presentation": "射击和装填",
+      "support": {
+        "status": "partial",
+        "preset": "chatterbox",
+        "test": "tests/test_combat_lab.cjs"
+      }
+    },
+    {
+      "id": "W08",
+      "name": "换枪与收起状态",
+      "researchPriority": "P1",
+      "researchBasis": [
+        {
+          "key": "A12",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "confirmed_local",
+          "scoped_update_002": false
+        },
+        {
+          "key": "M24",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "confirmed_local",
+          "scoped_update_002": false
+        }
+      ],
+      "study": "dist/dps-feature-study-26862566-20261203/data/feature-matrix.json#W08",
+      "roadmap": "included",
+      "milestones": [
+        "M2",
+        "M5"
+      ],
+      "delivery": "部分",
+      "current": "各武器分别持有弹匣，勤劳小蜜蜂、终结者和反复可在换枪时移交限时加成。只对已适配的收起效果执行。",
+      "extension": "工作台预设 bee；详细条件与限制见当前实现说明和对象支持表。",
+      "dependencies": [
+        {
+          "id": "W01",
+          "capability": "按本项验收所需子能力"
+        },
+        {
+          "id": "C01",
+          "capability": "按本项验收所需子能力"
+        }
+      ],
+      "evidenceLimits": "数据定位与声明证据，作用域见引用。固定切换耗时和开战已持有武器",
+      "acceptance": "两把枪的匣量与计时独立",
+      "decision": "完整纳入、分期实施",
+      "presentation": null,
+      "support": {
+        "status": "partial",
+        "preset": "bee",
+        "test": "tests/test_combat_lab.cjs"
+      }
+    },
+    {
+      "id": "W09",
+      "name": "多弹丸与发射类型",
+      "researchPriority": "P0",
+      "researchBasis": [
+        {
+          "key": "M05",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "partial",
+          "scoped_update_002": true
+        },
+        {
+          "key": "M21",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "confirmed_local",
+          "scoped_update_002": false
+        }
+      ],
+      "study": "dist/dps-feature-study-26862566-20261203/data/feature-matrix.json#W09",
+      "roadmap": "included",
+      "milestones": [
+        "M1",
+        "M5"
+      ],
+      "delivery": "限定支持",
+      "current": "普通物理齐射逐弹丸抽样，监听粒度可对照。特殊载荷逐型号判定。",
+      "extension": "工作台预设 tube；详细条件与限制见当前实现说明和对象支持表。",
+      "dependencies": [
+        {
+          "id": "B01",
+          "capability": "按本项验收所需子能力"
+        },
+        {
+          "id": "W01",
+          "capability": "按本项验收所需子能力"
+        }
+      ],
+      "evidenceLimits": "数据定位与声明证据，作用域见引用。静态齐射可汇总。反馈监听按逐记录情景",
+      "acceptance": "单次触发只耗一发，弹丸各有身份",
+      "decision": "完整纳入、分期实施",
+      "presentation": null,
+      "support": {
+        "status": "conditional",
+        "preset": "tube",
+        "test": "tests/test_combat_lab.cjs"
+      }
+    },
+    {
+      "id": "W10",
+      "name": "飞行与延时命中",
+      "researchPriority": "P2",
+      "researchBasis": [
+        {
+          "key": "M14",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "partial",
+          "scoped_update_002": true
+        },
+        {
+          "key": "M21",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "confirmed_local",
+          "scoped_update_002": false
+        }
+      ],
+      "study": "dist/dps-feature-study-26862566-20261203/data/feature-matrix.json#W10",
+      "roadmap": "included",
+      "milestones": [
+        "M5"
+      ],
+      "delivery": "缺少证据",
+      "current": "普通命中按即时结算。实体弹道的实际飞行与命中延时缺少已适配载荷。",
+      "extension": "飞行、到达时间与丢失目标",
+      "dependencies": [
+        {
+          "id": "W09",
+          "capability": "按本项验收所需子能力"
+        },
+        {
+          "id": "C04",
+          "capability": "按本项验收所需子能力"
+        }
+      ],
+      "evidenceLimits": "原生默认分支或记录已定位，运行时链仍部分开放。准瞬时射线。特殊投射物可用已知延迟",
+      "acceptance": "时间窗两侧的发射和到达分别入账",
+      "decision": "完整纳入、分期实施",
+      "presentation": null,
+      "support": {
+        "status": "missing",
+        "preset": null,
+        "test": null
+      }
+    },
+    {
+      "id": "W11",
+      "name": "特殊发射及命中脚本",
+      "researchPriority": "P2",
+      "researchBasis": [
+        {
+          "key": "M14",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "partial",
+          "scoped_update_002": true
+        },
+        {
+          "key": "M21",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "confirmed_local",
+          "scoped_update_002": false
+        },
+        {
+          "key": "ALT",
+          "path": "dist/native-damage-26862566-20261203-002/data/alternate-effects-and-parts.json",
+          "kind": "原生字段/图的局部路径"
+        }
+      ],
+      "study": "dist/dps-feature-study-26862566-20261203/data/feature-matrix.json#W11",
+      "roadmap": "included",
+      "milestones": [
+        "M5"
+      ],
+      "delivery": "部分",
+      "current": "双向扳机、底火、空尖弹和鼠疫有独立路径；其他脚本按型号限制。",
+      "extension": "工作台预设 binary；详细条件与限制见当前实现说明和对象支持表。",
+      "dependencies": [
+        {
+          "id": "W09",
+          "capability": "按本项验收所需子能力"
+        },
+        {
+          "id": "H08",
+          "capability": "按本项验收所需子能力"
+        }
+      ],
+      "evidenceLimits": "原生默认分支或记录已定位，运行时链仍部分开放。支持物理分量，其他分量逐项标为未知",
+      "acceptance": "普通物理与派生载荷分账",
+      "decision": "完整纳入、分期实施",
+      "presentation": null,
+      "support": {
+        "status": "partial",
+        "preset": "binary",
+        "test": "tests/test_combat_lab.cjs"
+      }
+    },
+    {
+      "id": "H01",
+      "name": "命中、爆头与暴击联合结果",
+      "researchPriority": "P0",
+      "researchBasis": [
+        {
+          "key": "A04",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "confirmed_local",
+          "scoped_update_002": false
+        },
+        {
+          "key": "A05",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "confirmed_local",
+          "scoped_update_002": true
+        },
+        {
+          "key": "A06",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "confirmed_local",
+          "scoped_update_002": true
+        },
+        {
+          "key": "M15",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "unresolved",
+          "scoped_update_002": true
+        }
+      ],
+      "study": "dist/dps-feature-study-26862566-20261203/data/feature-matrix.json#H01",
+      "roadmap": "included",
+      "milestones": [
+        "M1"
+      ],
+      "delivery": "限定支持",
+      "current": "命中、条件爆头及暴击逐弹丸独立抽样。",
+      "extension": "工作台预设 grid；详细条件与限制见当前实现说明和对象支持表。",
+      "dependencies": [
+        {
+          "id": "B06",
+          "capability": "按本项验收所需子能力"
+        },
+        {
+          "id": "W09",
+          "capability": "按本项验收所需子能力"
+        }
+      ],
+      "evidenceLimits": "数据定位与声明证据，作用域见引用。固定线性场景可用联合期望。逐发反馈须用离散样本",
+      "acceptance": "命中及发射两个分母分别通过解析样例",
+      "decision": "完整纳入、分期实施",
+      "presentation": null,
+      "support": {
+        "status": "conditional",
+        "preset": "grid",
+        "test": "tests/test_combat_lab.cjs"
+      }
+    },
+    {
+      "id": "H02",
+      "name": "普通 PvE 四格倍率",
+      "researchPriority": "P0",
+      "researchBasis": [
+        {
+          "key": "M15",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "unresolved",
+          "scoped_update_002": true
+        },
+        {
+          "key": "A05",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "confirmed_local",
+          "scoped_update_002": true
+        },
+        {
+          "key": "A06",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "confirmed_local",
+          "scoped_update_002": true
+        }
+      ],
+      "study": "dist/dps-feature-study-26862566-20261203/data/feature-matrix.json#H02",
+      "roadmap": "included",
+      "milestones": [
+        "M1"
+      ],
+      "delivery": "近似支持",
+      "current": "普通暴头使用历史行为支持的加算规则，本版四格待测。",
+      "extension": "工作台预设 grid；详细条件与限制见当前实现说明和对象支持表。",
+      "dependencies": [
+        {
+          "id": "B01",
+          "capability": "按本项验收所需子能力"
+        },
+        {
+          "id": "H01",
+          "capability": "按本项验收所需子能力"
+        }
+      ],
+      "evidenceLimits": "行为实测强支持普通 PvE 加算。本版联合四格未知。历史加算模型。普通 PvE 以外按证据另选",
+      "acceptance": "原生含 1 的头部倍率与面板额外头伤等价",
+      "decision": "完整纳入、分期实施",
+      "presentation": null,
+      "support": {
+        "status": "approximate",
+        "preset": "grid",
+        "test": "tests/test_combat_lab.cjs"
+      }
+    },
+    {
+      "id": "H03",
+      "name": "三维距离与物理衰减",
+      "researchPriority": "P0",
+      "researchBasis": [
+        {
+          "key": "A13",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "confirmed_local",
+          "scoped_update_002": false
+        },
+        {
+          "key": "M23",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "confirmed_local",
+          "scoped_update_002": false
+        }
+      ],
+      "study": "dist/dps-feature-study-26862566-20261203/data/feature-matrix.json#H03",
+      "roadmap": "included",
+      "milestones": [
+        "M1",
+        "M4"
+      ],
+      "delivery": "限定支持",
+      "current": "使用给定距离和原生近、远端物理衰减；场景支持距离事件。",
+      "extension": "工作台预设 ordinary；详细条件与限制见当前实现说明和对象支持表。",
+      "dependencies": [
+        {
+          "id": "B06",
+          "capability": "按本项验收所需子能力"
+        },
+        {
+          "id": "C04",
+          "capability": "fixed-distance"
+        }
+      ],
+      "evidenceLimits": "数据定位与声明证据，作用域见引用。固定距离，超过最大距离得零",
+      "acceptance": "最优、长距、最远及界外分别对照",
+      "decision": "完整纳入、分期实施",
+      "presentation": null,
+      "support": {
+        "status": "conditional",
+        "preset": "ordinary",
+        "test": "tests/test_combat_lab.cjs"
+      }
+    },
+    {
+      "id": "H04",
+      "name": "条件乘区与目标部位",
+      "researchPriority": "P0",
+      "researchBasis": [
+        {
+          "key": "A07",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "confirmed_local",
+          "scoped_update_002": false
+        },
+        {
+          "key": "A08",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "confirmed_local",
+          "scoped_update_002": false
+        },
+        {
+          "key": "M03",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "confirmed_local",
+          "scoped_update_002": false
+        }
+      ],
+      "study": "dist/dps-feature-study-26862566-20261203/data/feature-matrix.json#H04",
+      "roadmap": "included",
+      "milestones": [
+        "M1",
+        "M4"
+      ],
+      "delivery": "限定支持",
+      "current": "生命、普通装甲、掩体外和自定义部位乘数按当前目标结算。",
+      "extension": "工作台预设 mix；详细条件与限制见当前实现说明和对象支持表。",
+      "dependencies": [
+        {
+          "id": "T01",
+          "capability": "按本项验收所需子能力"
+        },
+        {
+          "id": "B06",
+          "capability": "按本项验收所需子能力"
+        }
+      ],
+      "evidenceLimits": "数据定位与声明证据，作用域见引用。固定单一已验证血池。特殊护甲条件保持未知",
+      "acceptance": "仅给接受对应类型的目标施加条件组",
+      "decision": "完整纳入、分期实施",
+      "presentation": null,
+      "support": {
+        "status": "conditional",
+        "preset": "mix",
+        "test": "tests/test_combat_lab.cjs"
+      }
+    },
+    {
+      "id": "H05",
+      "name": "跨白甲、有效值与溢出",
+      "researchPriority": "P1",
+      "researchBasis": [
+        {
+          "key": "M03",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "confirmed_local",
+          "scoped_update_002": false
+        },
+        {
+          "key": "M15",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "unresolved",
+          "scoped_update_002": true
+        }
+      ],
+      "study": "dist/dps-feature-study-26862566-20261203/data/feature-matrix.json#H05",
+      "roadmap": "included",
+      "milestones": [
+        "M1",
+        "M4"
+      ],
+      "delivery": "近似支持",
+      "current": "保留停止、丢弃溢出和同量纲余量传递三种具名策略。",
+      "extension": "工作台预设 routing；详细条件与限制见当前实现说明和对象支持表。",
+      "dependencies": [
+        {
+          "id": "T01",
+          "capability": "按本项验收所需子能力"
+        },
+        {
+          "id": "H04",
+          "capability": "按本项验收所需子能力"
+        }
+      ],
+      "evidenceLimits": "原生默认分支或记录已定位，运行时链仍部分开放。单池可精确截断。混合池分假设输出或停止 TTK",
+      "acceptance": "有限血池可击杀，有限甲池只破甲",
+      "decision": "完整纳入、分期实施",
+      "presentation": null,
+      "support": {
+        "status": "approximate",
+        "preset": "routing",
+        "test": "tests/test_combat_lab.cjs"
+      }
+    },
+    {
+      "id": "H06",
+      "name": "Raw 与 Final 监听过滤",
+      "researchPriority": "P1",
+      "researchBasis": [
+        {
+          "key": "GRAPH",
+          "path": "dist/native-damage-26862566-20261203-002/data/graph-semantics.json",
+          "kind": "原生字段/图的局部路径"
+        },
+        {
+          "key": "M24",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "confirmed_local",
+          "scoped_update_002": false
+        }
+      ],
+      "study": "dist/dps-feature-study-26862566-20261203/data/feature-matrix.json#H06",
+      "roadmap": "included",
+      "milestones": [
+        "M0",
+        "M2"
+      ],
+      "delivery": "近似支持",
+      "current": "Raw、Final 是候选通知，不记第二笔伤害。允许逐齐射或逐弹丸触发。",
+      "extension": "工作台预设 timing；详细条件与限制见当前实现说明和对象支持表。",
+      "dependencies": [
+        {
+          "id": "V01",
+          "capability": "按本项验收所需子能力"
+        }
+      ],
+      "evidenceLimits": "数据定位与声明证据，作用域见引用。已知通道独立分发，同次伤害只记一次贡献",
+      "acceptance": "重复阶段通知不改变总伤害",
+      "decision": "完整纳入、分期实施",
+      "presentation": null,
+      "support": {
+        "status": "approximate",
+        "preset": "timing",
+        "test": "tests/test_combat_lab.cjs"
+      }
+    },
+    {
+      "id": "H07",
+      "name": "标记、多目标与二次转移",
+      "researchPriority": "P1",
+      "researchBasis": [
+        {
+          "key": "M11",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "partial",
+          "scoped_update_002": true
+        },
+        {
+          "key": "GRAPH",
+          "path": "dist/native-damage-26862566-20261203-002/data/graph-semantics.json",
+          "kind": "原生字段/图的局部路径"
+        }
+      ],
+      "study": "dist/dps-feature-study-26862566-20261203/data/feature-matrix.json#H07",
+      "roadmap": "included",
+      "milestones": [
+        "M4",
+        "M5"
+      ],
+      "delivery": "近似支持",
+      "current": "标记绑定实体，结算后另建请求；二次目标减免与击杀归属待实测。",
+      "extension": "工作台预设 negotiator；详细条件与限制见当前实现说明和对象支持表。",
+      "dependencies": [
+        {
+          "id": "H06",
+          "capability": "按本项验收所需子能力"
+        },
+        {
+          "id": "T05",
+          "capability": "按本项验收所需子能力"
+        },
+        {
+          "id": "V02",
+          "capability": "按本项验收所需子能力"
+        }
+      ],
+      "evidenceLimits": "原生默认分支或记录已定位，运行时链仍部分开放。手工标记对象。二次减免与击杀归属须分情景",
+      "acceptance": "父目标与子目标分别且仅结算一次",
+      "decision": "完整纳入、分期实施",
+      "presentation": null,
+      "support": {
+        "status": "approximate",
+        "preset": "negotiator",
+        "test": "tests/test_combat_lab.cjs"
+      }
+    },
+    {
+      "id": "H08",
+      "name": "爆炸、范围与溅射",
+      "researchPriority": "P1",
+      "researchBasis": [
+        {
+          "key": "A08",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "confirmed_local",
+          "scoped_update_002": false
+        },
+        {
+          "key": "M14",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "partial",
+          "scoped_update_002": true
+        },
+        {
+          "key": "M18",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "unresolved",
+          "scoped_update_002": true
+        }
+      ],
+      "study": "dist/dps-feature-study-26862566-20261203/data/feature-matrix.json#H08",
+      "roadmap": "included",
+      "milestones": [
+        "M5"
+      ],
+      "delivery": "近似支持",
+      "current": "双向扳机范围引爆在设定半径内逐目标结算。",
+      "extension": "工作台预设 binary；详细条件与限制见当前实现说明和对象支持表。",
+      "dependencies": [
+        {
+          "id": "T05",
+          "capability": "按本项验收所需子能力"
+        },
+        {
+          "id": "C04",
+          "capability": "按本项验收所需子能力"
+        }
+      ],
+      "evidenceLimits": "原生默认分支或记录已定位，运行时链仍部分开放。外部提供命中对象集合或数量，注明分布",
+      "acceptance": "多个实体各有命中、拒绝或未知",
+      "decision": "完整纳入、分期实施",
+      "presentation": null,
+      "support": {
+        "status": "approximate",
+        "preset": "binary",
+        "test": "tests/test_combat_lab.cjs"
+      }
+    },
+    {
+      "id": "H09",
+      "name": "状态与周期伤害",
+      "researchPriority": "P1",
+      "researchBasis": [
+        {
+          "key": "A15",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "confirmed_local",
+          "scoped_update_002": false
+        },
+        {
+          "key": "M13",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "confirmed_local",
+          "scoped_update_002": false
+        },
+        {
+          "key": "M22",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "confirmed_local",
+          "scoped_update_002": false
+        }
+      ],
+      "study": "dist/dps-feature-study-26862566-20261203/data/feature-matrix.json#H09",
+      "roadmap": "included",
+      "milestones": [
+        "M5"
+      ],
+      "delivery": "近似支持",
+      "current": "鼠疫按具名周期策略扣池并转移。天蝎座按齐射积层，铁肺按热量点燃。毒素与燃烧自身伤害尚未闭合。",
+      "extension": "工作台预设 plague；详细条件与限制见当前实现说明和对象支持表。",
+      "dependencies": [
+        {
+          "id": "E02",
+          "capability": "按本项验收所需子能力"
+        },
+        {
+          "id": "T04",
+          "capability": "按本项验收所需子能力"
+        }
+      ],
+      "evidenceLimits": "原生默认分支或记录已定位，运行时链仍部分开放。按指定时间段给定 tick 并注明首末 tick 端点",
+      "acceptance": "刷新与到期边界不增加额外 tick",
+      "decision": "完整纳入、分期实施",
+      "presentation": null,
+      "support": {
+        "status": "approximate",
+        "preset": "plague",
+        "test": "tests/test_combat_lab.cjs"
+      }
+    },
+    {
+      "id": "H10",
+      "name": "特殊弹药与子弹替换",
+      "researchPriority": "P2",
+      "researchBasis": [
+        {
+          "key": "M13",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "confirmed_local",
+          "scoped_update_002": false
+        },
+        {
+          "key": "M20",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "partial",
+          "scoped_update_002": true
+        }
+      ],
+      "study": "dist/dps-feature-study-26862566-20261203/data/feature-matrix.json#H10",
+      "roadmap": "included",
+      "milestones": [
+        "M5"
+      ],
+      "delivery": "部分",
+      "current": "空尖弹和电击弹会装入、消耗及施加状态。后续状态持续时间由场景给定，出血伤害与其他载荷未适配。",
+      "extension": "工作台预设 shock；详细条件与限制见当前实现说明和对象支持表。",
+      "dependencies": [
+        {
+          "id": "W04",
+          "capability": "按本项验收所需子能力"
+        },
+        {
+          "id": "H09",
+          "capability": "按本项验收所需子能力"
+        }
+      ],
+      "evidenceLimits": "原生默认分支或记录已定位，运行时链仍部分开放。固定选中弹种与初始数量",
+      "acceptance": "每个被替换弹丸保留实际类型",
+      "decision": "完整纳入、分期实施",
+      "presentation": null,
+      "support": {
+        "status": "partial",
+        "preset": "shock",
+        "test": "tests/test_combat_lab.cjs"
+      }
+    },
+    {
+      "id": "H11",
+      "name": "技能伤害、部署物和主人",
+      "researchPriority": "P1",
+      "researchBasis": [
+        {
+          "key": "A14",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "confirmed_local",
+          "scoped_update_002": false
+        },
+        {
+          "key": "M14",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "partial",
+          "scoped_update_002": true
+        }
+      ],
+      "study": "dist/dps-feature-study-26862566-20261203/data/feature-matrix.json#H11",
+      "roadmap": "included",
+      "milestones": [
+        "M0",
+        "M2"
+      ],
+      "delivery": "部分",
+      "current": "技能释放与技能命中可触发武器增益。完整技能与部署物 DPS 延期。",
+      "extension": "工作台预设 skill；详细条件与限制见当前实现说明和对象支持表。",
+      "dependencies": [
+        {
+          "id": "B06",
+          "capability": "按本项验收所需子能力"
+        },
+        {
+          "id": "V02",
+          "capability": "按本项验收所需子能力"
+        }
+      ],
+      "evidenceLimits": "数据定位与声明证据，作用域见引用。用户设定技能释放和输出间隔，参数按变体单独登记",
+      "acceptance": "外部技能命中有归属，未适配技能无 DPS",
+      "decision": "部分纳入",
+      "presentation": null,
+      "support": {
+        "status": "partial",
+        "preset": "skill",
+        "test": "tests/test_combat_lab.cjs"
+      }
+    },
+    {
+      "id": "H12",
+      "name": "减伤、免疫与特殊受击",
+      "researchPriority": "P2",
+      "researchBasis": [
+        {
+          "key": "A08",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "confirmed_local",
+          "scoped_update_002": false
+        },
+        {
+          "key": "ALT",
+          "path": "dist/native-damage-26862566-20261203-002/data/alternate-effects-and-parts.json",
+          "kind": "原生字段/图的局部路径"
+        },
+        {
+          "key": "M03",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "confirmed_local",
+          "scoped_update_002": false
+        }
+      ],
+      "study": "dist/dps-feature-study-26862566-20261203/data/feature-matrix.json#H12",
+      "roadmap": "included",
+      "milestones": [
+        "M4",
+        "M5"
+      ],
+      "delivery": "部分",
+      "current": "自定义免疫、抗性、部位倍率可执行；真实 NPC 特殊承伤需独立证据。",
+      "extension": "工作台预设 routing；详细条件与限制见当前实现说明和对象支持表。",
+      "dependencies": [
+        {
+          "id": "T04",
+          "capability": "按本项验收所需子能力"
+        },
+        {
+          "id": "H04",
+          "capability": "按本项验收所需子能力"
+        }
+      ],
+      "evidenceLimits": "原生默认分支或记录已定位，运行时链仍部分开放。对明确拒收的类型记零。未知保留",
+      "acceptance": "免疫与普通减伤在账本可区分",
+      "decision": "完整纳入、分期实施",
+      "presentation": null,
+      "support": {
+        "status": "partial",
+        "preset": "routing",
+        "test": "tests/test_combat_lab.cjs"
+      }
+    },
+    {
+      "id": "H13",
+      "name": "直接改生命、治疗或额外伤害",
+      "researchPriority": "P1",
+      "researchBasis": [
+        {
+          "key": "M10",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "partial",
+          "scoped_update_002": true
+        },
+        {
+          "key": "M18",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "unresolved",
+          "scoped_update_002": true
+        },
+        {
+          "key": "GRAPH",
+          "path": "dist/native-damage-26862566-20261203-002/data/graph-semantics.json",
+          "kind": "原生字段/图的局部路径"
+        }
+      ],
+      "study": "dist/dps-feature-study-26862566-20261203/data/feature-matrix.json#H13",
+      "roadmap": "included",
+      "milestones": [
+        "M5"
+      ],
+      "delivery": "部分",
+      "current": "支持已适配的派生伤害。直接治疗和完整生存结算延期。",
+      "extension": "工作台预设 shoulder；详细条件与限制见当前实现说明和对象支持表。",
+      "dependencies": [
+        {
+          "id": "H06",
+          "capability": "按本项验收所需子能力"
+        },
+        {
+          "id": "V02",
+          "capability": "按本项验收所需子能力"
+        }
+      ],
+      "evidenceLimits": "原生默认分支或记录已定位，运行时链仍部分开放。已知金额按独立载荷记账，未核实的二次处理保留未知",
+      "acceptance": "直接扣池与武器伤害各有独立归属",
+      "decision": "完整纳入、分期实施",
+      "presentation": null,
+      "support": {
+        "status": "partial",
+        "preset": "shoulder",
+        "test": "tests/test_combat_lab.cjs"
+      }
+    },
+    {
+      "id": "H14",
+      "name": "致命一击快照与下一发消耗",
+      "researchPriority": "P2",
+      "researchBasis": [
+        {
+          "key": "GRAPH",
+          "path": "dist/native-damage-26862566-20261203-002/data/graph-semantics.json",
+          "kind": "原生字段/图的局部路径"
+        },
+        {
+          "key": "M16",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "unresolved",
+          "scoped_update_002": true
+        }
+      ],
+      "study": "dist/dps-feature-study-26862566-20261203/data/feature-matrix.json#H14",
+      "roadmap": "included",
+      "milestones": [
+        "M2",
+        "M5"
+      ],
+      "delivery": "近似支持",
+      "current": "致命爆头快照、消耗、有效期及上限可运行。可分别按致命请求和有效扣池取值。",
+      "extension": "工作台预设 headhunter；详细条件与限制见当前实现说明和对象支持表。",
+      "dependencies": [
+        {
+          "id": "C07",
+          "capability": "按本项验收所需子能力"
+        },
+        {
+          "id": "E04",
+          "capability": "按本项验收所需子能力"
+        },
+        {
+          "id": "V02",
+          "capability": "按本项验收所需子能力"
+        }
+      ],
+      "evidenceLimits": "原生默认分支或记录已定位，运行时链仍部分开放。手填已积蓄金额作控制组，杀敌不明时不递推",
+      "acceptance": "一份快照只在有资格的下一发应用",
+      "decision": "完整纳入、分期实施",
+      "presentation": null,
+      "support": {
+        "status": "approximate",
+        "preset": "headhunter",
+        "test": "tests/test_combat_lab.cjs"
+      }
+    },
+    {
+      "id": "H15",
+      "name": "弹丸拦截与反射",
+      "researchPriority": "P2",
+      "researchBasis": [
+        {
+          "key": "M18",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "unresolved",
+          "scoped_update_002": true
+        },
+        {
+          "key": "M24",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "confirmed_local",
+          "scoped_update_002": false
+        }
+      ],
+      "study": "dist/dps-feature-study-26862566-20261203/data/feature-matrix.json#H15",
+      "roadmap": "deferred",
+      "milestones": [],
+      "delivery": "延期",
+      "current": "弹丸反射和拦截的完整模拟延期。",
+      "extension": "完整拦截和反射延期",
+      "dependencies": [
+        {
+          "id": "W09",
+          "capability": "按本项验收所需子能力"
+        },
+        {
+          "id": "C05",
+          "capability": "按本项验收所需子能力"
+        },
+        {
+          "id": "V02",
+          "capability": "按本项验收所需子能力"
+        }
+      ],
+      "evidenceLimits": "原生默认分支或记录已定位，运行时链仍部分开放。给定拦截/反射时间轴，归属未知时另列",
+      "acceptance": "重定向记录可以追到原发射者",
+      "decision": "完整机制延期",
+      "presentation": null,
+      "support": {
+        "status": "deferred",
+        "preset": null,
+        "test": null
+      }
+    },
+    {
+      "id": "E01",
+      "name": "有条件触发与动作",
+      "researchPriority": "P0",
+      "researchBasis": [
+        {
+          "key": "M24",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "confirmed_local",
+          "scoped_update_002": false
+        },
+        {
+          "key": "GRAPH",
+          "path": "dist/native-damage-26862566-20261203-002/data/graph-semantics.json",
+          "kind": "原生字段/图的局部路径"
+        }
+      ],
+      "study": "dist/dps-feature-study-26862566-20261203/data/feature-matrix.json#E01",
+      "roadmap": "included",
+      "milestones": [
+        "M2"
+      ],
+      "delivery": "限定支持",
+      "current": "按真实或外部事件、资格和来源触发已适配效果。",
+      "extension": "工作台预设 skill；详细条件与限制见当前实现说明和对象支持表。",
+      "dependencies": [
+        {
+          "id": "V01",
+          "capability": "按本项验收所需子能力"
+        },
+        {
+          "id": "B06",
+          "capability": "按本项验收所需子能力"
+        }
+      ],
+      "evidenceLimits": "数据定位与声明证据，作用域见引用。仅可解释且有依据的子规则自动运行",
+      "acceptance": "未满足条件时状态不变",
+      "decision": "完整纳入、分期实施",
+      "presentation": null,
+      "support": {
+        "status": "conditional",
+        "preset": "skill",
+        "test": "tests/test_combat_lab.cjs"
+      }
+    },
+    {
+      "id": "E02",
+      "name": "时限、刷新、冷却和延迟",
+      "researchPriority": "P0",
+      "researchBasis": [
+        {
+          "key": "M08",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "partial",
+          "scoped_update_002": true
+        },
+        {
+          "key": "M16",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "unresolved",
+          "scoped_update_002": true
+        },
+        {
+          "key": "GRAPH",
+          "path": "dist/native-damage-26862566-20261203-002/data/graph-semantics.json",
+          "kind": "原生字段/图的局部路径"
+        }
+      ],
+      "study": "dist/dps-feature-study-26862566-20261203/data/feature-matrix.json#E02",
+      "roadmap": "included",
+      "milestones": [
+        "M2"
+      ],
+      "delivery": "限定支持",
+      "current": "支持持续、到期、同源刷新、锁定期及离散时刻。",
+      "extension": "工作台预设 skill；详细条件与限制见当前实现说明和对象支持表。",
+      "dependencies": [
+        {
+          "id": "C01",
+          "capability": "按本项验收所需子能力"
+        }
+      ],
+      "evidenceLimits": "数据定位与声明证据，作用域见引用。固定触发时间线。同刻次序按策略登记",
+      "acceptance": "到期和刷新同刻有明确策略",
+      "decision": "完整纳入、分期实施",
+      "presentation": null,
+      "support": {
+        "status": "conditional",
+        "preset": "skill",
+        "test": "tests/test_combat_lab.cjs"
+      }
+    },
+    {
+      "id": "E03",
+      "name": "层数、上限及分段衰减",
+      "researchPriority": "P0",
+      "researchBasis": [
+        {
+          "key": "M08",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "partial",
+          "scoped_update_002": true
+        },
+        {
+          "key": "GRAPH",
+          "path": "dist/native-damage-26862566-20261203-002/data/graph-semantics.json",
+          "kind": "原生字段/图的局部路径"
+        }
+      ],
+      "study": "dist/dps-feature-study-26862566-20261203/data/feature-matrix.json#E03",
+      "roadmap": "included",
+      "milestones": [
+        "M2"
+      ],
+      "delivery": "限定支持",
+      "current": "突袭者有原生上限和分段衰减，其他已审天赋复用叠层与到期逻辑。",
+      "extension": "工作台预设 striker；详细条件与限制见当前实现说明和对象支持表。",
+      "dependencies": [
+        {
+          "id": "E01",
+          "capability": "按本项验收所需子能力"
+        },
+        {
+          "id": "E02",
+          "capability": "按本项验收所需子能力"
+        }
+      ],
+      "evidenceLimits": "数据定位与声明证据，作用域见引用。指定固定层数作为单独对照",
+      "acceptance": "突袭者逐个通过边界层数",
+      "decision": "完整纳入、分期实施",
+      "presentation": null,
+      "support": {
+        "status": "conditional",
+        "preset": "striker",
+        "test": "tests/test_combat_lab.cjs"
+      }
+    },
+    {
+      "id": "E04",
+      "name": "开始读取与同刻顺序",
+      "researchPriority": "P1",
+      "researchBasis": [
+        {
+          "key": "M09",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "partial",
+          "scoped_update_002": true
+        },
+        {
+          "key": "M16",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "unresolved",
+          "scoped_update_002": true
+        },
+        {
+          "key": "M19",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "unresolved",
+          "scoped_update_002": true
+        }
+      ],
+      "study": "dist/dps-feature-study-26862566-20261203/data/feature-matrix.json#E04",
+      "roadmap": "included",
+      "milestones": [
+        "M2"
+      ],
+      "delivery": "近似支持",
+      "current": "触发当发、逐发读取及装填取样时刻均可对照。",
+      "extension": "工作台预设 timing；详细条件与限制见当前实现说明和对象支持表。",
+      "dependencies": [
+        {
+          "id": "V01",
+          "capability": "按本项验收所需子能力"
+        }
+      ],
+      "evidenceLimits": "原生默认分支或记录已定位，运行时链仍部分开放。并列前读/后读的敏感性结果",
+      "acceptance": "两种可选时序能被短轨迹区分",
+      "decision": "完整纳入、分期实施",
+      "presentation": null,
+      "support": {
+        "status": "approximate",
+        "preset": "timing",
+        "test": "tests/test_combat_lab.cjs"
+      }
+    },
+    {
+      "id": "E05",
+      "name": "团队、范围、关系与身份过滤",
+      "researchPriority": "P1",
+      "researchBasis": [
+        {
+          "key": "M10",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "partial",
+          "scoped_update_002": true
+        },
+        {
+          "key": "M11",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "partial",
+          "scoped_update_002": true
+        },
+        {
+          "key": "GRAPH",
+          "path": "dist/native-damage-26862566-20261203-002/data/graph-semantics.json",
+          "kind": "原生字段/图的局部路径"
+        }
+      ],
+      "study": "dist/dps-feature-study-26862566-20261203/data/feature-matrix.json#E05",
+      "roadmap": "included",
+      "milestones": [
+        "M4",
+        "M5"
+      ],
+      "delivery": "限定支持",
+      "current": "队友增益按来源、区间、半径、受益者和目标选择。掩体掩护及群体本能可比较自身和队友贡献，同名增益按具名策略合并。",
+      "extension": "工作台预设 team；详细条件与限制见当前实现说明和对象支持表。",
+      "dependencies": [
+        {
+          "id": "T05",
+          "capability": "按本项验收所需子能力"
+        },
+        {
+          "id": "V02",
+          "capability": "按本项验收所需子能力"
+        }
+      ],
+      "evidenceLimits": "数据定位与声明证据，作用域见引用。用户给出队友效果区间和可达目标",
+      "acceptance": "同源刷新与异源叠加可区分",
+      "decision": "完整纳入、分期实施",
+      "presentation": null,
+      "support": {
+        "status": "conditional",
+        "preset": "team",
+        "test": "tests/test_combat_lab.cjs"
+      }
+    },
+    {
+      "id": "E06",
+      "name": "天赋策略互斥",
+      "researchPriority": "P1",
+      "researchBasis": [
+        {
+          "key": "DESIGN",
+          "path": null,
+          "kind": "模拟口径或用户需求"
+        },
+        {
+          "key": "M08",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "partial",
+          "scoped_update_002": true
+        },
+        {
+          "key": "M09",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "partial",
+          "scoped_update_002": true
+        }
+      ],
+      "study": "dist/dps-feature-study-26862566-20261203/data/feature-matrix.json#E06",
+      "roadmap": "included",
+      "milestones": [
+        "M0",
+        "M2"
+      ],
+      "delivery": "限定支持",
+      "current": "每个天赋选一个适用策略，离散动作限制强制常驻。",
+      "extension": "工作台预设 full；详细条件与限制见当前实现说明和对象支持表。",
+      "dependencies": [
+        {
+          "id": "E01",
+          "capability": "按本项验收所需子能力"
+        }
+      ],
+      "evidenceLimits": "场景/统计定义，可独立核验输入与输出。常开或上限仅给条件上界，分别标记",
+      "acceptance": "互斥策略不能同时生效",
+      "decision": "完整纳入、分期实施",
+      "presentation": "条件与策略",
+      "support": {
+        "status": "conditional",
+        "preset": "full",
+        "test": "tests/test_combat_lab.cjs"
+      }
+    },
+    {
+      "id": "E07",
+      "name": "覆盖率、条件比例与层数统计",
+      "researchPriority": "P1",
+      "researchBasis": [
+        {
+          "key": "M16",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "unresolved",
+          "scoped_update_002": true
+        },
+        {
+          "key": "DESIGN",
+          "path": null,
+          "kind": "模拟口径或用户需求"
+        }
+      ],
+      "study": "dist/dps-feature-study-26862566-20261203/data/feature-matrix.json#E07",
+      "roadmap": "included",
+      "milestones": [
+        "M2",
+        "M6"
+      ],
+      "delivery": "限定支持",
+      "current": "按完整场景时间计算区间覆盖与积分均层，不折算恒定增伤。",
+      "extension": "工作台预设 coverage；详细条件与限制见当前实现说明和对象支持表。",
+      "dependencies": [
+        {
+          "id": "E02",
+          "capability": "按本项验收所需子能力"
+        },
+        {
+          "id": "C01",
+          "capability": "按本项验收所需子能力"
+        }
+      ],
+      "evidenceLimits": "数据定位与声明证据，作用域见引用。稳定线性加成可用基准伤害加权。覆盖标量不能产生唯一曲线",
+      "acceptance": "相同覆盖率可有不同累计曲线",
+      "decision": "完整纳入、分期实施",
+      "presentation": "条件与策略",
+      "support": {
+        "status": "conditional",
+        "preset": "coverage",
+        "test": "tests/test_combat_lab.cjs"
+      }
+    },
+    {
+      "id": "E08",
+      "name": "技能冷却与资源反馈",
+      "researchPriority": "P2",
+      "researchBasis": [
+        {
+          "key": "A14",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "confirmed_local",
+          "scoped_update_002": false
+        },
+        {
+          "key": "GRAPH",
+          "path": "dist/native-damage-26862566-20261203-002/data/graph-semantics.json",
+          "kind": "原生字段/图的局部路径"
+        }
+      ],
+      "study": "dist/dps-feature-study-26862566-20261203/data/feature-matrix.json#E08",
+      "roadmap": "included",
+      "milestones": [
+        "M0",
+        "M2"
+      ],
+      "delivery": "部分",
+      "current": "读取技能触发事件及其武器效果，技能冷却引擎延期。",
+      "extension": "工作台预设 skill；详细条件与限制见当前实现说明和对象支持表。",
+      "dependencies": [
+        {
+          "id": "H11",
+          "capability": "skill-identity"
+        },
+        {
+          "id": "E02",
+          "capability": "按本项验收所需子能力"
+        }
+      ],
+      "evidenceLimits": "原生默认分支或记录已定位，运行时链仍部分开放。外部指定使用时序，同效果只选一种策略",
+      "acceptance": "没有外部输入时标记未知",
+      "decision": "部分纳入",
+      "presentation": null,
+      "support": {
+        "status": "partial",
+        "preset": "skill",
+        "test": "tests/test_combat_lab.cjs"
+      }
+    },
+    {
+      "id": "E09",
+      "name": "自身受击、破甲、修复与倒地",
+      "researchPriority": "P2",
+      "researchBasis": [
+        {
+          "key": "GRAPH",
+          "path": "dist/native-damage-26862566-20261203-002/data/graph-semantics.json",
+          "kind": "原生字段/图的局部路径"
+        },
+        {
+          "key": "M10",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "partial",
+          "scoped_update_002": true
+        }
+      ],
+      "study": "dist/dps-feature-study-26862566-20261203/data/feature-matrix.json#E09",
+      "roadmap": "included",
+      "milestones": [
+        "M0",
+        "M2"
+      ],
+      "delivery": "手动条件",
+      "current": "自身装甲和受击时刻由场景给出，可触发或关闭武器增益。",
+      "extension": "工作台预设 skill；详细条件与限制见当前实现说明和对象支持表。",
+      "dependencies": [
+        {
+          "id": "C05",
+          "capability": "按本项验收所需子能力"
+        },
+        {
+          "id": "E01",
+          "capability": "按本项验收所需子能力"
+        }
+      ],
+      "evidenceLimits": "场景/统计定义，可独立核验输入与输出。给定条件时段。纯防御在固定开火场景无直接输出",
+      "acceptance": "外部破甲只影响其后的相关监听",
+      "decision": "部分纳入",
+      "presentation": null,
+      "support": {
+        "status": "manual",
+        "preset": "skill",
+        "test": "tests/test_combat_lab.cjs"
+      }
+    },
+    {
+      "id": "E10",
+      "name": "覆盖、移动、瞄准与压制",
+      "researchPriority": "P2",
+      "researchBasis": [
+        {
+          "key": "M17",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "partial",
+          "scoped_update_002": true
+        },
+        {
+          "key": "GRAPH",
+          "path": "dist/native-damage-26862566-20261203-002/data/graph-semantics.json",
+          "kind": "原生字段/图的局部路径"
+        }
+      ],
+      "study": "dist/dps-feature-study-26862566-20261203/data/feature-matrix.json#E10",
+      "roadmap": "included",
+      "milestones": [
+        "M2"
+      ],
+      "delivery": "部分",
+      "current": "移动、冲刺、进出掩体、瞄准与外部压制可以改变已适配天赋。事件时刻和命中率由场景给出。",
+      "extension": "工作台预设 motion；详细条件与限制见当前实现说明和对象支持表。",
+      "dependencies": [
+        {
+          "id": "C01",
+          "capability": "按本项验收所需子能力"
+        }
+      ],
+      "evidenceLimits": "场景/统计定义，可独立核验输入与输出。按时间段标记行为，或使用条件命中比例",
+      "acceptance": "切换状态时相关条件可回放",
+      "decision": "部分纳入",
+      "presentation": null,
+      "support": {
+        "status": "partial",
+        "preset": "motion",
+        "test": "tests/test_combat_lab.cjs"
+      }
+    },
+    {
+      "id": "E11",
+      "name": "资源计数、拾取与交互",
+      "researchPriority": "P2",
+      "researchBasis": [
+        {
+          "key": "GRAPH",
+          "path": "dist/native-damage-26862566-20261203-002/data/graph-semantics.json",
+          "kind": "原生字段/图的局部路径"
+        },
+        {
+          "key": "M20",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "partial",
+          "scoped_update_002": true
+        }
+      ],
+      "study": "dist/dps-feature-study-26862566-20261203/data/feature-matrix.json#E11",
+      "roadmap": "included",
+      "milestones": [
+        "M2",
+        "M5"
+      ],
+      "delivery": "部分",
+      "current": "追悼按玩家击杀掉落挂饰，随后拾取，根据真实装备核心计入短效和长效加成。掉落位置与自动寻路未模拟。",
+      "extension": "工作台预设 trophy；详细条件与限制见当前实现说明和对象支持表。",
+      "dependencies": [
+        {
+          "id": "E01",
+          "capability": "按本项验收所需子能力"
+        },
+        {
+          "id": "C05",
+          "capability": "按本项验收所需子能力"
+        }
+      ],
+      "evidenceLimits": "原生默认分支或记录已定位，运行时链仍部分开放。手动注入拾取/操作事件。掉落物与已拾取分开",
+      "acceptance": "一次拾取只消耗一份资源",
+      "decision": "部分纳入",
+      "presentation": null,
+      "support": {
+        "status": "partial",
+        "preset": "trophy",
+        "test": "tests/test_combat_lab.cjs"
+      }
+    },
+    {
+      "id": "E12",
+      "name": "条件附加规则与状态移除",
+      "researchPriority": "P2",
+      "researchBasis": [
+        {
+          "key": "GRAPH",
+          "path": "dist/native-damage-26862566-20261203-002/data/graph-semantics.json",
+          "kind": "原生字段/图的局部路径"
+        },
+        {
+          "key": "M16",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "unresolved",
+          "scoped_update_002": true
+        }
+      ],
+      "study": "dist/dps-feature-study-26862566-20261203/data/feature-matrix.json#E12",
+      "roadmap": "included",
+      "milestones": [
+        "M2"
+      ],
+      "delivery": "部分",
+      "current": "已适配状态按条件施加、刷新、到期或装填清层。",
+      "extension": "工作台预设 obliterate；详细条件与限制见当前实现说明和对象支持表。",
+      "dependencies": [
+        {
+          "id": "E01",
+          "capability": "按本项验收所需子能力"
+        },
+        {
+          "id": "E02",
+          "capability": "按本项验收所需子能力"
+        }
+      ],
+      "evidenceLimits": "原生默认分支或记录已定位，运行时链仍部分开放。仅启用闭合的分支并报告未展开端点",
+      "acceptance": "失去资格后相应增益到期",
+      "decision": "部分纳入",
+      "presentation": null,
+      "support": {
+        "status": "partial",
+        "preset": "obliterate",
+        "test": "tests/test_combat_lab.cjs"
+      }
+    },
+    {
+      "id": "E13",
+      "name": "击破、脉冲、标记与技能专属判定",
+      "researchPriority": "P2",
+      "researchBasis": [
+        {
+          "key": "GRAPH",
+          "path": "dist/native-damage-26862566-20261203-002/data/graph-semantics.json",
+          "kind": "原生字段/图的局部路径"
+        },
+        {
+          "key": "M03",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "confirmed_local",
+          "scoped_update_002": false
+        }
+      ],
+      "study": "dist/dps-feature-study-26862566-20261203/data/feature-matrix.json#E13",
+      "roadmap": "included",
+      "milestones": [
+        "M2",
+        "M5"
+      ],
+      "delivery": "部分",
+      "current": "弱点击破、机械目标、技能冷却、脉冲、异常和玩家注视可影响已适配的武器天赋。真实弱点及技能实体未全量映射。",
+      "extension": "工作台预设 mechanical；详细条件与限制见当前实现说明和对象支持表。",
+      "dependencies": [
+        {
+          "id": "T04",
+          "capability": "按本项验收所需子能力"
+        },
+        {
+          "id": "E01",
+          "capability": "按本项验收所需子能力"
+        }
+      ],
+      "evidenceLimits": "原生默认分支或记录已定位，运行时链仍部分开放。提供外部条件时间轴，按发起者与对象隔离",
+      "acceptance": "普通命中不能伪造弱点击破",
+      "decision": "部分纳入",
+      "presentation": null,
+      "support": {
+        "status": "partial",
+        "preset": "mechanical",
+        "test": "tests/test_combat_lab.cjs"
+      }
+    },
+    {
+      "id": "E14",
+      "name": "仇恨动作与无直接输出效果",
+      "researchPriority": "P2",
+      "researchBasis": [
+        {
+          "key": "GRAPH",
+          "path": "dist/native-damage-26862566-20261203-002/data/graph-semantics.json",
+          "kind": "原生字段/图的局部路径"
+        }
+      ],
+      "study": "dist/dps-feature-study-26862566-20261203/data/feature-matrix.json#E14",
+      "roadmap": "included",
+      "milestones": [
+        "M0",
+        "M5"
+      ],
+      "delivery": "部分",
+      "current": "导出蚊子之歌的单目标嘲讽和煽动者收起、拔枪时的射击威胁修正。输入带原生属性和因果来源，实际选靶仍需验证。",
+      "extension": "工作台预设 holsterThreat；详细条件与限制见当前实现说明和对象支持表。",
+      "dependencies": [
+        {
+          "id": "V01",
+          "capability": "按本项验收所需子能力"
+        },
+        {
+          "id": "V02",
+          "capability": "按本项验收所需子能力"
+        }
+      ],
+      "evidenceLimits": "原生默认分支或记录已定位，运行时链仍部分开放。固定射击环境仅报告直接 DPS 作用。保留事件",
+      "acceptance": "消费者可独立计算频率并识别无伤害事件",
+      "decision": "部分纳入",
+      "presentation": null,
+      "support": {
+        "status": "partial",
+        "preset": "holsterThreat",
+        "test": "tests/test_combat_lab.cjs"
+      }
+    },
+    {
+      "id": "E15",
+      "name": "举盾、盾牌状态及目标可选性",
+      "researchPriority": "P2",
+      "researchBasis": [
+        {
+          "key": "GRAPH",
+          "path": "dist/native-damage-26862566-20261203-002/data/graph-semantics.json",
+          "kind": "原生字段/图的局部路径"
+        },
+        {
+          "key": "ALT",
+          "path": "dist/native-damage-26862566-20261203-002/data/alternate-effects-and-parts.json",
+          "kind": "原生字段/图的局部路径"
+        }
+      ],
+      "study": "dist/dps-feature-study-26862566-20261203/data/feature-matrix.json#E15",
+      "roadmap": "included",
+      "milestones": [
+        "M2",
+        "M4"
+      ],
+      "delivery": "部分",
+      "current": "外部盾牌受击触发守护者的限时加成装甲并驱动威吓层数。盾牌自身承伤及敌方可选性未知。",
+      "extension": "工作台预设 shield；详细条件与限制见当前实现说明和对象支持表。",
+      "dependencies": [
+        {
+          "id": "T04",
+          "capability": "按本项验收所需子能力"
+        },
+        {
+          "id": "H11",
+          "capability": "按本项验收所需子能力"
+        }
+      ],
+      "evidenceLimits": "原生默认分支或记录已定位，运行时链仍部分开放。给定状态时段，盾的生命另设池",
+      "acceptance": "区分玩家与盾牌",
+      "decision": "部分纳入",
+      "presentation": null,
+      "support": {
+        "status": "partial",
+        "preset": "shield",
+        "test": "tests/test_combat_lab.cjs"
+      }
+    },
+    {
+      "id": "E16",
+      "name": "装备构成、模组与天赋资格",
+      "researchPriority": "P2",
+      "researchBasis": [
+        {
+          "key": "GRAPH",
+          "path": "dist/native-damage-26862566-20261203-002/data/graph-semantics.json",
+          "kind": "原生字段/图的局部路径"
+        },
+        {
+          "key": "M12",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "confirmed_local",
+          "scoped_update_002": false
+        }
+      ],
+      "study": "dist/dps-feature-study-26862566-20261203/data/feature-matrix.json#E16",
+      "roadmap": "included",
+      "milestones": [
+        "M3"
+      ],
+      "delivery": "限定支持",
+      "current": "按物品品质、授予关系、原生插槽和实际套装件数解锁。",
+      "extension": "工作台预设 loadout；详细条件与限制见当前实现说明和对象支持表。",
+      "dependencies": [
+        {
+          "id": "B03",
+          "capability": "按本项验收所需子能力"
+        },
+        {
+          "id": "B04",
+          "capability": "按本项验收所需子能力"
+        }
+      ],
+      "evidenceLimits": "数据定位与声明证据，作用域见引用。手动设定已满足的资格，隔离同一效果",
+      "acceptance": "不合资格的写入不会进入汇总",
+      "decision": "部分纳入",
+      "presentation": null,
+      "support": {
+        "status": "conditional",
+        "preset": "loadout",
+        "test": "tests/test_combat_lab.cjs"
+      }
+    },
+    {
+      "id": "E17",
+      "name": "按目标去重与换靶清层",
+      "researchPriority": "P2",
+      "researchBasis": [
+        {
+          "key": "M11",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "partial",
+          "scoped_update_002": true
+        },
+        {
+          "key": "M16",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "unresolved",
+          "scoped_update_002": true
+        }
+      ],
+      "study": "dist/dps-feature-study-26862566-20261203/data/feature-matrix.json#E17",
+      "roadmap": "included",
+      "milestones": [
+        "M2",
+        "M4"
+      ],
+      "delivery": "限定支持",
+      "current": "按目标实例记录标记与有效期。女巫击杀清点范围内存活目标，勤劳小蜜蜂按不同实体积层。",
+      "extension": "工作台预设 strega；详细条件与限制见当前实现说明和对象支持表。",
+      "dependencies": [
+        {
+          "id": "E03",
+          "capability": "按本项验收所需子能力"
+        },
+        {
+          "id": "T05",
+          "capability": "按本项验收所需子能力"
+        }
+      ],
+      "evidenceLimits": "原生默认分支或记录已定位，运行时链仍部分开放。提供明确的实体与顺序，各自执行去重或清层",
+      "acceptance": "同原型两实例状态独立",
+      "decision": "部分纳入",
+      "presentation": null,
+      "support": {
+        "status": "conditional",
+        "preset": "strega",
+        "test": "tests/test_combat_lab.cjs"
+      }
+    },
+    {
+      "id": "E18",
+      "name": "逐次命中序列与分阶段奖励",
+      "researchPriority": "P2",
+      "researchBasis": [
+        {
+          "key": "M24",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "confirmed_local",
+          "scoped_update_002": false
+        },
+        {
+          "key": "GRAPH",
+          "path": "dist/native-damage-26862566-20261203-002/data/graph-semantics.json",
+          "kind": "原生字段/图的局部路径"
+        }
+      ],
+      "study": "dist/dps-feature-study-26862566-20261203/data/feature-matrix.json#E18",
+      "roadmap": "included",
+      "milestones": [
+        "M2",
+        "M5"
+      ],
+      "delivery": "限定支持",
+      "current": "连中序列、双动同目标和部位命中计数进入状态机。",
+      "extension": "工作台预设 shoulder；详细条件与限制见当前实现说明和对象支持表。",
+      "dependencies": [
+        {
+          "id": "H01",
+          "capability": "按本项验收所需子能力"
+        },
+        {
+          "id": "E01",
+          "capability": "按本项验收所需子能力"
+        },
+        {
+          "id": "W07",
+          "capability": "按本项验收所需子能力"
+        }
+      ],
+      "evidenceLimits": "原生默认分支或记录已定位，运行时链仍部分开放。给定一条可复现的成功/失败序列",
+      "acceptance": "一次未命中在规定位置重置序列",
+      "decision": "部分纳入",
+      "presentation": null,
+      "support": {
+        "status": "conditional",
+        "preset": "shoulder",
+        "test": "tests/test_combat_lab.cjs"
+      }
+    },
+    {
+      "id": "E19",
+      "name": "肩侧积累与对侧引爆",
+      "researchPriority": "P2",
+      "researchBasis": [
+        {
+          "key": "GRAPH",
+          "path": "dist/native-damage-26862566-20261203-002/data/graph-semantics.json",
+          "kind": "原生字段/图的局部路径"
+        },
+        {
+          "key": "M16",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "unresolved",
+          "scoped_update_002": true
+        }
+      ],
+      "study": "dist/dps-feature-study-26862566-20261203/data/feature-matrix.json#E19",
+      "roadmap": "included",
+      "milestones": [
+        "M5"
+      ],
+      "delivery": "部分",
+      "current": "肩侧基底按实体积累并引爆，防御基底记录限时装甲；装甲板乘区待验证。",
+      "extension": "工作台预设 shoulder；详细条件与限制见当前实现说明和对象支持表。",
+      "dependencies": [
+        {
+          "id": "E03",
+          "capability": "按本项验收所需子能力"
+        },
+        {
+          "id": "H13",
+          "capability": "按本项验收所需子能力"
+        }
+      ],
+      "evidenceLimits": "原生默认分支或记录已定位，运行时链仍部分开放。指定肩侧时间轴与初始基底",
+      "acceptance": "两侧独立，消费后库存一致",
+      "decision": "部分纳入",
+      "presentation": null,
+      "support": {
+        "status": "partial",
+        "preset": "shoulder",
+        "test": "tests/test_combat_lab.cjs"
+      }
+    },
+    {
+      "id": "E20",
+      "name": "延迟承伤与击杀减免",
+      "researchPriority": "P2",
+      "researchBasis": [
+        {
+          "key": "GRAPH",
+          "path": "dist/native-damage-26862566-20261203-002/data/graph-semantics.json",
+          "kind": "原生字段/图的局部路径"
+        },
+        {
+          "key": "M16",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "unresolved",
+          "scoped_update_002": true
+        }
+      ],
+      "study": "dist/dps-feature-study-26862566-20261203/data/feature-matrix.json#E20",
+      "roadmap": "deferred",
+      "milestones": [],
+      "delivery": "延期",
+      "current": "延迟承伤与完整生存模拟延期。",
+      "extension": "完整延期承伤及生存模拟延期",
+      "dependencies": [
+        {
+          "id": "E09",
+          "capability": "按本项验收所需子能力"
+        },
+        {
+          "id": "C07",
+          "capability": "按本项验收所需子能力"
+        },
+        {
+          "id": "E02",
+          "capability": "按本项验收所需子能力"
+        }
+      ],
+      "evidenceLimits": "原生默认分支或记录已定位，运行时链仍部分开放。固定存活开火时仅输出防御账本。存在生存反馈时影响实际输出",
+      "acceptance": "外部减免条件不会制造武器击杀",
+      "decision": "完整机制延期",
+      "presentation": null,
+      "support": {
+        "status": "deferred",
+        "preset": null,
+        "test": null
+      }
+    },
+    {
+      "id": "E21",
+      "name": "技能充能、库存及逐次恢复",
+      "researchPriority": "P1",
+      "researchBasis": [
+        {
+          "key": "A14",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "confirmed_local",
+          "scoped_update_002": false
+        },
+        {
+          "key": "GRAPH",
+          "path": "dist/native-damage-26862566-20261203-002/data/graph-semantics.json",
+          "kind": "原生字段/图的局部路径"
+        }
+      ],
+      "study": "dist/dps-feature-study-26862566-20261203/data/feature-matrix.json#E21",
+      "roadmap": "deferred",
+      "milestones": [],
+      "delivery": "延期",
+      "current": "技能充能、库存和连续恢复延期。",
+      "extension": "完整技能充能恢复延期",
+      "dependencies": [
+        {
+          "id": "E08",
+          "capability": "external-resource-event"
+        },
+        {
+          "id": "H11",
+          "capability": "skill-identity"
+        }
+      ],
+      "evidenceLimits": "数据定位与声明证据，作用域见引用。用户指定有库存的释放日程，未知回复时间保留空",
+      "acceptance": "外部充能事件可被监听而无需技能 DPS",
+      "decision": "完整机制延期",
+      "presentation": null,
+      "support": {
+        "status": "deferred",
+        "preset": null,
+        "test": null
+      }
+    },
+    {
+      "id": "E22",
+      "name": "死亡时转移状态层数",
+      "researchPriority": "P2",
+      "researchBasis": [
+        {
+          "key": "M11",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "partial",
+          "scoped_update_002": true
+        },
+        {
+          "key": "M16",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "unresolved",
+          "scoped_update_002": true
+        }
+      ],
+      "study": "dist/dps-feature-study-26862566-20261203/data/feature-matrix.json#E22",
+      "roadmap": "included",
+      "milestones": [
+        "M4",
+        "M5"
+      ],
+      "delivery": "近似支持",
+      "current": "鼠疫死亡时转移层数，候选按范围内最近存活目标择敌。",
+      "extension": "工作台预设 plague；详细条件与限制见当前实现说明和对象支持表。",
+      "dependencies": [
+        {
+          "id": "E03",
+          "capability": "按本项验收所需子能力"
+        },
+        {
+          "id": "T05",
+          "capability": "按本项验收所需子能力"
+        },
+        {
+          "id": "C07",
+          "capability": "按本项验收所需子能力"
+        }
+      ],
+      "evidenceLimits": "原生默认分支或记录已定位，运行时链仍部分开放。明确指定受体与计时，未知多受体规则分情景",
+      "acceptance": "转移只复制/迁移状态，不直接复制本次伤害",
+      "decision": "完整纳入、分期实施",
+      "presentation": null,
+      "support": {
+        "status": "approximate",
+        "preset": "plague",
+        "test": "tests/test_combat_lab.cjs"
+      }
+    },
+    {
+      "id": "E23",
+      "name": "受益技能槽的定时轮换",
+      "researchPriority": "P2",
+      "researchBasis": [
+        {
+          "key": "GRAPH",
+          "path": "dist/native-damage-26862566-20261203-002/data/graph-semantics.json",
+          "kind": "原生字段/图的局部路径"
+        },
+        {
+          "key": "M16",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "unresolved",
+          "scoped_update_002": true
+        }
+      ],
+      "study": "dist/dps-feature-study-26862566-20261203/data/feature-matrix.json#E23",
+      "roadmap": "deferred",
+      "milestones": [],
+      "delivery": "延期",
+      "current": "受益技能槽定时轮换延期。",
+      "extension": "完整受益技能槽轮换延期",
+      "dependencies": [
+        {
+          "id": "E02",
+          "capability": "按本项验收所需子能力"
+        },
+        {
+          "id": "E03",
+          "capability": "按本项验收所需子能力"
+        },
+        {
+          "id": "H11",
+          "capability": "按本项验收所需子能力"
+        }
+      ],
+      "evidenceLimits": "原生默认分支或记录已定位，运行时链仍部分开放。给定初态，按状态变更统计各技能贡献",
+      "acceptance": "外部受益槽可指明来源和时刻",
+      "decision": "完整机制延期",
+      "presentation": null,
+      "support": {
+        "status": "deferred",
+        "preset": null,
+        "test": null
+      }
+    },
+    {
+      "id": "C01",
+      "name": "统一时钟和窗口",
+      "researchPriority": "P0",
+      "researchBasis": [
+        {
+          "key": "M05",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "partial",
+          "scoped_update_002": true
+        },
+        {
+          "key": "M16",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "unresolved",
+          "scoped_update_002": true
+        }
+      ],
+      "study": "dist/dps-feature-study-26862566-20261203/data/feature-matrix.json#C01",
+      "roadmap": "included",
+      "milestones": [
+        "M0",
+        "M1"
+      ],
+      "delivery": "实现",
+      "current": "统一整数微秒时钟和半开窗口。",
+      "extension": "工作台预设 ordinary；详细条件与限制见当前实现说明和对象支持表。",
+      "dependencies": [],
+      "evidenceLimits": "场景/统计定义，可独立核验输入与输出。确定性脚本，记录最后时刻的纳入规则",
+      "acceptance": "窗口右端事件只计入下一窗",
+      "decision": "完整纳入、分期实施",
+      "presentation": null,
+      "support": {
+        "status": "complete",
+        "preset": "ordinary",
+        "test": "tests/test_combat_lab.cjs"
+      }
+    },
+    {
+      "id": "C02",
+      "name": "四种启动时间",
+      "researchPriority": "P1",
+      "researchBasis": [
+        {
+          "key": "M05",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "partial",
+          "scoped_update_002": true
+        },
+        {
+          "key": "M08",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "partial",
+          "scoped_update_002": true
+        }
+      ],
+      "study": "dist/dps-feature-study-26862566-20261203/data/feature-matrix.json#C02",
+      "roadmap": "included",
+      "milestones": [
+        "M1",
+        "M2",
+        "M5"
+      ],
+      "delivery": "部分",
+      "current": "分别记录操作等待、首次开火、蓄力和天赋爬层；特殊预热武器另有限制。",
+      "extension": "工作台预设 charge；详细条件与限制见当前实现说明和对象支持表。",
+      "dependencies": [
+        {
+          "id": "C01",
+          "capability": "按本项验收所需子能力"
+        }
+      ],
+      "evidenceLimits": "场景/统计定义，可独立核验输入与输出。用手工启动事件重放，保留事件类型",
+      "acceptance": "各启动量能单独说明首发时刻",
+      "decision": "完整纳入、分期实施",
+      "presentation": "条件与策略",
+      "support": {
+        "status": "partial",
+        "preset": "charge",
+        "test": "tests/test_combat_lab.cjs"
+      }
+    },
+    {
+      "id": "C03",
+      "name": "开停火、目标切换及操作日程",
+      "researchPriority": "P1",
+      "researchBasis": [
+        {
+          "key": "M05",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "partial",
+          "scoped_update_002": true
+        },
+        {
+          "key": "M17",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "partial",
+          "scoped_update_002": true
+        }
+      ],
+      "study": "dist/dps-feature-study-26862566-20261203/data/feature-matrix.json#C03",
+      "roadmap": "included",
+      "milestones": [
+        "M1",
+        "M2",
+        "M4"
+      ],
+      "delivery": "限定支持",
+      "current": "开停火、装填、换枪、选靶与出现顺序按时间推进。",
+      "extension": "工作台预设 swap；详细条件与限制见当前实现说明和对象支持表。",
+      "dependencies": [
+        {
+          "id": "C01",
+          "capability": "按本项验收所需子能力"
+        }
+      ],
+      "evidenceLimits": "场景/统计定义，可独立核验输入与输出。固定占空比须指定开停火分布",
+      "acceptance": "停火期仍进入全程时长分母",
+      "decision": "完整纳入、分期实施",
+      "presentation": null,
+      "support": {
+        "status": "conditional",
+        "preset": "swap",
+        "test": "tests/test_combat_lab.cjs"
+      }
+    },
+    {
+      "id": "C04",
+      "name": "空间与距离场景",
+      "researchPriority": "P1",
+      "researchBasis": [
+        {
+          "key": "M11",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "partial",
+          "scoped_update_002": true
+        },
+        {
+          "key": "M23",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "confirmed_local",
+          "scoped_update_002": false
+        }
+      ],
+      "study": "dist/dps-feature-study-26862566-20261203/data/feature-matrix.json#C04",
+      "roadmap": "included",
+      "milestones": [
+        "M1",
+        "M4"
+      ],
+      "delivery": "限定支持",
+      "current": "距离可随事件变更，实体位置影响转移与范围结算。",
+      "extension": "工作台预设 waves；详细条件与限制见当前实现说明和对象支持表。",
+      "dependencies": [
+        {
+          "id": "C01",
+          "capability": "按本项验收所需子能力"
+        }
+      ],
+      "evidenceLimits": "场景/统计定义，可独立核验输入与输出。单目标固定位置或外部给出范围成员",
+      "acceptance": "单个距离值即可运行基础衰减",
+      "decision": "完整纳入、分期实施",
+      "presentation": null,
+      "support": {
+        "status": "conditional",
+        "preset": "waves",
+        "test": "tests/test_combat_lab.cjs"
+      }
+    },
+    {
+      "id": "C05",
+      "name": "外部战斗事件",
+      "researchPriority": "P1",
+      "researchBasis": [
+        {
+          "key": "M11",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "partial",
+          "scoped_update_002": true
+        },
+        {
+          "key": "M18",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "unresolved",
+          "scoped_update_002": true
+        }
+      ],
+      "study": "dist/dps-feature-study-26862566-20261203/data/feature-matrix.json#C05",
+      "roadmap": "included",
+      "milestones": [
+        "M0",
+        "M2"
+      ],
+      "delivery": "限定支持",
+      "current": "外部事件携带显式时刻和来源，合格事件驱动状态。",
+      "extension": "工作台预设 skill；详细条件与限制见当前实现说明和对象支持表。",
+      "dependencies": [
+        {
+          "id": "C01",
+          "capability": "按本项验收所需子能力"
+        },
+        {
+          "id": "V01",
+          "capability": "按本项验收所需子能力"
+        }
+      ],
+      "evidenceLimits": "场景/统计定义，可独立核验输入与输出。用有明确定义的频率/分布并保留种子",
+      "acceptance": "合成事件可区分真实扣池",
+      "decision": "完整纳入、分期实施",
+      "presentation": "条件与策略",
+      "support": {
+        "status": "conditional",
+        "preset": "skill",
+        "test": "tests/test_combat_lab.cjs"
+      }
+    },
+    {
+      "id": "C06",
+      "name": "外部击杀过程",
+      "researchPriority": "P1",
+      "researchBasis": [
+        {
+          "key": "M24",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "confirmed_local",
+          "scoped_update_002": false
+        },
+        {
+          "key": "DESIGN",
+          "path": null,
+          "kind": "模拟口径或用户需求"
+        }
+      ],
+      "study": "dist/dps-feature-study-26862566-20261203/data/feature-matrix.json#C06",
+      "roadmap": "included",
+      "milestones": [
+        "M2"
+      ],
+      "delivery": "限定支持",
+      "current": "首次时间、固定间隔、指数随机间隔或手动时间线；可给定爆头等标签。",
+      "extension": "工作台预设 kill；详细条件与限制见当前实现说明和对象支持表。",
+      "dependencies": [
+        {
+          "id": "C05",
+          "capability": "按本项验收所需子能力"
+        }
+      ],
+      "evidenceLimits": "场景/统计定义，可独立核验输入与输出。首杀与后续独立。只驱动约定天赋",
+      "acceptance": "外部击杀不会增加实体击杀数",
+      "decision": "完整纳入、分期实施",
+      "presentation": "条件与策略",
+      "support": {
+        "status": "conditional",
+        "preset": "kill",
+        "test": "tests/test_combat_lab.cjs"
+      }
+    },
+    {
+      "id": "C07",
+      "name": "实体死亡与击杀去重",
+      "researchPriority": "P1",
+      "researchBasis": [
+        {
+          "key": "M16",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "unresolved",
+          "scoped_update_002": true
+        },
+        {
+          "key": "GRAPH",
+          "path": "dist/native-damage-26862566-20261203-002/data/graph-semantics.json",
+          "kind": "原生字段/图的局部路径"
+        }
+      ],
+      "study": "dist/dps-feature-study-26862566-20261203/data/feature-matrix.json#C07",
+      "roadmap": "included",
+      "milestones": [
+        "M1",
+        "M4"
+      ],
+      "delivery": "限定支持",
+      "current": "实体死亡一次记账，驱动天赋的实体与外部击杀源互斥。",
+      "extension": "工作台预设 waves；详细条件与限制见当前实现说明和对象支持表。",
+      "dependencies": [
+        {
+          "id": "T01",
+          "capability": "按本项验收所需子能力"
+        },
+        {
+          "id": "H05",
+          "capability": "single-pool"
+        },
+        {
+          "id": "V02",
+          "capability": "按本项验收所需子能力"
+        }
+      ],
+      "evidenceLimits": "场景/统计定义，可独立核验输入与输出。存活状态不明时另用外部击杀源",
+      "acceptance": "致死事件唯一，普通甲归零无死亡",
+      "decision": "完整纳入、分期实施",
+      "presentation": null,
+      "support": {
+        "status": "conditional",
+        "preset": "waves",
+        "test": "tests/test_combat_lab.cjs"
+      }
+    },
+    {
+      "id": "C08",
+      "name": "静态期望与逐发随机",
+      "researchPriority": "P0",
+      "researchBasis": [
+        {
+          "key": "M17",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "partial",
+          "scoped_update_002": true
+        },
+        {
+          "key": "M16",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "unresolved",
+          "scoped_update_002": true
+        },
+        {
+          "key": "DESIGN",
+          "path": null,
+          "kind": "模拟口径或用户需求"
+        }
+      ],
+      "study": "dist/dps-feature-study-26862566-20261203/data/feature-matrix.json#C08",
+      "roadmap": "included",
+      "milestones": [
+        "M1",
+        "M6"
+      ],
+      "delivery": "限定支持",
+      "current": "解析直接命中期望与离散种子轨迹分开。",
+      "extension": "工作台预设 scan；详细条件与限制见当前实现说明和对象支持表。",
+      "dependencies": [
+        {
+          "id": "H01",
+          "capability": "按本项验收所需子能力"
+        },
+        {
+          "id": "C01",
+          "capability": "按本项验收所需子能力"
+        }
+      ],
+      "evidenceLimits": "场景/统计定义，可独立核验输入与输出。确定性序列可重放。线性无反馈情形用解析式",
+      "acceptance": "重复运行复现，抽样状态隔离",
+      "decision": "完整纳入、分期实施",
+      "presentation": null,
+      "support": {
+        "status": "conditional",
+        "preset": "scan",
+        "test": "tests/test_combat_lab.cjs"
+      }
+    },
+    {
+      "id": "T01",
+      "name": "统一目标与承伤池",
+      "researchPriority": "P0",
+      "researchBasis": [
+        {
+          "key": "A07",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "confirmed_local",
+          "scoped_update_002": false
+        },
+        {
+          "key": "M03",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "confirmed_local",
+          "scoped_update_002": false
+        },
+        {
+          "key": "TARGET",
+          "path": "dist/enemies-lab/catalog/mechanics.json",
+          "kind": "条件算例与原式"
+        }
+      ],
+      "study": "dist/dps-feature-study-26862566-20261203/data/feature-matrix.json#T01",
+      "roadmap": "included",
+      "milestones": [
+        "M0",
+        "M1",
+        "M4"
+      ],
+      "delivery": "限定支持",
+      "current": "统一目标与池，明确区分虚拟吸收、扣除、过量和未定。",
+      "extension": "工作台预设 routing；详细条件与限制见当前实现说明和对象支持表。",
+      "dependencies": [],
+      "evidenceLimits": "数据定位与声明证据，作用域见引用。无限靶只提供输出统计，有限单池可计算 TTK",
+      "acceptance": "零值、未知、无限分别编码",
+      "decision": "完整纳入、分期实施",
+      "presentation": null,
+      "support": {
+        "status": "conditional",
+        "preset": "routing",
+        "test": "tests/test_combat_lab.cjs"
+      }
+    },
+    {
+      "id": "T02",
+      "name": "常用靶与研究自定义",
+      "researchPriority": "P1",
+      "researchBasis": [
+        {
+          "key": "DESIGN",
+          "path": null,
+          "kind": "模拟口径或用户需求"
+        },
+        {
+          "key": "TARGET",
+          "path": "dist/enemies-lab/catalog/mechanics.json",
+          "kind": "条件算例与原式"
+        }
+      ],
+      "study": "dist/dps-feature-study-26862566-20261203/data/feature-matrix.json#T02",
+      "roadmap": "included",
+      "milestones": [
+        "M1"
+      ],
+      "delivery": "实现",
+      "current": "无限生命、无限装甲、自定义容量、部件与条件可配置。",
+      "extension": "工作台预设 routing；详细条件与限制见当前实现说明和对象支持表。",
+      "dependencies": [
+        {
+          "id": "T01",
+          "capability": "按本项验收所需子能力"
+        }
+      ],
+      "evidenceLimits": "场景/统计定义，可独立核验输入与输出。按具名模板复用，理论数值附假设",
+      "acceptance": "同条件的自定义与标准靶结果相同",
+      "decision": "完整纳入、分期实施",
+      "presentation": null,
+      "support": {
+        "status": "complete",
+        "preset": "routing",
+        "test": "tests/test_combat_lab.cjs"
+      }
+    },
+    {
+      "id": "T03",
+      "name": "真实 NPC 属性投影",
+      "researchPriority": "P1",
+      "researchBasis": [
+        {
+          "key": "TARGET",
+          "path": "dist/enemies-lab/catalog/mechanics.json",
+          "kind": "条件算例与原式"
+        },
+        {
+          "key": "M25",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "partial",
+          "scoped_update_002": true
+        }
+      ],
+      "study": "dist/dps-feature-study-26862566-20261203/data/feature-matrix.json#T03",
+      "roadmap": "included",
+      "milestones": [
+        "M0",
+        "M4"
+      ],
+      "delivery": "限定支持",
+      "current": "同版原型经筛选，按已解析的成长表给出等级、难度与人数条件值；真实精确 TTK 受路由限制。",
+      "extension": "工作台预设 npc；详细条件与限制见当前实现说明和对象支持表。",
+      "dependencies": [
+        {
+          "id": "T01",
+          "capability": "identity"
+        },
+        {
+          "id": "B06",
+          "capability": "native-formula"
+        }
+      ],
+      "evidenceLimits": "数据定位与声明证据，作用域见引用。仅开放可复核的配置。保持原生 NPCArmor 与路由独立",
+      "acceptance": "九组条件可独立复算，未知路由不可输出 TTK",
+      "decision": "完整纳入、分期实施",
+      "presentation": null,
+      "support": {
+        "status": "conditional",
+        "preset": "npc",
+        "test": "tests/test_combat_lab.cjs"
+      }
+    },
+    {
+      "id": "T04",
+      "name": "可破坏部件、弱点与窗口",
+      "researchPriority": "P1",
+      "researchBasis": [
+        {
+          "key": "M03",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "confirmed_local",
+          "scoped_update_002": false
+        },
+        {
+          "key": "A17",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "confirmed_local",
+          "scoped_update_002": false
+        },
+        {
+          "key": "ALT",
+          "path": "dist/native-damage-26862566-20261203-002/data/alternate-effects-and-parts.json",
+          "kind": "原生字段/图的局部路径"
+        },
+        {
+          "key": "TARGET",
+          "path": "dist/enemies-lab/catalog/mechanics.json",
+          "kind": "条件算例与原式"
+        }
+      ],
+      "study": "dist/dps-feature-study-26862566-20261203/data/feature-matrix.json#T04",
+      "roadmap": "included",
+      "milestones": [
+        "M4"
+      ],
+      "delivery": "部分",
+      "current": "可定义有限部件并观测击破。真实弱点免疫时间窗有待逐项确认。",
+      "extension": "工作台预设 routing；详细条件与限制见当前实现说明和对象支持表。",
+      "dependencies": [
+        {
+          "id": "T01",
+          "capability": "按本项验收所需子能力"
+        },
+        {
+          "id": "H04",
+          "capability": "按本项验收所需子能力"
+        }
+      ],
+      "evidenceLimits": "原生默认分支或记录已定位，运行时链仍部分开放。自定义部件可定容量。罕见脚本先输出可能路径",
+      "acceptance": "各部件破坏按各自条件输出",
+      "decision": "完整纳入、分期实施",
+      "presentation": null,
+      "support": {
+        "status": "partial",
+        "preset": "routing",
+        "test": "tests/test_combat_lab.cjs"
+      }
+    },
+    {
+      "id": "T05",
+      "name": "多个实体、连续战斗与波次",
+      "researchPriority": "P1",
+      "researchBasis": [
+        {
+          "key": "M11",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "partial",
+          "scoped_update_002": true
+        },
+        {
+          "key": "ENCOUNTER",
+          "path": "dist/dps-feature-study-26862566-20261203/data/encounters.json",
+          "kind": "原生字段/图的局部路径"
+        }
+      ],
+      "study": "dist/dps-feature-study-26862566-20261203/data/feature-matrix.json#T05",
+      "roadmap": "included",
+      "milestones": [
+        "M4"
+      ],
+      "delivery": "限定支持",
+      "current": "出现时刻、波次、顺序、手动选靶及换靶耗时可执行。",
+      "extension": "工作台预设 waves；详细条件与限制见当前实现说明和对象支持表。",
+      "dependencies": [
+        {
+          "id": "T01",
+          "capability": "按本项验收所需子能力"
+        },
+        {
+          "id": "C03",
+          "capability": "按本项验收所需子能力"
+        }
+      ],
+      "evidenceLimits": "数据定位与声明证据，作用域见引用。预定义实体时间线，未给的目标不参与",
+      "acceptance": "相同原型不同代次可独立死亡",
+      "decision": "完整纳入、分期实施",
+      "presentation": null,
+      "support": {
+        "status": "conditional",
+        "preset": "waves",
+        "test": "tests/test_combat_lab.cjs"
+      }
+    },
+    {
+      "id": "T06",
+      "name": "权重混合",
+      "researchPriority": "P1",
+      "researchBasis": [
+        {
+          "key": "A07",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "confirmed_local",
+          "scoped_update_002": false
+        },
+        {
+          "key": "DESIGN",
+          "path": null,
+          "kind": "模拟口径或用户需求"
+        }
+      ],
+      "study": "dist/dps-feature-study-26862566-20261203/data/feature-matrix.json#T06",
+      "roadmap": "included",
+      "milestones": [
+        "M1",
+        "M4"
+      ],
+      "delivery": "限定支持",
+      "current": "明确以成功命中计权，仅对固定条件计算期望；需要反馈时使用实体混合。",
+      "extension": "工作台预设 mix；详细条件与限制见当前实现说明和对象支持表。",
+      "dependencies": [
+        {
+          "id": "T01",
+          "capability": "按本项验收所需子能力"
+        },
+        {
+          "id": "H04",
+          "capability": "按本项验收所需子能力"
+        }
+      ],
+      "evidenceLimits": "场景/统计定义，可独立核验输入与输出。固定命中权重只得每命中期望，不推 TTK 或实体击杀",
+      "acceptance": "可复算权重，不输出假设击杀",
+      "decision": "完整纳入、分期实施",
+      "presentation": null,
+      "support": {
+        "status": "conditional",
+        "preset": "mix",
+        "test": "tests/test_combat_lab.cjs"
+      }
+    },
+    {
+      "id": "N01",
+      "name": "通用敌群规模与晋级",
+      "researchPriority": "P2",
+      "researchBasis": [
+        {
+          "key": "ENCOUNTER",
+          "path": "dist/dps-feature-study-26862566-20261203/data/encounters.json",
+          "kind": "原生字段/图的局部路径"
+        }
+      ],
+      "study": "dist/dps-feature-study-26862566-20261203/data/feature-matrix.json#N01",
+      "roadmap": "deferred",
+      "milestones": [],
+      "delivery": "延期",
+      "current": "完整副本敌群及晋级延期。",
+      "extension": "真实遭遇战开发延期",
+      "dependencies": [
+        {
+          "id": "T03",
+          "capability": "按本项验收所需子能力"
+        }
+      ],
+      "evidenceLimits": "数据定位与声明证据，作用域见引用。派生档位表与候选约束。未知抽样不填结果",
+      "acceptance": "可从研究证据回到原生规模定义",
+      "decision": "完整机制延期",
+      "presentation": null,
+      "support": {
+        "status": "deferred",
+        "preset": null,
+        "test": null
+      }
+    },
+    {
+      "id": "N02",
+      "name": "任务、波次、抽选与增援",
+      "researchPriority": "P2",
+      "researchBasis": [
+        {
+          "key": "ENCOUNTER",
+          "path": "dist/dps-feature-study-26862566-20261203/data/encounters.json",
+          "kind": "原生字段/图的局部路径"
+        }
+      ],
+      "study": "dist/dps-feature-study-26862566-20261203/data/feature-matrix.json#N02",
+      "roadmap": "deferred",
+      "milestones": [],
+      "delivery": "延期",
+      "current": "真实任务波次与增援延期。",
+      "extension": "真实副本执行延期",
+      "dependencies": [
+        {
+          "id": "N01",
+          "capability": "按本项验收所需子能力"
+        }
+      ],
+      "evidenceLimits": "原生默认分支或记录已定位，运行时链仍部分开放。只输出可定位的候选或配置波，未知权重保留空",
+      "acceptance": "配置槽位与实际生成分开",
+      "decision": "完整机制延期",
+      "presentation": null,
+      "support": {
+        "status": "deferred",
+        "preset": null,
+        "test": null
+      }
+    },
+    {
+      "id": "N03",
+      "name": "副本组成统计",
+      "researchPriority": "P2",
+      "researchBasis": [
+        {
+          "key": "ENCOUNTER",
+          "path": "dist/dps-feature-study-26862566-20261203/data/encounters.json",
+          "kind": "原生字段/图的局部路径"
+        },
+        {
+          "key": "TARGET",
+          "path": "dist/enemies-lab/catalog/mechanics.json",
+          "kind": "条件算例与原式"
+        }
+      ],
+      "study": "dist/dps-feature-study-26862566-20261203/data/feature-matrix.json#N03",
+      "roadmap": "deferred",
+      "milestones": [],
+      "delivery": "延期",
+      "current": "真实副本组成统计延期。",
+      "extension": "真实副本组成统计延期",
+      "dependencies": [
+        {
+          "id": "T03",
+          "capability": "按本项验收所需子能力"
+        },
+        {
+          "id": "T05",
+          "capability": "按本项验收所需子能力"
+        }
+      ],
+      "evidenceLimits": "数据定位与声明证据，作用域见引用。配置描述与真实击杀结果分母分开",
+      "acceptance": "研究样本不进入实测 NPC 数量",
+      "decision": "完整机制延期",
+      "presentation": null,
+      "support": {
+        "status": "deferred",
+        "preset": null,
+        "test": null
+      }
+    },
+    {
+      "id": "O01",
+      "name": "四格与期望单发",
+      "researchPriority": "P0",
+      "researchBasis": [
+        {
+          "key": "M15",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "unresolved",
+          "scoped_update_002": true
+        },
+        {
+          "key": "DESIGN",
+          "path": null,
+          "kind": "模拟口径或用户需求"
+        }
+      ],
+      "study": "dist/dps-feature-study-26862566-20261203/data/feature-matrix.json#O01",
+      "roadmap": "included",
+      "milestones": [
+        "M1"
+      ],
+      "delivery": "限定支持",
+      "current": "四格、每弹丸和每次齐射期望独立输出。",
+      "extension": "工作台预设 grid；详细条件与限制见当前实现说明和对象支持表。",
+      "dependencies": [
+        {
+          "id": "H01",
+          "capability": "按本项验收所需子能力"
+        },
+        {
+          "id": "H02",
+          "capability": "按本项验收所需子能力"
+        }
+      ],
+      "evidenceLimits": "场景/统计定义，可独立核验输入与输出。固定状态精确求和，状态反馈转逐发抽样",
+      "acceptance": "解析结果可独立重算",
+      "decision": "完整纳入、分期实施",
+      "presentation": "每发与每匣",
+      "support": {
+        "status": "conditional",
+        "preset": "grid",
+        "test": "tests/test_combat_lab.cjs"
+      }
+    },
+    {
+      "id": "O02",
+      "name": "爆发与理论持续 DPS",
+      "researchPriority": "P0",
+      "researchBasis": [
+        {
+          "key": "M05",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "partial",
+          "scoped_update_002": true
+        },
+        {
+          "key": "M06",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "partial",
+          "scoped_update_002": true
+        },
+        {
+          "key": "DESIGN",
+          "path": null,
+          "kind": "模拟口径或用户需求"
+        }
+      ],
+      "study": "dist/dps-feature-study-26862566-20261203/data/feature-matrix.json#O02",
+      "roadmap": "included",
+      "milestones": [
+        "M1"
+      ],
+      "delivery": "限定支持",
+      "current": "有普通固定周期时给初态爆发与持续指标，反馈路径以事件窗口为准。",
+      "extension": "工作台预设 ordinary；详细条件与限制见当前实现说明和对象支持表。",
+      "dependencies": [
+        {
+          "id": "W01",
+          "capability": "按本项验收所需子能力"
+        },
+        {
+          "id": "W04",
+          "capability": "按本项验收所需子能力"
+        },
+        {
+          "id": "W05",
+          "capability": "按本项验收所需子能力"
+        }
+      ],
+      "evidenceLimits": "场景/统计定义，可独立核验输入与输出。只在周期复现时输出解析持续值",
+      "acceptance": "N 发跨度与首发到下匣首发分开",
+      "decision": "完整纳入、分期实施",
+      "presentation": "每发与每匣",
+      "support": {
+        "status": "conditional",
+        "preset": "ordinary",
+        "test": "tests/test_combat_lab.cjs"
+      }
+    },
+    {
+      "id": "O03",
+      "name": "每匣伤害",
+      "researchPriority": "P0",
+      "researchBasis": [
+        {
+          "key": "A10",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "confirmed_local",
+          "scoped_update_002": false
+        },
+        {
+          "key": "M20",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "partial",
+          "scoped_update_002": true
+        },
+        {
+          "key": "DESIGN",
+          "path": null,
+          "kind": "模拟口径或用户需求"
+        }
+      ],
+      "study": "dist/dps-feature-study-26862566-20261203/data/feature-matrix.json#O03",
+      "roadmap": "included",
+      "milestones": [
+        "M1"
+      ],
+      "delivery": "限定支持",
+      "current": "逐武器、弹匣代次聚合有效伤害。",
+      "extension": "工作台预设 ammo；详细条件与限制见当前实现说明和对象支持表。",
+      "dependencies": [
+        {
+          "id": "W04",
+          "capability": "按本项验收所需子能力"
+        },
+        {
+          "id": "V02",
+          "capability": "按本项验收所需子能力"
+        }
+      ],
+      "evidenceLimits": "场景/统计定义，可独立核验输入与输出。规定无返弹匣和归属窗口",
+      "acceptance": "无返弹时等于单次发射期望乘容量",
+      "decision": "完整纳入、分期实施",
+      "presentation": "每发与每匣",
+      "support": {
+        "status": "conditional",
+        "preset": "ammo",
+        "test": "tests/test_combat_lab.cjs"
+      }
+    },
+    {
+      "id": "O04",
+      "name": "时间窗口与全程平均 DPS",
+      "researchPriority": "P0",
+      "researchBasis": [
+        {
+          "key": "DESIGN",
+          "path": null,
+          "kind": "模拟口径或用户需求"
+        }
+      ],
+      "study": "dist/dps-feature-study-26862566-20261203/data/feature-matrix.json#O04",
+      "roadmap": "included",
+      "milestones": [
+        "M1"
+      ],
+      "delivery": "实现",
+      "current": "实际全程和指定半开窗口分别计算 DPS。",
+      "extension": "工作台预设 fast；详细条件与限制见当前实现说明和对象支持表。",
+      "dependencies": [
+        {
+          "id": "C01",
+          "capability": "按本项验收所需子能力"
+        },
+        {
+          "id": "O07",
+          "capability": "按本项验收所需子能力"
+        }
+      ],
+      "evidenceLimits": "场景/统计定义，可独立核验输入与输出。用统一累计曲线差分",
+      "acceptance": "窗口由对应事件求和并除实际时长",
+      "decision": "完整纳入、分期实施",
+      "presentation": "累计输出",
+      "support": {
+        "status": "complete",
+        "preset": "fast",
+        "test": "tests/test_combat_lab.cjs"
+      }
+    },
+    {
+      "id": "O05",
+      "name": "滑动窗口与峰值 DPS",
+      "researchPriority": "P1",
+      "researchBasis": [
+        {
+          "key": "DESIGN",
+          "path": null,
+          "kind": "模拟口径或用户需求"
+        }
+      ],
+      "study": "dist/dps-feature-study-26862566-20261203/data/feature-matrix.json#O05",
+      "roadmap": "included",
+      "milestones": [
+        "M6"
+      ],
+      "delivery": "实现",
+      "current": "完整滑动窗口的峰值和对应时段可查询。",
+      "extension": "工作台预设 scan；详细条件与限制见当前实现说明和对象支持表。",
+      "dependencies": [
+        {
+          "id": "O04",
+          "capability": "按本项验收所需子能力"
+        }
+      ],
+      "evidenceLimits": "场景/统计定义，可独立核验输入与输出。仅比较同窗宽、同分母",
+      "acceptance": "同一窗宽扫描得到可重放峰窗",
+      "decision": "完整纳入、分期实施",
+      "presentation": "累计输出",
+      "support": {
+        "status": "complete",
+        "preset": "scan",
+        "test": "tests/test_combat_lab.cjs"
+      }
+    },
+    {
+      "id": "O06",
+      "name": "实际扣除、过量与被拒绝量",
+      "researchPriority": "P1",
+      "researchBasis": [
+        {
+          "key": "M03",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "confirmed_local",
+          "scoped_update_002": false
+        },
+        {
+          "key": "M15",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "unresolved",
+          "scoped_update_002": true
+        },
+        {
+          "key": "DESIGN",
+          "path": null,
+          "kind": "模拟口径或用户需求"
+        }
+      ],
+      "study": "dist/dps-feature-study-26862566-20261203/data/feature-matrix.json#O06",
+      "roadmap": "included",
+      "milestones": [
+        "M1",
+        "M4"
+      ],
+      "delivery": "限定支持",
+      "current": "唯一结算分解为有效、过量、被拒与未定。",
+      "extension": "工作台预设 routing；详细条件与限制见当前实现说明和对象支持表。",
+      "dependencies": [
+        {
+          "id": "H05",
+          "capability": "按本项验收所需子能力"
+        },
+        {
+          "id": "V01",
+          "capability": "按本项验收所需子能力"
+        }
+      ],
+      "evidenceLimits": "场景/统计定义，可独立核验输入与输出。缺路由只报可识别金额，并保留未知",
+      "acceptance": "已知金额守恒，未知不填零",
+      "decision": "完整纳入、分期实施",
+      "presentation": "累计输出",
+      "support": {
+        "status": "conditional",
+        "preset": "routing",
+        "test": "tests/test_combat_lab.cjs"
+      }
+    },
+    {
+      "id": "O07",
+      "name": "累计伤害双曲线",
+      "researchPriority": "P0",
+      "researchBasis": [
+        {
+          "key": "DESIGN",
+          "path": null,
+          "kind": "模拟口径或用户需求"
+        },
+        {
+          "key": "M08",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "partial",
+          "scoped_update_002": true
+        }
+      ],
+      "study": "dist/dps-feature-study-26862566-20261203/data/feature-matrix.json#O07",
+      "roadmap": "included",
+      "milestones": [
+        "M1"
+      ],
+      "delivery": "实现",
+      "current": "理论期望、请求和有效累计阶梯独立可查看。",
+      "extension": "工作台预设 startup；详细条件与限制见当前实现说明和对象支持表。",
+      "dependencies": [
+        {
+          "id": "C01",
+          "capability": "按本项验收所需子能力"
+        },
+        {
+          "id": "V01",
+          "capability": "按本项验收所需子能力"
+        }
+      ],
+      "evidenceLimits": "场景/统计定义，可独立核验输入与输出。稳定静态样例可解析，动态曲线逐事件积累",
+      "acceptance": "每个跳点追到对应事件",
+      "decision": "完整纳入、分期实施",
+      "presentation": "累计输出",
+      "support": {
+        "status": "complete",
+        "preset": "startup",
+        "test": "tests/test_combat_lab.cjs"
+      }
+    },
+    {
+      "id": "O08",
+      "name": "TTK 与击杀数量",
+      "researchPriority": "P1",
+      "researchBasis": [
+        {
+          "key": "TARGET",
+          "path": "dist/enemies-lab/catalog/mechanics.json",
+          "kind": "条件算例与原式"
+        },
+        {
+          "key": "DESIGN",
+          "path": null,
+          "kind": "模拟口径或用户需求"
+        }
+      ],
+      "study": "dist/dps-feature-study-26862566-20261203/data/feature-matrix.json#O08",
+      "roadmap": "included",
+      "milestones": [
+        "M1",
+        "M4"
+      ],
+      "delivery": "限定支持",
+      "current": "实际死亡与每目标 TTK；无限、删失与候选结果分列。",
+      "extension": "工作台预设 waves；详细条件与限制见当前实现说明和对象支持表。",
+      "dependencies": [
+        {
+          "id": "C07",
+          "capability": "按本项验收所需子能力"
+        },
+        {
+          "id": "O06",
+          "capability": "按本项验收所需子能力"
+        }
+      ],
+      "evidenceLimits": "场景/统计定义，可独立核验输入与输出。超窗标为存活/删失。外部击杀只单列",
+      "acceptance": "统计右端点仍存活不产生击杀",
+      "decision": "完整纳入、分期实施",
+      "presentation": null,
+      "support": {
+        "status": "conditional",
+        "preset": "waves",
+        "test": "tests/test_combat_lab.cjs"
+      }
+    },
+    {
+      "id": "O09",
+      "name": "来源贡献与玩家归属",
+      "researchPriority": "P1",
+      "researchBasis": [
+        {
+          "key": "M14",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "partial",
+          "scoped_update_002": true
+        },
+        {
+          "key": "M18",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "unresolved",
+          "scoped_update_002": true
+        },
+        {
+          "key": "GRAPH",
+          "path": "dist/native-damage-26862566-20261203-002/data/graph-semantics.json",
+          "kind": "原生字段/图的局部路径"
+        }
+      ],
+      "study": "dist/dps-feature-study-26862566-20261203/data/feature-matrix.json#O09",
+      "roadmap": "included",
+      "milestones": [
+        "M0",
+        "M1",
+        "M5"
+      ],
+      "delivery": "限定支持",
+      "current": "按直接、周期、派生来源归集，保留发起者及拥有者。",
+      "extension": "工作台预设 plague；详细条件与限制见当前实现说明和对象支持表。",
+      "dependencies": [
+        {
+          "id": "V02",
+          "capability": "按本项验收所需子能力"
+        },
+        {
+          "id": "O07",
+          "capability": "按本项验收所需子能力"
+        }
+      ],
+      "evidenceLimits": "场景/统计定义，可独立核验输入与输出。按首因另作分组，同表避免双计",
+      "acceptance": "子事件可追根且唯一记账",
+      "decision": "完整纳入、分期实施",
+      "presentation": null,
+      "support": {
+        "status": "conditional",
+        "preset": "plague",
+        "test": "tests/test_combat_lab.cjs"
+      }
+    },
+    {
+      "id": "O10",
+      "name": "启动完成与覆盖统计",
+      "researchPriority": "P1",
+      "researchBasis": [
+        {
+          "key": "M08",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "partial",
+          "scoped_update_002": true
+        },
+        {
+          "key": "DESIGN",
+          "path": null,
+          "kind": "模拟口径或用户需求"
+        }
+      ],
+      "study": "dist/dps-feature-study-26862566-20261203/data/feature-matrix.json#O10",
+      "roadmap": "included",
+      "milestones": [
+        "M2",
+        "M6"
+      ],
+      "delivery": "限定支持",
+      "current": "首次发射、首层、满层、时间加权平均层数和覆盖率。",
+      "extension": "工作台预设 full；详细条件与限制见当前实现说明和对象支持表。",
+      "dependencies": [
+        {
+          "id": "E03",
+          "capability": "按本项验收所需子能力"
+        },
+        {
+          "id": "C02",
+          "capability": "按本项验收所需子能力"
+        }
+      ],
+      "evidenceLimits": "场景/统计定义，可独立核验输入与输出。无满足记录时报告未达到",
+      "acceptance": "未达阈值明确返回未达",
+      "decision": "完整纳入、分期实施",
+      "presentation": null,
+      "support": {
+        "status": "conditional",
+        "preset": "full",
+        "test": "tests/test_combat_lab.cjs"
+      }
+    },
+    {
+      "id": "O11",
+      "name": "累计反超与 A/B 差",
+      "researchPriority": "P1",
+      "researchBasis": [
+        {
+          "key": "DESIGN",
+          "path": null,
+          "kind": "模拟口径或用户需求"
+        }
+      ],
+      "study": "dist/dps-feature-study-26862566-20261203/data/feature-matrix.json#O11",
+      "roadmap": "included",
+      "milestones": [
+        "M1",
+        "M6"
+      ],
+      "delivery": "实现",
+      "current": "所有配对的累计差、首次领先和每次反超。",
+      "extension": "工作台预设 startup；详细条件与限制见当前实现说明和对象支持表。",
+      "dependencies": [
+        {
+          "id": "I05",
+          "capability": "common-scenario"
+        },
+        {
+          "id": "O07",
+          "capability": "按本项验收所需子能力"
+        }
+      ],
+      "evidenceLimits": "场景/统计定义，可独立核验输入与输出。按阶梯跳变比较，绝对差优先。零基数不求百分比",
+      "acceptance": "无反超、平局、多次反超及零基数分别覆盖",
+      "decision": "完整纳入、分期实施",
+      "presentation": "累计输出",
+      "support": {
+        "status": "complete",
+        "preset": "startup",
+        "test": "tests/test_combat_lab.cjs"
+      }
+    },
+    {
+      "id": "V01",
+      "name": "共享事件账本",
+      "researchPriority": "P0",
+      "researchBasis": [
+        {
+          "key": "M16",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "unresolved",
+          "scoped_update_002": true
+        },
+        {
+          "key": "M24",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "confirmed_local",
+          "scoped_update_002": false
+        },
+        {
+          "key": "GRAPH",
+          "path": "dist/native-damage-26862566-20261203-002/data/graph-semantics.json",
+          "kind": "原生字段/图的局部路径"
+        }
+      ],
+      "study": "dist/dps-feature-study-26862566-20261203/data/feature-matrix.json#V01",
+      "roadmap": "included",
+      "milestones": [
+        "M0",
+        "M1"
+      ],
+      "delivery": "限定支持",
+      "current": "独立可回读的共享事件账本，区分离散轨迹、期望和外部事件。",
+      "extension": "工作台预设 threat；详细条件与限制见当前实现说明和对象支持表。",
+      "dependencies": [
+        {
+          "id": "C01",
+          "capability": "按本项验收所需子能力"
+        }
+      ],
+      "evidenceLimits": "场景/统计定义，可独立核验输入与输出。精简事件导出须保留因果和未知值",
+      "acceptance": "导出的通知不会二次累计",
+      "decision": "完整纳入、分期实施",
+      "presentation": "事件导出",
+      "support": {
+        "status": "conditional",
+        "preset": "threat",
+        "test": "tests/test_combat_lab.cjs"
+      }
+    },
+    {
+      "id": "V02",
+      "name": "来源、归属与派生链",
+      "researchPriority": "P0",
+      "researchBasis": [
+        {
+          "key": "M11",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "partial",
+          "scoped_update_002": true
+        },
+        {
+          "key": "M14",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "partial",
+          "scoped_update_002": true
+        },
+        {
+          "key": "GRAPH",
+          "path": "dist/native-damage-26862566-20261203-002/data/graph-semantics.json",
+          "kind": "原生字段/图的局部路径"
+        }
+      ],
+      "study": "dist/dps-feature-study-26862566-20261203/data/feature-matrix.json#V02",
+      "roadmap": "included",
+      "milestones": [
+        "M0",
+        "M1"
+      ],
+      "delivery": "限定支持",
+      "current": "请求和结算一一对应，通知与多目标派生保留根、父事件及目标。",
+      "extension": "工作台预设 negotiator；详细条件与限制见当前实现说明和对象支持表。",
+      "dependencies": [
+        {
+          "id": "V01",
+          "capability": "按本项验收所需子能力"
+        }
+      ],
+      "evidenceLimits": "场景/统计定义，可独立核验输入与输出。归属不明写未知。因果链可供威胁工具另算",
+      "acceptance": "导出后可独立重建因果链",
+      "decision": "完整纳入、分期实施",
+      "presentation": "事件导出",
+      "support": {
+        "status": "conditional",
+        "preset": "negotiator",
+        "test": "tests/test_combat_lab.cjs"
+      }
+    },
+    {
+      "id": "V03",
+      "name": "版本、范围与缺口报告",
+      "researchPriority": "P0",
+      "researchBasis": [
+        {
+          "key": "M01",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "confirmed_local",
+          "scoped_update_002": false
+        },
+        {
+          "key": "M16",
+          "path": "dist/dps-feature-study-26862566-20261203/data/claims.json",
+          "status_001": "unresolved",
+          "scoped_update_002": true
+        },
+        {
+          "key": "DESIGN",
+          "path": null,
+          "kind": "模拟口径或用户需求"
+        }
+      ],
+      "study": "dist/dps-feature-study-26862566-20261203/data/feature-matrix.json#V03",
+      "roadmap": "included",
+      "milestones": [
+        "M0",
+        "M1"
+      ],
+      "delivery": "实现",
+      "current": "数据修订、事件版本、逐对象支持状态、已知来源与当前场景采用的候选策略可查询。",
+      "extension": "工作台预设 threat；详细条件与限制见当前实现说明和对象支持表。",
+      "dependencies": [],
+      "evidenceLimits": "场景/统计定义，可独立核验输入与输出。仅局部缺口禁用对应指标或给可比变体",
+      "acceptance": "混版拒绝，未实现与有效零可区分",
+      "decision": "完整纳入、分期实施",
+      "presentation": "事件导出",
+      "support": {
+        "status": "complete",
+        "preset": "threat",
+        "test": "tests/test_combat_lab.cjs"
+      }
+    }
+  ],
+  "productCapabilities": [
+    {
+      "id": "P01",
+      "name": "配装和场景的保存与导入",
+      "milestones": [
+        "M0",
+        "M3",
+        "M7"
+      ],
+      "current": "本地分别保存配装和场景，版本化配置可导入导出。",
+      "acceptance": "同版本配置可无损往返，恢复后可运行同一配装与场景。",
+      "support": {
+        "status": "complete",
+        "preset": "loadout",
+        "test": "tests/test_combat_lab.cjs"
+      }
+    },
+    {
+      "id": "P02",
+      "name": "多配装比较",
+      "milestones": [
+        "M1",
+        "M6"
+      ],
+      "current": "最多八个方案共用场景，两两比较。",
+      "acceptance": "三套及以上返回所有配对",
+      "support": {
+        "status": "complete",
+        "preset": "startup",
+        "test": "tests/test_combat_lab.cjs"
+      }
+    },
+    {
+      "id": "P03",
+      "name": "场景预设复用",
+      "milestones": [
+        "M1",
+        "M7"
+      ],
+      "current": "可一键加载并运行验证预设，也可单独保存和载入场景。",
+      "acceptance": "同一场景可供不同配装复用",
+      "support": {
+        "status": "complete",
+        "preset": "ordinary",
+        "test": "tests/test_combat_lab.cjs"
+      }
+    },
+    {
+      "id": "P04",
+      "name": "参数敏感性分析",
+      "milestones": [
+        "M6"
+      ],
+      "current": "按范围及步长单参数扫描；错误的变量与输入组合会明确报错。",
+      "acceptance": "同种子只改变选择的一个参数",
+      "support": {
+        "status": "conditional",
+        "preset": "scan",
+        "test": "tests/test_combat_lab.cjs"
+      }
+    },
+    {
+      "id": "P05",
+      "name": "随机分布与结果区间",
+      "milestones": [
+        "M6"
+      ],
+      "current": "多种子配对，返回样本数、均值及 P05/P50/P95。",
+      "acceptance": "输出分位数、离散程度和样本数",
+      "support": {
+        "status": "complete",
+        "preset": "scan",
+        "test": "tests/test_combat_lab.cjs"
+      }
+    },
+    {
+      "id": "P06",
+      "name": "数据与事件导出",
+      "milestones": [
+        "M0",
+        "M1"
+      ],
+      "current": "导出配置、结果、可独立校验和聚合的威胁度事件。",
+      "acceptance": "下游独立校验与重算",
+      "support": {
+        "status": "complete",
+        "preset": "threat",
+        "test": "tests/test_combat_lab.cjs"
+      }
+    }
+  ]
+}

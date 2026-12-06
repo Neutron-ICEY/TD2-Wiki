@@ -1,0 +1,11 @@
+{
+  "builds":[
+    {"schema":1,"build":"26862566","id":"FAMAS","kind":"model","uid":"5D4179F1577382820000108322996282"},
+    {"schema":1,"build":"26862566","id":"Vector","kind":"model","uid":"66DB0604533942DD000002A379616494"},
+    {"schema":1,"build":"26862566","id":"GR9","kind":"model","uid":"B3CF2E9261556B630003637D7EC2D6E6"}
+  ],
+  "scenario":{"schema":1,"build":"26862566","id":"comparison-5s","mode":"PvE","durationUs":5000000,
+    "distanceM":10,"hitChance":1,"headGivenHit":0,"target":{"id":"health","pool":"health","capacity":"unbounded"},
+    "seed":7,"windows":[[0,1000000],[1000000,5000000]]},
+  "metric":"effective"
+}

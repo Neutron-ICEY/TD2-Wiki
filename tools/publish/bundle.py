@@ -220,9 +220,26 @@ def md(value):
     return str(value).replace("\n", " ").replace("\r", " ").replace("|", "\\|").replace("`", "'")
 
 
-def move_options(namespace):
-    """Native moves preserve history; only File moves suppress the old redirect."""
-    return {"method": "native_move", "noredirect": namespace == 6,
+def pending_moves(root):
+    path = root / 'publishing/pending-moves.json'
+    if not path.is_file():
+        return []
+    transaction = read_json(path)
+    require(transaction.get('schema_version') == 1 and transaction.get('status') == 'LOCAL_ONLY_NOT_PUBLISHED'
+            and isinstance(transaction.get('entries'), list), 'Invalid pending move transaction')
+    fields = {'id', 'namespace', 'from_title', 'from_source'}
+    for move in transaction['entries']:
+        require(isinstance(move, dict) and set(move) in (fields, fields | {'suppress_page_redirect'}),
+                'Pending move fields must not override the native move policy')
+        move_options(move)
+    return transaction['entries']
+
+
+def move_options(move):
+    if 'suppress_page_redirect' in move:
+        require(move['namespace'] == 0 and move['suppress_page_redirect'] is True,
+                'Only a main-namespace page move can opt out of its redirect')
+    return {"method": "native_move", "noredirect": move['namespace'] == 6 or move.get('suppress_page_redirect', False),
             "preserve_history": True, "reason": ""}
 
 
@@ -242,7 +259,9 @@ def address_action(move):
         return "HOLD_SOURCE_DRIFT"
     if not source["exists"]:
         return "FIRST_UPLOAD_REQUIRES_APPROVAL" if move["namespace"] == 6 else "CREATE_PAGE_REQUIRES_APPROVAL"
-    return "MOVE_FILE_NO_REDIRECT_KEEP_HISTORY" if move["namespace"] == 6 else "MOVE_PAGE_KEEP_REDIRECT"
+    if move["namespace"] == 6:
+        return "MOVE_FILE_NO_REDIRECT_KEEP_HISTORY"
+    return "MOVE_PAGE_NO_REDIRECT_KEEP_HISTORY" if move['move_options']['noredirect'] else "MOVE_PAGE_KEEP_REDIRECT"
 
 
 def report_for(manifest):
@@ -286,7 +305,7 @@ def report_for(manifest):
             lines.append("无。")
         lines.append("")
     if manifest.get('address_moves'):
-        lines.extend(['## 待审核的地址迁移', '', '正文原生 Move 保留重定向；File 原生 MOVE 不创建重定向，均保留历史。File 原因留空，禁止复制上传替代移动。源不存在才列首次创建待批；未知或目标占用必须停止。',
+        lines.extend(['## 待审核的地址迁移', '', '原生移动保留历史。逐项核对 noredirect；为 true 时取消保留重定向。File 原因留空，禁止复制上传替代移动。源不存在才列首次创建待批；未知或目标占用必须停止。',
                       '无文件重定向期间会有短暂引用失效：按消费者依赖切换并逐项核验；文件回退先按成功回执逆向无重定向移动，再恢复对应消费者备份，不能先假定旧地址可用。'])
         lines.extend('- `' + md(m['from_title']) + '` → `' + md(m['to_title']) + '`（' + md(m['id']) + '）— ' + md(m['execution_action']) + '; noredirect=' + str(m['move_options']['noredirect']).lower() + '; NOT_EXECUTED' for m in manifest['address_moves'])
         lines.append('')
@@ -414,16 +433,10 @@ def build(root, registry_path, baseline_path, output, snapshot_path=None):
             row["declared_asset_relationships"] = row["asset_relationships"]
         row["asset_relationships"] = assets.resolve(row)
     entries = publication_order(entries)
-    moves_file = root / 'publishing/pending-moves.json'
-    moves = read_json(moves_file) if moves_file.is_file() else {'schema_version':1,'status':'LOCAL_ONLY_NOT_PUBLISHED','entries':[]}
-    require(moves.get('schema_version')==1 and moves.get('status')=='LOCAL_ONLY_NOT_PUBLISHED' and isinstance(moves.get('entries'),list), 'Invalid pending move transaction')
-    pending_moves = moves['entries']
     current_by_id = {row['id']: row for row in entries}
     move_plan = []
     move_sources = set(); move_ids = set()
-    for move in pending_moves:
-        require(isinstance(move, dict) and set(move) == {'id', 'namespace', 'from_title', 'from_source'},
-                'Pending move fields must not override the native move policy')
+    for move in pending_moves(root):
         require(move['id'] not in blocked, 'Move requires distribution review: ' + move['id'])
         require(move['id'] in current_by_id, 'Move references unknown registry ID')
         require(move['id'] not in move_ids, 'Duplicate move registration ID')
@@ -447,7 +460,7 @@ def build(root, registry_path, baseline_path, output, snapshot_path=None):
             'baseline_revision': previous['revision_id'] if previous else None,
             'source_baseline': source_baseline, 'source_observation': remote.get(old_key),
             'target_observation': remote.get(title_key(row['title'], row['namespace'])),
-            'move_options': move_options(row['namespace']), 'status': 'NOT_EXECUTED',
+            'move_options': move_options(move), 'status': 'NOT_EXECUTED',
         }
         planned['execution_action'] = address_action(planned)
         if planned['execution_action'] == 'HOLD_SOURCE_DRIFT':
@@ -506,6 +519,7 @@ def verify_bundle(bundle, root=None):
                 'Third-party file is blocked in the current distribution policy')
     moves = manifest.get('address_moves')
     require(isinstance(moves, list), 'Missing address move contract')
+    current_moves = {m['id']: m for m in pending_moves(root)} if root is not None else {}
     move_ids = set()
     for move in moves:
         entry_id = move['id']
@@ -516,8 +530,13 @@ def verify_bundle(bundle, root=None):
                 and move['to_source'] == row['source'] and move['from_title'] == row.get('pending_move_from'),
                 'Move does not match the registered address')
         options = move.get('move_options')
-        require(options == move_options(row['namespace']) and type(options.get('noredirect')) is bool,
+        require(options == move_options(move) and type(options.get('noredirect')) is bool,
                 'Native move redirect/history/reason policy is missing or unsafe')
+        if root is not None:
+            current = current_moves.get(entry_id, {})
+            if current.get('suppress_page_redirect') or move.get('suppress_page_redirect'):
+                require(all(move.get(k) == current.get(k) for k in ('namespace', 'from_title', 'from_source', 'suppress_page_redirect')),
+                        'Page redirect policy differs from the pending move transaction')
         require('source_baseline' in move, 'Missing move source baseline')
         old = move['source_baseline']
         if old is None:

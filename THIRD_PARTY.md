@@ -9,4 +9,5 @@
 | Unicode, Inc.，Unicode Character Database | `tools/title-casefold.json` 记录 Unicode 大小写折叠与普通小写转换不同的映射，用于校验 Wiki 标题。 | 原始映射标注 © 2022 Unicode, Inc.。保留 Unicode 数据许可和声明。[Unicode 15.0 CaseFolding](https://www.unicode.org/Public/15.0.0/ucd/CaseFolding.txt) · [Unicode 许可全文](LICENSES/Unicode-3.0.txt) |
 | Babel 贡献者与 Facebook，`@babel/helpers` | Editor 的 Runtime 与 Entry 内嵌构建时加入的辅助代码，产物附带完整 MIT 许可与 regenerator 署名。 | [Node 锁文件](ui/editor/tooling/package-lock.json) · [Babel Helpers 许可](https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE) |
 | Babel 构建工具、Lua 测试运行时 Lupa、Pillow | 开发和测试依赖。 | [Node 锁文件](ui/editor/tooling/package-lock.json) · [Lua 测试依赖](tests/requirements-lua.txt) · [Python 测试依赖](tests/requirements.txt) |
+| esbuild，Evan Wallace | 灰机模拟器的离线 JS 打包工具，构建版本由锁文件固定。 | [构建锁文件](tools/damage_simulator/huiji/package-lock.json) · [MIT 许可](https://github.com/evanw/esbuild/blob/v0.28.2/LICENSE.md) |
 | `caniuse-lite` 贡献者 | 浏览器兼容性数据，用于前端构建依赖。 | 上游数据按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 授权。固定版本见 [Node 锁文件](ui/editor/tooling/package-lock.json)，原许可随上游软件包提供。 |

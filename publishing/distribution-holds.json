@@ -26,6 +26,7 @@
     "publishing/image-publications.json",
     "reference",
     "resources",
+    "simulator/compat/d2bt",
     "tests/fixtures/resource-corpus.json",
     "tests/fixtures/resource-corpus.zip"
   ]

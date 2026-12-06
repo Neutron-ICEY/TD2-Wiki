@@ -491,6 +491,8 @@
         }
       }
     }
+    var skinSlot = scope.getElementById('huiji-h1-edit-button');
+    if (skinSlot && !skinSlot.children.length && !skinSlot.textContent.trim()) skinSlot.remove();
   }
 
   function mountPageActions(scope) {
@@ -562,6 +564,60 @@
           }, 1800);
         });
       });
+  }
+
+  function mountHomeServerStatus(scope) {
+    var tile = scope.querySelector('.td2-home [data-td2-server-status]');
+    if (!tile || tile.hasAttribute('data-td2-potato-bound')) return;
+    var link = tile.querySelector('.td2-navbox-name a');
+    if (!link) return;
+    tile.setAttribute('data-td2-potato-bound', '1');
+
+    var defaultLabel = link.textContent;
+    var potatoLabel = tile.getAttribute('data-potato-label') || '土豆熟度';
+    var delay = 60000;
+    var remaining = delay;
+    var timer = null;
+    var started;
+
+    function pause() {
+      if (timer === null) return;
+      window.clearTimeout(timer);
+      timer = null;
+      remaining = Math.max(0, remaining - (performance.now() - started));
+    }
+
+    function resume() {
+      if (scope.hidden || timer !== null || tile.matches(':hover, :focus-within') ||
+          tile.classList.contains('td2-home-tile-potato')) return;
+      started = performance.now();
+      timer = window.setTimeout(function () {
+        if (scope.hidden) {
+          pause();
+          return;
+        }
+        timer = null;
+        tile.classList.add('td2-home-tile-potato');
+        link.textContent = potatoLabel;
+      }, Math.ceil(remaining));
+    }
+
+    function reset() {
+      pause();
+      tile.classList.remove('td2-home-tile-potato');
+      if (link.textContent !== defaultLabel) link.textContent = defaultLabel;
+      remaining = delay;
+    }
+
+    scope.addEventListener('visibilitychange', function () {
+      if (scope.hidden) pause();
+      else resume();
+    });
+    tile.addEventListener('mouseenter', reset);
+    tile.addEventListener('focusin', reset);
+    tile.addEventListener('mouseleave', resume);
+    tile.addEventListener('focusout', function () { window.setTimeout(resume, 0); });
+    resume();
   }
 
   function homeRemaining(seconds) {
@@ -965,6 +1021,7 @@
     var node = root && root[0] ? root[0] : root;
     var scope = node && node.ownerDocument ? node.ownerDocument : document;
     updateHomeSeasons(scope);
+    mountHomeServerStatus(scope);
     mountSkills(scope);
     mountHomeEvents(scope);
     mountEquipmentNavigation(scope);
@@ -1092,6 +1149,8 @@
   var reduced = matchMedia('(prefers-reduced-motion: reduce)');
   var entries = new Map();
   var navbox = null;
+  var loadout = null;
+  var drawer = null;
   var pending = false;
   function schedule() {
     if (pending) return;
@@ -1115,6 +1174,14 @@
       entries.set(link, {window: window, text: text, distance: -1, animation: null});
       resize.observe(window);
     });
+    [loadout, drawer].forEach(function (root) {
+      if (!root) return;
+      root.querySelectorAll('.td2-name-window').forEach(function (window) {
+        if (entries.has(window)) return;
+        entries.set(window, {window: window, text: window.firstElementChild, distance: -1, animation: null});
+        resize.observe(window);
+      });
+    });
     entries.forEach(function (entry, link) {
       var visible = link.isConnected && link.getClientRects().length && !document.hidden;
       var distance = visible && !reduced.matches ? Math.max(0, entry.text.scrollWidth - entry.window.clientWidth) : 0;
@@ -1124,14 +1191,15 @@
         entry.animation = null;
         entry.distance = distance;
         if (distance) {
-          var travel = distance / 22 * 1000;
-          var returnDuration = 300;
-          var duration = travel + returnDuration + 3000;
+          var travel = distance / 14 * 1000;
+          var pause = 1800;
+          var returnDuration = 500;
+          var duration = travel + returnDuration + pause * 2;
           entry.animation = entry.text.animate([
             {transform: 'translateX(0)', offset: 0},
-            {transform: 'translateX(0)', offset: 1500 / duration},
-            {transform: 'translateX(-' + distance + 'px)', offset: (1500 + travel) / duration},
-            {transform: 'translateX(-' + distance + 'px)', offset: (3000 + travel) / duration, easing: 'ease-in-out'},
+            {transform: 'translateX(0)', offset: pause / duration},
+            {transform: 'translateX(-' + distance + 'px)', offset: (pause + travel) / duration},
+            {transform: 'translateX(-' + distance + 'px)', offset: (pause * 2 + travel) / duration, easing: 'ease-in-out'},
             {transform: 'translateX(0)', offset: 1}
           ], {duration: duration, iterations: Infinity, easing: 'linear'});
         }
@@ -1142,10 +1210,16 @@
   var changes = new MutationObserver(schedule);
   function attachNavbox() {
     var current = document.querySelector('#mw-content-text .td2-navbox');
-    if (current === navbox) return;
+    var currentLoadout = document.querySelector('.td2-simulator #loadoutPanel');
+    var currentDrawer = document.querySelector('.td2-simulator #slotDrawerBody');
+    if (current === navbox && currentLoadout === loadout && currentDrawer === drawer) return;
     changes.disconnect();
     navbox = current;
+    loadout = currentLoadout;
+    drawer = currentDrawer;
     if (navbox) changes.observe(navbox, {subtree: true, childList: true, attributes: true, attributeFilter: ['hidden']});
+    if (loadout) changes.observe(loadout, {subtree: true, childList: true});
+    if (drawer) changes.observe(drawer, {subtree: true, childList: true});
     schedule();
   }
   document._td2NavboxMotion = attachNavbox;

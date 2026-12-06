@@ -118,8 +118,9 @@ class AttributeRolls:
             raise ValueError('Native roll range missing or ambiguous: ' + uid)
         return ranges.pop()
 
-    def endpoint(self, doc, row, field, power):
-        curve = self.block(doc, row, field, 'ItemGenerationBracketedCurve')
+    @staticmethod
+    def endpoint(doc, row, field, power):
+        curve = AttributeRolls.block(doc, row, field, 'ItemGenerationBracketedCurve')
         if curve is None:
             raise ValueError('Native roll curve missing: ' + field)
         for bracket in curve['children']:

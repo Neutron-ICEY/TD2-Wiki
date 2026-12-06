@@ -1,0 +1,12 @@
+{
+  "builds": [
+    {"schema":1,"build":"26862566","id":"FAMAS-2010","kind":"model","uid":"5D4179F1577382820000108322996282",
+     "modifiers":[{"source":"instance-core","scope":"weapon","op":"add","stat":"typeDamage","value":0.15}]}
+  ],
+  "scenario": {
+    "schema":1,"build":"26862566","id":"single-health-4s","mode":"PvE","durationUs":4000000,
+    "firstShotUs":100000,"initialAmmo":2,"reserve":3,"distanceM":10,"hitChance":1,"headGivenHit":0,
+    "target":{"id":"range-health","pool":"health","capacity":140000,"origin":"custom"},
+    "seed":312,"windows":[[0,1000000],[1000000,4000000]]
+  }
+}

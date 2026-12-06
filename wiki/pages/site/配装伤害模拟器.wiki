@@ -1,0 +1,2 @@
+__NOTOC__
+<div id="td2-damage-simulator" class="td2-simulator td2-control-palette"></div>

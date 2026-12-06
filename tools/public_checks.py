@@ -15,6 +15,10 @@ IMPORT_INPUTS = {
 PRIVATE_TESTS = {
     'private skill-native catalog data/skills/records.json': (
         'test_skills.SkillPagesTests',
+        'test_damage_simulator_data.DamageDataTests.test_projection_fingerprints_and_input_versions',
+    ),
+    'installed game quality definitions used for the native prototype comparison': (
+        'test_equipment_prototypes.PrototypeRelations.test_compare_native_nonzero_presets_across_current_qualities',
     ),
     'tests/fixtures/resource-corpus.zip': (
         'test_asset_library.ExistingCorpusTests',
