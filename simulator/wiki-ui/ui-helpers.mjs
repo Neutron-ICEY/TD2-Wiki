@@ -94,7 +94,7 @@ export const STAT_LABELS = {
 export const SOURCE_LABELS = {
   weapon: '武器直击',
   echo: '回声额外伤害',
-  plague: '鼠疫周期伤害',
+  plague: '鼠疫周期伤害',afterburn:'后燃',
   negotiator: '谈判者标记转移',
   'binary-explosion': '无情引爆范围伤害',
   'offensive-primers': '饥饿之人攻击基底',
@@ -115,15 +115,13 @@ export const SPEC_NAME_MAP = {
 
 /** Non-DPS talents (status-only, healing, repair, utility, pure handling) shown by name only and skipped in DPS calc. */
 export const NON_DPS_ADAPTERS = new Set([
-  'plague',       // 流亡者的瘟疫（涉及实战传播等要素，暂不计入 Wiki DPS 模拟）
-  'actumEst',     // 谢幕（电击弹，无直接 DPS 增伤）
+  'plague',       // 正式 Wiki 排除实战差异较大的瘟疫叠层、跳伤与传播；研究工作台保留原机制。
   'preservation', // 维护保存（击杀修甲）
   'reformation',  // 改革（爆头技能修复）
   'spike',        // 刺击（爆头技能伤害）
   'caduceus',     // 双蛇杖（暴击修甲）
   'protector',    // 守护者（蓝甲来源，与威吓解耦）
   'stabilize',    // 稳定之手（纯准确/稳定）
-  'ironLung',     // 炽热枪膛（燃烧状态，未计入燃烧伤）
 ]);
 
 /** Environment flags auto-satisfied whenever a conditional DPS talent is enabled (turned off simply disables the talent). */
@@ -269,8 +267,8 @@ export function el(tag, props = {}, ...children) {
   return node;
 }
 
-export function badge(text, variant = '') {
-  return el('span', {className: variant ? 'badge badge-' + variant : 'badge'}, text);
+export function badge(text, variant = '', title = null) {
+  return el('span', {className: 'td2-calculator-tag' + (variant ? ' badge-' + variant : ''), title}, text);
 }
 
 export function setRangeValue(slider, value) {
@@ -433,7 +431,7 @@ export function renderRichText(rawText, params = null) {
     });
   }
   const frag = document.createDocumentFragment();
-  const re = /<color\s+name="([^"]+)">([\s\S]*?)<\/color>/gi;
+  const re = /<color\s+name="([^">]+)"?>([\s\S]*?)<\/color>/gi;
   let last = 0;
   let match;
   while ((match = re.exec(text)) !== null) {

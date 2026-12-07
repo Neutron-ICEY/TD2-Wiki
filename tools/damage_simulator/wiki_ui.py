@@ -13,6 +13,7 @@ import webbrowser
 
 from PIL import Image
 
+from tools.search_index import search_index
 from tools.asset_import.native_icons import native_binding
 from tools.equipment.native import parameter
 from tools.equipment.weapons_native import WeaponNative
@@ -172,7 +173,13 @@ def build_asset_manifest(prototype_crops=None):
     gear_art = {}
     art_fit = {}
     weapons = {}
-    weapon_en = {}
+    english_names = {}
+    for ent in entities.values():
+        for collection in ent.get('collections', {}).values():
+            for row in collection.get('rows', []):
+                data = row.get('data', row)
+                if uid := data.get('装备UID'):
+                    english_names[uid.upper()] = data.get('英文原名') or data.get('英文名称') or english_names.get(uid.upper())
     referenced = set()
 
     def register(target_dict, key, asset_path):
@@ -213,8 +220,6 @@ def build_asset_manifest(prototype_crops=None):
                 uid = (data.get('装备UID') or '').upper()
                 if not uid:
                     continue
-                if data.get('英文原名'):
-                    weapon_en[uid] = data['英文原名']
                 ref_id = data.get('asset_ref')
                 src = by_id.get(ref_id, {}).get('source') if ref_id else by_rel.get(eid)
                 register(weapons, uid, src)
@@ -332,13 +337,24 @@ def build_asset_manifest(prototype_crops=None):
 
     picker = armor_picker(ROOT, combat, prototype_data, by_filename)
     referenced.update(row['icon'] for group in picker for row in group['rows'] if row['icon'])
+    aliases = {}
+    def names(*values):
+        return list(dict.fromkeys(v for v in values if v))
+    for w in json.loads(OUTPUT.read_bytes())['data']['weapons']:
+        aliases[w['uid']] = names(w['name'], english_names.get(w['uid']))
+    for group in picker:
+        for row in group['rows']:
+            entity = entities[combat['items'][row['uid']]['wikiId']]
+            members = row['members']
+            aliases[row['uid']] = names(row['name'], entity['fields'].get('套装全称'), entity['fields'].get('装备组名称'),
+                entity['fields'].get('英文原名'), *(combat['items'][uid]['name'] for uid in members),
+                *(english_names.get(uid) for uid in members))
     manifest = {
         'armorPicker': picker,
         'gear': gear_art,
         'artFit': art_fit,
         'prototypeAssets': prototype_assets,
         'weapons': weapons,
-        'weaponEn': weapon_en,
         'sets': sets,
         'exotics': exotics,
         'talents': talents_by_uid,
@@ -346,7 +362,7 @@ def build_asset_manifest(prototype_crops=None):
         'ui': ui_icons,
     }
     add_equipment_talent_icons(combat, prototype_data, manifest, prototype_crops)
-    return manifest, referenced
+    return manifest, referenced, search_index(aliases)
 
 
 def write_bytes_if_changed(payload: bytes, target: Path):
@@ -366,12 +382,15 @@ def assets():
     files = {p.name: p for p in (ROOT / 'simulator').glob('*.mjs')}
     if UI_DIR.is_dir():
         for p in sorted(UI_DIR.rglob('*')):
-            if p.is_file() and (p.suffix in {'.mjs', '.css'} or p == UI_DIR / 'index.html'
+            if p.is_file() and (p.suffix in {'.mjs', '.css'}
                                 or p.parent == UI_DIR / 'presets' and p.suffix == '.json'):
                 rel = p.relative_to(UI_DIR).as_posix()
                 prefix = 'wiki-ui/' if p.suffix in {'.mjs', '.json'} else 'sim/'
                 files[prefix + rel] = p
+    files['ui/search/index.mjs'] = ROOT / 'ui/search/index.mjs'
     files['wiki-ui/compatibility.mjs'] = Path(__file__).with_name('huiji') / 'native-only.mjs'
+    for name in ('header.js', 'host.js', 'loader.js', 'picker-art.mjs', 'shell.css', 'loader.css'):
+        files['ui/calculators/' + name] = ROOT / 'ui/calculators' / name
     files.update({
         'sim/reader.css': ROOT / 'ui/brand-sets/brand-sets.css',
         'sim/reader.js': ROOT / 'ui/brand-sets/brand-sets.js',
@@ -403,7 +422,7 @@ def build():
             raise ValueError('Unexpected dictionary in static output; select a fresh build directory')
         stale.unlink()
     crops = {}
-    manifest, referenced = build_asset_manifest(crops)
+    manifest, referenced, search = build_asset_manifest(crops)
     files['assets/ui/star.png'] = ROOT / 'resources/game/current/images/hunter/baked/ui/loose_icons/locstring_icons/globalevents_starfilled.png'
     files.update({rel: ROOT / rel for rel in referenced})
     for rel, src in files.items():
@@ -412,7 +431,15 @@ def build():
             raise ValueError(f'Invalid simulator input or destination: {rel}')
 
     # Keep the public mount URL while preserving the runtime module tree used by the optional importer.
-    payloads = {'sim/app.mjs': b"import '../wiki-ui/app.mjs';\n",
+    template = (ROOT/'wiki/templates/TD2计算器.wiki').read_text('utf8').split('<includeonly>')[1].split('</includeonly>')[0]
+    article = files['sim/embed.wiki'].read_text('utf8').replace('__NOTOC__','').replace('{{TD2计算器|damage}}',template.replace('{{{1}}}','damage'))
+    payloads = {'sim/app.mjs': b"""import {mount} from '../ui/calculators/host.js';
+for (const root of document.querySelectorAll('[data-calculator="damage"]')) {
+  mount(root, async () => (await import('../wiki-ui/app.mjs')).start);
+}
+""",
+                'sim/index.html': (UI_DIR/'index.html').read_text('utf8').replace('<!-- calculator -->',article).encode(),
+                'data/picker-search.json': json.dumps(search, ensure_ascii=False, separators=(',', ':')).encode(),
                 'data/talent-display.json': json.dumps(talent_display_parameters(), separators=(',', ':')).encode()}
     media = Media(ROOT)
     for sheet, targets in crops.items():
@@ -424,7 +451,7 @@ def build():
             payloads[url] = png(mask(cell) or cell.convert('RGBA'))
     allowed = files.keys() | payloads.keys()
     for group, entries in manifest.items():
-        if group in ('weaponEn', 'armorPicker'):
+        if group == 'armorPicker':
             continue
         paths = entries.keys() if group == 'artFit' else entries.values()
         if missing := set(paths) - allowed - {None}:
@@ -448,6 +475,8 @@ class StaticWikiSim(SimpleHTTPRequestHandler):
 
     def send_head(self):
         name = unquote(urlsplit(self.path).path)
+        if name == '/wiki/Special:FilePath/TD2-UI-DamageSimulator-Background.png':
+            name = '/sim/wiki-background.png'
         # Only the loopback research server can read the private compatibility module and dictionary.
         if name in self.research_files:
             source = self.research_files[name]

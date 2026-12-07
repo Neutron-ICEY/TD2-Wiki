@@ -1,6 +1,33 @@
+import {unresolvedScope} from './talent-scope.mjs';
 import {grantOptions,nativeCategory,nativeStat,passiveStat} from './catalog.mjs';
 
 const adapters = {
+  talent_specialization_technician_dismantling_tier1:'dismantling',talent_specialization_technician_dismantling_tier2:'dismantling',
+  talent_specialization_technician_dismantling_tier3:'dismantling',talent_specialization_technician_dismantling_tier4:'dismantling',
+  talent_exotic_gear_loaded_for_bear:'afterburn',
+  talent_gearset_truepatriot_5piece:'patriot',talent_gearset_truepatriot_warlock_chest:'patriotChest',
+  talent_gearset_truepatriot_warlock_backpack:'patriotPack',talent_gearset_virtuoso_4pc:'virtuoso',
+  talent_gearset_virtuoso_chest:'virtuosoChest',talent_gearset_virtuoso_back:'virtuosoPack',
+  talent_gearset_camaraderie_4pc:'camaraderie',talent_gearset_camaraderie_chest:'camaraderieChest',
+  talent_gearset_camaraderie_back:'camaraderiePack',talent_exotic_chest_bond:'bond',
+  warlock_talent_exotic_chest_mk2:'ridgeway',talent_exotic_backpack_adaptation:'adaptation',
+  talent_exotic_chest_firm_intent:'firmIntent',
+  talent_gearset_from_the_shadows_into_the_light:'umbra',talent_gearset_from_the_shadows_into_the_light_chest:'umbraChest',
+  talent_gearset_apex_protocol_4piece:'apexProtocol',talent_gearset_apex_protocol_chest:'apexChest',
+  talent_specialization_gunner_emplacement:'emplacement',talent_specialization_gunner_coupler_tier1:'coupler',
+  talent_specialization_gunner_coupler_tier2:'coupler',talent_specialization_gunner_coupler_tier3:'coupler',
+  talent_mask_headshots_blind_target:'trauma',talent_chest_headshots_blind_target:'trauma',
+  talent_weapon_headshot_apply_confuse:'headConfuse',talent_exotic_mask_invested:'invested',
+  talent_gearset_throttle_control_4pc:'throttle',talent_gearset_throttle_control_chest:'throttleChest',
+  talent_gearset_throttle_control_back:'throttlePack',talent_gearset_ongoingdirective_chest:'directiveChest',
+  talent_gearset_hotshot_headache_backpack:'hotshotPack',talent_gearset_hotshot_headache_chest:'hotshotChest',
+  talent_gearset_breaking_point_4pc:'breakingPoint',talent_gearset_breaking_point_chest:'breakingChest',
+  talent_gearset_breaking_point_back:'breakingPack',
+  talent_gearset_shocktrooper_4pc:'hunterFury',talent_gearset_shocktrooper_chest:'hunterChest',
+  talent_gearset_shocktrooper_backpack:'hunterPack',talent_gearset_contagion_backpack:'eclipsePack',
+  talent_gearset_contagion_4pc:'eclipse',talent_gearset_contagion_chest:'eclipseChest',
+  talent_exotic_backpack_redmoon:'redMoon',talent_holster_swap_weapons_after_kill_increases_weapon_damage:'gunslinger',
+  talent_gearset_courtesy_4pc:'courtesy',talent_gearset_courtesy_chest:'courtesyChest',
   talent_gearset_season08_4pc:'heartbreaker',talent_gearset_season08_chest:'heartbreakerChest',
   talent_gearset_season08_backpack:'heartbreakerPack',
   talent_gearset_strikersbattlegear_warlock:'striker',talent_gearset_strikersbattlegear_warlock_chest:'strikerChest',
@@ -71,6 +98,29 @@ const adapters = {
   talent_exotic_pistol_overhere:'mosquito',talent_exotic_assault_rifle_pandoran_harmony:'pandora',
 };
 const notes = {
+  dismantling:'仅对场景标明的机械 NPC 应用原生乘算修正。',afterburn:'普通弹丸对目标独立积层。开始装填或切换武器时，以最后一次原生最大物理伤害快照结算各目标层数。',
+  patriot:'按原生顺序轮换旗色，命中时给该目标写入红旗承伤。白旗治疗、蓝旗减伤与满旗死亡爆炸不计入普通子弹。',
+  patriotChest:'缩短旗色轮换间隔。',patriotPack:'增加红旗目标的承伤修正。',
+  virtuoso:'按击杀距离分别授予限时类别武伤和爆头伤害，交替击杀达到门槛后进入合奏。',virtuosoChest:'提升两组类别武伤。',virtuosoPack:'减少合奏所需层数。',
+  camaraderie:'追踪目标标记与本人贡献的武器击杀，每次合格击杀只计一位参与者，并按原生间隔衰减。',camaraderieChest:'提高同时标记上限。',camaraderiePack:'提高每层武伤。',
+  bond:'按场景给定的盟友距离增加暴击伤害。部署物位置与团队回复不在普通输出中。',ridgeway:'近距命中施加出血。仅用已指定的状态时长，不推算出血跳伤或自身修复。',
+  adaptation:'逐次命中、击杀与场景受击累积红蓝层，满层转换武伤。',firmIntent:'单弹丸合格命中消耗强制爆头并进入冷却。多弹丸及特殊部位顺序未确认，保留原命中分布。',
+  umbra:'在掩体内按秒积层，出掩体后获得暴伤和射速并按移动状态衰减。装甲恢复不产生武器伤害。',umbraChest:'增加弃暗层数上限和掩体内每秒增量。',
+  apexProtocol:'普通武器命中累积基础层，达到门槛后刷新限时武伤与技能分阶。基础衰减按未部署守护者计算。',apexChest:'加成满层期间，技能命中实际目标后限时增强伤害。',
+  invested:'仅此面具的红色非核心词条增加暴击伤害。',coupler:'原生规则按装填完成次数授予下一次装填加速。',
+  emplacement:'在同处停留满指定时间后获得武器控制力。',trauma:'头、身躯命中各自按冷却施加异常，异常自身伤害待验证。',
+  headConfuse:'爆头按冷却施加混乱。持续时间采用场景值。',
+  throttle:'持续开火立即增加一档，随后每秒增加一档。停火后每秒衰减，不使用敌方压制状态。控制力进入装填时钟，命中由场景给定。',
+  throttleChest:'提高受控压制层数上限，需启用四件套。', throttlePack:'提高受控压制每层暴击伤害，需启用四件套。',
+  directiveChest:'提高本人空尖弹伤害，需启用交战规则。', hotshotPack:'连续爆头奖励允许一次未爆头。', hotshotChest:'提高连续爆头的装甲奖励上限。',
+  breakingPoint:'以合格步枪命中积层。装填完成后消费层数获得限时武伤和控制力，结束时补匣。',
+  breakingChest:'延长尖兵奖励时长。',breakingPack:'提高尖兵每层武器伤害。',
+  hunterFury:'近距离减益与合格武器击杀叠层分别增伤。混乱时长使用场景值。',hunterChest:'延长顶尖掠夺者击杀层数时长。',
+  hunterPack:'扩大顶尖掠夺者击杀施加混乱的范围。',eclipse:'击杀时向邻近存活目标传播有起止时间的玩家异常。',
+  eclipseChest:'增加间接传播半径及传播时长。',eclipsePack:'四件套生效时，对受异常影响的目标增伤。',
+  redMoon:'从进入战斗起按原生八个月相循环增伤。普通武器循环不部署诱饵。',
+  gunslinger:'切入武器获得限时总武伤。在有效期内再次切换会移除效果并进入冷却。',
+  courtesy:'按实际蓝、黄装备核心和原生转换率折算红核心武伤。',courtesyChest:'提高核心训练的核心转换率。',
   technophobia:'对场景指定的机械目标应用原生承伤修正。各实体可单独指定类别。',
   behind:'场景指定敌人是否瞄准玩家。默认目标面向玩家。',
   streamline:'场景提供技能冷却状态。无技能冷却时获得该武器的伤害加成。',
@@ -177,16 +227,28 @@ const nonWeaponEffects = new Set([
 ]);
 // Unquantifiable weapon talents (e.g. ally healing loop, AoE kill explosion, main-hand swap loop) -> baseline weapon DPS only.
 const baselineOnlyEffects = new Set([
+  'talent_exotic_smg_tool_breaker',
   'talent_exotic_rifle_transfusion',
   'warlock_talent_exotic_pistol_mk2',
   'talent_exotic_pistol_faster_than_reloading',
 ]);
 // Built-in weapon effects already baked into native weapon base stats (no toggle).
 const fixedBuiltInEffects = new Set([
-  'talent_exotic_shotgun_autentico',
+  'talent_exotic_shotgun_autentico','talent_gearset_courtesy_backpack',
 ]);
 // These effects have no state to pre-charge. Event-only effects still need their recipient/event.
-const noCharge=new Set(['passive','itemCount','glass','strikerChest','strikerPack','heartbreakerChest','heartbreakerPack',
+export const setTalentParents = {
+  strikerChest:'striker',strikerPack:'striker',heartbreakerChest:'heartbreaker',heartbreakerPack:'heartbreaker',
+  negotiatorChest:'negotiator',negotiatorPack:'negotiator',futureChest:'future',
+  throttleChest:'throttle',throttlePack:'throttle',directiveChest:'directive',hotshotChest:'hotshot',hotshotPack:'hotshot',
+  hunterChest:'hunterFury',hunterPack:'hunterFury',breakingChest:'breakingPoint',breakingPack:'breakingPoint',
+  eclipseChest:'eclipse',eclipsePack:'eclipse',courtesyChest:'courtesy',umbraChest:'umbra',apexChest:'apexProtocol',
+  patriotChest:'patriot',patriotPack:'patriot',virtuosoChest:'virtuoso',virtuosoPack:'virtuoso',
+  camaraderieChest:'camaraderie',camaraderiePack:'camaraderie',
+};
+const binaryGearEffects = ['afterburn','dismantling','patriotChest','patriotPack','virtuosoChest','virtuosoPack','camaraderieChest','camaraderiePack','ridgeway','firmIntent','bond','throttleChest','throttlePack','directiveChest','hotshotPack','hotshotChest',
+  'breakingChest','breakingPack','hunterChest','hunterPack','eclipseChest','eclipsePack','courtesy','courtesyChest','eclipse','umbraChest','apexChest','invested','headConfuse','trauma'];
+const noCharge=new Set([...binaryGearEffects,'passive','itemCount','glass','strikerChest','strikerPack','heartbreakerChest','heartbreakerPack',
   'negotiatorChest','negotiatorPack','futureChest','ranger','bulletKing','parkour','preservation','caduceus','salvage','lucky',
   'startling','mantis','shroud','vindicator','rabidD50','primaDonna','firstBlood','ganglandHit','dragonsBreath','confirmExecute','diamondback','roamingShot']);
 export function describeTalent(catalog,uid) {
@@ -196,26 +258,28 @@ export function describeTalent(catalog,uid) {
   let adapter=adapters[key];
   if (itemCounts.has(key) || key==='ninja_backpack_talent_exotic') adapter='itemCount';
   const isPassiveParam=p=>{const key=p.attribute??p.key;return nativeStat[key]||nativeCategory[key]||/^WeaponDamageMultiplierHead(MarksmanRifle|Rifle)FlatBonus$/.test(key);};
-  if (!adapter && row.form==='attribute_list_only' && row.params.length && row.params.every(isPassiveParam)) adapter='passive';
+  if (!adapter && row.form==='attribute_list_only' && row.params.length && row.params.every(p=>isPassiveParam(p) || p.value===0) && row.params.some(isPassiveParam)) adapter='passive';
   const signatureOnly=adapter==='passive' && row.params.every(p=>(p.attribute??p.key)==='SignatureDamageModBonus');
   const handlingOnly=adapter==='passive' && row.params.every(p=>handlingInputs.has(p.attribute??p.key));
   const activeFeatures=row.features.filter(k=>!['B06','B07','B08','E01','E02','E06','V03'].includes(k));
   const deferred = !adapter && activeFeatures.length && activeFeatures.every(k=>['H11','E08','E09','E20','E21','E23'].includes(k));
   const isBaselineOnly = !adapter && baselineOnlyEffects.has(key);
   const isFixedBuiltIn = !adapter && fixedBuiltInEffects.has(key);
+  const scope = !adapter && unresolvedScope(row);
   const outsideWeaponDps = !adapter && (nonWeaponEffects.has(key) || isBaselineOnly || isFixedBuiltIn);
   const displayTag = isFixedBuiltIn ? 'fixed-active' : isBaselineOnly ? 'baseline-only' : outsideWeaponDps ? 'non-dps' : null;
   const status = signatureOnly||handlingOnly?'partial':adapter ? (['plague','negotiator','headhunter','binary','charge','intimidate','pumped','breatheFree'].includes(adapter)?'approximate':
-    ['bulletKing','future','inSync','sadist','eyeless','ignited','hotshot','directive','primers','parkour','sledgehammer','capacitor','memento','protector','actumEst','thunder','flatline','spike','preservation','caduceus','liberty','backfire','reformation','immobilize','addle','scorpio','ironLung','mosquito'].includes(adapter)?'partial':'conditional')
+    ['camaraderie','patriot','ridgeway','firmIntent','bond','virtuoso','adaptation','apexProtocol','umbra','trauma','invested','throttle','hunterFury','redMoon','courtesy','eclipse','bulletKing','future','inSync','sadist','eyeless','ignited','hotshot','directive','primers','parkour','sledgehammer','capacitor','memento','protector','actumEst','thunder','flatline','spike','preservation','caduceus','liberty','backfire','reformation','immobilize','addle','scorpio','ironLung','mosquito'].includes(adapter)?'partial':'conditional')
     : deferred || outsideWeaponDps?'outside':row.lineageIssue || row.missingGraphs?.length || !(row.graphs.length || row.rules.length)?'missing':'unimplemented';
   const pending=row.lineageIssue?'继承链待确认 '+row.lineageIssue:row.missingGraphs?.length?'缺少所引用的原生脚本 '+row.missingGraphs.join('、'):
     row.graphs.length?'技能脚本的监听、条件或写入尚未适配':row.rules.length?'原生规则的触发条件及结算尚未适配':'所授属性的武器输出消费者尚未确认';
   return {uid,name:row.name,native:row.native,adapter,status,outsideWeaponDps,displayTag,hasDynamicState:!!adapter && !noCharge.has(adapter),source:row.source,features:row.features,
-    reason:signatureOnly?'可解析特有武器的专精属性。普通武器不享受这项加成，特有武器射击路径尚未开放。':
+    ...(scope && {scope:scope.category}),
+    reason:scope?.reason??(signatureOnly?'可解析特有武器的专精属性。普通武器不享受这项加成，特有武器射击路径尚未开放。':
       handlingOnly?'原生操控属性已计入配装来源。战斗使用场景给定的命中率和切换耗时。':
-      notes[adapter]??(adapter?'默认 PvE 分支，显式场景条件。':outsideWeaponDps?'该效果不计入武器输出。':deferred?'该已识别分支属于延期范围。':pending+'。'),
+      notes[adapter]??(adapter?'默认 PvE 分支，显式场景条件。':outsideWeaponDps?'该效果不计入武器输出。':deferred?'该已识别分支属于延期范围。':pending+'。')),
     rules:row.rules,graphs:row.graphs,tooltip:row.tooltip,conditionalGrant:row.conditionalGrant,periodSeconds:row.periodSeconds,
-    params:row.params.map(p=>p.value),writes:row.params,controls:!adapter?['off']:actionOnly.has(adapter)||['heartbreakerChest','heartbreakerPack','hotshot','primers','parkour','chameleon','directive','sledgehammer','memento','capacitor','actumEst','thunder','flatline','pummel','protector','glass','preservation','boiling','brazen','salvage','steadyHanded','chatterbox','caduceus','immobilize','addle','liberty'].includes(adapter)?['auto','off','max']:
+    params:row.params.map(p=>p.value),writes:row.params,controls:!adapter?['off']:actionOnly.has(adapter)||binaryGearEffects.includes(adapter)||['heartbreakerChest','heartbreakerPack','hotshot','primers','parkour','chameleon','directive','sledgehammer','memento','capacitor','actumEst','thunder','flatline','pummel','protector','glass','preservation','boiling','brazen','salvage','steadyHanded','chatterbox','caduceus','immobilize','addle','liberty'].includes(adapter)?['auto','off','max']:
     ['auto','off','max','always','full','fixed','initial','coverage','start','manual']};
 }
 export function passiveWrites(def,category) {

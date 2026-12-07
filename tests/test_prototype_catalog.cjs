@@ -729,3 +729,28 @@ test('base weapon damage, mode-specific schematic values and augment previews st
   assert.equal(plain.nextLevelCoreCost,2);
   assert.throws(()=>api.prototypeAugmentPreview(db,uid,1,{mode:'unknown'}));
 });
+
+test('prototype card parameters use the same effective chances as combat and preserve script constants',async()=>{
+  const {aggregateAugmentParameters,resolveAugments}=await import('../simulator/prototype-equipment.mjs');
+  for(const [uid,def] of Object.entries(db.augments)){
+    const cfg=[1,5,10].map(level=>({uid,level}));
+    cfg[1].enabled=false;
+    const params=aggregateAugmentParameters(db,cfg,.1);
+    const previews=cfg.filter(c=>c.enabled!==false).map(c=>api.prototypeAugmentPreview(db,uid,c.level,{efficiency:.1}).parameters);
+    near(params[0].panelValue,previews.reduce((v,p)=>v+p[0].panelValue,0));
+    for(const [i,param] of params.entries()) if(i) assert.equal(param.raw,Math.max(...previews.map(p=>p[i].raw)));
+    const off=aggregateAugmentParameters(db,cfg.map(a=>({...a,enabled:false})),.1);
+    assert.equal(off[0].panelValue,0);
+    const maximum=Array.from({length:25},()=>({uid,level:10,efficiency:1}));
+    const combat=resolveAugments(db,maximum,0);
+    if(def.name.en==='Paradox' || def.name.en==='Echo') {
+      assert.equal(aggregateAugmentParameters(db,maximum,0)[0].panelValue,1);
+      assert.equal(def.name.en==='Echo'?combat.echoChance:combat.paradoxChance,1);
+    }
+    if(def.name.en==='Paradox'){
+      const six=Array.from({length:6},()=>({uid,level:10}));
+      const values=resolveAugments(db,six,0);
+      near(values.paradoxChance,.36);assert.equal(values.paradoxRefill,2);
+    }
+  }
+});

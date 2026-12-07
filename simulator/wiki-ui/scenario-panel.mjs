@@ -193,10 +193,11 @@ function applyVariantToTeamEntry(entry, group, variant) {
 }
 
 export function updateRunControls(container, {busy, dirty}) {
-  const button = container.querySelector('#btnRunSim'), status = container.querySelector('#runStatusText');
+  const button = container.querySelector('[data-sim=btnRunSim]'), status = container.querySelector('[data-sim=runStatusText]');
   if (!status || !button) return;
   button.disabled = busy;
   button.textContent = busy ? '计算中…' : '运行模拟';
+  if (busy) button.prepend(document.createElement('td2-loading'));
   status.textContent = busy ? '' : dirty ? '配置已更改' : '模拟已完成';
   status.className = 'run-status-text ' + (dirty ? 'is-dirty' : 'is-complete');
 }
@@ -238,7 +239,7 @@ export function renderScenarioPanel(container, ctx) {
             document.removeEventListener('pointerdown', closeOnOutside, true);
           }
         };
-        document.addEventListener('pointerdown', closeOnOutside, true);
+        document.addEventListener('pointerdown', closeOnOutside, {capture: true, signal: ctx.signal});
       }
     },
   }, '预设靶子');
@@ -305,13 +306,13 @@ export function renderScenarioPanel(container, ctx) {
   renderTargetInlineBar(sec, ctx, mode);
 
   const runBtn = el('button', {
-    type: 'button', id: 'btnRunSim', className: 'hud-btn hud-btn-primary',
+    type: 'button', 'data-sim': 'btnRunSim', className: 'hud-btn hud-btn-primary',
     onClick: () => onRun(),
   });
 
   sec.append(el('div', {className: 'scenario-run-row'},
     runBtn,
-    el('span', {id: 'runStatusText', role: 'status'}),
+    el('span', {'data-sim': 'runStatusText', role: 'status'}),
   ));
 
   updateRunControls(sec, ctx);

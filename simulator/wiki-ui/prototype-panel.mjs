@@ -1,4 +1,4 @@
-import {isCombatAugment, resolvePrototypeSlots} from '../prototype-equipment.mjs';
+import {aggregateAugmentParameters, isCombatAugment, resolvePrototypeSlots} from '../prototype-equipment.mjs';
 import {buildEquippedPrototype} from './prototype-state.mjs';
 import {gearRollSlots, weaponRollSlots} from '../loadout.mjs';
 import {grantOptions} from '../catalog.mjs';
@@ -257,100 +257,43 @@ export function renderQualitySwitchBar(parent, {catalog, protoDb, manifest, buil
   return {isPrototype, qOpts};
 }
 
+function augmentTextParameters(db, params) {
+  return params.map(p => {
+    const attr = db.attributes[p.panelAttribute ?? p.attribute];
+    const value = p.panelAttribute ? p.panelValue : p.raw;
+    const displayed = value * (attr.bonus === 'Percentage' ? 100 : 1);
+    return {display: displayed.toLocaleString('zh-CN', {maximumFractionDigits: attr.decimals})};
+  });
+}
+
 /** Collect all equipped Prototype augments on a build, aggregated by augment UID for both DPS and non-DPS augments. */
 export function collectBuildPrototypeAugments(protoDb, manifest, build, efficiency) {
-  const dpsMap = new Map();
-  const nonDpsMap = new Map();
-  if (!protoDb || !build?._prototype) return {dps: [], nonDps: []};
-
-  const slotLabels = {
-    ...WEAPON_SLOT_NAMES,
-    mask: '面具', chest: '胸甲', backpack: '背包', gloves: '手套', holster: '枪套', kneepads: '护膝',
-  };
-
+  const groups = new Map();
   for (const kind of ['weapons', 'gear']) {
-    for (const [slot, ps] of Object.entries(build._prototype[kind] ?? {})) {
-      if (!ps?.enabled || !ps.augmentUid || !protoDb.augments[ps.augmentUid]) continue;
-      const augDef = protoDb.augments[ps.augmentUid];
-      const name = prototypeText(protoDb, augDef.name).text ?? ps.augmentUid;
-      const desc = prototypeText(protoDb, augDef.description).text ?? '';
-      const iconUrl = prototypeIcon(protoDb, ps.augmentUid, manifest)?.url;
-      const lv = ps.augmentLevel ?? (protoDb.system.xp?.myPrototypeMaxLevel ?? 10);
-      const preview = protoDb.client?.status === 'verified-client'
-        ? prototypeAugmentPreview(protoDb, ps.augmentUid, lv, {mode: ps.augmentMode ?? 'PvE', efficiency: ps.augmentEfficiency ?? efficiency})
-        : null;
-      const primaryParam = preview?.parameters?.[0] ?? null;
-      const primaryAttr = primaryParam?.panelAttribute ?? primaryParam?.attribute ?? null;
-      const primaryVal = primaryParam ? (primaryParam.panelAttribute ? primaryParam.panelValue : primaryParam.raw) : null;
-      const primaryStr = primaryParam ? formatProtoAttrValue(protoDb, primaryAttr, primaryVal) : '—';
-
-      if (isCombatAugment(ps.augmentUid)) {
-        const carried = kind === 'weapons' && slot !== (build.active ?? 'primary');
-        const mapKey = (carried ? 'carried:' : 'active:') + ps.augmentUid;
-        if (!dpsMap.has(mapKey)) {
-          dpsMap.set(mapKey, {
-            states: [], entries: [], uid: ps.augmentUid, weapon: kind === 'weapons', carried,
-            name, desc, iconUrl, level: lv, mode: ps.augmentMode ?? 'PvE',
-            primaryAttr, preview, totalVal: 0, allVal: 0, hasNumeric: false,
-          });
-        }
-        const b = dpsMap.get(mapKey);
-        b.states.push(ps);
-        if (kind === 'weapons') b.weapon = true;
-        b.entries.push({slotLabel: slotLabels[slot], level: lv, valueStr: primaryStr});
-        if (typeof primaryVal === 'number' && Number.isFinite(primaryVal)) {
-          b.allVal += primaryVal;
-          if (ps.augmentEnabled !== false) b.totalVal += primaryVal;
-          b.hasNumeric = true;
-        }
-      } else {
-        if (!nonDpsMap.has(ps.augmentUid)) {
-          nonDpsMap.set(ps.augmentUid, {
-            uid: ps.augmentUid,
-            name,
-            desc,
-            iconUrl,
-            primaryAttr,
-            entries: [], states: [],
-            totalVal: 0,
-            hasNumeric: false,
-          });
-        }
-        const bucket = nonDpsMap.get(ps.augmentUid);
-        bucket.states.push(ps);
-        bucket.entries.push({slotLabel: slotLabels[slot], level: lv, valueStr: primaryStr, preview});
-        if (typeof primaryVal === 'number' && Number.isFinite(primaryVal)) {
-          if (ps.augmentEnabled !== false) bucket.totalVal += primaryVal;
-          bucket.hasNumeric = true;
-        }
-      }
+    for (const [slot, ps] of Object.entries(build?._prototype?.[kind] ?? {})) {
+      if (!ps?.enabled || ps.uid !== build[kind]?.[slot]?.uid || !protoDb?.augments[ps.augmentUid]) continue;
+      const uid = ps.augmentUid, def = protoDb.augments[uid];
+      if (!groups.has(uid)) groups.set(uid, {
+        uid, states: [], carried: true, weapon: kind === 'weapons',
+        name: prototypeText(protoDb, def.name).text, desc: prototypeText(protoDb, def.description).text,
+        iconUrl: prototypeIcon(protoDb, uid, manifest)?.url,
+      });
+      const group = groups.get(uid);
+      group.states.push(ps);
+      group.carried &&= kind === 'weapons' && slot !== (build.active ?? 'primary');
     }
   }
-
-  const dps = [...dpsMap.values()].map(b => {
-    const shownVal = b.totalVal > 0 ? b.totalVal : b.allVal;
-    const primaryStr = b.hasNumeric && b.primaryAttr
-      ? formatProtoAttrValue(protoDb, b.primaryAttr, shownVal)
-      : (b.entries[0]?.valueStr ?? '—');
-    const mergedParams = b.preview?.parameters?.map((p, idx) => idx === 0 && b.hasNumeric
-      ? {...p, ...(p.panelAttribute ? {panelValue: shownVal} : {raw: shownVal})}
-      : p);
-    const slotLabel = b.entries.length === 1
-      ? `${b.entries[0].slotLabel} Lv.${b.entries[0].level}`
-      : `${b.entries.length} 件 · ${b.entries.map(e => `${e.slotLabel} Lv.${e.level}`).join(' + ')}`;
-    return {
-      ...b,
-      primaryStr,
-      slotLabel,
-      preview: b.preview ? {...b.preview, parameters: mergedParams} : null,
-    };
-  });
-
-  const nonDps = [...nonDpsMap.values()].map(b => ({
-    ...b,
-    totalStr: b.hasNumeric && b.primaryAttr ? formatProtoAttrValue(protoDb, b.primaryAttr, b.totalVal) : '—',
-  }));
-  return {dps, nonDps};
+  const result = {dps: [], nonDps: []};
+  for (const group of groups.values()) {
+    if (protoDb.client?.status === 'verified-client') {
+      const configs = group.states.map(ps => buildEquippedPrototype(ps).augment);
+      const params = aggregateAugmentParameters(protoDb, configs, efficiency);
+      // The native sentence already supplies units, including % and seconds.
+      group.parameters = augmentTextParameters(protoDb, params);
+    }
+    result[isCombatAugment(group.uid) ? 'dps' : 'nonDps'].push(group);
+  }
+  return result;
 }
 
 /**
@@ -489,7 +432,7 @@ export function renderPrototypeItemEditor(parent, {catalog, protoDb, manifest, b
           preview.branch && preview.branch !== 'default'
             ? el('div', {className: 'row-inline', style: {gap: '6px', marginBottom: '3px'}}, badge(`分支：${preview.branch}`))
             : null,
-          el('div', {className: 'muted'}, renderProtoRichText(augDesc, preview.parameters)),
+          el('div', {className: 'muted'}, renderProtoRichText(augDesc, augmentTextParameters(protoDb, preview.parameters))),
         ),
       ));
 
@@ -560,7 +503,7 @@ export function renderPrototypeItemEditor(parent, {catalog, protoDb, manifest, b
     const typeZh = LAYOUT_TYPE_ZH[lay.type] ?? lay.type;
     const subZh = LAYOUT_SUBTYPE_ZH[lay.subType] ?? lay.subType;
     const metaBadges = [
-      el('span', {className: 'badge badge-proto'}, subZh === '不限' ? typeZh : `${typeZh} · ${subZh}`),
+      badge(subZh === '不限' ? typeZh : `${typeZh} · ${subZh}`, 'proto'),
     ];
 
     laySec.append(el('div', {className: 'proto-talent-preview'},

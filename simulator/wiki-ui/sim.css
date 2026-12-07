@@ -1,7 +1,6 @@
 /* 桌面 Reader 提供品质、文字、控件和角点。模拟器维护工作台布局与图表色。 */
 
 .td2-simulator {
-  color-scheme: dark;
   --td2-bg: #191919;
   --td2-bg-deep: #111214;
   --td2-surface: #202124;
@@ -85,87 +84,11 @@ html:has(body.wiki-width-preview) body.simulator-preview.wiki-width-preview::bef
 html:has(.td2-simulator .chart-dialog[open]), html:has(.td2-simulator .chart-dialog[open]) body { overflow: hidden; }
 
 /* The Reader skin sets article heading insets and font sizes by ID. */
-#wiki-body #td2-damage-simulator :is(h1, h2, h3) { margin: 0; padding: 0; border: 0; }
-#content #td2-damage-simulator .hud-title-group h1 { display: block; font-size: 18px; }
+#wiki-body .td2-calculator .td2-simulator :is(h1, h2, h3) { margin: 0; padding: 0; border: 0; }
 
 @scope (.td2-simulator) {
 *, *::before, *::after { box-sizing: border-box; }
 .num, td.num, .stat-val { font-variant-numeric: tabular-nums; }
-
-/* 顶部命令栏 */
-.hud-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 10px 14px;
-  background: var(--td2-bg-deep);
-  border: 1px solid var(--td2-border);
-  border-bottom-color: var(--td2-border-strong);
-  position: relative;
-  z-index: 40;
-}
-.hud-brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-width: 0;
-}
-.hud-accent-bar {
-  width: calc(var(--td2-heading-accent-width) / 2);
-  height: 28px;
-  background: var(--td2-orange);
-  flex: none;
-}
-.hud-title-group {
-  position: relative;
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-.hud-title-group h1 {
-  margin: 0;
-  font-size: 18px;
-  font-weight: 600;
-  letter-spacing: .02em;
-  color: var(--td2-quality-heading-text);
-}
-.hud-info {
-  display: grid;
-  align-self: center;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--td2-ink);
-}
-.hud-info::before {
-  content: "";
-  width: 25px;
-  height: 25px;
-  background: currentColor;
-  mask: var(--info-icon, none) center / contain no-repeat;
-}
-.hud-info:not([data-tooltip]) { visibility: hidden; }
-.hud-info:hover, .hud-info:focus-visible { color: var(--td2-orange-hi); }
-.hud-info.td2-status-icon:focus-visible { outline: none; }
-@media (forced-colors: active) {
-  .hud-info::before { forced-color-adjust: none; background: ButtonText; }
-  .hud-info:focus-visible::before { background: Highlight; }
-}
-.hud-info.td2-status-icon::after { top: calc(100% + .35rem); bottom: auto; }
-@container (max-width: 560px) {
-  .hud-info.td2-status-icon { position: static; }
-}
-.hud-actions {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
-}
 
 /* 按钮体系：锐角 0px，沿用 TD2Reader 控件配色 */
 .hud-btn {
@@ -383,10 +306,10 @@ html:has(.td2-simulator .chart-dialog[open]), html:has(.td2-simulator .chart-dia
   flex-wrap: nowrap;
   white-space: nowrap;
 }
-#btnNewBuild[data-limit-hint]:disabled {
+[data-sim=btnNewBuild][data-limit-hint]:disabled {
   position: relative;
 }
-#btnNewBuild[data-limit-hint]:disabled::after {
+[data-sim=btnNewBuild][data-limit-hint]:disabled::after {
   content: attr(data-limit-hint);
   position: absolute;
   bottom: calc(100% + 6px);
@@ -402,7 +325,7 @@ html:has(.td2-simulator .chart-dialog[open]), html:has(.td2-simulator .chart-dia
   transition: opacity 120ms ease;
   z-index: 45;
 }
-#btnNewBuild[data-limit-hint]:disabled:hover::after {
+[data-sim=btnNewBuild][data-limit-hint]:disabled:hover::after {
   opacity: 1;
 }
 
@@ -436,7 +359,7 @@ html:has(.td2-simulator .chart-dialog[open]), html:has(.td2-simulator .chart-dia
 }
 .pane-loadout { container: loadout / inline-size; }
 .pane-analysis { container: analysis / inline-size; }
-#loadoutPanel, #statsPanel { display: grid; gap: 12px; min-width: 0; }
+[data-sim=loadoutPanel], [data-sim=statsPanel] { display: grid; gap: 12px; min-width: 0; }
 
 /* 通用 HUD 区块头 */
 .hud-section {
@@ -623,16 +546,6 @@ html:has(.td2-simulator .chart-dialog[open]), html:has(.td2-simulator .chart-dia
   font-variant-numeric: tabular-nums;
 }
 /* 徽章 */
-.badge {
-  display: inline-flex;
-  align-items: center;
-  padding: 1px 6px;
-  font-size: 11px;
-  line-height: 1.35;
-  border: 1px solid var(--td2-border);
-  background: rgba(0, 0, 0, .35);
-  color: var(--td2-ink-muted);
-}
 .badge-warn { border-color: color-mix(in srgb, var(--td2-warn) 55%, transparent); color: var(--td2-warn); }
 
 /* 专精与手表快捷条 */
@@ -742,8 +655,8 @@ html:has(.td2-simulator .chart-dialog[open]), html:has(.td2-simulator .chart-dia
 .stat-val.capped { color: var(--td2-warn); }
 .is-override-val { color: var(--td2-orange) !important; font-weight: 600; }
 .is-team-val { color: var(--td2-core-blue) !important; font-weight: 600; }
-#statsPanel #teamPanel { margin-top: 8px; }
-#statsPanel #teamPanel > .hud-details { margin-top: 0; }
+[data-sim=statsPanel] [data-sim=teamPanel] { margin-top: 8px; }
+[data-sim=statsPanel] [data-sim=teamPanel] > .hud-details { margin-top: 0; }
 
 /* 表单控件 */
 .form-grid {
@@ -1148,7 +1061,7 @@ details.hud-details > summary:hover { background: rgba(255,255,255,.03); }
 }
 .chart-dialog::backdrop { background: rgb(0 0 0 / .78); }
 .chart-dialog > .modal-header { flex: none; }
-#enlargedCharts { flex: 1; min-height: 0; padding: 8px 12px 12px; overflow: auto; }
+[data-sim=enlargedCharts] { flex: 1; min-height: 0; padding: 8px 12px 12px; overflow: auto; }
 .chart-dialog .chart-pair { display: grid; height: 100%; grid-template-rows: repeat(2, minmax(145px, 1fr)); gap: 8px; }
 .chart-dialog .chart-box { min-width: 0; margin: 0; display: flex; flex-direction: column; }
 .chart-dialog .chart-stage { flex: 1; height: auto; min-height: 68px; }
@@ -1316,6 +1229,7 @@ table.hud-table tbody tr:hover {
   text-align: left;
   cursor: pointer;
 }
+.picker-item td2-picker-art { display: grid; place-items: center; width: 38px; height: 38px; }
 .picker-item::before {
   content: "";
   position: absolute;
@@ -1472,7 +1386,6 @@ input.is-nonzero {
   .stat-summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @container td2-sim-page (max-width: 680px) {
-  .hud-header { padding: 8px 12px; flex-wrap: wrap; }
   .build-strip { padding: 8px 12px; gap: 6px; }
   .build-tabs { width: 100%; }
   .build-tab { min-width: 175px; }
@@ -1481,16 +1394,12 @@ input.is-nonzero {
 }
 
 /* 天赋状态与结果选项 */
-.talent-row.is-disabled {
-  opacity: 0.55;
-  filter: grayscale(1);
-}
-.talent-status-tag {
-  font-size: 11px;
-  color: var(--td2-ink-muted);
-  white-space: nowrap;
-  letter-spacing: 0.02em;
-}
+.talent-row-heading { gap: 6px; }
+.talent-row[data-talent-mode="off"] .talent-row-heading,
+.talent-row[data-talent-mode="off"] .talent-row-note { color: var(--td2-ink-muted); }
+.talent-row[data-talent-mode="off"] .talent-row-name { color: inherit; }
+.talent-row[data-talent-mode="off"] .talent-row-icon { filter: grayscale(1); }
+.talent-mode-seg button:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
 .segmented-sm button {
   padding: 2px 9px;
   font-size: 11px;

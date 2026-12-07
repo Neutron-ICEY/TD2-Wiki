@@ -127,13 +127,39 @@
 :root { --td2-pvp-tint: rgba(132, 104, 180, .055); }
 .td2-mode-pvp { background-color: var(--td2-pvp-tint); }
 .td2-mode-pvp .td2-mode-pvp { background-color: transparent; }
-.td2-control-palette, .td2-navbox, .td2-brand-mode-controls, #td2-page-actions {
+.td2-control-palette, [data-td2-js-editor], .td2-navbox, .td2-brand-mode-controls, #td2-page-actions {
   --td2-navbox-selected: #f47727;
   --td2-control-border: rgba(184, 184, 184, .55);
   --td2-control-surface: rgba(8, 7, 11, .55);
   --td2-control-hover: rgba(160, 160, 160, .22);
   --td2-control-hover-ink: #f5f5f5;
   --td2-control-transition: background-color 140ms ease, border-color 140ms ease;
+}
+/* 只在 Wiki 自有控件容器启用深色原生外观，站点搜索与源码编辑器由灰机皮肤管理。 */
+.td2-control-palette { color-scheme: dark; }
+@scope (.td2-control-palette, [data-td2-js-editor]) {
+  /* 灰机给 option 直接指定了文字颜色；系统弹层也需要不透明的底色。 */
+  input, textarea, button, select, optgroup, option { color: var(--td2-control-hover-ink); }
+  textarea, button, select, optgroup, option, input:where([type=button], [type=submit], [type=reset]) {
+    background-color: #202124;
+  }
+  :is(button, input:where([type=button], [type=submit], [type=reset])):where(:enabled:hover) { background-color: #37393e; }
+  :is(button, select, input, textarea):where(:disabled) { color: #9b9fa5; }
+  select:enabled option:enabled:is(:hover, :focus, :checked) {
+    color: #101010;
+    background-color: var(--td2-navbox-selected);
+  }
+  select:disabled :is(option, optgroup), select :is(option, optgroup):disabled {
+    color: #9b9fa5;
+  }
+  :where(input, textarea)::placeholder {
+    color: color-mix(in srgb, currentColor 76%, transparent);
+    opacity: 1;
+  }
+}
+.td2-control-palette select:focus-visible {
+  outline: 2px solid var(--td2-navbox-selected);
+  outline-offset: 1px;
 }
 .td2-navbox { clear: both; margin-block: 1.5rem; padding: .5rem 0; border: 0; border-radius: 0; background: transparent; color: #f5f5f5; }
 .td2-navbox, .td2-navbox * { box-sizing: border-box; }

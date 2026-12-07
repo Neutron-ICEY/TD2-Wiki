@@ -1,0 +1,260 @@
+.td2-loader {
+  --td2-loader-size: 32px;
+  --td2-loader-color: #ff6a13;
+  --td2-loader-track: rgba(255, 255, 255, 0.2);
+  --td2-loader-track-soft: rgba(255, 255, 255, 0.11);
+  --td2-loader-outline: rgba(255, 255, 255, 0.157);
+  --td2-loader-accent: rgba(255, 255, 255, 0.333);
+  --td2-loader-sweep-light: #ffffff;
+  --td2-loader-speed-scale: 1;
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--td2-loader-size);
+  height: var(--td2-loader-size);
+  flex: 0 0 auto;
+  vertical-align: middle;
+  box-sizing: border-box;
+  contain: layout style paint;
+}
+
+.td2-loader svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.td2-loader circle {
+  fill: none;
+  stroke-linecap: butt;
+}
+
+/* Light-background surface adaptation */
+.td2-loader--on-light {
+  --td2-loader-track: rgba(16, 16, 16, 0.16);
+  --td2-loader-track-soft: rgba(16, 16, 16, 0.1);
+  --td2-loader-outline: rgba(16, 16, 16, 0.2);
+  --td2-loader-accent: rgba(16, 16, 16, 0.36);
+  --td2-loader-sweep-light: #2b2b2b;
+}
+
+/* ==========================================================================
+ * PLAN A: Native Fidelity — Main Loading Glyph (animation_loadingbg)
+ *
+ * Native 5-layer geometry (normalized to outer accent R = 1.20 -> viewBox 120):
+ *   Center = (60, 60), 1.0 unit = 48px
+ *   - Layer 1 (4116): Full track, r = 0.60..1.00 (center 0.80 -> 38.4, width 19.2)
+ *   - Layer 2 (4560): 3-sector sweep, fill = 0.97 (3.6deg gaps at 0/120/240deg),
+ *                     r = 0.60..1.00, 1.0s expand/collapse sweep (720deg/s)
+ *   - Layer 3 (4495): Inner orange arc, r = 0.30..0.55 (center 0.425 -> 20.4, width 12.0),
+ *                     Division Orange #FF6A13, same 1.0s sweep shifted by -90deg
+ *   - Layer 4 (4539): Fine outline circle, r = 1.10 (52.8), alpha 0.157
+ *   - Layer 5 (4377): Outer 20deg accent arc, r = 1.10..1.20 (center 1.15 -> 55.2, width 4.8),
+ *                     alpha 0.333, +240.4deg/s (~1.4975s/turn)
+ * ========================================================================== */
+
+.td2-loader--native .td2-nl-track {
+  stroke: var(--td2-loader-track-soft);
+  stroke-width: 19.2;
+}
+
+/* 3-sector mask without SVG <mask id> so unlimited instances never collide */
+.td2-loader--native .td2-nl-sweep-wrap {
+  position: absolute;
+  inset: 0;
+  -webkit-mask-image: repeating-conic-gradient(
+    from -1.8deg,
+    transparent 0deg 3.6deg,
+    #000 3.6deg 120deg
+  );
+  mask-image: repeating-conic-gradient(
+    from -1.8deg,
+    transparent 0deg 3.6deg,
+    #000 3.6deg 120deg
+  );
+}
+
+.td2-loader--native .td2-nl-sweep {
+  stroke: var(--td2-loader-sweep-light);
+  stroke-width: 19.2;
+  transform-box: view-box;
+  transform-origin: 60px 60px;
+  transform: rotate(-90deg);
+  stroke-dasharray: 0 360;
+  stroke-dashoffset: 0;
+  animation:
+    td2-sweep-360 calc(1s * var(--td2-loader-speed-scale)) linear infinite,
+    td2-nl-blink calc(1.2s * var(--td2-loader-speed-scale)) ease-in-out infinite;
+}
+
+.td2-loader--native .td2-nl-inner {
+  stroke: var(--td2-loader-color);
+  stroke-width: 12;
+  transform-box: view-box;
+  transform-origin: 60px 60px;
+  /* Native -90deg phase offset relative to main sweep */
+  transform: rotate(-180deg);
+  stroke-dasharray: 0 360;
+  stroke-dashoffset: 0;
+  animation: td2-sweep-360 calc(1s * var(--td2-loader-speed-scale)) linear infinite;
+}
+
+.td2-loader--native .td2-nl-outline {
+  stroke: var(--td2-loader-outline);
+  stroke-width: 1.5;
+}
+
+.td2-loader--native .td2-nl-accent {
+  stroke: var(--td2-loader-accent);
+  stroke-width: 4.8;
+  stroke-dasharray: 20 340;
+  transform-box: view-box;
+  transform-origin: 60px 60px;
+  /* 2.995s / 2 turns = 1.4975s per 360deg (+240.4deg/s) */
+  animation: td2-spin-360 calc(1.4975s * var(--td2-loader-speed-scale)) linear infinite;
+}
+
+/* ==========================================================================
+ * PLAN B: Lightweight Recreation — Store / Frontend Dual-Ring (ui-frontend_loading)
+ *
+ * Native 2-layer geometry (viewBox 100, center 50,50, R_outer = 48):
+ *   - Inner track (2311): r = 0.60..0.80 -> center 0.70 (33.6), width 0.20 (9.6),
+ *                         white alpha 0.20 (vanity_store_purchase_popup)
+ *   - Outer sweep (2348): r = 0.85..1.00 -> center 0.925 (44.4), width 0.15 (7.2),
+ *                         Division Orange #FF6A13, 2.0s expand/collapse sweep (+360deg/s)
+ *                         + independent gentle opacity pulse
+ * ========================================================================== */
+
+.td2-loader--ring .td2-rl-track {
+  stroke: var(--td2-loader-track);
+  stroke-width: 9.6;
+}
+
+.td2-loader--ring .td2-rl-sweep {
+  stroke: var(--td2-loader-color);
+  stroke-width: 7.2;
+  transform-box: view-box;
+  transform-origin: 50px 50px;
+  transform: rotate(-90deg);
+  stroke-dasharray: 0 360;
+  stroke-dashoffset: 0;
+  animation:
+    td2-sweep-360 calc(2s * var(--td2-loader-speed-scale)) linear infinite,
+    td2-rl-pulse calc(1s * var(--td2-loader-speed-scale)) ease-in-out infinite;
+}
+
+/* ==========================================================================
+ * PLAN C: Small-Size Specialist — Inventory Quarter-Arc Spinner (styleguide_spinner)
+ *
+ * Native 1-layer geometry (pure CSS, zero SVG needed!):
+ *   - Single 90deg Division Orange arc, radii 0.90..1.00 (10% radial thickness)
+ *   - Constant +500deg/s -> 0.72s linear infinite turn
+ *   - Optional .td2-loader--framed adds native panel backdrop rgba(0,0,0,0.196)
+ *     and 0.8x inner scale
+ * ========================================================================== */
+
+.td2-loader--compact::before {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    var(--td2-loader-color) 0deg 90deg,
+    transparent 90deg 360deg
+  );
+  /* Native radial thickness 0.90..1.00 (clamped to >=2px legibility via calc on tiny sizes) */
+  -webkit-mask-image: radial-gradient(
+    farthest-side,
+    transparent calc(100% - max(2px, 10%)),
+    #000 calc(100% - max(2px, 10%) + 0.75px)
+  );
+  mask-image: radial-gradient(
+    farthest-side,
+    transparent calc(100% - max(2px, 10%)),
+    #000 calc(100% - max(2px, 10%) + 0.75px)
+  );
+  animation: td2-spin-360 calc(0.72s * var(--td2-loader-speed-scale)) linear infinite;
+}
+
+/* ==========================================================================
+ * Shared Keyframes
+ * ========================================================================== */
+
+@keyframes td2-spin-360 {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* Exact native expand-then-collapse sweep: [clamp(a-360,0,360), clamp(a,0,360)] */
+@keyframes td2-sweep-360 {
+  0% {
+    stroke-dasharray: 0 360;
+    stroke-dashoffset: 0;
+  }
+  50% {
+    stroke-dasharray: 360 360;
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dasharray: 360 360;
+    stroke-dashoffset: -360;
+  }
+}
+
+/* Subtle native blink modulation for animation_loadingbg (4560) */
+@keyframes td2-nl-blink {
+  0%, 100% { opacity: 0.96; }
+  50%      { opacity: 0.68; }
+}
+
+/* Independent native sine alpha branch for ui-frontend_loading (2348) */
+@keyframes td2-rl-pulse {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.76; }
+}
+
+
+
+/* ==========================================================================
+ * Clean Stop State (Loading finished — stop immediately, zero artificial delay)
+ * ========================================================================== */
+
+.td2-loader.is-stopped,
+.td2-loader[hidden],
+.td2-loader[data-loading="false"] {
+  display: none;
+}
+
+.td2-loader.is-paused,
+.td2-loader.is-paused *,
+.td2-loader.is-paused::before,
+.td2-loader.is-paused::after {
+  animation-play-state: paused !important;
+}
+
+/* ==========================================================================
+ * Accessibility: prefers-reduced-motion
+ * Disables continuous rotation/sweep; presents calm static/gentle-pulse state.
+ * ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .td2-loader--native .td2-nl-sweep,
+  .td2-loader--native .td2-nl-inner,
+  .td2-loader--native .td2-nl-accent,
+  .td2-loader--ring .td2-rl-sweep,
+  .td2-loader--compact::before {
+    animation: none !important;
+  }
+
+  .td2-loader--native .td2-nl-sweep,
+  .td2-loader--native .td2-nl-inner,
+  .td2-loader--ring .td2-rl-sweep {
+    stroke-dasharray: 240 360;
+    stroke-dashoffset: 0;
+  }
+}

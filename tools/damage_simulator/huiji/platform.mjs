@@ -5,7 +5,15 @@ const script = title => mw.util.getUrl(title, {action:'raw', ctype:'text/javascr
 const file = name => mw.util.getUrl('Special:FilePath/' + name);
 export const createSimulationWorker = () => new Worker(script(release.worker));
 
+const verified = new Map();
 export async function fetchData(name) {
+  if (!verified.has(name)) verified.set(name, readData(name).catch(error => {
+    verified.delete(name);
+    throw error;
+  }));
+  return new Response(await verified.get(name));
+}
+async function readData(name) {
   const source = release.data[name];
   const response = await fetch(script(source.title));
   if (!response.ok) throw new Error('无法读取资料 · ' + name);
@@ -14,7 +22,7 @@ export async function fetchData(name) {
   const hash = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)), b=>b.toString(16).padStart(2,'0')).join('');
   if (hash !== source.sha256) throw new Error('资料校验失败 · ' + name);
   if (name === 'assets-manifest.json') artwork = JSON.parse(new TextDecoder().decode(bytes)).huijiArt;
-  return new Response(bytes);
+  return bytes;
 }
 export function assetUrl(path) {
   if (!path) return null;

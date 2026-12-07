@@ -36,6 +36,14 @@ Node 使用 `equipment-inputs.cjs` 直接读取本地目录；浏览器只加载
 
 增加关联时先核实目标身份，再添加映射；映射直接使用已核实的页面标题。当前 `bonus_increased_threat` 的“威胁度／提升威胁度”和 `minor_attribute_reduced_threat` 的“降低威胁度”将完整属性名称链接到“威胁度”（Registry ID `mechanic-threat`）。新增关联也统一链接完整属性名称；数值、单位和描述不变。未知 ID、未登记名称、天赋名称、人工正文均不做替换。链接继承所在属性的颜色，并提供下划线和键盘焦点。
 
+## 深色原生控件
+
+带表单的新 Wiki 组件在自有根节点使用 `.td2-control-palette`。默认加载的 Reader 样式在该范围和装备 Editor 根节点内提供文字输入、按钮及下拉选项的基础配色。灰机皮肤直接给 `option` 指定深色文字，`color-scheme: dark` 只能选择原生控件外观，因此 `option` 和 `optgroup` 需要显式的文字与不透明底色。浏览器或操作系统可以接管原生菜单高亮。复选框、单选框保留原生绘制，提示文字按字段自身的前景色计算。
+
+阅读页背景适用于整页，控件样式只作用于自有容器。页头搜索、源码编辑和灰机弹窗由皮肤管理。嵌入平台组件时将其放在自有表单容器之外。`Common.css` 维护站点字体与页脚。业务组件负责布局、按钮语义色及有意设置的字段配色，例如装备 Editor 的浅色输入区和只读字段。
+
+回归时在仓根运行 `node tests/native_controls.browser.cjs edge firefox webkit`，需有可用的 Playwright 运行环境和对应浏览器。用灰机皮肤样本检查控件状态、平台隔离与 390 / 1440 像素视口，再通过计算器浏览器专项检查实际候选中的 Reader 加载和预设计算。
+
 ## 公共页面操作
 
 默认加载的 `Gadget:TD2Reader.js` / `TD2Reader.css` 在主命名空间阅读页面的 `#firstHeading` 挂载唯一 `#td2-page-actions`，包括无装备容器的人工词条。特殊页面、讨论、模板、编辑操作不挂载；历史/差异视图只提供当前词条的复制链接。

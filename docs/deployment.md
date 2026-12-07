@@ -60,8 +60,14 @@ Runtime 和 Entry 分别位于 `Gadget:TD2EditorRuntime.js`、`Gadget:TD2EditorE
 
 在 `tools/damage_simulator/huiji` 执行 `npm ci` 安装锁定的构建依赖。回到仓根，运行 `python -m tools.damage_simulator.huiji --output dist/<新目录>`，生成带 SHA-256 的 `manifest.json`、页面正文和待上传文件。在该目录已存在时，构建停止。生成素材变更时先使用同一命令的 `--stage-art`，核对原生图集与 Registry 文件身份，再构建正式候选。玩家指南和五幅实机图同时登记在 Registry。
 
-站内 Gadget 按正文挂载节点加载 Reader 样式、运行时和独立的同源经典 Worker。六份输入沿用基础、战斗和原型投影的生成链，按内容哈希命名；读取压缩页时校验解压后的字节。图片使用已登记的 File 和无损 PNG 图集。单个页面源码必须小于 2 MiB，单个文件最大 10 MiB。静态发布和同步都排除待核实的第三方选项字典。
+正文通过 `模板:TD2计算器` 提供加载文字。现有默认 Gadget 随正文 hook 检查挂载节点，按需加载公共外壳、公共样式和已登记工具的资源。模拟器复用 Reader 和独立的同源经典 Worker。初始化读取六份输入，首次装备搜索另取一份构建生成的名称与拼音索引。各数据页按内容哈希命名，读取压缩页时校验解压后的字节。图片使用已登记的 File 和无损 PNG 图集。单个页面源码必须小于 2 MiB，单个文件最大 10 MiB。静态发布和同步都排除待核实的第三方选项字典。[模板与接入约定](damage-simulator/前端接入.md#公共计算器)
 
-授权发布时先回读目标修订，按清单核对并补齐 File 依赖，核对共享 Reader 两页的最新修订与实际差异，再准备数据、Worker、运行时及样式，最后启用入口 Gadget、定义、指南与工具页。已发布的同名不可变依赖须与清单相符。原生入口使用 ResourceLoader 的页面钩子，只有工具页加载数据和 Worker。首次启用时在真实页面核对 Worker 启动、图片重定向、两套预设数值和普通页面的请求；需要回退时恢复原入口和定义，保留已引用的哈希资源。只有实际保存及回读后才更新发布基线与回执。
+授权发布时先回读目标修订，核对 File、Reader 和现有工具的数据依赖。先准备新增的哈希资源、公共模板和本批涉及的 Reader 改动，再切换稳定 Gadget 入口，最后更新原工具页正文。入口兼容上版缓存中的空挂载节点，正式页面外层仍可供旧缓存入口使用。已发布的同名不可变资源须与清单相符。真实页面检查普通与 debug 入口、首次计算、指南、图表、桌面和手机布局；普通页核对请求清单。
+
+回退时按本批回执和切换前快照恢复工具页正文及稳定 Gadget 入口，如改动过 Reader 或 Gadget 定义，逐项核对后恢复。本文所用的迁移基线为页 ID 2346 的修订 4974 与入口修订 4970。保留两侧已被缓存引用的哈希资源。只有实际保存及回读后才更新发布基线与回执。[上线快照与回执](../publishing/history/damage-simulator-live-20261206-r4954-r4975.json)
+
+专用候选清单的 `baseline_matches` 比较本地文件与站点存储正文的原始字节。上版 Worker、指南等页面在灰机保存时去掉了一个末尾换行，回执同时记录了 `candidate_sha256` 和 `storage_normalization`。遇到这类差异，核对同一修订的候选哈希及实际存储内容，避免重复保存同一版本。
+
+本地验收可运行 `node tools/damage_simulator/huiji/preview.cjs dist/<候选目录> 8767`。该服务只绑定回环地址，启动时按清单核实候选及登记图片，按标题供应已校验的字节。`/tool` 运行正式包，`/multi` 嵌入两份实例，`/loaders` 可单独查看和暂停三种动效，`/ordinary` 用于检查无挂载页。浏览器专项为同目录下的 `browser-check.cjs`，首个参数为候选目录。可追加最近正式版的本地候选目录，逐次比较两套预设 60 秒实战和 1.5 秒爆发的完整 Worker 请求及返回值摘要。服务模拟 ResourceLoader 接口与当前模板的单参数展开。实际灰机解析器已用只读 `action=parse` 核对 `data-calculator` 和 `role="status"` 的保留；正式站点已核验普通入口的缓存表现、debug 入口的新 Worker、两套预设、原生配装往返、桌面和手机布局。[本次修订与验收回执](../publishing/history/calculators-live-20261207-r4976-r4987.json)
 
 [灰机 Gadget 帮助](https://huijiwiki.com/wiki/帮助:Gadget) · [GTNH 站内按需入口](https://gtnh.huijiwiki.com/wiki/MediaWiki:Common.js)

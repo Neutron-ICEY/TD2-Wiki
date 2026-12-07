@@ -215,13 +215,15 @@ export function simulateCombat(catalog,spec,input) {
     const charge=fx.find('charge'),directive=fx.find('directive'),binary=fx.find('binary');
     const hh=fx.find('headhunter'),returned=fx.find('boomerang');
     const determined=fx.find('determined')??fx.find('perfectDetermined');
-    const forceHead=!!determined?.n && !(victim.helmetBlocksForcedHead && victim.part);
+    const intent=fx.find('firmIntent');
+    const guaranteed=intent && p.pellets===1 && victim.headEligible && q.now>=intent.lockedUntil;
+    const forceHead=!!(determined?.n || guaranteed) && !(victim.helmetBlocksForcedHead && victim.part);
     const specialBullet=directive && (directive.forced || clip().special>0);
     const primed=binary && (binary.forced || binaryStacks>=binary.p[0]);
     const chargeScale=charge?(charge.forced?1:Math.min(1,(flags.chargeSeconds??charge.p[1])/charge.p[1]))*charge.p[0]:1;
-    const scale=chargeScale*(specialBullet?1+directive.p[0]:1)*(primed?1+binary.p[2]:1)*(1+(returned?.forced?returned.p[1]:bonusRound));
+    const scale=chargeScale*(specialBullet?1+directive.p[0]+(fx.find('directiveChest')?.p[1]??0):1)*(primed?1+binary.p[2]:1)*(1+(returned?.forced?returned.p[1]:bonusRound));
     const snapshot=hh?.forced?p.volley*(p.headshotDamage>hh.p[4]?hh.p[3]:hh.p[2]):hh?.n?hh.snapshot:0;
-    return {scale,snapshot,primed,specialBullet,forceHead,forceCrit:forceHead && determined.t==='perfectDetermined'};
+    return {scale,snapshot,primed,specialBullet,forceHead,forceCrit:forceHead && !!determined?.n && determined.t==='perfectDetermined'};
   }
   function adjustedShot(p,victim,mods,round,snapshot=round.snapshot,armorRatio=victim.armorRatio) {
     const profile={...hitProfile(victim,round.forceHead),armorAmp:mods.armorAmp};
@@ -247,6 +249,7 @@ export function simulateCombat(catalog,spec,input) {
     if (target!==next) {
       const previous=target;target=next;switchingUntil=q.now+s.switchUs;
       const change=emit('target.switch',null,{from:previous?.id??null,to:next.id,readyUs:switchingUntil,manual});
+      if (s.switchUs) fx.firing(false,change);
       announceTaunt(next,change);
     }
     return true;
@@ -276,7 +279,9 @@ export function simulateCombat(catalog,spec,input) {
     const common={damageSource:source,damageType:parent?.damageType??'physical',magazine:origin?.magazine??parent?.magazine??clip().mag,...identity};
     if(!['weapon','negotiator','echo'].includes(source)){
       amount*=1+(fx.find('glass')?.p[0]??0);
-      amount*=scorpioFactor(victim);
+      amount*=scorpioFactor(victim)*(1+fx.moonBonus());
+      const patriot=fx.find('patriot');
+      if (patriot && (victim.redFlag || patriot.forced)) amount*=1+patriot.p[1]+(fx.find('patriotPack')?.p[6]??0);
     }
     const req=emit('damage.request',parent,{...common,amount,cell:impact.cell??null},victim);
     emit('damage.raw_notice',req,{...common,damageId:req.id,listenerAmount:amount},victim,'candidate-raw-before-resolution');
@@ -289,6 +294,7 @@ export function simulateCombat(catalog,spec,input) {
       if (change.after===0 && change.pool!=='health') emit(change.pool==='part'?'part.break':'armor.zero',loss,common,victim);
     }
     emit('damage.final_notice',record,{...common,damageId:req.id,listenerAmount:amount},victim,'candidate-final-request-unclamped');
+    if (victim.terminal) fx.find('afterburn')?.marked?.delete(victim);
     if (result.transition==='dead') {
       deathRecords.push({id:victim.id,timeUs:q.now,takenUs:q.now-victim.spawnUs,exact:!victim.limitation});
       const death=emit('target.death',record,common,victim);
@@ -465,6 +471,8 @@ export function simulateCombat(catalog,spec,input) {
     const swap=timing && whiplashHolsteredAt!==null && q.now-whiplashHolsteredAt>=timing.cooldownUs;
     ++fireTicket;
     const event=emit('reload.start',parent,{manual,magazine:c.mag,ammo:c.ammo,...(swap && {reason:'whiplash-swap'})});
+    fx.firing(false,event);
+    if (!swap) detonateAfterburn(event);
     fx.event(swap?'holster':'reloadStart',event);
     reload={event,start:q.now,seq:0,empty:c.ammo===0,fromEmpty:c.ammo===0,progress:0,cost:1,swap};
     if (swap) {
@@ -475,6 +483,7 @@ export function simulateCombat(catalog,spec,input) {
       // The native instant reload targets both long guns on drawing the primed sidearm.
       q.at(q.now+timing.legUs,3,()=>{
         if (reload!==r) return;
+        detonateAfterburn(event);
         for (const slot of ['primary','secondary']) {
           const f=fighters.get(slot);
           if (!f) continue;
@@ -491,6 +500,17 @@ export function simulateCombat(catalog,spec,input) {
       });
     } else reload.cost=rateRead();
     fireSince=null;trigger=null;burst=0;chargeReady=false;scheduleReload(reload);
+  }
+  function detonateAfterburn(parent) {
+    const effect=fx.find('afterburn');
+    if (!effect?.marked?.size) return;
+    const marked=effect.marked;
+    effect.marked=new Map();
+    for (const [victim,stacks] of marked) {
+      if (victim.terminal) continue;
+      const derived=emit('damage.derived',parent,{talentUid:effect.def.uid,stacks,damageType:'physical'},victim);
+      damage(victim,effect.snapshot*effect.p[0]*stacks,'afterburn',derived,{},effect.origin);
+    }
   }
   function refund(reason,parent) {
     const c=clip(),before=c.ammo;if(before<c.capacity)c.ammo++;
@@ -516,6 +536,7 @@ export function simulateCombat(catalog,spec,input) {
     const fired=emit('weapon.fire',trigger,{magazine,ammoBefore,rpm:p.rpm,shotIndex:shotIndex++});
     // Start with no pre-combat holster credit. Stopping fire does not pause the holster timer.
     if (spec.extraMechanisms?.whiplash) whiplashHolsteredAt??=q.now;
+    fx.firing(true,fired);
     fx.weapons.firingThreat(fired);
     c.ammo--;emit('ammo.change',fired,{reason:'fire',before:ammoBefore,after:c.ammo,delta:-1});
     const round=roundBonuses(p,victim),{specialBullet,primed,snapshot,forceHead}=round;
@@ -563,7 +584,10 @@ export function simulateCombat(catalog,spec,input) {
       const impact=deterministic?{...roll,hit:true}:roll;
       const hit=emit('impact.hit',projectile,{part:impact.part,head:roll.head,critical:roll.critical,...(deterministic && {expected:true}),magazine},recipient);
       if(!roll.hit && lucky && flags.cover && perkTriggers('lucky',lucky.p[1]))refund('lucky-shot',hit);
-      if(roll.hit && forceHead){impact.forcedHead=true;if(!determined.forced)fx.set(determined,0,'forced-head-consumed',hit);}
+      if(roll.hit && forceHead){
+        impact.forcedHead=true;
+        if(determined?.n && !determined.forced)fx.set(determined,0,'forced-head-consumed',hit);
+      }
       const eligible=roll.hit && !victim.terminal && (s.policies.pellets==='per-pellet'||!listened);
       if (eligible && sameShot) {fx.hit(roll,hit,recipient,fired,shockBullet);shot=triggeredShot();}
       if (roll.hit && hh && !hh.forced && snapshot && !consumed) {fx.set(hh,0,'next-hit-consumed',hit);consumed=true;}
@@ -573,6 +597,18 @@ export function simulateCombat(catalog,spec,input) {
         neg?[...marks.keys()].filter(id=>id!==victim.id):[];
       if (disease && !disease.forced && eligible) infect(victim,{p:disease.p,base:p.volley,uid:disease.def.uid,origin:fired},1,hit);
       if (neg && !neg.forced && roll.critical && eligible)applyMark(victim,neg,hit);
+      const afterburn=fx.find('afterburn');
+      if (afterburn && eligible) {
+        afterburn.marked??=new Map();
+        afterburn.marked.set(victim,Math.min(afterburn.p[1],(afterburn.marked.get(victim)??0)+1));
+        afterburn.snapshot=p.volley/p.pellets;afterburn.origin=fired;
+      }
+      const buddy=fx.find('camaraderie');
+      if (buddy && eligible && fx.auto(buddy)) {
+        const cap=buddy.p[3]+(fx.find('camaraderieChest')?.p[0]??0);
+        if (victim.camaraderieUntil>q.now || targets.filter(t=>!t.terminal && t.camaraderieUntil>q.now).length<cap)
+          victim.camaraderieUntil=q.now+seconds(buddy.p[0]);
+      }
       if (specialBullet && eligible) {
         victim.bleedUntil=q.now+seconds(number(flags.bleedSeconds??0,'场景出血持续时间',0));
         const applied=emit('status.change',hit,{status:'bleed-applied',stacks:1,expiresUs:victim.bleedUntil,assumedDurationUs:victim.bleedUntil-q.now},victim);
@@ -596,6 +632,9 @@ export function simulateCombat(catalog,spec,input) {
       const weight=transferWeight(neg,markTargets.length>0,shot,roll.critical);
       const expectedBasis=deterministic && weight ? expectedCritBasis(victim,shot) : 0;
       const resolved=damage(victim,amount,'weapon',hit,impact);
+      const intent=fx.find('firmIntent');
+      if (roll.hit && intent && p.pellets===1 && resolved.effective>0 && q.now>=intent.lockedUntil)
+        intent.lockedUntil=q.now+seconds(intent.p[0]);
       if (echoChance && (deterministic || perkTriggers('echo',echoChance))) {
         const derived=emit('damage.derived',resolved,{damageSource:'echo',fromDamageId:resolved.damageId,magazine},victim);
         damage(victim,deterministic?amount*echoChance:amount,'echo',derived);
@@ -642,9 +681,13 @@ export function simulateCombat(catalog,spec,input) {
     const hotshot=fx.find('hotshot');
     if(hotshot && w.category==='SniperRifle'){
       const qualifying=headAny;
-      hotshot.sequence=hotshot.forced?hotshot.max:qualifying?(hotshot.sequence??0)+1:0;
+      const grace=fx.find('hotshotPack')?.p[0]??0;
+      if (qualifying) hotshot.misses=0;
+      else hotshot.misses=(hotshot.misses??0)+1;
+      hotshot.sequence=hotshot.forced?hotshot.max:qualifying?(hotshot.sequence??0)+1:
+        hotshot.misses<=grace?hotshot.sequence??0:0;
       emit('effect.state',fired,{talentUid:hotshot.def.uid,reason:'consecutive-headshots',stacks:hotshot.sequence});
-      if(hotshot.sequence>=2 && qualifying)emit('actor.armor',fired,{bonusFraction:hotshot.p[1],cap:hotshot.p[2]});
+      if(hotshot.sequence>=2 && qualifying)emit('actor.armor',fired,{bonusFraction:hotshot.p[1],cap:hotshot.p[2]+(fx.find('hotshotChest')?.p[2]??0)});
       if(hotshot.sequence>=3 && qualifying){const before=c.ammo;c.ammo=c.capacity;emit('ammo.change',fired,{reason:'headshot-refill',before,after:c.ammo,delta:c.ammo-before});}
     }
     if (fx.find('bulletKing') && !hitAny)refund('continuous-feed',fired);
@@ -667,6 +710,7 @@ export function simulateCombat(catalog,spec,input) {
     }
     if (binary && binaryFirst!==null)interval=Math.max(1,flags.releaseUs??Math.round(spacing));
     nextUs=q.now+Math.max(1,Math.round(interval));lastFired=q.now;chargeReady=false;
+    if (!c.ammo || switchingUntil>q.now || victim.terminal && !targets.some(t=>t.spawned && !t.terminal)) fx.firing(false,fired);
     if (!c.ammo && s.autoReload && c.reserve!==0) {
       const slot=w.slot;
       q.at(q.now+Math.round(p.autoDelayMs*1000),4,()=>{if(w.slot===slot && !c.ammo && select())beginReload(fired);});
@@ -690,17 +734,18 @@ export function simulateCombat(catalog,spec,input) {
     case 'fire':
       if(reload && !reload.swap && w.nativeMechanics?.reloadRounds>0 && clip().ammo){emit('status.change',ev,{status:'reload-interrupted'});reload=null;}
       held=true;arm();break;
-    case 'stop':held=false;fireTicket++;trigger=null;chargeReady=false;fireSince=null;burst=0;fx.event('stop',ev);break;
+    case 'stop':fx.firing(false,ev);held=false;fireTicket++;trigger=null;chargeReady=false;fireSince=null;burst=0;fx.event('stop',ev);break;
     case 'reload':beginReload(ev,true);break;
     case 'swap':{
       check(fighters.has(a.slot),'换枪目标未装备');if(a.slot===w.slot)break;
       if(reload)emit('status.change',ev,{status:'reload-interrupted'});
       if(reload?.swap)whiplashHolsteredAt=q.now;
       const previousSlot=w.slot,previousCategory=w.category,ticket=++swapTicket;
-      fx.event('holster',ev);
+      fx.firing(false,ev);fx.event('holster',ev);
       reload=null;fireTicket++;trigger=null;burst=0;binaryFirst=null;binaryStacks=0;bonusRound=0;chargeReady=false;fireSince=null;
       w=fighters.get(a.slot);switchingUntil=q.now+integer(a.delayUs??s.switchUs,'换枪耗时')+w.startupUs;
       q.at(switchingUntil,2,()=>{if(swapTicket===ticket){
+        detonateAfterburn(ev);
         fx.event('equip',ev,{previousSlot,previousCategory});
         for(const t of targets)primePlague(t,ev);
         if(target.spawned && !target.terminal)announceTaunt(target,ev);
@@ -781,7 +826,7 @@ export function simulateCombat(catalog,spec,input) {
   let steady=staticMetrics(initialPanel,initialShot,clock);
   if(!['FullAutoFireEvent','SemiAutoFireEvent'].includes(initialPanel.mode) || opening.nativeMechanics?.reloadRounds>0 ||
     opening.prototypeAugments?.paradoxChance || opening.extraMechanisms?.whiplash ||
-    opening.controls.some(r=>r.control.mode!=='off' && ['bulletKing','boomerang','lucky','overflow','frenzy','fastHands','measured','outsider','chatterbox','barrage','steadyHanded','salvage','onEmpty','pakhan','dreadEdict','exchange'].includes(r.def.adapter))) {
+    opening.controls.some(r=>r.control.mode!=='off' && ['throttle','umbra','breakingPoint','emplacement','coupler','hotshot','bulletKing','boomerang','lucky','overflow','frenzy','fastHands','measured','outsider','chatterbox','barrage','steadyHanded','salvage','onEmpty','pakhan','dreadEdict','exchange'].includes(r.def.adapter))) {
     steady={...steady,theoreticalSustainedDps:null,perfectBodySustainedDps:null,basis:'non-repeating-magazine-or-special-clock'};
     if(!['FullAutoFireEvent','SemiAutoFireEvent'].includes(initialPanel.mode))steady.burstDps=null;
   }

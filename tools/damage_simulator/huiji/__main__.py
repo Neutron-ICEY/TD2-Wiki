@@ -57,7 +57,7 @@ def build(out, stage_art=False):
             raise ValueError('Image identity or distribution mismatch: ' + name)
         files[name] = row
     manifest['huijiArt'] = art
-    for name in ('projection.json','combat.json','prototypes.json','assets-manifest.json','talent-display.json','game-updates.json'):
+    for name in ('projection.json','combat.json','prototypes.json','assets-manifest.json','picker-search.json','talent-display.json','game-updates.json'):
         if 'data/' + name not in allowed:
             raise ValueError('Unverified build input: ' + name)
         body = js(manifest) if name == 'assets-manifest.json' else (preview / 'data' / name).read_bytes()
@@ -65,29 +65,39 @@ def build(out, stage_art=False):
         title = 'Gadget:TD2DamageSimulatorData-' + digest(packed)[:20] + '.js'
         pages[title] = packed
         data[name] = dict(title=title, sha256=digest(body))
-    with TemporaryDirectory(dir=ROOT / 'dist') as temporary:
-        tmp = Path(temporary)
-        def bundle(entry, name, config=None):
-            dest = tmp / (name + '.js')
-            cmd = ['node',str(HERE/'bundle.mjs'),str(ROOT/'simulator'/entry),str(dest)]
-            if config:
-                args = tmp/'release.json'
-                args.write_bytes(js(config))
-                cmd.append(str(args))
-            subprocess.run(cmd,cwd=ROOT,check=True)
-            body = dest.read_bytes()
-            title = f'Gadget:TD2DamageSimulator{name}-' + digest(body)[:20] + '.js'
-            pages[title] = body
-            return title
-        worker = bundle('worker.mjs','Worker')
-        runtime = bundle('wiki-ui/app.mjs','Runtime',dict(worker=worker, data=data))
     css = (wiki_ui.UI_DIR/'sim.css').read_text('utf8')
     start = css.index('.simulator-preview {')
     css = css[:start] + css[css.index('.td2-simulator {',start):]
     css += '\n.td2-simulator .td2-weapon-art-image svg.inventory-item-image {display:block;width:100%;height:auto}\n'
     style = 'Gadget:TD2DamageSimulatorStyle-' + digest(css.encode())[:20] + '.css'
     pages[style] = css.encode()
-    boot = (HERE/'entry.js').read_text('utf8').replace('__RUNTIME__', runtime).replace('__STYLE__', style)
+    common = ROOT / 'ui/calculators'
+    common_css = b'\n'.join((common / name).read_bytes() for name in ('loader.css','shell.css'))
+    common_style = 'Gadget:TD2CalculatorStyle-' + digest(common_css)[:20] + '.css'
+    pages[common_style] = common_css
+    with TemporaryDirectory(dir=ROOT / 'dist') as temporary:
+        tmp = Path(temporary)
+        bundle_inputs = {}
+        def bundle(entry, name, module='', config=None):
+            dest = tmp / (name + '.js')
+            cmd = ['node',str(HERE/'bundle.mjs'),str(ROOT/entry),str(dest),module]
+            if config:
+                args = tmp/'release.json'
+                args.write_bytes(js(config))
+                cmd.append(str(args))
+            subprocess.run(cmd,cwd=ROOT,check=True)
+            body = dest.read_bytes()
+            title = f'Gadget:TD2{name}-' + digest(body)[:20] + '.js'
+            pages[title] = body
+            bundle_inputs[title] = json.loads((tmp / (name + '.js.inputs.json')).read_bytes())
+            return title
+        worker = bundle('simulator/worker.mjs','DamageSimulatorWorker')
+        runtime = bundle('simulator/wiki-ui/app.mjs','DamageSimulatorRuntime','TD2DamageSimulatorRuntime',dict(worker=worker, data=data))
+        calculators = {'damage':dict(runtime=runtime, style=style, module='TD2DamageSimulatorRuntime',
+            dependencies=['ext.gadget.TD2P16SandboxStyle','ext.gadget.TD2P16SandboxScripts'])}
+        shell = bundle('ui/calculators/huiji.js','CalculatorShell','TD2CalculatorShell',
+                       dict(commonStyle=common_style, calculators=calculators))
+    boot = (common/'entry.js').read_text('utf8').replace('__SHELL__', shell)
     pages['Gadget:TD2DamageSimulator.js'] = boot.encode()
     existing = json.loads((ROOT/'publishing/reader-editor-production.json').read_bytes())
     for dependency in existing['resource_naming']['reader']:
@@ -97,7 +107,7 @@ def build(out, stage_art=False):
     definition['module'] = {**definition['module'],'scripts':['TD2DamageSimulator.js'],'dependencies':['mediawiki.util']}
     pages['Gadget definition:TD2DamageSimulator'] = js(definition)
     pages['MediaWiki:Gadget-TD2DamageSimulator'] = '配装伤害模拟器'.encode()
-    for title in ('配装伤害模拟器',GUIDE):
+    for title in ('模板:TD2计算器','配装伤害模拟器',GUIDE):
         pages[title] = (ROOT/registry[title]['source']).read_bytes()
     for row in entries:
         if row['source'].startswith('assets/site/damage-simulator-guide/') or row['id'] == 'damage-simulator-background':
@@ -111,7 +121,7 @@ def build(out, stage_art=False):
         ext = '.json' if title.startswith('Gadget definition:') else '' if title.startswith('Gadget:') else '.wiki'
         path = 'pages/'+title.split(':')[-1]+ext
         payloads[path] = body
-        namespace = {'Gadget':2300, 'Gadget definition':2302, 'MediaWiki':8}.get(title.partition(':')[0],0)
+        namespace = {'Gadget':2300, 'Gadget definition':2302, 'MediaWiki':8, '模板':10}.get(title.partition(':')[0],0)
         old = baseline.get(title_key(title,namespace),{})
         rows.append(dict(title=title,path=path,sha256=digest(body),bytes=len(body),
                          baseline_revision=old.get('revision_id'),baseline_matches=old.get('content_hash') == digest(body)))
@@ -128,6 +138,7 @@ def build(out, stage_art=False):
         rows.append(dict(title=title,id=row['id'],source=row['source'],path=path,sha256=digest(body),
                          bytes=len(body),baseline_revision=old.get('revision_id'),baseline_matches=current))
     payloads['manifest.json'] = js(dict(mode='MANUAL',entry='Gadget:TD2DamageSimulator.js',runtime=runtime,
+        shell=shell,common_style=common_style,calculators=calculators,bundle_inputs=bundle_inputs,
         worker=worker,style=style,data=data,targets=rows))
     with TemporaryDirectory(dir=out.parent) as staging:
         staged = Path(staging) / 'candidate'

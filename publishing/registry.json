@@ -35226,6 +35226,17 @@
       "content_sha256": "bc141146de69d6229c4a4c91ba753d09f8398b79c708df8bdd86b8cba859c3cc"
     },
     {
+      "id": "template-td2-calculator",
+      "kind": "templates",
+      "source": "wiki/templates/TD2计算器.wiki",
+      "title": "模板:TD2计算器",
+      "namespace": 10,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "正文嵌入计算器的公共挂载容器。",
+      "asset_relationships": []
+    },
+    {
       "id": "site-damage-simulator",
       "kind": "pages",
       "source": "wiki/pages/site/配装伤害模拟器.wiki",

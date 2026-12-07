@@ -50,26 +50,26 @@ async function main() {
     page.on('worker', worker => workers.push(worker.url()));
     const idle = async () => {
       await page.waitForFunction(() => {
-        const el = document.querySelector('#runStatusText');
+        const el = document.querySelector('[data-sim=runStatusText]');
         return el?.textContent === '模拟已完成' ||
-          document.querySelector('#globalAlert:not([hidden])[data-level=error]');
+          document.querySelector('[data-sim=globalAlert]:not([hidden])[data-level=error]');
       }, null, {timeout: 30000});
-      assert.equal(await page.locator('#runStatusText').innerText(), '模拟已完成', await page.locator('#globalAlert').textContent());
+      assert.equal(await page.locator('[data-sim=runStatusText]').innerText(), '模拟已完成', await page.locator('[data-sim=globalAlert]').textContent());
     };
     const field = label => page.locator('.field').filter({has: page.getByText(label, {exact: true})}).locator('select');
-    const cards = page.locator('.equipment-grid .slot-card'), drawer = page.locator('#slotDrawerBody');
+    const cards = page.locator('.equipment-grid .slot-card'), drawer = page.locator('[data-sim=slotDrawerBody]');
     async function exportBuild() {
-      await page.locator('#btnExportBuild').click();
-      const doc = JSON.parse(await page.locator('#modalBody textarea').inputValue());
-      await page.locator('#btnCloseModal').click();
+      await page.locator('[data-sim=btnExportBuild]').click();
+      const doc = JSON.parse(await page.locator('[data-sim=modalBody] textarea').inputValue());
+      await page.locator('[data-sim=btnCloseModal]').click();
       return doc;
     }
     async function importBuild(doc) {
-      await page.locator('#btnImportBuild').click();
+      await page.locator('[data-sim=btnImportBuild]').click();
       await page.getByRole('textbox', {name:'配装 JSON'}).fill(JSON.stringify(doc));
       await page.getByRole('button', {name:'读取 JSON'}).click();
       await page.locator('.transfer-preview').getByRole('button', {name:'替换当前配装'}).click();
-      await page.locator('#btnRunSim').click(); await idle();
+      await page.locator('[data-sim=btnRunSim]').click(); await idle();
     }
     async function checkDrawerAlignment() {
       const positions = await drawer.locator('.editor-choice > select').evaluateAll(controls =>
@@ -186,7 +186,7 @@ async function main() {
     assert.deepEqual(await page.locator('.kpi-dps b').allTextContents(),baselineDps);
     assert.deepEqual(await page.locator('.kpi-burst b').allTextContents(),burst.map(r=>fmtCompact(theoreticalBurstDps(r))));
     const fighter = api.resolveFighter(bound,liveInput.builds[0]);
-    const panel = await page.locator('#statsPanel .stat-val').allTextContents();
+    const panel = await page.locator('[data-sim=statsPanel] .stat-val').allTextContents();
     assert.deepEqual(panel.slice(0,3),[fmt(fighter.panel.volley),fmt(fighter.panel.rpm),String(fighter.panel.magazine)]);
     const firstWeapon = catalog.weapons.find(w=>w.uid===liveInput.builds[0].weapons.primary.uid);
     assert.equal(await cards.first().locator('.wiki-card-title').innerText(),firstWeapon.name);
@@ -214,15 +214,15 @@ async function main() {
     const shown=await tip();
     assert.equal(shown.display,'block');
     assert.equal(shown.text,'适用游戏版本 · '+(official ? official.version+' · '+official.season : '官方更新编号待核实')+' · 使用指南');
-    assert.ok(await page.locator('#modalBackdrop').isHidden());
+    assert.ok(await page.locator('[data-sim=modalBackdrop]').isHidden());
     await page.screenshot({path:path.join(output,'version-note.png'),clip:{x:shown.x,y:shown.y,width:shown.width,height:shown.height}});
-    await page.locator('#btnPresets').hover();
+    await page.locator('[data-sim=btnPresets]').hover();
     assert.equal((await tip()).display,'none');
     await info.focus();
     assert.equal((await tip()).display,'block');
     await page.keyboard.press('Tab');
     assert.equal((await tip()).display,'none');
-    assert.equal(await page.locator('.pane-loadout #statsPanel h2').innerText(), '属性汇总');
+    assert.equal(await page.locator('.pane-loadout [data-sim=statsPanel] h2').innerText(), '属性汇总');
     assert.equal(await page.locator('.pane-loadout .team-buff-row').count(), 5);
     assert.equal(await page.locator('.kpi-card').count(), 2);
     assert.equal(await page.locator('.chart-box svg').count(), 2);
@@ -281,14 +281,14 @@ async function main() {
     const magazineTotal=()=>metrics.locator('tr').filter({has:page.getByText('弹匣理论总伤',{exact:true})}).locator('b').first().textContent();
     const baselineMagazine=await magazineTotal();
     const baselineBurst = await dps();
-    await dynamicTalent.getByText('禁用').click(); await page.locator('#btnRunSim').click(); await idle();
+    await dynamicTalent.getByText('禁用').click(); await page.locator('[data-sim=btnRunSim]').click(); await idle();
     assert.notEqual(await dps(), baselineBurst);
     assert.notEqual(await magazineTotal(),baselineMagazine);
-    await dynamicTalent.getByText('满层').click(); await page.locator('#btnRunSim').click(); await idle();
+    await dynamicTalent.getByText('满层').click(); await page.locator('[data-sim=btnRunSim]').click(); await idle();
     assert.equal(await dps(), baselineBurst);
     assert.equal(await magazineTotal(),baselineMagazine);
     await dynamicTalent.getByText('实战').click();
-    assert.equal(await page.locator('.talent-row').filter({hasText: '谢幕'}).locator('.talent-mode-seg').count(), 0);
+    assert.equal(await page.locator('.talent-row').filter({hasText: '谢幕'}).locator('.talent-mode-seg').count(), 1);
     const activeOff = page.locator('.talent-row').filter({has: dynamicTalent});
     await dynamicTalent.getByText('禁用').click();
     assert.equal(await activeOff.locator('.talent-row-name').evaluate(n => getComputedStyle(n).textDecorationLine), 'none');
@@ -296,8 +296,8 @@ async function main() {
     const armor = page.getByRole('spinbutton', {name: '装甲比例（0 到 100）'});
     const originalGrid = await gridRows.first().allTextContents();
     await armor.fill('35'); await armor.press('Tab');
-    assert.equal(await page.locator('#runStatusText').innerText(),'配置已更改');
-    await page.locator('#btnRunSim').click(); await idle();
+    assert.equal(await page.locator('[data-sim=runStatusText]').innerText(),'配置已更改');
+    await page.locator('[data-sim=btnRunSim]').click(); await idle();
     assert.notDeepEqual(await gridRows.first().allTextContents(), originalGrid);
     assert.equal(await page.locator('.single-shot-over-health').count(),0);
     assert.equal(await page.locator('.npc-inline-bar input[type=range]').inputValue(), '35');
@@ -342,7 +342,7 @@ async function main() {
     await archetypes.selectOption({label:'战争猎犬'});
     assert.match(await page.locator('.npc-meta-line').innerText(), / · 无原生爆头判定$/);
     assert.equal(await page.locator('.npc-meta-line .badge').count(),0);
-    await archetypes.selectOption('tank'); await page.locator('#btnRunSim').click(); await idle();
+    await archetypes.selectOption('tank'); await page.locator('[data-sim=btnRunSim]').click(); await idle();
     assert.match(await page.locator('.npc-meta-line').innerText(), /可破坏装甲板 .+ \[头盔 · 按生命值伤害估算\]/);
     const npcKills = await page.locator('.kpi-kills b').allTextContents();
     const killTable = metrics.locator('tr').filter({has: page.getByText('击杀',{exact:true})});
@@ -350,7 +350,7 @@ async function main() {
     assert.ok(npcKills.every(n=>/^\d+$/.test(n)));
     await archetypes.selectOption('assault'); await difficulty.selectOption('1'); await field('人数').selectOption('1');
     await page.getByRole('group',{name:'老练度'}).getByRole('button',{name:'一般',exact:true}).click();
-    await page.locator('#btnRunSim').click(); await idle();
+    await page.locator('[data-sim=btnRunSim]').click(); await idle();
     const orange = page.locator('.single-shot-over-health');
     assert.ok(await orange.count()>0,'A theoretical volley above the unarmored NPC health bar should turn orange');
     assert.ok(await orange.first().evaluate(el=>{
@@ -371,6 +371,12 @@ async function main() {
     const calculation = page.getByRole('combobox',{name:'计算武器'});
     await weapon.click();
     const weaponList=drawer.locator('.picker-list');
+    const search=drawer.getByRole('searchbox');
+    for (const q of ['圣艾尔莫引擎','sheng ai er mo yin qing','SAEMYQ','圣ai尔mo引擎',"St. Elmo's Engine"]) {
+      await search.fill(q); assert.equal(await weaponList.locator('.picker-item-name').first().innerText(),'圣艾尔莫引擎');
+    }
+    await search.fill('fA mas 2010'); assert.equal(await weaponList.locator('.picker-item-name').first().innerText(),'FAMAS 2010');
+    await search.fill('');
     const weaponColumns=()=>weaponList.locator('.navbox-grid').first().evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length);
     const originalViewport=page.viewportSize();
     await page.setViewportSize({width:1439,height:1253});
@@ -380,7 +386,7 @@ async function main() {
     await page.setViewportSize({width:390,height:844});
     assert.equal(await weaponColumns(),2);
     await page.setViewportSize(originalViewport);
-    await page.locator('#btnCloseDrawer').click();
+    await page.locator('[data-sim=btnCloseDrawer]').click();
     const selectWeapon = async (card, name) => {
       if (await card.count()) await card.click();
       else await page.getByRole('button',{name:card === auxiliary ? '启用2号位' : '启用3号位'}).click();
@@ -393,10 +399,10 @@ async function main() {
         return frame.clientWidth > 0 && frame.clientHeight > 0 && image.clientWidth > 0;
       }), name+' 缩略图应有可见尺寸');
       await match.click();
-      await page.locator('#btnCloseDrawer').click();
+      await page.locator('[data-sim=btnCloseDrawer]').click();
     };
     const results = async () => {
-      await page.locator('#btnRunSim').click(); await idle();
+      await page.locator('[data-sim=btnRunSim]').click(); await idle();
       return page.locator('.kpi-card').nth(1).locator('.kpi-dps b').innerText();
     };
     const original = await results();
@@ -407,20 +413,30 @@ async function main() {
     assert.match(await page.locator('.linked-talents').innerText(), /比装弹快/);
     assert.equal(await page.locator('.linked-talents').getByText('鞭挞',{exact:true}).count(),0);
     await results();
-    await page.locator('.linked-talents input').uncheck();
-    assert.equal(await results(), original);
+    const linked = page.locator('.linked-talents .talent-mode-seg');
+    const cardStyle = card => card.evaluate(row => ['.talent-row-top','.talent-row-icon','.talent-row-name','.talent-row-note','.talent-mode-seg button'].map(selector => {
+      const style = getComputedStyle(row.querySelector(selector));
+      return [style.fontSize,style.fontWeight,style.lineHeight,style.padding,style.alignItems];
+    }));
+    assert.deepEqual(await cardStyle(page.locator('.linked-talents .talent-row').first()),
+      await cardStyle(page.locator('.talent-control-list .talent-row').filter({has:page.locator('.talent-mode-seg')}).first()));
+    await linked.getByRole('button', {name:'禁用',exact:true}).click(); await idle();
+    assert.equal(await page.locator('.kpi-card').nth(1).locator('.kpi-dps b').innerText(), original);
+    await linked.getByRole('button', {name:'启用',exact:true}).click(); await idle();
+    assert.equal(await linked.getByRole('button', {name:'启用'}).getAttribute('aria-pressed'),'true');
+    await linked.getByRole('button', {name:'禁用'}).click(); await idle();
     await weapon.click(); await drawer.getByRole('searchbox').fill('圣艾尔莫引擎');
     assert.equal(await drawer.locator('.picker-item').count(), 0);
-    await page.locator('#btnCloseDrawer').click();
-    await sidearmCard.click(); await page.locator('#slotDrawerActions').getByRole('button', {name: '卸下随身武器'}).click();
-    await page.locator('#btnCloseDrawer').click(); assert.equal(await results(), original);
+    await page.locator('[data-sim=btnCloseDrawer]').click();
+    await sidearmCard.click(); await page.locator('[data-sim=slotDrawerActions]').getByRole('button', {name: '卸下随身武器'}).click();
+    await page.locator('[data-sim=btnCloseDrawer]').click(); assert.equal(await results(), original);
     const primaryOnly = await exportBuild();
     await weapon.click();
     assert.equal(await drawer.locator('.picker-toolbar option[value="Pistol"]').count(),0);
-    await page.locator('#btnCloseDrawer').click();
+    await page.locator('[data-sim=btnCloseDrawer]').click();
     await page.getByRole('button',{name:'启用3号位'}).click();
     assert.deepEqual(await drawer.locator('.picker-toolbar select').first().locator('option').evaluateAll(opts=>opts.map(o=>o.value)),['ALL','Pistol']);
-    await page.locator('#btnCloseDrawer').click();
+    await page.locator('[data-sim=btnCloseDrawer]').click();
     await selectWeapon(sidearmCard, 'X-45');
     await selectWeapon(auxiliary, '测试对象');
     const namedTalent = auxiliary.locator('.card-footer-stack .is-perfect-name');
@@ -454,13 +470,13 @@ async function main() {
     assert.equal(await numericTargets.count(),1);
     assert.match(await numericTargets.innerText(),/槽 3/);
     await drawer.locator('.is-skip-btn').click();
-    await page.locator('#btnCloseDrawer').click();
+    await page.locator('[data-sim=btnCloseDrawer]').click();
     assert.ok(await weapon.locator('.card-schematic-mark').count() > 0);
     const chest = page.locator('.is-gear-card').filter({has: page.locator('img[alt="胸甲"]')});
     const ordinaryArt=await artGeometry(chest);
     await chest.click(); await checkDrawerAlignment(); await protoButton.click(); await checkDrawerAlignment();
     await chooseLayout('Optimizer');
-    await page.locator('#btnCloseDrawer').click();
+    await page.locator('[data-sim=btnCloseDrawer]').click();
     assert.deepEqual(await artGeometry(chest),ordinaryArt,'Brand and item artwork must stay fixed when an augment appears');
     const chestRows = chest.locator('.card-item-details .card-attr-row');
     assert.equal(await chestRows.count(), 6);
@@ -478,12 +494,12 @@ async function main() {
     await skips.nth(1).click(); await skips.first().click();
     assert.equal(await drawer.locator('.proto-step-card.is-skipped').count(), 2);
     await chooseLayout('Talent: Glass Cannon');
-    await page.locator('#btnCloseDrawer').click();
+    await page.locator('[data-sim=btnCloseDrawer]').click();
     const applied = await results();
     await chest.click(); await drawer.locator('.is-skip-btn').click();
     await page.screenshot({path: path.join(output, 'prototype-drawer.png')});
-    await page.locator('#btnCloseDrawer').click();
-    await page.locator('#btnRunSim').click(); await idle();
+    await page.locator('[data-sim=btnCloseDrawer]').click();
+    await page.locator('[data-sim=btnRunSim]').click(); await idle();
     geometry.prototype = await checkGrid(1440);
     const skipped = await page.locator('.kpi-card').nth(1).locator('.kpi-dps b').innerText();
     assert.notEqual(applied, skipped, 'Applying or skipping the Glass Cannon replacement must change actual DPS');
@@ -505,7 +521,7 @@ async function main() {
     assert.deepEqual(await page.locator('.kpi-card').allTextContents(), kpis);
     assert.equal(await chest.innerText(), initialCard);
     await chest.click(); assert.equal(await drawer.locator('.proto-step-card.is-skipped').count(), 1);
-    await page.locator('#btnCloseDrawer').click();
+    await page.locator('[data-sim=btnCloseDrawer]').click();
     const activeTalentImages = page.locator('.talent-row img.talent-row-icon');
     assert.ok(await activeTalentImages.count() > 0);
     assert.equal(await activeTalentImages.evaluateAll(imgs => imgs.some(i => i.src.endsWith('TD2-UI-TalentSlot-Icon.png'))), false);
@@ -572,18 +588,22 @@ async function main() {
     const mask = page.locator('.is-gear-card').filter({has: page.locator('img[alt="面具"]')});
     assert.equal(await mask.locator('.wiki-card-title').innerText(), '临时制作');
     await mask.click(); assert.equal(await drawer.locator('.proto-step-card.is-skipped').count(), 1);
-    await page.locator('#btnCloseDrawer').click();
+    await page.locator('[data-sim=btnCloseDrawer]').click();
     await chest.click();
     await drawer.getByRole('group', {name: '品质切换'}).getByRole('button', {name: '顶级', exact: true}).click();
     assert.deepEqual(await drawer.locator('.picker-toolbar select option').allTextContents(),
       ['全部分类','品牌套装','装备组','具名装备','奇特装备']);
     await drawer.getByRole('combobox',{name:'防具分类'}).selectOption('brands');
+    for (const q of ['Fenris Group AB','fen li si','芬li斯','fls']) {
+      await drawer.getByRole('searchbox').fill(q);
+      assert.equal(await drawer.locator('.picker-item-name').first().innerText(),'芬里斯集团公司');
+    }
     await drawer.getByRole('searchbox').fill('芬里斯');
     assert.deepEqual(await drawer.locator('.picker-item-name').allTextContents(), ['芬里斯集团公司']);
     await drawer.locator('.picker-item').click();
     assert.equal(await drawer.locator('.talent-slot select option').count(),25);
     await drawer.getByRole('searchbox').fill('近距离');
-    assert.equal(await drawer.locator('.picker-item').count(),0);
+    assert.deepEqual(await drawer.locator('.picker-item-name').allTextContents(), ['霸主军备公司']);
     await drawer.getByRole('searchbox').fill('女皇国际');
     await drawer.locator('.picker-item').filter({has: page.getByText('女皇国际', {exact:true})}).first().click();
     const coreEditor = drawer.locator('.roll-editor-row').filter({has: page.locator('option[value="core_skill_tier"]')}).first();
@@ -616,30 +636,30 @@ async function main() {
     assert.equal(await pluginValue.inputValue(),'7');
     assert.equal(await activeTalentSelect.locator('option:checked').textContent(),'抹灭性破坏');
     assert.equal(await drawer.getByText('恢复默认满值词条',{exact:true}).count(),0);
-    await page.locator('#btnCloseDrawer').click();
+    await page.locator('[data-sim=btnCloseDrawer]').click();
     assert.equal(await chest.locator('.card-attr-row').filter({hasText:'技能分阶'}).locator('.card-attr-val').innerText(),'1.0');
     assert.ok((await chest.locator('.card-attr-val').allTextContents()).includes('7%'));
-    await page.locator('#btnRunSim').click(); await idle();
+    await page.locator('[data-sim=btnRunSim]').click(); await idle();
     await chest.click();
     await drawer.getByRole('searchbox').fill('平等之人');
     await drawer.locator('.picker-item').filter({has:page.getByText('平等之人',{exact:true})}).click();
     const fixedName = drawer.locator('.talent-slot .is-perfect-name');
     assert.match(await fixedName.innerText(),/完美抹除/);
     await checkDrawerAlignment();
-    await page.locator('#btnCloseDrawer').click();
+    await page.locator('[data-sim=btnCloseDrawer]').click();
     assert.equal(await chest.locator('.card-footer-stack .is-perfect-name').innerText(),'完美抹除');
     const knees = page.locator('.is-gear-card').filter({has:page.locator('img[alt="护膝"]')});
     await knees.click();
     await drawer.getByRole('combobox',{name:'防具分类'}).selectOption('brands');
     await drawer.getByRole('searchbox').fill('电力');
     await drawer.locator('.picker-item').click();
-    assert.equal(await page.locator('#slotDrawerTitle').innerText(),'电力');
+    assert.equal(await page.locator('[data-sim=slotDrawerTitle]').innerText(),'电力');
     await drawer.getByRole('combobox',{name:'防具分类'}).selectOption('named');
     await drawer.getByRole('searchbox').fill('雪花机');
     assert.deepEqual(await drawer.locator('.picker-item-name').allTextContents(), ['雪花机']);
-    await page.locator('#btnCloseDrawer').click();
+    await page.locator('[data-sim=btnCloseDrawer]').click();
     await chest.click(); await protoButton.click(); await checkDrawerAlignment();
-    await page.locator('#btnCloseDrawer').click();
+    await page.locator('[data-sim=btnCloseDrawer]').click();
     assert.equal(await chest.locator('.card-footer-stack .is-perfect-name').innerText(),'完美抹除');
     for (const gear of await page.locator('.is-gear-card').all()) {
       await gear.click();
@@ -647,19 +667,20 @@ async function main() {
       await drawer.getByRole('searchbox').fill('临时制作');
       const item=drawer.locator('.picker-item');
       assert.equal(await item.count(),1);
+      await item.scrollIntoViewIfNeeded();
       assert.match(await item.locator('.picker-navigation-icon').getAttribute('src'),/TD2-Gear-Improvised-Icon/);
       await item.click();
-      await page.locator('#btnCloseDrawer').click();
+      await page.locator('[data-sim=btnCloseDrawer]').click();
       assert.equal(await gear.locator('.inventory-emblem,.picker-navigation-icon').count(),0);
       await gear.locator('.inventory-item-image').evaluate(img=>img.decode());
     }
     await checkGrid(917);
-    await page.locator('#btnRunSim').click(); await idle();
+    await page.locator('[data-sim=btnRunSim]').click(); await idle();
     await page.setViewportSize({width:1440,height:960});
-    await page.locator('#btnPresets').click();
+    await page.locator('[data-sim=btnPresets]').click();
     const presetNames = await page.locator('.preset-card-title').allTextContents();
     for (const [i, name] of presetNames.entries()) {
-      if (i) await page.locator('#btnPresets').click();
+      if (i) await page.locator('[data-sim=btnPresets]').click();
       await page.locator('.preset-card').filter({has: page.locator('.preset-card-title', {hasText:name})})
         .getByRole('button', {name:'替换当前配装', exact:true}).click(); await idle();
       for (const tab of await page.locator('.build-tab-main').all()) {
@@ -670,7 +691,7 @@ async function main() {
       }
     }
     await assertNoStorage(page);
-    await page.locator('#btnResetDefault').click(); await idle();
+    await page.locator('[data-sim=btnResetDefault]').click(); await idle();
     await page.goto(new URL('?view=wiki',url).href); await idle();
     geometry.wikiPreview = [];
     for (const width of [390,768,1024,1280,1440,1920,2560]) {
@@ -704,7 +725,7 @@ async function main() {
     assert.equal(Math.round((await page.locator('#td2-damage-simulator').boundingBox()).width),1130);
     await page.screenshot({path:path.join(output,'wiki-article-1130.png')});
     assert.match(await page.evaluate(()=>getComputedStyle(document.body,'::before').backgroundImage),/\/sim\/wiki-background\.png/);
-    assert.equal(await page.locator('.td2-simulator').evaluate(el=>getComputedStyle(el).backgroundImage),'none');
+    assert.equal(await page.locator('.td2-calculator > .td2-simulator').evaluate(el=>getComputedStyle(el).backgroundImage),'none');
     const longName = page.locator('.card-attr-name.td2-name-window').filter({hasText:'对离开掩体目标的伤害'}).first();
     const moving = () => longName.evaluate(el=>el.firstElementChild.getAnimations().length);
     await page.waitForFunction(()=>[...document.querySelectorAll('.card-attr-name .td2-name-motion')]
@@ -723,7 +744,7 @@ async function main() {
     assert.match(await watchRow.innerText(),/5\.0%/);
     assert.equal(await watchRow.getByRole('slider').evaluate(el=>el.style.getPropertyValue('--range-fill')),'50%');
     await drawer.getByRole('button',{name:'一键满级',exact:true}).click();
-    await page.locator('#btnCloseDrawer').click();
+    await page.locator('[data-sim=btnCloseDrawer]').click();
     assert.equal(await page.locator('.mini-card-val').getByText('SHD 1000+',{exact:true}).count(),1);
     await page.locator('.is-gear-card').filter({has:page.locator('img[alt="手套"]')}).click();
     assert.equal(await drawer.locator('.q-gear_set .segmented button.active').textContent(),'装备组');
@@ -741,25 +762,27 @@ async function main() {
     assert.equal(await drawer.getByText('效率后最终面板值',{exact:true}).count(),0);
     assert.equal(await drawer.getByPlaceholder('使用配装值').count(),0);
     assert.equal(await drawer.locator('.augment-level-details table').count(), 0);
-    await page.locator('#btnCloseDrawer').click();
+    await page.locator('[data-sim=btnCloseDrawer]').click();
     const hybrid = page.locator('.talent-row.is-q-proto').filter({has:page.getByRole('group',{name:'混合体开关'})});
-    const enabledAmount = await hybrid.locator('b.num').innerText();
+    assert.equal(await hybrid.locator('b.num, .talent-row-heading .muted').count(),0);
+    const primaryValue = hybrid.locator('.talent-row-note .proto-hl-orange').first();
+    const enabledAmount = await primaryValue.innerText();
     assert.ok(parseFloat(enabledAmount)>0);
     await hybrid.getByRole('button',{name:'禁用'}).click();
-    assert.equal(parseFloat(await hybrid.locator('b.num').innerText()),0);
+    assert.equal(parseFloat(await primaryValue.innerText()),0);
     await hybrid.getByRole('button',{name:'启用'}).click();
-    assert.equal(await hybrid.locator('b.num').innerText(),enabledAmount);
+    assert.equal(await primaryValue.innerText(),enabledAmount);
     await page.locator('.is-gear-card').filter({has:page.locator('img[alt="手套"]')}).click();
-    await page.locator('#slotDrawerActions').getByRole('button',{name:'卸下此部位'}).click();
-    assert.equal(await page.locator('#slotDrawerActions button').count(),0);
-    await page.locator('#btnCloseDrawer').click();
+    await page.locator('[data-sim=slotDrawerActions]').getByRole('button',{name:'卸下此部位'}).click();
+    assert.equal(await page.locator('[data-sim=slotDrawerActions] button').count(),0);
+    await page.locator('[data-sim=btnCloseDrawer]').click();
     const vacant = page.getByRole('button',{name:'选择手套',exact:true});
     assert.equal(await vacant.innerText(),'');
     assert.equal(await vacant.locator('.vacant-slot-lines path').count(),1);
     assert.equal(await vacant.evaluate(el=>getComputedStyle(el).backgroundColor),'rgba(0, 0, 0, 0)');
-    await page.locator('#btnResetDefault').click(); await idle();
+    await page.locator('[data-sim=btnResetDefault]').click(); await idle();
     await page.setViewportSize({width:1010,height:967});
-    const teamPanel=page.locator('#teamPanel details');
+    const teamPanel=page.locator('[data-sim=teamPanel] details');
     await teamPanel.locator('summary').click();
     const teamModes=teamPanel.getByRole('group',{name:/地面控制/});
     await teamModes.getByRole('button').nth(1).click();
@@ -774,13 +797,13 @@ async function main() {
     const ratio=page.getByRole('slider',{name:'装甲占比'});
     await ratio.focus(); await ratio.press('End');
     assert.equal(await ratio.evaluate(el=>el.style.getPropertyValue('--range-fill')),'100%');
-    const corrections=page.locator('#statsPanel details').filter({has:page.getByText(/^额外属性补正/)});
+    const corrections=page.locator('[data-sim=statsPanel] details').filter({has:page.getByText(/^额外属性补正/)});
     await corrections.locator('summary').click();
     assert.doesNotMatch(await corrections.innerText(), /null/);
     assert.equal(await corrections.getByRole('spinbutton',{name:'装弹速度 (%)'}).count(),0);
     const efficiencyInput=corrections.getByRole('spinbutton',{name:'强化效率 (%)'});
     await efficiencyInput.fill('20'); await efficiencyInput.dispatchEvent('change');
-    const breakdown=page.locator('#statsPanel > section > details').filter({has:page.locator(':scope > summary', {hasText:'属性分类明细'})});
+    const breakdown=page.locator('[data-sim=statsPanel] > section > details').filter({has:page.locator(':scope > summary', {hasText:'属性分类明细'})});
     assert.equal(await breakdown.locator(':scope > summary').innerText(),'属性分类明细');
     await breakdown.locator(':scope > summary').click();
     for (const title of ['装弹速度','准确度','稳定度','切换速度','强化效率']) {
@@ -814,10 +837,10 @@ async function main() {
     await page.setViewportSize({width:1010,height:967});
     await drawer.locator('.picker-search').fill('节日快递');
     await picker.getByRole('button',{name:'节日快递',exact:true}).click();
-    await page.locator('#btnCloseDrawer').click();
+    await page.locator('[data-sim=btnCloseDrawer]').click();
     assert.ok(await page.locator('.slot-card').filter({hasText:'节日快递'}).getByText('焰火秀',{exact:true}).count());
-    assert.equal(await page.locator('.talent-row').filter({hasText:'焰火秀'}).count(),0);
-    await page.locator('#btnRunSim').click(); await idle();
+    assert.equal(await page.locator('.talent-row').filter({hasText:'焰火秀'}).locator('.td2-calculator-tag').innerText(),'不计入伤害计算');
+    await page.locator('[data-sim=btnRunSim]').click(); await idle();
     assert.equal(await page.locator('.kpi-card').count(),2);
     // Two-mod-slot gear (Chill Out): emptying slot 1 and picking slot 2 must compact mods cleanly without crashing.
     const maskSlot = page.locator('.is-gear-card').filter({has: page.locator('img[alt="面具"]')});
@@ -829,11 +852,11 @@ async function main() {
     await mod1.selectOption('');
     const chdOpt = await mod2.locator('option').filter({hasText:'暴击伤害'}).getAttribute('value');
     await mod2.selectOption(chdOpt);
-    await page.locator('#btnCloseDrawer').click();
+    await page.locator('[data-sim=btnCloseDrawer]').click();
     assert.equal(await page.locator('.is-gear-card').count(), 6);
-    await page.locator('#btnRunSim').click(); await idle();
-    await page.locator('#btnResetDefault').click(); await idle();
-    await page.locator('#btnCloneBuild').click();
+    await page.locator('[data-sim=btnRunSim]').click(); await idle();
+    await page.locator('[data-sim=btnResetDefault]').click(); await idle();
+    await page.locator('[data-sim=btnCloneBuild]').click();
     const tab = page.locator('.build-tab'), editingName = page.locator('.build-identity-bar input');
     const middle = await tab.nth(1).locator('.build-tab-name').textContent();
     const last = await tab.last().locator('.build-tab-name').textContent();
@@ -843,7 +866,7 @@ async function main() {
     assert.equal(await editingName.inputValue(),middle);
     await tab.first().locator('.build-tab-del').click();
     assert.equal(await editingName.inputValue(),last);
-    await page.locator('#btnResetDefault').click(); await idle();
+    await page.locator('[data-sim=btnResetDefault]').click(); await idle();
     // Mount the same component inside the equipment Reader's real selector hierarchy.
     const skin = await fs.readFile(path.join(__dirname,'../equipment/preview-skin.css'),'utf8');
     const common = await fs.readFile(path.join(__dirname,'../../wiki/pages/site/Common.css'),'utf8');
@@ -872,34 +895,38 @@ async function main() {
           fits:panel.left>=root.left && side.right<=root.right+1 && el.scrollWidth<=el.clientWidth+1};
       });
       assert.deepEqual(layout,{width:content,stacked:content<1100,fits:true});
-      assert.equal(await page.locator('#loadoutPanel h2').first().evaluate(e=>getComputedStyle(e).paddingTop),'0px');
+      assert.equal(await page.locator('[data-sim=loadoutPanel] h2').first().evaluate(e=>getComputedStyle(e).paddingTop),'0px');
       geometry.wikiArticle.push({viewport,...layout,weaponSize:gun.slice(2),armorSize:maskRect.slice(2)});
       if(content===1160) await page.screenshot({path:path.join(output,'wiki-article-1160.png')});
     }
     await article.evaluate(el=>{el.style.width='912px'}); await checkGrid(1440);
     await page.locator('[data-slot="primary"]').click(); await checkDrawerAlignment();
-    const close=page.locator('#btnCloseDrawer');
+    const close=page.locator('[data-sim=btnCloseDrawer]');
     await close.click(); await field('靶子类型').selectOption('npc');
     await page.getByRole('button',{name:'老练',exact:true}).click();
-    await page.locator('#btnRunSim').click(); await idle();
+    await page.locator('[data-sim=btnRunSim]').click(); await idle();
     // Start from the Wiki article marker at a different URL, with the real bundle in its own directory.
-    const entry = await fs.readFile(path.join(__dirname,'../../wiki/pages/site/配装伤害模拟器.wiki'),'utf8');
-    assert.ok(entry.startsWith('__NOTOC__'));
+    const entry = await page.locator('#td2-damage-simulator').evaluate(root => {
+      const marker = root.querySelector('[data-calculator]').cloneNode(false);
+      const wrapper = root.cloneNode(false);
+      wrapper.append(marker);
+      return wrapper.outerHTML;
+    });
     await page.route('**/wiki/embedded-check', route=>route.fulfill({contentType:'text/html',body:
       '<!doctype html><meta charset=utf-8><meta name="viewport" content="width=device-width, initial-scale=1">'+
-      '<link rel="icon" href="data:,"><link rel="stylesheet" href="/sim/reader.css"><link rel="stylesheet" href="/sim/sim.css"><script defer src="/sim/reader.js"></script>'+
+      '<link rel="icon" href="data:,"><link rel="stylesheet" href="/sim/reader.css"><link rel="stylesheet" href="/sim/sim.css"><link rel="stylesheet" href="/ui/calculators/shell.css"><link rel="stylesheet" href="/ui/calculators/loader.css"><script defer src="/sim/reader.js"></script>'+
       '<body style="margin:0"><nav id="skin-root" style="position:fixed;inset:0 0 auto;height:50px;z-index:99;background:#222">Wiki</nav>'+
-      '<article style="width:min(100%,1100px);margin:78px auto 150px">'+entry.replace('__NOTOC__','')+'</article><script type="module" src="/sim/app.mjs"></script>'}));
+      '<article style="width:min(100%,1100px);margin:78px auto 150px">'+entry+'</article><script type="module" src="/sim/app.mjs"></script>'}));
     await assertNoStorage(page);
-    await page.locator('#btnResetDefault').click(); await idle();
+    await page.locator('[data-sim=btnResetDefault]').click(); await idle();
     await page.goto(new URL('/wiki/embedded-check',url).href); await idle();
     for (const width of [1440,390]) {
       await checkGrid(width);
       await page.locator('[data-slot="primary"]').click();
-      const drawerBounds = await page.locator('#slotDrawerBackdrop').boundingBox();
+      const drawerBounds = await page.locator('[data-sim=slotDrawerBackdrop]').boundingBox();
       const rootBounds = await page.locator('#td2-damage-simulator').boundingBox();
       assert.ok(drawerBounds.y >= 50 && Math.abs(drawerBounds.x-rootBounds.x) <= 1 && Math.abs(drawerBounds.width-rootBounds.width) <= 1);
-      await page.locator('#btnCloseDrawer').click();
+      await page.locator('[data-sim=btnCloseDrawer]').click();
       await info.click();
       const tipBounds=await tip();
       assert.equal(tipBounds.display,'block');
@@ -909,19 +936,19 @@ async function main() {
       const controlsFit = await page.locator('.npc-fields').evaluate(panel =>
         [...panel.querySelectorAll('button,select')].every(el=>el.getBoundingClientRect().right <= panel.getBoundingClientRect().right+1));
       assert.ok(controlsFit,'NPC controls fit at '+width);
-      await page.locator('#btnRunSim').click(); await idle();
+      await page.locator('[data-sim=btnRunSim]').click(); await idle();
     }
     for (const [selector,name] of [['[data-slot="primary"]','Vector SBR .45 ACP'],['.is-gear-card:has(img[alt="背包"])','李希特与凯萨有限公司']]) {
       await page.locator(selector).click();
       await drawer.locator('.picker-search').fill(name);
       await drawer.locator('.picker-item').filter({has:page.getByText(name,{exact:true})}).first().click();
-      await page.locator('#btnCloseDrawer').click();
+      await page.locator('[data-sim=btnCloseDrawer]').click();
       assert.equal(await page.locator(selector+' .wiki-card-title').innerText(),name);
     }
     for (const width of [390,1100,1440]) await checkGrid(width);
     await page.route('**/data/game-updates.json',route=>route.fulfill({json:{}}));
     await assertNoStorage(page);
-    await page.locator('#btnResetDefault').click(); await idle();
+    await page.locator('[data-sim=btnResetDefault]').click(); await idle();
     await page.reload(); await idle();
     await info.hover();
     assert.equal((await tip()).text,'适用游戏版本 · 官方更新编号待核实 · 使用指南');

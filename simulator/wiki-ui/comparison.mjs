@@ -20,6 +20,7 @@ export function createLeaveGuard(target) {
   }
   return {
     markEdited,
+    dispose() { target.removeEventListener('beforeunload', beforeUnload); },
     observe(state) {
       if (!isDirty && initialRevision !== undefined && revision(state) !== initialRevision) markEdited();
     },

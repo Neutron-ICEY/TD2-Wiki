@@ -1,0 +1,1 @@
+<includeonly><div class="td2-calculator td2-control-palette" data-calculator="{{{1}}}"><div class="td2-calculator-status" role="status">正在加载</div></div></includeonly><noinclude>在正文中使用此模板，首个参数为已登记的计算器标识。</noinclude>

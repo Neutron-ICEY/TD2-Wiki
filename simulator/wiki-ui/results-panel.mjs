@@ -1,73 +1,57 @@
 import {
   SERIES_COLORS, SOURCE_LABELS,
-  el, fmt, fmtCompact, fmtPct, tsec,
+  badge, el, fmt, fmtCompact, fmtPct, tsec,
 } from './ui-helpers.mjs';
 import {renderChartPair} from './charts.mjs';
 
-/**
- * Derive exact zero-jitter Instantaneous DPS curve from actual firing and reload events:
- * - While firing: damage_on_shot / shot_spacing_s
- * - While reloading: 0
- */
-export function buildInstantDpsCurve(run, metric, endUs) {
-  const events = run.events ?? [];
-  if (!events.length) return [];
-  const dmgByTime = new Map();
-  for (const e of events) {
+/** Shot-cycle output. The Worker schedules the following bullet with its new RPM.
+ * A cross-phase interval therefore cannot normalize the damage of the preceding bullet.
+ * Keep the original accepted shot-damage basis (including overkill). */
+export function buildInstantDpsCurve(run, metric, endUs, weaponModes = new Map()) {
+  const shots = [], damage = new Map(), pauses = [];
+  let segment = 0;
+  for (const e of run.events ?? []) {
     if (e.type === 'damage.resolved') {
-      const nonOverkill = e.requested != null
-        ? Math.max(0, e.requested - (e.rejected ?? 0))
-        : (e[metric] ?? e.effective ?? 0);
-      dmgByTime.set(e.timeUs, (dmgByTime.get(e.timeUs) ?? 0) + nonOverkill);
+      const amount = e.requested == null ? (e[metric] ?? 0) : Math.max(0, e.requested - (e.rejected ?? 0));
+      damage.set(e.timeUs, (damage.get(e.timeUs) ?? 0) + amount);
+    } else if (e.type === 'weapon.fire') {
+      shots.push({e, segment});
+    } else if (e.type === 'reload.start' || e.type === 'actor.action' && ['swap','stop'].includes(e.action)
+        || e.type === 'target.switch' && e.readyUs > e.timeUs) {
+      pauses[segment++] = e.timeUs;
     }
   }
-  const fires = [];
-  const reloadWindows = [];
-  let curReloadStart = null;
-  for (const e of events) {
-    if (e.type === 'weapon.fire') {
-      fires.push(e.timeUs);
-    } else if (e.type === 'reload.start') {
-      curReloadStart = e.timeUs;
-    } else if (e.type === 'weapon.ready' && curReloadStart != null) {
-      reloadWindows.push([curReloadStart, e.timeUs]);
-      curReloadStart = null;
+  const points = [];
+  const put = (t, value) => {
+    if (points.at(-1)?.[0] === t) points.pop();
+    if ((points.at(-1)?.[1] ?? 0) !== value) points.push([t, value]);
+  };
+  function nominal(e) {
+    const mode = weaponModes.get(e.weaponDefinitionUid) ?? run.weapon?.panel?.mode;
+    const spacing = 60e6 / e.rpm;
+    return mode === 'SemiAutoFireEvent' ? Math.max(spacing, (run.scenario.clickIntervalUs ?? 0)) : spacing;
+  }
+  for (let i = 0; i < shots.length; i++) {
+    const {e, segment} = shots[i], following = shots[i+1];
+    const next = following?.segment === segment ? following.e : null;
+    const mode = weaponModes.get(e.weaponDefinitionUid) ?? run.weapon?.panel?.mode;
+    const regular = ['FullAutoFireEvent','SemiAutoFireEvent'].includes(mode);
+    // Burst, binary and charged triggers have additional clocks. Use a measured
+    // interval inside the same firing sequence, never time spent swapping or reloading.
+    const previous = shots[i-1];
+    let spacing = nominal(e);
+    if (!regular) {
+      if (next) spacing = next.timeUs - e.timeUs;
+      else if (previous?.segment === segment) spacing = e.timeUs - previous.e.timeUs;
     }
+    put(e.timeUs, (damage.get(e.timeUs) ?? 0) * 1e6 / Math.max(1, spacing));
+    const boundary = pauses[segment] ?? endUs;
+    const due = e.timeUs + Math.round(spacing);
+    const continuous = next && (!regular || next.timeUs - e.timeUs <= Math.round(nominal(next)));
+    const idle = Math.min(due, boundary);
+    if (!continuous && idle < (next?.timeUs ?? endUs)) put(idle, 0);
   }
-  if (curReloadStart != null) reloadWindows.push([curReloadStart, endUs]);
-
-  const fallbackSpacing = run.clock?.spacingUs ?? 66_667;
-  const pts = [];
-  let rIdx = 0;
-
-  for (let i = 0; i < fires.length; i++) {
-    const t = fires[i];
-    while (rIdx < reloadWindows.length && reloadWindows[rIdx][0] < t) {
-      const [rs, re] = reloadWindows[rIdx++];
-      pts.push([rs, 0], [re, 0]);
-    }
-    const nextFire = i + 1 < fires.length ? fires[i + 1] : null;
-    const nextReload = rIdx < reloadWindows.length ? reloadWindows[rIdx][0] : null;
-    let dtUs = fallbackSpacing;
-    if (nextFire != null && (nextReload == null || nextFire < nextReload)) {
-      dtUs = Math.max(1, nextFire - t);
-    } else if (i > 0) {
-      const prevDt = t - fires[i - 1];
-      if (prevDt > 0 && prevDt < fallbackSpacing * 2.5) dtUs = prevDt;
-    }
-    const dmg = dmgByTime.get(t) ?? 0;
-    const dps = dmg / (dtUs / 1e6);
-    if (!pts.length && t > 0) pts.push([0, 0], [t, 0]);
-    pts.push([t, dps]);
-  }
-  while (rIdx < reloadWindows.length) {
-    const [rs, re] = reloadWindows[rIdx++];
-    pts.push([rs, 0], [Math.min(endUs, re), 0]);
-  }
-  if (pts.length && pts.at(-1)[0] < endUs) {
-    pts.push([endUs, pts.at(-1)[1]]);
-  }
-  return pts;
+  return points;
 }
 
 /** Compute average TTK (in microseconds) across all recorded target deaths, or null if invincible / no kills. */
@@ -111,7 +95,7 @@ function metricValue(metric, run, reference) {
   return line;
 }
 
-export function renderResultsPanel(container, result, baselineIndex, onExpand, colors = []) {
+export function renderResultsPanel(container, result, baselineIndex, onExpand, colors = [], weaponModes) {
   container.replaceChildren();
 
   if (!result) {
@@ -147,7 +131,7 @@ export function renderResultsPanel(container, result, baselineIndex, onExpand, c
     {title: '累计伤害', endUs, baselineIndex,
       series: runs.map((r, i) => ({name: r.buildSpec.id, color: colorOf(i), points: r.curves[metric]}))},
     {title: '瞬时DPS', endUs, baselineIndex,
-      series: runs.map((r, i) => ({name: r.buildSpec.id, color: colorOf(i), points: buildInstantDpsCurve(r, metric, endUs)}))},
+      series: runs.map((r, i) => ({name: r.buildSpec.id, color: colorOf(i), points: buildInstantDpsCurve(r, metric, endUs, weaponModes)}))},
   ];
   sec.append(renderChartPair(options, () => onExpand(options)));
 
@@ -186,7 +170,7 @@ function renderOverviewTables(pane, runs, metric, baselineIndex) {
     const shotRows = traceRuns.map(run => {
       const pellets = run.weapon.panel.pellets;
       const name = pellets > 1
-        ? el('span', {}, run.buildSpec.id, ' ', el('span', {className: 'badge'}, `×${pellets}弹丸总伤`))
+        ? el('span', {}, run.buildSpec.id, ' ', badge(`×${pellets}弹丸总伤`))
         : run.buildSpec.id;
       return [name, ...singleShotCells(run).map(({damage, aboveHealthBar}) => el('span', {
         className: 'num' + (aboveHealthBar ? ' single-shot-over-health' : ''),
