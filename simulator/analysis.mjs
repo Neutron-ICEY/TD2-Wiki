@@ -189,7 +189,9 @@ export function theoreticalBurstDps(run) {
     if (event.type==='damage.resolved' && event.damageSource==='negotiator')
       transfers.set(event.timeUs,(transfers.get(event.timeUs)??0)+event.requested);
   }
-  const peak=run.expected.length?run.expected.reduce((max,row)=>
-    Math.max(max,row.expected+(transfers.get(row.timeUs)??0)),0):run.shot.perShot;
-  return peak*1e6/run.clock.spacingUs;
+  if(!run.expected.length)return run.shot.perShot*1e6/run.clock.spacingUs;
+  return run.expected.reduce((peak,row)=>{
+    const spacing=row.rpm?Math.max(60e6/row.rpm,run.weapon.panel.mode==='SemiAutoFireEvent'?run.scenario.clickIntervalUs:0):run.clock.spacingUs;
+    return Math.max(peak,(row.expected+(transfers.get(row.timeUs)??0))*1e6/spacing);
+  },0);
 }

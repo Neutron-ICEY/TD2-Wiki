@@ -78,6 +78,23 @@ module.exports = async function checkLifecycle(browser, origin, release) {
       const ids = [...document.querySelectorAll('[id]')].map(node=>node.id);
       return new Set(ids).size === ids.length;
     }),true);
+    for(const instance of [host.first(),host.last()]){
+      await instance.locator('[data-sim=buildTabs] [role=tab]').nth(1).click();
+      await instance.getByText('（期望容量 296）',{exact:true}).waitFor();
+    }
+    const toggle=host.first().getByRole('group',{name:'悖论开关'});
+    await toggle.getByRole('button',{name:'禁用',exact:true}).click();
+    await host.first().getByText('（期望容量 296）',{exact:true}).waitFor({state:'detached'});
+    await host.first().getByText('模拟已完成',{exact:true}).waitFor();
+    assert.equal(await host.last().getByText('（期望容量 296）',{exact:true}).count(),1);
+    assert.notEqual(await host.first().locator('.kpi-dps b.num').nth(1).innerText(),
+      await host.last().locator('.kpi-dps b.num').nth(1).innerText());
+    await toggle.getByRole('button',{name:'启用',exact:true}).click();
+    await host.first().getByText('（期望容量 296）',{exact:true}).waitFor();
+    await host.first().getByText('模拟已完成',{exact:true}).waitFor();
+    assert.deepEqual(await host.first().locator('.kpi-dps b.num').allTextContents(),
+      await host.last().locator('.kpi-dps b.num').allTextContents());
+    for(const instance of [host.first(),host.last()])await instance.locator('[data-sim=buildTabs] [role=tab]').first().click();
     await host.first().getByRole('button',{name:'+ 复制当前配装'}).click();
     assert.deepEqual(await Promise.all([0,1].map(i=>host.nth(i).getByRole('tab').count())), [3,2]);
     await page.evaluate(() => mw.hook('wikipage.content').fire(document.body));
@@ -124,6 +141,6 @@ module.exports = async function checkLifecycle(browser, origin, release) {
     assert.deepEqual(errors,[]);
     return {loadingBeforeRuntime:true, heldFirstCalculation:true, compactRerun:true,
       retryAfter503:true, retryAfterHashMismatch:true, sharedDataRequests:6, instances:2,
-      workerReleased:true, remounted:true, reducedMotionAnimations:0, cachedArticle:true};
+      workerReleased:true, remounted:true, isolatedParadox:true, reducedMotionAnimations:0, cachedArticle:true};
   } finally { await page.close(); }
 };

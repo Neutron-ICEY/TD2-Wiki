@@ -19,7 +19,7 @@
 - [工程地图](#-工程地图)
 - [从源码运行](#-从源码运行)
 - [公开仓库与完整维护环境](#-公开仓库与完整维护环境)
-- [协作与双仓同步](#-协作与双仓同步)
+- [参与协作](#-参与协作)
 - [权利与署名](#-权利与署名)
 
 ## <img src="docs/readme-assets/icons/modules.png" width="20" height="20" align="absmiddle" alt=""> 核心构成
@@ -61,6 +61,7 @@ py -3.12 -m venv .venv
 $py = '.\.venv\Scripts\python.exe'
 & $py -m pip install -r tests/requirements.txt
 npm ci --prefix ui/editor/tooling --ignore-scripts
+npm ci --prefix tools/doc_markup --ignore-scripts
 ```
 
 ### 1. 数据与生成一致性检查
@@ -76,6 +77,9 @@ npm ci --prefix ui/editor/tooling --ignore-scripts
 本地预览使用仓库的模板和 Lua。`--without-assets` 使用缺图占位，可查看首页、装备样本和代表性武器页面及其图表。
 
 ```powershell
+# 配装伤害模拟工作台
+python -m tools.damage_simulator.lab serve --open
+
 # 首页栏目、赛季进度与活动日程
 & $py -B -m tools.homepage_preview dist/home-review --without-assets
 
@@ -105,19 +109,10 @@ Wiki 业务图片由灰机文件系统及维护者本地资源库管理，本仓
 - **游戏版本解包更新与全量回归**：依赖游戏原件、Hunter、本地来源索引与私有夹具。日常导出使用 `tools.hunter_cli bulk --profile daily`，版本更新入口为 `tools.version_update run`（[资源更新](docs/game-resources.md)）。
 - **线上发布包准备与回退**：结合登记图片、发布回执与远端修订核对（[部署流程](docs/deployment.md)）。
 
-## <img src="docs/readme-assets/icons/sync.png" width="20" height="20" align="absmiddle" alt=""> 协作与双仓同步
+## <img src="docs/readme-assets/icons/sync.png" width="20" height="20" align="absmiddle" alt=""> 参与协作
 
 - **提交 Pull Request**：从最新 `main` 切出分支，修改归属源并运行受影响的生成器与测试，将对应的生成模块或模板随输入一并提交。
-- **与完整维护工程同步**：本仓库通过 `tools.github_sync` 与完整维护工程交换共享源。按本机实际布局配置 `td2sync.full`，相对路径以协作仓库根目录为准。以下示例适用于 `GitHub/TD2-Wiki` 与 `Workspace/WEB-TD2-Wiki` 共用同一基目录的布局。两边共享文件一致且协作仓干净时执行 `checkpoint` 建立共同检查点。新增共享文件需显式指定相对路径。
-
-```powershell
-git config --local td2sync.full ../../Workspace/WEB-TD2-Wiki
-& $py -B -m tools.github_sync status
-& $py -B -m tools.github_sync export   # 带入完整工程改动（可附加精确相对路径仅同步指定文件）
-& $py -B -m tools.github_sync import   # 回收协作仓库改动（可附加精确相对路径仅同步指定文件）
-```
-
-`td2-manual` 标记的文件在两个环境中按职责分别维护，详见[同步说明](docs/github-sync.md)。本地同步、分支提交、Git 推送 / PR 与灰机 Wiki 线上发布均需各自独立授权；Git 合并与推送不会自动触发灰机 Wiki 发布。
+- 共享范围与环境专用文件见[协作说明](docs/github-sync.md)。Git 合并不会触发 Wiki 发布。
 
 ## <img src="docs/readme-assets/icons/rights.png" width="20" height="20" align="absmiddle" alt=""> 权利与署名
 

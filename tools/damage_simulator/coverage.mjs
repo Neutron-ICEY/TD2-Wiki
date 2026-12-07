@@ -18,7 +18,8 @@ function talentGrade(uid) {
   const d=describeTalent(catalog,uid), aug=db.augments[uid];
   if (aug) {
     const name=aug.name.en;
-    if (name==='Echo' || name==='Paradox') return grade('partial','独立原型通道读取最终概率。齐射监听次数与多件叠加仍有实机边界。');
+    if (name==='Paradox') return grade('full','普通单弹丸按枪判定，普通八弹丸按奇偶合并。每枪最多请求补 2 发，有限弹容和溢出计入期望与输出循环。两档靶场实测已验收。');
+    if (name==='Echo') return grade('partial','独立原型通道读取最终概率。齐射监听次数与多件叠加仍有实机边界。');
     if (name==='Amalgam') return grade('unknown','显示面板概率与冷却，随机异常的分布、时长及派生伤害未进入正式事件。');
     return grade('outside','可预览配装后的实际参数。'+({Anomaly:'治疗依据技能伤害。',Entropy:'基础装甲转生命值。',Trapper:'延长控制状态时长；当前武器场景使用给定时长。',Synesthesia:'命中减少技能冷却。',Atomize:'改变手雷半径与伤害。',Quantum:'提供限时伤害抗性。'}[name]??'无普通武器伤害写入。'));
   }

@@ -3,12 +3,25 @@ import hashlib
 import json
 from pathlib import Path
 import unittest
+from unittest.mock import patch, sentinel
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 def read(relative):
     return json.loads((ROOT / relative).read_bytes())
+
+
+class LabPortTests(unittest.TestCase):
+    def test_windows_exclusive_listener_uses_next_loopback_port(self):
+        from tools.damage_simulator import lab
+        denied = PermissionError()
+        denied.winerror = 10013
+        with patch.object(lab, 'build', return_value=set()), patch.object(
+                lab, 'ThreadingHTTPServer', side_effect=[denied, sentinel.server]) as bind:
+            self.assertIs(lab.server(8767), sentinel.server)
+        self.assertEqual([call.args[0] for call in bind.call_args_list],
+                         [('127.0.0.1', 8767), ('127.0.0.1', 8768)])
 
 
 class DamageDataTests(unittest.TestCase):

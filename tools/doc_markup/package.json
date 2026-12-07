@@ -1,0 +1,7 @@
+{
+  "name": "td2-doc-markup",
+  "private": true,
+  "dependencies": {
+    "marked": "17.0.5"
+  }
+}

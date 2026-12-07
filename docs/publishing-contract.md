@@ -95,7 +95,7 @@ Editor 新候选按当前源码核对输入集合、工具链、版本与产物�
 ```json
 "confirmation": {
   "observed_at": "<原始回执中的回读时间>",
-  "receipt": "publishing/history/<真实回执>.json",
+  "receipt": "<已核实回执的仓内相对路径>",
   "receipt_sha256": "<回执原始字节的 SHA-256>"
 }
 ```

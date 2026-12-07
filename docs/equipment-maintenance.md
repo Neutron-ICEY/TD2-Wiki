@@ -75,7 +75,7 @@ node tools/equipment/import.cjs dist/update-input.json dist/update-review
 
 核心配置作为关联组比较，次属性槽数和插件槽数独立比较。`rules.py` 沿 ArmorItem 的配置 UID 读取版本表指定的配置和继承，当前为 code1/data24。型号之间不一致的字段保留原值并报告。已有属性槽与随机池关系继续独立更新。PvP 明确没有覆盖时复用基础定义，覆盖存在但无法解析时保留现有 PvP 内容。
 
-新映射必须以原生身份和引用核对，不仅靠同名。品牌型号排除原生内部名含 `milestone` 和 `level数字boost` 的奖励或直升预设；制作变体保留真实制作目标和图纸关联，不能仅按显示名合并。完整工程用 `evidence/equipment/excluded-salvaged-models.json` 保存已确认的 29 个回收型号 UID。
+新映射必须以原生身份和引用核对，不仅靠同名。品牌型号排除原生内部名含 `milestone` 和 `level数字boost` 的奖励或直升预设；制作变体保留真实制作目标和图纸关联，不能仅按显示名合并。
 
 `crafting.py` 扫描当前 Hunter / Rogue 的装备和图纸定义，沿继承、`myCraftedItem`、`myPossibleCraftedItems`、`myGearBrand` 与 `GearSet.myItems` 解析已登记装备的关系。制作变体可以通过唯一品牌 UID 归属补齐；新页面和归属冲突仍需登记或核对。模板、空标签图纸不会被当成有效制作记录；`myIsObtainable`、制作条件、品质覆盖和等级上限独立保留。图纸定义存在不等于现在可以获得。
 
@@ -150,7 +150,7 @@ node tools/equipment/catalog.cjs
 
 武器沿用 `records.json`、`native-map.json`、`native-baseline.json` 与 `import.cjs`。`武器型号资料` 集合保存原版及其具名子记录；固定数值、原生描述、属性 ID、后坐力配置和配件引用由 `weapon_projection.py` 投影。天赋仍使用共享 `效果资料`，人工天赋脚注、其他资料和正文仍保留在页面。武器页面只调用 `武器信息`；`TD2武器.lua` 共享天赋、获取、图纸、脚注和导航能力。
 
-正文和导航共用型号的 `asset_ref`。核对游戏精通列表中带型号名的整枪缩略图与原生物品、库存、模型图片，再登记与卡片外观一致的资产。多个型号在列表中同图时复用同一资产。模型上的涂装及其预览图由皮肤槽独立提供。游戏卡图对照（完整维护环境的 `../evidence/equipment/weapon-appearance/expertise.webp`）
+正文和导航共用型号的 `asset_ref`。核对游戏精通列表中带型号名的整枪缩略图与原生物品、库存、模型图片，再登记与卡片外观一致的资产。多个型号在列表中同图时复用同一资产。模型上的涂装及其预览图由皮肤槽独立提供。
 
 导入按型号稳定 ID 合并。每个普通字段、每项 `stats` 数值和每个有序集合独立比较。明确的空集合或投影中 `clear` 指定的字段可清空。读取失败会保留对应集合、依赖其输入的计算值和旧指纹。旧整行指纹按型号在下次导入时迁移；无法核对旧指纹的型号会在 `result.json` 记为 `model_baseline`，待用原投影或旧资料复核。
 
@@ -162,23 +162,21 @@ node tools/equipment/catalog.cjs
 
 六把特有武器由 `PlayerSpecialization.myElementGridByLevels → PlayerSpecializationElementItem.myItemType` 的实际 UID 引用和 `Weapon_LiveSignature` 标签确定，不能仅凭枪种纳入实验预设。专精加成投影 `shdresearch.juice` 的武器伤害、特有武器伤害两组定义及排除表；不把其他技能定义遗留的宽泛标签当成武器加成。
 
-40 级 PvE 单次基础伤害由 `tools/equipment/weapon_damage.py` 从本体计算。沿物品 UID 读取生成配置、主属性、品质、武器定义和默认 FireEvent。等级 Power 在每个分段末尾向上取整，再查该数据版本的 WeaponDamage 曲线。按原生单精度将生成属性与物理伤害参数、同发弹丸数相乘。缺少曲线、主属性或遇到新实例区间时，导入报告具体缺项并保留已审核伤害。复核入口见原生计算与逐型号证据（完整维护环境的 `audit/2026-11-20/weapon-native-damage.md`）。
+40 级 PvE 单次基础伤害由 `tools/equipment/weapon_damage.py` 从本体计算。沿物品 UID 读取生成配置、主属性、品质、武器定义和默认 FireEvent。等级 Power 在每个分段末尾向上取整，再查该数据版本的 WeaponDamage 曲线。按原生单精度将生成属性与物理伤害参数、同发弹丸数相乘。缺少曲线、主属性或遇到新实例区间时，导入报告具体缺项并保留已审核伤害。
 
-特有武器的「面板基础伤害」按实际发放物品的指定等级读取同一 UI 公式。三种爆炸事件按 40 级角色的技能曲线另存 `base_explosion_damage`。六把特有武器中，只有迷你炮按普通全自动射击计算基础 DPS。P-017 的导弹发射由专属事件控制，词条保留标称射速和单枚爆炸伤害。参见六把特有武器的原件与算式（完整维护环境的 `audit/2026-11-25/signature-weapon-damage.md`）。
-
-配装工具 29.2.0 的 `data/equipment/weapon-reference.json` 和 `evidence/equipment/weapon-reference-29.2.0-bindings.json` 留在本地，与截图一样供人工核对。常规导入、页面生成和预览均不读取这两份文件。
+特有武器的「面板基础伤害」按实际发放物品的指定等级读取同一 UI 公式。三种爆炸事件按 40 级角色的技能曲线另存 `base_explosion_damage`。六把特有武器中，只有迷你炮按普通全自动射击计算基础 DPS。P-017 的导弹发射由专属事件控制，词条保留标称射速和单枚爆炸伤害。
 
 40 级固定授予值按物品 UID 登记在 `level40_preset`。导入核对橙色配置的原生属性 ID、属性池、具名标志和预设百分位，将实物值写入 `granted`。共享上限仍用 `maximum`。专长奖励的固定伤害核心全额计入，普通核心沿用同类比较基线；具名强化核心只计超出同类普通核心的百分点。截图中的可变词条只作样本。目标限定的生命值、装甲与离开掩体增伤各自保留在词条里。
 
 DPS 由 `weapon_projection.py` 计算。普通模式使用默认单次伤害 × 默认射速 / 60。按原生槽锁、品质和排除表纳入固定配件，以及固定天赋的无条件效果。`damage_max` 记录裸枪参数，`base_damage` 记录 40 级一次齐射值，`damage_with_mods` 记录适用固定修正后的值。`rpm`、`pellets` 和原生距离独立保留。霰弹和双枪管每次齐射只合计一次。Reader 的 `damage_ui` 用最近整数，DPS 使用显示取整前的默认伤害，最后按既有规则向下取整。暴击、爆头、换弹、命中或叠层效果均在基础 DPS 口径之外。
 
-详情栏的每分钟射速沿用 `WeaponRPMCompareUI → RPMFinal`。连发分别核对连内间隔、事件结束和末发后的重触发门槛。存在原生射速浮动时记录周期边界，并在决定周期的抽样分布已知时用每轮伤害除以平均周期。双向扳机按下、松开各一发，分别计入到下一发的间隔。蓄力按满蓄力单次伤害和完整蓄力／恢复周期计算。大角、小角的开镜替代模式另有独立事件。连发与蓄力（完整维护环境的 `audit/2026-11-20/weapon-default-dps.md`） · 固定授予值、可变连发与双向扳机（完整维护环境的 `audit/2026-11-20/weapon-remaining-dps.md`）
+详情栏的每分钟射速沿用 `WeaponRPMCompareUI → RPMFinal`。连发分别核对连内间隔、事件结束和末发后的重触发门槛。存在原生射速浮动时记录周期边界，并在决定周期的抽样分布已知时用每轮伤害除以平均周期。双向扳机按下、松开各一发，分别计入到下一发的间隔。蓄力按满蓄力单次伤害和完整蓄力／恢复周期计算。大角、小角的开镜替代模式另有独立事件。
 
 爆头伤害按 `DamageMultiplierHeadFinal` 与 `WeaponHeadShotDamageUI` 合并原生倍率、本武器爆头词条和固定配件。弹匣按 `ClipSizeFinal` 合并固定容量与 PvE 常量天赋，保留单发、双发及向下取整规则。装弹时间按 `WeaponReloadTimeUI` 的逐发、空仓和常规分支选择，速度合并固定装弹速度与武器控制力。
 
 控制力条使用 `itemdetail_stats` 实际调用的 `WeaponAccuracyCompareUI` 和 `WeaponStabilityCompareUI`，包括射手步枪的收束时间分支及固定配件加成；`myAccuracyUI` 是改装屏幕字段，不能直接当作物品面板准确度。上述公式位于当前原生 `rogue/game system data/juice/attribute/dictionary/`，图形节点位于 `hunter/ui/compounds/`。
 
-武器控制力图按原生型号 UID 读取 `data/equipment/weapon-charts.json`，由 `tools.equipment.weapons generate` 按枪种生成 Lua 模块。精准度显示默认配置、选定姿态的发射散布半角。「移动瞄准」对所有型号使用 1.9 m/s 的稳定比较速度，忽略一切角色移速加成，按各自的原生阈值和散布修正计算。普通角色平地前进的原生步态均速为 1.89126 m/s。参见移动瞄准调查（完整维护环境的 `audit/2026-11-21/weapon-ads-movement.md`）。镜头后坐采用站立瞄准、八个固定种子及 60 Hz 回放，图中显示各次回放的散布点及代表轨迹。两图的坐标都是距起点 10 米平面上的厘米值。两图每格 25 厘米，方形视口边长从 200 厘米起每档增加 50 厘米。精准度按当前姿态的最外圈选档，原点居中。后坐力按显示的散布点及轨迹选档，原点在底边中央。任一外缘与可扩展的边界相距 12.5 厘米时升档。选定档位后，视口与图形在 240 毫秒内同步过渡，启用减少动态效果时直接显示目标状态。模型可以只提供其中一张图；复仇女神保留控制属性、排除两张模拟图。用 `tools.equipment.weapon_chart_study` 从 [26862566 研究输入](../evidence/research/weapon-charts-26862566/control-manifest.json)和同目录的模型与轨迹归档重建图表目录，再用 `tools.equipment.weapons check` 检查模板、具名入口与八份图表模块。
+武器控制力图按原生型号 UID 读取 `data/equipment/weapon-charts.json`，由 `tools.equipment.weapons generate` 按枪种生成 Lua 模块。精准度显示默认配置、选定姿态的发射散布半角。「移动瞄准」对所有型号使用 1.9 m/s 的稳定比较速度，忽略一切角色移速加成，按各自的原生阈值和散布修正计算。普通角色平地前进的原生步态均速为 1.89126 m/s。镜头后坐采用站立瞄准、八个固定种子及 60 Hz 回放，图中显示各次回放的散布点及代表轨迹。两图的坐标都是距起点 10 米平面上的厘米值。两图每格 25 厘米，方形视口边长从 200 厘米起每档增加 50 厘米。精准度按当前姿态的最外圈选档，原点居中。后坐力按显示的散布点及轨迹选档，原点在底边中央。任一外缘与可扩展的边界相距 12.5 厘米时升档。选定档位后，视口与图形在 240 毫秒内同步过渡，启用减少动态效果时直接显示目标状态。模型可以只提供其中一张图；复仇女神保留控制属性、排除两张模拟图。用 `tools.equipment.weapon_chart_study` 从 [26862566 研究输入](../evidence/research/weapon-charts-26862566/control-manifest.json)和同目录的模型与轨迹归档重建图表目录，再用 `tools.equipment.weapons check` 检查模板、具名入口与八份图表模块。
 
 特有武器中，迷你炮机枪展示精准度与后坐力图，TAC-50 C 步枪仅展示精准度图。`weapon_chart_study.py` 按型号 UID 限定两种图表的适用范围，Reader 使用特有武器图表模块中的同一规则。游戏面板的准确度、稳定度和装弹时间独立展示。
 

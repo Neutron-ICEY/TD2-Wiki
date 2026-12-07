@@ -256,11 +256,12 @@ export interface Fighter {
 interface CombatResultBase {
   schema:2;build:BuildNumber;ruleset:string;datasetRevision:string;combatRevision:string;
   buildSpec:CombatBuild;weapon:Fighter;scenario:CombatScenario;clock:Clock;events:CombatEvent[];
-  expected:{timeUs:number;type:'expectation.volley';expected:number;magazine:number}[];
+  expected:{timeUs:number;type:'expectation.volley';expected:number;magazine:number;rpm?:number}[];
   average:WindowResult;windows:WindowResult[];
 }
 export interface CombatTrace extends CombatResultBase {
   kind:'combat-trace';runId:string;scenarioRevision:string;assumptions:Record<string,unknown>;
+  paradox?:{returnLimit:number;initial:number;probability:number;expectedShots:number;log10Shots:number|null;eventualDepletion:boolean};
   shot:Shot;conditionalGrids:Record<'armor'|'health',Record<'ooc'|'cover',Shot['grid']>>;
   curves:Record<Metric,StepCurve>;totals:DamageAmounts;stats:RunStatistics;
   static:{burstDps:number|null;theoreticalSustainedDps:number|null;perMagazine:number;[field:string]:unknown};
