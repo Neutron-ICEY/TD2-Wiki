@@ -1,5 +1,6 @@
 """Build and serve only the offline Functional Lab on loopback."""
 import argparse
+import errno
 import functools
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import os
@@ -91,7 +92,9 @@ def server(port=8767):
         try:
             return ThreadingHTTPServer(('127.0.0.1',candidate),handler)
         except OSError as exc:
-            if exc.errno not in (98,48,10048):
+            # An exclusive listener on Windows can report WSAEACCES on a reused port.
+            if not port or (exc.errno != errno.EADDRINUSE and
+                            getattr(exc, 'winerror', None) not in (10013, 10048)):
                 raise
     raise OSError('No available loopback port in the requested range')
 

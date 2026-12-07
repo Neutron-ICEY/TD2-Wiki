@@ -159,12 +159,17 @@ def sync(repo, full, action, selected):
     if action == 'checkpoint':
         if changes:
             raise ValueError('Shared files still differ. Review them before advancing the checkpoint.')
+        from tools.public_docs import check
+        check(repo, {}, private)
         git(repo, 'update-ref', BASE_REF, head, base or '0' * len(head))
         print('Checkpoint', head)
     elif action in ('export', 'import'):
         if any(label in ('conflict', 'review-deletion') or action == 'export' and label == 'distribution-hold'
                for label, _ in changes):
             raise ValueError('Resolve the listed paths or select the independent files to transfer.')
+        from tools.public_docs import check
+        exports = {name: full for label, name in changes if label == action == 'export'}
+        check(repo, exports, private)
         for label, name in changes:
             if label == action:
                 if label == 'export':
@@ -178,14 +183,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action', choices=('status', 'export', 'import', 'checkpoint'), default='status', nargs='?')
     parser.add_argument('paths', nargs='*', help='Exact reviewed relative paths, including new files')
+    parser.add_argument('--repo', type=Path, default=Path.cwd(),
+                        help='Collaboration checkout (default: current directory)')
     parser.add_argument('--full', type=Path, help='Full checkout (or configure git config td2sync.full)')
     args = parser.parse_args()
-    repo = Path.cwd().resolve()
+    repo = args.repo.resolve()
     configured = git(repo, 'config', '--local', '--get', 'td2sync.full', allowed=(0, 1)).decode().strip()
     if not args.full and not configured:
         parser.error('Set --full or git config --local td2sync.full.')
     try:
-        sync(repo, (args.full or Path(configured)).resolve(), args.action, args.paths)
+        sync(repo, (args.full or (repo / configured)).resolve(), args.action, args.paths)
     except (OSError, ValueError) as error:
         sys.exit(str(error))
 

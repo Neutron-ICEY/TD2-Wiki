@@ -4,8 +4,9 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
-from tools.github_sync import BASE_REF, git, sync
+from tools.github_sync import BASE_REF, git, main, sync
 
 
 class CheckoutSyncTests(unittest.TestCase):
@@ -35,6 +36,15 @@ class CheckoutSyncTests(unittest.TestCase):
         with contextlib.redirect_stdout(io.StringIO()) as output:
             sync(self.repo, self.full, action, list(paths))
         return output.getvalue()
+
+    def test_cli_resolves_configured_full_from_repo_and_explicit_full_from_cwd(self):
+        git(self.repo, 'config', '--local', 'td2sync.full', '../full')
+        with contextlib.chdir(self.repo.parent):
+            for extra in ([], ['--full', 'full']):
+                argv = ['github_sync', 'status', '--repo', self.repo.name, *extra]
+                with self.subTest(extra=extra), patch('sys.argv', argv), contextlib.redirect_stdout(io.StringIO()) as out:
+                    main()
+                    self.assertIn('0 differed.', out.getvalue())
 
     def test_both_directions_and_new_reviewed_files(self):
         (self.full / 'article.txt').write_bytes(b'full\r\n')
@@ -83,3 +93,27 @@ class CheckoutSyncTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.run_sync('import')
         self.assertTrue((self.full / 'article.txt').exists())
+
+    def test_public_docs_gate_checks_complete_proposed_tree_before_writing(self):
+        (self.full / 'article.txt').write_text('updated')
+        guide = self.full / 'guide.md'
+        guide.write_text('[See here][one]\n\n[one]: private/data.md#details\n', encoding='utf8')
+        (self.full / 'private').mkdir()
+        (self.full / 'private/data.md').write_text('# Details')
+        with self.assertRaisesRegex(ValueError, 'missing target'):
+            self.run_sync('export', 'article.txt', 'guide.md')
+        self.assertEqual((self.repo / 'article.txt').read_bytes(), b'first\n')
+        self.assertFalse((self.repo / 'guide.md').exists())
+        guide.write_text('[Options](more.md#options)\n')
+        (self.full / 'more.md').write_text('# Options\n')
+        with self.assertRaisesRegex(ValueError, 'missing target'):
+            self.run_sync('export', 'guide.md')
+        self.run_sync('export', 'guide.md', 'more.md')
+
+    def test_unrelated_public_document_blocks_partial_export_and_import(self):
+        name = 'README.md'
+        (self.repo / name).write_text('<!-- Codex: use D:/private -->\n', encoding='utf8')
+        git(self.repo, 'add', name)
+        for action in ('export', 'import'):
+            with self.subTest(action=action), self.assertRaisesRegex(ValueError, 'private path'):
+                self.run_sync(action, 'article.txt')

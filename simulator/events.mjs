@@ -71,7 +71,7 @@ export function exportEvents(result) {
 
 export function readEventExport(input) {
   const bundle = typeof input === 'string' ? JSON.parse(input) : input;
-  const combat=bundle.schema===2 && [COMBAT_RULESET,'combat-pve-5','combat-pve-4','combat-pve-3','combat-pve-2'].includes(bundle.ruleset);
+  const combat=bundle.schema===2 && [COMBAT_RULESET,'combat-pve-6','combat-pve-5','combat-pve-4','combat-pve-3','combat-pve-2'].includes(bundle.ruleset);
   check(bundle.build === BUILD && (combat || bundle.schema===SCHEMA && bundle.ruleset===RULESET),'Unknown event version');
   check(typeof bundle.runId === 'string' && Array.isArray(bundle.events),'Invalid event export');
   const roots = new Map();

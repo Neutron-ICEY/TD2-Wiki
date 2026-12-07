@@ -51,9 +51,9 @@ async function checkSheriffCard(browser, origin) {
     await page.locator('[data-sim=btnCloseDrawer]').click();
     await body.getByText('36%',{exact:true}).waitFor();
     assert.match(await body.innerText(),/36%.*2 发子弹/);
-    const capacity=page.getByText('（期望容量 28）',{exact:true});
+    const capacity=page.getByText('（期望容量 71）',{exact:true});
     await capacity.waitFor();
-    assert.equal(await capacity.evaluate(e=>e.parentElement.textContent),'8（期望容量 28）');
+    assert.equal(await capacity.evaluate(e=>e.parentElement.textContent),'8（期望容量 71）');
     await page.locator('[data-sim=btnRunSim]').click();
     const badge=page.getByText('×8弹丸总伤',{exact:true}).first();
     await badge.waitFor();
@@ -64,7 +64,7 @@ async function checkSheriffCard(browser, origin) {
     await checkRate(true,'36%');
     await capacity.waitFor();
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-    return {magazine:8,displayedExpected:28,inlineChance:'36%',pellets:8};
+    return {magazine:8,displayedExpected:71,inlineChance:'36%',pellets:8};
   } finally {await page.close();}
 }
 
@@ -95,6 +95,9 @@ async function firstCalculations(browser, origin) {
             digest(data.result).then(hash=>{row.result=hash;});
             const run=data.result.runs[0];
             row.ruleset=run.ruleset;
+            row.shots=run.stats.shots;
+            row.avg=run.average.effective;
+            row.expectedShots=run.paradox?.expectedShots??null;
             row.runId=run.runId;
             // Independent hashes still cover every field when only the rule version changes.
             const comparable=JSON.stringify(data.result).replaceAll('/'+run.ruleset+'-', '/{ruleset}-')
@@ -221,6 +224,14 @@ async function check(candidate, baseline) {
           if (row.result===prior.result) {assert.deepEqual(row,prior);continue;}
           if (row.request===prior.request && row.ruleset!==prior.ruleset) {
             assert.notEqual(row.runId,prior.runId);
+            if(row.ruleset==='combat-pve-7' && prior.ruleset==='combat-pve-6' && row.preset==='原型压力突袭'){
+              assert.ok(Math.abs(row.expectedShots-296.093719)<0.00001);
+              if(row.durationUs===60e6){
+                assert.equal(row.shots,968);
+                assert.ok(Math.abs(row.avg-18602629.4029)<0.01);
+              }
+              continue;
+            }
             assert.equal(row.comparable,prior.comparable,'complete result excluding the ruleset identity');
             assert.equal(row.output,prior.output);
             continue;

@@ -389,7 +389,7 @@ test('a Glass Cannon schematic replaces only the ordinary grant and Echo copies 
   }
 });
 
-test('Paradox returns rounds per emitted pellet, even on a miss, and keeps true magazine capacity in both policies',()=>{
+test('Paradox settles at most one return per volley on misses and keeps the physical magazine in both policies',()=>{
   const b=buildFor('ACS-12'),gun=b.weapons.primary,uid=identify(db.augments,'Paradox');
   gun.prototype.ordinaryTalent=api.prototypeOptions(db,gun.uid).ordinaryTalents[0].choices
     .find(t=>api.describeTalent(combat,t).adapter==='strained');
@@ -407,8 +407,44 @@ test('Paradox returns rounds per emitted pellet, even on a miss, and keeps true 
     assert.ok(run.stats.shots>before.stats.shots && run.stats.shots<=Math.ceil(60*run.weapon.panel.rpm/60));
     const refunds=run.events.filter(e=>e.type==='ammo.change' && e.reason==='paradox');
     assert.ok(refunds.length>0 && refunds.every(e=>e.delta<=paradoxRefill && e.after<=run.weapon.panel.magazine));
-    if (random==='expected') assert.equal(refunds.length,Math.floor(run.stats.shots*8*paradoxChance));
+    assert.equal(new Set(refunds.map(e=>e.parentId)).size,refunds.length);
+    assert.ok(Math.abs(run.paradox.probability-(1-(1-2*paradoxChance)**8)/2)<1e-12);
+    assert.ok(refunds.every(e=>e.requested===2));
+    assert.ok(run.events.filter(e=>e.type==='weapon.fire').every(e=>e.ammoBefore>0 && e.magazineCapacity===run.weapon.panel.magazine));
     assert.equal(run.static.theoreticalSustainedDps,null);
+  }
+});
+
+test('Measured, Optimist and Boiling use pre-shot ammo; the fixed-condition sustained metric weights both damage and time',()=>{
+  const b=buildFor(),gun=b.weapons.primary;
+  const choices=api.prototypeOptions(db,gun.uid).ordinaryTalents[0].choices;
+  gun.prototype.augment={uid:identify(db.augments,'Paradox'),level:10};
+  const baseScene={...scene,hitChance:1,headGivenHit:0,durationUs:60e6,policies:{random:'expected'}};
+  for (const adapter of ['measured','optimist','boiling']){
+    const uid=choices.find(t=>api.describeTalent(combat,t).adapter===adapter);
+    assert.ok(uid,adapter);gun.prototype.ordinaryTalent=uid;
+    const run=api.simulate(combat,b,baseScene);
+    const {initial:capacity,probability}=run.paradox;
+    const fires=run.events.filter(e=>e.type==='weapon.fire'),readings=new Map();
+    for(let i=0;i<fires.length;i++){
+      const e=fires[i];
+      assert.equal(e.cycleShot,e.magazine===fires[i-1]?.magazine?fires[i-1].cycleShot+1:1);
+      assert.equal(e.shotIndex,i);
+      readings.set(e.ammoBefore,{rpm:e.rpm,damage:run.expected[i].expected});
+    }
+    assert.equal(readings.size,capacity);
+    const lowest=readings.get(1),highest=readings.get(capacity);
+    if(adapter==='measured')assert.ok(lowest.rpm<highest.rpm && lowest.damage>highest.damage);
+    else assert.ok(lowest.rpm===highest.rpm && lowest.damage>highest.damage);
+    let cyclesDamage=0,cyclesTime=0,previous=0;
+    for(let j=1;j<=capacity;j++){
+      const count=(1+probability*previous)/(1-probability);
+      const {rpm,damage}=readings.get(j);
+      cyclesDamage+=count*damage;cyclesTime+=count*Math.round(60e6/rpm);previous=count;
+    }
+    cyclesTime+=run.clock.delayUs+run.clock.reloadUs+Math.round(60e6/lowest.rpm)-Math.round(60e6/highest.rpm);
+    near(run.static.theoreticalSustainedDps,cyclesDamage/cyclesTime*1e6);
+    assert.equal(run.static.basis,'finite-magazine-occupation');
   }
 });
 

@@ -170,3 +170,7 @@ token.json
 # Public calculator resource and search modules.
 !/ui/calculators/picker-art.mjs
 !/ui/search/index.mjs
+
+# Offline documentation parser for public validation.
+!/tools/doc_markup/package.json
+!/tools/doc_markup/package-lock.json

@@ -4,6 +4,7 @@ import {modelAttributes,critChance} from './attributes.mjs';
 import {shotDamage,rollImpact,randomStream,weightedDamage} from './damage.mjs';
 import {clockPolicy,firingTimeline} from './timeline.mjs';
 import {aggregateEvents,makeLedger} from './events.mjs';
+import {loadedMagazineCapacity,fighterParadox,EquivalentMagazine} from './paradox.mjs';
 import {staticMetrics,stepCurve,windowDps} from './statistics.mjs';
 import {encounter,hitProfile,settle} from './encounter.mjs';
 import {Effects,onKillStatus,statusAffected} from './effects.mjs';
@@ -121,10 +122,19 @@ export function simulateCombat(catalog,spec,input) {
   const context={scene:s,spec,catalog,queue:q,emit,flags,targets,fighter:()=>w,target:()=>target,distance:()=>distance};
   const fx=new Effects(context,fighters),expected=[],teamDefs=new Map(),marks=new Map(),infection=new Map();
   for (const f of fighters.values()) {
-    const capacity=magazineCapacity(f);
-    clips.set(f.slot,{capacity,ammo:capacity,reserve:s.reserve,mag:1});
+    const capacity=loadedMagazineCapacity(f);
+    const model=fighterParadox(f,capacity);
+    const initial=f===w && s.initialAmmo!=null?integer(s.initialAmmo,'初始弹量',0,model?.limit??capacity):capacity;
+    const cycle=deterministic && model?new EquivalentMagazine(model):null;
+    cycle?.supply(0,initial);
+    clips.set(f.slot,{capacity,ammo:initial,reserve:s.reserve,mag:1,cycleShot:0,model,cycle});
   }
-  if (s.initialAmmo!=null) clip().ammo=integer(s.initialAmmo,'初始弹量',0,clip().capacity);
+  const paradox=clip().model?.summary(clip().ammo);
+  function addAmmo(c,amount) {
+    const before=c.ammo;
+    c.ammo+=amount;
+    if(c.cycle)c.cycle.supply(Math.min(before,c.model.limit),Math.min(c.ammo,c.model.limit));
+  }
   const shotRandom=randomStream(s.seed),perkRandom=randomStream(s.seed^0x9e3779b9);
   const impactAcc=new Map(),perkAcc=new Map();
   const perkTriggers=(name,probability)=>deterministic?stepAcc(perkAcc,name,probability):perkRandom()<probability;
@@ -166,8 +176,8 @@ export function simulateCombat(catalog,spec,input) {
       teamLog.push(event.id);context.rateChanged?.();
     });
   }
-  function modifiers() {
-    const state=fx.modifiers(clip().ammo,flags,target,distance), groups=new Map();
+  function modifiers(ammo=clip().ammo) {
+    const state=fx.modifiers(ammo,flags,target,distance), groups=new Map();
     if (w.sums.amplifiedDamage) state.amp*=Math.max(0,1+w.sums.amplifiedDamage);
     state.amp*=scorpioFactor(target);
     const mosquito=fx.find('mosquito');
@@ -231,15 +241,6 @@ export function simulateCombat(catalog,spec,input) {
     return shotDamage({...w,panel:round.forceCrit?{...p,criticalChance:1}:p},
       {...s,distanceM:distance,headGivenHit:round.forceHead?1:s.headGivenHit},profile,mods.amp*round.scale*victim.bodyMultiplier,snapshot);
   }
-  function magazineCapacity(fighter) {
-    let capacity=fighter.panel.magazine;
-    for (const r of fx.forSlot.get(fighter.slot)) {
-      if (!r.forced) continue;
-      if (r.t==='overflow') capacity=Math.floor(capacity*(1+r.p[0]));
-      if (r.t==='pakhan') capacity+=Math.floor((fighter.native?.magazine??fighter.panel.magazine)*r.p[0]*r.max);
-    }
-    return capacity;
-  }
   function panel(mods=modifiers()) {
     return {...currentPanel(w,mods.changes),magazine:clip().capacity};
   }
@@ -263,7 +264,7 @@ export function simulateCombat(catalog,spec,input) {
   }
   context.refill=(parent,reason,rounds=clip().capacity,wake=true)=>{
     const c=clip(),before=c.ammo;
-    c.ammo=before+Math.max(0,Math.min(rounds,c.capacity-before));
+    addAmmo(c,Math.max(0,Math.min(rounds,c.capacity-before)));
     emit('ammo.change',parent,{reason,before,after:c.ammo,delta:c.ammo-before});
     if (!wake) return;
     if (target.repeat && target.terminal) q.at(q.now,4,()=>arm());
@@ -303,7 +304,7 @@ export function simulateCombat(catalog,spec,input) {
         damageSource:source,statusAffected:statusAffected(flags,victim,q.now)});
       const directive=fx.find('directive');
       if (directive && victim.directiveUntil>q.now) {
-        const c=clip(),before=c.ammo;c.ammo=c.capacity;c.special=c.ammo;
+        const c=clip(),before=c.ammo;addAmmo(c,c.capacity-before);c.special=c.ammo;
         emit('ammo.change',kill,{delta:c.ammo-before,before,after:c.ammo,roundType:'hollow-point',reason:'marked-kill'});
       }
       if (marks.delete(victim.id)) {
@@ -434,9 +435,9 @@ export function simulateCombat(catalog,spec,input) {
     if (overflow && !overflow.forced && r.fromEmpty && ((c.emptyReloads??0)+1)%overflow.p[1]===0) capacity=Math.floor(capacity*(1+overflow.p[0]));
     const pakhan=fx.find('pakhan');
     if(pakhan?.n && !pakhan.forced)capacity+=Math.floor((w.native?.magazine??p.magazine)*pakhan.p[0]*pakhan.n);
-    const needed=capacity-c.ammo;
+    const needed=Math.max(0,capacity-c.ammo);
     const loaded=Math.min(rounds>0?rounds:needed,needed,c.reserve==='unbounded'?Infinity:c.reserve);
-    const before=c.ammo;c.ammo+=loaded;if (c.reserve!=='unbounded')c.reserve-=loaded;
+    const before=c.ammo;addAmmo(c,loaded);if (c.reserve!=='unbounded')c.reserve-=loaded;
     const complete=emit(rounds>0?'reload.round':'reload.complete',r.event,{loaded,empty:r.empty});
     emit('ammo.change',complete,{reason:'reload',delta:loaded,before,after:c.ammo,reserve:c.reserve});
     fx.event('loaded',complete,{rounds:loaded});
@@ -444,7 +445,7 @@ export function simulateCombat(catalog,spec,input) {
       r.event=complete;r.empty=false;r.start=q.now;r.progress=0;r.cost=rateRead();scheduleReload(r);return;
     }
     if (rounds>0) emit('reload.complete',complete);
-    reload=null;c.mag++;if(r.fromEmpty)c.emptyReloads=(c.emptyReloads??0)+1;fx.event('reload',complete,{empty:r.fromEmpty});
+    reload=null;c.mag++;c.cycleShot=0;if(r.fromEmpty)c.emptyReloads=(c.emptyReloads??0)+1;fx.event('reload',complete,{empty:r.fromEmpty});
     const elmo=fx.find('actumEst');
     if (elmo?.chargeNextMag || elmo?.forced) {
       elmo.chargeNextMag=false;
@@ -491,7 +492,7 @@ export function simulateCombat(catalog,spec,input) {
           const loaded=Math.min(Math.max(0,mag.capacity-before),mag.reserve==='unbounded'?Infinity:mag.reserve);
           if (slot===w.slot) r.loaded=loaded;
           if (!loaded) continue;
-          mag.ammo+=loaded;
+          addAmmo(mag,loaded);mag.cycleShot=0;
           if (mag.reserve!=='unbounded') mag.reserve-=loaded;
           mag.mag++;
           emit('ammo.change',event,{reason:'whiplash-swap',before,after:mag.ammo,delta:loaded,reserve:mag.reserve,
@@ -513,7 +514,7 @@ export function simulateCombat(catalog,spec,input) {
     }
   }
   function refund(reason,parent) {
-    const c=clip(),before=c.ammo;if(before<c.capacity)c.ammo++;
+    const c=clip(),before=c.ammo;if(before<c.capacity)addAmmo(c,1);
     emit('ammo.change',parent,{delta:c.ammo-before,before,after:c.ammo,reason});
   }
   function fire() {
@@ -533,7 +534,8 @@ export function simulateCombat(catalog,spec,input) {
     if (!trigger || mode==='SemiAutoFireEvent' || mode==='BinaryFireEvent' || mode==='BurstFireEvent' && burst===0 || charge)
       trigger=emit('weapon.trigger',null,{action:binarySecond?'release':mode==='FullAutoFireEvent'?'hold':'press'});
     const post=modifiers(), p=panel(post);
-    const fired=emit('weapon.fire',trigger,{magazine,ammoBefore,rpm:p.rpm,shotIndex:shotIndex++});
+    const fired=emit('weapon.fire',trigger,{magazine,ammoBefore,rpm:p.rpm,shotIndex:shotIndex++,
+      ...(c.model && {cycleShot:++c.cycleShot,magazineCapacity:c.capacity})});
     // Start with no pre-combat holster credit. Stopping fire does not pause the holster timer.
     if (spec.extraMechanisms?.whiplash) whiplashHolsteredAt??=q.now;
     fx.firing(true,fired);
@@ -549,24 +551,33 @@ export function simulateCombat(catalog,spec,input) {
     const determined=fx.find('determined')??fx.find('perfectDetermined');
     if(determined && p.pellets!==1)throw new Unsupported(['坚决果断的多弹丸触发与消耗时序未确认']);
     const openingShot=adjustedShot(p,victim,post,round);
-    const {echoChance=0,paradoxChance=0,paradoxRefill=0}=w.prototypeAugments??{};
-    expected.push({timeUs:q.now,type:'expectation.volley',expected:openingShot.perShot*(1+echoChance),magazine});
+    const {echoChance=0}=w.prototypeAugments??{};
+    expected.push({timeUs:q.now,type:'expectation.volley',expected:openingShot.perShot*(1+echoChance),magazine,
+      ...(c.model && {rpm:p.rpm})});
+    if(c.model && (c.cycle?c.cycle.returns(ammoBefore):perkRandom()<c.model.probability)){
+      const before=c.ammo;
+      c.ammo+=Math.max(0,Math.min(2,c.model.limit-before));
+      emit('ammo.change',fired,{reason:'paradox',before,after:c.ammo,delta:c.ammo-before,requested:2},
+        victim,deterministic?'equivalent-magazine':'sampled-volley');
+    }
     let listened=false,consumed=false,hitAny=false,headAny=false,liveHits=0;
     let pelletMods=post;
     const returned=fx.find('boomerang'),lucky=fx.find('lucky'),disease=fx.find('plague');
     const sameShot=s.policies.trigger==='trigger-shot';
     function triggeredShot() {
-      const state=modifiers();
+      const state=modifiers(c.model?ammoBefore:undefined);
       return adjustedShot(panel(state),victim,state,round,consumed?0:snapshot);
     }
     for(let i=0;i<p.pellets;i++) {
       if (victim.repeat && victim!==target && target.id===victim.id && q.now>=switchingUntil) {
-        victim=target;liveHits=0;pelletMods=modifiers();
+        victim=target;liveHits=0;pelletMods=modifiers(c.model?ammoBefore:undefined);
       }
       const recipient=victim.repeat?victim:target;
       const projectile=emit('projectile.spawn',fired,{pellet:i,magazine},recipient);
-      // The volley schedules its next shot after all its pellets settle.
-      if (paradoxChance && perkTriggers('paradox',paradoxChance)) context.refill(fired,'paradox',paradoxRefill,false);
+      // Preserve the existing special multi-projectile clock outside the two
+      // validated firing patterns. Its finite-magazine expectation is unknown.
+      if(!c.model && w.prototypeAugments?.paradoxChance && perkTriggers('paradox',w.prototypeAugments.paradoxChance))
+        context.refill(fired,'paradox',w.prototypeAugments.paradoxRefill,false);
       let shot=openingShot;
       if (i) shot=deterministic && sameShot && !victim.terminal?triggeredShot():
         adjustedShot(p,victim,pelletMods,round,consumed?0:snapshot);
@@ -688,7 +699,7 @@ export function simulateCombat(catalog,spec,input) {
         hotshot.misses<=grace?hotshot.sequence??0:0;
       emit('effect.state',fired,{talentUid:hotshot.def.uid,reason:'consecutive-headshots',stacks:hotshot.sequence});
       if(hotshot.sequence>=2 && qualifying)emit('actor.armor',fired,{bonusFraction:hotshot.p[1],cap:hotshot.p[2]+(fx.find('hotshotChest')?.p[2]??0)});
-      if(hotshot.sequence>=3 && qualifying){const before=c.ammo;c.ammo=c.capacity;emit('ammo.change',fired,{reason:'headshot-refill',before,after:c.ammo,delta:c.ammo-before});}
+      if(hotshot.sequence>=3 && qualifying){const before=c.ammo;addAmmo(c,c.capacity-before);emit('ammo.change',fired,{reason:'headshot-refill',before,after:c.ammo,delta:c.ammo-before});}
     }
     if (fx.find('bulletKing') && !hitAny)refund('continuous-feed',fired);
     const movement=fx.find('breatheFree');
@@ -768,7 +779,7 @@ export function simulateCombat(catalog,spec,input) {
       fx.event(a.type,ev,a);
       const talent=fx.find('parkour');
       if(talent){const c=clip(),before=c.ammo,available=c.reserve==='unbounded'?Infinity:c.reserve;
-        const count=Math.min(available,Math.max(0,c.capacity-before));c.ammo+=count;if(c.reserve!=='unbounded')c.reserve-=count;
+        const count=Math.min(available,Math.max(0,c.capacity-before));addAmmo(c,count);if(c.reserve!=='unbounded')c.reserve-=count;
         emit('ammo.change',ev,{delta:count,before,after:c.ammo,reason:'parkour-reload'});
         emit('actor.armor',ev,{bonusFraction:talent.p[0],expiresUs:q.now+seconds(talent.p[1])});arm();}
       break;
@@ -815,26 +826,60 @@ export function simulateCombat(catalog,spec,input) {
     ooc:openingShotFor({...target,outOfCoverRatio:1},ratio).grid,
   });
   const conditionalGrids={armor:gridsForPool(1),health:gridsForPool(0)};
+  const clock=clockPolicy(initialPanel,s);
+  let steady=staticMetrics(initialPanel,initialShot,clock);
+  const ordinaryClock=['FullAutoFireEvent','SemiAutoFireEvent'].includes(initialPanel.mode);
+  const dynamicClock=['throttle','umbra','breakingPoint','emplacement','coupler','hotshot','bulletKing','boomerang','lucky',
+    'overflow','frenzy','fastHands','outsider','chatterbox','barrage','steadyHanded','salvage','onEmpty','pakhan','dreadEdict','exchange'];
+  const fixedForParadox=['passive','itemCount','measured','boiling','optimist','glass','ranger','flatline'];
+  const changingEffect=opening.controls.some(({control,def})=>control.mode!=='off' &&
+    (dynamicClock.includes(def.adapter) || (!paradox && def.adapter==='measured') ||
+     (paradox && control.mode!=='max' && !fixedForParadox.includes(def.adapter))));
+  const fixedCycle=ordinaryClock && !(opening.nativeMechanics?.reloadRounds>0) && !opening.extraMechanisms?.whiplash &&
+    !changingEffect && (paradox || !opening.prototypeAugments?.paradoxChance);
+  // Evaluate static damage and cadence at the same pre-shot ammo state.
+  // Each return visit contributes its damage AND its own shot interval.
+  if(!fixedCycle){
+    steady={...steady,theoreticalSustainedDps:null,perfectBodySustainedDps:null,basis:'non-repeating-magazine-or-special-clock'};
+    if(!ordinaryClock)steady.burstDps=null;
+  } else if(paradox) {
+    const c=clip(),model=c.model,load=c.capacity,cycle=model.summary(load);
+    const ends=new Set([model.limit]);
+    for(const r of fx.list) {
+      if(r.forced || r.control.mode==='off')continue;
+      if(r.t==='measured')ends.add(Math.floor(w.panel.magazine/2));
+      if(r.t==='boiling')ends.add(Math.floor(w.panel.magazine*r.p[0]));
+      if(r.t==='optimist')for(let k=1;k*r.p[0]<1;k++)ends.add(Math.floor(w.panel.magazine*(1+1e-9-k*r.p[0])));
+    }
+    const interval=p=>Math.round(Math.max(60*SECOND/p.rpm,p.mode==='SemiAutoFireEvent'?s.clickIntervalUs:0));
+    let first=1,shotMean=0,bodyMean=0,timeMean=0;
+    for(const last of [...ends].filter(n=>n>0 && n<=model.limit).sort((a,b)=>a-b)){
+      const share=model.shotShare(first,last,cycle);
+      const mods=modifiers(last),p=panel(mods);
+      const shot=echoExpectation(adjustedShot(p,target,mods,roundBonuses(p,target),undefined,target.armorRatioForBurst??target.armorRatio),w.prototypeAugments?.echoChance);
+      shotMean+=share*shot.perShot;bodyMean+=share*shot.perfectBodyPerShot;timeMean+=share*interval(p);
+      first=last+1;
+    }
+    const empty=panel(modifiers(0)),emptyInterval=Math.round(60*SECOND/empty.rpm);
+    const gap=Math.max(emptyInterval,clock.delayUs+Math.round(1000*empty.emptyReloadMs)+(s.postReloadUs??emptyInterval));
+    timeMean+=(gap-interval(panel(modifiers(load))))/cycle.expectedShots;
+    steady={...steady,theoreticalSustainedDps:shotMean*SECOND/timeMean,perfectBodySustainedDps:bodyMean*SECOND/timeMean,
+      perMagazine:shotMean===0?0:shotMean*cycle.expectedShots,basis:'finite-magazine-occupation'};
+  }
   q.run();
   const curves={theoretical:stepCurve(expected,'expectation.volley','expected'),requested:stepCurve(events,'damage.request','amount'),
     effective:stepCurve(events,'damage.resolved','effective')};
-  const {stats,totals}=aggregateEvents(events),clock=clockPolicy(initialPanel,s);
+  const {stats,totals}=aggregateEvents(events);
   const deaths=deathRecords.sort((a,b)=>a.timeUs-b.timeUs || targetOrder.get(a.id)-targetOrder.get(b.id));
   const ttk=deaths.length?{status:deaths[0].exact?'killed':'candidate',timeUs:deaths[0].exact?deaths[0].takenUs:null,candidateUs:deaths[0].takenUs}:
     {status:targets.some(t=>t.limitation)?'unresolved':targets.some(t=>t.initial.health && t.initial.health!=='unbounded')?'censored':'not-applicable',timeUs:null};
   const approx=[...new Set([...fx.records.values()].filter(r=>r.control.mode!=='off').map(r=>r.def.reason))];
-  let steady=staticMetrics(initialPanel,initialShot,clock);
-  if(!['FullAutoFireEvent','SemiAutoFireEvent'].includes(initialPanel.mode) || opening.nativeMechanics?.reloadRounds>0 ||
-    opening.prototypeAugments?.paradoxChance || opening.extraMechanisms?.whiplash ||
-    opening.controls.some(r=>r.control.mode!=='off' && ['throttle','umbra','breakingPoint','emplacement','coupler','hotshot','bulletKing','boomerang','lucky','overflow','frenzy','fastHands','measured','outsider','chatterbox','barrage','steadyHanded','salvage','onEmpty','pakhan','dreadEdict','exchange'].includes(r.def.adapter))) {
-    steady={...steady,theoreticalSustainedDps:null,perfectBodySustainedDps:null,basis:'non-repeating-magazine-or-special-clock'};
-    if(!['FullAutoFireEvent','SemiAutoFireEvent'].includes(initialPanel.mode))steady.burstDps=null;
-  }
   return {schema:2,ruleset:RULESET,kind:'combat-trace',runId,build:catalog.build,datasetRevision:catalog.revision,combatRevision:catalog.combat.revision,
-    scenarioRevision:runRevision,buildSpec:spec,scenario:s,weapon:opening,clock,shot:initialShot,conditionalGrids,static:steady,
+    scenarioRevision:runRevision,buildSpec:spec,scenario:s,weapon:opening,clock,shot:initialShot,conditionalGrids,static:steady,...(paradox && {paradox}),
     events,expected,curves,stats,totals,ttk,deaths,targets,
     effects:[...fx.records.values()].map(r=>({id:r.key,name:r.displayName??r.def.name,cap:r.max,history:r.history,mode:r.control.mode})),
     assumptions:{criticalHead:'historical-support',currentControlledFourGrid:0,policies:s.policies,clock:'nominal-rpm',
+      ...(paradox && {paradox:deterministic?'finite-capacity equivalent cycles; immediate volley settlement':'bounded sampled volley; immediate settlement'}),
       random:deterministic?'expected pellet damage; deterministic fractional triggers':'paired-by-emitted-projectile; independent kill and talent streams',expectation:'direct hits conditional on this firing trajectory',
       listenerOrder:'candidate, not observed server order',approx,manualConditions:s.conditions,
       panelBaseline:opening.source==='panel'?{missingGroupDefault:0,known:opening.panelGroups}:null},

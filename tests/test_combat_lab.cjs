@@ -559,9 +559,9 @@ test('sliding peak includes both boundaries in the integer clock; seed summaries
 });
 test('mutated export and stale data fail independently of the producer',()=>{
   const d=p('threat'),r=run(d);const e=structuredClone(api.exportEvents(r));
-  assert.equal(e.ruleset,'combat-pve-6');
+  assert.equal(e.ruleset,'combat-pve-7');
   assert.ok(e.runId.includes('/'+e.ruleset+'-'));
-  for (const ruleset of ['combat-pve-5','combat-pve-4','combat-pve-3','combat-pve-2']) {
+  for (const ruleset of ['combat-pve-6','combat-pve-5','combat-pve-4','combat-pve-3','combat-pve-2']) {
     const prior=JSON.parse(JSON.stringify(e).replaceAll(e.ruleset,ruleset));
     const restored=api.readEventExport(JSON.stringify(prior));
     assert.equal(restored.bundle.ruleset,ruleset);

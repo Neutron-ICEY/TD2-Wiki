@@ -8,6 +8,7 @@ import {pickerArt} from '../../ui/calculators/picker-art.mjs';
 import {fetchData} from './platform.mjs';
 import {searchRows} from '../../ui/search/index.mjs';
 import {WHIPLASH} from '../extra-mechanisms.mjs';
+import {loadedMagazineCapacity,fighterParadox,formatExpectedShots} from '../paradox.mjs';
 import {describeTalent, setTalentParents} from '../mechanisms.mjs';
 import {
   ATTRIBUTE_GROUPS, BUILD_COLOR_PRESETS, CATEGORY_NAMES, EXTRA_OVERRIDE_DEFS, WEAPON_SLOT_NAMES,
@@ -1042,12 +1043,16 @@ function renderStatSummarySection(container, ctx, fighter) {
     el('h2', {className: 'hud-sec-title'}, '属性汇总'),
   ));
 
-  const paradoxP = fighter.prototypeAugments?.paradoxChance ?? 0;
-  const paradoxK = fighter.prototypeAugments?.paradoxRefill ?? 0;
-  let magNode = String(p.magazine);
-  if (paradoxP > 0 && paradoxK > 0) {
-    const expCap = paradoxP * paradoxK >= 1 ? '∞' : String(Math.trunc(p.magazine / (1 - paradoxP * paradoxK)));
-    magNode = [String(p.magazine), el('span', {className: 'stat-val-note muted', title: '按每次射击一次返弹机会估算，未扣除满匣溢出。实际射击和装填由逐事件模拟。'}, `（期望容量 ${expCap}）`)];
+  const capacity = loadedMagazineCapacity(fighter);
+  const paradox = fighterParadox(fighter,capacity);
+  const continuous = fighter.controls.some(({def,control}) => def.adapter==='bulletKing' && control.mode!=='off');
+  let magNode = String(capacity);
+  if (fighter.prototypeAugments?.paradoxChance || continuous) {
+    const expCap = continuous ? '∞' : paradox ? formatExpectedShots(paradox.summary(capacity)) : '—';
+    const title = continuous ? '持续供弹，无需装填。' : paradox
+      ? '从满匣到打空的平均开火数。返弹当枪结算，超过返弹上限的部分丢弃。'
+      : '该特殊发射模式的返弹期望尚未确定。';
+    magNode = [String(capacity), el('span', {className: 'stat-val-note muted', title}, `（期望容量 ${expCap}）`)];
   }
 
   const cells = [

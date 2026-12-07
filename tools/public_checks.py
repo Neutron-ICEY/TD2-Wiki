@@ -108,6 +108,7 @@ def run(root, output, python, node, dependency_check, run_step):
     frontend = str(output / 'frontend')
     steps = [
         ('dependencies', python + ['-c', dependency_check]),
+        ('public-documents', python + ['-m', 'tools.public_docs']),
         ('brand-generation', python + ['-m', 'tools.brand_sets', 'check']),
         ('gear-generation', [node, 'tools/gear_sets/generate.cjs', 'check']),
         ('editor-data', [node, 'tools/equipment/catalog.cjs', 'check']),
