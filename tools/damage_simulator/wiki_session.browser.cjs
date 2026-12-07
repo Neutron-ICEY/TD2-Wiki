@@ -19,9 +19,9 @@ async function assertNoStorage(page) {
 async function checkLeaveGuard(context, openPreview, idle) {
   const page = await context.newPage();
   await openPreview(page);
-  const click = id => page.locator('#'+id).click();
+  const click = id => page.locator('[data-sim='+id+']').click();
   const reset = async () => { await click('btnResetDefault'); await idle(page); };
-  const scene = page.locator('#scenarioPanel');
+  const scene = page.locator('[data-sim=scenarioPanel]');
   const chest = page.locator('.is-gear-card:has(img[alt="胸甲"])');
   const intercepted = () => page.evaluate(() => !window.dispatchEvent(new Event('beforeunload', {cancelable:true})));
   const cleanDialogs = [];
@@ -39,12 +39,12 @@ async function checkLeaveGuard(context, openPreview, idle) {
   assert.equal(await intercepted(), false);
   await page.locator('.build-tab-main').last().click();
   await page.locator('.chart-expand').click();
-  await page.locator('#enlargedCharts svg').first().hover();
+  await page.locator('[data-sim=enlargedCharts] svg').first().hover();
   await click('btnCloseCharts');
   await scene.getByRole('button', {name:'重置靶子'}).click();
   await click('btnRunSim'); await idle(page);
   await chest.click();
-  await page.locator('#slotDrawerBody .picker-search').fill('芬里斯');
+  await page.locator('[data-sim=slotDrawerBody] .picker-search').fill('芬里斯');
   await click('btnCloseDrawer');
   await click('btnImportBuild');
   await page.getByRole('textbox', {name:'配装 JSON'}).fill('{');
@@ -56,7 +56,7 @@ async function checkLeaveGuard(context, openPreview, idle) {
   assert.deepEqual(cleanDialogs, []);
 
   await click('btnExportBuild');
-  const doc = JSON.parse(await page.locator('#modalBody textarea').inputValue());
+  const doc = JSON.parse(await page.locator('[data-sim=modalBody] textarea').inputValue());
   await click('btnCloseModal');
   await click('btnImportBuild');
   await page.getByRole('textbox', {name:'配装 JSON'}).fill(JSON.stringify({...doc, id:'离开确认验收'}));
@@ -77,7 +77,7 @@ async function checkLeaveGuard(context, openPreview, idle) {
   assert.equal(await intercepted(), true);
   await reset();
   await chest.click();
-  const roll = page.locator('#slotDrawerBody .roll-editor-row input[type=range]').first();
+  const roll = page.locator('[data-sim=slotDrawerBody] .roll-editor-row input[type=range]').first();
   const original = await roll.inputValue();
   await roll.press('ArrowLeft');
   assert.notEqual(await roll.inputValue(), original);

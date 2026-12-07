@@ -324,6 +324,15 @@ export function resolveFighter(catalog,spec,slot=spec.active??'primary') {
       const def=describeTalent(catalog,uid);
       if (def.outsideWeaponDps || talents.find(t=>t.uid===uid)?.mode==='off') continue;
       if (!def.adapter) throw new Unsupported([def.name,def.reason]);
+      if (def.adapter==='invested' && complete) {
+        const mask=spec.gear?.mask;
+        const offensive=(mask?.rolls??[]).filter(({rule})=>{
+          const roll=db.rollRules[rule];
+          // The ordinary investor pool also runs with only the base and combat projections.
+          return !roll.core && ['ordinary_minor_critical_hit_chance','ordinary_minor_critical_hit_damage','ordinary_minor_weapon_handling'].includes(rule);
+        }).length;
+        contributions.push({source:def.name,stat:'criticalDamage',value:offensive*def.params[0]});
+      }
       for (const v of passiveWrites(def,native.category)) contributions.push({...v,source:def.name});
     }
     // _bonus_dictionary feeds handling into each of these four independent character-sheet bonuses.

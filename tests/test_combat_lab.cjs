@@ -559,10 +559,15 @@ test('sliding peak includes both boundaries in the integer clock; seed summaries
 });
 test('mutated export and stale data fail independently of the producer',()=>{
   const d=p('threat'),r=run(d);const e=structuredClone(api.exportEvents(r));
-  assert.equal(e.ruleset,'combat-pve-5');
-  for (const ruleset of ['combat-pve-4','combat-pve-3','combat-pve-2']) {
+  assert.equal(e.ruleset,'combat-pve-6');
+  assert.ok(e.runId.includes('/'+e.ruleset+'-'));
+  for (const ruleset of ['combat-pve-5','combat-pve-4','combat-pve-3','combat-pve-2']) {
     const prior=JSON.parse(JSON.stringify(e).replaceAll(e.ruleset,ruleset));
-    assert.deepEqual(api.readEventExport(prior).totals,r.totals);
+    const restored=api.readEventExport(JSON.stringify(prior));
+    assert.equal(restored.bundle.ruleset,ruleset);
+    assert.equal(restored.bundle.runId,prior.runId);
+    assert.notEqual(restored.bundle.runId,e.runId);
+    assert.deepEqual(restored.totals,r.totals);
   }
   assert.throws(()=>api.readEventExport({...e,ruleset:'unknown'}),/Unknown event version/);
   e.events.find(v=>v.type==='damage.resolved').effective++;
@@ -1503,4 +1508,121 @@ test('loadout saves preserve max and disabling Ninja removes only its virtual pi
   assert.ok(!off.controls.some(c=>c.def.uid===striker));
   assert.ok(off.unlocked.every(u=>u.virtual===0));
   assert.deepEqual(off.cores,r.weapon.cores);
+});
+
+test('Tipping Scales uses immediate then one-second firing ticks, with a fresh delayed decay timer on release',()=>{
+  const data=timingCase(['throttle'],6e6), b=data.builds[0], s=data.scenario;
+  Object.assign(b.panel,{pellets:8,rpm:600});
+  Object.assign(s,{firstShotUs:0,hitChance:0,actions:[{type:'stop',timeUs:2200000},{type:'fire',timeUs:4700000}]});
+  const r=run(data), changes=events(r,'effect.state').filter(e=>['firing-tick','stopped-decay'].includes(e.reason));
+  assert.deepEqual(changes.map(e=>[e.timeUs,e.stacks]),[[0,5],[1e6,10],[2e6,15],[3200000,11],[4200000,7],[4700000,12],[5700000,17]]);
+  assert.equal(r.stats.hits,0);
+  s.actions.push({type:'suppress',timeUs:2700000});
+  assert.deepEqual(events(run(data),'effect.state').map(e=>[e.timeUs,e.stacks]),changes.map(e=>[e.timeUs,e.stacks]));
+});
+
+test('Tipping Scales equipment thresholds, real slots, off controls and independent native modifiers',()=>{
+  const set=Object.entries(catalog.combat.sets).find(([,v])=>v.name==='倾斜天平')[0];
+  const build=singleWeaponBuild('GR9'), scene={...p('ordinary').scenario,durationUs:1e6,target:{kind:'invincible',armorRatio:.5}};
+  const equip=slot=>{const [uid]=Object.entries(catalog.combat.items).find(([,i])=>i.wikiId===set && i.slot===slot);build.gear[slot]=loadout.defaultGear(catalog,uid);};
+  for(const slot of ['mask','chest','backpack']) equip(slot);
+  const read=()=>api.simulateCombat(catalog,build,scene);
+  assert.ok(!read().weapon.controls.some(c=>c.def.adapter==='throttle'));
+  const main=talent('受控压制'),chest=talent('可持续性'),pack=talent('滚雪球');
+  equip('gloves');
+  const base=read().weapon.panel;
+  for(const [c,b,cap,step] of [[true,true,75,.08],[true,false,75,.05],[false,true,50,.08],[false,false,50,.05]]){
+    build.talents=[{uid:main,mode:'max'},{uid:chest,mode:c?'auto':'off'},{uid:pack,mode:b?'auto':'off'}];
+    const r=read();
+    assert.equal(events(r,'effect.state').find(e=>e.talentUid===main).stacks,cap);
+    near(r.shot.grid.critBody/r.shot.grid.body,1+base.criticalDamage+cap*step);
+  }
+  build.talents=[{uid:main,mode:'off'}];
+  const off=read();
+  near(off.shot.grid.critBody/off.shot.grid.body,1+base.criticalDamage);
+  assert.ok(!events(off,'effect.state').some(e=>e.talentUid===main));
+});
+
+test('native PvE gear cycles respect target, reload and distance conditions',()=>{
+  const d=timingCase([],5e6), b=d.builds[0], s=d.scenario;
+  const withTalent=(name,mode='auto')=>({uid:talent(name),mode});
+  const base=run(d);
+  b.talents=[withTalent('诱饵之王')];s.durationUs=26000000;
+  const moon=run(d);
+  assert.deepEqual(events(moon,'effect.state').filter(e=>e.reason==='moon-phase').map(e=>[e.timeUs,e.stacks]),
+    [[0,1],[5e6,2],[10e6,3],[15e6,4],[20e6,5],[25e6,6]]);
+  near(moon.shot.grid.body/base.shot.grid.body,1.05);
+  b.talents=[withTalent('顶尖掠夺者')];s.distanceM=10;
+  const close=run(d);b.talents=[];near(close.shot.grid.body/run(d).shot.grid.body,1.35);
+  s.distanceM=30;const far=run(d);b.talents=[withTalent('顶尖掠夺者','auto')];near(run(d).shot.grid.body,far.shot.grid.body);
+  s.conditions={status:true};b.talents=[withTalent('症状恶化')];const noSet=run(d);
+  b.talents.push(withTalent('间接传播'));near(run(d).shot.grid.body/noSet.shot.grid.body,1.3);
+  b.talents=[withTalent('交战规则','max')];const noChest=run(d);
+  b.talents.push(withTalent('备战子弹'));near(run(d).shot.grid.body/noChest.shot.grid.body,1.6/1.4);
+});
+
+test('Afterburn uses actual projectile hits, one native physical endpoint and one settlement per marked target',()=>{
+  const d=timingCase(['afterburn'],2e6), b=d.builds[0];
+  Object.assign(b.panel,{pellets:8,rpm:60,magazine:8,volley:8000});
+  Object.assign(d.scenario,{firstShotUs:0,actions:[{type:'stop',timeUs:100000},{type:'reload',timeUs:200000}]});
+  const r=run(d);
+  const damage=events(r,'damage.resolved').filter(e=>e.damageSource==='afterburn');
+  assert.equal(damage.length,1);assert.equal(damage[0].timeUs,200000);
+  near(damage[0].requested,1000*.85*8);
+  d.scenario.hitChance=0;assert.ok(!run(d).events.some(e=>e.damageSource==='afterburn'));
+});
+
+test('alternate weapon phases and set effects change individual stats at the intended boundaries',()=>{
+  const d=timingCase(['firmIntent'],3e6);
+  Object.assign(d.builds[0].panel,{rpm:60,pellets:1});
+  assert.deepEqual(events(run(d),'impact.hit').map(e=>e.head),[true,false,true]);
+  d.builds[0].panel.pellets=8;
+  assert.ok(events(run(d),'impact.hit').every(e=>!e.head));
+  const cover=timingCase(['umbra'],4e6);
+  cover.scenario.conditions={cover:true};
+  cover.scenario.actions=[{type:'cover',value:false,timeUs:2500000}];
+  const shots=events(run(cover),'weapon.fire');
+  assert.ok(shots.filter(e=>e.timeUs<2500000).every(e=>e.rpm===shots[0].rpm));
+  near(shots.find(e=>e.timeUs>=2500000).rpm,shots[0].rpm*(1+.004*20));
+  const rifle=singleWeaponBuild('经典 M1A'), source=talent('尖兵');
+  // A model input can exercise the set in isolation without six unrelated rolls.
+  const b={schema:1,build:catalog.build,id:'尖兵',kind:'model',uid:rifle.weapons.primary.uid,talents:[{uid:source,mode:'auto'}]};
+  const s={...p('ordinary').scenario,hitChance:1,headGivenHit:0,durationUs:28e6,policies:{random:'expected'}};
+  const r=api.simulateCombat(catalog,b,s);
+  assert.ok(r.events.some(e=>e.reason==='rifle-hit'));
+  assert.ok(r.events.some(e=>e.reason==='stacks-spent'));
+  assert.ok(r.events.some(e=>e.reason==='breaking-point-expired'));
+});
+
+test('solo marked kill grants one Camaraderie stack and Apex charges only after actual hits',()=>{
+  const team=timingCase(['camaraderie'],13000000);
+  team.scenario.target={kind:'entities',members:[{id:'marked',health:1},{id:'survivor',health:1e11}]};
+  team.scenario.kills={mode:'entity'};
+  const mark=run(team);
+  assert.deepEqual(events(mark,'effect.state').filter(e=>e.reason==='marked-self-kill').map(e=>e.stacks),[1]);
+  assert.ok(events(mark,'effect.state').some(e=>e.reason==='decay' && e.stacks===0));
+  team.scenario.hitChance=0;
+  assert.ok(!events(run(team),'effect.state').some(e=>e.reason==='marked-self-kill'));
+  const apex=timingCase(['apexProtocol'],2500000);
+  Object.assign(apex.builds[0].panel,{rpm:2400,pellets:1});
+  const result=run(apex);
+  const hits=events(result,'impact.hit');
+  const tier=events(result,'effect.state').find(e=>e.reason==='hit-threshold');
+  assert.equal(tier.timeUs,hits[49].timeUs);
+  assert.equal(tier.stacks,1);
+  apex.scenario.hitChance=0;
+  assert.ok(!events(run(apex),'effect.state').some(e=>e.reason==='hit-threshold'));
+});
+
+test('Tool Breaker fires its stock automatic weapon without inventing enemy skill objects or granting a mark',()=>{
+  const b=singleWeaponBuild('天命之眼'), w=catalog.weapons.find(w=>w.name==='天命之眼');
+  const check=api.weaponSupport(catalog,w);
+  assert.deepEqual(check.reasons,[]);
+  const uid=check.fixed[0];
+  const s={...p('ordinary').scenario,durationUs:3e6};
+  const run=api.simulateCombat(catalog,b,s);
+  assert.ok(run.stats.shots>0 && run.totals.effective>0);
+  assert.equal(api.describeTalent(catalog,uid).scope,'outside');
+  b.talents=[{uid,mode:'off'}];
+  assert.deepEqual(api.simulateCombat(catalog,b,s).totals,run.totals);
 });

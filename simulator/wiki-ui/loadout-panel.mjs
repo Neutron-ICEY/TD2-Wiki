@@ -4,8 +4,11 @@ import {
   defaultGear, defaultWeapon, equippedModel, fittingMods, gearModOptions,
   gearRollSlots, resolveFighter, weaponRollSlots,
 } from '../loadout.mjs';
+import {pickerArt} from '../../ui/calculators/picker-art.mjs';
+import {fetchData} from './platform.mjs';
+import {searchRows} from '../../ui/search/index.mjs';
 import {WHIPLASH} from '../extra-mechanisms.mjs';
-import {describeTalent} from '../mechanisms.mjs';
+import {describeTalent, setTalentParents} from '../mechanisms.mjs';
 import {
   ATTRIBUTE_GROUPS, BUILD_COLOR_PRESETS, CATEGORY_NAMES, EXTRA_OVERRIDE_DEFS, WEAPON_SLOT_NAMES,
   QUALITY_NAMES, STAT_LABELS, TALENT_INLINE_PARAMS, WEAPON_SOCKET_NAMES, assetUrl, attributeColor, badge, buildColorValue, editorChoice, editorRow, equipmentRollEditor, el, rollIconKey, socketField, talentSlot, findSpecWeaponTier3,
@@ -259,7 +262,7 @@ export function renderLoadoutPanel(container, ctx) {
             document.removeEventListener('pointerdown', closeOnOutside, true);
           }
         };
-        document.addEventListener('pointerdown', closeOnOutside, true);
+        document.addEventListener('pointerdown', closeOnOutside, {capture: true, signal: ctx.signal});
       }
     },
   });
@@ -460,6 +463,32 @@ function inventoryArt(manifest, source, emblem = null, className = '') {
       left: -100 * fit.x / fit.w + '%', top: -100 * fit.y / fit.h + '%'}}, img)) : img;
   return el('div', {className: 'inventory-art ' + className},
     emblem ? el('img', {loading, src: emblem, alt: '', className: 'inventory-emblem'}) : null, window);
+}
+
+let pickerIndex, pickerRequest;
+function pickerSearch(list, redraw) {
+  let waiting = false;
+  return (groups, query) => {
+    if (!query.trim()) return groups;
+    if (pickerIndex) return [{label: '搜索结果', rows: searchRows(pickerIndex, groups.flatMap(g => g.rows), query)}];
+    list.replaceChildren(el('div', {role:'status', className:'row-inline'}, el('td2-loading', {variant:'compact'}), '正在加载'));
+    if (!waiting) {
+      waiting = true;
+      pickerRequest ??= fetchData('picker-search.json').then(response => {
+        if (!response.ok) throw Error('无法加载搜索索引');
+        return response.json();
+      }).then(index => { pickerIndex = index; }).finally(() => { pickerRequest = null; });
+      pickerRequest.then(() => {
+        waiting = false;
+        if (list.isConnected) redraw();
+      }, () => {
+        waiting = false;
+        if (list.querySelector('[role=status]')) list.replaceChildren(el('div', {role:'status'}, '搜索索引加载失败 ',
+          el('button', {type:'button', className:'hud-btn hud-btn-sm', onClick:redraw}, '重试')));
+      });
+    }
+    return [];
+  };
 }
 
 function openWeaponDrawer(ctx, slot, main) {
@@ -674,30 +703,47 @@ function classifyTalentOrigin(catalog, build, uid) {
   return {group: 3, qCls: 'is-q-highend', isNamedPerfect: isNamedItemTalent(catalog, uid)};
 }
 
-function augmentSwitch(aug, onMutate) {
-  const enabled = aug.states.some(state => state.augmentEnabled !== false);
-  const button = (value, label) => el('button', {type: 'button', 'aria-pressed': String(value === enabled),
-    className: value === enabled ? (value ? 'active' : 'active is-off') : '',
-    onClick: () => {
-      for (const state of aug.states) state.augmentEnabled = value;
-      onMutate(true);
-    }}, label);
-  return el('div', {className: 'segmented segmented-sm talent-mode-seg', role: 'group', 'aria-label': aug.name + '开关'},
-    button(false, '禁用'), button(true, '启用'));
+const binaryModes = [['off', '禁用'], ['auto', '启用']];
+
+function talentModeSwitch(name, mode, options, change, lockedOff = false) {
+  return el('div', {className: 'segmented segmented-sm talent-mode-seg', role: 'group',
+    'aria-label': name + (options === binaryModes ? '开关' : '状态')},
+    ...options.map(([value, label]) => el('button', {type: 'button',
+      className: value === mode ? 'active' + (value === 'auto' ? '' : ' is-' + value) : '',
+      'aria-pressed': String(mode === value), disabled: value === 'off' && lockedOff,
+      title: value === 'off' && lockedOff ? '此武器的扳机或供弹方式需要该天赋' : null,
+      onClick: () => { if (value !== mode) change(value); }}, label)));
 }
 
-function augmentRowClass(aug) {
-  return 'talent-row is-q-proto' + (aug.states.every(state => state.augmentEnabled === false) ? ' is-disabled' : '');
+function talentCard({name, quality, icon, perfect, note, controls, off}) {
+  return el('div', {className: 'talent-row ' + quality, 'data-talent-mode': off ? 'off' : 'on'},
+    el('div', {className: 'talent-row-top'},
+      el('span', {className: 'row-inline talent-row-heading'},
+        icon ? el('img', {src: icon, alt: '', className: 'talent-row-icon'}) : null,
+        el('span', {className: 'talent-row-name' + (perfect ? ' is-perfect-name' : '')}, name)),
+      el('div', {className: 'talent-row-controls'}, ...controls)),
+    note ? el('div', {className: 'talent-row-note'}, note) : null);
+}
+
+function augmentCard(aug, change, scopeTag) {
+  const off = aug.states.every(state => state.augmentEnabled === false);
+  return talentCard({name: aug.name, quality: 'is-q-proto', icon: aug.iconUrl, off,
+    note: scopeTag ? el('span', {}, renderProtoRichText(aug.desc, aug.parameters), ' ', scopeTag)
+      : renderProtoRichText(aug.desc, aug.parameters),
+    controls: [talentModeSwitch(aug.name, off ? 'off' : 'auto', binaryModes, mode => {
+      for (const state of aug.states) state.augmentEnabled = mode !== 'off';
+      change();
+    })]});
 }
 
 function renderBonusesAndTalentsSection(container, ctx, fighter) {
-  const {catalog, protoDb, manifest, build, onMutate} = ctx;
+  const {catalog, protoDb, manifest, build, onTalentChange} = ctx;
   const db = catalog.combat;
 
   // Exclude specialization nodes (already controlled in Specialization bar) and passive stat grants
   const specTalentUids = new Set(build.specialization?.talents ?? []);
   const visibleControls = fighter.controls.filter(c =>
-    !c.def.outsideWeaponDps && !['passive', 'itemCount'].includes(c.def.adapter) && !specTalentUids.has(c.def.uid),
+    !['passive', 'itemCount'].includes(c.def.adapter) && !specTalentUids.has(c.def.uid),
   );
   const protoAugs = collectBuildPrototypeAugments(protoDb, manifest, build, fighter.sums.augmentEfficiency ?? 0);
   const activeAugments = protoAugs.dps.filter(aug => !aug.carried);
@@ -748,19 +794,19 @@ function renderBonusesAndTalentsSection(container, ctx, fighter) {
     };
 
     const ctrlNodes = [];
-    if (nonDps) {
-      const tagMap = {
-        'fixed-active': ['固定生效', '已融入武器基础属性，始终生效'],
-        'baseline-only': ['仅算白板', '机制难以在单靶纯 DPS 中客观量化，按白板武器计算'],
-        'non-dps': ['不计入 DPS', '该效果不直接影响武器输出，仅作展示'],
-      };
-      const [tagText, tagTip] = tagMap[def.displayTag] ?? tagMap['non-dps'];
-      ctrlNodes.push(el('span', {className: 'talent-status-tag', title: tagTip}, tagText));
-    } else if (!def.adapter) {
-      ctrlNodes.push(el('span', {className: 'badge badge-warn'}, '机制未适配'));
+    const parent = setTalentParents[def.adapter];
+    const parentInactive = parent && !fighter.controls.some(c => c.def.adapter === parent && c.control.mode !== 'off');
+    if (parentInactive) {
+      ctrlNodes.push(badge('需启用四件套', '', '装备并启用对应四件套后生效'));
+    } else if (nonDps) {
+      if (def.adapter === 'plague') ctrlNodes.push(badge('不计入伤害计算', '', '瘟疫叠层、跳伤和传播的实战差异较大，仅计算武器子弹伤害'));
+      else if (def.displayTag === 'fixed-active') ctrlNodes.push(badge('固定生效', '', '已计入装备属性'));
+      else if (['pending', 'unknown'].includes(def.scope) || !def.scope && (def.displayTag === 'baseline-only' || !def.adapter && !def.outsideWeaponDps && def.status !== 'outside'))
+        ctrlNodes.push(badge('机制未计入', 'warn', def.reason));
+      else ctrlNodes.push(badge('不计入伤害计算', '', def.reason));
     }
 
-    if (!nonDps) {
+    if (!nonDps && !parentInactive) {
       if (def.adapter === 'negotiator' && isEnabled) {
         const cap = hasNegotiatorChest ? 5 : 3;
         const curMarks = clamp(Number(current.marks ?? 1) || 1, 1, cap);
@@ -771,7 +817,7 @@ function renderBonusesAndTalentsSection(container, ctx, fighter) {
             const val = clamp(Number(mSel.value) || 1, 1, cap);
             if (curMode === 'max') setTalentEntry({uid: def.uid, mode: 'max', ...(val > 1 && {marks: val})});
             else setTalentEntry(val === 1 ? null : {uid: def.uid, mode: 'auto', marks: val});
-            onMutate(true);
+            onTalentChange();
           },
         }, ...Array.from({length: cap}, (_, i) => i + 1).map(n => el('option', {
           value: String(n),
@@ -788,7 +834,7 @@ function renderBonusesAndTalentsSection(container, ctx, fighter) {
           style: {width: '62px', minHeight: '24px', fontSize: '12px'},
           onChange: () => {
             (build.talentParameters ??= {})[def.adapter] = clamp(Number(num.value) || 0, paramCfg.min, paramCfg.max);
-            onMutate(false);
+            onTalentChange();
           },
         });
         ctrlNodes.push(el('span', {className: 'muted'}, paramCfg.label), num);
@@ -809,77 +855,40 @@ function renderBonusesAndTalentsSection(container, ctx, fighter) {
             setTalentEntry(null);
           }
         }
-        onMutate(true);
+        if (def.adapter === 'negotiatorChest' && nextMode === 'off') {
+          const negotiator = fighter.controls.find(c => c.def.adapter === 'negotiator');
+          const markControl = build.talents.find(t => t.uid === negotiator?.def.uid);
+          if (markControl?.marks > 3) markControl.marks = 3;
+        }
+        onTalentChange();
       };
 
-      if (def.adapter === 'bighorn') {
-        ctrlNodes.push(el('div', {className: 'segmented segmented-sm talent-mode-seg', role: 'group', 'aria-label': `${def.name}状态`},
-          el('button', {type: 'button', className: curMode === 'off' ? 'active is-off' : '', onClick: () => applyMode('off')}, '禁用'),
-          el('button', {type: 'button', className: curMode === 'auto' ? 'active' : '', onClick: () => applyMode('auto')}, '关镜'),
-          el('button', {type: 'button', className: curMode === 'max' ? 'active is-max' : '', onClick: () => applyMode('max')}, '开镜'),
-        ));
-      } else if (def.hasDynamicState && def.adapter !== 'coyote') {
-        ctrlNodes.push(el('div', {className: 'segmented segmented-sm talent-mode-seg', role: 'group', 'aria-label': `${def.name}状态`},
-          el('button', {type: 'button', className: curMode === 'off' ? 'active is-off' : '', onClick: () => applyMode('off')}, '禁用'),
-          el('button', {type: 'button', className: curMode === 'auto' ? 'active' : '', onClick: () => applyMode('auto')}, '实战'),
-          el('button', {type: 'button', className: curMode === 'max' ? 'active is-max' : '', onClick: () => applyMode('max')}, '满层'),
-        ));
-      } else {
-        ctrlNodes.push(el('div', {className: 'segmented segmented-sm talent-mode-seg', role: 'group', 'aria-label': `${def.name}开关`},
-          el('button', {type: 'button', className: !isEnabled ? 'active is-off' : '', onClick: () => applyMode('off')}, '禁用'),
-          el('button', {type: 'button', className: isEnabled ? 'active' : '', onClick: () => applyMode('auto')}, '启用'),
-        ));
-      }
+      const options = def.adapter === 'bighorn' ? [['off', '禁用'], ['auto', '关镜'], ['max', '开镜']]
+        : def.hasDynamicState && def.adapter !== 'coyote' ? [['off', '禁用'], ['auto', '实战'], ['max', '满层']] : binaryModes;
+      const weapon = slotWeaponModel(catalog, build);
+      const fixed = weapon && ['binary', 'charge', 'bulletKing'].includes(def.adapter)
+        && grantOptions(catalog, weapon.uid, weapon.quality).fixed.includes(def.uid);
+      ctrlNodes.push(talentModeSwitch(def.name, options === binaryModes && isEnabled ? 'auto' : curMode, options, applyMode, fixed));
     }
 
-    const tooltipNode = renderTalentTooltip(catalog, def);
-    const icon = talentIconUrl(manifest, def.uid, def.name);
-    const nameCls = 'talent-row-name' + (origin.isNamedPerfect ? ' is-perfect-name' : '');
-    list.append(el('div', {className: `talent-row ${origin.qCls}${!nonDps && !isEnabled ? ' is-disabled' : ''}`},
-      el('div', {className: 'talent-row-top'},
-        el('span', {className: 'row-inline', style: {gap: '6px'}},
-          icon ? el('img', {src: icon, alt: '', className: 'talent-row-icon'}) : null,
-          el('span', {className: nameCls}, def.name),
-        ),
-        el('div', {className: 'talent-row-controls'}, ...ctrlNodes),
-      ),
-      tooltipNode ? el('div', {className: 'talent-row-note'}, tooltipNode) : null,
-    ));
+    list.append(talentCard({name: def.name, quality: origin.qCls, perfect: origin.isNamedPerfect,
+      icon: talentIconUrl(manifest, def.uid, def.name), note: renderTalentTooltip(catalog, def),
+      controls: ctrlNodes, off: parentInactive || !nonDps && !isEnabled}));
   };
-
-  // Render Group 0 (武器), then weapon prototype augments, then Groups 1..3 (奇特 -> 绿装 -> 金装), then gear prototype augments
-  const renderProtoDpsRow = aug => el('div', {className: augmentRowClass(aug)},
-    el('div', {className: 'talent-row-top'},
-      el('span', {className: 'row-inline', style: {gap: '6px'}},
-        aug.iconUrl ? el('img', {src: aug.iconUrl, alt: aug.name, className: 'talent-row-icon'}) : null,
-        el('span', {className: 'talent-row-name'}, aug.name),
-        el('span', {className: 'muted'}, aug.slotLabel),
-      ),
-      el('div', {className: 'talent-row-controls'}, el('b', {className: 'num'}, aug.primaryStr), augmentSwitch(aug, onMutate)),
-    ),
-    aug.desc ? el('div', {className: 'talent-row-note'}, renderProtoRichText(aug.desc, aug.preview?.parameters)) : null,
-  );
 
   const weaponAugDps = activeAugments.filter(a => a.weapon);
   const gearAugDps = activeAugments.filter(a => !a.weapon);
 
   for (const item of orderedControls.filter(x => x.origin.group === 0)) renderControlRow(item);
-  for (const aug of weaponAugDps) list.append(renderProtoDpsRow(aug));
+  for (const aug of weaponAugDps) list.append(augmentCard(aug, onTalentChange));
   for (const item of orderedControls.filter(x => x.origin.group > 0)) renderControlRow(item);
-  for (const aug of gearAugDps) list.append(renderProtoDpsRow(aug));
+  for (const aug of gearAugDps) list.append(augmentCard(aug, onTalentChange));
 
   for (const aug of protoAugs.nonDps) {
-    const detailText = aug.entries.map(e => e.slotLabel + ' Lv.' + e.level + (aug.entries.length > 1 ? ' · ' + e.valueStr : '')).join(' + ');
-    list.append(el('div', {className: augmentRowClass(aug)},
-      el('div', {className: 'talent-row-top'},
-        el('span', {className: 'row-inline', style: {gap: '6px'}},
-          aug.iconUrl ? el('img', {src: aug.iconUrl, alt: aug.name, className: 'talent-row-icon'}) : null,
-          el('span', {className: 'talent-row-name'}, aug.name),
-        ),
-        el('div', {className: 'talent-row-controls'}, el('b', {className: 'num'}, aug.totalStr), augmentSwitch(aug, onMutate)),
-      ),
-      el('div', {className: 'talent-row-note'}, detailText),
-    ));
+    const randomStatus = protoDb.augments[aug.uid].name.en === 'Amalgam';
+    list.append(augmentCard(aug, onTalentChange, randomStatus
+      ? badge('机制未计入', 'warn', '随机状态的种类、持续时间和派生伤害未模拟')
+      : badge('不计入伤害计算', '', '此强化的面板参数不直接产生普通武器伤害')));
   }
 
   if (!totalTalents) {
@@ -891,37 +900,27 @@ function renderBonusesAndTalentsSection(container, ctx, fighter) {
 }
 
 function renderLinkedTalents(container, ctx, fighter) {
-  const {catalog, protoDb, manifest, build, onMutate} = ctx;
+  const {catalog, protoDb, manifest, build, onTalentChange} = ctx;
+  const list = el('div', {className: 'talent-control-list'});
   const sec = el('section', {className: 'hud-section linked-talents'},
     el('div', {className: 'hud-sec-head'}, el('h2', {className: 'hud-sec-title'}, '联动天赋')));
   if (linkedWhiplash(build)) {
     const weapon = slotWeaponModel(catalog, build, 'sidearm');
     const [uid] = grantOptions(catalog, weapon.uid, weapon.quality).fixed;
     const def = describeTalent(catalog, uid), enabled = build.extraMechanisms?.whiplash === true;
-    const toggle = el('input', {type: 'checkbox', checked: enabled, 'aria-label': def.name, onChange: () => {
-      build.extraMechanisms = {...build.extraMechanisms, whiplash: toggle.checked};
-      onMutate(true);
-    }});
-    const qualityClass = weapon.kind === 'exotic' ? 'is-q-exotic' : 'is-q-highend';
-    const namedClass = isNamedItemTalent(catalog, uid, weapon.uid, weapon.quality) ? ' is-perfect-name' : '';
-    sec.append(el('div', {className: 'talent-row ' + qualityClass + (enabled ? '' : ' is-disabled')},
-      el('div', {className: 'talent-row-top'},
-        el('span', {className: 'row-inline'}, el('img', {src: talentIconUrl(manifest, uid, def.name), alt: '', className: 'talent-row-icon'}),
-          el('b', {className: 'talent-row-name' + namedClass}, def.name)),
-        el('label', {className: 'inline-toggle'}, toggle, enabled ? '启用' : '禁用')),
-      el('div', {className: 'talent-row-note'}, renderTalentTooltip(catalog, def))));
+    const toggle = talentModeSwitch(def.name, enabled ? 'auto' : 'off', binaryModes, mode => {
+      build.extraMechanisms = {...build.extraMechanisms, whiplash: mode !== 'off'};
+      onTalentChange();
+    });
+    list.append(talentCard({name: def.name, quality: weapon.kind === 'exotic' ? 'is-q-exotic' : 'is-q-highend',
+      perfect: isNamedItemTalent(catalog, uid, weapon.uid, weapon.quality), off: !enabled,
+      icon: talentIconUrl(manifest, uid, def.name), note: renderTalentTooltip(catalog, def), controls: [toggle]}));
   }
   const {dps} = collectBuildPrototypeAugments(protoDb, manifest, build, fighter?.sums.augmentEfficiency ?? 0);
   for (const aug of dps.filter(a => a.carried)) {
-    sec.append(el('div', {className: augmentRowClass(aug)},
-      el('div', {className: 'talent-row-top'}, el('span', {className: 'row-inline', style: {gap: '6px'}},
-        el('img', {src: aug.iconUrl, alt: '', className: 'talent-row-icon'}),
-        el('span', {className: 'talent-row-name'}, `${aug.name} Lv.${aug.level}`),
-        el('span', {className: 'muted'}, aug.slotLabel)),
-        el('div', {className: 'talent-row-controls'}, el('b', {className: 'num'}, aug.primaryStr), augmentSwitch(aug, onMutate))),
-      el('div', {className: 'talent-row-note'}, renderProtoRichText(aug.desc, aug.preview?.parameters))));
+    list.append(augmentCard(aug, onTalentChange));
   }
-  if (sec.querySelector('.talent-row')) container.append(sec);
+  if (list.childElementCount) { sec.append(list); container.append(sec); }
 }
 
 function renderExtraOverridesSection(container, ctx) {
@@ -1047,8 +1046,8 @@ function renderStatSummarySection(container, ctx, fighter) {
   const paradoxK = fighter.prototypeAugments?.paradoxRefill ?? 0;
   let magNode = String(p.magazine);
   if (paradoxP > 0 && paradoxK > 0) {
-    const expCap = paradoxP * paradoxK >= 1 ? '∞' : String(Number((p.magazine / (1 - paradoxP * paradoxK)).toFixed(1)));
-    magNode = [String(p.magazine), el('span', {className: 'stat-val-note muted'}, `（期望容量 ${expCap}）`)];
+    const expCap = paradoxP * paradoxK >= 1 ? '∞' : String(Math.trunc(p.magazine / (1 - paradoxP * paradoxK)));
+    magNode = [String(p.magazine), el('span', {className: 'stat-val-note muted', title: '按每次射击一次返弹机会估算，未扣除满匣溢出。实际射击和装填由逐事件模拟。'}, `（期望容量 ${expCap}）`)];
   }
 
   const cells = [
@@ -1236,16 +1235,22 @@ function renderWeaponDrawer(body, ctx, slot, main, heading, actions) {
       el('div', {className: 'hud-sec-head'}, el('h3', {className: 'hud-sec-title'}, '更换武器')),
     );
     let searchQ = '';
+    const cards = new Map();
     let catFilter = 'ALL';
     let kindFilter = 'ALL';
 
     const searchInp = el('input', {
-      type: 'search', className: 'picker-search', placeholder: '搜索武器名称或英文原名…',
+      type: 'search', className: 'picker-search', placeholder: '搜索武器名、型号或拼音…',
       onInput: () => { searchQ = searchInp.value.trim().toLowerCase(); renderList(); },
     });
     const allCandidates = catalog.weapons.filter(w => w.kind !== 'signature' && weaponDestination(catalog, build, slot, w));
     const categories = slot === 'sidearm' ? ['Pistol'] : ['AssaultRifle', 'SubMachinegun', 'LightMachinegun', 'Rifle', 'SniperRifle', 'Shotgun'];
     for (const w of allCandidates) if (!categories.includes(w.category)) categories.push(w.category);
+    const qualityRank = {exotic: 0, named: 1, normal: 2};
+    const byCategory = categories.map(key => ({key, label: CATEGORY_NAMES[key] ?? key,
+      rows: allCandidates.filter(w => w.category === key)
+        .sort((a,b) => qualityRank[a.kind] - qualityRank[b.kind] || a.name.localeCompare(b.name, 'zh-CN'))
+    }));
     const catSel = el('select', {style: {width: 'auto'}, onChange: () => { catFilter = catSel.value; renderList(); }},
       el('option', {value: 'ALL'}, '全部类别'),
       ...categories.map(c => el('option', {value: c}, CATEGORY_NAMES[c] ?? c)),
@@ -1258,35 +1263,24 @@ function renderWeaponDrawer(body, ctx, slot, main, heading, actions) {
     );
 
     const listWrap = el('div', {className: 'picker-list', style: {marginTop: '8px'}});
+    const filterGroups = pickerSearch(listWrap, renderList);
     pickerSec.append(el('div', {className: 'picker-toolbar'}, searchInp, catSel, kindSel), listWrap);
     body.append(pickerSec);
 
     function renderList() {
       listWrap.replaceChildren();
-      const filtered = allCandidates.filter(w => {
-        if (catFilter !== 'ALL' && w.category !== catFilter) return false;
-        if (kindFilter !== 'ALL' && w.kind !== kindFilter) return false;
-        if (searchQ) {
-          const en = (manifest?.weaponEn?.[w.uid.toUpperCase()] ?? '').toLowerCase();
-          if (!w.name.toLowerCase().includes(searchQ) && !en.includes(searchQ)) return false;
-        }
-        return true;
-      });
-      if (!filtered.length) { listWrap.append(el('p', {className: 'muted'}, '未找到匹配的武器。')); return; }
-
-      const qualityRank = {exotic: 0, named: 1, normal: 2};
-      for (const cat of categories) {
-        const groupItems = filtered
-          .filter(w => w.category === cat)
-          .sort((a, b) => (qualityRank[a.kind] ?? 9) - (qualityRank[b.kind] ?? 9) || a.name.localeCompare(b.name, 'zh-CN'));
+      const groups = byCategory.filter(g => catFilter === 'ALL' || catFilter === g.key)
+        .map(g => kindFilter === 'ALL' ? g : {...g, rows:g.rows.filter(w => w.kind === kindFilter)});
+      for (const {label, rows: groupItems} of filterGroups(groups, searchQ)) {
         if (!groupItems.length) continue;
 
         const grid = el('div', {className: 'navbox-grid'});
         for (const w of groupItems) {
+          if (cards.has(w.uid)) { grid.append(cards.get(w.uid)); continue; }
           const qKey = weaponQualityKey(w);
           const limits = weaponStatus.get(w.uid).reasons;
           const selected = currentWeapon?.uid === w.uid;
-          grid.append(el('button', {
+          const card = el('button', {
             type: 'button',
             disabled: main && limits.length > 0,
             title: limits.length ? w.name + ' · 暂不能作为计算武器 · ' + limits.join('、') : w.name,
@@ -1306,18 +1300,21 @@ function renderWeaponDrawer(body, ctx, slot, main, heading, actions) {
               drawContent();
             },
           },
-            inventoryArt(manifest, manifest.weapons[w.uid], null, 'picker-item-art'),
+            pickerArt(() => inventoryArt(manifest, manifest.weapons[w.uid], null, 'picker-item-art')),
             el('span', {className: 'picker-item-name td2-name-window'}, el('span', {className: 'td2-name-motion'}, w.name)),
-          ));
+          );
+          cards.set(w.uid, card);
+          grid.append(card);
         }
         listWrap.append(el('div', {className: 'navbox-group'},
           el('div', {className: 'navbox-group-head'},
-            el('span', {}, CATEGORY_NAMES[cat] ?? cat),
+            el('span', {}, label),
             el('span', {className: 'muted'}, `${groupItems.length} 把`),
           ),
           grid,
         ));
       }
+      if (!listWrap.childElementCount) listWrap.append(el('p', {className: 'muted'}, '未找到匹配的武器。'));
     }
     renderList();
   };
@@ -1488,10 +1485,12 @@ function renderGearDrawer(body, ctx, slot, heading, actions) {
       ),
     );
     let searchQ = '';
+    const cards = new Map();
     let qFilter = 'ALL';
+    const bySlot = manifest.armorPicker.map(g => ({...g, rows:g.rows.filter(row => row.slot === slot)}));
 
     const searchInp = el('input', {
-      type: 'search', className: 'picker-search', placeholder: '搜索装备名、品牌或装备组…',
+      type: 'search', className: 'picker-search', placeholder: '搜索装备、品牌、装备组或拼音…',
       onInput: () => { searchQ = searchInp.value.trim().toLowerCase(); renderList(); },
     });
     const qSel = el('select', {'aria-label': '防具分类', style: {width: 'auto'}, onChange: () => { qFilter = qSel.value; renderList(); }},
@@ -1499,23 +1498,23 @@ function renderGearDrawer(body, ctx, slot, heading, actions) {
       ...manifest.armorPicker.map(group => el('option', {value: group.key}, group.label)));
 
     const listWrap = el('div', {className: 'picker-list armor-picker', style: {marginTop: '8px'}});
+    const filterGroups = pickerSearch(listWrap, renderList);
     pickerSec.append(el('div', {className: 'picker-toolbar'}, searchInp, qSel), listWrap);
     body.append(pickerSec);
 
     function renderList() {
       listWrap.replaceChildren();
-      for (const group of manifest.armorPicker) {
-        if (qFilter !== 'ALL' && qFilter !== group.key) continue;
-        const groupItems = group.rows.filter(row => row.slot === slot &&
-          (row.name + ' ' + (db.sets[db.items[row.uid].wikiId]?.name ?? '')).toLowerCase().includes(searchQ));
+      const groups = bySlot.filter(g => qFilter === 'ALL' || g.key === qFilter);
+      for (const {label, rows: groupItems} of filterGroups(groups, searchQ)) {
         if (!groupItems.length) continue;
 
         const grid = el('div', {className: 'navbox-grid'});
         for (const {uid, members, name, icon} of groupItems) {
+          if (cards.has(uid)) { grid.append(cards.get(uid)); continue; }
           const it = db.items[uid];
           const set = db.sets[it.wikiId];
           const selected = members.includes(piece?.uid);
-          grid.append(el('button', {
+          const card = el('button', {
             type: 'button',
             className: `picker-item q-${gearQualityKey(it, set)}${selected ? ' selected' : ''}`,
             title: name, 'aria-label': name, 'aria-pressed': String(selected),
@@ -1539,13 +1538,15 @@ function renderGearDrawer(body, ctx, slot, heading, actions) {
               body.scrollTop = 0;
             },
           },
-            icon ? el('img', {className: 'picker-navigation-icon', loading: 'lazy', src: assetUrl(icon), alt: ''}) : null,
+            icon ? pickerArt(() => el('img', {className: 'picker-navigation-icon', decoding: 'async', src: assetUrl(icon), alt: ''})) : null,
             el('span', {className: 'picker-item-name td2-name-window'}, el('span', {className: 'td2-name-motion'}, name)),
-          ));
+          );
+          cards.set(uid, card);
+          grid.append(card);
         }
         listWrap.append(el('div', {className: 'navbox-group'},
           el('div', {className: 'navbox-group-head'},
-            el('span', {}, group.label),
+            el('span', {}, label),
             el('span', {className: 'muted'}, `${groupItems.length} 件`),
           ),
           grid,

@@ -3,7 +3,7 @@ import {BUILD} from './data-build.mjs';
 export {BUILD};
 export const SCHEMA = 1;
 export const RULESET = 'ordinary-pve-1';
-export const COMBAT_RULESET = 'combat-pve-5';
+export const COMBAT_RULESET = 'combat-pve-6';
 export const EVIDENCE = Object.freeze({
   native: 'native-formula', current: 'current-behavior', historical: 'historical-support',
   policy: 'simulation-assumption', unknown: 'unresolved', future: 'unimplemented',

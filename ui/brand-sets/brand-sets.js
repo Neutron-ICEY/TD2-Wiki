@@ -1149,8 +1149,7 @@
   var reduced = matchMedia('(prefers-reduced-motion: reduce)');
   var entries = new Map();
   var navbox = null;
-  var loadout = null;
-  var drawer = null;
+  var simulatorPanels = [];
   var pending = false;
   function schedule() {
     if (pending) return;
@@ -1174,8 +1173,7 @@
       entries.set(link, {window: window, text: text, distance: -1, animation: null});
       resize.observe(window);
     });
-    [loadout, drawer].forEach(function (root) {
-      if (!root) return;
+    simulatorPanels.forEach(function (root) {
       root.querySelectorAll('.td2-name-window').forEach(function (window) {
         if (entries.has(window)) return;
         entries.set(window, {window: window, text: window.firstElementChild, distance: -1, animation: null});
@@ -1210,16 +1208,15 @@
   var changes = new MutationObserver(schedule);
   function attachNavbox() {
     var current = document.querySelector('#mw-content-text .td2-navbox');
-    var currentLoadout = document.querySelector('.td2-simulator #loadoutPanel');
-    var currentDrawer = document.querySelector('.td2-simulator #slotDrawerBody');
-    if (current === navbox && currentLoadout === loadout && currentDrawer === drawer) return;
+    // The previous published simulator still uses the two ID selectors during rollout.
+    var panels = document.querySelectorAll('.td2-simulator :is([data-sim=loadoutPanel], [data-sim=slotDrawerBody], #loadoutPanel, #slotDrawerBody)');
+    if (current === navbox && panels.length === simulatorPanels.length &&
+        simulatorPanels.every(function (panel, i) { return panel === panels[i]; })) return;
     changes.disconnect();
     navbox = current;
-    loadout = currentLoadout;
-    drawer = currentDrawer;
+    simulatorPanels = Array.from(panels);
     if (navbox) changes.observe(navbox, {subtree: true, childList: true, attributes: true, attributeFilter: ['hidden']});
-    if (loadout) changes.observe(loadout, {subtree: true, childList: true});
-    if (drawer) changes.observe(drawer, {subtree: true, childList: true});
+    simulatorPanels.forEach(function (panel) { changes.observe(panel, {subtree: true, childList: true}); });
     schedule();
   }
   document._td2NavboxMotion = attachNavbox;

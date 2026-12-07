@@ -98,22 +98,41 @@ export function resolvePrototype(catalog,entry,category) {
   return {options,primary,contributions,talent,augment};
 }
 
-// One script reads the final panel attribute. The dictionary specifies efficiency but
-// not multi-item stacking. Model one roll at the summed panel chance, capped at 100%.
-export function resolveAugments(db,augments,efficiency) {
-  const result={echoChance:0,paradoxChance:0,paradoxRefill:0};
-  for (const a of augments) {
-    const {parameters}=prototypeAugmentPreview(db,a.uid,a.level,{mode:a.mode??'PvE',efficiency:a.efficiency??efficiency});
-    if (a.enabled===false) continue;
-    if (!isCombatAugment(a.uid)) continue;
-    const chance=parameters.find(p=>p.panelAttribute)?.panelValue;
-    check(Number.isFinite(chance) && chance>=0,'Invalid Prototype panel chance');
-    const key=a.uid===ECHO?'echoChance':'paradoxChance';
-    result[key]=Math.min(1,result[key]+chance);
-    if (a.uid===PARADOX) {
-      const refill=parameters.find(p=>db.attributes[p.attribute].key==='talent_augment_paradox_ammo_refill')?.raw;
-      check(Number.isSafeInteger(refill) && refill>=0,'Invalid Paradox refill');
-      result.paradoxRefill=Math.max(result.paradoxRefill,refill);
+// One script reads the final panel value across enabled items. Fixed payloads (rounds,
+// seconds, resistance) belong to the script and are not multiplied by the item count.
+export function aggregateAugmentParameters(db, augments, efficiency) {
+  const previews = augments.map(a => ({
+    enabled: a.enabled !== false,
+    params: prototypeAugmentPreview(db, a.uid, a.level, {
+      mode: a.mode ?? 'PvE', efficiency: a.efficiency ?? efficiency,
+    }).parameters,
+  }));
+  const active = previews.filter(p => p.enabled);
+  return previews[0].params.map((param, i) => {
+    if (!param.panelAttribute) {
+      const values = (active.length ? active : previews).map(p => p.params[i].raw);
+      return {...param, raw: Math.max(...values)};
+    }
+    let value = active.reduce((sum, p) => sum + p.params[i].panelValue, 0);
+    check(Number.isFinite(value) && value >= 0, 'Invalid Prototype panel value');
+    if (db.attributes[param.attribute].key.endsWith('_activation_chance')) value = Math.min(1, value);
+    return {...param, panelValue: value};
+  });
+}
+
+export function resolveAugments(db, augments, efficiency) {
+  const result = {echoChance: 0, paradoxChance: 0, paradoxRefill: 0};
+  for (const uid of [ECHO, PARADOX]) {
+    const equipped = augments.filter(a => a.uid === uid && a.enabled !== false);
+    if (!equipped.length) continue;
+    const params = aggregateAugmentParameters(db, equipped, efficiency);
+    const chance = params.find(p => p.panelAttribute).panelValue;
+    if (uid === ECHO) result.echoChance = chance;
+    else {
+      result.paradoxChance = chance;
+      const refill = params.find(p => db.attributes[p.attribute].key === 'talent_augment_paradox_ammo_refill').raw;
+      check(Number.isSafeInteger(refill) && refill >= 0, 'Invalid Paradox refill');
+      result.paradoxRefill = refill;
     }
   }
   return result;

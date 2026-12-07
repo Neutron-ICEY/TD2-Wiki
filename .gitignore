@@ -166,3 +166,7 @@ token.json
 /simulator/compat/
 /tools/damage_simulator/wiki_comparison.browser.cjs
 /tests/test_wiki_loadouts.mjs
+
+# Public calculator resource and search modules.
+!/ui/calculators/picker-art.mjs
+!/ui/search/index.mjs
