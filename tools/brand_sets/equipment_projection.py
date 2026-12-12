@@ -4,7 +4,6 @@ from html import escape
 
 from .equipment import COUNT_FIELDS, EXCEPTION_FLAGS, dismantle_amount_text, dismantle_entries, dismantle_note, dismantle_probability_text, SLOT_VISUAL_KEYS
 from .icons import call, html_icon, mappings, resolver_source, pool_wikitext, ROW_KEYS
-from .slots import SLOT_LABELS
 
 
 def parameter(name, default=""):
@@ -83,14 +82,14 @@ def equipment_sources(base, ui, core_icons=None, include_resolver=True, brand_ca
     brand_image = "{{#if:" + guard + "|[[File:" + convention + "|240x240px|alt=" + label + "]]}}"
     # Optional icon use reuses the existing frozen brand resolver; standalone logo remains 240px.
     icon_image = "{{#if:" + guard + "|[[File:" + convention + "|24x24px|link=" + parameter("链接") + "|alt=]]}}"
-    card_image = '{{TD2Logo显示|文件=' + convention + '|名称=' + parameter('名称') + '}}'
+    card_image = '{{TD2Logo显示|文件=' + convention + '}}'
     brand_image = "{{#switch:" + parameter("用途") + "|icon=" + icon_image + "|card=" + card_image + "|#default=" + brand_image + "}}"
     guard = convention
     slot_images = {}
     for slot, key in SLOT_VISUAL_KEYS.items():
         filename = ui.get("slot_visuals", {}).get(key, {}).get("wiki_file", "")
-        slot_images[slot] = '<span class="td2-slot-image">[[File:' + filename + '|128x128px|link=|alt=' + SLOT_LABELS[slot] + ']]</span>' if filename else ""
-    logo = "{{#if:" + guard + '|<span class="td2-logo-image">[[File:' + convention + '|80x80px|link=|alt=' + label + ']]</span>}}'
+        slot_images[slot] = '<span class="td2-slot-image">[[File:' + filename + '|128x128px|link=|alt=]]</span>' if filename else ""
+    logo = "{{#if:" + guard + '|<span class="td2-logo-image">[[File:' + convention + '|80x80px|link=|alt=]]</span>}}'
     slot_switch = "{{#switch:" + parameter("部位") + "".join("|" + k + "=" + v for k,v in slot_images.items()) + "|#default=}}"
     composed = '<span class="td2-equipment-visual">' + slot_switch + logo + '</span>'
     major = {}

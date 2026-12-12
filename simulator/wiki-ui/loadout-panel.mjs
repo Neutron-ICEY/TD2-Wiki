@@ -363,7 +363,7 @@ function renderCardAttrRow(manifest, {iconKey, label, value = '', named, schemat
   const src = iconKey && uiIconUrl(manifest, iconKey);
   return el('div', {className: 'card-attr-row ' + rowCls + (named ? ' is-named' : '') + (mark ? ' is-schematic-row' : ''), title: label},
     mark ? schematicBracket() : null,
-    mark ? el('img', {className: 'card-schematic-mark', src: mark, alt: '示意图'}) : null,
+    mark ? el('img', {className: 'card-schematic-mark', src: mark, alt: ''}) : null,
     src ? el('img', {src, alt: '', className: 'card-attr-icon'}) : null,
     el('span', {className: 'card-attr-name td2-name-window'}, el('span', {className: 'td2-name-motion'}, label)),
     value !== '' ? el('span', {className: 'card-attr-val num'}, value) : null);
@@ -416,7 +416,7 @@ const modPoolColors = {
 
 function cardFooterTag(kind, icon, text, mark) {
   return el('div', {className: 'card-footer-tag ' + kind + (mark ? ' is-schematic-row' : '')},
-    mark ? schematicBracket() : null, mark ? el('img', {src: mark, alt: '示意图', className: 'card-schematic-mark'}) : null,
+    mark ? schematicBracket() : null, mark ? el('img', {src: mark, alt: '', className: 'card-schematic-mark'}) : null,
     icon ? el('img', {src: icon, alt: '', className: 'card-footer-icon'}) : null, el('span', {}, text));
 }
 
@@ -442,7 +442,17 @@ function inventorySlot(classes, quality, props, ...content) {
   return el('button', {type: 'button', ...props, className: 'slot-card td2-frame ' + classes + ' ' + qualityClasses},
     el('span', {className: 'td2-frame-corners', 'aria-hidden': 'true'},
       ...['nw', 'ne', 'sw', 'se'].map(dir => el('span', {className: 'td2-corner-node td2-corner-' + dir}))),
-    quality ? el('span', {className: 'td2-equipment-heading-accent', 'aria-hidden': 'true'}) : null, ...content);
+    quality ? el('span', {className: 'td2-equipment-heading-accent', 'aria-hidden': 'true'}) : null,
+    quality === 'prototype' ? prototypeTileLayers() : null, ...content);
+}
+
+// Native prototype_tile_bg layers: the static circuit texture plus two sweeps that only run while the augment can level up.
+function prototypeTileLayers() {
+  const layers = el('span', {className: 'proto-tile-layers', 'aria-hidden': 'true'},
+    ...['proto-tile-pattern', 'proto-tile-sweep', 'proto-tile-sweep is-second'].map(className => el('span', {className})));
+  // SeededRandomFloat01 x 2 s: both sweeps share one random phase per card.
+  layers.style.setProperty('--proto-phase', (-Math.random() * 2).toFixed(2) + 's');
+  return layers;
 }
 
 function itemHeading(name, label, icon, iconLabel, named = false) {
@@ -451,7 +461,7 @@ function itemHeading(name, label, icon, iconLabel, named = false) {
       el('span', {className: 'td2-name-motion'}, name)),
     el('div', {className: 'wiki-card-sub'},
       el('span', {className: 'wiki-q-text'}, label),
-      icon ? el('img', {className: 'wiki-slot-icon', src: icon, alt: iconLabel, title: iconLabel}) : null));
+      icon ? el('img', {className: 'wiki-slot-icon', src: icon, alt: '', title: iconLabel}) : null));
 }
 
 function inventoryArt(manifest, source, emblem = null, className = '') {
@@ -517,7 +527,7 @@ function renderWeaponCard(ctx, slot, main) {
   const art = manifest.weapons[entry.uid] ?? manifest.weapons[w.uid];
   const grants = grantOptions(catalog, w.uid, w.quality);
   const talentUids = grants.fixed.length ? grants.fixed : (entry.talent ? [entry.talent] : []);
-  const card = inventorySlot('is-weapon-card' + (main ? ' is-active-weapon' : ''), qKey,
+  const card = inventorySlot('is-weapon-card' + (main ? ' is-active-weapon' : '') + (protoSum?.canIncreaseLevel ? ' is-proto-upgradable' : ''), qKey,
     {'data-slot': slot, 'aria-label': role + ' · ' + w.name, onClick: open});
 
   // Middle column: Weapon Core (core:weapon) -> Weapon Minor (weapon:minor) -> Schematic Add
@@ -565,7 +575,7 @@ function renderWeaponCard(ctx, slot, main) {
         iconKey: index === 0 ? 'wmod:' + sk : null, rowCls: chosen.length ? 'is-wmod' : 'is-empty-mod'}))));
   }
 
-  card.append(el('img', {className: 'weapon-slot-number', src: uiIconUrl(manifest, 'equipped:' + slot), alt: String(weaponSlots.indexOf(slot) + 1)}),
+  card.append(el('img', {className: 'weapon-slot-number', src: uiIconUrl(manifest, 'equipped:' + slot), alt: ''}),
     el('div', {className: 'inventory-card weapon-card'},
     el('div', {className: 'card-identity'},
       itemHeading(w.name, qLabel, uiIconUrl(manifest, 'ammo:' + w.category), CATEGORY_NAMES[w.category], w.kind === 'named'),
@@ -631,11 +641,11 @@ function renderGearCard(ctx, {slot, rows, item, piece, proto}) {
   const slotIcon = uiIconUrl(manifest, 'slot:' + slot);
   const name = armorDisplayName(ctx, item, piece?.uid);
   const open = () => openDrawer(slotNames[slot], name || `选择${slotNames[slot]}装备`, (body, heading, actions) => renderGearDrawer(body, ctx, slot, heading, actions));
-  if (!item) return inventorySlot('is-gear-card', null, {onClick: open, 'aria-label': '选择' + slotNames[slot]},
+  if (!item) return inventorySlot('is-gear-card', null, {onClick: open, 'data-slot': slot, 'aria-label': '选择' + slotNames[slot]},
     inventoryLines('vacant-slot-lines', 'M0 0 L100 100 M0 100 L100 0'));
   const qKey = proto ? 'prototype' : gearQualityKey(item, catalog.combat.sets[item.wikiId]);
   const talents = equippedTalentUids(catalog, piece, item.quality);
-  return inventorySlot('is-gear-card', qKey, {onClick: open, 'aria-label': `${slotNames[slot]} · ${name}`},
+  return inventorySlot('is-gear-card' + (proto?.canIncreaseLevel ? ' is-proto-upgradable' : ''), qKey, {onClick: open, 'data-slot': slot, 'aria-label': `${slotNames[slot]} · ${name}`},
     el('div', {className: 'inventory-card gear-card-2col'},
       el('div', {className: 'card-identity'},
         itemHeading(name, qKey === 'named' ? '顶级' : QUALITY_NAMES[qKey], slotIcon, slotNames[slot], Boolean(item.rule?.id?.startsWith('named:'))),
@@ -750,25 +760,35 @@ function renderBonusesAndTalentsSection(container, ctx, fighter) {
   const activeAugments = protoAugs.dps.filter(aug => !aug.carried);
   const totalTalents = visibleControls.length + activeAugments.length + protoAugs.nonDps.length;
 
+  // 套装加成只列属性词条（带数值）；四件套 / 胸甲 / 背包天赋已在下方天赋列表中出现，这里不重复
+  const statBonuses = fighter.unlocked.map(u => {
+    const set = db.sets[u.set];
+    const effect = set?.effects?.find(e => e.name === u.name && (e.slot ?? null) === (u.slot ?? null));
+    return {u, set, effect};
+  }).filter(({effect}) => effect?.value != null);
+
   const sec = el('section', {className: 'hud-section'});
   sec.append(el('div', {className: 'hud-sec-head'},
     el('h2', {className: 'hud-sec-title'}, '已激活套装与天赋'),
-    el('span', {className: 'hud-sub'}, `${fighter.unlocked.length} 项套装加成 · ${totalTalents} 项天赋`),
+    el('span', {className: 'hud-sub'}, `${statBonuses.length} 项套装加成 · ${totalTalents} 项天赋`),
   ));
 
-  if (fighter.unlocked.length) {
+  if (statBonuses.length) {
     const bonusList = el('div', {className: 'set-bonus-list', style: {marginBottom: '10px'}});
-    for (const u of fighter.unlocked) {
-      const set = db.sets[u.set];
+    for (const {u, set, effect} of statBonuses) {
       const isBrand = set?.quality !== 'GearSet';
-      const matchedEffect = set?.effects?.find(e => e.name === u.name && (e.slot ?? null) === (u.slot ?? null));
-      const pieceTag = matchedEffect?.slot
-        ? (slotNames[matchedEffect.slot] ?? matchedEffect.slot)
-        : matchedEffect?.pieces != null
-          ? `${matchedEffect.pieces}件`
+      const pieceTag = effect.slot
+        ? (slotNames[effect.slot] ?? effect.slot)
+        : effect.pieces != null
+          ? `${effect.pieces}件`
           : (u.virtual ? `${u.pieces}+${u.virtual}件` : `${u.pieces}件`);
+      const value = Number(effect.value);
+      // 套装名 · 件数（胶囊，样式见 sim.css .set-bonus-count）· 词条名 · 数值；件数自带分隔，不再用「·」
       bonusList.append(el('span', {className: 'set-bonus-pill' + (isBrand ? ' is-brand' : '')},
-        `${set?.name ?? ''} (${pieceTag}) · ${u.name}`,
+        el('span', {className: 'set-bonus-set'}, set?.name ?? ''),
+        el('span', {className: 'set-bonus-count'}, pieceTag),
+        el('span', {className: 'set-bonus-name'}, u.name),
+        el('b', {className: 'set-bonus-value'}, `${value > 0 ? '+' : ''}${value}${effect.unit ?? ''}`),
       ));
     }
     sec.append(bonusList);

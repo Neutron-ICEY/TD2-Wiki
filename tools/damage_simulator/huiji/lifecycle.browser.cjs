@@ -14,7 +14,7 @@ module.exports = async function checkLifecycle(browser, origin, release) {
     const gate = new Promise(resolve => { allowRuntime = resolve; });
     await page.route(urlFor(release.runtime), async route => { await gate; await route.continue(); });
     await page.addInitScript(() => {
-      // Suspend delivery of one actual computation, both at startup and on manual rerun.
+      // Suspend delivery of one actual computation, both at startup and on an automatic rerun.
       const send = Worker.prototype.postMessage;
       window.holdCalculation = true;
       Worker.prototype.postMessage = function(message, ...rest) {
@@ -36,11 +36,12 @@ module.exports = async function checkLifecycle(browser, origin, release) {
     await ready();
     assert.equal(await status.count(), 0);
     await page.evaluate(() => { window.holdCalculation = true; });
-    await page.getByRole('button', {name:'运行模拟'}).click();
+    await host.locator('[data-sim=btnResetDefault]').click();
     await page.waitForFunction(() => !!window.resumeCalculation);
-    await host.locator('button .td2-loader--compact').waitFor();
+    await host.locator('[data-sim=runStatusText] .td2-loader--compact').waitFor();
+    assert.equal(await host.getByRole('button', {name:'运行模拟'}).count(), 0);
     await page.evaluate(() => window.resumeCalculation());
-    await host.locator('button .td2-loader--compact').waitFor({state:'detached'});
+    await host.locator('[data-sim=runStatusText] .td2-loader--compact').waitFor({state:'detached'});
 
     await page.route(urlFor(release.data['combat.json'].title),
       route => route.fulfill({status:503,body:'unavailable'}), {times:1});
@@ -109,6 +110,10 @@ module.exports = async function checkLifecycle(browser, origin, release) {
       document.querySelector('#mw-content-text').append(window.removedHost);
       mw.hook('wikipage.content').fire(window.removedHost);
     });
+    // The reinserted host sits below the fold, so it waits for the viewport before mounting again.
+    assert.equal(await host.last().getAttribute('aria-busy'),null);
+    assert.equal(page.workers().length,1);
+    await host.last().scrollIntoViewIfNeeded();
     await ready();
     assert.equal(await host.last().getByRole('tab').count(),2);
     assert.equal(page.workers().length,2);

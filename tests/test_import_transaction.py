@@ -94,11 +94,13 @@ class ImportCommand(unittest.TestCase):
                 target = root / name
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_text(json.dumps(value, ensure_ascii=False), encoding="utf8")
-            entity = dict(source=source, id="sample", template="武器信息")
+            entity_id="weapon:"+"a"*32
+            entity = dict(source=source, id=entity_id, template="武器信息")
+            write("data/equipment/admission.json", {"schema_version":1,"legacy_uids":["A"*32],"reviews":{}})
             write("publishing/registry.json", {"entries": [
-                dict(source=source, id="page-sample", related_entity="sample", kind="pages", title="测试",
+                dict(source=source, id="page-sample", related_entity=entity_id, kind="pages", title="测试",
                      namespace=0, ownership="generated", generator="tools/equipment/import.cjs@v1")]})
-            write(database, {"schema_version": 1, "entities": {"sample": dict(
+            write(database, {"schema_version": 1, "entities": {entity_id: dict(
                 template="武器信息", fields={"装备名称": "A"}, effects=[], collections={}, slots=[])}})
             write(catalog, {"blueprints": [], "blueprint_sources": [], "testValue": "A"})
             def projection(value):
@@ -124,7 +126,7 @@ class ImportCommand(unittest.TestCase):
             failed = run("review", {**os.environ, "PYTHONPATH": str(root), "CUT_AFTER": str(root / database)})
             self.assertNotEqual(failed.returncode, 0)
             self.assertTrue((root / source).exists())
-            self.assertEqual(json.loads((root / database).read_text("utf8"))["entities"]["sample"]["fields"]["装备名称"], "B")
+            self.assertEqual(json.loads((root / database).read_text("utf8"))["entities"][entity_id]["fields"]["装备名称"], "B")
             self.assertEqual((root / baseline).read_bytes(), old)
             self.assertEqual(json.loads((root / catalog).read_text("utf8"))["testValue"], "A")
             resumed = run("review")
@@ -205,11 +207,13 @@ assert.throws(
                 target = root / name
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_text(json.dumps(value, ensure_ascii=False), encoding="utf8")
-            entity = dict(source=source, id="sample", template="武器信息")
+            entity_id="weapon:"+"a"*32
+            entity = dict(source=source, id=entity_id, template="武器信息")
+            write("data/equipment/admission.json", {"schema_version":1,"legacy_uids":["A"*32],"reviews":{}})
             write("publishing/registry.json", {"entries": [
-                dict(source=source, id="page-sample", related_entity="sample", kind="pages", title="测试",
+                dict(source=source, id="page-sample", related_entity=entity_id, kind="pages", title="测试",
                      namespace=0, ownership="generated", generator="tools/equipment/import.cjs@v1")]})
-            write(database, {"schema_version": 1, "entities": {"sample": dict(
+            write(database, {"schema_version": 1, "entities": {entity_id: dict(
                 template="武器信息", fields={"装备名称": "A"}, effects=[], collections={}, slots=[])}})
             write(catalog, {"blueprints": [], "blueprint_sources": [], "testValue": "A"})
             write("projection.json", {"schema_version": 1, "entities": [dict(entity, units=[dict(

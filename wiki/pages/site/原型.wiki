@@ -1,0 +1,82 @@
+{{#html:TD2原型样式|{} }}<div class="td2-article">
+
+'''原型'''是武器和装备的一种品质。原型物品属性更高，额外带有一项'''强化'''，还能应用'''原型方案'''改写属性和天赋。
+
+<span id="prototype-mechanism"></span>
+== 原型化机制 ==
+
+<ol class="td2-proto-steps">
+<li><strong>升级为原型</strong><span>{{#invoke:TD2原型方案|value|minItemLevel}} 级、满专精的顶级或装备组物品</span></li>
+<li><strong>选择强化</strong><span>每件一项，可随时更换</span></li>
+<li><strong>提升强化等级</strong><span>积累经验后花费原型核心</span></li>
+<li><strong>应用方案</strong><span>每件一套，可随时更换</span></li>
+</ol>
+
+* 奇特和特有武器不能升级为原型。
+* 原型物品不能优化或校准，只能通过[[#prototype-schematics|原型方案]]改造。
+
+<span id="terminal-attributes"></span>
+=== 终极属性 ===
+
+原型物品至少有一条属性达到'''终极'''，即该属性的理论最大值。升级为原型时，带 1–4 条终极属性的几率如下：
+
+{{#invoke:TD2原型方案|terminalChances}}
+
+* 技能分阶是固定 +1 的核心属性，没有数值区间，不会成为终极属性。
+
+<span id="augment-upgrade"></span>
+=== 强化等级 ===
+
+强化等级为 1–{{#invoke:TD2原型方案|value|maxLevel}} 级，跟随物品本身，更换强化不会改变等级。强化在使用中积累经验，经验满后花费原型核心升级：
+
+{{#invoke:TD2原型方案|levelCosts|SHD每级经验=415500}}
+
+<p class="td2-chart-caption">SHD 等级按每级 415,500 经验折算。</p>
+
+<span id="augment-efficiency"></span>
+=== 强化效率 ===
+
+<div class="td2-article-formula" role="math" aria-label="实际数值 = (1 + 强化效率) × 原始数值">实际数值 = (1 + 强化效率) × 原始数值</div>
+
+* 方案 [精益求精]：+6%（品牌装备）
+* 方案 [调校者]：设为 12%（装备组护膝）
+* 本赛季增强轨道第 5 段：4%–20%，随进度提高
+
+<span id="prototype-core"></span>
+=== 原型核心 ===
+
+{{#invoke:TD2原型方案|coreCard|持有上限=4,000}}
+
+原型核心为账号共享，拆解原型装备获得，也可在[[{{TD2页面地址|crafting-acquisition-guide}}|制作]]台与奇特零件互相兑换。
+
+<span id="prototype-talents"></span>
+== 原型强化 ==
+
+原型强化在游戏中简称'''强化'''，每件原型物品装备一项，多件之间可以相同。说明中的数值范围对应 1–10 级。
+
+{{#invoke:TD2原型方案|augments|悖论=
+* 多件悖论的几率相加，统一判定。
+* 如霰弹枪等一枪多颗弹丸的武器每枪最多补弹一次，几率不超过 50%。{{TD2延伸阅读|mechanic-paradox-detail|悖论机制与特例}}
+* 补入当前弹匣，超出容量的部分作废。}}
+
+<span id="augment-levels"></span>
+=== 强化等级数值表 ===
+
+{{#invoke:TD2原型方案|augmentLevels}}
+
+<span id="prototype-schematics"></span><span id="示意图"></span>
+== 原型方案 ==
+
+原型方案可以新增属性、替换属性或天赋，或按比例设定属性数值。
+
+* 每件同时启用一套，换用一次消耗 {{#invoke:TD2原型方案|value|layoutChangeCost}} 个原型核心。
+* 只能用于对应类型和部位，部分方案要求专精等级。
+* 具名属性和具名天赋不能更改；方案需先解锁。
+
+方案主要来自原型征调商人出售的方案贮藏箱，部分高级方案是传奇任务、掠夺战和入侵行动的奖励。
+
+=== 方案列表 ===
+
+{{#invoke:TD2原型方案|schematics}}
+
+</div>

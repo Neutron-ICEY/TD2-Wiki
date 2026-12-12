@@ -83,9 +83,7 @@
 .td2-home .td2-home-main { grid-area: main; }
 .td2-home :is(.td2-home-info, .td2-home-main) { grid-template-columns: minmax(0, 1fr); }
 /* 与卡片共用边框和角点定位，缩放时两者也按同一像素取整。 */
-.td2-home .td2-hud-divider { border-inline: var(--td2-frame-width) solid transparent; }
-.td2-home .td2-hud-divider::before { inset-inline-start: var(--td2-frame-node-offset); }
-.td2-home .td2-hud-divider::after { inset-inline-end: var(--td2-frame-node-offset); }
+.td2-home .a-hr { margin: 0; }
 .td2-home .td2-home-panel {
   min-width: 0;
   padding: .7rem var(--home-inset);
@@ -222,20 +220,17 @@
   min-width: 0;
   margin: 0;
   padding: 0;
-  border-color: var(--td2-control-border);
-  background: var(--td2-control-surface);
-  color: var(--home-muted);
   text-align: center;
-  transition: none;
 }
 .td2-home .td2-home-tile > .td2-frame-corners { display: contents; }
-.td2-home .td2-home-tile .td2-navbox-name {
+.td2-home .td2-home-tile .td2-home-label {
   grid-row: 1;
-  max-width: 100%;
+  min-width: 0; max-width: 100%;
+  overflow-wrap: anywhere;
   padding-inline: .3rem;
   font-size: clamp(.9375rem, 1.6cqi, 1.15rem);
   line-height: 1.35;
-  font-weight: 400;
+  font-weight: 700;
 }
 .td2-home :is(.td2-home-symbol, .td2-home-cross) {
   grid-row: 2;
@@ -245,19 +240,17 @@
   pointer-events: none;
 }
 .td2-home .td2-home-symbol img { object-fit: contain; filter: brightness(0) invert(.7); }
-.td2-home .td2-home-tile.td2-navbox-card { color: var(--home-ink); }
-#wiki-body .td2-home .td2-navbox-name a { color: inherit; text-decoration: none; transition: none; }
-#wiki-body .td2-home .td2-navbox-name.plainlinks a.external { background: none; padding-inline-end: 0; }
+.td2-home .td2-home-tile.td2-home-link {
+  position: relative; isolation: isolate; border: 1px solid rgb(255 255 255 / .149);
+  border-radius: 0; box-shadow: none; color: var(--home-ink);
+}
+.td2-home .td2-home-label a::after { content: ""; position: absolute; inset: 0; }
+.td2-home .td2-home-label a:focus-visible::after { outline: 2px solid #fff; outline-offset: 2px; }
+#wiki-body .td2-home .td2-home-label a { color: inherit; text-decoration: none; transition: none; }
+#wiki-body .td2-home .td2-home-label.plainlinks a.external { background: none; padding-inline-end: 0; }
 /* 灰机皮肤将 plainlinks 外链的 ::after 隐藏；用 ::before 扩展原链接的点击区域。 */
 .td2-home .td2-home-tile .plainlinks a.external::before { content: ""; position: absolute; inset: 0; }
-.td2-home .td2-navbox-card .td2-home-symbol img { filter: brightness(0) invert(.96); }
-.td2-home .td2-home-tile.td2-navbox-card:is(:hover, :focus-within) {
-  --td2-frame-color: #171717;
-  border-color: var(--td2-navbox-selected);
-  background: var(--td2-navbox-selected);
-  color: #151515;
-}
-.td2-home .td2-home-tile.td2-navbox-card:is(:hover, :focus-within) img { filter: brightness(0); }
+.td2-home .td2-home-link .td2-home-symbol img { filter: brightness(0) invert(.96); }
 .td2-home .td2-home-tile-potato .td2-home-symbol img { display: none; }
 .td2-home .td2-home-potato {
   display: none;
@@ -371,36 +364,39 @@
 }
 
 .td2-home :is(.td2-home-recent, .td2-home-dual) { margin-top: .4rem; }
-.td2-home :is(.td2-home-recent, .td2-home-col-section) > .td2-hud-divider { margin-block-end: .8rem; }
+.td2-home :is(.td2-home-recent, .td2-home-col-section) > .a-hr { margin-block-end: .8rem; }
+/* 列距与资料矩阵一致，两栏边缘对齐上方四列中的第二、三列。 */
 .td2-home .td2-home-dual-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(.65rem, 1.5cqi, 1.1rem);
+  gap: clamp(.4rem, 1cqi, .75rem);
   align-items: start;
 }
 .td2-home .td2-home-col-section { min-width: 0; }
 #wiki-body .td2-home .td2-home-col-section h2.td2-home-guides-head { margin-block-end: .5rem; }
+#wiki-body .td2-home .td2-home-guide-list > li { margin: 0; }
 #wiki-body .td2-home .td2-home-guide-list {
-  display: grid; gap: 6px; margin: 0; padding: 0; list-style: none;
+  display: grid; gap: clamp(.4rem, 1cqi, .75rem); margin: 0; padding: 0; list-style: none;
 }
 /* 灰机皮肤给链接设置了 0.9s 渐变。卡片、文字和图标均在同一帧切换。 */
 .td2-home .td2-home-guide-item {
   position: relative; isolation: isolate;
   display: grid; grid-template-columns: 24px minmax(0, 1fr);
   align-items: center; gap: .55rem;
-  min-height: 44px; padding: .42rem .75rem;
+  min-height: 40px; padding: .3rem .75rem;
   border-color: var(--td2-control-border);
   background: var(--td2-control-surface);
   color: var(--home-ink);
   transition: none;
 }
 .td2-home .td2-home-guide-item > .td2-frame-corners { display: contents; }
+/* 列表项继承灰机皮肤 1.8 行高；图片包在 MediaWiki 的内联 span 中，需按块显示才不受基线下压。 */
 .td2-home .td2-home-guide-icon {
   display: grid; place-items: center;
-  width: 24px; height: 24px; pointer-events: none;
+  width: 24px; height: 24px; line-height: 0; pointer-events: none;
 }
 .td2-home .td2-home-guide-icon img {
-  width: 22px; height: 22px; object-fit: contain;
+  display: block; width: 22px; height: 22px; object-fit: contain;
   filter: brightness(0) invert(.96);
   transition: none;
 }
@@ -417,8 +413,8 @@
 }
 .td2-home .td2-home-guide-item:not(.td2-home-guide-muted):is(:hover, :focus-within) {
   --td2-frame-color: #171717;
-  border-color: var(--td2-navbox-selected);
-  background: var(--td2-navbox-selected);
+  border-color: var(--home-orange);
+  background: var(--home-orange);
   color: #151515;
 }
 .td2-home .td2-home-guide-item:not(.td2-home-guide-muted):is(:hover, :focus-within) .td2-home-guide-icon img {
@@ -428,9 +424,63 @@
 .td2-home .td2-home-guide-muted .td2-home-guide-icon img { filter: brightness(0) invert(.7); }
 .td2-home .td2-home-guide-title a:focus-visible { outline: none; }
 .td2-home .td2-home-guide-title a:focus-visible::after {
-  outline: 2px solid var(--td2-navbox-selected); outline-offset: 2px;
+  outline: 2px solid var(--home-orange); outline-offset: 2px;
 }
 @container td2-home (max-width: 38rem) {
   .td2-home .td2-home-dual-grid { grid-template-columns: minmax(0, 1fr); gap: .85rem; }
 }
+
+/* 首页：方案 A 对齐（只改表现；版式、断点、赛季 / 活动 / 统计组件与脚本行为不变）。
+ * 单元 = 标准面板（黑 19.6%，上下 Heavy、左右 Light，四角 4×4 Heavy §1）；分割线已由 Reader 统一为 styleguide_line；
+ * 资料矩阵磁贴 = scheme-a .g-tile：面板底 + Light 线，名称粗体；悬停白 20% 叠加，按下橙实底反黑（与 Navbox、条目页磁贴同一套）；
+ * 机制 / 计算器入口 = 背包行（无品质），悬停白 20%。 */
+.td2-home { --home-orange: #ff6a13; --home-muted: #a9a9a9; }
+.td2-home .td2-frame { --td2-frame-color: rgb(255 255 255 / .451); --td2-frame-node-size: 4px; }
+.td2-home .td2-home-panel {
+  background: rgb(0 0 0 / .32);
+  border-block-color: rgb(255 255 255 / .451);
+  border-inline-color: rgb(255 255 255 / .149);
+}
+.td2-home :is(.td2-home-season-card, .td2-home-story) { --td2-frame-color: rgb(255 255 255 / .298); }
+#wiki-body .td2-home .td2-home-columns h2 { font-weight: 500; }
+#wiki-body .td2-home .td2-home-news h2 { background: rgb(255 255 255 / .102); border-bottom: 1px solid rgb(255 255 255 / .149); font-weight: 700; font-size: 15px; }
+.td2-home .td2-home-tile {
+  border-color: rgb(255 255 255 / .149);
+  background: rgb(0 0 0 / .32);
+  color: var(--home-muted);
+  transition: box-shadow 140ms ease;
+}
+.td2-home .td2-home-tile .td2-frame-corners .td2-corner-node { background: rgb(255 255 255 / .298); }
+.td2-home .td2-home-tile.td2-home-link:is(:hover, :focus-within) {
+  --td2-frame-color: rgb(255 255 255 / .451);
+  border-color: rgb(255 255 255 / .451);
+  background: rgb(0 0 0 / .32);
+  color: var(--home-ink);
+  box-shadow: inset 0 0 0 999px rgb(255 255 255 / .2);
+}
+.td2-home .td2-home-tile.td2-home-link:is(:hover, :focus-within) img { filter: brightness(0) invert(.96); }
+.td2-home .td2-home-tile.td2-home-link:active { border-color: var(--home-orange); background: var(--home-orange); color: #000; box-shadow: none; }
+.td2-home .td2-home-tile.td2-home-link:active img { filter: brightness(0); }
+.td2-home .td2-home-tile.td2-home-link:has(a:focus-visible) { outline: 2px solid #fff; outline-offset: 2px; }
+.td2-home .td2-home-guide-item {
+  border-color: rgb(255 255 255 / .149);
+  border-block-color: rgb(255 255 255 / .298);
+  background: rgb(0 0 0 / .32);
+  transition: box-shadow 140ms ease;
+}
+.td2-home .td2-home-guide-title { font-weight: 700; }
+.td2-home .td2-home-guide-item:not(.td2-home-guide-muted):is(:hover, :focus-within) {
+  --td2-frame-color: rgb(255 255 255 / .451);
+  border-color: rgb(255 255 255 / .298);
+  background: rgb(0 0 0 / .32);
+  color: var(--home-ink);
+  box-shadow: inset 0 0 0 999px rgb(255 255 255 / .2);
+}
+.td2-home .td2-home-guide-item:not(.td2-home-guide-muted):is(:hover, :focus-within) .td2-home-guide-icon img { filter: brightness(0) invert(.96); }
+.td2-home .td2-home-guide-item:not(.td2-home-guide-muted):active { border-color: var(--home-orange); background: var(--home-orange); color: #000; box-shadow: none; }
+.td2-home .td2-home-guide-item:not(.td2-home-guide-muted):active .td2-home-guide-icon img { filter: brightness(0); }
+.td2-home .td2-home-guide-title a:focus-visible::after { outline-color: #fff; }
+.td2-home .td2-home-event-pick::after { width: 6px; height: 6px; background: rgb(255 255 255 / .451); }
+.td2-home .td2-home-event-pick[aria-pressed="true"]::after { width: 8px; height: 8px; background: #fff; }
+@media (prefers-reduced-motion: reduce) { .td2-home :is(.td2-home-tile, .td2-home-guide-item) { transition: none; } }
 </style>

@@ -5,9 +5,10 @@ import tempfile
 from pathlib import Path
 
 from tools.generation import plan
-from tools.publish.bundle import safe_path, title_key
+from tools.equipment.admission import Admission
+from tools.publish.bundle import safe_path, stable_filename, title_key
 from .catalog import OWNER, RECORDS, collect, digest, encode
-from .projection import aliases, generated
+from .projection import aliases, family_page_id, generated
 
 
 def row(key,kind,path,title,ns,entity=None,generated=False):
@@ -19,6 +20,7 @@ def row(key,kind,path,title,ns,entity=None,generated=False):
 
 
 def enroll(records,media,registry,root):
+    admission = Admission.load(root)
     entries = {r['id']:r for r in registry['entries']}
     titles = {title_key(r['title'],r['namespace']):r['id'] for r in entries.values()}
     paths = {r['source'].casefold():r['id'] for r in entries.values()}
@@ -50,19 +52,21 @@ def enroll(records,media,registry,root):
     register(row('skill-info','templates','wiki/templates/技能信息.wiki','模板:技能信息',10))
     mapping = register(row('skill-data','modules','wiki/modules/TD2技能映射.lua','Module:TD2技能映射',828,generated=True))
     register(row('skill-navigation','templates','wiki/templates/TD2技能导航.wiki','模板:TD2技能导航',10,generated=True))
-    register(row('skill-index','pages','wiki/pages/skills/技能索引.wiki','技能索引',0),
+    register(row('skill-index','pages','wiki/pages/skills/skill-index.wiki','游戏资料/技能',0),
              '__NOTOC__\n{{TD2技能导航|索引=1}}\n')
     for id,f in records['families'].items():
-        title = '技能-'+f['name']['zh']
-        page = register(row('skill-family-'+f['uid'].lower(),'pages','wiki/pages/skills/'+title+'.wiki',title,0,id),
+        title = '技能/'+admission.name(f['uid'],f['name'].get('zh'),f['name'].get('en'))
+        page_id = family_page_id(f)
+        page = register(row(page_id,'pages','wiki/pages/skills/'+stable_filename(page_id,'.wiki'),title,0,id),
                         '{{技能信息\n|资料ID='+id+'\n}}\n')
         for v in f['variants']:
             # A qualified variant entrance also covers names shared by different skills.
-            name = page['title']+'-'+v['name']['zh']
-            register(row('skill-variant-'+v['uid'].lower(),'redirects','wiki/redirects/skills/'+name+'.wiki',name,0,id,True))
+            name = page['title']+'/'+admission.name(v['uid'],v['name'].get('zh'),v['name'].get('en'))
+            variant_id = 'skill-variant-'+v['uid'].lower()
+            register(row(variant_id,'redirects','wiki/redirects/skills/'+stable_filename(variant_id,'.wiki'),name,0,id,True))
             for alias in aliases(f,v):
                 alias_id = 'skill-alias-'+v['uid'].lower()+'-'+digest(alias.encode())[:12]
-                register(row(alias_id,'redirects','wiki/redirects/skills/'+alias+'.wiki',alias,0,id,True))
+                register(row(alias_id,'redirects','wiki/redirects/skills/'+stable_filename(alias_id,'.wiki'),alias,0,id,True))
     for key,e in media.entries.items():
         filename = e['candidate']
         asset = row(key,'assets','assets/skills/'+filename,'File:'+filename,6,generated=True)

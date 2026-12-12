@@ -148,36 +148,56 @@
       "quality_evidence": "Earlier user screenshot and 2026-10-16 approval: gray; not the later naming-only screenshots; entity myQuality absent",
       "page_ref": "reader-material-page-01",
       "aliases": [
-        "防御性布料"
-      ]
+        "防具布料"
+      ],
+      "native": {
+        "currency_uid": "4CDCE5B25A9EBF6200007DC7B6A7FD24",
+        "name_guid": "4CDCE5B25A9EBF0800007DBC95B7192C"
+      }
     },
     "polycarbonate": {
       "name": "聚碳酸酯",
       "icon_key": "polycarbonate",
       "quality": "green",
       "quality_evidence": "Game entity myQuality=Green",
-      "page_ref": "reader-material-page-02"
+      "page_ref": "reader-material-page-02",
+      "native": {
+        "currency_uid": "4CDCE5B25A9EC14A000066765D5BBCA1",
+        "name_guid": "4CDCE5B25A9EC0D80000666C29656ED7"
+      }
     },
     "electronics": {
       "name": "电子元件",
       "icon_key": "electronics",
       "quality": "blue",
       "quality_evidence": "Game entity myQuality=Blue",
-      "page_ref": "reader-material-page-03"
+      "page_ref": "reader-material-page-03",
+      "native": {
+        "currency_uid": "4CDCE5B25A9EC14A000066726C6579B8",
+        "name_guid": "4CDCE5B25A9EC0C50000666069A91D97"
+      }
     },
     "carbon_fiber": {
       "name": "碳纤维",
       "icon_key": "carbon_fiber",
       "quality": "blue",
       "quality_evidence": "Game entity myQuality=Blue",
-      "page_ref": "reader-material-page-04"
+      "page_ref": "reader-material-page-04",
+      "native": {
+        "currency_uid": "4CDCE5B25A9EC14A00006671F9C06EB9",
+        "name_guid": "4CDCE5B25A9EC0C30000665D8A4FE9D9"
+      }
     },
     "ceramics": {
       "name": "陶瓷碎片",
       "icon_key": "ceramics",
       "quality": "green",
       "quality_evidence": "Game entity myQuality=Green",
-      "page_ref": "reader-material-page-05"
+      "page_ref": "reader-material-page-05",
+      "native": {
+        "currency_uid": "4CDCE5B25A9EC03E000066549581AEC0",
+        "name_guid": "4CDCE5B25A9EBFC90000664F1CEDF28C"
+      }
     },
     "currency:4cdce5b25c80f9600002e3817d73b469": {
       "name": "5.11 Tactical 材料",
@@ -197,42 +217,66 @@
       "icon_key": "weave_mask",
       "quality": "high_end",
       "quality_evidence": "User game screenshot 071c9e85-584e-4e50-bf48-cf0a5474d3bb: six corresponding optimization icons with orange quality strips; Wiki design color, not exact game RGB",
-      "page_ref": "reader-material-page-06"
+      "page_ref": "reader-material-page-06",
+      "native": {
+        "currency_uid": "B3CF2E925F72FA3100037834DB56BA80",
+        "name_guid": "B3CF2E925F731D2D000378BA614C18BF"
+      }
     },
     "weave_chest": {
       "name": "胸甲织物",
       "icon_key": "weave_chest",
       "quality": "high_end",
       "quality_evidence": "User game screenshot 071c9e85-584e-4e50-bf48-cf0a5474d3bb: six corresponding optimization icons with orange quality strips; Wiki design color, not exact game RGB",
-      "page_ref": "reader-material-page-08"
+      "page_ref": "reader-material-page-08",
+      "native": {
+        "currency_uid": "B3CF2E925F72FA3100037830B69910F4",
+        "name_guid": "B3CF2E925F731D3F000378E24343AD3E"
+      }
     },
     "weave_holster": {
       "name": "枪套织物",
       "icon_key": "weave_holster",
       "quality": "high_end",
       "quality_evidence": "User game screenshot 071c9e85-584e-4e50-bf48-cf0a5474d3bb: six corresponding optimization icons with orange quality strips; Wiki design color, not exact game RGB",
-      "page_ref": "reader-material-page-10"
+      "page_ref": "reader-material-page-10",
+      "native": {
+        "currency_uid": "B3CF2E925F72FA3100037832AE32FF58",
+        "name_guid": "B3CF2E925F731D37000378CEB47D6440"
+      }
     },
     "weave_backpack": {
       "name": "背包织物",
       "icon_key": "weave_backpack",
       "quality": "high_end",
       "quality_evidence": "User game screenshot 071c9e85-584e-4e50-bf48-cf0a5474d3bb: six corresponding optimization icons with orange quality strips; Wiki design color, not exact game RGB",
-      "page_ref": "reader-material-page-07"
+      "page_ref": "reader-material-page-07",
+      "native": {
+        "currency_uid": "B3CF2E925F72FA310003782F32672D19",
+        "name_guid": "B3CF2E925F731D43000378ECF1D1D3FB"
+      }
     },
     "weave_gloves": {
       "name": "手套织物",
       "icon_key": "weave_gloves",
       "quality": "high_end",
       "quality_evidence": "User game screenshot 071c9e85-584e-4e50-bf48-cf0a5474d3bb: six corresponding optimization icons with orange quality strips; Wiki design color, not exact game RGB",
-      "page_ref": "reader-material-page-09"
+      "page_ref": "reader-material-page-09",
+      "native": {
+        "currency_uid": "B3CF2E925F72FA3100037831A45FF73F",
+        "name_guid": "B3CF2E925F731D3B000378D85320B876"
+      }
     },
     "weave_kneepads": {
       "name": "护膝织物",
       "icon_key": "weave_kneepads",
       "quality": "high_end",
       "quality_evidence": "User game screenshot 071c9e85-584e-4e50-bf48-cf0a5474d3bb: six corresponding optimization icons with orange quality strips; Wiki design color, not exact game RGB",
-      "page_ref": "reader-material-page-11"
+      "page_ref": "reader-material-page-11",
+      "native": {
+        "currency_uid": "B3CF2E925F72FA3100037833A5360062",
+        "name_guid": "B3CF2E925F731D30000378C4CA1CF4DF"
+      }
     },
     "currency:e03ce5ea68d3de090003879c81d0404f": {
       "name": "战队合金材料",
@@ -670,7 +714,11 @@
       "name": "钛合金",
       "icon_key": "titanium",
       "quality": "blue",
-      "quality_evidence": "Native CurrencyDefinition Crafting_T3_Titanium 4CDCE5B25A9EC14A000066733B15C6A3 myCurrencyQuality Blue; dist/ongoing-directive-repair-20261025-002/quantity-evidence.json"
+      "quality_evidence": "Native CurrencyDefinition Crafting_T3_Titanium 4CDCE5B25A9EC14A000066733B15C6A3 myCurrencyQuality Blue; dist/ongoing-directive-repair-20261025-002/quantity-evidence.json",
+      "native": {
+        "currency_uid": "4CDCE5B25A9EC14A000066733B15C6A3",
+        "name_guid": "4CDCE5B25A9EC0C8000066637E92F369"
+      }
     }
   },
   "weapon_icons": {

@@ -34,10 +34,38 @@ def render_definition_lists(markup):
     return re.sub(r'^(?:[;:][^\n]*(?:\n|$))+',block,markup,flags=re.M)
 
 
-def render(raw, directory, page_urls=None, *, today=None, sources=None):
+def weapon_headlines(markup):
+    # The site parser wraps these plain-text h3 titles in the target of the section link.
+    def headline(match):
+        fragment = '_'.join(html.unescape(match[1]).replace('_', ' ').split())
+        return '<h3 class="td2-brand-name-zh"><span class="mw-headline" id="' + html.escape(fragment, quote=True) + '">' + match[1] + '</span></h3>'
+    return re.sub(r'<h3 class="td2-brand-name-zh">([^<>]+)</h3>', headline, markup)
+
+
+def relative_images(markup):
+    """Point root-relative image URLs (src, srcset, file links) at the preview's local images/ folder."""
+    return re.sub(r'(src="|srcset="|href="|, )/images/', r'\1images/', markup)
+
+
+def render(raw, directory, page_urls=None, *, today=None, sources=None, page_title='试验品牌', namespace=0):
     images=directory/'images'
     names={p.name for p in images.glob('*') if p.is_file()}
-    result=WikiSubset(ROOT,existing_files={'File:'+name for name in names},today=today,sources=sources).expand(raw,{})
+    result=WikiSubset(ROOT,existing_files={'File:'+name for name in names},today=today,sources=sources,
+                      page_title=page_title,namespace=namespace).expand(raw,{})
+
+    def scaled(name, source, bounds, folder):
+        """URL of the image fitted into bounds; the original when it already fits (never upscaled)."""
+        from PIL import Image
+        with Image.open(source) as image:
+            if image.width<=bounds[0] and image.height<=bounds[1]:
+                return '/images/'+quote(name), image.size
+            target=images/'thumbs'/folder/(name+'.png')
+            if not target.exists() or target.stat().st_mtime_ns<source.stat().st_mtime_ns:
+                target.parent.mkdir(parents=True,exist_ok=True)
+                image.thumbnail(bounds, Image.Resampling.LANCZOS)
+                image.save(target, 'PNG')
+        with Image.open(target) as thumb:
+            return '/images/'+quote(target.relative_to(images).as_posix()), thumb.size
 
     @lru_cache(maxsize=None)
     def thumbnail(name, size):
@@ -51,16 +79,19 @@ def render(raw, directory, page_urls=None, *, today=None, sources=None):
             return original, dimensions
         from PIL import Image
         with Image.open(source) as image:
-            bounds=(int(width or image.width), int(height or image.height))
-            if min(bounds)<1 or (image.width<=bounds[0] and image.height<=bounds[1]):
-                return original, f' width="{image.width}" height="{image.height}"'
-            target=images/'thumbs'/size/(name+'.png')
-            if not target.exists() or target.stat().st_mtime_ns<source.stat().st_mtime_ns:
-                target.parent.mkdir(parents=True,exist_ok=True)
-                image.thumbnail(bounds, Image.Resampling.LANCZOS)
-                image.save(target, 'PNG')
-        with Image.open(target) as thumb:
-            return '/images/'+quote(target.relative_to(images).as_posix()), f' width="{thumb.width}" height="{thumb.height}"'
+            natural=image.size
+        bounds=(int(width or natural[0]), int(height or natural[1]))
+        if min(bounds)<1:
+            return original, f' width="{natural[0]}" height="{natural[1]}"'
+        src, (w, h) = scaled(name, source, bounds, size)
+        # Like MediaWiki, offer 1.5x and 2x renditions for high-density screens, capped at the original.
+        dense = []
+        for factor, label in ((1.5, '1.5x'), (2, '2x')):
+            url, _ = scaled(name, source, (round(bounds[0]*factor), round(bounds[1]*factor)), size+'@'+label)
+            if url != src and url not in (u for u, _ in dense):
+                dense.append((url, label))
+        srcset = (' srcset="'+', '.join(u+' '+d for u, d in dense)+'"') if dense else ''
+        return src, f' width="{w}" height="{h}"'+srcset
 
     def page_href(target):
         if target.startswith('#'):return target
@@ -75,18 +106,20 @@ def render(raw, directory, page_urls=None, *, today=None, sources=None):
             if name not in names:return '<span class="td2-icon-placeholder"></span>'
             size=next((s for s in parts[1:] if re.fullmatch(r'(?:\d+|\d*x\d+)px',s)),None)
             src,size_attributes=thumbnail(name,size)
-            picture='<img alt="'+html.escape(next((s[4:] for s in parts if s.startswith('alt=')),''),quote=True)+'" src="'+src+'"'+size_attributes+'>'
+            picture='<img alt="'+html.escape(next((s[4:] for s in parts if s.startswith('alt=')),''),quote=True)+'" src="'+src+'" class="mw-file-element"'+size_attributes+'>'
             destination=next((part[5:] for part in parts[1:] if part.startswith('link=')),None)
-            if page_urls is None or destination=='':return picture
-            if destination is None:return '<a class="image" href="/images/'+quote(name)+'">'+picture+'</a>'
-            return '<a href="'+html.escape(page_href(destination),quote=True)+'">'+picture+'</a>'
+            # MediaWiki 1.40+ wraps inline files in span[typeof]; inherited line height then affects the image.
+            wrapper='<span typeof="mw:File'+('/Frameless' if 'frameless' in parts else '')+'">'
+            if page_urls is None or destination=='':return wrapper+'<span>'+picture+'</span></span>'
+            if destination is None:return wrapper+'<a class="mw-file-description" href="/images/'+quote(name)+'">'+picture+'</a></span>'
+            return wrapper+'<a href="'+html.escape(page_href(destination),quote=True)+'">'+picture+'</a></span>'
         return '<a href="'+html.escape(page_href(target),quote=True)+'">'+(parts[-1] if len(parts)>1 else target)+'</a>'
     result=re.sub(r'\[\[([^\[\]]+)\]\]',link,result)
     def external_link(match):
         return '<a class="external text" href="' + html.escape(match[1], quote=True) + '">' + html.escape(match[2]) + '</a>'
     result=re.sub(r'\[(https?://[^\s<>\[\]"]+)\s+([^\[\]<>\n]+)\]',external_link,result)
     result=re.sub(r'^(={2,6})\s*(.*?)\s*\1\s*$',lambda m:'<h'+str(len(m[1]))+'>'+m[2]+'</h'+str(len(m[1]))+'>',result,flags=re.M)
-    return render_definition_lists(result)
+    return render_definition_lists(weapon_headlines(result))
 
 
 def build(directory,editor_export,*,without_assets=False):
@@ -112,7 +145,7 @@ def build(directory,editor_export,*,without_assets=False):
     for key,item in data.items():
         body=render(item['raw'],directory)
         standalone=shell.split('<nav>')[0]+('<h1>'+html.escape(item['title'])+'</h1><div id="mw-content-text" class="mw-content-ltr"><div class="mw-parser-output">'+body+'</div></div></div></main><script src="reader.js"></script></html>')
-        standalone=standalone.replace('href="/reader.css"','href="reader.css"').replace('href="/common.css"','href="common.css"').replace('src="/images/','src="images/')
+        standalone=relative_images(standalone.replace('href="/reader.css"','href="reader.css"').replace('href="/common.css"','href="common.css"'))
         (directory/(key+'.html')).write_text(standalone,encoding='utf8')
     print(directory/'index.html')
 

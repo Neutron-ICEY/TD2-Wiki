@@ -7,6 +7,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from tools.equipment.preview import build, render
+from current_identity import source_for
 
 
 def main():
@@ -19,7 +20,7 @@ def main():
     shell = (directory/'memento.html').read_text(encoding='utf8').split('<div id="mw-content-text">')[0]
     cases = {
         'brand-multi': '<div class="td2-brand"><h2>品牌多核心结构测试（非游戏资料）</h2>{{TD2普通装备规则|backpack|主属性=red;blue;yellow|同时拥有主核心=是}}</div>',
-        'corestrength': (ROOT/'wiki/pages/gear-sets/装备组-核心力量.wiki').read_text(encoding='utf8'),
+        'corestrength': source_for('核心力量').read_text(encoding='utf8'),
     }
     for name, raw in cases.items():
         content = render(raw, directory).replace('src="/images/', 'src="images/')

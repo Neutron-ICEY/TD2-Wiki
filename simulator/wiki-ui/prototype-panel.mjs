@@ -196,6 +196,7 @@ export function summarizeSlotPrototype(catalog, protoDb, manifest, protoState) {
 
   return {
     augName, augIcon, augmentLevel: protoState.augmentLevel ?? 1,
+    canIncreaseLevel: (protoState.augmentLevel ?? 1) < (protoDb.system.xp?.myPrototypeMaxLevel ?? 10),
     layoutName, ordTalentUid, ordTalentName, ordTalentIcon,
     talentReplacedBySchematic, chips,
   };
@@ -438,7 +439,7 @@ export function renderPrototypeItemEditor(parent, {catalog, protoDb, manifest, b
 
       if (preview.nextLevelXp != null || preview.nextLevelCoreCost != null) {
         details.append(el('div', {className: 'row-inline muted', style: {gap: '8px', fontSize: '11px'}},
-          coreIcon ? el('img', {src: coreIcon, alt: coreName, className: 'proto-inline-icon'}) : null,
+          coreIcon ? el('img', {src: coreIcon, alt: '', className: 'proto-inline-icon'}) : null,
           el('span', {}, `升至 Lv.${preview.level + 1}：需经验 ${fmt(preview.nextLevelXp, 0)} · 消耗 ${preview.nextLevelCoreCost ?? 0} ${coreName}`),
         ));
       }
@@ -507,7 +508,7 @@ export function renderPrototypeItemEditor(parent, {catalog, protoDb, manifest, b
     ];
 
     laySec.append(el('div', {className: 'proto-talent-preview'},
-      layIcon ? el('img', {src: layIcon, alt: layName, className: 'proto-talent-icon'}) : null,
+      layIcon ? el('img', {src: layIcon, alt: '', className: 'proto-talent-icon'}) : null,
       el('div', {style: {minWidth: 0}},
         el('div', {className: 'row-inline', style: {gap: '5px', flexWrap: 'wrap'}}, el('b', {}, layName), ...metaBadges),
       ),

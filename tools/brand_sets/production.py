@@ -4,7 +4,8 @@ import hashlib
 import subprocess
 from pathlib import Path
 
-from tools.publish.bundle import json_bytes, read_json, require, safe_path, load_state, title_key, wiki_text
+from tools.publish.bundle import json_bytes, read_json, require, safe_path, load_state, wiki_text
+from tools.publish.batch import namespace_aliases, target_key
 from tools.publish.asset_dependencies import AssetDependencies
 from tools.publish import distribution
 from .dependencies import dependencies
@@ -21,8 +22,7 @@ def assemble(root, output, resources_only=False):
     registry = read_json(root / 'publishing/registry.json')
     baseline = load_state(root / 'publishing/baseline.json', registry['target'], root=root)
     _, holds, _ = distribution.load(root)
-    prefixes = {p.casefold(): int(ns) for ns, names in registry['namespace_prefixes'].items() for p in names}
-    prefixes.update({'gadget': 2300, '零件': 2300, 'gadget definition': 2302, '零件定义': 2302})
+    prefixes = namespace_aliases(registry)
     migration = config['resource_naming']
     editor = output / 'editor'
     manifest = read_json(editor / 'manifest.json')
@@ -39,20 +39,21 @@ def assemble(root, output, resources_only=False):
     verified = subprocess.run(['node', str(builder), '--verify-inputs', str(editor.resolve()), '--root', str(root.resolve())],
                               capture_output=True, text=True, encoding='utf8')
     require(verified.returncode == 0, 'Editor input identity/version verification failed; rebuild a fresh candidate')
-    rows, payloads = [], {}
+    rows, payloads, titles = [], {}, set()
 
     def add(title, filename, content, source, deps=(), status='LOCAL_CANDIDATE'):
-        require(title not in {r['title'] for r in rows}, 'Duplicate formal target')
+        wiki_text(content, title)
+        key = target_key(title, prefixes)
+        require(key not in titles, 'Duplicate formal target')
+        titles.add(key)
         require(isinstance(filename, str) and filename and Path(filename).name == filename
                 and not any(c in filename for c in '\\/:') and not filename.startswith('.'), 'Invalid formal artifact path')
         require(filename.casefold() not in {'manifest.json', *(name.casefold() for name in payloads)}, 'Duplicate formal artifact path')
-        prefix = title.split(':', 1)[0].casefold() if ':' in title else ''
-        require(prefix in prefixes, 'Unknown formal namespace')
-        previous = baseline.get(title_key(title, prefixes[prefix]))
+        previous = baseline.get(key)
         digest = hashlib.sha256(content).hexdigest()
         operation = 'create' if previous is None else 'unchanged' if digest == previous['content_hash'] else 'update'
         payloads[filename] = content
-        rows.append(dict(title=title, file='resources/' + filename, source=source,
+        rows.append(dict(title=title, file='resources/' + filename, source=source, bytes=len(content),
                          operation=operation, dependencies=list(deps), status=status,
                          baseline_revision=previous['revision_id'] if previous else None,
                          requires_fresh_preflight=True, sha256=digest))
@@ -78,6 +79,8 @@ def assemble(root, output, resources_only=False):
             (gadget['label'] + '\n').encode('utf8'), 'publishing/reader-editor-production.json')
     if not resources_only:
         registered = {r['id']: r for r in registry['entries']}
+        known = {target_key(r['title'], prefixes) for r in registered.values() if r['kind'] in ('templates', 'modules')}
+        known.add(target_key('Template:Infobox', prefixes))  # site-provided template
         texts = {}
 
         def source_text(row):
@@ -94,15 +97,19 @@ def assemble(root, output, resources_only=False):
                 continue
             row = registered[entry_id]
             text = source_text(row)
-            deps = [('Module:' if k == 'module' else '模板:') + n for k, n in sorted(dependencies(text))]
+            calls = dependencies(text, source_id=entry_id)
+            deps = [('Module:' if k == 'module' else '模板:') + n for k, n in sorted(calls)]
+            for dep in deps:
+                require(target_key(dep, prefixes) in known, f'Unregistered dependency: {entry_id} -> {dep}')
             deps.extend(registered[asset_id]['title'] for asset_id in assets.resolve(row))
             add(row['title'], entry_id + '.wiki', text.encode('utf8'), row['source'], deps)
+    limits_hash = next(i['sha256'] for i in manifest['inputs'] if i['source'] == 'tools/publish/wiki-text-limits.json')
     destination.mkdir()
     for filename, content in payloads.items():
         (destination / filename).write_bytes(content)
     (destination / 'manifest.json').write_bytes(json_bytes(dict(
         version=manifest['version'], releaseMode=manifest['releaseMode'], production_approved=False,
-        resourceBindings=bindings,
+        resourceBindings=bindings, wikiTextLimitsSha256=limits_hash,
         files=[dict(name=r['file'].split('/')[-1], sha256=r['sha256']) for r in rows]
     )))
     (output / 'resource-plan.json').write_bytes(json_bytes(rows))

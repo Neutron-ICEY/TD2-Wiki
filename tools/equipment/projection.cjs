@@ -50,7 +50,13 @@ function reader(database,options={}){
     if(entity.template==='武器信息')entities[id].weapons=require('./weapons.cjs').rows(entity,options.workspace,blueprints);
     for(const row of rows){if(names[row.stable_id])throw new Error('Duplicate named identity');names[row.stable_id]={...row,资料ID:id};}
   }
-  return {entities,named:names,acquisition:acquisition.build(native,database,shared)};
+  const root=options.workspace||require('node:path').resolve(__dirname,'../..');
+  const notices={};
+  for(const [uid,review] of Object.entries(require('../identity.cjs').raw(root,'data/equipment/admission.json').reviews)){
+    if(review.status==='live'&&(review.name_status==='untranslated'||review.legacy_anchors?.length))
+      notices[uid.toUpperCase()]={untranslated:review.name_status==='untranslated',anchors:review.legacy_anchors||[]};
+  }
+  return {entities,named:names,acquisition:acquisition.build(native,database,shared),nameNotices:notices};
 }
 function editor(database){
   return Object.fromEntries(Object.entries(database.entities).map(([id,e])=>[id,{template:e.template,title:e.fields.套装全称||e.fields.装备组名称||e.fields.装备名称,

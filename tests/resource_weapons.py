@@ -311,7 +311,7 @@ class WeaponResourceTests(unittest.TestCase):
             self.assertEqual(self.native.text(native,'myUIName'),skin['name'])
             image=asset(skin['asset_ref'])
             self.assertEqual((ROOT/image['source']).read_bytes(),(ROOT/binding['image_source']).read_bytes())
-            self.assertIn('[[File:'+image['title'].split(':',1)[1]+'|256px|alt='+skin['name']+']]',text)
+            self.assertIn('[[File:'+image['title'].split(':',1)[1]+'|256px|link=|alt=]]',text)
 
     def test_weapon_skin_assets_match_texture_cover_or_native_preview(self):
         from io import BytesIO

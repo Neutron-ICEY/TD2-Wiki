@@ -83,10 +83,11 @@ def main(argv=None):
     parser.add_argument('--output', help='Fresh directory inside dist')
     parser.add_argument('--resources', action='store_true', help='Also test the installed game export, its manifest and registered resource inputs')
     parser.add_argument('--preflight', action='store_true', help='Check generated inputs and assemble the offline release, skipping the remaining test suites')
+    parser.add_argument('--simulator', type=Path, help='Include this Huiji simulator package in the same offline preflight')
     parser.add_argument('--public', action='store_true', help='Run the checks supported by the public checkout')
     args = parser.parse_args(argv)
-    if args.public and (args.resources or args.preflight):
-        parser.error('--public cannot be combined with --resources or --preflight')
+    if args.public and (args.resources or args.preflight or args.simulator):
+        parser.error('--public cannot be combined with --resources, --preflight or --simulator')
     output = output_directory(ROOT, args.output)
     temporary = output / 'tmp'
     temporary.mkdir()
@@ -112,12 +113,17 @@ def main(argv=None):
         ('dependencies', python + ['-c', dependency_check]),
         ('identity', python + ['-m', 'tools.identity']),
         ('version-smoke', python + ['-m', 'tools.verify_tests', 'smoke']),
+        ('player-catalog', python + ['-m', 'tools.equipment.admission', '--default-inputs']),
         ('brand-generation', python + ['-m', 'tools.brand_sets', 'check']),
         ('gear-generation', [node, 'tools/gear_sets/generate.cjs', 'check']),
         ('editor-data', [node, 'tools/equipment/catalog.cjs', 'check']),
         ('exotic-generation', [node, 'tools/exotic_gear/generate.cjs', 'check']),
         ('weapon-generation', python + ['-m', 'tools.equipment.weapons', 'check']),
+        ('weapon-dismantling', python + ['-m', 'tools.equipment.weapon_dismantle', 'check']),
+        ('prototype-topic', python + ['-m', 'tools.prototype_topic', 'check']),
+        ('resource-topic', python + ['-m', 'tools.resource_topic', 'check']),
         ('skill-generation', python + ['-m', 'tools.skills', 'check']),
+        ('search-generation', python + ['-m', 'tools.search_pages', 'check']),
     ]
     if args.resources:
         steps += [
@@ -130,7 +136,9 @@ def main(argv=None):
         ('editor-build', [node, 'ui/editor/production/build.cjs', str(output/'frontend')]),
         ('reader-assembly', python + ['-m', 'tools.brand_sets.production', '--output', str(output/'frontend')]),
         ('publish-build', python + ['-m', 'tools.publish', 'build', '--output', (output/'publish').relative_to(ROOT).as_posix()]),
-        ('publish-prepare', python + ['-m', 'tools.publish', 'prepare', '--bundle', str(output/'publish')]),
+        ('publish-prepare', python + ['-m', 'tools.publish', 'prepare', '--bundle', str(output/'publish'),
+                                      '--frontend', str(output/'frontend')]
+                            + (['--simulator', str(args.simulator.resolve())] if args.simulator else [])),
     ]
     if not args.preflight:
         node_tests = [str(p.relative_to(ROOT)) for p in sorted((ROOT/'tests').glob('test_*.cjs'))]

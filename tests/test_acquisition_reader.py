@@ -11,9 +11,9 @@ ROOT=Path(__file__).resolve().parents[1]
 class AcquisitionReaderTests(unittest.TestCase):
     def test_actual_page_families_and_named_cards_resolve_guide_ids(self):
         registry={r['id']:r for r in identity_catalog.registry(ROOT)}
-        current={id:registry[id]['title'] for id in ('crafting-guide','loot-guide')}
-        variants=[(current,{}),({'crafting-guide':'REVIEW-Crafting','loot-guide':'REVIEW-Loot'},
-            {'wiki/templates/TD2页面地址.wiki':'{{#switch:{{{1|}}}|crafting-guide=REVIEW-Crafting|loot-guide=REVIEW-Loot|#default=}}'})]
+        current={'crafting-acquisition-guide':registry['crafting-acquisition-guide']['title']}
+        variants=[(current,{}),({'crafting-acquisition-guide':'REVIEW-CraftingAcquisition'},
+            {'wiki/templates/TD2页面地址.wiki':'{{#switch:{{{1|}}}|crafting-acquisition-guide=REVIEW-CraftingAcquisition|#default=}}'})]
         for targets,sources in variants:
             for id,labels in [('brand-511-tactical',{'装备图纸','图纸获取','装备获取'}),
                               ('gear-set-ongoing-directive',{'装备图纸','图纸获取','装备获取'}),
@@ -30,7 +30,7 @@ class AcquisitionReaderTests(unittest.TestCase):
                         links=re.findall(r'\[\[([^\[\]|]+)\|(装备图纸|图纸获取|装备获取)\]\]',content)
                         self.assertTrue(expected <= {label for _,label in links},kind)
                         for target,label in links:
-                            self.assertEqual(target,targets['loot-guide' if label=='装备获取' else 'crafting-guide'])
+                            self.assertEqual(target,targets['crafting-acquisition-guide'])
 
     def test_unknown_equipment_and_blueprint_sources_keep_their_fallback(self):
         reader=WikiSubset(ROOT)
@@ -53,7 +53,7 @@ class AcquisitionReaderTests(unittest.TestCase):
 
     def test_hunter_routes_survive_without_manual_source_records(self):
         reader=WikiSubset(ROOT)
-        raw=(ROOT/'wiki/pages/brands/品牌套装-戈兰装备有限公司.wiki').read_text('utf8')
+        raw=source_for('戈兰装备有限公司').read_text('utf8')
         result=reader.expand(raw,{})
         hunter=next(n for n in nodes(result,'td2-equipment') if '猎人杀手' in n.text)
         self.assertEqual([n.text for n in hunter.find_all('td2-acquisition-result')],

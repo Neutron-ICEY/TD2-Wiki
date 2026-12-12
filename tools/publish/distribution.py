@@ -47,7 +47,7 @@ def blocked_entries(entries, resolver, reasons):
         identity = row['id']
         parents = set(resolver.resolve(row))
         if row['kind'] != 'assets':
-            for kind, name in dependencies(resolver.read_text(row)):
+            for kind, name in dependencies(resolver.read_text(row), source_id=identity):
                 namespace, prefix = (828, 'Module:') if kind == 'module' else (10, 'Template:')
                 if parent := titles.get(title_key(prefix + name, namespace)):
                     parents.add(parent)

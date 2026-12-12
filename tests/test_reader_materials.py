@@ -16,8 +16,8 @@ class ReaderMaterialTests(unittest.TestCase):
     def test_registered_material_pages_render_by_stable_identity(self):
         from wiki_subset import WikiSubset
         registry={r['id']:r for r in identity_catalog.registry(ROOT)}
-        pages=[r for r in registry.values() if r['source'].startswith('wiki/pages/materials/')]
         materials={v['page_ref']:(key,v) for key,v in self.ui['material_display'].items() if v.get('page_ref')}
+        pages=[registry[key] for key in materials]
         records=identity_catalog.read_json(ROOT/'data/equipment/records.json')['entities']
         self.assertEqual(len(pages),12)
         for page in pages:
@@ -30,9 +30,15 @@ class ReaderMaterialTests(unittest.TestCase):
                 self.assertIn('|材料ID='+key+'|',raw)
                 self.assertIn('td2-material-row td2-material-'+info['quality']+'"',rendered)
                 self.assertNotIn('td2-material-unknown',rendered)
-                self.assertIn('[[File:'+filename+'|24x24px|link='+page['title']+'|alt=]]',rendered)
+                target = self.resource_target(info)
+                self.assertIn('[[File:'+filename+'|24x24px|link='+target+'|alt=]]',rendered)
+                self.assertTrue((ROOT/page['source']).is_file())
                 label=re.search(r'\{\{TD2材料行\|[^\n]*?\|名称=([^|}]+)',raw)[1]
-                self.assertIn('[['+page['title']+'|'+label+']]',rendered)
+                self.assertIn('[['+target+'|'+label+']]',rendered)
+    def resource_target(self, info):
+        page, = (row for row in identity_catalog.registry(ROOT) if row['id'] == 'resource-index')
+        return page['title'] + '#material-' + info['native']['currency_uid'].lower()
+
     def view(self, ui=None, present=True):
         from wiki_subset import WikiSubset
         ui=ui or self.ui
@@ -59,11 +65,12 @@ class ReaderMaterialTests(unittest.TestCase):
     def test_local_files_and_publication_are_separate(self):
         args={'名称':'防御性布料','材料ID':'protective_fabric','数量':'23 / 46'}
         present=self.view().template('TD2材料行',args);missing=self.view(present=False).template('TD2材料行',args)
-        self.assertIn('[[材料-防具布料|防御性布料]]',present)
-        self.assertIn('|link=材料-防具布料|',present)
+        target = self.resource_target(self.ui['material_display']['protective_fabric'])
+        self.assertIn('[['+target+'|防御性布料]]',present)
+        self.assertIn('|link='+target+'|',present)
         self.assertIn('[[File:'+self.ui['material_icons']['protective_fabric']['wiki_file']+'|',missing)
         self.assertNotIn('td2-icon-placeholder',missing)
-        self.assertIn('[[材料-防具布料|防御性布料]]',missing)
+        self.assertIn('[['+target+'|防御性布料]]',missing)
     def test_probability_is_optional_and_follows_quantity(self):
         args={'名称':'陶瓷碎片','材料ID':'ceramics','数量':'0 / 8','概率说明':'20%'}
         expected='<span class="td2-material-quantity">0 / 8</span><span class="td2-material-probability">[20%]</span>'
@@ -75,8 +82,9 @@ class ReaderMaterialTests(unittest.TestCase):
         for slot in ['mask','chest','holster','backpack','gloves','kneepads']:
             key='weave_'+slot;info=self.ui['material_display'][key];name=info['name'];file=self.ui['material_icons'][key]['wiki_file']
             row=self.view().template('TD2材料行',{'名称':name,'材料ID':key,'数量':'0–1'})
-            self.assertIn('[[File:'+file+'|24x24px|link=材料-'+name+'|alt=]]',row)
-            self.assertIn('[[材料-'+name+'|'+name+']]',row)
+            target = self.resource_target(info)
+            self.assertIn('[[File:'+file+'|24x24px|link='+target+'|alt=]]',row)
+            self.assertIn('[['+target+'|'+name+']]',row)
             self.assertIn('0–1',row);self.assertNotIn('td2-icon-placeholder',row)
     def test_material_gradient_keeps_original_accent(self):
         css=(ROOT/'ui/brand-sets/brand-sets.css').read_text(encoding='utf-8')
@@ -86,10 +94,13 @@ class ReaderMaterialTests(unittest.TestCase):
             self.assertIn('.td2-material-'+quality+' { --td2-material-accent: '+color+'; }',css)
 
     def test_local_css_scope(self):
-        css=(ROOT/'ui/brand-sets/brand-sets.css').read_text(encoding='utf-8').split('/* Approved material presentation only;')[1]
+        css=(ROOT/'ui/brand-sets/brand-sets.css').read_text(encoding='utf-8')
         self.assertIn('filter: none; box-shadow: none; text-shadow: none;',css)
-        self.assertNotIn('drop-shadow(',css)
-        self.assertNotIn('#30343a',css)
+        rules = re.findall(r'[^{}]*\.td2-material-row[^{}]*\{[^{}]*\}', css)
+        self.assertTrue(rules)
+        for rule in rules:
+            self.assertNotIn('drop-shadow(',rule)
+            self.assertNotIn('#30343a',rule)
         self.assertIn('.td2-brand .td2-material-row',css)
         full=(ROOT/'ui/brand-sets/brand-sets.css').read_text(encoding='utf-8')
         self.assertIn('.td2-equipment-heading-card, .td2-brand .td2-material-row, .td2-brand .td2-brand-infobox-frame { background: linear-gradient',full)

@@ -79,7 +79,11 @@ def derived_sources(catalog, icons, knowledge=None, equipment=None, minor_catalo
                 material = item['material']
                 key='currency:'+material['currency_uid'].lower()
                 require(key not in material_display, 'GEAR_SET_MATERIAL_COLLISION')
-                material_display[key] = {**material['display'], 'name': material['name']}
+                material_display[key] = {
+                    **material['display'],
+                    'name': material['name'],
+                    'native': {'currency_uid': material['currency_uid']},
+                }
         equipment = (base, {**ui, 'material_display': material_display})
     icon_entries = mappings(equipment[1] if equipment else None, icons, knowledge[2] if knowledge else None, knowledge[1] if knowledge else None, gear_sets=gear_sets)
     icon_entries.update({'talent/' + key: icon for key, icon in (weapon_icons or {}).items()})

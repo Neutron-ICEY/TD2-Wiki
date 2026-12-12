@@ -74,17 +74,21 @@ local function recordData(args)
 end
 
 function p.record(frame)
+    local data=recordData(frame.args)
     if frame.args.kind == 'ordinary' then
         local templates = {['品牌装备型号']=true, ['品牌型号面具']=true, ['品牌型号胸甲']=true,
             ['品牌型号枪套']=true, ['品牌型号背包']=true, ['品牌型号手套']=true, ['品牌型号护膝']=true}
         local parent = frame:getParent()
         if parent then
             local title = parent:getTitle():gsub('^[^:]+:', '')
-            if templates[title] then rejectOrdinaryFields(parent.args) end
+            if templates[title] then
+                rejectOrdinaryFields(parent.args)
+                data.uid=parent.args['装备UID']
+            end
         end
     end
     return tostring(mw.html.create('span'):addClass('td2-record')
-        :attr('data-record', mw.text.jsonEncode(recordData(frame.args))))
+        :attr('data-record', mw.text.jsonEncode(data)))
 end
 
 local function records(content)
@@ -118,6 +122,7 @@ function p.models(frame)
                 row:wikitext('[[#named-' .. item.stable_id .. '|' .. text(item.name) .. ']]')
             else
                 row:wikitext(text(item.name))
+                row:wikitext(require('Module:TD2资料映射').nameNotice(frame,item.uid,true))
             end
             if item.en ~= '' then
                 local english = text(item.en)
@@ -139,10 +144,10 @@ local function headingLink(frame, pageId, label)
     return '[[' .. page .. '|' .. label .. ']]'
 end
 function p.acquisitionHeading(frame)
-    return headingLink(frame,'loot-guide','装备获取')
+    return headingLink(frame,'crafting-acquisition-guide','装备获取')
 end
 function p.blueprintHeading(frame)
-    return headingLink(frame,'crafting-guide','图纸获取')
+    return headingLink(frame,'crafting-acquisition-guide','图纸获取')
 end
 local function acquisitionText(subject,purpose)
     local value=require('Module:TD2资料映射').acquisitionText(subject,purpose)

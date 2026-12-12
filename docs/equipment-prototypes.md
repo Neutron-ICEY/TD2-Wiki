@@ -74,7 +74,7 @@ const parameters = prototypeAugmentParameters(db, options.augment.choices[0], 10
 
 PC 客户端在 RVA `0x1168F50` 初始化空指针和候选列表，`0x1253369` 按预设是否为零分流。非零路径以完整 UID 比较声明池中的行，命中时在 `0x1253482` 保存指针，遍历完仍失配时从 `0x125347D` 直接进入下一槽。只有零预设路径建立随机候选。新生成实例在 `0x11DD5F3` 遇到空候选时跳过写入，在 `0x11DD820` 继续。两个品质因此都生成声明槽 1、2、4，对应实例词条 1、2、3。数据库保留第 3 槽的预设和 `skipped-unmatched-preset` 状态。若要检验历史库存是否保留旧词条，可将一件已有同型号胸甲与一件本版新获实例并排，记录品质、词条数和升级前后词条 UID；历史实例序列化和服务器存量迁移不在这段客户端证据内。[原型计算回归](../tests/test_equipment_prototypes.py) · [前端查询约定](damage-simulator/前端接入.md#原型配装)
 
-Wiki 可在“天赋”章节展示 9 个原型强化，沿用首页现有天赋入口。装备资料下的“原型装备”按基础装备或部位展示，并交叉链接强化。属性与终极值适合独立比较页。171 张方案拥有自己的物品 UID、最低专精、来源和动作，适合在原型装备章节下设独立方案索引，按属性、普通天赋和部位筛选；详情引用既有天赋和属性资料。四种方案 Sprite 是共享类型图标，教程配图用于系统说明。
+「游戏资料/原型」介绍原型化流程、9 项强化和 171 张方案；悖论的补弹判定与多弹丸表现另见「游戏机制/悖论机制与特例」。`tools.prototype_topic` 把系统数值、强化说明和方案列表投影到 `Module:TD2原型数据`；`Module:TD2原型方案` 输出强化条目、等级表和方案表，查询结构由 `Module:TD2数据查询` 声明，TD2Reader 负责搜索、筛选和排序。来源筛选按官方来源提示分组，任务奖励的提示同时写明高级方案贮藏箱，两组都计入。四种方案 Sprite 是共享类型图标，教程配图用于系统说明。
 
 ## 更新与校验
 
@@ -83,6 +83,7 @@ daily 资源选择并入数据库的 `inputs`，版本审查生成 `prototypes/p
 ```powershell
 & $py -B -m tools.equipment.prototypes review --directory dist/prototype-review-new
 & $py -B -m tools.equipment.prototypes generate
+& $py -B -m tools.prototype_topic generate
 & $py -B -m tools.equipment.prototypes check --client $installedGameExe
 & $py -B -m tools.damage_simulator.combat_catalog generate
 & $py -B -m tools.damage_simulator.combat_catalog check

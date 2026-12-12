@@ -5,6 +5,8 @@ import subprocess
 import unittest
 from html.parser import HTMLParser
 from pathlib import Path
+from current_identity import source_for
+from reader_test_html import nodes
 from wiki_subset import WikiSubset
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -64,3 +66,15 @@ class GearTocTests(unittest.TestCase):
         self.assertNotIn('role="heading"', plain)
         restored = plain.replace('<div class="td2-equipment-heading-card', '<h3 class="td2-equipment-heading-card', 1)
         self.assertEqual(re.sub(r'</div>(\s*)$', r'</h3>\1', restored), original)
+
+    def test_named_sections_and_anchor_sources_survive_without_the_reader_script(self):
+        brand = self.view.expand(source_for('5.11 Tactical').read_text(encoding='utf8'), {})
+        self.assertRegex(brand, r'== 具名装备 ==\s*<div class="td2-equipment-grid td2-named-grid">')
+        grid, = nodes(brand, 'td2-named-grid')
+        self.assertIn('named-gear_511_keeper', [card.attrs.get('id') for card in grid.find_all('td2-equipment')])
+        weapon = self.view.expand(source_for('ACS-12').read_text(encoding='utf8'), {})
+        self.assertRegex(weapon, r'<h2><span class="mw-headline">具名武器</span></h2>\s*<div class="td2-weapon-named-list">')
+        group, = nodes(weapon, 'td2-weapon-named-list')
+        self.assertIn('左边', [node.text for node in group.find_all('td2-brand-name-zh') if node.tag == 'h3'])
+        for page in [brand, weapon]:
+            self.assertNotIn('data-td2-inspector-named', page)

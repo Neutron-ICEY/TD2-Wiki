@@ -9,6 +9,8 @@ from pathlib import Path
 from PIL import Image, ImageChops, ImageOps
 
 from tools.equipment.weapons_native import WeaponNative
+from tools.equipment import native_tree
+from tools.equipment.crafting import CURRENCIES
 from tools.publish.bundle import digest, json_bytes, safe_path
 from tools.skills.maintenance import replace
 from tools.skills.media import Media, mask, png, sprite_id
@@ -27,6 +29,17 @@ def read(path):
 def native_binding(game, definition):
     source = definition['source']
     safe_path(game.root, source)
+    if source == CURRENCIES:
+        # The currency archive may contain isolated invalid text outside a binding.
+        raw = game.file(source).read_bytes().decode('utf-8-sig', errors='replace')
+        uid = definition['uid'].upper()
+        identity = re.compile(r'^CurrencyDefinition .*\buid=' + uid + r'\b')
+        node, = (n for n in native_tree.walk(native_tree.parse(raw)) if identity.search(n['header']))
+        sprite = native_tree.prop(node, 'myIconSprite', '')
+        match = re.search(r'mySpriteId\s*=\s*(-?\d+).*?mySpritesheet\s*=\s*F\\?"([^"\\]+)', sprite)
+        if not match:
+            raise ValueError('No native currency icon binding: ' + uid)
+        return (match[2].lower(), int(match[1])), ['raw_files/' + source]
     record = game.record(source, definition['uid'])
     inputs = []
     for owner in game.lineage(record):

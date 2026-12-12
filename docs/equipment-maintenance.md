@@ -2,19 +2,23 @@
 
 版本更新可用 `tools.version_update review` 产生新 UID、候选索引和投影差异。已审核资料可使用 `prepare --generate` 依序生成品牌与装备导航、装备组、共享 Catalog 与资产映射、奇特装备、武器及导航、赛季与活动，再执行离线检查。发布前使用 `--full` 运行全套回归。每个阶段使用新的 `--output dist/...`。[完整操作方法](game-resources.md)
 
-固定解包内容保存在 `data/equipment/records.json`，页面引用和人工维护内容保存在 `wiki/pages/brands/`、`gear-sets/`、`exotic-gear/` 和 `equipment/` 的结构化 WikiText。Reader 消费固定事实与页面内容，Editor 只加载页面身份和人工字段。游戏数据更新先投影和比较，再修改已登记的字段。
+装备记录保存在 [records.json](../data/equipment/records.json)。按 [Registry](../publishing/registry.json) 的 `source` 定位对应 WikiText。Reader 展示固定资料与页面正文，Editor 只加载页面身份和人工字段。
 
 ## 稳定身份与地址
 
 实体 ID 和原生 UID 保持独立；显示名只来自游戏资料字段。`publishing/registry.json` 以 `related_entity` 关联实体，以 `id` 标识页面登记，以 `title` 和 `source` 分别维护线上标题和本地路径。装备目录不重复保存页面地址，`tools.identity` / `tools/identity.cjs` 提供只读解析。
 
-装备主空间使用 `类型前缀-游戏简体中文原名`。品牌套装、装备组、奇特装备、装备规则、材料和指南沿用各自前缀。武器依据型号的 `kind` 使用 `顶级武器-`、`具名武器-`、`奇特武器-`、`特有武器-`。顶级、奇特和特有武器独立成页。具名武器按原生 UID 挂靠原版，登记的具名入口直达原版页内的游戏名称锚点，例如 `具名武器-左边` 指向 `顶级武器-ACS-12#左边`。卡片保留游戏原名。`tools.equipment.weapons generate` 从 Registry 和型号归属生成重定向及导航。同类型同名者须核实后在标题末尾用全角括号标明所属者、部位或用途。标题、源文件名或译名变化不重新生成稳定 ID。Windows 不支持的文件名使用安全显式路径，由 Registry 关联。
+图鉴使用 `类型/游戏内名称`。品牌和临时制作位于 `常规装备/`，装备组和奇特装备分别使用 `装备组/` 和 `奇特装备/`。武器主体采用 `常规武器/`、`奇特武器/` 或 `特有武器/`。具名型号按原生 UID 和继承关系归入宿主页。例如短名 `左边` 直达 `常规武器/ACS-12#左边`。修改标题与文件名时保留稳定 ID 和图片引用。
 
-常规正文改名登记在 `publishing/pending-moves.json`，通过 MediaWiki 移动保留历史和旧地址重定向。短标题 `煽动者` 继续指向 `奇特装备-煽动者`，同名奇特突击步枪使用 `奇特武器-煽动者`，具名射手步枪由 `具名武器-煽动者` 进入 `顶级武器-定制 M44#煽动者`。
+正文改名登记在 [迁移清单](../publishing/pending-moves.json)。退役连字符标题时通过原生移动保留页史和 PID，按清单取消旧址重定向，同批更新引用和短名。跨类型重名使用消歧义页，例如 `煽动者` 分别链接到 `奇特装备/煽动者`、`奇特武器/煽动者` 和 `常规武器/定制 M44#煽动者`。[地址迁移与回退](deployment.md)
 
 Navbox 的名称来自原始资料，链接从实体 ID 解析；排序配置保存实体 ID，部位与具名锚点保持原有稳定键。图片按 Asset ID 解析，规则见 [图片命名](IMAGE-NAMING-STANDARD.md)。材料显示目录以已有材料键或 `currency:<原生UID>` 为键，`name` / `aliases` 只作显示；材料行显式传 `材料ID` 或所属实体 ID。
 
 导入审核输出用登记 ID 命名，避免不同目录同 basename 覆盖。正式导入前整批验证 Registry 身份、目标与所有权；持久化时剥离由 Registry 派生的地址。运行 `python -B -m tools.identity` 与相关生成检查。
+
+### 新收录物品与名称
+
+在 [准入登记](../data/equipment/admission.json) 中按原生 UID 核对新物品和变体的正式服证据与名称。既有目录由 `legacy_uids` 保留。新增记录使用 `reviews`，只有核实为 `live` 才可加入正式图鉴与默认选项。确认官方简中缺失时登记 `untranslated`，使用经核对的英文名与 `{{未汉化}}` 标记。官方补中后保留原 UID、旧英文短名及可分享的锚点。运行 `python -m tools.equipment.admission --default-inputs` 核对分发选项。
 
 ## 数据归属
 
@@ -204,7 +208,7 @@ node tools/equipment/catalog.cjs
 & $py -B -m tools.equipment.weapons_preview dist/weapon-preview
 ```
 
-每次使用全新 dist 目录；先审核投影和 importer 的差异，再使用 `--write`。完整 `tools.equipment.native` 更新也包含已登记武器。Navbox 使用装备导航的 markup、样式和交互，包含普通、具名、奇特和特有武器；具名卡片链接到原版页内的型号锚点，左侧显示已登记的武器外观，右侧优先显示该型号的固定天赋图标，随机天赋使用半透明枪种图标。奇特武器沿用同一布局，左侧显示枪图，右侧显示天赋图标。武器天赋正文、图标模板与导航按效果 UID 共享已登记图片。补充的稳定资产引用维护在 `data/equipment/weapon-navbox-talents.json`。核实新图时按原生天赋的实际继承关系读取 `myIconSprite`，在指定图集中按 `mySpriteId` 匹配唯一图块；登记前核对图块边界、透明通道和现有图片。无法核实者保留空图标字段。词条导航的桌面卡为 214 × 60 px，单列窄容器按可用宽度排版。当前项同时比较页面和锚点。规划与样式迭代只抽查各类别的代表页，不生成或检查全体页面。静态预览运行实际 Lua，默认生成 ACS-12（含具名）、ACR、圣诞颂歌的原版页、三把奇特及其已关联原版、两把特有武器，以及奇特装备对照；保留完整导航与窄屏入口。未生成的导航目标保留 Wiki 地址。页面操作按匿名读者呈现。运行产物内 `start-preview.ps1` 后打开其打印的本地地址，审核后关闭该服务。编辑表单的往返仍使用下述装备预览及共享 Editor。
+每次使用全新 dist 目录；先审核投影和 importer 的差异，再使用 `--write`。完整 `tools.equipment.native` 更新也包含已登记武器。Navbox 使用装备导航的 markup、样式和交互，包含普通、具名、奇特和特有武器；具名卡片链接到原版页内的型号锚点，左侧显示已登记的武器外观，右侧优先显示该型号的固定天赋图标，随机天赋使用半透明枪种图标。奇特武器沿用同一布局，左侧显示枪图，右侧显示天赋图标。武器天赋正文、图标模板与导航按效果 UID 共享已登记图片。补充的稳定资产引用维护在 `data/equipment/weapon-navbox-talents.json`。核实新图时按原生天赋的实际继承关系读取 `myIconSprite`，在指定图集中按 `mySpriteId` 匹配唯一图块；登记前核对图块边界、透明通道和现有图片。无法核实者保留空图标字段。词条导航的桌面卡为 214 × 60 px，单列窄容器按可用宽度排版。同一宿主页的条目同时高亮，锚点用于选中对应型号。规划与样式迭代只抽查各类别的代表页，不生成或检查全体页面。静态预览运行实际 Lua，默认生成 ACS-12（含具名）、ACR、圣诞颂歌的原版页、三把奇特及其已关联原版、两把特有武器，以及奇特装备对照；保留完整导航与窄屏入口。未生成的导航目标保留 Wiki 地址。页面操作按匿名读者呈现。运行产物内 `start-preview.ps1` 后打开其打印的本地地址，审核后关闭该服务。编辑表单的往返仍使用下述装备预览及共享 Editor。
 
 ## 验证与预览
 

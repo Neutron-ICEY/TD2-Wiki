@@ -11,6 +11,7 @@ export function mountSimulator(root) {
           <button type="button" data-sim="btnImportBuild" class="hud-btn">导入配装</button>
           <button type="button" data-sim="btnExportBuild" class="hud-btn">导出配装</button>
           <button type="button" data-sim="btnResetDefault" class="hud-btn">恢复基准</button>
+          <a data-sim="lnkGuide" class="hud-btn" target="_blank" rel="noopener">使用指南</a>
         </div>
 
       <section class="build-strip" aria-label="配装方案对比栏">
@@ -69,6 +70,6 @@ export function mountSimulator(root) {
   `;
   const actions = root.querySelector('.hud-actions');
   const layout = actions.parentNode;
-  const header = calculatorHeader('配装伤害模拟器', 'https://td2.huijiwiki.com/wiki/指南-配装伤害模拟器', actions);
+  const header = calculatorHeader('配装伤害模拟器', actions);
   layout.prepend(header);
 }

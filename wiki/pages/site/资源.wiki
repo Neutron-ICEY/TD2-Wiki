@@ -1,0 +1,15 @@
+{{#html:TD2资源样式|{} }}<div class="td2-article">
+
+'''资源'''是道具栏「资源」页中的制作与优化材料，用于制作武器装备、优化、校准和提升原型强化。本页收录当前版本的 {{#invoke:TD2资源|count}} 种材料。
+
+<span id="capacity"></span>
+== 材料容量与升级 ==
+
+{{#invoke:TD2资源|capacity}}
+
+<span id="materials"></span>
+== 材料 ==
+
+{{#invoke:TD2资源|catalog}}
+
+</div>

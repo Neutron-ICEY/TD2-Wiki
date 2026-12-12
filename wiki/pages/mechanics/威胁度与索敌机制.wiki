@@ -1,0 +1,923 @@
+<div class="td2-threat">
+<div id="td2-threat-content">
+
+<p class="td2-threat-text">'''威胁度'''是《全境封锁 2》中敌人选择攻击目标的一项依据。射击、受伤、距离、掩体状态、任务目标，以及部分技能、装备、天赋和模式机制，都会影响威胁。敌人可以同时记住多个目标，玩家部署的技能也能成为独立目标。</p>
+
+<p class="td2-threat-text">威胁较高的目标通常更容易被敌人瞄准，但敌人采取什么行动，还取决于视线、所处位置、任务和行为规则。本文介绍 PvE 中的常见数值与特殊机制。</p>
+
+<span id="threat-basics"></span>
+== 基本机制 ==
+
+<p class="td2-threat-text">敌人通过视野和声音发现目标，更新其最后已知位置，再结合威胁、视线和当前任务决定选择、追击或攻击哪个目标。特定事件也能直接指定目标。</p>
+
+<p class="td2-threat-text">敌人瞄准玩家后，射击、狙击、投掷手雷等行动的执行时机还会受到行动名额等条件的限制。</p>
+
+<p class="td2-threat-text">NPC 的威胁设置主要分为以下三类。不同敌人可以使用不同的配置，也可以只覆盖其中几个数值：</p>
+
+<div class="td2-threat-table-wrap td2-threat-table-standard" role="region" aria-label="威胁类别对照表" tabindex="0">
+{| class="td2-threat-data"
+|-
+! scope="col" | 类别
+! scope="col" | 主要内容
+! scope="col" class="td2-threat-num" | 默认上限
+|-
+| 基础威胁
+| 距离、视野、掩体、倒地、侧翼和目标类别等
+| class="td2-threat-num" | 3000
+|-
+| 行为威胁
+| 受伤、友军受伤、友军死亡等战斗事件，以及相应的衰减
+| class="td2-threat-num" | 2000
+|-
+| 任务威胁
+| 进入任务区域、攻击任务目标等
+| class="td2-threat-num" | 1500
+|}
+</div>
+
+<p class="td2-threat-text">配置中还包含针对当前目标的威胁倍率，使敌人倾向于保持当前目标（默认倍率见下文参数表，猛击兵、投掷兵等敌人各有调整）。</p>
+
+<span id="threat-perception"></span>
+== 感知：声音与视野 ==
+
+=== 检测值 ===
+
+<p class="td2-threat-text">NPC 通过视野和声音发现目标，并用检测值判断警戒状态。默认设置中，个体将玩家加入威胁列表的检测门槛为 50，进入准备和战斗状态的门槛均为 100，检测值衰减前会停顿 2 秒；从进入交战状态起，向火力小组共享目标信息。</p>
+
+<p class="td2-threat-text">视觉刺激速率按敌人绑定的检测档案而定：默认档为 20，狙击手档为 15，传奇档为 40（部分传奇敌人如传奇投掷兵仍沿用默认档的 20）。“可疑”与“威胁性”声音的检测刺激值分别为 1000 和 100000；战斗中更新目标最后已知位置的视觉与声音刺激阈值默认均为 1，狙击手档为 0.5。</p>
+
+=== 声音范围与消音器 ===
+
+<div class="td2-threat-table-wrap td2-threat-table-compact" role="region" aria-label="声音类型对照表" tabindex="0">
+{| class="td2-threat-data"
+|-
+! scope="col" | 声音类型
+! scope="col" class="td2-threat-num td2-threat-column-value" | 传播半径（米）
+|-
+| 行走
+| class="td2-threat-num" | 5
+|-
+| 翻越、攀越动作
+| class="td2-threat-num" | 15
+|-
+| 低声技能使用
+| class="td2-threat-num" | 15
+|-
+| 高声技能使用
+| class="td2-threat-num" | 30
+|-
+| 小型爆炸
+| class="td2-threat-num" | 30
+|-
+| 大型爆炸
+| class="td2-threat-num" | 40
+|-
+| 弹丸撞击
+| class="td2-threat-num" | 20
+|-
+| 常规枪声
+| class="td2-threat-num" | 40
+|-
+| 消音枪声
+| class="td2-threat-num" | 15
+|}
+</div>
+
+<p class="td2-threat-text">常规枪声使用“威胁性”声音类型，消音枪声使用“可疑”类型；另有一类战斗嘲讽声音属于“威胁性”类型，传播半径为 60 米。消音器可切换枪声的声音类型，改变敌人听见枪声的范围与检测刺激。</p>
+
+=== 不同敌人的视野 ===
+
+<p class="td2-threat-text">敌人在不同状态下有不同的视野，同一状态又区分调查和警戒用途。以下展示'''待机、战斗、瞄准'''三种常用状态（另有调查中、雾中等状态未列入），每组分为主要视野和周边视野，距离表示半径。游戏原生的近全周视野约为 359.9°，面板中显示的 360° 即对应这一数值，仍受视线遮挡限制。传奇猎人以高峰大厦第 100 层为例。猎人在战斗和瞄准状态下的调查视野均无明确配置。</p>
+
+<div class="td2-threat-vision" id="threat-vision" role="group" aria-label="敌人视野">
+<span class="vision-scale-source" hidden>[[File:TD2-UI-MapDiameter-Icon.png|frameless|16px|link=|alt=]]</span>
+<div class="controls"></div>
+<div class="selection-summary" role="status"><span class="native-icon" data-profile-icon="default">[[File:TD2-UI-DifficultyStory-Icon.png|frameless|26px|link=|alt=]]</span><span class="native-icon" data-profile-icon="legendary" hidden>[[File:TD2-UI-DifficultyLegendary-Icon.png|frameless|26px|link=|alt=]]</span><span data-selection-label>调查 · 待机</span></div>
+<div class="enemy-grid">
+<div class="enemy" role="group" aria-label="突击兵视野" data-vision="{&quot;default&quot;:{&quot;idle&quot;:{&quot;investigation&quot;:[60,30,210,15],&quot;alert&quot;:[30,15,360,3]},&quot;combat&quot;:{&quot;investigation&quot;:[115,100,360,3],&quot;alert&quot;:[30,15,360,3]},&quot;aim&quot;:{&quot;investigation&quot;:[60,100,360,3],&quot;alert&quot;:[30,15,360,3]}},&quot;legendary&quot;:{&quot;idle&quot;:{&quot;investigation&quot;:[60,30,210,15],&quot;alert&quot;:[30,15,360,3]},&quot;combat&quot;:{&quot;investigation&quot;:[225,100,360,6],&quot;alert&quot;:[30,15,360,3]},&quot;aim&quot;:{&quot;investigation&quot;:[90,100,360,6],&quot;alert&quot;:[30,15,360,3]}}}">
+<div class="enemy-name"><span class="native-icon">[[File:TD2-UI-EnemyAssault-Icon.png|frameless|26px|link=|alt=]]</span><span>突击兵</span></div>
+<div class="diagram"></div>
+<div class="readouts">
+<div class="readout-main">
+<div class="readout-label">主要</div>
+<div class="metric angle"><span class="digits"><span data-number="0">60</span><span class="unit">°</span></span></div>
+<div class="metric radius"><span class="digits"><span data-number="1">30</span><span class="unit">米</span></span></div>
+</div>
+<div class="readout-peripheral">
+<div class="readout-label">周边</div>
+<div class="metric angle"><span class="digits"><span data-number="2">210</span><span class="unit">°</span></span></div>
+<div class="metric radius"><span class="digits"><span data-number="3">15</span><span class="unit">米</span></span></div>
+</div>
+</div>
+</div>
+<div class="enemy" role="group" aria-label="狙击手视野" data-vision="{&quot;default&quot;:{&quot;idle&quot;:{&quot;investigation&quot;:[60,50,210,15],&quot;alert&quot;:[30,15,360,3]},&quot;combat&quot;:{&quot;investigation&quot;:[115,100,360,3],&quot;alert&quot;:[30,15,360,3]},&quot;aim&quot;:{&quot;investigation&quot;:[45,100,360,3],&quot;alert&quot;:[30,15,360,3]}},&quot;legendary&quot;:{&quot;idle&quot;:{&quot;investigation&quot;:[60,50,210,15],&quot;alert&quot;:[30,15,360,3]},&quot;combat&quot;:{&quot;investigation&quot;:[115,100,360,3],&quot;alert&quot;:[30,15,360,3]},&quot;aim&quot;:{&quot;investigation&quot;:[45,100,360,3],&quot;alert&quot;:[30,15,360,3]}}}">
+<div class="enemy-name"><span class="native-icon">[[File:TD2-UI-EnemySniper-Icon.png|frameless|26px|link=|alt=]]</span><span>狙击手</span></div>
+<div class="diagram"></div>
+<div class="readouts">
+<div class="readout-main">
+<div class="readout-label">主要</div>
+<div class="metric angle"><span class="digits"><span data-number="0">60</span><span class="unit">°</span></span></div>
+<div class="metric radius"><span class="digits"><span data-number="1">50</span><span class="unit">米</span></span></div>
+</div>
+<div class="readout-peripheral">
+<div class="readout-label">周边</div>
+<div class="metric angle"><span class="digits"><span data-number="2">210</span><span class="unit">°</span></span></div>
+<div class="metric radius"><span class="digits"><span data-number="3">15</span><span class="unit">米</span></span></div>
+</div>
+</div>
+</div>
+<div class="enemy" role="group" aria-label="猛击兵视野" data-vision="{&quot;default&quot;:{&quot;idle&quot;:{&quot;investigation&quot;:[60,30,210,15],&quot;alert&quot;:[30,15,360,3]},&quot;combat&quot;:{&quot;investigation&quot;:[225,100,360,3],&quot;alert&quot;:[30,15,360,3]},&quot;aim&quot;:{&quot;investigation&quot;:[225,100,360,3],&quot;alert&quot;:[30,15,360,3]}},&quot;legendary&quot;:{&quot;idle&quot;:{&quot;investigation&quot;:[60,30,210,15],&quot;alert&quot;:[30,15,360,3]},&quot;combat&quot;:{&quot;investigation&quot;:[225,100,360,6],&quot;alert&quot;:[30,15,360,3]},&quot;aim&quot;:{&quot;investigation&quot;:[90,100,360,6],&quot;alert&quot;:[30,15,360,3]}}}">
+<div class="enemy-name"><span class="native-icon">[[File:TD2-UI-EnemyRusher-Icon.png|frameless|26px|link=|alt=]]</span><span>猛击兵</span></div>
+<div class="diagram"></div>
+<div class="readouts">
+<div class="readout-main">
+<div class="readout-label">主要</div>
+<div class="metric angle"><span class="digits"><span data-number="0">60</span><span class="unit">°</span></span></div>
+<div class="metric radius"><span class="digits"><span data-number="1">30</span><span class="unit">米</span></span></div>
+</div>
+<div class="readout-peripheral">
+<div class="readout-label">周边</div>
+<div class="metric angle"><span class="digits"><span data-number="2">210</span><span class="unit">°</span></span></div>
+<div class="metric radius"><span class="digits"><span data-number="3">15</span><span class="unit">米</span></span></div>
+</div>
+</div>
+</div>
+<div class="enemy" role="group" aria-label="猎人视野" data-vision="{&quot;default&quot;:{&quot;idle&quot;:{&quot;investigation&quot;:[360,100,0,0],&quot;alert&quot;:[360,100,0,0]},&quot;combat&quot;:{&quot;alert&quot;:[225,100,360,6]},&quot;aim&quot;:{&quot;alert&quot;:[180,100,360,5.9]}},&quot;legendary&quot;:{&quot;idle&quot;:{&quot;investigation&quot;:[360,100,0,0],&quot;alert&quot;:[360,100,0,0]},&quot;combat&quot;:{&quot;alert&quot;:[225,100,360,6]},&quot;aim&quot;:{&quot;alert&quot;:[180,100,360,5.9]}}}">
+<div class="enemy-name"><span class="native-icon">[[File:TD2-UI-EnemyHunter-Icon.png|frameless|26px|link=|alt=]]</span><span>猎人</span></div>
+<div class="diagram"></div>
+<div class="readouts">
+<div class="readout-main">
+<div class="readout-label">主要</div>
+<div class="metric angle"><span class="digits"><span data-number="0">360</span><span class="unit">°</span></span></div>
+<div class="metric radius"><span class="digits"><span data-number="1">100</span><span class="unit">米</span></span></div>
+</div>
+<div class="readout-peripheral">
+<div class="readout-label">周边</div>
+<div class="metric angle"><span class="digits"><span data-number="2">0</span><span class="unit">°</span></span></div>
+<div class="metric radius"><span class="digits"><span data-number="3">0</span><span class="unit">米</span></span></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<span id="threat-distance"></span>
+== 威胁来源：距离、处境与战斗事件 ==
+
+=== 距离参数 ===
+
+<p class="td2-threat-text">默认基础威胁配置包含五档距离参数，近距离对应的威胁值明显高于远距离：</p>
+
+<div class="td2-threat-distance-figure">
+<div role="img" aria-label="默认距离参数标尺" class="td2-threat-distance-graphic">
+<div class="td2-threat-distance-plot"></div>
+</div>
+<div class="td2-threat-table-wrap td2-threat-table-standard td2-threat-table-inline" role="region" aria-label="距离威胁对照表" tabindex="0">
+{| class="td2-threat-data"
+|-
+! scope="col" | 档位
+! scope="col" class="td2-threat-num" | 距离参数（米）
+! scope="col" class="td2-threat-num" | 基础威胁参数
+|-
+| 近战距离
+| class="td2-threat-num" | 3
+| class="td2-threat-num" | 5000
+|-
+| 近距离
+| class="td2-threat-num" | 8
+| class="td2-threat-num" | 1000
+|-
+| 中距离
+| class="td2-threat-num" | 25
+| class="td2-threat-num" | 200
+|-
+| 远距离
+| class="td2-threat-num" | 50
+| class="td2-threat-num" | 25
+|-
+| 极远距离
+| class="td2-threat-num" | 80
+| class="td2-threat-num" | 0
+|}
+</div>
+</div>
+
+<p class="td2-threat-text">近战档的原值（5000）高于默认基础威胁的 3000 上限。</p>
+
+=== 位置、掩体与目标状态 ===
+
+<p class="td2-threat-text">下表以敌人为视角，“友军”指敌人一方。对友军已经选中的目标降低威胁，有助于敌人分散选择目标：</p>
+
+<div class="td2-threat-table-wrap td2-threat-table-compact" role="region" aria-label="位置、掩体与目标状态对照表" tabindex="0">
+{| class="td2-threat-data"
+|-
+! scope="col" | 条件或项目
+! scope="col" class="td2-threat-num td2-threat-column-value" | 默认参数
+|-
+| 目标处于视野范围内
+| class="td2-threat-num" | +300
+|-
+| 当前目标倍率
+| class="td2-threat-num" | ×1.15
+|-
+| 目标处于掩体外时的威胁加值
+| class="td2-threat-num" | 0
+|-
+| 目标持续处于掩体外的威胁累积速率
+| class="td2-threat-num" | +250/秒
+|-
+| 掩体外威胁开始累积前的延迟
+| class="td2-threat-num" | 2 秒
+|-
+| 掩体外累积威胁的上限
+| class="td2-threat-num" | 1000
+|-
+| 目标在掩体中暴露
+| class="td2-threat-num" | +100
+|-
+| 侧翼相关项：侧击／被侧击
+| class="td2-threat-num" | +500／+500
+|-
+| 目标倒地
+| class="td2-threat-num" | −5000
+|-
+| 目标已被另一名友军选中
+| class="td2-threat-num" | −100
+|-
+| 可疑目标的威胁
+| class="td2-threat-num" | +100
+|-
+| 对近战攻击者而言，目标位于梯子或绳索上
+| class="td2-threat-num" | −4000
+|}
+</div>
+
+=== 任务相关威胁 ===
+
+<p class="td2-threat-text">任务对象和所在区域也会影响敌人的选择。一些任务还会直接指定敌人的攻击对象：</p>
+
+<div class="td2-threat-table-wrap td2-threat-table-compact" role="region" aria-label="任务相关威胁对照表" tabindex="0">
+{| class="td2-threat-data"
+|-
+! scope="col" | 项目
+! scope="col" class="td2-threat-num td2-threat-column-value" | 默认参数
+|-
+| 位于任务目标区域
+| class="td2-threat-num" | +500
+|-
+| 位于任务目标内部区域
+| class="td2-threat-num" | +1000
+|-
+| 攻击任务目标
+| class="td2-threat-num" | 1200
+|-
+| 攻击需要防守的任务目标时的倍率
+| class="td2-threat-num" | ×1.5
+|-
+| 任务威胁上限
+| class="td2-threat-num" | 1500
+|}
+</div>
+
+=== 受伤、友军死亡与爆炸 ===
+
+<p class="td2-threat-text">默认行为威胁按生命百分比设置受伤系数：</p>
+
+<ul class="td2-threat-list">
+<li class="td2-threat-list-row">自身受伤：系数为 25。</li>
+<li class="td2-threat-list-row">友军受伤：系数为 0.35。</li>
+</ul>
+
+<p class="td2-threat-text">敌人的友军被击杀时，行为威胁为 +300；威胁共享延迟为 1.5 秒。</p>
+
+<p class="td2-threat-text">爆炸另有独立的威胁设置：威胁量 100、半径 15 米、高度 3 米。</p>
+
+<span id="threat-weapons"></span>
+== 武器威胁与属性公式 ==
+
+=== 武器基础值 ===
+
+<p class="td2-threat-text">每类武器开火时都有默认的'''子弹威胁基础值''' <var>W</var>，后续再与装备、天赋提供的修正一起代入公式。该数值对应子弹命中威胁检测区域的判定，与实际扣血分开计算。</p>
+
+<div class="td2-threat-table-wrap td2-threat-table-compact td2-threat-table-visible" role="region" aria-label="常规武器基础值对照表" tabindex="0">
+{| class="td2-threat-data"
+|-
+! scope="col" | 武器类型
+! scope="col" class="td2-threat-num td2-threat-column-value" | 基础值 <var>W</var>
+|-
+| 突击步枪
+| class="td2-threat-num" | 1
+|-
+| 步枪
+| class="td2-threat-num" | 1
+|-
+| 轻机枪
+| class="td2-threat-num" | 2
+|-
+| 冲锋枪
+| class="td2-threat-num" | 4
+|-
+| 霰弹枪<ref>单颗弹丸基础值；每枪默认 8 颗弹丸。</ref>
+| class="td2-threat-num" | 8
+|-
+| 手枪
+| class="td2-threat-num" | 10
+|-
+| 射手步枪
+| class="td2-threat-num" | 10
+|}
+</div>
+
+<p class="td2-threat-text">特有武器基础值如下：</p>
+
+<div class="td2-threat-table-wrap td2-threat-table-wide" role="region" aria-label="特有武器基础值对照表" tabindex="0">
+{| class="td2-threat-data"
+|-
+! scope="col" | 专精
+! scope="col" | 特有武器
+! scope="col" class="td2-threat-num td2-threat-column-value" | 基础值 <var>W</var>
+|-
+| 爆破专家
+| [[{{TD2页面地址|weapon-page-5d4179f15a01a5af0001de8980d6add7}}|M32A1 连发榴弹枪]]
+| class="td2-threat-num" | 20
+|-
+| 生存专家
+| [[{{TD2页面地址|weapon-page-5d4179f15a141f2b00001cadf3643af3}}|十字弓]]
+| class="td2-threat-num" | 20
+|-
+| 技师
+| [[{{TD2页面地址|weapon-page-48b41a535d1b250e0013b51cd3ea47e8}}|P-017 发射器]]
+| class="td2-threat-num" | 20
+|-
+| 精准射手
+| [[{{TD2页面地址|weapon-page-5d4179f15ad5f40900006e66c5e6ec16}}|TAC-50 C 步枪]]
+| class="td2-threat-num" | 10
+|-
+| 重机枪手
+| [[{{TD2页面地址|weapon-page-028db20a5ca4b93c000352e84077d974}}|迷你炮机枪]]
+| class="td2-threat-num" | 2
+|-
+| 烈焰之墙
+| [[{{TD2页面地址|weapon-page-544db9085d8b779e00034aca31d68b6f}}|K8 急流火焰喷射器]]
+| class="td2-threat-num" | 2
+|}
+</div>
+
+<p class="td2-threat-text">部分型号与场景、技能枪械使用单独的数值：</p>
+
+<div class="td2-threat-table-wrap td2-threat-table-standard" role="region" aria-label="特殊型号与其他枪械基础值对照表" tabindex="0">
+{| class="td2-threat-data"
+|-
+! scope="col" | 武器或枪械
+! scope="col" | 说明
+! scope="col" class="td2-threat-num td2-threat-column-value" | 基础值 <var>W</var>
+|-
+| SCAR 系列步枪
+| 军规 MK17、警用 Mk17
+| class="td2-threat-num" | 90
+|-
+| SCAR 系列射手步枪
+| 特战 Mk20 SSR
+| class="td2-threat-num" | 90
+|-
+| 机枪塔枪械
+| 技能机枪塔与敌方机枪塔共用
+| class="td2-threat-num" | 80
+|-
+| M3CG 无后座力炮
+| 八人突袭[铁驹行动]可拾取的一次性火箭筒
+| class="td2-threat-num" | 10
+|}
+</div>
+
+=== 属性计算公式 ===
+
+<p class="td2-threat-text">影响玩家威胁度的属性公式共三条，分别计算'''子弹威胁''' <var>B</var>、'''子弹伤害威胁修正''' <var>D</var> 和'''总生成威胁修正''' <var>G</var>。所有百分比修正均以小数代入，例如 +100% 记作 1，−50% 记作 0.5；同类修正先相加，无加成时取 0，max(a, b) 表示取两者中的较大值。</p>
+
+<p class="td2-threat-formula-label">'''子弹威胁 <var>B</var>'''</p>
+
+<div class="td2-threat-formula" role="math" aria-label="B = max(0, (W + F) × max(0, 1 + P + 2 D_p − N − 2 D_n))"><var>B</var> = max(0, (<var>W</var> + <var>F</var>) × max(0, 1 + <var>P</var> + 2 <var>D</var><sub>p</sub> − <var>N</var> − 2 <var>D</var><sub>n</sub>))</div>
+
+<ul class="td2-threat-list td2-threat-list-example">
+<li class="td2-threat-list-row td2-threat-list-row-detail"><var>W</var>：上表中的武器基础值；<var>F</var>：直接叠加在基础值上的子弹威胁。</li>
+<li class="td2-threat-list-row td2-threat-list-row-detail"><var>P</var>、<var>N</var>：子弹威胁的正、负修正。品牌、装备组、具名护膝[斗篷]与[扰乱]天赋均修改此项，详见<span class="td2-threat-link">[[#threat-modifiers|各系统威胁度修正汇总]]</span>。</li>
+<li class="td2-threat-list-row td2-threat-list-row-detail"><var>D</var><sub>p</sub>、<var>D</var><sub>n</sub>：子弹伤害威胁的正、负修正，在 <var>B</var> 中按 2 倍计入。</li>
+</ul>
+
+<p class="td2-threat-text td2-threat-text-intro">以下示例默认其余修正均为 0：</p>
+
+<ul class="td2-threat-list td2-threat-list-compact">
+<li class="td2-threat-list-row td2-threat-list-row-detail">十字弓 <var>W</var> = 20，搭配 <var>N</var> = 0.5 时，<var>B</var> = 10。</li>
+<li class="td2-threat-list-row td2-threat-list-row-detail">轻机枪 <var>W</var> = 2，同时有 <var>P</var> = 1 与 <var>N</var> = 0.5 时，正负修正先合并，得 <var>B</var> = 3。</li>
+<li class="td2-threat-list-row td2-threat-list-row-detail">轻机枪 <var>W</var> = 2，且 <var>F</var> = 3、<var>P</var> = 0.5、<var>N</var> = 0.2、<var>D</var><sub>p</sub> = 0.1 时，<var>B</var> = (2 + 3) × (1 + 0.5 + 2 × 0.1 − 0.2) = 7.5。</li>
+</ul>
+
+<p class="td2-threat-formula-label">'''子弹伤害威胁修正 <var>D</var>'''</p>
+
+<div class="td2-threat-formula" role="math" aria-label="D = max(0, 1 + D_p − D_n)"><var>D</var> = max(0, 1 + <var>D</var><sub>p</sub> − <var>D</var><sub>n</sub>)</div>
+
+<p class="td2-threat-text td2-threat-text-example">无加成时 <var>D</var> = 1；仅有 <var>D</var><sub>p</sub> = 0.1 时 <var>D</var> = 1.1。<var>B</var> 与 <var>D</var> 共用同一组 <var>D</var><sub>p</sub>、<var>D</var><sub>n</sub>。</p>
+
+<p class="td2-threat-formula-label">'''总生成威胁修正 <var>G</var>'''</p>
+
+<div class="td2-threat-formula" role="math" aria-label="G = max(0.5, 1 + G_p − G_n)"><var>G</var> = max(0.5, 1 + <var>G</var><sub>p</sub> − <var>G</var><sub>n</sub>)</div>
+
+<p class="td2-threat-text"><var>G</var><sub>p</sub>、<var>G</var><sub>n</sub> 分别是总生成威胁的正、负修正。无修正时 <var>G</var> = 1，最终结果不低于 0.5。游戏界面按 (<var>G</var> − 1) × 100% 显示为百分比，例如 <var>G</var> = 1.5 显示为 +50%。目前<span class="td2-threat-link">[[#mod-core-build|[恶化]核心配置]]</span>与<span class="td2-threat-link">[[#mod-companion|同伴特性]]</span>均直接修改此组修正。</p>
+
+<span id="threat-decay"></span>
+== 衰减与目标移除 ==
+
+=== 行为威胁衰减 ===
+
+<p class="td2-threat-text">行为威胁有上限，也会在延迟后衰减。敌人看不见目标时另有一组衰减设置，猛击兵的衰减开始得更晚、速率也更低。默认设置与猛击兵共用配置的差异如下：</p>
+
+<div class="td2-threat-table-wrap td2-threat-table-standard" role="region" aria-label="行为威胁衰减对照表" tabindex="0">
+{| class="td2-threat-data"
+|-
+! scope="col" | 项目
+! scope="col" class="td2-threat-num" | 默认设置
+! scope="col" class="td2-threat-num" | 猛击兵共用配置
+|-
+| 行为威胁上限
+| class="td2-threat-num" | 2000
+| class="td2-threat-num" | 1000
+|-
+| 常规衰减延迟
+| class="td2-threat-num" | 2 秒
+| class="td2-threat-num" | 2 秒
+|-
+| 常规衰减速率
+| class="td2-threat-num" | 500
+| class="td2-threat-num" | 500
+|-
+| 看不见目标时的衰减延迟
+| class="td2-threat-num" | 1 秒
+| class="td2-threat-num" | 4 秒
+|-
+| 看不见目标时的衰减速率
+| class="td2-threat-num" | 500
+| class="td2-threat-num" | 50
+|-
+| 友军被击杀时的行为威胁
+| class="td2-threat-num" | 300
+| class="td2-threat-num" | 0
+|}
+</div>
+
+=== 有效目标范围与记录清理 ===
+
+<p class="td2-threat-text">NPC 的有效敌对目标范围为 150 米。敌人暂时看不见目标时仍会保留记录，与记录移除有关的隐藏时间和距离参数如下：</p>
+
+<div class="td2-threat-table-wrap td2-threat-table-standard" role="region" aria-label="目标记录对照表" tabindex="0">
+{| class="td2-threat-data"
+|-
+! scope="col" | 目标记录
+! scope="col" class="td2-threat-num" | 隐藏时间
+! scope="col" class="td2-threat-num" | 距离
+|-
+| 当前敌对目标
+| class="td2-threat-num" | 180 秒
+| class="td2-threat-num" | 50 米
+|-
+| 其他目标记录
+| class="td2-threat-num" | 60 秒
+| class="td2-threat-num" | 50 米
+|}
+</div>
+
+<span id="threat-enemies"></span>
+== 不同敌人的威胁特点 ==
+
+<p class="td2-threat-text">不同敌人对距离、掩体和目标状态的重视程度不同。基础威胁配置可以沿用已有配置，'''修改的项目直接替换原值'''。下图展示配置的沿用关系，数值表示敌人以部署技能为目标时的一项基础威胁：</p>
+
+<div role="group" aria-label="基础威胁配置的沿用关系" class="td2-threat-tree">
+<div class="td2-threat-tree-head"><span>基础威胁配置</span><span>技能目标的基础威胁</span></div>
+<ol class="td2-threat-tree-list">
+<li class="td2-threat-tree-item">
+<div class="td2-threat-tree-row"><span>默认基础配置</span><span class="td2-threat-tree-value">0</span></div>
+<ol class="td2-threat-tree-list td2-threat-tree-children">
+<li class="td2-threat-tree-item">
+<div class="td2-threat-tree-row"><span aria-hidden="true" class="td2-threat-tree-connector"></span><span>近战配置</span><span class="td2-threat-tree-value td2-threat-tree-value-accent">+6000</span></div>
+<ol class="td2-threat-tree-list td2-threat-tree-children">
+<li class="td2-threat-tree-item">
+<div class="td2-threat-tree-row"><span aria-hidden="true" class="td2-threat-tree-connector"></span><span>猛击兵共用配置</span><span class="td2-threat-tree-value td2-threat-tree-value-accent">−4000</span></div>
+<ol class="td2-threat-tree-list td2-threat-tree-children">
+<li class="td2-threat-tree-item">
+<div class="td2-threat-tree-row"><span aria-hidden="true" class="td2-threat-tree-connector"></span><span>自杀式无人机配置</span><span class="td2-threat-tree-value">0</span></div>
+</li></ol>
+</li></ol>
+</li></ol>
+</li></ol>
+</div>
+
+=== 猛击兵与共用配置 ===
+
+<p class="td2-threat-text">猛击兵采用的这组基础与行为威胁设置，也被部分轰炸无人机、遥控刀等单位共用。其基础设置的主要差异为：</p>
+
+<ul class="td2-threat-list">
+<li class="td2-threat-list-row">距离与当前目标：近距离为 15 米、中距离为 30 米，远距离分值为 50；当前目标倍率为 ×2。</li>
+<li class="td2-threat-list-row">目标位置：目标位于无法正常寻路的位置时为 −4000。</li>
+<li class="td2-threat-list-row">其他调整：掩体外威胁累积速率、两个侧翼项和目标已被友军选中项均为 0，攻击任务目标项为 250。</li>
+</ul>
+
+=== 其他敌人与传奇覆写 ===
+
+<ul class="td2-threat-list">
+<li class="td2-threat-list-row">狙击手：近距离为 10 米、中距离为 30 米；掩体外威胁累积速率为 +500/秒（上限 1000）；目标在掩体中暴露时为 +500。</li>
+<li class="td2-threat-list-row">投掷兵：当前目标倍率为 ×1.1。</li>
+<li class="td2-threat-list-row">喷火兵专用设置：开启“选择目标时忽略可破坏物”。</li>
+<li class="td2-threat-list-row">传奇基础档案：传奇基础、传奇投掷兵、传奇猛击兵、传奇自杀式无人机和传奇狙击手这五套档案中的倒地项均改为 0，替代普通设置中的 −5000。</li>
+</ul>
+
+=== 首领与专用炮台 ===
+
+<p class="td2-threat-text">部分首领使用独立的威胁设置。例如，大块头和马丁尼兹使用的配置有以下差异：</p>
+
+<ul class="td2-threat-list">
+<li class="td2-threat-list-row">基础与行为威胁：上限分别提高至 6000 和 7000；当前目标倍率为 ×1.2，倒地项为 −8000。</li>
+<li class="td2-threat-list-row">行为威胁衰减：延迟为 5 秒、速率为 200；看不见目标时的衰减速率为 0。</li>
+</ul>
+
+<p class="td2-threat-text">专用炮台也可能采用完全不同的距离偏好。一组车载机枪设置的五档距离分值依次为 100、300、1000、2500、3000，与默认设置中“越近威胁越高”的方向相反。</p>
+
+<span id="threat-targets"></span>
+== 目标选择与多人行动 ==
+
+=== 保持目标、转火与调查 ===
+
+<p class="td2-threat-text">敌人根据威胁值选择目标，当前目标倍率有助于保持原目标。选择行动时，还会考虑能否看见目标、任务区域、目标最后出现的位置，以及是谁触发了当前事件。</p>
+
+<p class="td2-threat-text">以下列出几种特定行为中的目标选择条件：</p>
+
+<ul class="td2-threat-list">
+<li class="td2-threat-list-row">移动、侧翼与任务行为：满足以下任一条件时触发相关判定——当前敌对目标威胁低于 1500 且不可见，或已设置任务区域且目标在区域外。</li>
+<li class="td2-threat-list-row">特定事件反应：以当前目标的威胁值低于 2000 为条件之一；满足相关条件后，对触发事件的目标增加 3000 威胁，并将其选为敌对目标。</li>
+</ul>
+
+<p class="td2-threat-text">目标离开视线后，敌人可以一边保持战斗状态，一边搜索目标最后出现的位置。在无掩体反应等特定行为中，敌人也会从威胁列表中选择最近的有效敌对目标，决定接下来做什么。</p>
+
+=== 多人攻击的行动名额 ===
+
+<p class="td2-threat-text">敌人执行射击、投掷手雷等行动时，会申请相应的行动名额。普通射击的常规名额随玩家人数增加，依次为 2／4／6／8；部分射击行为可以强制申请名额或跳过限制。各类常规名额如下：</p>
+
+<div class="td2-threat-table-wrap td2-threat-table-full" role="region" aria-label="行动类型对照表" tabindex="0">
+{| class="td2-threat-data td2-threat-table-multipliers"
+|-
+! scope="col" | 行动类型
+! scope="col" class="td2-threat-num" | 1 名玩家
+! scope="col" class="td2-threat-num" | 2 名玩家
+! scope="col" class="td2-threat-num" | 3 名玩家
+! scope="col" class="td2-threat-num" | 4 名玩家
+! scope="col" class="td2-threat-num" | 名额释放后的冷却
+|-
+| 普通射击
+| class="td2-threat-num" | 2
+| class="td2-threat-num" | 4
+| class="td2-threat-num" | 6
+| class="td2-threat-num" | 8
+| class="td2-threat-num" | 2 秒
+|-
+| 狙击射击
+| class="td2-threat-num" | 1
+| class="td2-threat-num" | 2
+| class="td2-threat-num" | 3
+| class="td2-threat-num" | 4
+| class="td2-threat-num" | 0 秒
+|-
+| 特殊行动
+| class="td2-threat-num" | 1
+| class="td2-threat-num" | 2
+| class="td2-threat-num" | 3
+| class="td2-threat-num" | 4
+| class="td2-threat-num" | 0 秒
+|-
+| 手雷
+| class="td2-threat-num" | 1
+| class="td2-threat-num" | 2
+| class="td2-threat-num" | 3
+| class="td2-threat-num" | 4
+| class="td2-threat-num" | 6 秒
+|}
+</div>
+
+<p class="td2-threat-text">狙击行为除了申请狙击射击名额，也会申请普通射击名额，因此两类名额不能直接相加。</p>
+
+<span id="threat-modifiers"></span><span id="threat-skills"></span>
+== 各系统威胁度修正汇总 ==
+
+<p class="td2-threat-text">本节汇总技能、装备、天赋、同伴与玩法模式中的威胁度修正，点击下表来源可直达对应条目。</p>
+
+<div class="td2-threat-table-wrap td2-threat-table-full" role="region" aria-label="各系统威胁度修正速查总表" tabindex="0">
+{| class="td2-threat-data td2-threat-table-summary"
+|-
+! scope="col" | 来源
+! scope="col" | 类别
+! scope="col" | 作用通道
+! scope="col" class="td2-threat-num" | 修正值 / 参数
+! scope="col" | 生效条件简述
+|-
+| class="td2-threat-nowrap" | [[#mod-deploy-skills|常见部署技能]]
+| class="td2-threat-nowrap" | 技能
+| class="td2-threat-nowrap" | 基础威胁
+| class="td2-threat-num" | −10000 ~ 0
+| 技能本体独立作为目标时的额外基础威胁
+|-
+| class="td2-threat-nowrap" | [[#mod-decoy|全息干扰设备诱饵]]
+| class="td2-threat-nowrap" | 技能
+| class="td2-threat-nowrap" | 主动调整
+| class="td2-threat-num" | +T / +1.5T / −0.25T
+| 70 米范围；分阶 0–6 为 1200–2280，超载 4200
+|-
+| class="td2-threat-nowrap" | [[#mod-gear-sets|5.11 / 贝尔斯通]]
+| class="td2-threat-nowrap" | 装备
+| class="td2-threat-nowrap" | 子弹威胁 <var>P</var>
+| class="td2-threat-num" | +100%（<var>P</var> +1）
+| 品牌两件套常驻
+|-
+| class="td2-threat-nowrap" | [[#mod-gear-sets|戈兰 / 庇护 / 铸造厂堡垒]]
+| class="td2-threat-nowrap" | 装备
+| class="td2-threat-nowrap" | 子弹威胁 <var>P</var>
+| class="td2-threat-num" | +150%（<var>P</var> +1.5）
+| 戈兰三件套；两套装备组均为两件套常驻
+|-
+| class="td2-threat-nowrap" | [[#mod-cloak|斗篷（具名护膝）]]
+| class="td2-threat-nowrap" | 装备
+| class="td2-threat-nowrap" | 子弹威胁 <var>N</var>
+| class="td2-threat-num" | −50%（<var>N</var> +0.5）
+| 顶级品质预设次属性常驻
+|-
+| class="td2-threat-nowrap" | [[#mod-mosquito|蚊子之歌（蚊子）]]
+| class="td2-threat-nowrap" | 天赋
+| class="td2-threat-nowrap" | 嘲讽写入
+| class="td2-threat-num" | 9999（5 秒）
+| PvE 叠满 3 层触发；期间目标额外受 25% 护甲伤害
+|-
+| class="td2-threat-nowrap" | [[#mod-pandora|扰乱（煽动者）]]
+| class="td2-threat-nowrap" | 天赋
+| class="td2-threat-nowrap" | 子弹威胁 <var>N</var> / <var>P</var>
+| class="td2-threat-num" | −50% ／ +100%
+| 收起 −50% 且 10 秒预备；拔出 +100%，PvE 持续 20 秒
+|-
+| class="td2-threat-nowrap" | [[#mod-smoke|烟幕掩护（异境手套）]]
+| class="td2-threat-nowrap" | 天赋
+| class="td2-threat-nowrap" | 匿踪
+| class="td2-threat-num" | 3 秒（冷却 40 秒）
+| PvE 护甲耗尽时触发，从敌人眼前匿踪
+|-
+| class="td2-threat-nowrap" | [[#mod-core-build|[恶化]核心配置 · 防御]]
+| class="td2-threat-nowrap" | 模式
+| class="td2-threat-nowrap" | 总生成威胁 <var>G</var><sub>p</sub>
+| class="td2-threat-num" | +200%（<var>G</var><sub>p</sub> +2）
+| 装备蓝核最多时分配，无其他修正时 <var>G</var> = 3
+|-
+| class="td2-threat-nowrap" | [[#mod-core-build|[恶化]核心配置 · 性能]]
+| class="td2-threat-nowrap" | 模式
+| class="td2-threat-nowrap" | 总生成威胁 <var>G</var><sub>p</sub>
+| class="td2-threat-num" | 每层 +20%
+| 装备黄核最多时分配；满 6 层触发能力并清层
+|-
+| class="td2-threat-nowrap" | [[#mod-companion|同伴特性]]
+| class="td2-threat-nowrap" | 同伴
+| class="td2-threat-nowrap" | 总生成威胁 <var>G</var><sub>p</sub> / <var>G</var><sub>n</sub>
+| class="td2-threat-num" | +50% ／ −50%
+| [引人瞩目]<var>G</var><sub>p</sub> +0.5；[低调处事]<var>G</var><sub>n</sub> +0.5
+|}
+</div>
+
+=== 技能与部署物 ===
+
+<div class="td2-threat-entry" id="mod-deploy-skills">
+<div class="td2-threat-entry-head"><strong class="td2-threat-entry-title">部署技能的基础威胁与机枪塔选敌</strong></div>
+<div class="td2-threat-entry-body">
+
+<p class="td2-threat-text td2-threat-text-summary">机枪塔、前锋无人机等部署技能可以独立成为敌人的目标。除了敌人自身的“技能目标”配置，这些技能本体还带有额外基础威胁：</p>
+
+<div class="td2-threat-table-wrap td2-threat-table-compact" role="region" aria-label="部署技能对照表" tabindex="0">
+{| class="td2-threat-data"
+|-
+! scope="col" | 部署技能
+! scope="col" class="td2-threat-num td2-threat-column-value" | 额外基础威胁
+|-
+| 机枪塔
+| class="td2-threat-num" | −1000
+|-
+| 前锋无人机
+| class="td2-threat-num" | −800
+|-
+| 全息干扰设备诱饵<span class="td2-threat-data-sub">（还会主动调整敌人对自身和部署者的威胁）</span>
+| class="td2-threat-num" | 0
+|-
+| 复苏蜂窝
+| class="td2-threat-num" | −10000
+|-
+| 修护追踪地雷
+| class="td2-threat-num" | −9000
+|}
+</div>
+
+<p class="td2-threat-text td2-threat-text-intro">'''附：突击机枪塔选敌配置'''（作为攻击者选择敌方目标时的独立档案）：</p>
+
+<ul class="td2-threat-list td2-threat-list-continuation">
+<li class="td2-threat-list-row td2-threat-list-row-summary">距离与当前目标：近距离为 15 米、中距离为 30 米，远距离分值为 50；当前目标倍率为 ×1.5。</li>
+<li class="td2-threat-list-row td2-threat-list-row-summary">掩体与视线：目标处于掩体外时的威胁加值为 100，持续累积速率为 0；看不见目标时，行为威胁衰减速率为 750。</li>
+</ul>
+
+</div>
+</div>
+
+<div class="td2-threat-entry" id="mod-decoy">
+<div class="td2-threat-entry-head"><strong class="td2-threat-entry-title">全息干扰设备诱饵</strong></div>
+<div class="td2-threat-entry-body">
+
+<p class="td2-threat-text td2-threat-text-summary">全息干扰设备诱饵在半径 70 米内搜索目标，并记住已处理过的目标。玩家部署时，先根据对该技能的威胁加成计算基数 <var>T</var>，再用 <var>T</var> 调整敌人、技能自身与部署者之间的威胁：</p>
+
+<div class="td2-threat-formula" role="math" aria-label="T = 1200 × (1 + M)"><var>T</var> = 1200 × (1 + <var>M</var>)</div>
+
+<p class="td2-threat-text td2-threat-text-summary"><var>M</var> 为该技能的威胁加成，按小数代入（例如 +15% 对应 <var>M</var> = 0.15）。下表仅按技能分阶与超载档位计算 <var>T</var>（专精强化另提供自 1 级起每级 +1% 的诱饵威胁加成）：</p>
+
+<div class="td2-threat-table-wrap td2-threat-table-standard" role="region" aria-label="诱饵技能分阶对照表" tabindex="0">
+{| class="td2-threat-data"
+|-
+! scope="col" | 技能分阶
+! scope="col" class="td2-threat-num" | 威胁加成 <var>M</var>
+! scope="col" class="td2-threat-num" | 威胁调整基数 <var>T</var>
+|-
+| 0
+| class="td2-threat-num" | 0%
+| class="td2-threat-num" | 1200
+|-
+| 1
+| class="td2-threat-num" | +15%
+| class="td2-threat-num" | 1380
+|-
+| 2
+| class="td2-threat-num" | +30%
+| class="td2-threat-num" | 1560
+|-
+| 3
+| class="td2-threat-num" | +45%
+| class="td2-threat-num" | 1740
+|-
+| 4
+| class="td2-threat-num" | +60%
+| class="td2-threat-num" | 1920
+|-
+| 5
+| class="td2-threat-num" | +75%
+| class="td2-threat-num" | 2100
+|-
+| 6
+| class="td2-threat-num" | +90%
+| class="td2-threat-num" | 2280
+|-
+| 超载（第 7 档）
+| class="td2-threat-num" | +250%
+| class="td2-threat-num" | 4200
+|}
+</div>
+
+<p class="td2-threat-text td2-threat-text-summary">诱饵会按以下关系调整威胁：</p>
+
+<div class="td2-threat-table-wrap td2-threat-table-direction" role="region" aria-label="诱饵威胁调整方向对照表" tabindex="0">
+{| class="td2-threat-data"
+|-
+! scope="col" | 谁对谁的威胁
+! scope="col" class="td2-threat-num td2-threat-column-adjustment" | 威胁调整量
+|-
+| 敌方 NPC 对全息干扰设备诱饵
+| class="td2-threat-num" | +<var>T</var>
+|-
+| 具有所属者的机械单位对全息干扰设备诱饵
+| class="td2-threat-num" | +1.5<var>T</var>
+|-
+| 全息干扰设备诱饵对搜索到的敌人
+| class="td2-threat-num" | +<var>T</var>
+|-
+| 敌方 NPC 对全息干扰设备诱饵的部署者
+| class="td2-threat-num" | −0.25<var>T</var>
+|}
+</div>
+
+<p class="td2-threat-text td2-threat-text-flush">以技能分阶 6 为例（<var>T</var> = 2280）：具有所属者的机械单位对诱饵的威胁调整量为 1.5 × 2280 = 3420，敌方 NPC 对部署者的威胁调整量为 −0.25 × 2280 = −570。</p>
+
+</div>
+</div>
+
+=== 装备套装与属性 ===
+
+<div class="td2-threat-entry" id="mod-gear-sets">
+<div class="td2-threat-entry-head"><strong class="td2-threat-entry-title">品牌套装与装备组</strong></div>
+<div class="td2-threat-entry-body">
+
+<p class="td2-threat-text td2-threat-text-summary">以下套装效果直接增加子弹威胁公式中的正修正 <var>P</var>。下表以轻机枪（<var>W</var> = 2）、无其他修正为例：</p>
+
+<div class="td2-threat-table-wrap td2-threat-table-standard" role="region" aria-label="品牌与装备组威胁修正对照表" tabindex="0">
+{| class="td2-threat-data"
+|-
+! scope="col" | 来源
+! scope="col" | 子弹威胁修正
+! scope="col" class="td2-threat-num" | 结果 <var>B</var>（轻机枪）
+|-
+| [[{{TD2页面地址|brand-511-tactical}}|5.11 Tactical]] · 两件套
+| +100%（<var>P</var> 增加 1）
+| class="td2-threat-num" | 4
+|-
+| [[{{TD2页面地址|brand-page-346395bc5f16893600033057664d551b}}|贝尔斯通军火]] · 两件套
+| +100%（<var>P</var> 增加 1）
+| class="td2-threat-num" | 4
+|-
+| [[{{TD2页面地址|brand-page-4cdce5b25aabbccb00068ab8525b92b5}}|戈兰装备有限公司]] · 三件套
+| +150%（<var>P</var> 增加 1.5）
+| class="td2-threat-num" | 5
+|-
+| [[{{TD2页面地址|gear-set-s}}|庇护]] · 两件套
+| +150%（<var>P</var> 增加 1.5）
+| class="td2-threat-num" | 5
+|-
+| [[{{TD2页面地址|gear-set-h}}|铸造厂堡垒]] · 两件套
+| +150%（<var>P</var> 增加 1.5）
+| class="td2-threat-num" | 5
+|}
+</div>
+
+</div>
+</div>
+
+<div class="td2-threat-entry" id="mod-cloak">
+<div class="td2-threat-entry-head"><strong class="td2-threat-entry-title"><span class="td2-threat-title-accent">[[{{TD2页面地址|brand-page-e03ce5ea67f4d4ad000370239ab06c0d}}#named-gear_e03ce5ea67f4d3750003701c794aeede|斗篷]]</span></strong></div>
+<div class="td2-threat-entry-body">
+
+<p class="td2-threat-text td2-threat-text-flush">灾祸装备的顶级具名护膝[<span class="td2-threat-title-accent">[[{{TD2页面地址|brand-page-e03ce5ea67f4d4ad000370239ab06c0d}}#named-gear_e03ce5ea67f4d3750003701c794aeede|斗篷]]</span>]自带固定次属性 −50% 降低威胁度，使子弹威胁负修正 <var>N</var> 增加 0.5。以手枪（<var>W</var> = 10）、无其他修正为例，代入公式得 <var>B</var> = 5。</p>
+
+</div>
+</div>
+
+=== 武器与装备天赋 ===
+
+<div class="td2-threat-entry" id="mod-mosquito">
+<div class="td2-threat-entry-head"><strong class="td2-threat-entry-title"><span class="td2-threat-title-accent">[[{{TD2页面地址|weapon-page-b0050135656ff5bc0006a28c59a15616}}|蚊子]]</span> · 蚊子之歌</strong></div>
+<div class="td2-threat-entry-body">
+
+<p class="td2-threat-text td2-threat-text-summary">奇特手枪[<span class="td2-threat-title-accent">[[{{TD2页面地址|weapon-page-b0050135656ff5bc0006a28c59a15616}}|蚊子]]</span>]的天赋[<span class="td2-threat-title-accent">蚊子之歌</span>]通过命中为敌人叠层，层数由玩家共享，每隔 5 秒减少 1 层。在 PvE 中叠满 3 层时触发嘲讽（PvP 门槛为 5 层，对敌方特工无效）。</p>
+
+<p class="td2-threat-text td2-threat-text-flush">触发时会清除其他敌人的叠层，并使目标强制瞄准最后施加层数的玩家、额外受到 25% 护甲伤害，持续 5 秒；底层脚本在持续期间反复写入 9999 威胁量维持嘲讽。</p>
+
+</div>
+</div>
+
+<div class="td2-threat-entry" id="mod-pandora">
+<div class="td2-threat-entry-head"><strong class="td2-threat-entry-title"><span class="td2-threat-title-accent">[[{{TD2页面地址|weapon-page-b005013569a6abf100317bb7f32d5a19}}|煽动者]]</span> · 扰乱</strong></div>
+<div class="td2-threat-entry-body">
+
+<p class="td2-threat-text td2-threat-text-detail">奇特突击步枪[<span class="td2-threat-title-accent">[[{{TD2页面地址|weapon-page-b005013569a6abf100317bb7f32d5a19}}|煽动者]]</span>]的[<span class="td2-threat-title-accent">扰乱</span>]天赋根据武器是否收起，提供不同的子弹威胁修正：</p>
+
+<ul class="td2-threat-list td2-threat-list-continuation">
+<li class="td2-threat-list-row td2-threat-list-row-detail">'''收起武器'''：提供 −50% 子弹威胁修正（<var>N</var> 增加 0.5）。</li>
+<li class="td2-threat-list-row td2-threat-list-row-detail">'''拔出武器'''：武器收起 10 秒后进入预备状态；预备后切换至该武器获得 +100% 子弹威胁加成（<var>P</var> 增加 1），PvE 持续 20 秒。持续时间结束前切至其他武器会移除该加成。</li>
+</ul>
+
+</div>
+</div>
+
+<div class="td2-threat-entry" id="mod-smoke">
+<div class="td2-threat-entry-head"><strong class="td2-threat-entry-title"><span class="td2-threat-title-accent">[[{{TD2页面地址|exotic-page-b0050135678534e6000383b43df25d3c}}|异境手套]]</span> · <span class="td2-threat-title-accent">[[{{TD2页面地址|exotic-page-b0050135678534e6000383b43df25d3c}}#td2-exotic-exotic_talent_9e75f5ef6751740c0003b91b22abdb0d-pve|烟幕掩护]]</span></strong></div>
+<div class="td2-threat-entry-body">
+
+<p class="td2-threat-text td2-threat-text-flush">奇特手套[<span class="td2-threat-title-accent">[[{{TD2页面地址|exotic-page-b0050135678534e6000383b43df25d3c}}|异境手套]]</span>]的[<span class="td2-threat-title-accent">[[{{TD2页面地址|exotic-page-b0050135678534e6000383b43df25d3c}}#td2-exotic-exotic_talent_9e75f5ef6751740c0003b91b22abdb0d-pve|烟幕掩护]]</span>]在 PvE 中于护甲耗尽时触发烟幕，使玩家从敌人眼前匿踪 3 秒，冷却时间 40 秒。</p>
+
+</div>
+</div>
+
+=== 模式、赛季与同伴机制 ===
+
+<div class="td2-threat-entry" id="mod-core-build">
+<div class="td2-threat-entry-head"><strong class="td2-threat-entry-title">[恶化]核心配置</strong></div>
+<div class="td2-threat-entry-body">
+
+<p class="td2-threat-text td2-threat-text-explanation">在[恶化]的[核心配置]全局修改器下，特工会按装备上数量最多的核心属性颜色被指派为攻击、防御或性能定位。其中防御与性能定位会向总生成威胁正项 <var>G</var><sub>p</sub> 写入加成：</p>
+
+<ul class="td2-threat-list td2-threat-list-note">
+<li class="td2-threat-list-row td2-threat-list-row-detail">'''防御定位（蓝核最多）'''：被动使 <var>G</var><sub>p</sub> 增加 2（+200% 额外威胁度）；无其他修正时 <var>G</var> = 3。</li>
+<li class="td2-threat-list-row td2-threat-list-row-detail">'''性能定位（黄核最多）'''：施加状态效果或击杀受状态效果影响的敌人可获得性能叠加层，上限 6 层。脚本配置为 1–5 层每层 <var>G</var><sub>p</sub> +0.2（5 层无其他修正时 <var>G</var> = 2），达到 6 层时触发队伍能力并清空层数。</li>
+</ul>
+
+</div>
+</div>
+
+<div class="td2-threat-entry" id="mod-companion">
+<div class="td2-threat-entry-head"><strong class="td2-threat-entry-title">同伴特性</strong></div>
+<div class="td2-threat-entry-body">
+
+<p class="td2-threat-text td2-threat-text-flush">同伴特性[引人瞩目]与[低调处事]分别提供 +50% 和 −50% 的总生成威胁修正（分别向 <var>G</var><sub>p</sub> 和 <var>G</var><sub>n</sub> 添加 0.5）。无其他修正单独生效时，<var>G</var> 分别为 1.5 和 0.5。</p>
+
+</div>
+</div>
+
+<div class="td2-threat-footnote">
+<references />
+</div>
+
+</div>
+</div>
+
+{{机制导航}}

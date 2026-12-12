@@ -5,9 +5,10 @@ const effects=require('../ui/editor/src/page-effects.js'),local=require('../ui/e
 const target=(id,mode,field)=>({records:[{field:'效果资料',id:{效果ID:id,模式:mode},template:'装备效果'}],field});
 test('all current pages reopen exactly and effect edits retain unrelated data',()=>{
   let count=0;
-  for(const group of ['brands','equipment','gear-sets','exotic-gear'])for(const file of fs.readdirSync(path.join(__dirname,'../wiki/pages',group))){
-    if(!file.endsWith('.wiki'))continue;
-    const raw=fs.readFileSync(path.join(__dirname,'../wiki/pages',group,file),'utf8'),s=local.create(raw,catalog.catalog,catalog.options);
+  for(const entity of Object.values(require('../tools/equipment/database.cjs').load().entities)){
+    if(entity.template==='武器信息')continue;
+    const file=entity.source;
+    const raw=fs.readFileSync(path.join(__dirname,'..',file),'utf8'),s=local.create(raw,catalog.catalog,catalog.options);
     assert.deepEqual(s.blockers,[],file);const normalized=s.serialize().raw;assert.equal(local.create(normalized,catalog.catalog,catalog.options).serialize().raw,normalized,file);
     s.edit('其他机制','本地人工说明');const output=s.serialize().raw;assert.equal(local.create(output,[],catalog.options).state.fields.其他机制.value,'本地人工说明');
     count++;

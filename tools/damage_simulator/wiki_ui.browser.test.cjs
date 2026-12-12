@@ -21,9 +21,11 @@ async function main() {
   try {
     const context = await browser.newContext({viewport: {width: 1440, height: 960}, acceptDownloads: true});
     await auditStorage(context, url.origin);
-    const guide = await fs.readFile(path.resolve(__dirname, '../../wiki/pages/site/指南-配装伤害模拟器.wiki'), 'utf8');
+    const registry = JSON.parse(await fs.readFile(path.resolve(__dirname, '../../publishing/registry.json'), 'utf8'));
+    const guideEntry = registry.entries.find(e => e.id === 'site-damage-simulator-guide'), guideTitle = guideEntry.title;
+    const guide = await fs.readFile(path.resolve(__dirname, '../..', guideEntry.source), 'utf8');
     await context.route('https://td2.huijiwiki.com/wiki/**', route => {
-      assert.equal(decodeURI(new URL(route.request().url()).pathname), '/wiki/指南-配装伤害模拟器');
+      assert.equal(decodeURI(new URL(route.request().url()).pathname), '/wiki/' + guideTitle);
       return route.fulfill({contentType:'text/plain; charset=utf-8', body:guide});
     });
     const errors = [], failures = [], requests = new Set();
@@ -33,7 +35,6 @@ async function main() {
     context.on('requestfailed', req => failures.push([req.url(), req.failure()?.errorText]));
     context.on('response', res => { if (res.status() >= 400) failures.push([res.url(), res.status()]); });
     const comparison = await require('./wiki_comparison.browser.cjs')(context, url, output);
-    await require('./guide-shots.cjs')(context, url, output);
     const page = await context.newPage();
     await page.addInitScript(() => {
       const send = Worker.prototype.postMessage;
@@ -69,7 +70,7 @@ async function main() {
       await page.getByRole('textbox', {name:'配装 JSON'}).fill(JSON.stringify(doc));
       await page.getByRole('button', {name:'读取 JSON'}).click();
       await page.locator('.transfer-preview').getByRole('button', {name:'替换当前配装'}).click();
-      await page.locator('[data-sim=btnRunSim]').click(); await idle();
+      await idle();
     }
     async function checkDrawerAlignment() {
       const positions = await drawer.locator('.editor-choice > select').evaluateAll(controls =>
@@ -115,10 +116,6 @@ async function main() {
         const problems = [];
         const rect = (node, selector) => node.querySelector(selector)?.getBoundingClientRect();
         const same = (a,b) => Math.abs(a-b) < 1;
-        const gear = grid.querySelectorAll('.is-gear-card');
-        const maskAttribute = rect(gear[0], '.card-attr-icon').left;
-        const backpackLeft = gear[1].getBoundingClientRect().left;
-        const backpackAttribute = rect(gear[1], '.card-attr-icon').left;
         for (const slot of grid.querySelectorAll('.slot-card')) {
           if (slot.querySelectorAll('.td2-corner-node').length !== 4) problems.push('frame');
           const card = slot.querySelector('.inventory-card');
@@ -157,12 +154,19 @@ async function main() {
             if (overflow) fail.push('overflow: ' + row.innerText);
           }
           if (mods && grid.clientWidth > 510) {
-            if (icon && !same(icon.left, maskAttribute)) fail.push('weapon attribute alignment');
-            if (!same(mods.left, backpackLeft) || rect(card,'.weapon-mods > :last-child')?.bottom > innerBottom + 1) fail.push('socket layout');
-            if ([...card.querySelectorAll('.weapon-mods .card-attr-val')].some(v => !same(v.getBoundingClientRect().right,backpackAttribute))) fail.push('socket values');
+            // Scheme A uses separate 0.9 : 1 : 1 tracks for identity, attributes and sockets.
+            const [identityTrack,attributeTrack,socketTrack] = getComputedStyle(card).gridTemplateColumns.split(' ').map(parseFloat);
+            const identity = rect(card,'.card-identity'), attributes = rect(card,'.card-item-details');
+            if (!same(identityTrack,attributeTrack * .9) || !same(attributeTrack,socketTrack) ||
+                !same(attributes.width,attributeTrack) || !same(mods.width,socketTrack) ||
+                attributes.left - identity.right < 17 || !same(mods.left - attributes.right,18) ||
+                mods.right > bounds.right || (icon && !same(icon.left,attributes.left))) fail.push('weapon tracks');
+            if (rect(card,'.weapon-mods > :last-child')?.bottom > innerBottom + 1) fail.push('socket layout');
+            const values = [...card.querySelectorAll('.weapon-mods .card-attr-val')].map(v => v.getBoundingClientRect().right);
+            if (values.some(right => !same(right,values[0]) || right > mods.right)) fail.push('socket values');
           }
           if (fail.length) problems.push({item: card.querySelector('.wiki-card-title').innerText,fail,
-            coords: [name.left,name.right,art.top,name.bottom,icon?.left,maskAttribute,mods?.left,backpackLeft,mods?.right,backpackAttribute,last?.bottom,talent?.top,innerBottom]});
+            coords: [name.left,name.right,art.top,name.bottom,icon?.left,mods?.left,mods?.right,last?.bottom,talent?.top,innerBottom]});
         }
         return problems;
       });
@@ -190,38 +194,74 @@ async function main() {
     assert.deepEqual(panel.slice(0,3),[fmt(fighter.panel.volley),fmt(fighter.panel.rpm),String(fighter.panel.magazine)]);
     const firstWeapon = catalog.weapons.find(w=>w.uid===liveInput.builds[0].weapons.primary.uid);
     assert.equal(await cards.first().locator('.wiki-card-title').innerText(),firstWeapon.name);
-    const official = JSON.parse(await bytes('game-updates'))[catalog.build];
-    assert.doesNotMatch(await page.locator('.hud-header').innerText(), /Steam/);
-    const info=page.getByRole('link',{name:/^适用游戏版本/});
-    assert.equal(decodeURI(await info.getAttribute('href')), 'https://td2.huijiwiki.com/wiki/指南-配装伤害模拟器');
-    const tip=()=>info.evaluate(icon=>{
-      const css=getComputedStyle(icon,'::after');
-      const anchor=(getComputedStyle(icon).position==='static' ? icon.offsetParent : icon).getBoundingClientRect();
-      return {display:css.display,text:JSON.parse(css.content),x:anchor.x+parseFloat(css.left),
-        y:anchor.y+parseFloat(css.top),width:parseFloat(css.width),height:parseFloat(css.height)};
-    });
-    const infoStyle=()=>info.evaluate(button=>({
-      border:getComputedStyle(button).borderTopWidth, background:getComputedStyle(button).backgroundColor,
-      image:getComputedStyle(button,'::before').maskImage,
+    assert.doesNotMatch(await page.locator('.hud-header').innerText(), /Steam|Y\d+S\d+|Spearfall/);
+    const localVersion = '模拟器版本 本地开发版', originalUrl = page.url();
+    const version=page.locator('.hud-title-group h2 + button.hud-version[type=button]');
+    const hint=page.locator('.hud-version-hint[role=tooltip]');
+    assert.equal(await version.textContent(), '');
+    assert.match(await version.evaluate(e=>getComputedStyle(e,'::before').maskImage),/assets\/ui\/information\.png/);
+    assert.equal(await version.evaluate(e=>getComputedStyle(e,'::before').width),'25px');
+    assert.equal(await version.getAttribute('aria-label'), localVersion);
+    assert.equal(await version.evaluate(e=>e.closest('a')), null);
+    assert.ok(await hint.isHidden());
+    await version.hover();
+    assert.equal(await hint.innerText(), localVersion);
+    assert.ok(await hint.isVisible());
+    await page.locator('.hud-title-group h2').hover();
+    assert.ok(await hint.isHidden());
+    await version.click();
+    assert.ok(await hint.isVisible());
+    await version.click();
+    assert.ok(await hint.isHidden());
+    await version.press('Tab');
+    await page.keyboard.press('Shift+Tab');
+    assert.ok(await hint.isVisible());
+    await version.press('Escape');
+    assert.ok(await hint.isHidden());
+    await version.press('Enter');
+    assert.ok(await hint.isVisible());
+    await version.press('Tab');
+    assert.ok(await hint.isHidden());
+    assert.equal(page.url(), originalUrl);
+    const centers=await page.locator('.hud-title-group h2,.hud-version').evaluateAll(nodes=>nodes.map(e=>{
+      const box=e.getBoundingClientRect(); return box.y+box.height/2;
     }));
-    const normalIcon=await infoStyle();
-    assert.equal(normalIcon.border,'0px');
-    assert.equal(normalIcon.background,'rgba(0, 0, 0, 0)');
-    assert.match(normalIcon.image,/assets\/ui\/information\.png/);
-    await page.locator('.hud-title-group').screenshot({path:path.join(output,'native-info-header.png')});
-    await info.hover();
-    assert.deepEqual(await infoStyle(),normalIcon);
-    const shown=await tip();
-    assert.equal(shown.display,'block');
-    assert.equal(shown.text,'适用游戏版本 · '+(official ? official.version+' · '+official.season : '官方更新编号待核实')+' · 使用指南');
-    assert.ok(await page.locator('[data-sim=modalBackdrop]').isHidden());
-    await page.screenshot({path:path.join(output,'version-note.png'),clip:{x:shown.x,y:shown.y,width:shown.width,height:shown.height}});
-    await page.locator('[data-sim=btnPresets]').hover();
-    assert.equal((await tip()).display,'none');
-    await info.focus();
-    assert.equal((await tip()).display,'block');
-    await page.keyboard.press('Tab');
-    assert.equal((await tip()).display,'none');
+    assert.ok(Math.max(...centers)-Math.min(...centers)<=1,JSON.stringify(centers));
+    const guideLink=page.locator('.hud-actions > :last-child');
+    assert.equal(await guideLink.innerText(),'使用指南');
+    assert.equal(decodeURI(await guideLink.getAttribute('href')), 'https://td2.huijiwiki.com/wiki/'+guideTitle);
+    assert.deepEqual(await guideLink.evaluate(a=>[a.target,a.rel,getComputedStyle(a).textDecorationLine]),['_blank','noopener','none']);
+    await page.locator('.hud-header').screenshot({path:path.join(output,'version-header.png')});
+    // On Huiji the same note goes through the skin's Bootstrap popover (the footnote preview box).
+    const popoverPage = await context.newPage();
+    await popoverPage.addInitScript(() => {
+      window.popoverCalls = [];
+      const $ = node => ({popover: options => window.popoverCalls.push([node.className, options]), data: () => undefined});
+      $.fn = {popover() {}};
+      window.jQuery = $;
+    });
+    await popoverPage.goto(new URL('?view=wiki', url).href);
+    await popoverPage.locator('.hud-version').waitFor();
+    await popoverPage.locator('.hud-version').click();
+    await popoverPage.keyboard.press('Escape');
+    assert.deepEqual(await popoverPage.evaluate(() => window.popoverCalls), [['hud-version', {
+      content: localVersion, placement: 'auto bottom', trigger: 'manual', container: 'body'}],
+      ['hud-version', 'show'], ['hud-version', 'hide']]);
+    assert.equal(await popoverPage.locator('.hud-version').getAttribute('title'), null);
+    assert.equal(await popoverPage.locator('.hud-version-hint').count(), 0);
+    await popoverPage.close();
+    const touchPage = await browser.newPage({hasTouch:true, viewport:{width:375,height:800}});
+    await touchPage.goto(new URL('?view=wiki', url).href);
+    const touchUrl = touchPage.url();
+    await touchPage.locator('.hud-version').tap();
+    const touchHint = touchPage.locator('.hud-version-hint');
+    assert.ok(await touchHint.isVisible());
+    assert.equal(await touchHint.innerText(), localVersion);
+    assert.ok(await touchHint.evaluate(e=>e.getBoundingClientRect().right<=innerWidth));
+    await touchPage.locator('.hud-title-group h2').tap();
+    assert.ok(await touchHint.isHidden());
+    assert.equal(touchPage.url(), touchUrl);
+    await touchPage.close();
     assert.equal(await page.locator('.pane-loadout [data-sim=statsPanel] h2').innerText(), '属性汇总');
     assert.equal(await page.locator('.pane-loadout .team-buff-row').count(), 5);
     assert.equal(await page.locator('.kpi-card').count(), 2);
@@ -257,7 +297,8 @@ async function main() {
     assert.equal(await headRate.inputValue(),'10');
     assert.equal(await page.getByRole('combobox',{name:'计算武器'}).inputValue(),'primary');
     assert.equal(await page.locator('.is-weapon-card').count(),1);
-    assert.deepEqual(await cards.locator('.weapon-slot-number').evaluateAll(imgs => imgs.map(img => img.alt)),['1']);
+    assert.deepEqual(await cards.locator('.weapon-slot-number').evaluateAll(imgs => imgs.map(img => img.closest('[data-slot]').dataset.slot)),['primary']);
+    assert.equal(await page.locator('.td2-simulator img:not([alt=""])').count(),0);
     assert.deepEqual(await cards.locator('.weapon-mods .card-attr-val').allTextContents(),['15%','15%','10%','40']);
     const geometry = {};
     geometry.annotated = await checkGrid(917);
@@ -281,14 +322,21 @@ async function main() {
     const magazineTotal=()=>metrics.locator('tr').filter({has:page.getByText('弹匣理论总伤',{exact:true})}).locator('b').first().textContent();
     const baselineMagazine=await magazineTotal();
     const baselineBurst = await dps();
-    await dynamicTalent.getByText('禁用').click(); await page.locator('[data-sim=btnRunSim]').click(); await idle();
+    await dynamicTalent.getByText('禁用').click(); await idle();
     assert.notEqual(await dps(), baselineBurst);
     assert.notEqual(await magazineTotal(),baselineMagazine);
-    await dynamicTalent.getByText('满层').click(); await page.locator('[data-sim=btnRunSim]').click(); await idle();
+    await dynamicTalent.getByText('满层').click(); await idle();
     assert.equal(await dps(), baselineBurst);
     assert.equal(await magazineTotal(),baselineMagazine);
     await dynamicTalent.getByText('实战').click();
-    assert.equal(await page.locator('.talent-row').filter({hasText: '谢幕'}).locator('.talent-mode-seg').count(), 1);
+    const actum = page.locator('.talent-row').filter({hasText: '谢幕'});
+    assert.equal(await actum.locator('.talent-mode-seg, button').count(), 0);
+    assert.deepEqual(await actum.locator('.td2-calculator-tag').allInnerTexts(), ['不计入伤害计算']);
+    // Cards in the A layout close every side, so the active build's corner dots sit on a drawn frame.
+    for (const selector of ['.build-tab.active', '.talent-row', '.kpi-card', '.chart-box']) {
+      const widths = await page.locator(selector).first().evaluate(n => ['Top', 'Right', 'Bottom', 'Left'].map(side => parseFloat(getComputedStyle(n)['border' + side + 'Width'])));
+      assert.ok(widths.slice(0, 3).every(w => w >= 1), selector + ' borders ' + widths);
+    }
     const activeOff = page.locator('.talent-row').filter({has: dynamicTalent});
     await dynamicTalent.getByText('禁用').click();
     assert.equal(await activeOff.locator('.talent-row-name').evaluate(n => getComputedStyle(n).textDecorationLine), 'none');
@@ -296,8 +344,9 @@ async function main() {
     const armor = page.getByRole('spinbutton', {name: '装甲比例（0 到 100）'});
     const originalGrid = await gridRows.first().allTextContents();
     await armor.fill('35'); await armor.press('Tab');
-    assert.equal(await page.locator('[data-sim=runStatusText]').innerText(),'配置已更改');
-    await page.locator('[data-sim=btnRunSim]').click(); await idle();
+    assert.equal(await page.locator('[data-sim=runStatusText]').innerText(),'计算中…');
+    assert.equal(await page.locator('[data-sim=btnRetrySim]').isHidden(), true);
+    await idle();
     assert.notDeepEqual(await gridRows.first().allTextContents(), originalGrid);
     assert.equal(await page.locator('.single-shot-over-health').count(),0);
     assert.equal(await page.locator('.npc-inline-bar input[type=range]').inputValue(), '35');
@@ -342,7 +391,7 @@ async function main() {
     await archetypes.selectOption({label:'战争猎犬'});
     assert.match(await page.locator('.npc-meta-line').innerText(), / · 无原生爆头判定$/);
     assert.equal(await page.locator('.npc-meta-line .badge').count(),0);
-    await archetypes.selectOption('tank'); await page.locator('[data-sim=btnRunSim]').click(); await idle();
+    await archetypes.selectOption('tank'); await idle();
     assert.match(await page.locator('.npc-meta-line').innerText(), /可破坏装甲板 .+ \[头盔 · 按生命值伤害估算\]/);
     const npcKills = await page.locator('.kpi-kills b').allTextContents();
     const killTable = metrics.locator('tr').filter({has: page.getByText('击杀',{exact:true})});
@@ -350,7 +399,7 @@ async function main() {
     assert.ok(npcKills.every(n=>/^\d+$/.test(n)));
     await archetypes.selectOption('assault'); await difficulty.selectOption('1'); await field('人数').selectOption('1');
     await page.getByRole('group',{name:'老练度'}).getByRole('button',{name:'一般',exact:true}).click();
-    await page.locator('[data-sim=btnRunSim]').click(); await idle();
+    await idle();
     const orange = page.locator('.single-shot-over-health');
     assert.ok(await orange.count()>0,'A theoretical volley above the unarmored NPC health bar should turn orange');
     assert.ok(await orange.first().evaluate(el=>{
@@ -402,7 +451,7 @@ async function main() {
       await page.locator('[data-sim=btnCloseDrawer]').click();
     };
     const results = async () => {
-      await page.locator('[data-sim=btnRunSim]').click(); await idle();
+      await idle();
       return page.locator('.kpi-card').nth(1).locator('.kpi-dps b').innerText();
     };
     const original = await results();
@@ -444,7 +493,7 @@ async function main() {
     assert.equal(await namedTalent.evaluate(e=>getComputedStyle(e).color),'rgb(254, 169, 0)');
     assert.equal(await results(),original);
     await calculation.selectOption('secondary'); assert.notEqual(await results(),original);
-    assert.deepEqual(await cards.locator('.weapon-slot-number').evaluateAll(imgs => imgs.map(img => img.alt)), ['1','2','3']);
+    assert.deepEqual(await cards.locator('.weapon-slot-number').evaluateAll(imgs => imgs.map(img => img.closest('[data-slot]').dataset.slot)), ['primary','secondary','sidearm']);
     await page.getByRole('button',{name:'停用2号位'}).click();
     assert.equal(await calculation.inputValue(),'primary');
     assert.equal(await auxiliary.count(),0);
@@ -472,7 +521,7 @@ async function main() {
     await drawer.locator('.is-skip-btn').click();
     await page.locator('[data-sim=btnCloseDrawer]').click();
     assert.ok(await weapon.locator('.card-schematic-mark').count() > 0);
-    const chest = page.locator('.is-gear-card').filter({has: page.locator('img[alt="胸甲"]')});
+    const chest = page.locator('.is-gear-card[data-slot="chest"]');
     const ordinaryArt=await artGeometry(chest);
     await chest.click(); await checkDrawerAlignment(); await protoButton.click(); await checkDrawerAlignment();
     await chooseLayout('Optimizer');
@@ -499,7 +548,7 @@ async function main() {
     await chest.click(); await drawer.locator('.is-skip-btn').click();
     await page.screenshot({path: path.join(output, 'prototype-drawer.png')});
     await page.locator('[data-sim=btnCloseDrawer]').click();
-    await page.locator('[data-sim=btnRunSim]').click(); await idle();
+    await idle();
     geometry.prototype = await checkGrid(1440);
     const skipped = await page.locator('.kpi-card').nth(1).locator('.kpi-dps b').innerText();
     assert.notEqual(applied, skipped, 'Applying or skipping the Glass Cannon replacement must change actual DPS');
@@ -585,7 +634,7 @@ async function main() {
     await importBuild(nativePrototype);
     assert.match(await weapon.innerText(), /黑暗/);
     assert.match(await weapon.innerText(), /原型/);
-    const mask = page.locator('.is-gear-card').filter({has: page.locator('img[alt="面具"]')});
+    const mask = page.locator('.is-gear-card[data-slot="mask"]');
     assert.equal(await mask.locator('.wiki-card-title').innerText(), '临时制作');
     await mask.click(); assert.equal(await drawer.locator('.proto-step-card.is-skipped').count(), 1);
     await page.locator('[data-sim=btnCloseDrawer]').click();
@@ -639,7 +688,7 @@ async function main() {
     await page.locator('[data-sim=btnCloseDrawer]').click();
     assert.equal(await chest.locator('.card-attr-row').filter({hasText:'技能分阶'}).locator('.card-attr-val').innerText(),'1.0');
     assert.ok((await chest.locator('.card-attr-val').allTextContents()).includes('7%'));
-    await page.locator('[data-sim=btnRunSim]').click(); await idle();
+    await idle();
     await chest.click();
     await drawer.getByRole('searchbox').fill('平等之人');
     await drawer.locator('.picker-item').filter({has:page.getByText('平等之人',{exact:true})}).click();
@@ -648,7 +697,7 @@ async function main() {
     await checkDrawerAlignment();
     await page.locator('[data-sim=btnCloseDrawer]').click();
     assert.equal(await chest.locator('.card-footer-stack .is-perfect-name').innerText(),'完美抹除');
-    const knees = page.locator('.is-gear-card').filter({has:page.locator('img[alt="护膝"]')});
+    const knees = page.locator('.is-gear-card[data-slot="kneepads"]');
     await knees.click();
     await drawer.getByRole('combobox',{name:'防具分类'}).selectOption('brands');
     await drawer.getByRole('searchbox').fill('电力');
@@ -675,7 +724,7 @@ async function main() {
       await gear.locator('.inventory-item-image').evaluate(img=>img.decode());
     }
     await checkGrid(917);
-    await page.locator('[data-sim=btnRunSim]').click(); await idle();
+    await idle();
     await page.setViewportSize({width:1440,height:960});
     await page.locator('[data-sim=btnPresets]').click();
     const presetNames = await page.locator('.preset-card-title').allTextContents();
@@ -724,7 +773,8 @@ async function main() {
     await page.setViewportSize({width:1440,height:960});
     assert.equal(Math.round((await page.locator('#td2-damage-simulator').boundingBox()).width),1130);
     await page.screenshot({path:path.join(output,'wiki-article-1130.png')});
-    assert.match(await page.evaluate(()=>getComputedStyle(document.body,'::before').backgroundImage),/\/sim\/wiki-background\.png/);
+    assert.equal(await page.evaluate(()=>getComputedStyle(document.body,'::before').backgroundImage),
+      'radial-gradient(120% 70% at 100% 0%, rgb(58, 61, 66) 0%, rgb(34, 36, 40) 45%, rgb(22, 22, 22) 100%)');
     assert.equal(await page.locator('.td2-calculator > .td2-simulator').evaluate(el=>getComputedStyle(el).backgroundImage),'none');
     const longName = page.locator('.card-attr-name.td2-name-window').filter({hasText:'对离开掩体目标的伤害'}).first();
     const moving = () => longName.evaluate(el=>el.firstElementChild.getAnimations().length);
@@ -746,7 +796,7 @@ async function main() {
     await drawer.getByRole('button',{name:'一键满级',exact:true}).click();
     await page.locator('[data-sim=btnCloseDrawer]').click();
     assert.equal(await page.locator('.mini-card-val').getByText('SHD 1000+',{exact:true}).count(),1);
-    await page.locator('.is-gear-card').filter({has:page.locator('img[alt="手套"]')}).click();
+    await page.locator('.is-gear-card[data-slot="gloves"]').click();
     assert.equal(await drawer.locator('.q-gear_set .segmented button.active').textContent(),'装备组');
     await protoButton.click();
     const augment = drawer.locator('.is-proto-section').filter({has:page.getByRole('heading',{name:'原型独立强化槽'})}).locator('select');
@@ -772,14 +822,14 @@ async function main() {
     assert.equal(parseFloat(await primaryValue.innerText()),0);
     await hybrid.getByRole('button',{name:'启用'}).click();
     assert.equal(await primaryValue.innerText(),enabledAmount);
-    await page.locator('.is-gear-card').filter({has:page.locator('img[alt="手套"]')}).click();
+    await page.locator('.is-gear-card[data-slot="gloves"]').click();
     await page.locator('[data-sim=slotDrawerActions]').getByRole('button',{name:'卸下此部位'}).click();
     assert.equal(await page.locator('[data-sim=slotDrawerActions] button').count(),0);
     await page.locator('[data-sim=btnCloseDrawer]').click();
     const vacant = page.getByRole('button',{name:'选择手套',exact:true});
     assert.equal(await vacant.innerText(),'');
     assert.equal(await vacant.locator('.vacant-slot-lines path').count(),1);
-    assert.equal(await vacant.evaluate(el=>getComputedStyle(el).backgroundColor),'rgba(0, 0, 0, 0)');
+    assert.equal(await vacant.evaluate(el=>getComputedStyle(el).backgroundColor),'rgba(0, 0, 0, 0.196)');
     await page.locator('[data-sim=btnResetDefault]').click(); await idle();
     await page.setViewportSize({width:1010,height:967});
     const teamPanel=page.locator('[data-sim=teamPanel] details');
@@ -817,7 +867,7 @@ async function main() {
       const ref=document.createElement('i'); ref.style.color='var(--td2-text-emphasis)'; el.append(ref);
       const matches=getComputedStyle(ref).color===getComputedStyle(el).color; ref.remove(); return matches;
     }));
-    await page.locator('.is-gear-card').filter({has:page.locator('img[alt="背包"]')}).click();
+    await page.locator('.is-gear-card[data-slot="backpack"]').click();
     const picker=drawer.locator('.armor-picker');
     const pickerColumns=()=>picker.locator('.navbox-grid').first().evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length);
     assert.equal(await pickerColumns(),4);
@@ -826,8 +876,7 @@ async function main() {
       const stripe=getComputedStyle(tile,'::before');
       return {width:parseFloat(stripe.width),fullHeight:parseFloat(stripe.height)===tile.clientHeight,left:stripe.left,color:stripe.backgroundColor};
     }));
-    const equipmentStripe=await page.locator('.slot-card > .td2-equipment-heading-accent').first().evaluate(el=>el.getBoundingClientRect().width);
-    assert.ok(stripes.length>=4 && stripes.every(s=>s.width===equipmentStripe/2 && s.fullHeight && s.left==='0px'));
+    assert.ok(stripes.length>=4 && stripes.every(s=>s.width===10 && s.fullHeight && s.left==='0px'));
     assert.ok(new Set(stripes.map(s=>s.color)).size>=3);
     await picker.scrollIntoViewIfNeeded();
     await page.waitForFunction(()=>[...document.querySelectorAll('.armor-picker .td2-name-motion')].some(el=>el.getAnimations().length));
@@ -840,10 +889,10 @@ async function main() {
     await page.locator('[data-sim=btnCloseDrawer]').click();
     assert.ok(await page.locator('.slot-card').filter({hasText:'节日快递'}).getByText('焰火秀',{exact:true}).count());
     assert.equal(await page.locator('.talent-row').filter({hasText:'焰火秀'}).locator('.td2-calculator-tag').innerText(),'不计入伤害计算');
-    await page.locator('[data-sim=btnRunSim]').click(); await idle();
+    await idle();
     assert.equal(await page.locator('.kpi-card').count(),2);
     // Two-mod-slot gear (Chill Out): emptying slot 1 and picking slot 2 must compact mods cleanly without crashing.
-    const maskSlot = page.locator('.is-gear-card').filter({has: page.locator('img[alt="面具"]')});
+    const maskSlot = page.locator('.is-gear-card[data-slot="mask"]');
     await maskSlot.click();
     await drawer.locator('.picker-search').fill('放轻松');
     await drawer.locator('.armor-picker').getByRole('button',{name:'放轻松',exact:true}).click();
@@ -854,7 +903,7 @@ async function main() {
     await mod2.selectOption(chdOpt);
     await page.locator('[data-sim=btnCloseDrawer]').click();
     assert.equal(await page.locator('.is-gear-card').count(), 6);
-    await page.locator('[data-sim=btnRunSim]').click(); await idle();
+    await idle();
     await page.locator('[data-sim=btnResetDefault]').click(); await idle();
     await page.locator('[data-sim=btnCloneBuild]').click();
     const tab = page.locator('.build-tab'), editingName = page.locator('.build-identity-bar input');
@@ -892,7 +941,8 @@ async function main() {
         const panel=el.querySelector('.pane-loadout').getBoundingClientRect(), side=el.querySelector('.pane-analysis').getBoundingClientRect();
         const root=el.closest('.td2-simulator').getBoundingClientRect();
         return {width:Math.round(root.width), stacked:side.top>=panel.bottom-1,
-          fits:panel.left>=root.left && side.right<=root.right+1 && el.scrollWidth<=el.clientWidth+1};
+          // The two end points of the approved frame extend the measured workbench by 2px.
+          fits:panel.left>=root.left && side.right<=root.right+1 && el.scrollWidth<=el.clientWidth+2};
       });
       assert.deepEqual(layout,{width:content,stacked:content<1100,fits:true});
       assert.equal(await page.locator('[data-sim=loadoutPanel] h2').first().evaluate(e=>getComputedStyle(e).paddingTop),'0px');
@@ -904,7 +954,7 @@ async function main() {
     const close=page.locator('[data-sim=btnCloseDrawer]');
     await close.click(); await field('靶子类型').selectOption('npc');
     await page.getByRole('button',{name:'老练',exact:true}).click();
-    await page.locator('[data-sim=btnRunSim]').click(); await idle();
+    await idle();
     // Start from the Wiki article marker at a different URL, with the real bundle in its own directory.
     const entry = await page.locator('#td2-damage-simulator').evaluate(root => {
       const marker = root.querySelector('[data-calculator]').cloneNode(false);
@@ -925,20 +975,24 @@ async function main() {
       await page.locator('[data-slot="primary"]').click();
       const drawerBounds = await page.locator('[data-sim=slotDrawerBackdrop]').boundingBox();
       const rootBounds = await page.locator('#td2-damage-simulator').boundingBox();
-      assert.ok(drawerBounds.y >= 50 && Math.abs(drawerBounds.x-rootBounds.x) <= 1 && Math.abs(drawerBounds.width-rootBounds.width) <= 1);
+      assert.ok(drawerBounds.y >= 50 && Math.abs(drawerBounds.x-rootBounds.x) <= 1 && Math.abs(drawerBounds.width-rootBounds.width) <= 1,
+        'drawer at '+width+': '+JSON.stringify({drawerBounds,rootBounds,sim:await page.locator('#td2-damage-simulator .td2-simulator').boundingBox(),scroll:await page.evaluate(()=>[scrollX,scrollY,innerWidth])}));
       await page.locator('[data-sim=btnCloseDrawer]').click();
-      await info.click();
-      const tipBounds=await tip();
-      assert.equal(tipBounds.display,'block');
-      assert.ok(tipBounds.y >= 50 && tipBounds.x >= rootBounds.x-1 && tipBounds.x+tipBounds.width <= rootBounds.x+rootBounds.width+1);
-      await page.keyboard.press('Escape');
+      const headerFits=await page.locator('.hud-header').evaluate(header=>{
+        const box=header.getBoundingClientRect();
+        return [...header.querySelectorAll('.hud-version,.hud-actions > *')].every(node=>{
+          const r=node.getBoundingClientRect();
+          return r.width>0 && r.left>=box.left-1 && r.right<=box.right+1;
+        });
+      });
+      assert.ok(headerFits,'version and buttons fit the header at '+width);
       await field('靶子类型').selectOption('npc');
       const controlsFit = await page.locator('.npc-fields').evaluate(panel =>
         [...panel.querySelectorAll('button,select')].every(el=>el.getBoundingClientRect().right <= panel.getBoundingClientRect().right+1));
       assert.ok(controlsFit,'NPC controls fit at '+width);
-      await page.locator('[data-sim=btnRunSim]').click(); await idle();
+      await idle();
     }
-    for (const [selector,name] of [['[data-slot="primary"]','Vector SBR .45 ACP'],['.is-gear-card:has(img[alt="背包"])','李希特与凯萨有限公司']]) {
+    for (const [selector,name] of [['[data-slot="primary"]','Vector SBR .45 ACP'],['.is-gear-card[data-slot="backpack"]','李希特与凯萨有限公司']]) {
       await page.locator(selector).click();
       await drawer.locator('.picker-search').fill(name);
       await drawer.locator('.picker-item').filter({has:page.getByText(name,{exact:true})}).first().click();
@@ -950,10 +1004,7 @@ async function main() {
     await assertNoStorage(page);
     await page.locator('[data-sim=btnResetDefault]').click(); await idle();
     await page.reload(); await idle();
-    await info.hover();
-    assert.equal((await tip()).text,'适用游戏版本 · 官方更新编号待核实 · 使用指南');
-    assert.equal((await tip()).display,'block');
-    await page.keyboard.press('Escape');
+    assert.equal(await version.getAttribute('aria-label'),localVersion);
     assert.deepEqual(await page.locator('.kpi-dps b').allTextContents(),baselineDps);
     const brokenImages = await page.locator('img').evaluateAll(async imgs => {
       await Promise.allSettled(imgs.map(img => img.decode()));

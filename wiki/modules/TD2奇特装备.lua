@@ -115,13 +115,14 @@ function p.render(frame)
     local crafting = blueprints(frame,trim(a['制作图纸']),'craft',id,data)
     local reconfigure = blueprints(frame,trim(a['重新配置图纸']),'reconfigure',id,data)
     if not crafting or not reconfigure then return '<strong class="td2-data-error">奇特装备图纸引用无效，请核对图纸资料。</strong>' end
-    local out = {'<div class="td2-brand td2-exotic-gear" data-equipment-version="' .. data.version .. '">'}
+    local out = {'<div class="td2-brand td2-exotic-gear td2-inspector" data-td2-inspector="exotic" data-equipment-version="' .. data.version .. '">'}
+    out[#out+1] = require('Module:TD2资料映射').nameNotice(frame,id)
     out[#out+1] = '<div class="td2-brand-top">'
     if trim(a['英文原名']) ~= '' then out[#out+1] = '<div class="td2-brand-name-en" lang="en">' .. escape(a['英文原名']) .. '</div>' end
     local identity = {['套装全称']=escape(a['装备名称']),['品质']='exotic',['品质图标']=slot}
     if equipment.inventory_asset then
         local file = call(frame,'TD2资产',{equipment.inventory_asset})
-        identity['图标内容'] = '[[File:' .. file .. '|200x144px|alt=' .. identity['套装全称'] .. ']]'
+        identity['图标内容'] = '[[File:' .. file .. '|200x144px|link=|alt=]]'
         identity['附加类'] = 'td2-exotic-infobox'
     end
     out[#out+1] = '<div class="td2-brand-bonus-header">' .. call(frame,'品牌套装信息框',identity) .. '</div></div>'

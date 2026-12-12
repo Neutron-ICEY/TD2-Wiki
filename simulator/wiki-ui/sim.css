@@ -85,6 +85,8 @@ html:has(.td2-simulator .chart-dialog[open]), html:has(.td2-simulator .chart-dia
 
 /* The Reader skin sets article heading insets and font sizes by ID. */
 #wiki-body .td2-calculator .td2-simulator :is(h1, h2, h3) { margin: 0; padding: 0; border: 0; }
+/* 「使用指南」是链接按钮；皮肤的正文链接色、访问色与下划线按 ID 选择。 */
+:is(#wiki-body, #content) .td2-calculator .td2-simulator a.hud-btn { color: #fff; text-decoration: none; }
 
 @scope (.td2-simulator) {
 *, *::before, *::after { box-sizing: border-box; }
@@ -107,6 +109,7 @@ html:has(.td2-simulator .chart-dialog[open]), html:has(.td2-simulator .chart-dia
   line-height: 1.2;
   cursor: pointer;
   white-space: nowrap;
+  text-decoration: none;
   transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
 }
 .hud-btn:hover:not(:disabled) {
@@ -785,7 +788,7 @@ input.td2-range {
 .scenario-run-row {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: 10px;
   margin-top: 10px;
   padding-top: 10px;
@@ -793,10 +796,16 @@ input.td2-range {
   flex-wrap: wrap;
 }
 .run-status-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 24px;
   font-size: 12px;
   color: var(--td2-ink-muted);
 }
-.run-status-text.is-dirty { color: var(--td2-orange); }
+.run-status-text.is-busy { color: var(--td2-ink-muted); }
+.run-status-text.is-failed { color: #f04040; }
+.scenario-run-row > [hidden] { display: none; }
 .run-status-text.is-complete { color: var(--td2-ok); }
 .single-shot-over-health { color: var(--td2-orange); }
 
@@ -1923,3 +1932,409 @@ input.is-nonzero {
 } /* @scope (.td2-simulator) */
 
 .simulator-preview:not(.wiki-width-preview) .td2-simulator .hud-header { position: sticky; top: 0; }
+
+/* 配装伤害模拟器：方案 A 表现层。只覆盖样式，不改 DOM、脚本、数据与计算。
+ * 取值对应游戏 UI 规范（标准面板、分节标题、标签页、背包行、端点分割线）：
+ *   区块 = 标准面板 + 四角点，去掉 Wiki 自有的标题色条；分节标题 = itemdetail_sectionheader；
+ *   按钮 = styleguide_tabelement；chip 选中 = 橙实底反黑；选择器 = 背包行（10px 品质条 + 品质色 50% 渐变，选中橙色加色层反黑）；
+ *   装备槽卡 = 已装备背包行；品质色取 lootsystem；KPI 增减 = Positive / Negative In Menu；
+ *   装备属性滑杆按类别着色、武器保持橙；遮罩 89.8%；滚动条 Heavy 轨道 + 白滑块 + 悬停橙。
+ *   配装标签保留方案色（多方案对比需要），只换外形。 */
+.td2-simulator {
+  --a-orange: #ff6a13;
+  --a-panel: rgb(0 0 0 / .196);
+  --a-l-light: rgb(255 255 255 / .149);
+  --a-l-med: rgb(255 255 255 / .298);
+  --a-l-heavy: rgb(255 255 255 / .451);
+  --a-l-div: rgb(255 255 255 / .333);
+  --a-sh-bg: rgb(255 255 255 / .102);
+  --a-muted: #a9a9a9;
+  --a-tab-bg: linear-gradient(to bottom, transparent 54.4%, rgb(0 0 0 / .488) 83.7%), rgb(0 0 0 / .3);
+  --a-corners:
+    linear-gradient(rgb(255 255 255 / .451), rgb(255 255 255 / .451)) left top / 4px 4px no-repeat,
+    linear-gradient(rgb(255 255 255 / .451), rgb(255 255 255 / .451)) right top / 4px 4px no-repeat,
+    linear-gradient(rgb(255 255 255 / .451), rgb(255 255 255 / .451)) left bottom / 4px 4px no-repeat,
+    linear-gradient(rgb(255 255 255 / .451), rgb(255 255 255 / .451)) right bottom / 4px 4px no-repeat;
+  --a-corners-dark:
+    linear-gradient(rgb(0 0 0 / .5), rgb(0 0 0 / .5)) left top / 4px 4px no-repeat,
+    linear-gradient(rgb(0 0 0 / .5), rgb(0 0 0 / .5)) right top / 4px 4px no-repeat,
+    linear-gradient(rgb(0 0 0 / .5), rgb(0 0 0 / .5)) left bottom / 4px 4px no-repeat,
+    linear-gradient(rgb(0 0 0 / .5), rgb(0 0 0 / .5)) right bottom / 4px 4px no-repeat;
+  --a-corners-bottom:
+    linear-gradient(rgb(255 255 255 / .451), rgb(255 255 255 / .451)) left bottom / 4px 4px no-repeat,
+    linear-gradient(rgb(255 255 255 / .451), rgb(255 255 255 / .451)) right bottom / 4px 4px no-repeat;
+
+  /* 选中橙统一为 Division Orange；增减色 = Positive / Negative In Menu（§5.5 §5.6） */
+  --td2-navbox-selected: #ff6a13;
+  --td2-ok: #bdeb7b;
+  --td2-danger: #f04040;
+  --td2-danger-ink: color-mix(in srgb, #f04040 55%, white);
+  /* 线框分档：Light / Medium（§1） */
+  --td2-border: rgb(255 255 255 / .149);
+  --td2-border-strong: rgb(255 255 255 / .298);
+  --td2-divider: rgb(255 255 255 / .149);
+  --td2-ink-muted: #a9a9a9;
+  /* 品质色取 lootsystem（§2）；装备组名称用 Hunter Uncommon #5de182（§5.5） */
+  --td2-quality-high-end-accent: #ffaf10;
+  --td2-quality-gear-set-accent: #01ff90;
+  --td2-quality-exotic-accent: #ff6337;
+  --td2-gear-set-hi: #5de182;
+  /* 角点：4×4、白 45.1%（Reader 的 .td2-frame 在此作用域内跟随） */
+  --td2-frame-color: rgb(255 255 255 / .451);
+  --td2-frame-node-size: 4px;
+}
+.td2-simulator .td2-frame { --td2-frame-color: rgb(255 255 255 / .451); --td2-frame-node-size: 4px; }
+
+@scope (.td2-simulator) {
+/* ---------- 按钮：styleguide_tabelement（未选中黑 30% + 竖直渐变，悬停白 20% 叠加，主按钮 = 橙实底反黑） */
+.hud-btn {
+  border: 1px solid var(--a-l-light);
+  background: var(--a-tab-bg);
+  color: #fff;
+  font-weight: 700;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, box-shadow 140ms ease;
+}
+.hud-btn:hover:not(:disabled) { border-color: var(--a-l-heavy); background: var(--a-tab-bg); color: #fff; box-shadow: inset 0 0 0 999px rgb(255 255 255 / .2); }
+.hud-btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.hud-btn-primary { border-color: var(--a-orange); background: var(--a-orange); color: #000; }
+.hud-btn-primary:hover:not(:disabled) { border-color: var(--a-orange); background: var(--a-orange); color: #000; box-shadow: inset 0 0 0 999px rgb(255 255 255 / .2); }
+.hud-btn-ghost { border-color: var(--a-l-light); background: transparent; color: #d0d0d0; font-weight: 400; }
+.hud-btn-danger { border-color: color-mix(in srgb, #f04040 55%, transparent); color: color-mix(in srgb, #f04040 55%, white); background: var(--a-tab-bg); }
+.hud-actions .hud-btn { min-height: 34px; padding: 0 16px; font-size: 13.5px; }
+/* 按钮：四角 4×4 方点，白 45.1%、外扩 2px；橙底主按钮方点改黑 50%。
+ * 用 ::before 画，::after 留给「新建配装」已到上限时的提示气泡。 */
+.hud-btn { position: relative; }
+.hud-btn::before { content: ""; position: absolute; inset: -2px; pointer-events: none; background: var(--a-corners); }
+.hud-btn-primary::before { background: var(--a-corners-dark); }
+.hud-btn:disabled::before { opacity: .5; }
+
+/* ---------- 配装标签：保留方案色（对比用），外形换成背包行：10px 方案色条 + Medium 竖线 + 方案色渐变；激活 = 渐变加深 + Heavy 线 + 四角点 */
+.build-strip { padding: 10px 0 12px; background: transparent; border: 0; border-bottom: 1px solid var(--a-l-light); }
+/* 配装卡保持原本的小卡片宽度与排布；只去掉纵向滚动条：容器留 3px 内边距容纳外扩的四角点，纵向不再溢出，
+ * 卡片完整显示高度；卡片多时仍按原样横向滚动。 */
+.build-tabs { padding: 3px; overflow-y: hidden; }
+.build-tab {
+  isolation: isolate;
+  padding: 8px 10px 8px 20px;
+  border: 0;
+  border-block: 1px solid var(--a-l-light);
+  border-inline-end: 1px solid var(--a-l-light);
+  background: linear-gradient(to right, color-mix(in srgb, var(--tab-color, var(--a-orange)) 26%, transparent), rgb(0 0 0 / .5) 95%), var(--a-panel);
+}
+.build-tab::before { width: 10px; box-shadow: inset 1px 0 0 var(--a-l-med); }
+.build-tab:hover { border-color: var(--a-l-heavy); background: linear-gradient(to right, color-mix(in srgb, var(--tab-color, var(--a-orange)) 26%, transparent), rgb(0 0 0 / .5) 95%), var(--a-panel); box-shadow: inset 0 0 0 999px rgb(255 255 255 / .08); }
+.build-tab.active { border-color: var(--a-l-heavy); background: linear-gradient(to right, color-mix(in srgb, var(--tab-color, var(--a-orange)) 50%, transparent), rgb(0 0 0 / .5) 95%), var(--a-panel); }
+.build-tab.active::after { content: ""; position: absolute; inset: -2.5px; pointer-events: none; background: var(--a-corners); }
+.build-tab.is-dragging { border-color: var(--a-orange); }
+.build-tab-name { font-size: 14px; font-weight: 700; }
+.build-tab-weapon { color: #d6d6d6; font-size: 12px; }
+.build-tab-del { color: #bdbdbd; }
+
+/* ---------- 区块：标准面板 styleguide_background（黑 19.6%，上下 Heavy、左右 Light，四角点）；不再用 Wiki 自有的橙色标题条 */
+.hud-section {
+  position: relative;
+  padding: 12px;
+  background: var(--a-panel);
+  border: 0;
+  border-block: 1px solid var(--a-l-heavy);
+  border-inline: 1px solid var(--a-l-light);
+}
+.hud-section::after { content: ""; position: absolute; inset: -2.5px; pointer-events: none; background: var(--a-corners); }
+.quality-frame, .hud-section.is-proto-section {
+  border-block-color: color-mix(in srgb, var(--q-accent, var(--td2-proto)) 60%, transparent);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--q-accent, var(--td2-proto)) 14%, transparent), transparent 64px), var(--a-panel);
+}
+/* 分节标题 itemdetail_sectionheader（§5.2）：白 10.2% 底，右 / 下 Light 线，下两角 Heavy 方点，正文同号粗体 */
+.hud-sec-head {
+  position: relative;
+  min-height: 34px;
+  margin-bottom: 12px;
+  padding: 5px 10px;
+  background: var(--a-sh-bg);
+  border-bottom: 1px solid var(--a-l-light);
+  border-right: 1px solid var(--a-l-light);
+}
+.hud-sec-head::after { content: ""; position: absolute; inset: auto -2.5px -2.5px -2.5px; height: 4px; pointer-events: none;
+  background: linear-gradient(var(--a-l-heavy), var(--a-l-heavy)) left / 4px 4px no-repeat, linear-gradient(var(--a-l-heavy), var(--a-l-heavy)) right / 4px 4px no-repeat; }
+.hud-sec-title { font-size: 15px; font-weight: 700; letter-spacing: .01em; color: #fff; }
+.hud-sec-title::before { content: none; }
+.hud-sub { font-size: 12.5px; color: var(--a-muted); }
+.roll-editor-section > .hud-sec-head { padding: 4px 10px; margin-bottom: 8px; }
+
+/* ---------- 输入：黑 30% 底 + Medium 线，悬停 Heavy，聚焦橙（游戏输入框聚焦同为 Division Orange） */
+input[type="number"], input[type="text"], input[type="search"], select, textarea {
+  border-color: var(--a-l-med);
+  background-color: rgb(0 0 0 / .32);
+  font-variant-numeric: tabular-nums;
+  transition: border-color 140ms ease;
+}
+:is(input[type="number"], input[type="text"], input[type="search"], select, textarea):hover:not(:disabled) { border-color: var(--a-l-heavy); }
+input:focus, select:focus, textarea:focus { border-color: var(--a-orange); }
+input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 1px solid var(--a-orange); outline-offset: 0; }
+select option, select optgroup { background-color: #202124; }
+.field > label, .field-label { font-size: 12px; color: var(--a-muted); }
+.build-name-input { background: rgb(0 0 0 / .32); border-color: var(--a-l-med); font-size: 15px; font-weight: 700; }
+input.is-nonzero { border-color: var(--a-orange); color: #ffd2b8; }
+
+/* ---------- 分段按钮：标签页组，选中橙实底反黑（已一致，只统一外形与色值） */
+.segmented { border: 1px solid var(--a-l-light); background: rgb(0 0 0 / .3); }
+.segmented button { border-right-color: var(--a-l-light); color: #d0d0d0; transition: background-color 140ms ease, color 140ms ease, box-shadow 140ms ease; }
+.segmented button:hover:not(.active):not(:disabled) { color: #fff; box-shadow: inset 0 0 0 999px rgb(255 255 255 / .2); }
+.segmented button.active { background: var(--a-orange); color: #000; }
+.segmented button:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+/* chip：直接对齐为橙实底反黑 */
+.chip-btn { border-color: var(--a-l-light); background: rgb(0 0 0 / .3); color: #d0d0d0; transition: background-color 140ms ease, color 140ms ease, box-shadow 140ms ease; }
+.chip-btn:hover { border-color: var(--a-l-heavy); color: #fff; background: rgb(0 0 0 / .3); box-shadow: inset 0 0 0 999px rgb(255 255 255 / .2); }
+.chip-btn.active, .chip-btn.active:hover { border-color: var(--a-orange); background: var(--a-orange); color: #000; box-shadow: none; }
+
+/* ---------- 折叠块：与分节标题同族的一行；展开号为橙 */
+details.hud-details { border: 0; border-block: 1px solid var(--a-l-light); border-inline: 1px solid var(--a-l-light); background: var(--a-panel); }
+details.hud-details > summary { min-height: 34px; padding: 7px 10px; font-size: 13.5px; font-weight: 700; color: #fff; transition: box-shadow 140ms ease; }
+details.hud-details > summary:hover { background: transparent; box-shadow: inset 0 0 0 999px rgb(255 255 255 / .08); }
+details.hud-details > summary:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+details.hud-details[open] > summary { background: var(--a-sh-bg); }
+.details-body { border-top-color: var(--a-l-light); }
+
+/* ---------- 装备槽卡 = 游戏背包里的已装备物品行（§4.1，示意见 ui-controls/index.html 第 10 节）：
+ * 标准面板（上下 Heavy、左右 Light）+ 10px 品质条与 Medium 竖线 + 品质色 50% → 黑 50% 的整行水平渐变（UV 0 → 0.95）；悬停白 20% */
+.slot-card.td2-equipment-heading-card {
+  isolation: isolate;
+  border: 0;
+  border-block: 1px solid var(--a-l-heavy);
+  border-inline: 1px solid var(--a-l-light);
+  background: linear-gradient(to right, color-mix(in srgb, var(--td2-heading-accent) 50%, transparent), rgb(0 0 0 / .5) 95%), var(--a-panel);
+  transition: box-shadow 140ms ease;
+}
+/* 武器卡：整行渐变（不再半宽截断），与装备卡同一公式 */
+.slot-card.is-weapon-card.td2-equipment-heading-card {
+  background: linear-gradient(to right, color-mix(in srgb, var(--td2-heading-accent) 50%, transparent), rgb(0 0 0 / .5) 95%), var(--a-panel);
+}
+/* 武器槽角标（§4.3）：原生「1」「2」贴图本身就是游戏的激活版角标，按游戏锚在行的左上角，48×96 按 1/2 = 24×48；标题让出角标宽度 */
+.slot-card.is-weapon-card .weapon-slot-number { z-index: 2; inset-block-start: 0; inset-inline-start: 0; inset-inline-end: auto; width: 24px; height: 48px; object-fit: fill; }
+.slot-card.is-weapon-card:has(.weapon-slot-number) .wiki-card-head { padding-inline-start: 10px; }
+/* 武器卡宽版布局：原先武器卡借用装备卡的 4 列网格，只用前 3 列，右侧整列留空。
+ * 改为武器卡自己的 3 列：身份区（名称 + 武器图）0.9 份，两排词条各 1 份，铺满整张卡；武器图随身份区放大。
+ * 窄版（容器 ≤ 510px，词条已换到第二行）不变。 */
+@container inventory (min-width: 511px) {
+  .slot-card.is-weapon-card > .weapon-card { grid-template-columns: minmax(0, .9fr) minmax(0, 1fr) minmax(0, 1fr); column-gap: 18px; }
+  .slot-card.is-weapon-card .weapon-card .card-identity { grid-column: 1; }
+  .slot-card.is-weapon-card .weapon-card .card-identity .inventory-art { max-width: 240px; height: min(100%, 96px); }
+  .slot-card.is-weapon-card .weapon-card .card-item-details { grid-column: 2; padding-inline: 0; }
+  .slot-card.is-weapon-card .weapon-card .weapon-mods { grid-column: 3; margin-inline: 0; padding-inline: 0 calc(14px + var(--td2-frame-width, 0px)); }
+}
+.slot-card > .td2-equipment-heading-accent { box-shadow: inset -1px 0 0 var(--a-l-med); }
+/* 原型品质（原生 prototype_tile_bg，武器卡与装备卡通用），品质条与行底各自整体 × 0.75：
+ * 品质条 = 上主色 #ad78f1、下第二色 #6368fa，再叠拉伸铺满的 Prototype_Quality 电路纹 × 主色 × 0.5；
+ * 行底 = 同样上下两色、左浓右透（宽 0 → 0.95），再叠 Prototype_BG 电路纹 × 0.1。
+ * 电路纹按原尺寸 1:1 显示，贴行左侧并垂直居中，超出行的部分裁掉，纹理自上缘 21% 起取。
+ * 贴图地址由 app.mjs 写入 --td2-proto-tile-*（灰机 Special:FilePath），不用 data: URI。 */
+.slot-card.td2-quality-prototype > .td2-equipment-heading-accent {
+  background: linear-gradient(#ad78f1, #6368fa);
+  opacity: .75;
+}
+.slot-card.td2-quality-prototype > .td2-equipment-heading-accent::after {
+  content: ""; position: absolute; inset: 0; background: #ad78f1; opacity: .5;
+  -webkit-mask: var(--td2-proto-tile-quality) 0 0 / 100% 100% no-repeat;
+  mask: var(--td2-proto-tile-quality) 0 0 / 100% 100% no-repeat;
+}
+.slot-card > .proto-tile-layers {
+  position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; opacity: .75;
+}
+.proto-tile-layers > span {
+  position: absolute; inset-inline-start: 0; top: 50%; translate: 0 -50%;
+  width: min(100%, 512px); height: min(100%, 256px);
+  background: linear-gradient(#ad78f1, #6368fa);
+}
+.proto-tile-layers > .proto-tile-pattern {
+  opacity: .1;
+  -webkit-mask: var(--td2-proto-tile-bg) 0 -53.76px / 512px 256px no-repeat;
+  mask: var(--td2-proto-tile-bg) 0 -53.76px / 512px 256px no-repeat;
+}
+/* 可提升增强等级时的扫光：电路纹上一段宽 20% 的窗口自左向右扫过（1 s 扫完），
+ * Prototype_BG 段左实右透、周期 4 s；Prototype_BG2 段全实、周期 2.5 s；两段共用每张卡随机的 0–2 s 相位。 */
+@property --proto-r1 { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+@property --proto-r2 { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+@keyframes proto-tile-sweep {
+  0% { --proto-r1: 0%; --proto-r2: 0%; }
+  5% { --proto-r1: 20%; --proto-r2: 0%; }
+  30%, 100% { --proto-r1: 120%; --proto-r2: 100%; }
+}
+@keyframes proto-tile-sweep-second {
+  0% { --proto-r1: 0%; --proto-r2: 0%; }
+  8% { --proto-r1: 20%; --proto-r2: 0%; }
+  48%, 100% { --proto-r1: 120%; --proto-r2: 100%; }
+}
+.proto-tile-layers > .proto-tile-sweep {
+  display: none;
+  --proto-window: linear-gradient(to right, transparent var(--proto-r2), #000 var(--proto-r2), transparent var(--proto-r1));
+  -webkit-mask: var(--td2-proto-tile-bg) 0 -53.76px / 512px 256px no-repeat, var(--proto-window);
+  -webkit-mask-composite: source-in;
+  mask: var(--td2-proto-tile-bg) 0 -53.76px / 512px 256px no-repeat, var(--proto-window);
+  mask-composite: intersect;
+  animation: proto-tile-sweep 4s linear var(--proto-phase, 0s) infinite;
+}
+.proto-tile-layers > .proto-tile-sweep.is-second {
+  --proto-window: linear-gradient(to right, transparent var(--proto-r2), #000 var(--proto-r2), #000 var(--proto-r1), transparent var(--proto-r1));
+  -webkit-mask-image: var(--td2-proto-tile-bg2), var(--proto-window);
+  mask-image: var(--td2-proto-tile-bg2), var(--proto-window);
+  animation-name: proto-tile-sweep-second;
+  animation-duration: 2.5s;
+}
+.slot-card.is-proto-upgradable > .proto-tile-layers > .proto-tile-sweep { display: block; }
+@media (prefers-reduced-motion: reduce) {
+  .slot-card.is-proto-upgradable > .proto-tile-layers > .proto-tile-sweep { display: none; animation: none; }
+}
+.slot-card.slot-card.td2-equipment-heading-card.td2-quality-prototype { background: var(--a-panel); }
+.slot-card.td2-equipment-heading-card.td2-quality-prototype::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .75;
+  background: linear-gradient(#ad78f1, #6368fa);
+  -webkit-mask-image: linear-gradient(to right, #000, transparent 95%);
+  mask-image: linear-gradient(to right, #000, transparent 95%);
+}
+.slot-card:hover { --td2-frame-color: rgb(255 255 255 / .451); box-shadow: inset 0 0 0 999px rgb(255 255 255 / .2); }
+.slot-card:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.slot-card .td2-corner-node { opacity: 1; } /* 标准面板四角 Heavy（§1） */
+.wiki-card-title { font-weight: 700; }
+.wiki-q-text { font-weight: 700; }
+.slot-card.is-empty { border-block-color: var(--a-l-light); background: var(--a-panel); }
+.vacant-slot-lines { stroke: var(--a-l-light); }
+.mini-card { border: 0; border-block: 1px solid var(--a-l-light); border-inline: 1px solid var(--a-l-light); background: var(--a-panel); transition: box-shadow 140ms ease; }
+.mini-card:hover { border-color: var(--a-l-heavy); box-shadow: inset 0 0 0 999px rgb(255 255 255 / .2); }
+.mini-card-label { font-size: 12px; color: var(--a-muted); }
+.mini-card-val { font-size: 14px; font-weight: 700; }
+
+/* ---------- 套装与天赋：品牌 = 品牌黄（高端品质 #ffaf10，lootsystem §2，与方案 A 品牌页同色）、装备组 #5de182（§5.5）；天赋行 = 标准面板 + 品质条 */
+/* 套装加成 = 竖排的列表行：直角面板，上下统一 Light 线，只有左侧 4px 色条区分系列（品牌黄 = 品牌套装的品质色，与具名无关；装备组绿）。
+ * 参照装备卡词条排法：整张列表共用列（subgrid），套装名 / 件数胶囊（复用 .td2-calculator-tag：999px 圆角、1px 线、黑 35% 底）/ 词条名 / 数值各成一列；
+ * 数值靠右，右内边距 11px 与装备卡词条数值的右缩进相同，所以和右列装备卡的数字对齐。
+ * 行结构由 loadout-panel.mjs 实验副本输出；只列带数值的属性词条，天赋在下方天赋列表 */
+.set-bonus-list { display: grid; grid-template-columns: max-content max-content minmax(0, 1fr) max-content; gap: 3px 0; }
+.set-bonus-pill { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; column-gap: 10px; min-height: 30px; padding: 3px 11px 3px 10px; border: 0; border-left: 4px solid #5de182; border-block: 1px solid var(--a-l-light); border-inline-end: 1px solid var(--a-l-light); background: var(--a-panel); color: #5de182; font-size: 13px; }
+/* 正式 .is-brand 设了四边 border-color（品牌色 38%），这里把上下线还原为 Light，避免品牌行出现黄色边框 */
+.set-bonus-pill.is-brand { border-color: var(--a-l-light); border-left-color: #ffaf10; background: var(--a-panel); color: #ffaf10; }
+.set-bonus-count { display: inline-flex; align-items: center; justify-self: start; padding: 0 6px; border: 1px solid color-mix(in srgb, currentColor 45%, transparent); border-radius: 999px; background: rgb(0 0 0 / .35); font-size: 11px; line-height: 1.35; white-space: nowrap; }
+.set-bonus-name { min-width: 0; color: #fff; overflow-wrap: anywhere; }
+.set-bonus-value { justify-self: end; color: #fff; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.talent-row { padding: 9px 12px; border: 1px solid var(--a-l-light); background: var(--a-panel); }
+.talent-row[class*="is-q-"] { border-inline-start: 4px solid var(--q-accent); }
+.talent-row-name { font-size: 15px; font-weight: 700; }
+.talent-row-note { font-size: 12.5px; color: #d0d0d0; }
+
+/* ---------- 属性汇总：数值卡 .a-stat（标签 12.5 浅灰在上，数值粗体等宽在下，左 Light 线） */
+.stat-summary-grid { gap: 8px; }
+.stat-cell { padding: 8px 10px 9px; border: 0; border-left: 1px solid var(--a-l-light); background: var(--a-panel); }
+.stat-label { font-size: 12.5px; color: var(--a-muted); }
+.stat-val { margin-top: 1px; font-size: 17px; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.stat-zero-total { border: 0; border-left: 1px solid var(--a-l-light); background: var(--a-panel); }
+.team-buff-row { border: 0; border-block: 1px solid var(--a-l-light); border-inline: 1px solid var(--a-l-light); background: var(--a-panel); }
+.npc-inline-bar { border: 0; border-block: 1px solid var(--a-l-light); border-inline: 1px solid var(--a-l-light); background: var(--a-panel); }
+.npc-meta-line { font-size: 12.5px; color: var(--a-muted); }
+.scenario-run-row { border-top: 0; position: relative; }
+.scenario-run-row::before { content: ""; position: absolute; inset: 0 2px auto; height: 1px; background: var(--a-l-div); }
+.run-status-text { font-size: 12.5px; }
+
+/* ---------- 结果：KPI 卡（方案色 4px 括线 + 方案色淡渐变，与配装标签对应），主数值 22px 粗体等宽 */
+.kpi-grid { gap: 10px; }
+.kpi-card {
+  padding: 10px 12px 12px 16px;
+  border: 0;
+  border-block: 1px solid var(--a-l-light);
+  border-inline-end: 1px solid var(--a-l-light);
+  background: linear-gradient(to right, color-mix(in srgb, var(--series-color, var(--a-orange)) 16%, transparent), transparent 70%), var(--a-panel);
+}
+.kpi-card::before { width: 4px; }
+.kpi-title { font-size: 15px; font-weight: 700; }
+.metric-label { font-size: 12.5px; color: var(--a-muted); }
+.kpi-metric .comparison-value > * { font-size: 22px; font-weight: 700; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.kpi-metric .comparison-value b { color: var(--a-orange); }
+.kpi-delta { font-size: 12.5px; }
+.pair-summary { border: 0; border-block: 1px solid var(--a-l-light); border-inline: 1px solid var(--a-l-light); background: var(--a-panel); }
+.lead-ribbon { border-color: var(--a-l-light); background: rgb(0 0 0 / .3); }
+
+/* ---------- 图表：无框面板，标题粗体；提示框 = 弹层面板（黑 90% + Heavy 上下线） */
+.chart-box { padding: 10px 12px 12px; border: 0; border-block: 1px solid var(--a-l-light); border-inline: 1px solid var(--a-l-light); background: var(--a-panel); }
+.chart-title { font-size: 14px; font-weight: 700; }
+.chart-tooltip { border: 0; border-block: 1px solid var(--a-l-heavy); border-inline: 1px solid var(--a-l-light); background: rgb(0 0 0 / .898); }
+.chart-tooltip-time { color: var(--a-orange); border-bottom-color: var(--a-l-light); }
+.chart-dialog[open] { border-color: var(--a-l-heavy); background: #191919; }
+.chart-dialog::backdrop { background: rgb(0 0 0 / .898); }
+
+/* ---------- 数据表 = .a-tiers：浅灰小字表头、Light 行线、等宽数字、悬停白叠加 */
+/* 与 Reader 正文表格同一设计：表头 = 分节标题条；每行 = 独立面板行（3px 间隔、黑 30% 底、上下 Light、隔行白 4%），
+ * 首列粗体 + 左侧 4px Heavy 标记条，悬停白 8%、标记条转橙 */
+table.hud-table { border-collapse: separate; border-spacing: 0 3px; font-size: 13px; font-variant-numeric: tabular-nums; }
+table.hud-table th, table.hud-table td { padding: 6px 10px; border: 0; }
+table.hud-table th { padding-block: 5px; color: #fff; font-weight: 700; font-size: 12px; letter-spacing: .04em; background: var(--a-sh-bg); border-bottom: 1px solid var(--a-l-light); }
+table.hud-table th:first-child, table.hud-table td:first-child { padding-inline-start: 14px; }
+table.hud-table tbody tr, table.hud-table tbody tr:hover { background: transparent; }
+table.hud-table tbody td { background: rgb(0 0 0 / .3); border-block: 1px solid var(--a-l-light); transition: box-shadow 140ms ease; }
+table.hud-table tbody tr:nth-child(even) td { background: linear-gradient(rgb(255 255 255 / .04), rgb(255 255 255 / .04)), rgb(0 0 0 / .3); }
+table.hud-table tbody td:first-child { box-shadow: inset 4px 0 0 var(--a-l-heavy); color: #fff; font-weight: 700; }
+table.hud-table tbody tr:hover td { box-shadow: inset 0 0 0 999px rgb(255 255 255 / .08); }
+table.hud-table tbody tr:hover td:first-child { box-shadow: inset 4px 0 0 var(--a-orange), inset 0 0 0 999px rgb(255 255 255 / .08); }
+
+/* ---------- 抽屉与弹窗：遮罩近黑 89.8%（popup_base §5.6）；框 = Heavy + 四角点；标题栏 = 分节标题底（全屏抽屉不用整条橙色，见候选说明） */
+.drawer-backdrop, .modal-backdrop { background: rgb(0 0 0 / .898); }
+.slot-drawer { background: #191919; border-left: 1px solid var(--a-l-heavy); }
+.modal-dialog { background: #191919; }
+.modal-dialog.td2-frame { border: 0; border-block: 1px solid var(--a-l-heavy); border-inline: 1px solid var(--a-l-light); }
+.drawer-header, .modal-header { background: var(--a-sh-bg); border-bottom: 1px solid var(--a-l-heavy); }
+.drawer-header h2, .modal-header h2 { font-size: 17px; font-weight: 700; }
+.drawer-kicker { font-size: 12px; font-weight: 700; color: var(--a-orange); }
+.preset-card { border: 0; border-block: 1px solid var(--a-l-light); background: var(--a-panel); transition: box-shadow 140ms ease; }
+button.preset-card:hover, .preset-card:focus-within { border-color: var(--a-l-heavy); background: var(--a-panel); box-shadow: inset 0 0 0 999px rgb(255 255 255 / .2); }
+.preset-card-title { font-size: 15px; font-weight: 700; }
+.preset-card-desc { font-size: 12.5px; color: #d0d0d0; }
+.roll-editor-row { border: 0; border-block: 1px solid var(--a-l-light); background: var(--a-panel); }
+.proto-talent-preview, .proto-quality-bar { border: 0; border-block: 1px solid var(--a-l-light); background: var(--a-panel); }
+.navbox-group { border: 0; border-block: 1px solid var(--a-l-light); background: var(--a-panel); }
+.navbox-group-head { min-height: 30px; padding: 5px 10px; background: var(--a-sh-bg); border-bottom-color: var(--a-l-light); font-size: 13px; }
+.transfer-json { border-color: var(--a-l-med); background: rgb(0 0 0 / .32); }
+.build-color-popover, .td2-menu-popover { background: rgb(0 0 0 / .898); border-block: 1px solid var(--a-l-heavy); border-inline: 1px solid var(--a-l-light); }
+.build-color-swatch:hover, .td2-menu-item:hover { background: rgb(255 255 255 / .2); color: #fff; }
+.build-color-swatch.active { background: var(--a-orange); color: #000; }
+
+/* ---------- 装备选择器 = 背包列表（§4.1、选择控件）：10px 品质条 + 品质色 50% 渐变；悬停白 20% 叠加；选中 = 橙色加色层 + 文字反黑 */
+.picker-item {
+  --picker-stripe-width: 10px;
+  isolation: isolate;
+  padding-left: 18px;
+  border: 0;
+  border-block: 1px solid var(--a-l-light);
+  background: linear-gradient(to right, color-mix(in srgb, var(--q-accent, #8a8a8a) 50%, transparent), rgb(0 0 0 / .5) 95%), var(--a-panel);
+}
+.picker-item::before { z-index: 2; box-shadow: inset 1px 0 0 var(--a-l-med); }
+.picker-item::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; transition: background-color 140ms ease; }
+.picker-item > * { position: relative; z-index: 1; }
+.picker-item:hover { border-color: var(--a-l-light); background: linear-gradient(to right, color-mix(in srgb, var(--q-accent, #8a8a8a) 50%, transparent), rgb(0 0 0 / .5) 95%), var(--a-panel); }
+.picker-item:hover:not(:disabled)::after { background: rgb(255 255 255 / .2); }
+.picker-item.selected { border-color: var(--a-orange); background: linear-gradient(to right, color-mix(in srgb, var(--q-accent, #8a8a8a) 50%, transparent), rgb(0 0 0 / .5) 95%), var(--a-panel); }
+.picker-item.selected::after { background: var(--a-orange); mix-blend-mode: plus-lighter; }
+.picker-item.selected .picker-item-name, .picker-item.selected .card-attr-row, .picker-item.selected .muted { color: #000; }
+.picker-item:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+@supports not (mix-blend-mode: plus-lighter) { .picker-item.selected::after { mix-blend-mode: screen; } }
+.picker-item-name { font-weight: 700; }
+.proto-slot-choice { border-color: var(--a-l-light); background: var(--a-panel); }
+.proto-step-card { background: var(--a-panel); }
+
+/* ---------- 装备属性滑杆按类别着色（§5.3：进攻 #f04040、防御 #74b9ff、功能 #ffd373），武器与其余保持 Division Orange。
+ * 编辑行没有类别字段，这里按行首的原生类别图标识别；识别不到时保持橙色（纯表现，可由整合时改为数据属性）。 */
+.gear-editor .roll-editor-row:has(.editor-choice > img:is([src*="Red-Icon"], [src*="MinorRed"], [src*="ModOffense"])) { --td2-bar-fill: #f04040; }
+.gear-editor .roll-editor-row:has(.editor-choice > img:is([src*="Blue-Icon"], [src*="MinorBlue"], [src*="ModDefense"])) { --td2-bar-fill: #74b9ff; }
+.gear-editor .roll-editor-row:has(.editor-choice > img:is([src*="Yellow-Icon"], [src*="MinorYellow"], [src*="ModUtility"])) { --td2-bar-fill: #ffd373; }
+
+/* ---------- 滚动条 styleguide_scrollbar（§5.6）：Heavy 轨道、白滑块、悬停橙 */
+.build-tabs, .drawer-body, .modal-body, .picker-list, .table-wrap, [data-sim=enlargedCharts], .transfer-json { scrollbar-color: #fff rgb(255 255 255 / .2); }
+:is(.build-tabs, .drawer-body, .modal-body, .picker-list, .table-wrap, [data-sim=enlargedCharts])::-webkit-scrollbar { width: 6px; height: 6px; }
+:is(.build-tabs, .drawer-body, .modal-body, .picker-list, .table-wrap, [data-sim=enlargedCharts])::-webkit-scrollbar-track { background: linear-gradient(to right, transparent 2px, rgb(255 255 255 / .451) 2px, rgb(255 255 255 / .451) 3px, transparent 3px); }
+:is(.build-tabs, .drawer-body, .modal-body, .picker-list, .table-wrap, [data-sim=enlargedCharts])::-webkit-scrollbar-thumb { background: #fff; }
+:is(.build-tabs, .drawer-body, .modal-body, .picker-list, .table-wrap, [data-sim=enlargedCharts])::-webkit-scrollbar-thumb:hover { background: var(--a-orange); }
+
+/* ---------- 端点分割线：外框分组之间统一用 styleguide_line（.a-hr 同款：白 33.3% + 两端 4×4 白点） */
+.global-alert { border-bottom: 0; border-block: 1px solid color-mix(in srgb, var(--a-orange) 50%, transparent); }
+.error-box { border: 0; border-left: 4px solid #f04040; background: color-mix(in srgb, #f04040 12%, transparent); }
+
+@media (prefers-reduced-motion: reduce) {
+  .hud-btn, .segmented button, .chip-btn, .slot-card, .mini-card, .preset-card, .picker-item::after, details.hud-details > summary, table.hud-table tbody td { transition: none; }
+}
+}

@@ -11,6 +11,53 @@ from tools.identity import ROOT, registry
 
 
 class HomepageIndexTests(unittest.TestCase):
+    def test_mechanic_header_and_translation_marker_track_the_article(self):
+        reader = WikiSubset(ROOT, page_title="游戏机制/威胁度与索敌机制")
+        header = reader.template("机制页头", {"赛季": "Y8S4 锋矛覆灭", "范围": "PvE"})
+        self.assertIn('class="td2-callout td2-callout-info" role="note"', header)
+        self.assertIn("最后校对：Y8S4 锋矛覆灭", header)
+        self.assertIn("适用范围：PvE", header)
+        self.assertIn("[[File:TD2-UI-Check-Icon.png|30px|link=|alt=]]", header)
+        self.assertNotIn("[[分类:", header)
+        self.assertIn("[[分类:暂用英文名的页面]]", reader.template("未汉化", {}))
+        for tracking in ("暂用英文名的页面", "使用了计算器的页面"):
+            page = (ROOT / "wiki/categories" / (tracking + ".wiki")).read_text(encoding="utf-8")
+            self.assertTrue(page.startswith("__HIDDENCAT__\n"), tracking)
+        docs = WikiSubset(ROOT, page_title="说明", namespace=10)
+        self.assertNotIn("[[分类:", docs.template("未汉化", {}))
+        self.assertNotIn("[[分类:", docs.template("机制导航", {}))
+        nav = reader.template("机制导航", {})
+        # Readers move between topics through the homepage and navboxes, not native categories.
+        self.assertNotIn("[[分类:", nav)
+        self.assertIn('<div class="td2-navbox td2-mech-navbox"', nav)
+        self.assertIn('<h2 class="td2-navbox-heading">[[首页#游戏机制|机制导航]]</h2>', nav)
+        for topic in ("威胁度与索敌机制", "悖论机制与特例"):
+            self.assertIn("[[游戏机制/" + topic + "|" + topic + "]]", nav)
+            self.assertIn('data-target="游戏机制/' + topic + '"', nav)
+        for retired in ("制作", "战利品"):
+            self.assertNotIn("[[游戏机制/" + retired, nav)
+        for article in ("威胁度与索敌机制", "悖论机制与特例"):
+            source = (ROOT / "wiki/pages/mechanics" / (article + ".wiki")).read_text(encoding="utf-8")
+            self.assertNotIn("[[分类:", source)
+        self.assertFalse((ROOT / "wiki/categories/游戏机制.wiki").exists())
+        # Every row begins with a block tag, so MediaWiki adds no paragraphs inside the navbox.
+        self.assertTrue(all(line.startswith("<") for line in nav.strip().splitlines()))
+
+    def test_callout_types_use_their_colour_and_registered_native_icon(self):
+        reader = WikiSubset(ROOT, page_title="游戏机制/悖论机制与特例")
+        expected = {"校对": ("info", "Check"), "信息": ("info", "Information"), "指南": ("info", "Tutorial"),
+                    "变动": ("warn", "AlertLevel"), "待补充": ("warn", "ExclamationMark"), "失效": ("invalid", "InboxDeclined")}
+        for kind, (colour, icon) in expected.items():
+            callout = reader.template("TD2提示框", {"类型": kind, "标题": "标题", "说明": "说明"})
+            self.assertIn(f'class="td2-callout td2-callout-{colour}"', callout)
+            self.assertIn(f"[[File:TD2-UI-{icon}-Icon.png|30px|link=|alt=]]", callout)
+            self.assertIn('<div class="td2-callout-title">标题</div><div class="td2-callout-text">说明</div>', callout)
+            self.assertNotIn("\n", callout.strip())
+        bare = reader.template("TD2提示框", {"类型": "信息", "标题": "只有标题"})
+        self.assertNotIn("td2-callout-text", bare)
+        both = reader.template("TD2提示框", {"赛季": "Y8S4 锋矛覆灭", "范围": "PvE", "说明": "补充"})
+        self.assertIn("适用范围：PvE · 补充", both)
+
     def test_source_preview_renders_without_local_images_or_activity_snapshot(self):
         with TemporaryDirectory() as tmp:
             site = Path(tmp) / "site"
@@ -21,13 +68,13 @@ class HomepageIndexTests(unittest.TestCase):
             self.assertIn('href="weapons.html"', page)
             self.assertIn("—", nodes(page, "td2-home-reading")[0].text)
             self.assertNotIn("homepage-preview-avatar", page)
-            self.assertNotRegex(page, r"<h2\b[^>]*>游戏资料</h2>")
+            self.assertIn('<h2 id="游戏资料">游戏资料</h2>', page)
             guides, = nodes(page, "td2-home-dual-grid")
             columns = [child for child in guides.children if not isinstance(child, str)]
             self.assertEqual([column.tag for column in columns], ["div", "div"])
-            for column, title in zip(columns, ("游戏机制", "实用工具")):
+            for column, title in zip(columns, ("游戏机制", "计算器")):
                 divider, heading, cards = [child for child in column.children if not isinstance(child, str)]
-                self.assertIn("td2-hud-divider", divider.attrs["class"].split())
+                self.assertIn("a-hr", divider.attrs["class"].split())
                 self.assertEqual((heading.tag, heading.text), ("h2", title))
                 self.assertIn("td2-home-guide-list", cards.attrs["class"].split())
 
@@ -40,10 +87,10 @@ class HomepageIndexTests(unittest.TestCase):
             empty = (site / "empty.html").read_text("utf8")
             season_art = "TD2-UI-RedHorizon-Background.jpg"
             self.assertTrue((site / "images" / season_art).is_file())
-            picture = re.search(r'class="td2-home-season-art"><img[^>]+src="([^"]+)"', release)
+            picture = re.search(r'class="td2-home-season-art">(?:<span[^>]*>)*<img[^>]+src="([^"]+)"', release)
             self.assertIn(season_art, picture[1])
             self.assertTrue((site / picture[1]).is_file())
-            badge = re.search(r'class="td2-home-season-badge"><img[^>]+src="([^"]+)"', release)
+            badge = re.search(r'class="td2-home-season-badge">(?:<span[^>]*>)*<img[^>]+src="([^"]+)"', release)
             self.assertIn("TD2-UI-RedHorizon-Icon.png", badge[1])
             self.assertTrue((site / badge[1]).is_file())
             for url in re.findall(r'<img[^>]+src="([^"]+)"', example):
@@ -159,40 +206,49 @@ class HomepageIndexTests(unittest.TestCase):
     def test_masthead_uses_the_english_logo_with_a_chinese_accessible_name(self):
         rows = {row["id"]: row for row in registry(ROOT)}
         source = (ROOT / rows["td2-home"]["source"]).read_text(encoding="utf-8")
-        title, = re.findall(r"<h1>(.*?)</h1>", source, re.S)
+        title, = re.findall(r'<h1 aria-label="全境封锁2">(.*?)</h1>', source, re.S)
         file_title = rows["site-logo-division2-en"]["title"]
         options = re.fullmatch(r"\[\[" + re.escape(file_title) + r"\|([^\[\]]+)\]\]", title)
         self.assertIsNotNone(options)
         self.assertIn("link=", options[1].split("|"))
-        self.assertIn("alt=全境封锁2", options[1].split("|"))
+        self.assertIn("alt=", options[1].split("|"))
         self.assertNotRegex(source, r"(?i)\[\[(?:特殊:搜索|special:search)\b|<inputbox\b")
 
     def test_home_tiles_point_to_whole_indexes_and_preserve_navbox_groups(self):
         wiki = WikiSubset(ROOT)
         rows = {row["id"]: row for row in registry(ROOT)}
         navigation = wiki.template("TD2首页导航", {})
-        labels = [n.text for n in nodes(navigation, "td2-navbox-name")]
-        self.assertEqual(labels, ["[[装备索引|装备]]", "[[武器索引|武器]]", "天赋", "[[技能索引|技能]]", "获取与制作",
-                                  "专精", "活动", "地图", "敌人图鉴",
-                                  "[https://www.ubisoft.com/zh-cn/game/the-division/the-division-2/status 服务器状态]"])
-        self.assertEqual(len(nodes(navigation, "td2-navbox-card")), 4)
+        labels = [n.text for n in nodes(navigation, "td2-home-label")]
+        self.assertEqual(labels, ["[[游戏资料/装备|装备]]", "[[游戏资料/武器|武器]]", "天赋", "[[游戏资料/技能|技能]]", "[[游戏资料/制作与获取|制作与获取]]",
+                                  "专精", "[[游戏资料/原型|原型]]", "活动", "地图", "敌人图鉴",
+                                  "[https://www.ubisoft.com/zh-cn/game/the-division/the-division-2/status 服务器状态]",
+                                  "[[游戏资料/资源|资源]]"])
+        self.assertEqual(len(nodes(navigation, "td2-home-link")), 7)
         server, = nodes(navigation, "plainlinks")
-        self.assertEqual(server.text, labels[-1])
+        self.assertEqual(server.text, labels[-2])
         potato, = nodes(navigation, "td2-home-potato")
         self.assertEqual(potato.children, ["🥔"])
         self.assertEqual(potato.attrs["aria-hidden"], "true")
         home_source = (ROOT / rows["td2-home"]["source"]).read_text("utf8")
-        self.assertEqual([n.text for n in nodes(home_source, "td2-home-guide-title")], ["[[威胁度]]", "[[配装伤害模拟器]]"])
-        _, tool = nodes(home_source, "td2-home-guide-item")
+        self.assertEqual([wiki.expand(n.text, {}) for n in nodes(home_source, "td2-home-guide-title")],
+                         ["[[游戏机制/威胁度与索敌机制|威胁度与索敌机制]]",
+                          "[[游戏机制/悖论机制与特例|悖论机制与特例]]",
+                          "[[配装伤害模拟器]]"])
+        *_, tool = nodes(home_source, "td2-home-guide-item")
         self.assertNotIn("td2-home-guide-muted", tool.attrs["class"].split())
         icon, = tool.find_all("td2-home-guide-icon")
         self.assertEqual(icon.children, ["[[File:TD2-UI-CoreAttributeWeapon-Icon.png|22px|link=|alt=]]"])
         self.assertNotIn("分类:游戏机制", home_source)
+        for heading in ("游戏资料", "游戏机制", "计算器"):
+            self.assertIn(f'id="{heading}"', home_source)
+        self.assertNotIn("版本资料", home_source)
+        self.assertNotRegex(home_source, r"\{\{TD2页面地址\|hub-")
         self.assertEqual(len(nodes(navigation, "td2-home-spare")), 3)
         self.assertFalse(nodes(navigation, "td2-navbox"))
         for tile in nodes(navigation, "td2-home-tile"):
             self.assertEqual(len(tile.find_all("td2-corner-node")), 4)
-        self.assertEqual(nodes(navigation, "td2-home-tile")[9].attrs["data-potato-label"], "土豆熟度")
+        status_tile, = [tile for tile in nodes(navigation,"td2-home-tile") if tile.attrs.get("data-td2-server-status") == "1"]
+        self.assertEqual(status_tile.attrs["data-potato-label"], "土豆熟度")
 
         external_only = wiki.template("TD2首页入口", {"名称": "外部", "图标": "test.png", "外链": "https://example.com"})
         self.assertEqual(nodes(external_only, "plainlinks")[0].text, "[https://example.com 外部]")

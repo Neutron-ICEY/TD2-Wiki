@@ -1,0 +1,104 @@
+{{#html:TD2原型样式|{} }}{{机制页头|赛季=Y8S4 锋矛覆灭|范围=PvE}}
+<div class="td2-article">
+
+[[File:TD2-Talent-Prototype-Paradox-Icon.png|40px|link=|alt=]] '''悖论'''是一项[[{{TD2页面地址|prototype-index}}#augment-Paradox|原型强化]]，开火时有几率向弹匣补入 2 发子弹。本文说明它的判定方式，以及在霰弹枪等多弹丸武器上的表现。
+
+<span id="paradox-basics"></span>
+== 基本规则 ==
+
+<div class="td2-article-formula" role="math" aria-label="p = (1 + 强化效率) × 各件悖论几率之和"><var>p</var> = (1 + 强化效率) × 各件悖论几率之和</div>
+
+* 每次开火判定一次，成功补入 2 发。不要求命中，没有冷却。
+* 多件悖论的几率相加，按一个总几率判定。
+* 补入当前弹匣，超出容量的部分作废；不进入备弹。
+* 最后一发同样判定：打空时若成功，弹匣补回 2 发。
+* 技能武器和固定机枪不会触发。
+
+<span id="paradox-pellets"></span>
+== 多弹丸武器：奇偶合并 ==
+
+一枪发射多颗弹丸时，每颗弹丸各判定一次，但补弹次数不随成功次数累加。悖论的技能脚本用一个联网同步的布尔变量 <code>Trigger</code> 记录补弹：每颗弹丸判定成功，<code>Trigger</code> 就取反一次（<code>true</code> ↔ <code>false</code>）；一枪打完后，<code>Trigger</code> 的值与开枪前不同才补弹。
+
+* 成功奇数次（1、3、5……次）：<code>Trigger</code> 与开枪前相反，补 2 发。
+* 成功偶数次（2、4、6……次）：取反两两抵消，<code>Trigger</code> 回到开枪前的值，不补弹。
+* 一颗都没成功：不补弹。
+
+因此一枪最多补 2 发。几率越高、弹丸越多，成功次数为奇数和偶数的可能越接近各占 50%：6 件 10 级悖论配霰弹枪，每枪补弹几率约为 50%，再增加几率也不会更高。
+
+<div class="td2-paradox-parity" role="img" aria-label="一枪 8 颗弹丸的四个例子：成功 1 次为奇数，触发补弹；成功 2 次为偶数，不触发；成功 3 次为奇数，触发补弹；成功 4 次为偶数，不触发">
+<div class="td2-paradox-parity-row"><span class="td2-paradox-parity-head">一枪 8 颗弹丸</span><span class="td2-paradox-parity-head">成功</span><span class="td2-paradox-parity-head">奇偶</span><span class="td2-paradox-parity-head">补弹</span></div>
+<div class="td2-paradox-parity-row"><span class="td2-paradox-pellets"><span class="td2-paradox-pellet"></span><span class="td2-paradox-pellet"></span><span class="td2-paradox-pellet td2-paradox-pellet-hit"></span><span class="td2-paradox-pellet"></span><span class="td2-paradox-pellet"></span><span class="td2-paradox-pellet"></span><span class="td2-paradox-pellet"></span><span class="td2-paradox-pellet"></span></span><span class="td2-paradox-count">1 次</span><span class="td2-paradox-odd">奇数</span><span class="td2-paradox-result">触发</span></div>
+<div class="td2-paradox-parity-row"><span class="td2-paradox-pellets"><span class="td2-paradox-pellet"></span><span class="td2-paradox-pellet td2-paradox-pellet-hit"></span><span class="td2-paradox-pellet"></span><span class="td2-paradox-pellet"></span><span class="td2-paradox-pellet"></span><span class="td2-paradox-pellet td2-paradox-pellet-hit"></span><span class="td2-paradox-pellet"></span><span class="td2-paradox-pellet"></span></span><span class="td2-paradox-count">2 次</span><span class="td2-paradox-even">偶数</span><span class="td2-paradox-result td2-paradox-result-none">不触发</span></div>
+<div class="td2-paradox-parity-row"><span class="td2-paradox-pellets"><span class="td2-paradox-pellet td2-paradox-pellet-hit"></span><span class="td2-paradox-pellet"></span><span class="td2-paradox-pellet"></span><span class="td2-paradox-pellet td2-paradox-pellet-hit"></span><span class="td2-paradox-pellet"></span><span class="td2-paradox-pellet"></span><span class="td2-paradox-pellet td2-paradox-pellet-hit"></span><span class="td2-paradox-pellet"></span></span><span class="td2-paradox-count">3 次</span><span class="td2-paradox-odd">奇数</span><span class="td2-paradox-result">触发</span></div>
+<div class="td2-paradox-parity-row"><span class="td2-paradox-pellets"><span class="td2-paradox-pellet td2-paradox-pellet-hit"></span><span class="td2-paradox-pellet td2-paradox-pellet-hit"></span><span class="td2-paradox-pellet"></span><span class="td2-paradox-pellet"></span><span class="td2-paradox-pellet td2-paradox-pellet-hit"></span><span class="td2-paradox-pellet"></span><span class="td2-paradox-pellet"></span><span class="td2-paradox-pellet td2-paradox-pellet-hit"></span></span><span class="td2-paradox-count">4 次</span><span class="td2-paradox-even">偶数</span><span class="td2-paradox-result td2-paradox-result-none">不触发</span></div>
+</div>
+<div class="td2-paradox-parity-key"><span class="td2-paradox-pellet td2-paradox-pellet-hit"></span>判定成功<span class="td2-paradox-pellet"></span>判定失败</div>
+
+一枪 <var>N</var> 颗弹丸时，每枪补弹几率为：
+
+<div class="td2-article-formula" role="math" aria-label="q = [1 − (1 − 2p)^N] / 2"><var>q</var> = [1 − (1 − 2<var>p</var>)<sup><var>N</var></sup>] / 2</div>
+
+弹丸越多，几率越快接近 50% 并停在那里：
+
+<div class="td2-chart" data-chart="line" data-orient="rows" data-y-unit="%" data-y-max="60" data-guides="50" data-guide-label="上限" aria-label="悖论几率 6%–36% 下常规武器与霰弹枪的每枪补弹几率">
+<div class="td2-article-table-wrap" role="region" aria-label="悖论几率与每枪补弹几率" tabindex="0">
+{| class="td2-article-data"
+|-
+! scope="col" | 悖论几率 <var>p</var>
+! scope="col" | 6%
+! scope="col" | 12%
+! scope="col" | 18%
+! scope="col" | 24%
+! scope="col" | 30%
+! scope="col" | 36%
+|-
+! scope="row" data-series="" | 常规武器
+| 6% || 12% || 18% || 24% || 30% || 36%
+|-
+! scope="row" data-series="" | 霰弹枪
+| 32.02% || 44.43% || 48.59% || 49.73% || 49.97% || 50.00%
+|}
+</div>
+</div>
+
+<span id="paradox-sustain"></span>
+== 连续射击次数 ==
+
+补弹几率低于 50% 时弹匣终会打空；达到 50% 也会打空，只是平均更久。从满弹匣开始、到第一次打空为止的平均开火次数 <var>E</var> 为：
+
+<div class="td2-article-formula" role="math" aria-label="E = [C − s(1 − s^C) / (1 − s)] / (1 − 2q)，其中 s = q / (1 − q)"><var>E</var> = [<var>C</var> − <var>s</var>(1 − <var>s</var><sup><var>C</var></sup>) / (1 − <var>s</var>)] / (1 − 2<var>q</var>)，　<var>s</var> = <var>q</var> / (1 − <var>q</var>)</div>
+<div class="td2-article-formula" role="math" aria-label="q = 50% 时，E = C(C + 1)"><var>q</var> = 50% 时：<var>E</var> = <var>C</var>(<var>C</var> + 1)</div>
+
+<dl class="td2-article-params">
+<dt>C</dt><dd>弹匣容量</dd>
+<dt>q</dt><dd>每枪补弹几率：常规武器 <var>q</var> = <var>p</var>，霰弹枪按上一节的奇偶公式</dd>
+</dl>
+
+<var>E</var> 即悖论带来的期望弹匣容量，与[[{{TD2页面地址|site-damage-simulator}}|配装伤害模拟器]]的「期望容量」相同，舍去小数显示。以两把弹匣容量不同的武器为例：
+
+<div class="td2-chart" data-chart="line" data-orient="rows" aria-label="悖论几率 0%–36% 下警长与圣艾尔莫引擎的期望弹匣容量">
+<div class="td2-article-table-wrap" role="region" aria-label="悖论几率与期望弹匣容量" tabindex="0">
+{| class="td2-article-data"
+|-
+! scope="col" | 悖论几率 <var>p</var>
+! scope="col" | 0%
+! scope="col" | 6%
+! scope="col" | 12%
+! scope="col" | 18%
+! scope="col" | 24%
+! scope="col" | 30%
+! scope="col" | 36%
+|-
+! scope="row" data-series="" | [[{{TD2页面地址|weapon-page-b005013568ff5a9000038847c1515e5e}}|警长]][弹匣容量 8]
+| 8 || 19 || 42 || 61 || 69 || 71 || 71
+|-
+! scope="row" data-series="" | [[{{TD2页面地址|weapon-page-f58bdd56642a763000036f1b3f08c4ae}}|圣艾尔莫引擎]][弹匣容量 70]
+| 70 || 79 || 91 || 108 || 133 || 173 || 245
+|}
+</div>
+</div>
+
+配装的实际弹匣容量和几率可在[[{{TD2页面地址|site-damage-simulator}}|配装伤害模拟器]]中计算。
+
+</div>
+{{机制导航}}

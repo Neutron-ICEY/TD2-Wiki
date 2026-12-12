@@ -12,7 +12,8 @@ READINGS = {'重整': 'chong zheng', '重型': 'zhong xing', '负重': 'fu zhong
             '警长': 'jing zhang', '队长': 'dui zhang', '百夫长': 'bai fu zhang',
             '长程': 'chang cheng', '长途': 'chang tu', '长耳': 'chang er', '长棍': 'chang gun',
             '邮差': 'you chai', '信差': 'xin chai', '弹弓': 'dan gong', '薄暮': 'bo mu',
-            '皇朝': 'huang chao', '霰弹': 'xian dan'}
+            '皇朝': 'huang chao', '霰弹': 'xian dan', '调校': 'tiao jiao', '软肋': 'ruan lei',
+            '远地点': 'yuan di dian', '重新': 'chong xin', '长存': 'chang cun'}
 
 def han_latin(text):
     if exe := shutil.which('uconv'):

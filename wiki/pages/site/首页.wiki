@@ -2,7 +2,7 @@ __NOTITLE____NOTOC____NOEDITSECTION____NOCOMMENT____NOREC__
 <div class="td2-home">{{#html:TD2首页样式|{} }}
 <div class="td2-home-mast">
 <div class="td2-home-identity">
-<h1>[[File:TD2-UI-TheDivision2-Logo.png|640px|link=|alt=全境封锁2]]</h1>
+<h1 aria-label="全境封锁2">[[File:TD2-UI-TheDivision2-Logo.png|640px|link=|alt=]]</h1>
 </div>
 <div class="td2-home-scene" aria-hidden="true">[[File:TD2-UI-TheDivision2LibraryHero-Background.jpg|1920px|link=|alt=]]</div>
 </div>
@@ -17,17 +17,19 @@ __NOTITLE____NOTOC____NOEDITSECTION____NOCOMMENT____NOREC__
 </div>
 <div class="td2-home-main">
 {{TD2分割线}}
+<h2 id="游戏资料">游戏资料</h2>
 {{TD2首页导航}}
 <div class="td2-home-dual td2-control-palette">
 <div class="td2-home-dual-grid">
 <div class="td2-home-col-section">{{TD2分割线}}
-<h2 class="td2-home-guides-head">游戏机制</h2>
+<h2 class="td2-home-guides-head" id="游戏机制">游戏机制</h2>
 <ul class="td2-home-guide-list">
-<li class="td2-home-guide-item td2-frame">{{TD2边框角节点}}<span class="td2-home-guide-icon" aria-hidden="true">[[File:TD2-UI-EnemySniper-Icon.png|22px|link=|alt=]]</span><span class="td2-home-guide-title">[[威胁度]]</span></li>
+<li class="td2-home-guide-item td2-frame">{{TD2边框角节点}}<span class="td2-home-guide-icon" aria-hidden="true">[[File:TD2-UI-EnemySniper-Icon.png|22px|link=|alt=]]</span><span class="td2-home-guide-title">[[{{TD2页面地址|mechanic-threat}}|威胁度与索敌机制]]</span></li>
+<li class="td2-home-guide-item td2-frame">{{TD2边框角节点}}<span class="td2-home-guide-icon" aria-hidden="true">[[File:TD2-Talent-Prototype-Paradox-Icon.png|22px|link=|alt=]]</span><span class="td2-home-guide-title">[[{{TD2页面地址|mechanic-paradox-detail}}|悖论机制与特例]]</span></li>
 </ul>
 </div>
 <div class="td2-home-col-section">{{TD2分割线}}
-<h2 class="td2-home-guides-head">实用工具</h2>
+<h2 class="td2-home-guides-head" id="计算器">[[{{TD2页面地址|site-damage-simulator}}|计算器]]</h2>
 <ul class="td2-home-guide-list">
 <li class="td2-home-guide-item td2-frame">{{TD2边框角节点}}<span class="td2-home-guide-icon" aria-hidden="true">[[File:TD2-UI-CoreAttributeWeapon-Icon.png|22px|link=|alt=]]</span><span class="td2-home-guide-title">[[配装伤害模拟器]]</span></li>
 </ul>

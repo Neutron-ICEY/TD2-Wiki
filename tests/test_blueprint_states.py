@@ -33,7 +33,7 @@ class BlueprintStatesTests(unittest.TestCase):
         records=identity_catalog.read_json(ROOT/'data/equipment/records.json')['entities']
         for title,name in [('影子军团股份有限公司','节日快递'),('毒蜥守卫队','放轻松'),('电力','雪花机'),('捷克出产自律组织','动荡')]:
             source=source_for(title).read_text('utf8')
-            entity=next(e for e in records.values() if e['page_title']=='品牌套装-'+title)
+            entity=next(e for e in records.values() if e['page_title']=='常规装备/'+title)
             record=next(r for r in entity['collections']['具名装备资料']['rows'] if r['装备名称']==name)
             rendered=self.wiki.expand(source,{})
             card=next(n for n in nodes(rendered,'td2-equipment') if n.attrs.get('id')=='named-'+record['stable_id'])

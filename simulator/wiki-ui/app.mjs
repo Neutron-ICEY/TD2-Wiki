@@ -1,6 +1,8 @@
 import {readCombatCatalog} from '../catalog.mjs';
+import {artworkReady} from '../../ui/calculators/artwork-ready.mjs';
 import {mountSimulator} from './shell.mjs';
-import {createSimulationWorker, fetchData} from './platform.mjs';
+import {assetUrl, createSimulationWorker, fetchData, pageUrl} from './platform.mjs';
+import {wikiTooltip} from '../../ui/calculators/header.js';
 import {resizeCharts, renderChartPair} from './charts.mjs';
 import {createSimulationJobs} from './simulation-jobs.mjs';
 import {slotWeaponModel} from './prototype-state.mjs';
@@ -19,7 +21,7 @@ import {
   el, ensureBuildColors, uiIconUrl,
 } from './ui-helpers.mjs';
 
-export async function start(simulator, signal) {
+export async function start(simulator, signal, runtimeTitle) {
   simulator.classList.add('td2-simulator');
   const $ = key => simulator.querySelector('[data-sim="' + key + '"]');
   const leaveGuard = createLeaveGuard(globalThis);
@@ -46,7 +48,9 @@ export async function start(simulator, signal) {
     liveJob: null,
     busy: false,
     dirty: true,
+    failed: false,
     runVersion: 0,
+    autoTimer: null,
   };
 
   function showAlert(message, level = 'info') {
@@ -96,6 +100,7 @@ export async function start(simulator, signal) {
   function onMutate(fullRedraw = true) {
     cancelPendingSimulation();
     state.dirty = true;
+    state.failed = false;
     showAlert(null);
     if (fullRedraw) renderAll();
     else {
@@ -103,6 +108,25 @@ export async function start(simulator, signal) {
       updateRunControls($('scenarioPanel'), state);
     }
     leaveGuard.observe(state);
+    scheduleSimulation();
+  }
+
+  // Every edit reruns the comparison. Sliders and typing settle for AUTO_RUN_DELAY_MS first;
+  // discrete actions (talent modes, presets, imports, roster changes) call runNow and start at once.
+  const AUTO_RUN_DELAY_MS = 250;
+  function clearScheduledSimulation() {
+    clearTimeout(state.autoTimer);
+    state.autoTimer = null;
+  }
+
+  function scheduleSimulation() {
+    clearScheduledSimulation();
+    state.autoTimer = setTimeout(() => { state.autoTimer = null; void runSimulation(); }, AUTO_RUN_DELAY_MS);
+  }
+
+  function runNow() {
+    clearScheduledSimulation();
+    return runSimulation();
   }
 
   function cancelPendingSimulation() {
@@ -113,6 +137,7 @@ export async function start(simulator, signal) {
   }
 
   async function runSimulation() {
+    clearScheduledSimulation();
     if (state.busy) return;
     const version = ++state.runVersion;
     let jobs;
@@ -120,6 +145,7 @@ export async function start(simulator, signal) {
       jobs = state.config.builds.map(b => simulation.simulationJob(b, state.config.scenario));
     } catch (error) {
       state.dirty = true;
+      state.failed = true;
       updateRunControls($('scenarioPanel'), state);
       showAlert('配置校验失败：' + error.message, 'error');
       return;
@@ -147,9 +173,11 @@ export async function start(simulator, signal) {
       if (version !== state.runVersion) return;
       state.result = {runs, metric: 'effective'};
       state.dirty = false;
+      state.failed = false;
     } catch (error) {
       if (version !== state.runVersion) return;
       state.dirty = true;
+      state.failed = true;
       showAlert(error.message, 'error');
     } finally {
       if (version === state.runVersion) {
@@ -359,7 +387,7 @@ export async function start(simulator, signal) {
           const group = [...$('loadoutPanel').querySelectorAll('.talent-mode-seg')].find(g => g.getAttribute('aria-label') === label);
           group?.querySelector('[aria-pressed="true"]')?.focus({preventScroll: true});
         }
-        void runSimulation();
+        void runNow();
       },
       onMutate,
       openDrawer,
@@ -377,10 +405,11 @@ export async function start(simulator, signal) {
       scenarioPresets,
       busy: state.busy,
       dirty: state.dirty,
+      failed: state.failed,
       onMutate,
-      onRun: () => runSimulation(),
+      onRun: () => runNow(),
       onResetTarget: () => { state.config.scenario.target = makeDefaultScene().target; onMutate(); },
-      onApplyPreset: preset => { state.config.scenario = preset.create(); onMutate(); runSimulation(); },
+      onApplyPreset: preset => { state.config.scenario = preset.create(); onMutate(); runNow(); },
     });
   }
 
@@ -480,17 +509,19 @@ export async function start(simulator, signal) {
   }
   function closeModal() { hideLayer($('modalBackdrop')); }
 
-  function renderVersionInfo(update) {
-    const icon = simulator.querySelector('.hud-info');
-    const version = update ? update.version + ' · ' + update.season : '官方更新编号待核实';
-    icon.dataset.tooltip = '适用游戏版本 · ' + version + ' · 使用指南';
-    icon.setAttribute('aria-label', icon.dataset.tooltip);
-    icon.style.setProperty('--info-icon', `url("${uiIconUrl(state.manifest, 'information')}")`);
+  function renderVersionInfo() {
+    const version = simulator.querySelector('.hud-version');
+    version.style.setProperty('--info-icon', `url("${assetUrl('assets/ui/information.png')}")`);
+    // The shell knows the Runtime's content address only after the bundle has been hashed.
+    const build = runtimeTitle ? runtimeTitle.match(/-([0-9a-f]{20})\.js$/)?.[1] || '未知' : '本地开发版';
+    wikiTooltip(version, '模拟器版本 ' + build, signal);
+    version.hidden = false;
   }
 
   function rosterChanged() {
     state.result = null;
     onMutate();
+    void runNow();
   }
 
   function restoreDefaultComparison() {
@@ -501,9 +532,10 @@ export async function start(simulator, signal) {
     });
     state.config = {schema: 2, build: state.catalog.build, builds, scenario: makeDefaultScene()};
     state.activeBuildIndex = state.baselineIndex = 0;
-    rosterChanged();
+    state.result = null;
+    onMutate();
     leaveGuard.reset(state);
-    return runSimulation();
+    return runNow();
   }
 
   function acceptBuild(build, action) {
@@ -526,7 +558,7 @@ export async function start(simulator, signal) {
             try {
               const loaded = readNativeLoadout(doc, simulation.validateImported);
               if (!loaded.build) throw new Error(loaded.reason);
-              acceptBuild(loaded.build, action); runSimulation();
+              acceptBuild(loaded.build, action);
             } catch (error) { hint.hidden = false; hint.textContent = error.message; }
           })));
       }
@@ -563,6 +595,7 @@ export async function start(simulator, signal) {
     };
     const chartObserver = new ResizeObserver(redrawCharts);
     signal.addEventListener('abort', () => {
+      clearScheduledSimulation();
       ++state.runVersion;
       disposeWorker();
       chartObserver.disconnect();
@@ -587,12 +620,13 @@ export async function start(simulator, signal) {
       return res;
     }
 
-    const [baseBytes, combatBytes, protoBytes, talentDisplay, manifest, updates] = await Promise.all([
+    const [baseBytes, combatBytes, protoBytes, talentDisplay, manifest] = await Promise.all([
       fetchFile('projection.json').then(r => r.arrayBuffer()),
       fetchFile('combat.json').then(r => r.arrayBuffer()),
       fetchFile('prototypes.json').then(r => r.arrayBuffer()),
       fetchFile('talent-display.json').then(r => r.json()),
       fetchFile('assets-manifest.json').then(r => r.json()),
+      // Keep verifying the release's game update map independently of the Runtime version.
       fetchFile('game-updates.json').then(r => r.json()),
     ]);
 
@@ -601,6 +635,10 @@ export async function start(simulator, signal) {
     state.combatBytes = combatBytes;
     state.protoBytes = protoBytes;
     state.manifest = manifest;
+    // Native prototype tile textures come from registered Files; sim.css only reads these variables.
+    for (const [name, key] of [['--td2-proto-tile-bg', 'proto:bg'], ['--td2-proto-tile-bg2', 'proto:bg2'], ['--td2-proto-tile-quality', 'proto:quality']]) {
+      simulator.style.setProperty(name, `url("${uiIconUrl(manifest, key)}")`);
+    }
     state.armorByUid = new Map(manifest.armorPicker.flatMap(group =>
       group.rows.flatMap(row => row.members.map(uid => [uid, row]))));
     const baseCatalog = await readCombatCatalog(baseBytes, combatBytes);
@@ -613,7 +651,8 @@ export async function start(simulator, signal) {
     state.talentStatus = new Map(Object.keys(state.catalog.combat.talents).map(u => [u, describeTalent(state.catalog, u)]));
 
     simulation = createSimulationJobs(state.catalog, state.talentStatus);
-    renderVersionInfo(updates[state.catalog.build]);
+    renderVersionInfo();
+    $('lnkGuide').href = pageUrl(manifest.pages.guide);
 
     $('btnPresets').onclick = openPresetsModal;
     $('btnImportBuild').onclick = () => openModal('导入配装', body => renderImport(body, {
@@ -670,6 +709,8 @@ export async function start(simulator, signal) {
     await restoreDefaultComparison();
     signal.throwIfAborted();
     if (!state.result) throw new Error($('globalAlert').textContent || '首次计算失败');
+    await artworkReady(simulator, signal);
+    signal.throwIfAborted();
   }
 
   await init();

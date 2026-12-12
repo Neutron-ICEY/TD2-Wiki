@@ -8,6 +8,8 @@ from tools.identity import read_json, asset
 from tools import identity
 from tools.brand_sets.icons import weapon_talent_icons
 from reader_test_html import weapon_unit
+from tools.equipment.preview import weapon_headlines
+from reader_test_html import ProjectedHTML
 
 
 class WeaponsTests(unittest.TestCase):
@@ -54,7 +56,7 @@ class WeaponsTests(unittest.TestCase):
 
     def test_all_navigation_targets_and_registered_images(self):
         text=navigation();targets=re.findall(r'data-target="([^"]+)"',text)
-        self.assertEqual(re.findall(r'<h2[^>]*>(.*?)</h2>', text), ['武器导航'])
+        self.assertEqual(re.findall(r'<h2[^>]*>(.*?)</h2>', text), ['[[游戏资料/武器|武器导航]]'])
         self.assertIn('class="td2-navbox-heading">特有武器</div>', text)
         self.assertEqual(len(targets),len(set(targets)))
         entities={e['page_title']:e for e in self.database.values() if e['template']=='武器信息'}
@@ -71,18 +73,14 @@ class WeaponsTests(unittest.TestCase):
         self.assertNotIn('#ifexist',text)
 
     def test_canonical_weapon_titles_and_named_entrances(self):
-        prefixes={'normal':'顶级武器','exotic':'奇特武器','signature':'特有武器','named':'具名武器'}
-        def expected_title(model, title):
-            prefix = prefixes[model['kind']] + '-' + model['装备名称']
-            self.assertRegex(title, '^' + re.escape(prefix) + r'(?:（[^（）]+）)?$')
-
-        entrances={r['id']:r for r in identity.registry(ROOT) if r['kind']=='redirects' and r['source'].startswith('wiki/redirects/weapons/')}
+        prefixes={'normal':'常规武器/','exotic':'奇特武器/','signature':'特有武器/'}
+        entrances={r['id']:r for r in identity.registry(ROOT) if r['kind']=='redirects' and r.get('generator')=='tools/equipment/weapons.py@v1'}
         expected=set()
         for entity_id, entity in self.database.items():
             if entity['template']!='武器信息':continue
             models=[record['data'] for record in entity['collections']['武器型号资料']['rows']]
             main,=(m for m in models if m['kind']!='named')
-            expected_title(main, entity['page_title'])
+            self.assertEqual(entity['page_title'],prefixes[main['kind']]+main['装备名称'])
             for m in models:
                 if m['kind']!='named':continue
                 key=named_entry_id(m)
@@ -90,22 +88,51 @@ class WeaponsTests(unittest.TestCase):
                 expected.add(key)
                 entry=entrances[key]
                 self.assertEqual(entry['related_entity'],entity_id)
-                expected_title(m,entry['title'])
+                name=m['装备名称']
+                self.assertEqual(entry['title'],('常规武器/' if name in ('煽动者','阿基里斯') else '')+name)
                 self.assertEqual((ROOT/entry['source']).read_text('utf8'),'#REDIRECT [['+entity['page_title']+'#'+m['装备名称']+']]\n')
         self.assertEqual(entrances.keys(),expected)
+        self.assertEqual(len(expected),113)
+
+    def test_named_weapon_sections_have_one_heading_fragment_on_each_registered_host(self):
+        from collections import Counter
+        from html.parser import HTMLParser
+        class Ids(HTMLParser):
+            def handle_starttag(self, tag, attrs):
+                value=dict(attrs).get('id')
+                if value: self.counts[value]+=1
+        wiki=WikiSubset(ROOT,sources={'wiki/templates/TD2武器导航.wiki':''})
+        count=hosts=0
+        for entity in self.database.values():
+            rows=entity.get('collections',{}).get('武器型号资料',{}).get('rows',[])
+            names=[r['data']['装备名称'] for r in rows if r['data']['kind']=='named']
+            if not names:continue
+            hosts+=1
+            rendered=weapon_headlines(wiki.expand((ROOT/entity['source']).read_text('utf8'),{}))
+            host=Ids();host.counts=Counter();host.feed(rendered)
+            dom=ProjectedHTML(rendered).root
+            by_name={node.text:node for node in dom.find_all('td2-brand-name-zh') if node.tag=='h3'}
+            self.assertEqual(set(names),set(by_name),entity['page_title'])
+            for name in names:
+                fragment='_'.join(name.split())
+                self.assertEqual(host.counts[fragment],1,(entity['page_title'],name))
+                self.assertEqual([n.attrs.get('id') for n in by_name[name].find_all('mw-headline')],[fragment])
+            count+=len(names)
+        self.assertEqual((hosts,count),(93,113))
 
     def test_title_qualifiers_do_not_hide_duplicate_named_sections(self):
         base = {'kind':'normal','装备名称':'基准','装备UID':'AA'}
-        named = {'kind':'named','装备名称':'同名','装备UID':'BB','base_uid':'AA'}
-        check_title('具名武器-同名（步枪）', named)
-        for title in ('同名','奇特武器-同名','具名武器-同名（）','具名武器-同名（ ）'):
+        named = {'kind':'named','装备名称':'同名','英文原名':'First','装备UID':'BB','base_uid':'AA'}
+        check_title('常规武器/同名（First）', named)
+        check_title('同名',named)
+        for title in ('具名武器-同名','奇特武器/同名','同名（）','同名（ ）','同名（步枪）'):
             with self.subTest(title=title), self.assertRaises(ValueError):
                 check_title(title,named)
-        models = [base,named,{**named,'装备UID':'CC'}]
-        entities = {'weapon:aa':{'template':'武器信息','page_title':'顶级武器-基准',
+        models = [base,named,{**named,'装备UID':'CC','英文原名':'Second'}]
+        entities = {'weapon:aa':{'template':'武器信息','page_title':'常规武器/基准',
                     'collections':{'武器型号资料':{'rows':[{'data':m} for m in models]}}}}
         registry = {'entries':[{'kind':'redirects','id':named_entry_id(m),'source':'wiki/redirects/weapons/'+m['装备UID']+'.wiki',
-                     'generator':'tools/equipment/weapons.py@v1','related_entity':'weapon:aa','title':'具名武器-同名（'+m['装备UID']+'）'}
+                     'generator':'tools/equipment/weapons.py@v1','related_entity':'weapon:aa','title':'同名（'+m['英文原名']+'）'}
                      for m in models[1:]]}
         with self.assertRaisesRegex(ValueError,'Duplicate named weapon anchor'):
             named_redirects(entities,registry)
@@ -119,23 +146,23 @@ class WeaponsTests(unittest.TestCase):
         def card(target):
             return text.split('data-target="'+target+'"',1)[1].split('</div>',1)[0]
         self.assertNotIn('td2-navbox-parent',text)
-        left=card('顶级武器-ACS-12#左边')
+        left=card('常规武器/ACS-12#左边')
         self.assertIn('PerfectSledgehammer-Icon',left)
         self.assertIn('td2-navbox-talent',left)
-        rock=card('顶级武器-ACS-12#摇滚')
+        rock=card('常规武器/ACS-12#摇滚')
         image=asset(self.bindings['ACS-12']['asset_ref'])['title']
         self.assertIn('td2-navbox-icon">[['+image+'|',rock)
         self.assertIn('PerfectlyExtra-Icon',rock)
-        for target,icon in [('顶级武器-经典 M44 卡宾枪#圣诞颂歌','TwinklingLights'),
-                            ('顶级武器-PDR#初次绽放','BlossomHarvest')]:
+        for target,icon in [('常规武器/经典 M44 卡宾枪#圣诞颂歌','TwinklingLights'),
+                            ('常规武器/PDR#初次绽放','BlossomHarvest')]:
             item=card(target)
             self.assertIn('td2-navbox-talent',item)
             self.assertIn('TD2-Talent-Weapon-'+icon+'-Icon.png',item)
-        item=card('顶级武器-ACS-12#印花代理人')
+        item=card('常规武器/ACS-12#印花代理人')
         self.assertNotIn('td2-navbox-talent',item)
         self.assertIn('td2-navbox-slot-watermark',item)
         for name,talent in [('圣艾尔莫引擎','ActumEst'),('天蝎座','SepticShock')]:
-            exotic=card('奇特武器-'+name)
+            exotic=card('奇特武器/'+name)
             image=asset(self.bindings[name]['asset_ref'])['title']
             self.assertIn('td2-navbox-icon">[['+image+'|',exotic)
             self.assertIn('td2-navbox-talent" aria-hidden="true">[[File:TD2-Talent-ExoticWeapon-'+talent+'-Icon.png|',exotic)
@@ -143,7 +170,8 @@ class WeaponsTests(unittest.TestCase):
     def test_shared_reader_named_anchors_dps_and_notes(self):
         e=next(e for e in self.database.values() if e['fields'].get('装备名称')=='ACS-12')
         raw=(ROOT/e['source']).read_text('utf8');text=self.wiki.expand(raw,{})
-        self.assertEqual(text.count('id="左边"'),1);self.assertEqual(text.count('id="印花代理人"'),1)
+        self.assertEqual(weapon_headlines(text).count('id="左边"'),1)
+        self.assertEqual(weapon_headlines(text).count('id="印花代理人"'),1)
         self.assertEqual(text.count('>武器属性<'),1)
         self.assertNotRegex(text, r'</?(?:article|section)\b')
         self.assertIn('aria-level="4">核心数值<',weapon_unit(text,'左边'))
@@ -180,7 +208,8 @@ class WeaponsTests(unittest.TestCase):
         last = weapon_unit(text, '印花代理人')
         self.assertGreater(text.index('td2-expertise-card'),text.index(last) + len(last))
         self.assertEqual(text.count('class="td2-weapon-named-divider"'),2)
-        self.assertEqual(re.findall(r'class="td2-weapon-named-divider"[^>]*></div><div [^>]*id="([^"]+)"',text),['摇滚','印花代理人'])
+        self.assertEqual([part.split('<h3 class="td2-brand-name-zh">',1)[1].split('</h3>',1)[0]
+                          for part in text.split('class="td2-weapon-named-divider"')[1:]],['摇滚','印花代理人'])
         left=weapon_unit(text,'左边')
         self.assertIn('data-angles="{',left)
         self.assertIn('data-recoil="{',left)

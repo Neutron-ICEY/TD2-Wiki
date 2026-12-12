@@ -114,6 +114,7 @@ def run(root, output, python, node, dependency_check, run_step):
         ('editor-data', [node, 'tools/equipment/catalog.cjs', 'check']),
         ('exotic-generation', [node, 'tools/exotic_gear/generate.cjs', 'check']),
         ('weapon-generation', python + ['-m', 'tools.equipment.weapons', 'check']),
+        ('search-generation', python + ['-m', 'tools.search_pages', 'check']),
         ('editor-build', [node, 'ui/editor/production/build.cjs', frontend]),
         ('reader-assembly', python + ['-m', 'tools.brand_sets.production', '--output', frontend]),
         ('node-tests', [node, '--test', '--test-reporter=tap', '--test-concurrency=1',

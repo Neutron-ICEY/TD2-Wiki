@@ -1,5 +1,6 @@
 import re
 import unittest
+from current_identity import source_for
 from pathlib import Path
 
 from wiki_subset import WikiSubset
@@ -59,7 +60,7 @@ class RandomCoreReaderTests(unittest.TestCase):
         entity=lua.eval("require('Module:TD2装备映射')")['entities']['set:4cdce5b25c405137000321f5482f6f7b']
         entity['rules']['named:gear_511_keeper']['core']=lua.table_from({'count':3,'selection':'fixed','types':['red','blue','yellow']},recursive=True)
         self.wiki.lua_boundary=boundary
-        raw=(ROOT/'wiki/pages/brands/品牌套装-5.11 Tactical.wiki').read_text('utf8')
+        raw=source_for('5.11 Tactical').read_text('utf8')
         output=self.wiki.expand(raw,{})
         from reader_test_html import nodes
         card=next(n for n in nodes(output,'td2-equipment') if n.attrs.get('id')=='named-gear_511_keeper')

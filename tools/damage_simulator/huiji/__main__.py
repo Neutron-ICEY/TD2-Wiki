@@ -10,13 +10,12 @@ from tempfile import TemporaryDirectory
 
 from tools.damage_simulator import wiki_ui
 from tools.publish import distribution
-from tools.publish.bundle import load_state, title_key
+from tools.publish.batch import namespace_aliases, target_key
+from tools.publish.bundle import load_state, title_key, wiki_text
 from .art import prepare
 
 ROOT = wiki_ui.ROOT
 HERE = Path(__file__).parent
-LIMIT = 2 * 1024 * 1024
-GUIDE = '指南-配装伤害模拟器'
 
 
 def digest(b):
@@ -25,6 +24,27 @@ def digest(b):
 
 def js(value):
     return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(',', ':')).encode()
+
+
+def page_payloads(pages, registrations, baseline):
+    """Validate all final page bodies before staging any output files."""
+    rows = []
+    payloads = {}
+    aliases = namespace_aliases(registrations)
+    targets = set()
+    for title,body in pages.items():
+        wiki_text(body, title)
+        ext = '.json' if title.startswith('Gadget definition:') else '' if title.startswith('Gadget:') else '.wiki'
+        path = 'pages/'+title.split(':')[-1]+ext
+        key = target_key(title, aliases)
+        if key in targets or path.casefold() in {p.casefold() for p in payloads}:
+            raise ValueError('Duplicate simulator target or payload: ' + title)
+        targets.add(key)
+        payloads[path] = body
+        old = baseline.get(key,{})
+        rows.append(dict(title=title,path=path,sha256=digest(body),bytes=len(body),
+                         baseline_revision=old.get('revision_id'),baseline_matches=old.get('content_hash') == digest(body)))
+    return rows, payloads
 
 
 def build(out, stage_art=False):
@@ -92,7 +112,12 @@ def build(out, stage_art=False):
             bundle_inputs[title] = json.loads((tmp / (name + '.js.inputs.json')).read_bytes())
             return title
         worker = bundle('simulator/worker.mjs','DamageSimulatorWorker')
-        runtime = bundle('simulator/wiki-ui/app.mjs','DamageSimulatorRuntime','TD2DamageSimulatorRuntime',dict(worker=worker, data=data))
+        # The version button belongs to the Runtime, independently of the loadout data.
+        info = wiki_ui.information_icon(entries)
+        icon_name = info['title'].removeprefix('File:')
+        files[icon_name] = info
+        runtime = bundle('simulator/wiki-ui/app.mjs','DamageSimulatorRuntime','TD2DamageSimulatorRuntime',
+                         dict(worker=worker, data=data, informationIcon=icon_name))
         calculators = {'damage':dict(runtime=runtime, style=style, module='TD2DamageSimulatorRuntime',
             dependencies=['ext.gadget.TD2P16SandboxStyle','ext.gadget.TD2P16SandboxScripts'])}
         shell = bundle('ui/calculators/huiji.js','CalculatorShell','TD2CalculatorShell',
@@ -107,24 +132,14 @@ def build(out, stage_art=False):
     definition['module'] = {**definition['module'],'scripts':['TD2DamageSimulator.js'],'dependencies':['mediawiki.util']}
     pages['Gadget definition:TD2DamageSimulator'] = js(definition)
     pages['MediaWiki:Gadget-TD2DamageSimulator'] = '配装伤害模拟器'.encode()
-    for title in ('模板:TD2计算器','配装伤害模拟器',GUIDE):
+    # The player guide is an ordinary Reader page and goes out with the general publishing batch.
+    for title in ('模板:TD2计算器','配装伤害模拟器'):
         pages[title] = (ROOT/registry[title]['source']).read_bytes()
     for row in entries:
-        if row['source'].startswith('assets/site/damage-simulator-guide/') or row['id'] == 'damage-simulator-background':
+        if row['source'].startswith('assets/site/calculators/') or row['id'] == 'damage-simulator-background':
             files[row['title'][5:]] = row
-    if any(len(body) >= LIMIT for body in pages.values()):
-        raise ValueError('Wiki page exceeds maxarticlesize')
     baseline = load_state(ROOT/'publishing/baseline.json', registrations['target'], root=ROOT)
-    rows = []
-    payloads = {}
-    for title,body in pages.items():
-        ext = '.json' if title.startswith('Gadget definition:') else '' if title.startswith('Gadget:') else '.wiki'
-        path = 'pages/'+title.split(':')[-1]+ext
-        payloads[path] = body
-        namespace = {'Gadget':2300, 'Gadget definition':2302, 'MediaWiki':8, '模板':10}.get(title.partition(':')[0],0)
-        old = baseline.get(title_key(title,namespace),{})
-        rows.append(dict(title=title,path=path,sha256=digest(body),bytes=len(body),
-                         baseline_revision=old.get('revision_id'),baseline_matches=old.get('content_hash') == digest(body)))
+    rows, payloads = page_payloads(pages, registrations, baseline)
     for name,row in sorted(files.items()):
         title = row['title']
         old = baseline.get(title_key(title,6),{})

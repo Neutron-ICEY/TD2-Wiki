@@ -1,13 +1,18 @@
 .td2-calculator { min-width: 0; container: td2-calculator / inline-size; }
 .td2-calculator > [hidden] { display: none !important; }
-.td2-calculator-status {
-  display: flex; align-items: center; justify-content: center; flex-wrap: wrap;
-  gap: 12px; min-height: 112px; padding: 12px; background: #191919; color: #eee;
+.td2-calculator-status .td2-loader { --td2-loader-size: clamp(56px, 10cqi, 76px); }
+/* 加载完成：加载区叠在首屏上淡出并轻微放大，主界面自下方 8 px 淡入，像同一块区域完成启动，而不是换一张卡片。 */
+.td2-calculator.is-revealing { position: relative; }
+.td2-calculator.is-revealing > .td2-calculator-status {
+  position: absolute; inset-inline: 0; top: 0; z-index: 1; pointer-events: none;
+  animation: td2-status-out .22s ease-in both;
 }
-.td2-calculator-status .td2-loader { --td2-loader-size: clamp(48px, 12cqi, 80px); }
+/* 位移用相对定位而非 translate：变换会成为内部 position: fixed 抽屉的包含块，揭示期间打开的抽屉会错位。 */
+.td2-calculator.is-revealing > .td2-calculator-status + * { position: relative; animation: td2-content-in .32s .06s cubic-bezier(.2, .7, .2, 1) both; }
+@keyframes td2-status-out { to { opacity: 0; scale: 1.04; } }
+@keyframes td2-content-in { from { opacity: 0; inset-block-start: 8px; } }
 .td2-calculator .td2-loader--compact { --td2-loader-size: 18px; }
 .td2-calculator .td2-loader--ring { --td2-loader-size: 48px; }
-.td2-calculator .td2-calculator-status button { font: inherit; cursor: pointer; }
 :is(#wiki-body, #content) .td2-calculator .hud-title-group h2 {
   display: block; margin: 0; padding: 0; border: 0; font-size: 18px; line-height: 28px;
 }
@@ -59,35 +64,46 @@
   letter-spacing: .02em;
   color: var(--td2-quality-heading-text);
 }
-.hud-info {
-  display: grid;
-  align-self: center;
-  box-sizing: border-box;
-  place-items: center;
+button.hud-version {
+  flex: none;
   width: 28px;
   height: 28px;
   padding: 0;
   border: 0;
   background: transparent;
   color: var(--td2-control-hover-ink, #fff);
+  cursor: pointer;
 }
-.hud-info::before {
+button.hud-version:not([hidden]) { display: grid; place-items: center; }
+button.hud-version::before {
   content: "";
   width: 25px;
   height: 25px;
   background: currentColor;
-  mask: var(--info-icon, none) center / contain no-repeat;
+  mask: var(--info-icon) center / contain no-repeat;
 }
-.hud-info:not([data-tooltip]) { visibility: hidden; }
-.hud-info:hover, .hud-info:focus-visible { color: var(--td2-navbox-selected, #ff6a13); }
-.hud-info.td2-status-icon:focus-visible { outline: none; }
+button.hud-version:is(:hover, :focus-visible) { color: var(--td2-navbox-selected, #ff6a13); }
 @media (forced-colors: active) {
-  .hud-info::before { forced-color-adjust: none; background: ButtonText; }
-  .hud-info:focus-visible::before { background: Highlight; }
+  button.hud-version::before { forced-color-adjust: none; background: ButtonText; }
+  button.hud-version:focus-visible::before { background: Highlight; }
 }
-.hud-info.td2-status-icon::after { top: calc(100% + .35rem); bottom: auto; }
+.hud-version:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.hud-version-hint {
+  position: absolute;
+  top: calc(100% + 4px);
+  inset-inline-start: 0;
+  width: max-content;
+  max-width: calc(100cqi - 40px);
+  padding: 6px 10px;
+  box-sizing: border-box;
+  border: 1px solid var(--a-l-med);
+  background: #111214;
+  color: #fff;
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
 @container (max-width: 560px) {
-  .hud-info.td2-status-icon { position: static; }
   .hud-header { padding: 8px 12px; flex-wrap: wrap; }
 }
 .hud-actions {
@@ -98,3 +114,32 @@
 }
 
 }
+
+/* 计算器外壳：方案 A。只改表现，不改结构与行为。
+ *   .td2-calculator-tag 保持胶囊样式；
+ *   .hud-header 改标准面板（黑 19.6%，上下 Heavy、左右 Light，四角 4×4 Heavy 方点 §1），去掉 Wiki 自有的橙色短条。 */
+.td2-calculator {
+  --a-l-light: rgb(255 255 255 / .149);
+  --a-l-med: rgb(255 255 255 / .298);
+  --a-l-heavy: rgb(255 255 255 / .451);
+  --a-panel: rgb(0 0 0 / .196);
+  /* 四角方点：一个伪元素画四个 4×4 方块，中心压在 1px 边框的中线上 */
+  --a-corners:
+    linear-gradient(rgb(255 255 255 / .451), rgb(255 255 255 / .451)) left top / 4px 4px no-repeat,
+    linear-gradient(rgb(255 255 255 / .451), rgb(255 255 255 / .451)) right top / 4px 4px no-repeat,
+    linear-gradient(rgb(255 255 255 / .451), rgb(255 255 255 / .451)) left bottom / 4px 4px no-repeat,
+    linear-gradient(rgb(255 255 255 / .451), rgb(255 255 255 / .451)) right bottom / 4px 4px no-repeat;
+}
+@scope (.td2-calculator) {
+.hud-header {
+  padding: 10px 14px 10px 16px;
+  background: var(--a-panel);
+  border: 0;
+  border-block: 1px solid var(--a-l-heavy);
+  border-inline: 1px solid var(--a-l-light);
+}
+.hud-header::after { content: ""; position: absolute; inset: -2.5px; pointer-events: none; background: var(--a-corners); }
+.hud-accent-bar { display: none; }
+.hud-title-group h2 { font-weight: 700; letter-spacing: .01em; }
+}
+:is(#wiki-body, #content) .td2-calculator .hud-title-group h2 { font-weight: 700; }

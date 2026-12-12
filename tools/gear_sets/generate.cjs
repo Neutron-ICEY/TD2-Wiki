@@ -14,7 +14,8 @@ function noLinks(target,workspace=root){
   }
 }
 function sourcePath(source,workspace=root){
-  assert(/^wiki\/pages\/gear-sets\/[^/\\]+\.wiki$/.test(source),'Invalid gear set source');
+  require('../naming.cjs').safeRelative(source);
+  assert(source.startsWith('wiki/pages/')&&source.endsWith('.wiki'),'Invalid gear set source');
   const target=path.resolve(workspace,source);noLinks(target,workspace);return target;
 }
 function catalog(){
@@ -41,10 +42,10 @@ function templates(){
   const dismantle='{{#switch:{{TD2分解规则|known'+dismantleArgs+'}}|1=<div class="td2-equipment-grid">'+dismantleCards+'</div>|#default={{TD2材料行|名称='+value('装备组分解材料')+'|品牌='+value('GearSet ID')+'|显示数量=否}}}}';
   const blueprintArgs='|source_subject={{{资料ID|}}}';
   const equipmentArgs='|source_subject={{{资料ID|}}}';
-  const acquisition='<h2>制作与获取</h2>'+sourceHeading('[[{{TD2页面地址|crafting-guide}}|装备图纸]]')+'<dl class="td2-ordinary-blueprints">'+blueprintRows+'</dl>'
+  const acquisition='<h2>制作与获取</h2>'+sourceHeading('[[{{TD2页面地址|crafting-acquisition-guide}}|装备图纸]]')+'<dl class="td2-ordinary-blueprints">'+blueprintRows+'</dl>'
     +'{{#if:{{#invoke:TD2品牌投影|ordinaryBlueprintSource'+blueprintArgs+'}}|<div class="td2-divider-soft" aria-hidden="true"></div>'+sourceHeading('{{#invoke:TD2品牌投影|blueprintHeading'+blueprintArgs+'}}')+'<div class="td2-acquisition-result">{{#invoke:TD2品牌投影|ordinaryBlueprintSource'+blueprintArgs+'}}</div>}}'
     +'<div class="td2-divider-soft" aria-hidden="true"></div>'+sourceHeading('{{#invoke:TD2品牌投影|acquisitionHeading'+equipmentArgs+'}}')+'{{#invoke:TD2品牌投影|acquisition'+equipmentArgs+'}}';
-  result[schema.template]='<includeonly><div class="td2-brand td2-gear-set" data-brand="'+value('装备组名称')+'">\n<div class="td2-brand-top">'+optional('英文原名','<div class="td2-brand-name-en" lang="en">'+value('英文原名')+'</div>')+value('简介')+'<div class="td2-brand-bonus-header">{{品牌套装信息框|图标品牌='+value('映射名称')+'|套装全称='+value('装备组名称')+'|品质=gear_set|品质图标=mask}}<h2>套装加成</h2></div>\n<div class="td2-brand-bonuses">'+
+  result[schema.template]='<includeonly><div class="td2-brand td2-gear-set td2-inspector" data-td2-inspector="family" data-brand="'+value('装备组名称')+'">\n<div class="td2-brand-top">'+optional('英文原名','<div class="td2-brand-name-en" lang="en">'+value('英文原名')+'</div>')+value('简介')+'<div class="td2-brand-bonus-header">{{品牌套装信息框|图标品牌='+value('映射名称')+'|套装全称='+value('装备组名称')+'|品质=gear_set|品质图标=mask}}<h2>套装加成</h2></div>\n<div class="td2-brand-bonuses">'+
     '{{#invoke:TD2装备组投影|effects'+identity+'|heading=none}}</div></div>\n'+
     optional('装备资料','<h2>装备属性</h2><div class="td2-equipment-grid">{{#invoke:TD2装备组投影|equipment'+identity+'|equipment='+value('装备资料')+'}}</div>')+acquisition+'{{#if:'+value('装备组分解材料')+'{{#switch:{{TD2分解规则|known'+dismantleArgs+'}}|1=1|#default=}}|<h2>分解产物</h2>'+dismantle+'}}'+optional('其他机制','<h2>其他资料</h2>'+value('其他机制'))+'\n</div><div class="td2-brand td2-gear-footer">{{TD2普通装备规则|expertise}}{{#invoke:TD2资料记录|references}}<references/></div>{{TD2装备导航}}</includeonly>\n';
   result['装备组内容']=result[schema.template];

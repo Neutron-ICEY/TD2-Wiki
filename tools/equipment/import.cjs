@@ -55,13 +55,24 @@ function install(root,request,python=resolvePython(root,process.env)){
   if(result.status!==0)throw new Error(result.stderr.trim()||'Import interrupted ('+(result.signal||result.status)+')');
   return JSON.parse(result.stdout);
 }
+function validateAdmission(root, staged){
+  const python=resolvePython(root,process.env);
+  const args=[...python.args,'-B','-X','utf8',path.join(__dirname,'admission.py'),'--root',root];
+  if(staged)args.push('--staged');
+  const result=require('node:child_process').spawnSync(python.command,args,{
+    cwd:root,encoding:'utf8',windowsHide:true,input:staged?JSON.stringify(staged):undefined
+  });
+  if(result.error)throw result.error;
+  if(result.status!==0)throw new Error(result.stderr.trim()||'Player catalog admission failed');
+}
 function plan(input,baseline,read,records=database.load(),currentCatalogs=catalogs.load(projectRoot)){
   assert.equal(input.schema_version,1);assert(Array.isArray(input.entities));
   const next=structuredClone(baseline||{schema_version:1,projection_version:1,entities:{}}),db=structuredClone(records),seen=new Set(),sources=new Set(),changes=[],unavailable=[...(input.unavailable||[])];
   assert.equal(next.schema_version,1);assert([1,2].includes(next.projection_version),'Unsupported native baseline projection version');
   for(const entity of input.entities){
     assert(!seen.has(entity.id),'Duplicate entity');seen.add(entity.id);
-    assert(/^wiki\/pages\/(brands|gear-sets|exotic-gear|equipment|weapons)\/[^/\\]+\.wiki$/.test(entity.source),'Invalid page source');
+    require('../naming.cjs').safeRelative(entity.source);
+    assert(entity.source.startsWith('wiki/pages/')&&entity.source.endsWith('.wiki'),'Invalid page source');
     assert(!sources.has(entity.source.toLowerCase()),'Duplicate page source');sources.add(entity.source.toLowerCase());
     const existing=read(entity.source),raw=existing??'{{'+entity.template+'\n|资料ID='+entity.id+'\n}}',currentPage=page.read(raw);
     assert.equal(currentPage.root.template,entity.template);assert.equal(currentPage.root.fields.资料ID?.value,entity.id,'Page identity mismatch');
@@ -146,7 +157,12 @@ function main(args,root=projectRoot){
   const registry=JSON.parse(fs.readFileSync(path.join(root,'publishing/registry.json'),'utf8'));
   const filenames=reviewNames(input.entities,registry);
   const baselineSource=path.relative(root,baselineFile).split(path.sep).join('/');
-  const request={identity:hash(JSON.stringify([hash(projection),baselineSource,args.includes('--initialize')])),baseline:baselineSource,
+  const admissionInputs=[hash(fs.readFileSync(path.join(root,'data/equipment/admission.json'),'utf8'))];
+  for(const [file,key] of [['native-map.json','unreleased_items'],['weapon-skins.json','unreleased']]){
+    const source=path.join(root,'data/equipment',file);
+    admissionInputs.push(fs.existsSync(source)?JSON.parse(fs.readFileSync(source,'utf8'))[key]||{}:{});
+  }
+  const request={identity:hash(JSON.stringify([hash(projection),baselineSource,args.includes('--initialize'),admissionInputs])),baseline:baselineSource,
     targets:[...filenames.keys(),database.file,...catalogs.files,baselineSource]};
   assert.equal(new Set(request.targets.map(s=>s.toLowerCase())).size,request.targets.length,'Duplicate import target');
   const writeMode=args.includes('--write');
@@ -163,12 +179,7 @@ function main(args,root=projectRoot){
   const currentCatalogs=Object.fromEntries(Object.entries(beforeCatalogs).map(([file,text])=>[file,text===null?null:JSON.parse(text)]));
   const read=source=>fs.existsSync(path.join(root,source))?fs.readFileSync(path.join(root,source),'utf8'):null;
   const result=plan(input,beforeBaseline&&!args.includes('--initialize')?JSON.parse(beforeBaseline):null,read,records,currentCatalogs);
-  const excluded=JSON.parse(read('data/equipment/native-map.json')||'{}').unreleased_items||{};
-  const models=Object.values(result.database.entities).flatMap(e=>e.collections?.武器型号资料?.rows||[]);
-  for(const uid of Object.keys(excluded)){
-    assert(!models.some(r=>r.data.装备UID===uid||r.data.variants?.some(v=>v.uid===uid)),'Unreleased weapon in import: '+uid);
-    assert(!result.catalogs['data/equipment/crafting.json']?.items?.[uid],'Unreleased item in crafting import: '+uid);
-  }
+  validateAdmission(root,{records:result.database,crafting:result.catalogs['data/equipment/crafting.json']});
   const outputs=result.pages.filter(p=>p.raw!==p.before);
   generation.plan(root,Object.fromEntries(result.pages.map(p=>[p.source,p.raw])),registry,'tools/equipment/import.cjs@v1');
   const inputs=require('./catalog.cjs').data(root,result.database);
@@ -193,4 +204,4 @@ function main(args,root=projectRoot){
   }
   console.log(result.pages.length+' pages; '+outputs.length+' changed; '+result.catalogChanges.length+' catalog fields changed; '+result.unavailable.length+' unavailable inputs');
 }
-module.exports={plan,reviewNames,validatePage,resolvePython,main};if(require.main===module)main(process.argv.slice(2));
+module.exports={plan,reviewNames,validatePage,validateAdmission,resolvePython,main};if(require.main===module)main(process.argv.slice(2));

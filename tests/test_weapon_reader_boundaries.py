@@ -101,7 +101,7 @@ class WeaponReaderBoundaryTests(unittest.TestCase):
                 self.assertNotIn('>制作与获取<', before)
                 card = card.split('>制作与获取<')[0]
                 self.assertEqual([n.text for n in nodes(card, 'td2-weapon-skin-name')], [original])
-                self.assertIn('[[File:'+page.model(original).image+'|256px|link=顶级武器-'+original+'|alt='+original+']]', card)
+                self.assertIn('[[File:'+page.model(original).image+'|256px|link=常规武器/'+original+'|alt='+original+']]', card)
         self.assertNotIn('>武器皮肤<', page.article('头牌明星'))
         for name in ['饥饿之人', '大亚历杭德罗', '警用 M4', '左边']:
             with self.subTest(name=name):

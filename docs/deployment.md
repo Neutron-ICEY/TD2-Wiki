@@ -14,19 +14,23 @@ Wiki 页面、模板、Lua、图片以 `publishing/registry.json` 登记；前�
 
 ```powershell
 & $py -B -m tools.publish build --output dist/content-review
-& $py -B -m tools.publish prepare --bundle dist/content-review
 
 node ui/editor/production/build.cjs dist/frontend-review
 & $py -B -m tools.brand_sets.production --output dist/frontend-review
+& $py -B -m tools.publish prepare --bundle dist/content-review --frontend dist/frontend-review
 ```
 
 每次使用新输出目录。Reader / Editor 组装检查当前完整输入清单、工具链及产物。`--resources-only` 可仅组装前端资源与 Gadget 登记。
+
+在同一批次交付的包须一起预检。单独审核内容包可省略 `--frontend`。同时交付模拟器时，在上述 `prepare` 或完整 `tools.verify` 命令中追加 `--simulator dist/模拟器审核包目录`。只传本批实际使用的包。预检重读正文并核验摘要，按命名空间和规范化标题查重。同一目标的字节必须一致，冲突时从同一份维护源重建相关包。通过预检仍须按实际回读绑定 Entry 并按站点权限审核。
 
 站点页脚内容在 [Footer.wiki](../wiki/pages/system/Footer.wiki) 维护，对应灰机的 `MediaWiki:Footer` 原生插槽，位于通用页脚之前。页脚样式由 [Common.css](../wiki/pages/site/Common.css) 中的 `.td2-site-footer` 规则维护，GitHub 图标复用皮肤的 Font Awesome。批准发布后，先交付公共样式，再更新站点页脚消息。
 
 按 `publish-report.md` 的“资产依赖顺序”核对本批文件与消费者。每个消费者的完整前置资产 ID 在 `manifest.json` 的 `asset_relationships` 中。Reader / Editor 完整组装的 `resource-plan.json` 也列出对应 File 标题。导航新增链接时，先就绪目标页面及具名装备等章节锚点，再更新导航模板。
 
-Runtime 和 Entry 分别位于 `Gadget:TD2EditorRuntime.js`、`Gadget:TD2EditorEntry.js`。Entry 初始为 UNBOUND；获得发布授权、保存并读取实际 Runtime 后，通过 `ui/editor/production/build.cjs --bind-entry <resources-directory> <runtime-receipt.json> <new-bound-directory>` 绑定真实修订。运行时只加载被绑定的版本。构建方法见 [Editor 构建](../ui/editor/production/README.md)。
+切换入口前，所有新发布或复用的 `Gadget:*.js` 可执行脚本和数据页必须逐页确认已设置 `edit=sysop` 保护，包括入口自身、Reader、Shell、Runtime、Worker 和经 JavaScript 通道读取的数据分片。先核对正文和原保护，按授权补齐保护，再回读保护、实际修订与正文。已有入口先保护再更新，新标题未满足条件前不得接入加载链。任何一项未通过均停止切换，保留现有入口和回退资源。详见[发布契约](publishing-contract.md#reader--editor)。
+
+Runtime 和 Entry 分别位于 `Gadget:TD2EditorRuntime.js`、`Gadget:TD2EditorEntry.js`。Entry 初始为 UNBOUND。获得发布授权、保存 Runtime 并确认保护后，通过 `ui/editor/production/build.cjs --bind-entry <resources-directory> <runtime-receipt.json> <new-bound-directory>` 绑定实际回读的修订。运行时只加载被绑定的版本。构建方法见 [Editor 构建](../ui/editor/production/README.md)。
 
 ## 保存与基准
 
@@ -56,15 +60,15 @@ Runtime 和 Entry 分别位于 `Gadget:TD2EditorRuntime.js`、`Gadget:TD2EditorE
 
 ## 线上即时验收
 
-普通入口的页面与 ResourceLoader 缓存可能延迟刷新。发布后可通过 `?debug=1` 核对保存的修订、实际加载的资源和页面交互。未登录的自动化请求可能返回 HTTP 403。报告性能观测时请注明登录状态与缓存条件。
+发布后统一使用已登录会话的 `?debug=1` 页面核对保存的修订、实际加载的资源和页面交互。权限负例由本地自动化测试覆盖。报告性能观测时请注明登录状态与缓存条件。
 
 ## 配装伤害模拟器
 
-在 `tools/damage_simulator/huiji` 执行 `npm ci` 安装锁定的构建依赖。回到仓根，运行 `python -m tools.damage_simulator.huiji --output dist/<新目录>`，生成带 SHA-256 的 `manifest.json`、页面正文和待上传文件。在该目录已存在时，构建停止。生成素材变更时先使用同一命令的 `--stage-art`，核对原生图集与 Registry 文件身份，再构建正式候选。玩家指南和五幅实机图同时登记在 Registry。
+在 `tools/damage_simulator/huiji` 执行 `npm ci` 安装锁定的构建依赖。回到仓根，运行 `python -m tools.damage_simulator.huiji --output dist/<新目录>`，生成带 SHA-256 的 `manifest.json`、页面正文和待上传文件。在该目录已存在时，构建停止。生成素材变更时先使用同一命令的 `--stage-art`，核对原生图集与 Registry 文件身份，再构建正式候选。玩家指南是普通 Reader 页面，随常规批次发布；候选只更新公共模板与工具页。
 
 正文通过 `模板:TD2计算器` 提供加载文字。现有默认 Gadget 随正文 hook 检查挂载节点，按需加载公共外壳、公共样式和已登记工具的资源。模拟器复用 Reader 和独立的同源经典 Worker。初始化读取六份输入，首次装备搜索另取一份构建生成的名称与拼音索引。各数据页按内容哈希命名，读取压缩页时校验解压后的字节。图片使用已登记的 File 和无损 PNG 图集。单个页面源码必须小于 2 MiB，单个文件最大 10 MiB。静态发布和同步都排除待核实的第三方选项字典。[模板与接入约定](damage-simulator/前端接入.md#公共计算器)
 
-发布前先回读目标修订，核对 File、Reader 和现有工具的数据依赖。先准备新增的哈希资源、公共模板和本批涉及的 Reader 改动，再切换稳定 Gadget 入口，最后更新原工具页正文。入口兼容上版缓存中的空挂载节点，正式页面外层仍可供旧缓存入口使用。已发布的同名不可变资源须与清单相符。在工具页的 `?debug=1` 入口检查首次计算、指南、图表、桌面和手机布局。在没有计算器挂载节点的阅读页同样带上 `?debug=1`，核对请求清单，确认计算器专用资源保持按需加载。
+发布前先回读目标修订，核对 File、Reader 和现有工具的数据依赖。先准备新增的哈希资源、公共模板和本批涉及的 Reader 改动，再切换稳定 Gadget 入口，最后更新原工具页正文。入口兼容上版缓存中的空挂载节点，正式页面外层仍可供旧缓存入口使用。已发布的同名不可变资源须与清单相符。在工具页的 `?debug=1` 入口检查首次计算、「使用指南」链接、版本提示、图表、桌面和手机布局。在没有计算器挂载节点的阅读页同样带上 `?debug=1`，核对请求清单，确认计算器专用资源保持按需加载。
 
 回退时按本批回执和切换前快照恢复工具页正文及稳定 Gadget 入口，如改动过 Reader 或 Gadget 定义，逐项核对后恢复。保留两侧已被缓存引用的哈希资源。只有实际保存及回读后才更新发布基线与回执。
 

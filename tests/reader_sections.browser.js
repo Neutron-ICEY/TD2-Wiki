@@ -119,6 +119,46 @@
       await tick();
       assert('citation reopens only the active references', visible('#cite_note-PvE') && (!dual || !visible('#cite_note-PvP')));
     }
+    // 原版章节、具名章节和子项分开核对，同时覆盖灰机晚生成的扁平目录。
+    for (var weapon of [false, true]) {
+      var section = weapon ? '具名武器' : '具名装备';
+      var fragment = weapon ? '左边' : 'named-gear_511_keeper';
+      var named = weapon ?
+        '<h2><span class="mw-headline" id="具名武器">具名武器</span></h2><div class="td2-weapon-named-list">' +
+          '<div class="td2-weapon-unit td2-weapon-named"><div class="td2-brand-top"><h3 class="td2-brand-name-zh"><span class="mw-headline" id="左边">左边</span></h3></div>' :
+        '<div class="mw-heading2"><h2 id="具名装备">具名装备</h2></div><div class="td2-equipment-grid td2-named-grid">' +
+          '<div class="td2-equipment" id="named-gear_511_keeper"><h3 class="td2-equipment-heading-zh">看守人</h3>';
+      var base = weapon ?
+        '<div class="td2-weapon-unit" id="武器概览"><div class="td2-brand-top"><div class="td2-brand-name-zh">ACS-12</div></div><h2 id="ordinary">武器属性</h2></div>' :
+        '<h2 id="ordinary">装备属性</h2><div class="td2-equipment-grid"><div class="td2-equipment-card"><h3 class="td2-equipment-heading-zh">背包</h3></div></div>';
+      var list = '<ul><li><a href="#ordinary">属性</a></li><li><a href="#' + encodeURIComponent(section) + '">' + section + '</a>' +
+        '<ul><li><a href="#' + fragment + '">详情</a></li></ul></li><li><a href="#named-child">子项</a></li><li><a href="#expert">专精</a></li></ul>';
+      var sidebar = document.getElementById('toc');
+      var body = '<div class="mw-parser-output"><div class="td2-brand td2-inspector" data-td2-inspector="' + (weapon ? 'weapon' : 'family') + '">' +
+        base + named + '<h4 id="named-child">天赋</h4></div></div><h2 id="expert">专精</h2><div>专精正文</div></div></div>';
+      sidebar.innerHTML = list;
+      content.innerHTML = body.replace(weapon ? 'td2-brand-name-zh' : 'td2-equipment-heading-zh', 'missing');
+      await tick();
+      assert(section + ' without a usable switcher keeps native TOC', !content.querySelector('.g-tile.named') && sidebar.querySelectorAll('a').length === 5);
+      content.innerHTML = body;
+      await tick();
+      assert(section + ' pruned only after takeover', content.querySelector('.g-tile.named') && sidebar.textContent === '属性专精');
+      sidebar.innerHTML = list;
+      await tick();
+      assert(section + ' async list rebuild', sidebar.textContent === '属性专精');
+      sidebar.outerHTML = '<aside id="toc">' + list + '</aside>';
+      await tick();
+      assert(section + ' async sidebar replacement', document.getElementById('toc').textContent === '属性专精');
+      location.hash = '#' + fragment;
+      await tick();
+      var target = document.getElementById(fragment);
+      assert(section + ' keeps original anchor and selects the right panel', document.getElementById(section) &&
+        !target.closest('[data-td2-inspector-detail]').hidden && content.querySelector('.g-tile.named').getAttribute('aria-selected') === 'true');
+      content.querySelector('.g-tile:not(.named)').click();
+      location.hash = '#named-child';
+      await tick();
+      assert(section + ' child anchors still select the named panel', !target.closest('[data-td2-inspector-detail]').hidden);
+    }
   } catch (error) { results.push({error: error.stack}); }
   document.getElementById('results').textContent = JSON.stringify(results, null, 2);
 })();

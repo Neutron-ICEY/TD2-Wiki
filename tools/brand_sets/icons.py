@@ -81,14 +81,24 @@ def call(category, key):
     return '{{TD2图标|类别=' + category + '|键=' + key + '}}'
 
 
+RESOURCE_PAGE = 'resource-index'
+
+
+def material_anchor(info):
+    """Fixed entry anchor on the 资源 page: material-<native currency UID, lower case>."""
+    uid = (info.get('native') or {}).get('currency_uid')
+    return 'material-' + uid.lower() if uid else None
+
+
 def material_row_source(ui):
-    """Reuse the icon resolver; the material page owns prose, never the row."""
+    """Reuse the icon resolver; the 资源 page owns the entry, never the row."""
     from .build import HEADER
     rows = {}
     quantity = '{{#switch:{{{显示数量|是}}}|否=|#default=<span class="td2-material-value"><span class="td2-material-quantity">{{#if:{{{数量|}}}|{{{数量}}}|数量待核实}}</span>{{#if:{{{概率说明|}}}|<span class="td2-material-probability">[{{{概率说明}}}]</span>}}</span>}}'
     for material_id, info in ui.get('material_display', {}).items():
         name = '{{{名称|' + info['name'] + '}}}'
-        target = next((r['title'] for r in __import__('tools.identity',fromlist=['registry']).registry() if r['id']==info.get('page_ref')), name) if info else name
+        anchor = material_anchor(info)
+        target = '{{TD2页面地址|' + RESOURCE_PAGE + '}}#' + anchor if anchor else name
         if info.get('brand_ref'):
             icon = '<span class="td2-icon">{{TD2品牌图片|品牌=' + info['brand_ref'] + '|用途=icon|链接=' + target + '}}</span>'
         elif ui['material_icons'][info['icon_key']]['confirmed_on_wiki']:
@@ -106,11 +116,15 @@ def material_row_source(ui):
     return '<noinclude>' + HEADER + '材料ID或所属实体ID解析资源；名称仅作显示。品质色为Wiki视觉设计。</noinclude><includeonly>{{#if:{{{名称|}}}|{{#switch:'+selector+'\n' + '\n'.join('|' + name + '=' + row for name, row in rows.items()) + '\n|#default=' + fallback + '\n}}}}</includeonly>'
 
 
-def material_row_html(ui, name, quantity, brand_catalog=None, probability='', material_id=None):
+def material_row_html(ui, name, quantity, brand_catalog=None, probability='', material_id=None, *, root=None):
     if not name.strip():
         return ''
     info = ui.get('material_display', {}).get(material_id)
-    target = next((r['title'] for r in __import__('tools.identity',fromlist=['registry']).registry() if r['id']==info.get('page_ref')), name) if info else name
+    target = name
+    if info and material_anchor(info):
+        from tools.identity import ROOT, registry
+        page, = (row['title'] for row in registry(root or ROOT) if row['id'] == RESOURCE_PAGE)
+        target = page + '#' + material_anchor(info)
     icon = html_icon('material', info['icon_key']) if info else '<span class="td2-icon"></span>'
     if info and info.get('brand_ref') and brand_catalog is not None:
         from urllib.parse import quote

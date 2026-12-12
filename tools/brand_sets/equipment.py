@@ -169,7 +169,8 @@ def validate_ui(data):
         if 'brand_ref' in info:
             require(plain(info['brand_ref'], '材料关联品牌').strip(), '材料关联品牌不能为空')
         if 'native' in info:
-            require('brand_ref' in info and set(info['native']) == {'currency_uid', 'name_guid', 'gearbrand_uid'}, '品牌材料原生关联字段不完整')
+            fields={'currency_uid','name_guid'} | ({'gearbrand_uid'} if info.get('brand_ref') else set())
+            require(set(info['native']) == fields, '材料原生关联字段不完整')
             require(all(isinstance(value, str) and re.fullmatch(r'[0-9A-F]{32}', value) for value in info['native'].values()), '品牌材料原生ID无效')
         require(info['icon_key'] in data.get('material_icons', {}), '材料展示图标键不存在')
         require(info['quality'] in {'gray', 'green', 'blue', 'high_end'} and isinstance(info['quality_evidence'], str) and info['quality_evidence'], '材料展示品质须有依据')

@@ -215,7 +215,7 @@ test('disabled cache and vendor groups cannot select categories or fall back to 
 test('closed drop entries preserve established families and isolate dedicated gear set routes',()=>{
   const unclosed='set:b00501356a9699cc0007e4333064010a';
   assert(records.entities[unclosed]);
-  for(const [id,entity]of Object.entries(records.entities))if(entity.source.startsWith('wiki/pages/brands/')||entity.template==='装备组信息'){
+  for(const [id,entity]of Object.entries(records.entities))if(entity.kind==='brand_set'||entity.template==='装备组信息'){
     if(id===unclosed){
       assert(facts[id].equipment.some(r=>r.text.includes('守护者')));
       assert(facts[id].equipment.some(r=>r.text.includes('中央公园')));

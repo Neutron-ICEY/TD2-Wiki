@@ -5,9 +5,12 @@ import os
 import shutil
 import re
 from pathlib import Path
-from tools.equipment.preview import render
+from urllib.parse import quote
+from tools.equipment.preview import relative_images, render
 from tools.identity import raw_json
-from .catalog import RECORDS
+from tools.publish.bundle import stable_filename
+from .catalog import OWNER, RECORDS
+from .projection import family_page_id
 
 
 def render_citations(body):
@@ -41,18 +44,28 @@ def render_citations(body):
 def build(root, directory, records=None, registry=None, staged=None):
     if directory.exists():
         raise ValueError('Use a fresh preview directory')
-    directory.mkdir(parents=True)
-    images = directory/'images'
-    images.mkdir()
     if not os.environ.get('TD2_LUA_TEST_PATH') and (root/'.cache/python').is_dir():
         os.environ['TD2_LUA_TEST_PATH'] = str(root/'.cache/python')
     registry = registry or raw_json(root/'publishing/registry.json')
     records = records or raw_json(root/RECORDS)
-    entries = [r for r in registry['entries'] if r['kind']=='pages' and
-               (r.get('related_entity') in records['families'] or r['id']=='skill-index')]
-    urls = {r['title']:('index.html' if r['id']=='skill-index' else r['title']+'.html') for r in entries}
+    by_id = {r['id']:r for r in registry['entries']}
+    entries = [by_id['skill-index'], *(by_id[family_page_id(f)] for f in records['families'].values())]
+    urls = {r['title']:('index.html' if r['id']=='skill-index' else stable_filename(r['id'],'.html')) for r in entries}
+    if len(urls)!=len(entries):
+        raise ValueError('Duplicate registered skill preview title')
     staged = staged or {}
     sources = {name:body.decode() for name,body in staged.items() if name.startswith('wiki/')}
+    for r in registry['entries']:
+        if r['kind']!='redirects' or r.get('generator')!=OWNER:
+            continue
+        raw = sources[r['source']] if r['source'] in sources else (root/r['source']).read_text('utf8')
+        match = re.fullmatch(r'\s*#(?:REDIRECT|重定向|重新導向)\s*\[\[([^#\]\r\n]+)#([^\]\r\n]+)\]\]\s*',raw,re.I)
+        if not match or match[1]!=by_id[family_page_id(records['families'][r['related_entity']])]['title']:
+            raise ValueError('Skill preview redirect has no matching family target: '+r['id'])
+        urls[r['title']] = urls[match[1]]+'#'+quote(match[2])
+    directory.mkdir(parents=True)
+    images = directory/'images'
+    images.mkdir()
     shared = set(next(r['asset_relationships'] for r in registry['entries'] if r['id']=='skill-reader'))
     for row in registry['entries']:
         if row['kind']!='assets':
@@ -83,18 +96,19 @@ html:has(body.ns-0.action-view) body::before{background-image:none}'''
     for r in entries:
         title = r['title']
         raw = sources[r['source']] if r['source'] in sources else (root/r['source']).read_text('utf8')
-        body = render(raw,directory,urls,sources=sources).replace('src="/images/','src="images/').replace('href="/images/','href="images/')
+        body = relative_images(render(raw,directory,urls,sources=sources))
         body = render_citations(body)
         toc = []
         def section(match):
-            text = match[2]
+            # Like MediaWiki, a linked heading keeps its link and contributes plain text to the TOC and anchor.
+            text = re.sub(r'<[^<>]+>','',match[2])
             anchor = html.escape(html.unescape(text).replace(' ','_'),quote=True)
             toc.append('<li class="toclevel-1"><a href="#'+anchor+'"><span class="tocnumber">'+str(len(toc)+1)+'</span> '+text+'</a></li>')
-            return '<h2'+match[1]+'><span class="mw-headline" id="'+anchor+'">'+text+'</span></h2>'
+            return '<h2'+match[1]+'><span class="mw-headline" id="'+anchor+'">'+match[2]+'</span></h2>'
         # HuiJi's parser allocates the headline IDs before the Reader moves the
         # navigation or mounts the collapsible sections. Reflect the same order.
         show_toc = '__NOTOC__' not in body
-        body = re.sub(r'<h2([^>]*)>([^<>]+)</h2>',section,body).replace('__NOTOC__','').replace('__FORCETOC__','')
+        body = re.sub(r'<h2([^>]*)>((?:[^<>\n]|<a [^<>]*>[^<>]*</a>)+)</h2>',section,body).replace('__NOTOC__','').replace('__FORCETOC__','')
         sidebar = ('<nav id="toc" class="toc-sidebar preview-toc" aria-label="目录"><div class="toc-ul-wrap"><ul>'
                    +''.join(toc)+'</ul></div></nav>') if show_toc and toc else ''
         # The offline page has no MediaWiki collapsible module. Use its native

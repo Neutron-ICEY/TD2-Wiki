@@ -1,0 +1,1 @@
+<includeonly><span class="td2-untranslated">暂用游戏内英文名</span>{{#ifeq:{{NAMESPACENUMBER}}|0|[[分类:暂用英文名的页面]]}}</includeonly><noinclude>正式服已实装、官方简中名尚缺的条目，在页头或对应分节的标题下调用。官方沿用的英文名无需标记。</noinclude>

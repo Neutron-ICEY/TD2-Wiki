@@ -1,5 +1,6 @@
 from current_identity import entity_id, source_for, material_id, asset_file
 from tools import identity as identity_catalog
+import json
 import unittest
 import re
 from pathlib import Path
@@ -9,6 +10,20 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class GearSetReaderTests(unittest.TestCase):
+    def test_material_icon_and_name_share_resource_anchor(self):
+        sets = json.loads((ROOT / 'data/gear-sets/sets.json').read_bytes())['sets']
+        rows = (ROOT / 'wiki/templates/TD2材料行.wiki').read_text('utf-8').splitlines()
+        for item in sets:
+            if not item.get('material'):
+                continue
+            uid = item['material']['currency_uid'].lower()
+            target = '{{TD2页面地址|resource-index}}#material-' + uid
+            with self.subTest(uid=uid):
+                matches = [row for row in rows if row.startswith('|currency:' + uid + '=')]
+                self.assertEqual(len(matches), 1)
+                self.assertIn('|链接=' + target + '}}', matches[0])
+                self.assertIn('[[' + target + '|', matches[0])
+
     def view(self):
         from tools.equipment.lua import LuaBoundary
         view=WikiSubset(ROOT);view.lua_boundary=LuaBoundary(view)
@@ -71,9 +86,9 @@ class GearSetReaderTests(unittest.TestCase):
     def test_shared_heading_link_targets_and_plain_blueprint_names(self):
         registry = {row['id']: row for row in identity_catalog.registry(ROOT)}
         out = self.view().template('装备组内容', {'mask图纸':'既有图纸名'})
-        self.assertIn('[[指南-制作|装备图纸]]', out)
-        self.assertIn(f"[[{registry['crafting-guide']['title']}|图纸获取]]", out)
-        self.assertIn(f"[[{registry['loot-guide']['title']}|装备获取]]", out)
+        self.assertIn(f"[[{registry['crafting-acquisition-guide']['title']}|装备图纸]]", out)
+        self.assertIn(f"[[{registry['crafting-acquisition-guide']['title']}|图纸获取]]", out)
+        self.assertIn(f"[[{registry['crafting-acquisition-guide']['title']}|装备获取]]", out)
         self.assertNotIn('[[既有图纸名', out)
         self.assertNotIn('[[面具图纸', out)
         self.assertIn('<h2>制作与获取</h2>', out)

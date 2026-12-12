@@ -6,7 +6,10 @@ const local=require('../ui/editor/src/local-session.js');
 const scope=require('../ui/editor/src/page-scope.js');
 
 test('skill variant and tier-talent notes are editable by native ID and mode',()=>{
-  const raw=fs.readFileSync('wiki/pages/skills/技能-护盾.wiki','utf8');
+  const registry=JSON.parse(fs.readFileSync('publishing/registry.json','utf8')).entries;
+  const row=registry.find(r=>r.id==='skill-family-d165bd135b7558b60001ced9956cb876');
+  assert.equal(row.title,'技能/护盾');
+  const raw=fs.readFileSync(row.source,'utf8');
   const open=source=>local.create(source,[],catalog.options);
   const session=open(raw);
   assert(scope.check(raw,1).ok);
@@ -28,5 +31,5 @@ test('skill variant and tier-talent notes are editable by native ID and mode',()
   assert.equal(reopened.state.body,'人工正文');
   assert.equal(reopened.serialize().raw,saved);
   for(const field of ['资料ID','生命值','分阶 6'])assert.throws(()=>session.edit(field,'1'),/READ_ONLY/);
-  assert(!scope.check('#REDIRECT [[技能-护盾#堡垒]]',1).ok);
+  assert(!scope.check('#REDIRECT [['+row.title+'#堡垒]]',1).ok);
 });

@@ -26,7 +26,8 @@ class BrandDataCompletenessTests(unittest.TestCase):
         name = '中国光能工业公司 FZP 织物'
         for slot in self.base['部位']:
             rendered = self.wiki.template('TD2分解规则', {'1': slot, '品牌材料': name, '品牌': entity_id('中国光能工业公司')})
-            self.assertIn('[[' + name + '|' + name + ']]', rendered)
+            uid = self.ui['material_display'][material_id(name)]['native']['currency_uid']
+            self.assertIn(f'[[游戏资料/资源#material-{uid.lower()}|{name}]]', rendered)
             self.assertIn('TD2-Brand-ChinaLightIndustriesCorporation-Logo.png', rendered)
             self.assertEqual(rendered.count('td2-material-row '), 5)
             self.assertNotIn('品牌材料名称待填写', rendered)
@@ -73,7 +74,9 @@ class BrandDataCompletenessTests(unittest.TestCase):
             self.assertNotIn('23/46', current)
             self.assertIn('<li title="产出概率20%。">', current)
             self.assertIn('<li title="产出概率10%。">', current)
-            self.assertIn('[[中国光能工业公司 FZP 织物|中国光能工业公司 FZP 织物]]', current)
+            name = args['品牌材料']
+            uid = self.ui['material_display'][material_id(name)]['native']['currency_uid']
+            self.assertIn(f'[[游戏资料/资源#material-{uid.lower()}|{name}]]', current)
 
 
     def test_three_brands_keep_six_sections_and_named_bindings(self):
@@ -92,7 +95,7 @@ class BrandDataCompletenessTests(unittest.TestCase):
             self.assertNotIn('品牌材料名称待填写', rendered)
             self.assertNotIn('td2-data-error', rendered)
         for title,talent in [('战队合金','perfect_obliterate'),('中国光能工业公司','perfect_shock_and_awe')]:
-            entity=next(e for e in entities.values() if e['page_title']=='品牌套装-'+title)
+            entity=next(e for e in entities.values() if e['page_title']=='常规装备/'+title)
             self.assertIn(talent,[r.get('天赋引用') for r in entity['collections']['具名装备资料']['rows']])
 
 

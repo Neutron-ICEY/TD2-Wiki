@@ -22,7 +22,7 @@ async function checkLeaveGuard(context, openPreview, idle) {
   const click = id => page.locator('[data-sim='+id+']').click();
   const reset = async () => { await click('btnResetDefault'); await idle(page); };
   const scene = page.locator('[data-sim=scenarioPanel]');
-  const chest = page.locator('.is-gear-card:has(img[alt="胸甲"])');
+  const chest = page.locator('.is-gear-card[data-slot="chest"]');
   const intercepted = () => page.evaluate(() => !window.dispatchEvent(new Event('beforeunload', {cancelable:true})));
   const cleanDialogs = [];
   const acceptUnexpected = dialog => { cleanDialogs.push(dialog.type()); return dialog.accept(); };
@@ -42,7 +42,7 @@ async function checkLeaveGuard(context, openPreview, idle) {
   await page.locator('[data-sim=enlargedCharts] svg').first().hover();
   await click('btnCloseCharts');
   await scene.getByRole('button', {name:'重置靶子'}).click();
-  await click('btnRunSim'); await idle(page);
+  await idle(page);
   await chest.click();
   await page.locator('[data-sim=slotDrawerBody] .picker-search').fill('芬里斯');
   await click('btnCloseDrawer');
@@ -83,7 +83,7 @@ async function checkLeaveGuard(context, openPreview, idle) {
   assert.notEqual(await roll.inputValue(), original);
   await click('btnCloseDrawer');
   await cancelNavigation(() => page.evaluate(() => { setTimeout(() => location.reload(), 0); }));
-  await click('btnRunSim'); await idle(page);
+  await idle(page);
   assert.equal(await intercepted(), true);
   await reset();
   assert.equal(await intercepted(), false);
