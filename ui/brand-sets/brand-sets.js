@@ -14,8 +14,8 @@
   var STAGGER_INTERVAL = 6;
   var FADE_DURATION = 120;
   var navboxAnimations = new Map();
-  var sections = new Map();
-  var sectionId = 0;
+  var noteGroups = new Map();
+  var notesId = 0;
   var sectionRoot = null;
   var sectionRefresh = false;
 
@@ -29,17 +29,8 @@
     });
   }
 
-  function setSectionOpen(section, open) {
-    section.open = open;
-    section.button.setAttribute('aria-expanded', String(open));
-    section.button.setAttribute('aria-label', (open ? '收起' : '展开') + section.label);
-    section.nodes.forEach(function (node) { node.classList.toggle('td2-section-hidden', !open); });
-    if (!open && section.nodes.some(function (node) { return node.contains(document.activeElement); })) section.button.focus();
-    refreshSectionLayout();
-  }
-
   function unwrapSkinSections(content) {
-    // 拆掉灰机皮肤的折叠壳，让 Reader 接管同一标题和内容的折叠状态。
+    // 灰机移动皮肤可能在 Reader 初始化后才包裹正文，保留标题锚点和原始子节点。
     content.querySelectorAll('.td2-brand h2[data-toggle="collapse"]').forEach(function (heading) {
       if (heading.closest('[data-td2-js-editor], #editform, .ve-init-target, table, .td2-navbox')) return;
       var boundary = heading.parentElement.matches('.mw-heading2') ? heading.parentElement : heading;
@@ -50,6 +41,9 @@
       heading.querySelectorAll('.collapse_arrow').forEach(function (arrow) { arrow.remove(); });
       heading.removeAttribute('data-toggle');
       heading.removeAttribute('href');
+      heading.removeAttribute('aria-expanded');
+      heading.removeAttribute('aria-controls');
+      if (heading.getAttribute('role') === 'button') heading.removeAttribute('role');
       heading.classList.remove('secondary', 'collapsed');
       if (/^collapseHead_\d+$/.test(heading.id)) heading.removeAttribute('id');
     });
@@ -76,7 +70,7 @@
           var title = scope.createElement('span');
           title.className = 'mw-headline';
           title.id = '注释';
-          while (scope.getElementById(title.id)) title.id = 'td2-notes-' + (++sectionId);
+          while (scope.getElementById(title.id)) title.id = 'td2-notes-' + (++notesId);
           title.textContent = '注释';
           heading.appendChild(title);
           block.before(heading);
@@ -108,23 +102,21 @@
   }
 
   function updateNotesVisibility() {
-    sections.forEach(function (section, heading) {
-      if (!heading.hasAttribute('data-td2-notes-heading')) return;
-      var hidden = section.nodes.every(function (node) { return node.hidden; });
+    noteGroups.forEach(function (group, heading) {
+      var hidden = group.blocks.every(function (node) { return node.hidden; });
       if (heading.hidden !== hidden) {
         heading.hidden = hidden;
         refreshSectionLayout();
       }
-      if (section.notesLink) section.notesLink.hidden = hidden;
+      if (group.link) group.link.hidden = hidden;
     });
   }
 
-  function mountSections(scope) {
+  function mountReaderHeadings(scope) {
     var content = scope.querySelector('#mw-content-text');
     var excluded = '[data-td2-js-editor], #editform, .ve-init-target';
     if (content && (!content.querySelector('.td2-brand') || content.closest(excluded) ||
         (typeof mw !== 'undefined' && mw.config && (mw.config.get('wgNamespaceNumber') !== 0 || mw.config.get('wgAction') !== 'view')))) content = null;
-    if (content) unwrapSkinSections(content);
     var notes = content ? collectNotes(scope, content) : new Map();
     scope.querySelectorAll('[data-td2-notes-heading]').forEach(function (heading) {
       if (!notes.has(heading)) heading.remove();
@@ -136,66 +128,24 @@
       if (notes.has(heading)) notesLinks.set(heading, item);
       else item.remove();
     });
-    sections.forEach(function (section, heading) {
-      if (heading.isConnected) return;
-      section.nodes.forEach(function (node) { node.classList.remove('td2-section-hidden'); });
-      sections.delete(heading);
+    noteGroups.clear();
+    notes.forEach(function (blocks, heading) {
+      var link = notesLinks.get(heading) || addNotesLink(scope, content, heading.querySelector('.mw-headline'));
+      noteGroups.set(heading, {blocks: blocks, link: link});
     });
     if (!content) return;
     content.querySelectorAll('.td2-brand h2').forEach(function (heading) {
       if (heading.closest('.td2-inspector-anchor')) return;
       if (heading.closest('[data-td2-js-editor], #editform, .ve-init-target, table, .td2-navbox')) return;
       var boundary = heading.parentElement.matches('.mw-heading2') ? heading.parentElement : heading;
-      var parent = boundary.parentElement;
-      if (!parent.matches('.td2-brand, .td2-brand-bonus-header, .td2-brand-top')) return;
-      // 注释折叠只接管对应的脚注块，保留后续正文及解析器占位。
-      var noteBlocks = notes.get(heading);
-      var nodes = noteBlocks || [];
-      if (!noteBlocks && parent.matches('.td2-brand-bonus-header')) {
-        var bonuses = parent.nextElementSibling;
-        if (bonuses && bonuses.matches('.td2-brand-bonuses')) nodes.push(bonuses);
-      } else if (!noteBlocks) {
-        var node = boundary.nextSibling;
-        while (node && !(node.nodeType === 1 && node.matches('h1, h2, .mw-heading1, .mw-heading2, .td2-navbox'))) {
-          var next = node.nextSibling;
-          if (node.nodeType === 3 && node.textContent.trim()) {
-            var text = scope.createElement('span');
-            node.replaceWith(text);
-            text.appendChild(node);
-            node = text;
-          }
-          if (node.nodeType === 1) nodes.push(node);
-          node = next;
-        }
-      }
-      if (!nodes.length) return;
-      var section = sections.get(heading);
-      if (!section) {
-        var button = scope.createElement('button');
-        button.type = 'button';
-        button.className = 'td2-section-toggle';
-        var headline = heading.querySelector('.mw-headline');
-        section = {button: button, label: (headline || heading).textContent.trim(), nodes: [], open: true};
-        if (headline) headline.after(button); else heading.appendChild(button);
+      if (boundary.parentElement.matches('.td2-brand, .td2-brand-bonus-header, .td2-brand-top')) {
         heading.classList.add('td2-section-heading');
-        sections.set(heading, section);
       }
-      section.nodes.filter(function (node) { return nodes.indexOf(node) < 0; }).forEach(function (node) { node.classList.remove('td2-section-hidden'); });
-      section.nodes = nodes;
-      if (noteBlocks) section.notesLink = notesLinks.get(heading) || addNotesLink(scope, content, heading.querySelector('.mw-headline'));
-      section.button.setAttribute('aria-controls', nodes.map(function (node) {
-        if (!node.id) {
-          var id;
-          do { id = 'td2-section-content-' + (++sectionId); } while (scope.getElementById(id));
-          node.id = id;
-        }
-        return node.id;
-      }).join(' '));
-      setSectionOpen(section, section.open);
     });
     updateNotesVisibility();
     if (sectionRoot !== content.querySelector('.td2-brand')) {
       sectionRoot = content.querySelector('.td2-brand');
+      refreshSectionLayout();
       revealSectionHash(true);
     }
   }
@@ -223,12 +173,6 @@
       modeControls.choose(panel.classList.contains('td2-brand-pvp') ? 'PvP' : 'PvE');
       changed = true;
     }
-    sections.forEach(function (section, heading) {
-      if (!section.open && (heading.contains(target) || section.nodes.some(function (node) { return node === target || node.contains(target); }))) {
-        setSectionOpen(section, true);
-        changed = true;
-      }
-    });
     return changed || !!selectedInspector;
   }
 
@@ -436,6 +380,7 @@
       var href = link.getAttribute('href');
       link.setAttribute('href', href.replace(/[-_](?:pve|pvp)(?=$|[-_])/gi, ''));
     });
+    copy.querySelectorAll('.td2-skill-level, .td2-skill-base').forEach(function (n) { n.remove(); });
     copy.querySelectorAll('[data-tier-values]').forEach(function (value) {
       value.textContent = value.getAttribute('data-tier-values');
       if (value.nextElementSibling) value.nextElementSibling.removeAttribute('hidden');
@@ -1251,16 +1196,6 @@
     slots.concat(named).forEach(function (card) {
       var attrs = card.querySelector('.td2-equipment-attributes');
       if (attrs) attrs.before(inspectorHeading('装备属性'));
-      var models = card.querySelector('.td2-models');
-      if (models) {
-        models.classList.remove('mw-collapsed');
-        var list = models.querySelector('.td2-equipment-models');
-        if (list) list.classList.add('a-models');
-        Array.from(models.querySelectorAll('.td2-equipment-models > li')).forEach(function (row) {
-          if (row.classList.contains('td2-model-named')) row.appendChild(readerElement('span', 'td2-tag named', '具名'));
-          if (row.classList.contains('td2-model-craftable')) row.appendChild(readerElement('span', 'td2-tag', '可制作'));
-        });
-      }
     });
     inspectorChoices(root, slots.concat(named), labels, false);
     var acquisition = Array.from(root.children).find(function (child) {
@@ -1450,7 +1385,11 @@
       });
       Array.from(root.querySelectorAll('.td2-skill-mode')).forEach(function (block) {
         var rows = Array.from(block.querySelectorAll('tr[data-tier]'));
-        var readings = Array.from(block.querySelectorAll('[data-tier-values]'));
+        var labels = block.querySelectorAll('.td2-skill-level');
+        var readings = Array.from(block.querySelectorAll('[data-tier-values]')).map(function (node) {
+          var unit = node.nextElementSibling;
+          return {node: node, values: node.getAttribute('data-tier-values').split('|'), unit: unit};
+        });
         var meter = block.querySelector('.td2-skill-meter');
         var segments = Array.from(meter.children);
         var table = rows[0].closest('table');
@@ -1463,11 +1402,19 @@
             r.setAttribute('aria-checked',String(i===index));
             r.tabIndex = i===index ? 0 : -1;
           });
-          readings.forEach(function (n) {
-            n.textContent = n.getAttribute('data-tier-values').split('|')[index];
-            if (n.nextElementSibling) n.nextElementSibling.hidden = n.textContent === '—';
+          readings.forEach(function (reading) {
+            var value = reading.values[index], base = reading.values[0];
+            reading.node.textContent = value;
+            if (reading.unit) reading.unit.hidden = value === '—';
+            if (value !== base && !reading.hint) {
+              var suffix = reading.unit && base !== '—' ? reading.unit.textContent : '';
+              reading.hint = readerElement('small', 'td2-skill-base', '分阶 0：' + base + suffix);
+              reading.node.parentElement.appendChild(reading.hint);
+            }
+            if (reading.hint) reading.hint.hidden = value === base;
           });
           var label = rows[index].querySelector('.td2-skill-tier-label').textContent;
+          labels.forEach(function (n) { n.textContent = label; });
           meter.setAttribute('aria-label',label);
           meter.title = label;
           meter.classList.toggle('is-overcharged',index > segments.length);
@@ -1489,6 +1436,14 @@
         });
         setTier(0);
       });
+      var mods = root.querySelector('.td2-skill-mods');
+      if (mods && mods.querySelector('[data-linked-variants]')) {
+        var heading = mods.previousElementSibling;
+        if (heading && heading.matches('.mw-heading2')) heading = heading.querySelector('h2');
+        if (heading && heading.matches('h2')) {
+          heading.appendChild(readerElement('span', 'td2-skill-mod-hint', '暗淡 = 当前变体不适用'));
+        }
+      }
       root.classList.add('td2-skill-ready');
       // 灰机按片段重定向时，canonical 已指向变体，地址栏会稍后才更新。
       var canonical = scope.querySelector('link[rel="canonical"]');
@@ -1527,7 +1482,7 @@
         Array.from(scope.querySelectorAll(".td2-brand-panel")).forEach(function (panel) {
           var active = panel.classList.contains("td2-brand-" + mode.toLowerCase());
           panel.hidden = !active;
-          panel.classList.toggle("td2-mode-pvp", active && mode === "PvP" && !panel.classList.contains('td2-gear-effect-group') && !panel.classList.contains('td2-gear-talent-links'));
+          panel.classList.toggle("td2-mode-pvp", active && mode === "PvP");
         });
         buttons.forEach(function (button) { button.setAttribute("aria-pressed", String(button.textContent === mode)); });
         updateNotesVisibility();
@@ -1580,7 +1535,7 @@
     }
     if (previous) modeControls = previous;
     placeModeControls(scope);
-    mountSections(scope);
+    mountReaderHeadings(scope);
   }
   // 单一生命周期注册；重复脚本/content hook 不会重复添加监听器。
   if (typeof ResizeObserver !== "undefined") positionObserver = new ResizeObserver(updateModePosition);
@@ -1598,13 +1553,6 @@
   document.addEventListener('click', function (event) {
     if (event.button !== 0 || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
     var element = event.target.nodeType === 1 ? event.target : event.target.parentElement;
-    var heading = element.closest('.td2-section-heading');
-    if (heading && sections.has(heading) && !element.closest('a, input, select, textarea, [contenteditable="true"]')) {
-      if (element.closest('button') && !element.closest('.td2-section-toggle')) return;
-      var section = sections.get(heading);
-      setSectionOpen(section, !section.open);
-      return;
-    }
     var link = element.closest('a[href]');
     if (!link || link.download || (link.target && link.target !== '_self') || link.origin !== location.origin || link.pathname !== location.pathname || link.search !== location.search) return;
     if (link.closest('.td2-skill-tabs, .td2-inspector-choices')) return;

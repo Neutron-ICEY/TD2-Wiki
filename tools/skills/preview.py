@@ -37,7 +37,7 @@ def render_citations(body):
             rows.append('<li id="cite_note-'+name+'"><span class="mw-cite-backlink">'+links+
                         '</span> <span class="reference-text">'+text+'</span></li>')
         return '<div class="mw-references-wrap"><ol class="references">'+''.join(rows)+'</ol></div>'
-    body = re.sub(r'<ref name="([\w-]+)"(?: group="([^"]+)")?>(.*?)</ref>',reference,body,flags=re.S)
+    body = re.sub(r'<ref name="([\w:-]+)"(?: group="([^"]+)")?>(.*?)</ref>',reference,body,flags=re.S)
     return re.sub(r'<references(?: group="([^"]+)")?></references>',references,body)
 
 
@@ -78,7 +78,8 @@ def build(root, directory, records=None, registry=None, staged=None):
         else:
             shutil.copyfile(root/row['source'],dest)
     for src,dst in [('wiki/pages/site/Common.css','common.css'),('ui/brand-sets/brand-sets.css','reader.css'),
-                    ('ui/brand-sets/brand-sets.js','reader.js'),('tools/equipment/preview-skin.css','skin.css')]:
+                    ('ui/brand-sets/brand-sets.js','reader.js'),('tools/equipment/preview-skin.css','skin.css'),
+                    ('tests/fixtures/frontend-review/preview-collapsible.js','preview-collapsible.js')]:
         shutil.copyfile(root/src,directory/dst)
     # Offline proof uses the site's font stack with the installed font or its system fallback.
     common = directory/'common.css'
@@ -106,15 +107,11 @@ html:has(body.ns-0.action-view) body::before{background-image:none}'''
             toc.append('<li class="toclevel-1"><a href="#'+anchor+'"><span class="tocnumber">'+str(len(toc)+1)+'</span> '+text+'</a></li>')
             return '<h2'+match[1]+'><span class="mw-headline" id="'+anchor+'">'+match[2]+'</span></h2>'
         # HuiJi's parser allocates the headline IDs before the Reader moves the
-        # navigation or mounts the collapsible sections. Reflect the same order.
+        # navigation or selects a variant. Reflect the same order.
         show_toc = '__NOTOC__' not in body
         body = re.sub(r'<h2([^>]*)>((?:[^<>\n]|<a [^<>]*>[^<>]*</a>)+)</h2>',section,body).replace('__NOTOC__','').replace('__FORCETOC__','')
         sidebar = ('<nav id="toc" class="toc-sidebar preview-toc" aria-label="目录"><div class="toc-ul-wrap"><ul>'
                    +''.join(toc)+'</ul></div></nav>') if show_toc and toc else ''
-        # The offline page has no MediaWiki collapsible module. Use its native
-        # HTML equivalent here, as the isolated Editor preview does.
-        body = re.sub(r'<div class="td2-models mw-collapsible mw-collapsed" data-expandtext="([^"]+)" data-collapsetext="[^"]+"><div class="mw-collapsible-content">((?:<p class="td2-skill-mod-context">[^<]*</p>)?<ul>.*?</ul>)</div></div>',
-                      r'<details class="td2-models"><summary>\1</summary>\2</details>',body,flags=re.S)
         config = dict(wgNamespaceNumber=0,wgPageName=title,wgAction='view',wgIsArticle=True,wgUserGroups=[],wgUserId=0,wgArticleId=0)
         stub = 'window.mw={config:{get:function(k){return '+json.dumps(config,ensure_ascii=False)+'[k];}},util:{getUrl:function(){return location.href.split("#")[0];}}};'
         back = '<a class="preview-home" href="index.html">技能索引</a>' if r['id']!='skill-index' else ''
@@ -123,6 +120,6 @@ html:has(body.ns-0.action-view) body::before{background-image:none}'''
                     '<link rel="stylesheet" href="reader.css"><style>'+css+'</style></head><body class="ns-0 ns-subject action-view sitedir-ltr">'
                     '<main id="wiki-body">'+sidebar+'<div id="content">'+back+'<header id="firstHeading" class="page-header"><h1>'+html.escape(title)+'</h1></header>'
                     '<div id="mw-content-text" class="mw-content-ltr"><div class="mw-parser-output">'+body+'</div></div></div></main>'
-                    '<script>'+stub+'</script><script src="reader.js"></script></body></html>')
+                    '<script>'+stub+'</script><script src="reader.js"></script><script src="preview-collapsible.js"></script></body></html>')
         (directory/urls[title]).write_text(document,'utf8',newline='\n')
     return len(entries)

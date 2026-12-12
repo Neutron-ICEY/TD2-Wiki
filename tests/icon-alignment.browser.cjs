@@ -31,6 +31,7 @@ function measure(scope) {
       ['.td2-equipment-heading-layout','.td2-equipment-heading-text'],
       ['.td2-weapon-mod',':scope > div',':is(.td2-weapon-mod > .td2-icon)'],
       ['.td2-brand-infobox-frame','.td2-brand-original-name','.td2-brand-logo'],
+      ['.td2-skill-skin','.td2-skill-skin-name','.td2-skill-ring'],
       ['.td2-skill-inspector-head',':scope > div'],
       ['.td2-callout','.td2-callout-body','.td2-callout-icon'],
       ['.td2-home-news-caption',':scope > div','.td2-home-event-icon'],
@@ -103,8 +104,21 @@ function measure(scope) {
     if (parseFloat(getComputedStyle(h).paddingTop)>6 || Math.abs(h.offsetWidth-width)>1)
       result.boxes.push(['heading',h.textContent.slice(0,16),h.offsetWidth,width,getComputedStyle(h).paddingTop]);
   }
-  for (const e of root.querySelectorAll('.td2-inspector .td2-expertise-card .td2-talent-detail')) {
-    if (visible(e) && getComputedStyle(e).backgroundImage!=='none') result.boxes.push(['expertise',e.textContent.slice(0,12)]);
+  for (const e of root.querySelectorAll('.td2-weapon-section > :is(.td2-weapon-skins,.td2-weapon-facts,.td2-weapon-range,.td2-weapon-control,.td2-weapon-mods)')) {
+    if (visible(e) && parseFloat(getComputedStyle(e).paddingInlineStart)>0)
+      result.boxes.push(['weapon inset',e.className,getComputedStyle(e).paddingInlineStart]);
+  }
+  for (const e of root.querySelectorAll('.td2-brand .td2-expertise-card .td2-talent-detail')) {
+    if (!visible(e)) continue;
+    const card = e.closest('.td2-expertise-card');
+    const heading = (card.closest('.td2-weapon-section') || card).previousElementSibling;
+    const title = heading?.matches('.mw-heading2') ? heading.querySelector('h2') : heading;
+    const bar = title?.getBoundingClientRect(), panel = e.getBoundingClientRect();
+    const label = e.querySelector('.td2-row-label')?.getBoundingClientRect();
+    if (!bar || !label || Math.abs(bar.left-panel.left)>1 || Math.abs(bar.right-panel.right)>1 ||
+        Math.abs(label.left-bar.left-10)>1 || parseFloat(getComputedStyle(title).paddingTop)>6 ||
+        getComputedStyle(e).backgroundImage!=='none' || getComputedStyle(e).backgroundColor==='rgba(0, 0, 0, 0)')
+      result.boxes.push(['expertise',bar?.left,panel.left,label?.left,bar?.height]);
   }
   for (const e of root.querySelectorAll('.td2-inspector .td2-row-label,.a-bonus-row .cnt')) {
     if (!visible(e)) continue;

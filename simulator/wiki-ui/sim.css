@@ -24,7 +24,6 @@
   --td2-named: var(--td2-text-named);
   --td2-gear-set: var(--td2-quality-gear-set-accent);
   --td2-gear-set-hi: color-mix(in srgb, var(--td2-gear-set) 75%, white);
-  --td2-exotic: var(--td2-quality-exotic-accent);
   --td2-white-tusk: #d4dce4;
 
   /* 核心属性色 */
@@ -1274,9 +1273,8 @@ table.hud-table tbody tr:hover {
   color: var(--td2-quality-heading-text);
   line-height: 1.25;
 }
+.picker-item.q-high_end .picker-item-name { color: #f5f5f5; }
 .picker-item.q-named .picker-item-name { color: var(--td2-named); }
-.picker-item.q-exotic .picker-item-name { color: var(--td2-exotic); }
-.picker-item.q-gear_set .picker-item-name { color: var(--td2-gear-set-hi); }
 
 .editor-row-label { justify-content: space-between; }
 .editor-choice {
@@ -2205,14 +2203,14 @@ details.hud-details[open] > summary { background: var(--a-sh-bg); }
 
 /* ---------- 套装与天赋：品牌 = 品牌黄（高端品质 #ffaf10，lootsystem §2，与方案 A 品牌页同色）、装备组 #5de182（§5.5）；天赋行 = 标准面板 + 品质条 */
 /* 套装加成 = 竖排的列表行：直角面板，上下统一 Light 线，只有左侧 4px 色条区分系列（品牌黄 = 品牌套装的品质色，与具名无关；装备组绿）。
- * 参照装备卡词条排法：整张列表共用列（subgrid），套装名 / 件数胶囊（复用 .td2-calculator-tag：999px 圆角、1px 线、黑 35% 底）/ 词条名 / 数值各成一列；
+ * 整张列表共用列（subgrid），套装名 / 件数胶囊 / 词条名 / 数值各成一列；
  * 数值靠右，右内边距 11px 与装备卡词条数值的右缩进相同，所以和右列装备卡的数字对齐。
  * 行结构由 loadout-panel.mjs 实验副本输出；只列带数值的属性词条，天赋在下方天赋列表 */
 .set-bonus-list { display: grid; grid-template-columns: max-content max-content minmax(0, 1fr) max-content; gap: 3px 0; }
 .set-bonus-pill { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; column-gap: 10px; min-height: 30px; padding: 3px 11px 3px 10px; border: 0; border-left: 4px solid #5de182; border-block: 1px solid var(--a-l-light); border-inline-end: 1px solid var(--a-l-light); background: var(--a-panel); color: #5de182; font-size: 13px; }
 /* 正式 .is-brand 设了四边 border-color（品牌色 38%），这里把上下线还原为 Light，避免品牌行出现黄色边框 */
 .set-bonus-pill.is-brand { border-color: var(--a-l-light); border-left-color: #ffaf10; background: var(--a-panel); color: #ffaf10; }
-.set-bonus-count { display: inline-flex; align-items: center; justify-self: start; padding: 0 6px; border: 1px solid color-mix(in srgb, currentColor 45%, transparent); border-radius: 999px; background: rgb(0 0 0 / .35); font-size: 11px; line-height: 1.35; white-space: nowrap; }
+.set-bonus-count { justify-self: start; color: inherit; border-color: color-mix(in srgb, currentColor 45%, transparent); }
 .set-bonus-name { min-width: 0; color: #fff; overflow-wrap: anywhere; }
 .set-bonus-value { justify-self: end; color: #fff; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .talent-row { padding: 9px 12px; border: 1px solid var(--a-l-light); background: var(--a-panel); }

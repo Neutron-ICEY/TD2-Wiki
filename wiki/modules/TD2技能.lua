@@ -69,7 +69,7 @@ local function tierName(i)
     return i == 8 and '超载' or '分阶 ' .. (i-1)
 end
 local function stats(data, marker)
-    local out = {'<div role="heading" aria-level="3" class="td2-talent-section-title td2-skill-stats-head">数值' .. marker .. '</div>',
+    local out = {'<div role="heading" aria-level="3" class="td2-talent-section-title td2-skill-stats-head">数值' .. marker .. '<span class="td2-skill-level">分阶 0</span></div>',
         '<dl class="td2-weapon-stats">'}
     for _,a in ipairs(data.stats) do
         local values = {}
@@ -83,15 +83,16 @@ end
 local function tierTable(frame, args, v, data, mode, meterStyle, tierNote)
     local meter = '<span class="td2-skill-meter" role="img" aria-label="分阶 0" title="分阶 0" style="' ..
         esc(meterStyle) .. '">' .. string.rep('<i></i>',data.segments) .. '</span>'
-    local out = {'<div role="heading" aria-level="3" class="td2-talent-section-title td2-skill-tiers-head">技能分阶' .. meter .. tierNote ..
-        '</div><div class="td2-skill-scroll"><table class="td2-skill-tiers" aria-label="' .. esc(v.name) .. ' ' ..
+    local out = {'<div role="heading" aria-level="3" class="td2-talent-section-title td2-skill-tiers-head">技能分阶' .. tierNote ..
+        '<span class="td2-skill-tier-hint">点击切换数值</span></div><div class="td2-skill-tierbar">' .. meter ..
+        '<span class="td2-skill-level">分阶 0</span></div><div class="td2-skill-scroll"><table class="td2-skill-tiers" aria-label="' .. esc(v.name) .. ' ' ..
         modeName[mode] .. ' 技能分阶"><tr><th scope="col">分阶</th>'}
     for _,name in ipairs(data.columns) do
         out[#out+1] = '<th scope="col">' .. esc(name) .. '</th>'
     end
     out[#out+1] = '</tr>'
     for i,fields in ipairs(data.rows) do
-        out[#out+1] = '<tr data-tier="' .. (i-1) .. '"><th scope="row"><span class="td2-skill-tier-row"><span class="td2-skill-indicator" aria-hidden="true"></span>' ..
+        out[#out+1] = '<tr data-tier="' .. (i-1) .. '"><th scope="row"><span class="td2-skill-tier-row">' ..
             '<span class="td2-skill-tier-label">' .. tierName(i) .. '</span></span></th>'
         for j,val in ipairs(fields) do
             local highlight = i==8 and val ~= data.rows[i-1][j]
@@ -102,7 +103,7 @@ local function tierTable(frame, args, v, data, mode, meterStyle, tierNote)
     out[#out+1] = '</table></div>'
     for i,talents in ipairs(data.talents) do
         for _,t in ipairs(talents) do
-            out[#out+1] = '<div class="td2-skill-tier-talent" data-talent-tier="' .. i .. '">' .. frame:expandTemplate{title='TD2天赋资料',
+            out[#out+1] = '<div class="td2-skill-tier-talent" data-talent-tier="' .. i .. '"><div class="td2-skill-unlock">' .. tierName(i+1) .. ' 解锁</div>' .. frame:expandTemplate{title='TD2天赋资料',
                 args={['名称']=esc(t.name) .. note(frame,args,v.id..'-'..t.id,mode),['描述']=frame:preprocess(t.description)}} .. '</div>'
         end
     end
@@ -125,7 +126,7 @@ local function workbench(frame,args,f,corners)
         out[#out+1] = '<div class="td2-skill-variant" data-panel="' .. v.id .. '" id="' .. esc(v.anchor or v.name) .. '"><div role="heading" aria-level="3" class="td2-skill-fallback-name">' .. esc(v.name) .. '</div>' ..
             table.concat(anchors) ..
             '<div class="td2-skill-inspector-head">' .. picture(v.icon,'72px') .. '<div><div class="td2-skill-inspector-name">' ..
-            esc(v.name) .. '</div><div class="td2-skill-inspector-en" lang="en">' .. esc(v.english) .. '</div></div>' ..
+            esc(v.name) .. '</div><div class="td2-skill-inspector-family">' .. esc(f.name) .. ' · 技能</div><div class="td2-skill-inspector-en" lang="en">' .. esc(v.english) .. '</div></div>' ..
             (v.spec_icon and '<span class="td2-skill-inspector-spec"' .. labelled(v.spec) .. '>' ..
                 picture(v.spec_icon,'48px') .. '</span>' or '') .. '</div>' ..
             (v.untranslated and frame:expandTemplate{title='未汉化',args={}} or '') ..
@@ -139,23 +140,29 @@ local function workbench(frame,args,f,corners)
             out[#out+1] = '<div class="td2-brand-panel td2-brand-' .. mode .. ' td2-skill-mode" data-skill-mode="' .. mode .. '">' ..
                 stats(v.modes[mode],note(frame,args,v.id,mode)) .. tierTable(frame,args,v,v.modes[mode],mode,f.meter_style,note(frame,args,f.tier_note_id,'shared')) .. '</div>'
         end
-        out[#out+1] = '</div>'
+        local source = v.source
+        local icon = source.icon and '<span class="td2-icon" aria-hidden="true">' .. picture(source.icon) .. '</span>' or ''
+        out[#out+1] = '<div role="heading" aria-level="3" class="td2-talent-section-title">获取</div>' ..
+            '<div class="td2-inspector-source td2-skill-source"><div class="td2-source-heading"><span class="td2-icon" aria-hidden="true">' ..
+            picture(v.icon) .. '</span> ' .. esc(v.name) .. '</div><div class="td2-acquisition-result"><p>' ..
+            esc(source.prefix) .. icon .. esc(source.text) .. '</p></div></div></div>'
     end
     return table.concat(out) .. '</div></div>'
 end
-local function attachments(frame,args,f)
-    local out = {title('改造模块')}
+local function attachments(frame,args,f,corners)
+    local out = {'<div class="a-hr" aria-hidden="true"></div>', title('改造模块'), '<div class="td2-skill-mods">'}
     local variants = {}
     for _,v in ipairs(f.variants) do variants[v.id] = v end
     for _,s in ipairs(f.mods) do
-        out[#out+1] = '<div class="td2-weapon-mod"><div><div role="heading" aria-level="3" class="td2-source-heading">' .. esc(s.name) .. '</div>'
+        out[#out+1] = '<div class="td2-skill-mod td2-frame">' .. corners .. '<div role="heading" aria-level="3" class="td2-source-heading">' .. esc(s.name) .. '</div>'
         for _,a in ipairs(s.attributes) do
             local ids = {}
             for _,id in ipairs(a.variants) do ids[#ids+1] = id end
             local subset = #ids > 0 and f.variants[#ids+1] ~= nil
-            local scope = #ids == 0 and ' <small title="适用变体未核实">[—]</small>' or ''
+            local hint = #ids == 0 and ' <small title="适用变体未核实">[—]</small>' or ''
+            local scope = ''
             if a.inactive then
-                scope = ' <small>当前版本未生效</small>' .. note(frame,args,a.note_id,'shared')
+                hint = ' <small>当前版本未生效</small>' .. note(frame,args,a.note_id,'shared')
             elseif subset then
                 local icons = {}
                 for _,id in ipairs(ids) do
@@ -164,8 +171,8 @@ local function attachments(frame,args,f)
                 end
                 scope = ' <span class="td2-skill-mod-variants">' .. table.concat(icons) .. '</span>'
             end
-            out[#out+1] = '<div class="td2-bonus-line"' .. (subset and ' data-linked-variants="'..table.concat(ids,' ')..'"' or '') .. '>' ..
-                esc(a.name) .. scope .. '</div>'
+            out[#out+1] = '<div class="td2-skill-mod-line"' .. (subset and ' data-linked-variants="'..table.concat(ids,' ')..'"' or '') .. '><span>' ..
+                esc(a.name) .. hint .. '</span>' .. scope .. '</div>'
         end
         local models = {}
         for _,m in ipairs(s.models) do
@@ -177,12 +184,11 @@ local function attachments(frame,args,f)
             models[#models+1] = '<li><span class="td2-skill-mod-name">' .. esc(m.name) .. spec .. '</span><small class="td2-skill-mod-effects">' ..
                 (#bonuses > 0 and table.concat(bonuses,'<br>') or '—') .. '</small></li>'
         end
-        local label = '插件型号 · ' .. #models
-        local context = f.mod_level and '<p class="td2-skill-mod-context">' .. esc(f.mod_level) .. ' 级 · 橙色品质</p>' or ''
-        out[#out+1] = '<div class="td2-models mw-collapsible mw-collapsed" data-expandtext="' .. label .. '" data-collapsetext="' ..
-            label .. '"><div class="mw-collapsible-content">' .. context .. '<ul>' .. table.concat(models) .. '</ul></div></div></div></div>'
+        local label = '插件型号 · ' .. #models .. (f.mod_level and ' · ' .. esc(f.mod_level) .. ' 级 · 橙色品质' or '')
+        out[#out+1] = '<div class="td2-skill-models mw-collapsible mw-collapsed" data-expandtext="' .. label .. '" data-collapsetext="' ..
+            label .. '"><div class="mw-collapsible-content"><ul>' .. table.concat(models) .. '</ul></div></div></div>'
     end
-    return table.concat(out)
+    return table.concat(out) .. '</div>'
 end
 function p.render(frame)
     local args = frame:getParent().args
@@ -191,23 +197,14 @@ function p.render(frame)
     local corners = frame:expandTemplate{title='TD2边框角节点',args={}}
     local out = {f.untranslated and frame:expandTemplate{title='未汉化',args={}} or '',
         '<div class="td2-brand td2-skills td2-control-palette td2-inspector" data-td2-inspector="skill" data-brand="' .. esc(f.page) .. '"><div class="td2-skill-english" lang="en">' ..
-        esc(f.english) .. '</div>', title('技能属性'), workbench(frame,args,f,corners), attachments(frame,args,f)}
+        esc(f.english) .. '</div>', title('技能属性'), workbench(frame,args,f,corners), attachments(frame,args,f,corners)}
     if f.skins[1] then
-        out[#out+1] = title('技能皮肤') .. '<ul class="td2-weapon-skins">'
+        out[#out+1] = title('技能外观') .. '<ul class="td2-skill-skins">'
         for _,s in ipairs(f.skins) do
-            out[#out+1] = '<li class="td2-weapon-skin-card td2-frame td2-surface">' .. corners ..
-                '<div class="td2-weapon-skin-art">' .. picture(s.image) .. '</div><div class="td2-weapon-skin-name">' .. esc(s.name) .. '</div></li>'
+            out[#out+1] = '<li class="td2-skill-skin td2-frame">' .. corners ..
+                '<div class="td2-skill-ring">' .. picture(s.image) .. '</div><div class="td2-skill-skin-name">' .. esc(s.name) .. '</div></li>'
         end
         out[#out+1] = '</ul>'
-    end
-    out[#out+1] = title('制作与获取')
-    for i,v in ipairs(f.variants) do
-        if i > 1 then out[#out+1] = '<div class="td2-divider-soft" aria-hidden="true"></div>' end
-        local source = v.source
-        local icon = source.icon and '<span class="td2-icon" aria-hidden="true">' .. picture(source.icon) .. '</span>' or ''
-        out[#out+1] = '<div role="heading" aria-level="3" class="td2-source-heading"><span class="td2-icon" aria-hidden="true">' .. picture(v.icon) ..
-            '</span> ' .. esc(v.name) .. '</div><div class="td2-acquisition-result"><p>' ..
-            esc(source.prefix) .. icon .. esc(source.text) .. '</p></div>'
     end
     if mw.text.trim(args['其他机制'] or '') ~= '' then
         out[#out+1] = title('其他资料') .. frame:preprocess(args['其他机制'])

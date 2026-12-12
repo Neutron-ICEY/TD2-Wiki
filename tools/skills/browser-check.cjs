@@ -109,7 +109,11 @@ async function main() {
       const checks = await page.evaluate(({family,attrs,pools,meter,expertiseLimit,assetNames,notes,expectedMods})=>{
         const all=(selector,node=document)=>Array.from(node.querySelectorAll(selector));
         const require=(condition,message)=>{if(!condition)throw Error(family.name.zh+' '+message);};
-        const assetIs=(img,id)=>img && decodeURIComponent(new URL(img.currentSrc).pathname).endsWith('/images/'+assetNames[id]);
+        const assetIs=(img,id)=>{
+          if(!img) return false;
+          const file=decodeURIComponent(new URL(img.currentSrc).pathname);
+          return file.endsWith('/images/'+assetNames[id]) || (file.includes('/images/thumbs/') && file.endsWith('/'+assetNames[id]+'.png'));
+        };
         const tally={states:0,readings:0,tierCells:0,missing:0,models:0,rewards:0,skins:0,phoenixes:0,notes:0,maxOffset:0};
         const suffix=a=>{
           if(a.bonus==='Percentage') return '%';
@@ -122,7 +126,7 @@ async function main() {
           return a.key==='drone_bombardier_bomb_radius_flat_Bonus'?'米':'';
         };
         const tabs=all('[role=tab]'), root=document.querySelector('.td2-skills');
-        const chapters=['技能属性','改造模块',...(family.skins.length?['技能皮肤']:[]),'制作与获取',...(Object.keys(notes).length?['注释']:[]),'技能导航'];
+        const chapters=['技能属性','改造模块',...(family.skins.length?['技能外观']:[]),...(Object.keys(notes).length?['注释']:[]),'技能导航'];
         const toc=all('#toc li a');
         require(JSON.stringify(toc.map(a=>decodeURIComponent(a.hash.slice(1))))===JSON.stringify(chapters),'public sections only in the TOC');
         for(const a of toc) require(document.getElementById(decodeURIComponent(a.hash.slice(1))),'TOC destination');
@@ -138,8 +142,8 @@ async function main() {
           }else if(id.endsWith('-tiers')){
             require(marks.length===family.variants.length*2 && marks.every(a=>a.closest('.td2-skill-tiers-head')),'tier gate references');
           }else{
-            require(marks.length===1 && marks[0].closest('.td2-bonus-line')?.textContent.includes('当前版本未生效') &&
-              !marks[0].closest('.td2-bonus-line').hasAttribute('data-linked-variants'),'inactive battery reference');
+            require(marks.length===1 && marks[0].closest('.td2-skill-mod-line')?.textContent.includes('当前版本未生效') &&
+              !marks[0].closest('.td2-skill-mod-line').hasAttribute('data-linked-variants'),'inactive battery reference');
           }
           for(const mark of marks) require(item.querySelector('a[href="#'+mark.parentElement.id+'"]'),'footnote return link');
           tally.notes++;
@@ -149,16 +153,15 @@ async function main() {
         require(!root.querySelector('[data-panel] :is(h2,h3,h4),[data-panel] .td2-skill-overview .td2-talent-icon'),'variant TOC or duplicate artwork');
         require(tabs.length===family.variants.length,'tab count');
         require(!root.querySelector('.td2-skill-rail details') && !root.textContent.includes('手柄操作'),'keyboard controls only');
-        const gallery=all('.td2-weapon-skin-card',root);
+        const gallery=all('.td2-skill-skin',root);
         require(gallery.length===family.skins.length,'all native skin items');
         gallery.forEach((card,i)=>{
-          const art=card.querySelector('.td2-weapon-skin-art'), img=art.querySelector('img');
+          const art=card.querySelector('.td2-skill-ring'), img=art.querySelector('img');
           const rect=art.getBoundingClientRect(), pic=img.getBoundingClientRect();
           require(assetIs(img,family.skins[i].asset_ref) && img.naturalWidth===img.naturalHeight,'original square canvas');
           const ring=getComputedStyle(art,'::before'), style=getComputedStyle(img);
-          require(rect.width>0 && Math.abs(rect.width-rect.height)<1 &&
-            Math.abs(rect.width*.95-pic.width)<1 && Math.abs(rect.height*.95-pic.height)<1 &&
-            Math.abs(pic.left+pic.right-rect.left-rect.right)<1 && Math.abs(pic.top+pic.bottom-rect.top-rect.bottom)<1 &&
+          require(rect.width===96 && ring.width==='80px' && ring.height==='80px' && pic.width===72 && pic.height===72 &&
+            Math.abs(pic.left+pic.right-2*rect.left-art.clientWidth)<1 && Math.abs(pic.top+pic.bottom-rect.top-rect.bottom)<1 &&
             ring.borderRadius==='50%' && ring.backgroundColor!=='rgba(0, 0, 0, 0)' &&
             style.maskImage.includes('97%') && style.maskImage.includes('100%'),'centered circular skin and soft edge');
           if(['skill-skin-skill-skin-shield-shd','skill-skin-skill-skin-drone-shd'].includes(family.skins[i].asset_ref)){
@@ -177,11 +180,11 @@ async function main() {
           }
           tally.skins++;
         });
-        const definitions=family.sockets.filter(s=>s.slot!=='SkillSkin'), mods=all('.td2-weapon-mod',root);
+        const definitions=family.sockets.filter(s=>s.slot!=='SkillSkin'), mods=all('.td2-skill-mod',root);
         require(mods.length===definitions.length,'mod slot count');
         mods.forEach((mod,i)=>{
           const slot=definitions[i];
-          all('.td2-bonus-line',mod).forEach((row,j)=>{
+          all('.td2-skill-mod-line',mod).forEach((row,j)=>{
             const ids=Object.values(slot.panel_links)[j], icons=all('.td2-skill-mod-variants img',row);
             require(icons.length===(ids.length===tabs.length?0:ids.length),'variant qualifiers');
             icons.forEach((img,k)=>{
@@ -189,12 +192,14 @@ async function main() {
               require(assetIs(img,v.symbol_ref) && img.alt==='' && img.closest('[role="img"]')?.getAttribute('aria-label')===v.name.zh,'mod variant icon and name');
             });
           });
-          const details=mod.querySelector('details');
-          details.open=true;
+          const details=mod.querySelector('.td2-skill-models');
+          const toggle=details.querySelector('.mw-collapsible-toggle');
+          require(toggle.offsetWidth && details.classList.contains('mw-collapsed'),'visible plugin switch');
+          toggle.click();
           const items=all('li',details);
           const models=slot.mods.filter(m=>!['developer_item','developer_cache'].includes(m.availability));
           require(items.length===models.length,'player model count');
-          require(details.querySelector('.td2-skill-mod-context')?.textContent==='40 级 · 橙色品质','level and quality');
+          require(toggle.textContent==='插件型号 · '+items.length+' · 40 级 · 橙色品质' && items.every(item=>item.offsetHeight>0),'level and quality');
           items.forEach((li,j)=>{
             const model=models[j], label=li.querySelector('.td2-skill-mod-name'), effect=li.querySelector('.td2-skill-mod-effects');
             const spec=label.querySelector('.td2-icon');
@@ -222,7 +227,8 @@ async function main() {
             if(!rolls.length && !fixed.length) require(effect.textContent==='—','unbound mod');
             tally.models++;
           });
-          details.open=false;
+          toggle.click();
+          require(items.every(item=>!item.offsetHeight),'plugin switch closes');
         });
         const sources=all('.td2-acquisition-result',root);
         require(sources.length===tabs.length,'acquisition entry count');
@@ -272,15 +278,15 @@ async function main() {
               headSpec.title===v.specialization.name.zh && head.right-spec.right<=20 && spec.left>head.left+head.width/2 &&
               Math.abs((spec.top+spec.bottom-head.top-head.bottom)/2)<2,'specialization icon at the right of the head card');
           }
-          if(i>0) require(heading.previousElementSibling.matches('.td2-divider-soft'),'source divider');
+          require(sources[i].closest('[data-panel]')===active && sources[i].offsetHeight>0,'source follows variant');
           for(const mode of ['pve','pvp']) {
             all('.td2-brand-mode-controls button').find(b=>b.textContent.trim().toLowerCase()===mode).click();
             const block=active.querySelector('.td2-skill-mode:not([hidden])');
             require(block.dataset.skillMode===mode,'mode');
-            const scroll=block.querySelector('.td2-skill-scroll'), tierHeading=scroll.previousElementSibling;
+            const scroll=block.querySelector('.td2-skill-scroll'), tierHeading=block.querySelector('.td2-skill-tiers-head');
             require(tierHeading.firstChild.textContent==='技能分阶' && !tierHeading.querySelector('img'),'tier heading without a core icon');
             const statsHead=block.querySelector('.td2-skill-stats-head');
-            require(statsHead.textContent.trim()==='数值' && !statsHead.querySelector('img,.td2-skill-meter') &&
+            require(statsHead.firstChild.textContent==='数值' && !statsHead.querySelector('img,.td2-skill-meter') &&
               statsHead.nextElementSibling.matches('.td2-weapon-stats'),'standalone stats heading');
             require(scroll.querySelector('table').getBoundingClientRect().width+1>=scroll.clientWidth,'full-width tier table');
             const radios=all('[role=radio]',block), stats=all('[data-attribute]',block);
@@ -289,13 +295,10 @@ async function main() {
             const nativeTiers=mode==='pvp' && v.tiers.pvp_override ? v.tiers.pvp_override : v.tiers.pve;
             const headers=all('th[scope=col]',block).slice(1).map(th=>th.textContent);
             require(headers.length===new Set(headers).size,'unique tier column names');
-            const track=tierHeading.querySelector('.td2-skill-meter');
+            const track=block.querySelector('.td2-skill-tierbar .td2-skill-meter');
             require(track && tierHeading.firstChild.textContent==='技能分阶' && !scroll.querySelector('.td2-skill-meter') &&
               all('.td2-skill-meter',block).length===1,'one meter after the tier heading text');
-            const titleText=document.createRange();
-            titleText.selectNodeContents(tierHeading.firstChild);
-            const gap=track.getBoundingClientRect().left-titleText.getBoundingClientRect().right;
-            require(gap>=0 && gap<=16,'meter adjacent to the heading');
+            require(track.parentElement.previousElementSibling===tierHeading,'meter beneath tier heading');
             const segments=all('i',track), reference=segments.map(n=>n.getBoundingClientRect());
             for(const [tier,row] of expected.entries()) {
               radios[tier].click();
@@ -343,11 +346,11 @@ async function main() {
                 const actual=cell.querySelector('[data-tier-values]').textContent;
                 require(cell.dataset.attribute===columns[j] && cell.querySelector('dt').textContent===a.label.zh,'field order');
                 if(raw===null) {
-                  require(actual==='—' && !cell.querySelector('small:not([hidden])'),'unresolved value with no suffix');
+                  require(actual==='—' && !cell.querySelector('small:not([hidden],.td2-skill-base)'),'unresolved value with no suffix');
                   tally.missing++;
                 } else {
                   const units=suffix(a);
-                  require((cell.querySelector('small:not([hidden])')?.textContent||'')===units,'panel unit '+a.key);
+                  require((cell.querySelector('small:not([hidden],.td2-skill-base)')?.textContent||'')===units,'panel unit '+a.key);
                   const digits=Math.max(a.decimals,['秒','米'].includes(units) && a.key!=='pulse_howl_mark_radius_Final'?1:0);
                   require((actual.split('.')[1]||'').length===digits,'panel precision '+a.key);
                   const steps={Ceiling:1,Floor:1,Nearest:1,NearestTenth:.1,NearestHalf:.5};
@@ -368,8 +371,8 @@ async function main() {
         }
         return tally;
       },{family,attrs:records.attributes,pools:records.attachments.pools,meter:records.tier_meter,expertiseLimit,assetNames,notes,expectedMods});
-      const lastTab=page.getByRole('tab').last();
-      await lastTab.click();
+      const lastTab=page.locator('[role=tab]').last();
+      if (family.variants.length>1) await lastTab.click();
       const heading=page.getByRole('heading',{level:2,name:/^技能属性/});
       const workbench=page.locator('.td2-skill-workbench');
       const headingBox=await heading.boundingBox(), benchBox=await workbench.boundingBox();
@@ -378,10 +381,8 @@ async function main() {
       assert(headingBox && benchBox && englishBox && englishBox.y+englishBox.height<=headingBox.y &&
         headingBox.y+headingBox.height<=benchBox.y && Math.abs(headingBox.x-benchBox.x)<1 &&
         Math.abs(headingBox.width-benchBox.width)<1,'visible full-width chapter between English name and workbench');
-      const toggle=heading.getByRole('button',{name:'收起技能属性'});
-      assert.equal(await toggle.getAttribute('aria-controls'),await workbench.getAttribute('id'));
-      await toggle.click();
-      assert.equal(await workbench.isVisible(),false,'collapses the entire workbench');
+      assert.equal(await heading.getByRole('button').count(),0);
+      assert(await workbench.isVisible(),'static workbench');
       assert(await page.getByRole('heading',{level:2,name:/^改造模块/}).isVisible(),'next chapter stays visible');
       const contents=page.locator('#toc a');
       await contents.last().click();
@@ -390,7 +391,7 @@ async function main() {
       await page.waitForFunction(()=>decodeURIComponent(location.hash)==='#技能属性' &&
         document.getElementById('技能属性').getBoundingClientRect().top>=-1 &&
         document.getElementById('技能属性').getBoundingClientRect().top<innerHeight/2);
-      assert(await workbench.isVisible(),'the first TOC item reopens the chapter');
+      assert(await workbench.isVisible(),'the first TOC item reaches the chapter');
       assert.equal(await lastTab.getAttribute('aria-selected'),'true','TOC preserves selected variant');
       results.families++; results.variants+=family.variants.length;
       results.tierSelections+=checks.states; results.statReadings+=checks.readings; results.tierCells+=checks.tierCells; results.unresolved+=checks.missing;
@@ -420,7 +421,7 @@ async function main() {
     const pointer=await bulwark.evaluate(link=>{
       const card=link.closest('.td2-navbox-card'), nav=document.querySelector('.td2-skill-nav .td2-navbox-current');
       return [getComputedStyle(card).outlineStyle,getComputedStyle(link).outlineStyle,getComputedStyle(link,'::after').outlineStyle,
-        getComputedStyle(card).backgroundColor===getComputedStyle(nav).backgroundColor];
+        getComputedStyle(card).backgroundColor===getComputedStyle(nav,'::after').backgroundColor];
     });
     assert.deepEqual(pointer,['none','none','none',true],'mouse selection uses navbox fill without a focus outline');
     await bulwark.press('ArrowRight');
@@ -470,7 +471,7 @@ async function main() {
             clipped:t.getBoundingClientRect().right>area.right+1 || t.scrollWidth>t.clientWidth+1};
         });
         assert(!layout.overflow && !layout.clipped,family+' content bounds '+width);
-        if(family==='脉冲'||family==='蜂窝') assert(layout.rows.every(n=>n===layout.rows[0]),'balanced six variants '+width);
+        if(family==='脉冲'||family==='蜂窝') assert(layout.rows.reduce((a,b)=>a+b,0)===6 && layout.rows.every((n,i)=>i===layout.rows.length-1?n<=layout.rows[0]:n===layout.rows[0]),'six tiles wrap at the available width '+width);
         if(variant==='嚎叫'){
           const block=active.locator('[data-skill-mode=pve]');
           await block.locator('tr[data-tier="1"]').evaluate(row=>row.click());
@@ -498,23 +499,23 @@ async function main() {
         await checkWorkbenchGap(page);
         assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name+' viewport '+width);
         const panel=page.locator('[data-panel]:not([hidden]) .td2-skill-mode:not([hidden])');
-        assert.equal(await panel.locator('.td2-skill-tiers-head .td2-skill-meter:visible').count(),1);
+        assert.equal(await panel.locator('.td2-skill-tierbar .td2-skill-meter:visible').count(),1);
         assert.equal(await panel.locator('tbody .td2-skill-meter').count(),0);
-        const tabs=page.getByRole('tab');
+        const tabs=page.locator('.td2-skill-tab [role=tab]');
         const count=checkAll ? await tabs.count() : 1;
         for(let index=0;index<count;index++) {
           if(index) await tabs.nth(index).evaluate(tab=>tab.click());
           const [hero,...cards]=await page.locator('.td2-skill-rail').evaluate(rail=>[
             rail.querySelector('.td2-skill-family'),...rail.querySelectorAll('[data-for-variant]:not([hidden]) .td2-skill-rail-card')
           ].map(node=>node.getBoundingClientRect().toJSON()));
-          const first=cards[0], last=cards.at(-1), where=name+' '+index+' @ '+width;
+          const first=cards[0], where=name+' '+index+' @ '+width;
           assert(cards.length>0 && cards.every((card,i)=>!i ||
             (card.left===first.left && card.right===first.right && cards[i-1].bottom<card.top)),'stacked variant cards '+where);
           const contentWidth=await page.locator('.td2-skills').evaluate(el=>el.clientWidth);
-          if(contentWidth<=432 || contentWidth>912) {
+          if(contentWidth>980) {
             assert(hero.bottom<first.top && hero.left===first.left && hero.right===first.right,'three-card column '+where);
           } else {
-            const offset=Math.max(Math.abs(hero.top-first.top),Math.abs(hero.bottom-last.bottom));
+            const offset=Math.abs(hero.top-first.top);
             assert(hero.right<first.left && offset<.1,'flush adjacent cards '+where);
             results.maxRailEdgeOffsetPx=Math.max(results.maxRailEdgeOffsetPx,offset);
           }
@@ -526,7 +527,7 @@ async function main() {
         if(width===482 && name==='蜂窝'){
           await panel.locator('[data-tier="4"]').click();
           await panel.screenshot({path:path.join(dir,'蜂窝-窄屏分阶.png')});
-          await page.locator('.td2-weapon-skin-card').first().scrollIntoViewIfNeeded();
+          await page.locator('.td2-skill-skin').first().scrollIntoViewIfNeeded();
           await page.screenshot({path:path.join(dir,'蜂窝-窄屏皮肤.png')});
         }
         if(width===390 && name==='无人机') await page.screenshot({path:path.join(dir,'无人机-窄屏.png')});
@@ -575,21 +576,21 @@ async function captureReleaseEvidence(page,base,dir,records,weaponPage,results,f
     for(const [i,n] of radii.entries()){
       await panel.locator('[role=radio]').nth(i).evaluate(row=>row.click());
       assert.equal(await radius.locator('[data-tier-values]').textContent(),String(n));
-      assert.equal(await radius.locator('small').textContent(),'米');
+      assert.equal(await radius.locator('small:not(.td2-skill-base)').textContent(),'米');
       await shot(panel,'嚎叫-'+mode+'-'+(i===7?'超载':'分阶'+i));
     }
   }
   await page.locator('.td2-brand-mode-controls button').filter({hasText:'PvE'}).click();
   for(const family of ['护盾','无人机']){
     await visit(family);
-    await shot(page.locator('.td2-weapon-skins'),family+'-圆框皮肤');
+    await shot(page.locator('.td2-skill-skins'),family+'-圆框皮肤');
   }
   for(const [family,slotName] of [['脉冲','线圈槽位'],['化学物质发射器','']]){
     await visit(family);
-    const target=slotName?page.locator('.td2-weapon-mod').filter({hasText:slotName}).filter({hasText:'指向型发射器'}):
-      page.locator('.td2-weapon-mod').filter({hasText:'碳黑填料'});
+    const target=slotName?page.locator('.td2-skill-mod').filter({hasText:slotName}).filter({hasText:'指向型发射器'}):
+      page.locator('.td2-skill-mod').filter({hasText:'碳黑填料'});
     assert.equal(await target.count(),1,family+' modifier evidence');
-    await target.locator('details').evaluate(el=>{el.open=true;});
+    await target.locator('.td2-skill-models > .mw-collapsible-toggle').click();
     await shot(target,family+'-插件型号与加成');
   }
   const owners=Object.values(records.families);
@@ -604,7 +605,7 @@ async function captureReleaseEvidence(page,base,dir,records,weaponPage,results,f
       await refs.locator('a[href="'+hash+'"]').click();
       const mark=page.locator(hash);
       assert(await mark.isVisible(),'backlink opens annotated panel '+hash);
-      const section=mark.locator('xpath=ancestor::*[contains(@class,"td2-skill-overview") or contains(@class,"td2-skill-tiers-head") or contains(@class,"td2-bonus-line")][1]');
+      const section=mark.locator('xpath=ancestor::*[contains(@class,"td2-skill-overview") or contains(@class,"td2-skill-tiers-head") or contains(@class,"td2-skill-mod-line")][1]');
       const variant=await mark.evaluate(el=>el.closest('[data-panel]')?.id);
       await shot(section,family+'-'+(variant||'偏离持续时间')+'-脚注位置');
       const body=await mark.locator('a').getAttribute('href');
@@ -629,7 +630,7 @@ async function captureReleaseEvidence(page,base,dir,records,weaponPage,results,f
       const sheet=[...document.styleSheets].find(s=>s.href?.endsWith('/reader.css'));
       const rules=[...sheet.cssRules];
       let count=0;
-      for(let i=rules.length-1;i>=0;i--) if(rules[i].selectorText?.includes('.td2-skills .td2-weapon-skin')){
+      for(let i=rules.length-1;i>=0;i--) if(rules[i].selectorText?.includes('.td2-skills .td2-skill-skin')){
         sheet.deleteRule(i);count++;
       }
       return count;
