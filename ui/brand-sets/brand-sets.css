@@ -1170,6 +1170,21 @@ body:has([data-td2-js-editor]) #td2-page-actions :is(a#td2-js-edit-entry, #td2-j
 #wiki-body .mw-parser-output .mw-references-wrap { margin-top: 1rem; font-size: 13px; color: #cfcfcf; }
 #wiki-body sup.reference a { color: var(--a-orange); text-decoration: none; }
 
+/* ---------- 入口列表（总览页）：.td2-hub-list 包住的条目列表 = 背包行（无品质）：名称粗体、说明浅灰，整行可点，悬停白 20% */
+.td2-hub-list > ul { display: grid; gap: 6px; margin: 1rem 0 0; padding: 0; list-style: none; }
+.td2-hub-list > ul > li { position: relative; isolation: isolate; display: block; min-height: 52px; margin: 0; padding: 14px 16px 14px 20px;
+  padding-inline-end: 40px; border-block: 1px solid var(--a-l-light); color: var(--a-muted); line-height: 1.5; transition: box-shadow 140ms ease;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 12'%3E%3Cpath d='M1.5 1l5 5-5 5' fill='none' stroke='%23fff' stroke-opacity='.6' stroke-width='1.6'/%3E%3C/svg%3E") right 16px center / 8px 12px no-repeat, var(--a-panel); }
+.td2-hub-list > ul > li::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--a-l-heavy); }
+.td2-hub-list > ul > li > a:first-child { color: #fff; font-size: 16px; font-weight: 700; text-decoration: none; margin-inline-end: .35em; }
+.td2-hub-list > ul > li > a:first-child::after { content: ""; position: absolute; inset: 0; }
+.td2-hub-list > ul > li:hover { box-shadow: inset 0 0 0 999px rgb(255 255 255 / .2); }
+.td2-hub-list > ul > li:has(> a:first-child:focus-visible) { outline: 2px solid #fff; outline-offset: 2px; }
+.td2-hub-list > ul > li > a:first-child:focus-visible { outline: none; }
+.td2-hub-list > ul > li:active { box-shadow: none; background: var(--a-orange); color: #000; }
+.td2-hub-list > ul > li:active > a:first-child { color: #000; }
+@media (prefers-reduced-motion: reduce) { .td2-hub-list > ul > li { transition: none; } }
+
 /* ---------- 提示框（TD2提示框 / 机制页头）
  * 标准面板 + 左侧语义色实色块：蓝 = 校对/信息/指南，琥珀 = 变动/待补充，红 = 失效。
  * 图标为已登记的原生白色蒙版图，在色块上统一压成黑色。 */

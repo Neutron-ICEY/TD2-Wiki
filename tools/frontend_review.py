@@ -17,6 +17,8 @@ ROOT = Path(__file__).resolve().parents[1]
 PREVIEW_DATE = datetime(2026, 12, 9, 4, tzinfo=timezone.utc)
 ARTICLES = {
     'td2-home': 'home', 'weapon-index': 'weapon-index', 'equipment-index': 'equipment-index',
+    'hub-reference': 'hub-reference', 'hub-mechanics': 'hub-mechanics',
+    'hub-calculators': 'hub-calculators', 'hub-versions': 'hub-versions',
     'skill-index': 'skill-index', 'mechanic-threat': 'threat',
     'site-damage-simulator-guide': 'guide', 'crafting-acquisition-guide': 'crafting-acquisition',
     'prototype-index': 'prototype', 'mechanic-paradox-detail': 'paradox', 'resource-index': 'resources',

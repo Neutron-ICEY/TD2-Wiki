@@ -1,2 +1,4 @@
+<div class="td2-hub-list">
 * [[{{TD2页面地址|site-damage-simulator}}|配装伤害模拟器]] · 比较配装的武器伤害、爆发和持续输出
 * [[{{TD2页面地址|site-damage-simulator-guide}}|配装伤害模拟器使用指南]]
+</div>
