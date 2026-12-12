@@ -162,7 +162,9 @@ class WeaponProjection:
         self.n=native;self.rules=EquipmentRules(native);self.missing=[]
         skin_catalog=json.loads((ROOT/'data/equipment/weapon-skins.json').read_text('utf8'))
         self.skin_assets={r['uid']:r['asset_ref'] for r in skin_catalog['skins']}
-        self.unreleased_skin_uids=set(skin_catalog.get('unreleased',{}))
+        from .admission import Admission
+        self.admission=Admission.load(ROOT)
+        self.unreleased_skin_uids=self.admission.blocked()
         self.slot_names={}
         self.attribute_rolls=AttributeRolls(self.rules);self.art_bounds={}
         self.signatures=native.signature_weapons()

@@ -101,7 +101,7 @@ export function renderResultsPanel(container, result, baselineIndex, onExpand, c
   if (!result) {
     container.append(el('section', {className: 'hud-section'},
       el('div', {className: 'hud-sec-head'}, el('h2', {className: 'hud-sec-title'}, '模拟结果')),
-      el('p', {className: 'muted'}, '配装或场景已更改。点击上方「运行模拟」刷新结果。'),
+      el('p', {className: 'muted'}, '结果会在配装或场景变化后自动刷新。'),
     ));
     return;
   }

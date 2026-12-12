@@ -128,7 +128,8 @@ class Crafting:
 
     def scan(self):
         records={};blueprints=[];blueprint_uids=set();owners={}
-        unreleased=json.loads((self.root/'data/equipment/native-map.json').read_text('utf8')).get('unreleased_items',{})
+        from .admission import Admission
+        unreleased=Admission.load(self.root).blocked()
         for ns in ('hunter','rogue'):
             directory=self.native.file(ns+'/game system data/juice/item')
             found=subprocess.run(['rg','-l','^CraftingBlueprintItem |^ArmorItem |^WeaponItem ',str(directory),'-g','*.mitem'],capture_output=True,text=True,encoding='utf8')

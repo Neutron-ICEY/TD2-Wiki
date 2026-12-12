@@ -6,8 +6,12 @@ local modeName = {pve='PvE', pvp='PvP', shared='通用'}
 local function esc(s)
     return (tostring(s or ''):gsub('&','&amp;'):gsub('<','&lt;'):gsub('>','&gt;'):gsub('"','&quot;'))
 end
-local function picture(file, size, alt)
-    return '[[File:' .. file .. (size and '|' .. size or '') .. '|link=|alt=' .. esc(alt) .. ']]'
+-- 图片不带替代文字；无相邻名称的图标由容器 role="img" 与 aria-label 提供名称。
+local function picture(file, size)
+    return '[[File:' .. file .. (size and '|' .. size or '') .. '|link=|alt=]]'
+end
+local function labelled(text)
+    return ' role="img" aria-label="' .. esc(text) .. '" title="' .. esc(text) .. '"'
 end
 local function title(text)
     return '<h2>' .. esc(text) .. '</h2>'
@@ -28,9 +32,11 @@ local function controlList(shared, extra)
     return table.concat(lines)
 end
 local function rail(frame, family, corners)
+    local count = 0
+    for _ in ipairs(family.variants) do count = count + 1 end
     local out = {'<div class="td2-skill-rail"><div class="td2-frame td2-surface td2-skill-family">' .. corners ..
         '<div class="td2-skill-card-head">' .. esc(family.name) .. '</div><div class="td2-skill-banner">' ..
-        picture(family.banner,'440px') .. '</div></div>'}
+        picture(family.banner,'440px') .. '</div><span class="td2-skill-family-count" title="变体数">' .. string.format('%02d',count) .. '</span></div>'}
     local badge = frame:expandTemplate{title='TD2图标',args={['类别']='state',['键']='proficient'}}
     for _,v in ipairs(family.variants) do
         out[#out+1] = '<div class="td2-skill-rail-variant" data-for-variant="' .. v.id .. '"><div class="td2-skill-fallback-name">' .. esc(v.name) .. '</div>'
@@ -106,10 +112,9 @@ local function workbench(frame,args,f,corners)
     local out = {'<div class="td2-skill-workbench">',rail(frame,f,corners),'<div class="td2-skill-main">',
         '<div class="td2-skill-tabs td2-control-palette" aria-label="技能变体">'}
     for _,v in ipairs(f.variants) do
-        local spec = v.spec_icon and '<span class="td2-navbox-slot-watermark">' .. picture(v.spec_icon,nil,v.spec) .. '</span>' or ''
         out[#out+1] = '<div class="td2-navbox-card td2-frame td2-skill-tab" data-variant="' .. v.id .. '">' .. corners ..
-            '<span class="td2-navbox-icon">' .. picture(v.icon) .. '</span><span class="td2-navbox-name">[[#' .. v.name .. '|' ..
-            esc(v.name) .. ']]<small lang="en">' .. esc(v.english) .. '</small></span>' .. spec .. '</div>'
+            '<span class="td2-navbox-icon">' .. picture(v.icon) .. '</span><span class="td2-navbox-name">[[#' .. (v.anchor or v.name) .. '|' ..
+            esc(v.name) .. ']]<small lang="en">' .. esc(v.english) .. '</small></span></div>'
     end
     out[#out+1] = '</div>'
     for _,v in ipairs(f.variants) do
@@ -117,8 +122,14 @@ local function workbench(frame,args,f,corners)
         local descriptionNote = note(frame,args,v.id,'shared')
         local anchors = {}
         for _,alias in ipairs(v.aliases) do anchors[#anchors+1] = '<span id="' .. esc(alias) .. '"></span>' end
-        out[#out+1] = '<div class="td2-skill-variant" data-panel="' .. v.id .. '" id="' .. esc(v.name) .. '"><div role="heading" aria-level="3" class="td2-skill-fallback-name">' .. esc(v.name) .. '</div>' ..
-            table.concat(anchors) .. '<div class="td2-talent-description td2-skill-overview"><p>' .. copy .. descriptionNote .. '</p></div>'
+        out[#out+1] = '<div class="td2-skill-variant" data-panel="' .. v.id .. '" id="' .. esc(v.anchor or v.name) .. '"><div role="heading" aria-level="3" class="td2-skill-fallback-name">' .. esc(v.name) .. '</div>' ..
+            table.concat(anchors) ..
+            '<div class="td2-skill-inspector-head">' .. picture(v.icon,'72px') .. '<div><div class="td2-skill-inspector-name">' ..
+            esc(v.name) .. '</div><div class="td2-skill-inspector-en" lang="en">' .. esc(v.english) .. '</div></div>' ..
+            (v.spec_icon and '<span class="td2-skill-inspector-spec"' .. labelled(v.spec) .. '>' ..
+                picture(v.spec_icon,'48px') .. '</span>' or '') .. '</div>' ..
+            (v.untranslated and frame:expandTemplate{title='未汉化',args={}} or '') ..
+            '<div class="td2-talent-description td2-skill-overview"><p>' .. copy .. descriptionNote .. '</p></div>'
         if v.status[1] then
             local names = {}
             for _,name in ipairs(v.status) do names[#names+1] = esc(name) end
@@ -149,7 +160,7 @@ local function attachments(frame,args,f)
                 local icons = {}
                 for _,id in ipairs(ids) do
                     local v = variants[id]
-                    icons[#icons+1] = '<span class="td2-icon" title="' .. esc(v.name) .. '">' .. picture(v.icon,nil,v.name) .. '</span>'
+                    icons[#icons+1] = '<span class="td2-icon"' .. labelled(v.name) .. '>' .. picture(v.icon) .. '</span>'
                 end
                 scope = ' <span class="td2-skill-mod-variants">' .. table.concat(icons) .. '</span>'
             end
@@ -158,8 +169,8 @@ local function attachments(frame,args,f)
         end
         local models = {}
         for _,m in ipairs(s.models) do
-            local spec = m.spec_icon ~= '' and '<span class="td2-icon" title="' .. esc(m.spec) .. '">' ..
-                picture(m.spec_icon,nil,m.spec) .. '</span>' or ''
+            local spec = m.spec_icon ~= '' and '<span class="td2-icon"' .. labelled(m.spec) .. '>' ..
+                picture(m.spec_icon) .. '</span>' or ''
             local bonuses = {}
             for _,text in ipairs(m.bonuses) do bonuses[#bonuses+1] = esc(text) end
             if m.availability == 'unconfirmed' then bonuses[#bonuses+1] = '获取来源未证实' end
@@ -178,7 +189,8 @@ function p.render(frame)
     local f = mw.loadData('Module:TD2技能映射')[args['资料ID']]
     if not f then error('技能族资料身份未配置') end
     local corners = frame:expandTemplate{title='TD2边框角节点',args={}}
-    local out = {'<div class="td2-brand td2-skills td2-control-palette" data-brand="' .. esc(f.page) .. '"><div class="td2-skill-english" lang="en">' ..
+    local out = {f.untranslated and frame:expandTemplate{title='未汉化',args={}} or '',
+        '<div class="td2-brand td2-skills td2-control-palette td2-inspector" data-td2-inspector="skill" data-brand="' .. esc(f.page) .. '"><div class="td2-skill-english" lang="en">' ..
         esc(f.english) .. '</div>', title('技能属性'), workbench(frame,args,f,corners), attachments(frame,args,f)}
     if f.skins[1] then
         out[#out+1] = title('技能皮肤') .. '<ul class="td2-weapon-skins">'

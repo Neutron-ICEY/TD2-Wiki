@@ -73,6 +73,9 @@ UI_ICON_FILENAMES = {
     'wmod:MuzzleSocket': 'TD2-UI-ModMuzzle-Icon.png',
     'wmod:UnderbarrelSocket': 'TD2-UI-ModUnderbarrel-Icon.png',
     'wmod:MagazineSocket': 'TD2-UI-ModMagazine-Icon.png',
+    'proto:bg': 'TD2-UI-PrototypeBG-Pattern.png',
+    'proto:bg2': 'TD2-UI-PrototypeBG2-Pattern.png',
+    'proto:quality': 'TD2-UI-PrototypeQuality-Pattern.png',
 }
 SCHEMATIC_MARKER_SPRITES = (
     ('schematic:add', 'hunter/ui/spritesheets/ui_generic_menu_spritesheet_3.spritesheet', 923041048, (640, 640, 768, 768)),
@@ -231,11 +234,7 @@ def build_asset_manifest(prototype_crops=None):
         register(ui_icons, key, by_rel.get(rel))
     for key, fname in UI_ICON_FILENAMES.items():
         register(ui_icons, key, by_filename.get(fname))
-    info_sheet = 'hunter/ui/spritesheets/ui_frontend_spritesheet.spritesheet'
-    ui_icons['information'] = 'assets/ui/information.png'
     ui_icons['star'] = 'assets/ui/star.png'
-    if prototype_crops is not None:
-        prototype_crops.setdefault(info_sheet, {})[sprite_id('information')] = (ui_icons['information'], (128, 0, 256, 128))
     equipped_sheet = 'hunter/ui/spritesheets/ui_inventory_equipped_spritesheet.spritesheet'
     for slot, name, origin in [('primary', 'equipped_primary', (64, 0)),
                                ('secondary', 'equipped_secondARY', (64, 128)),
@@ -360,6 +359,8 @@ def build_asset_manifest(prototype_crops=None):
         'talents': talents_by_uid,
         'talentsByName': talents_by_name,
         'ui': ui_icons,
+        # Page titles come from the Registry so the runtime never hard-codes a Wiki address.
+        'pages': {'guide': next(e['title'] for e in entries if e['id'] == 'site-damage-simulator-guide')},
     }
     add_equipment_talent_icons(combat, prototype_data, manifest, prototype_crops)
     return manifest, referenced, search_index(aliases)
@@ -378,6 +379,10 @@ def write_bytes_if_changed(payload: bytes, target: Path):
         tmp.unlink(missing_ok=True)
 
 
+def information_icon(entries):
+    return next(row for row in entries if row['id'] == 'td2-ui-damage-simulator-information-icon')
+
+
 def assets():
     files = {p.name: p for p in (ROOT / 'simulator').glob('*.mjs')}
     if UI_DIR.is_dir():
@@ -389,9 +394,10 @@ def assets():
                 files[prefix + rel] = p
     files['ui/search/index.mjs'] = ROOT / 'ui/search/index.mjs'
     files['wiki-ui/compatibility.mjs'] = Path(__file__).with_name('huiji') / 'native-only.mjs'
-    for name in ('header.js', 'host.js', 'loader.js', 'picker-art.mjs', 'shell.css', 'loader.css'):
+    for name in ('artwork-ready.mjs', 'header.js', 'host.js', 'loader.js', 'picker-art.mjs', 'shell.css', 'loader.css'):
         files['ui/calculators/' + name] = ROOT / 'ui/calculators' / name
     files.update({
+        'assets/ui/information.png': ROOT / information_icon(json.loads(REGISTRY.read_bytes())['entries'])['source'],
         'sim/reader.css': ROOT / 'ui/brand-sets/brand-sets.css',
         'sim/reader.js': ROOT / 'ui/brand-sets/brand-sets.js',
         'sim/wiki-background.png': ROOT / 'assets/site/damage-simulator/TD2-UI-DamageSimulator-Background.png',
@@ -451,7 +457,7 @@ for (const root of document.querySelectorAll('[data-calculator="damage"]')) {
             payloads[url] = png(mask(cell) or cell.convert('RGBA'))
     allowed = files.keys() | payloads.keys()
     for group, entries in manifest.items():
-        if group == 'armorPicker':
+        if group in ('armorPicker', 'pages'):
             continue
         paths = entries.keys() if group == 'artFit' else entries.values()
         if missing := set(paths) - allowed - {None}:

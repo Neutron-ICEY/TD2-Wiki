@@ -1,6 +1,7 @@
 import json
 import re
 import unittest
+from current_identity import source_for
 import html
 from pathlib import Path
 from tools.equipment.wikitext import WikiSubset
@@ -41,7 +42,7 @@ class TalentNotesTests(unittest.TestCase):
             fields=[(t['id'],'shared' if t['mode']=='通用' else t['mode'].lower()) for t in catalog[uid]['talents']]
             self.assertCountEqual(fields,refs,page['title'])
     def test_existing_pve_note_is_on_name_and_absent_from_pvp(self):
-        raw=(ROOT/'wiki/pages/gear-sets/装备组-烈焰大炮.wiki').read_text('utf8')
+        raw=source_for('烈焰大炮').read_text('utf8')
         result=self.render(raw)
         note='从第4次连续爆头开始，只有该次爆头击杀目标，才会同时获得三项奖励。'
         self.assertEqual(result.count(note),1)

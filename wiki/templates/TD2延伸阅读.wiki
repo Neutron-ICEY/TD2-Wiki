@@ -1,0 +1,1 @@
+<includeonly><span class="td2-article-more">[[{{TD2页面地址|{{{1}}}}}{{#if:{{{锚点|}}}|#{{{锚点}}}}}|{{{2}}}]]</span></includeonly><noinclude>接在句末、指向详解页面的行内链接。参数 1 为目标页面的登记 ID，参数 2 为链接文字；可选「锚点」。</noinclude>

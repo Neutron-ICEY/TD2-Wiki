@@ -75,6 +75,20 @@ local function stats(r,base)
     end
     return '<dl class="td2-weapon-stats">'..table.concat(out)..'</dl>'
 end
+local function namedStats(r,base)
+    if r.kind~='named' or r.base_uid~=base['装备UID'] then return '' end
+    local out={}
+    for _,field in ipairs({{'damage_max','伤害'},{'rpm','每分钟射速'},{'magazine','弹匣'},{'optimal','最优距离'}}) do
+        local value,normal=r.stats[field[1]],base.stats[field[1]]
+        if type(value)=='number' and type(normal)=='number' and normal~=0 and value~=normal then
+            local difference=(value/normal-1)*100
+            local raw=field[1]=='damage_max' and '游戏物品定义原值 ' or ''
+            out[#out+1]=field[2]..' '..(difference>0 and '+' or '−')..num(math.abs(difference))..'%（'..raw..num(value)..' / '..num(normal)..'）'
+        end
+    end
+    if #out==0 then return '' end
+    return '<p class="td2-weapon-named-change">相对普通型号，'..table.concat(out,'，')..'。</p>'
+end
 local function attributes(frame,r,level)
     local core,other={},{}
     for _,a in ipairs(r.attributes or {}) do
@@ -84,10 +98,9 @@ local function attributes(frame,r,level)
         local line='<div class="td2-equipment-row td2-weapon-attribute">'..icon..'<span class="td2-row-value">'..value..frame:preprocess(a.name)..'</span></div>'
         local target=a.core and core or other;target[#target+1]=line
     end
-    local out={}
-    if #core>0 then out[#out+1]=section('核心属性',table.concat(core),level) end
-    if #other>0 then out[#out+1]=section('属性',table.concat(other),level) end
-    return #out>0 and '<div class="td2-weapon-attributes">'..table.concat(out)..'</div>' or ''
+    local body=table.concat(core)..table.concat(other)
+    if body=='' then return '' end
+    return section('属性','<div class="td2-weapon-attributes">'..body..'</div>',level)
 end
 local function talents(frame,r,effects,args)
     if r.random_talent then
@@ -222,11 +235,12 @@ end
 local function weaponGallery(frame,title,items,level,target)
     if not items or not items[1] then return '' end
     local corners=frame:expandTemplate{title='TD2边框角节点',args={}}
-    local link=target and '|link='..target or ''
     local cards={}
     for _,item in ipairs(items) do
         local name=item.name or item['装备名称']
-        local art=item.image and '<div class="td2-weapon-skin-art">[[File:'..item.image..'|256px'..link..'|alt='..esc(name)..']]</div>' or ''
+        -- Only a link to the weapon page needs a name; gallery art is otherwise decorative beside its caption.
+        local link=target and '|link='..target..'|alt='..esc(name) or '|link=|alt='
+        local art=item.image and '<div class="td2-weapon-skin-art">[[File:'..item.image..'|256px'..link..']]</div>' or ''
         cards[#cards+1]='<li class="td2-weapon-skin-card td2-frame td2-surface">'..corners..art..'<div class="td2-weapon-skin-name">'..frame:preprocess(name)..'</div></li>'
     end
     return section(title,'<ul class="td2-weapon-skins">'..table.concat(cards)..'</ul>',level)
@@ -331,23 +345,50 @@ local function expertise(frame,r)
     out[#out+1]='<div class="td2-equipment-row"><span class="td2-row-label">等级上限：</span><span class="td2-row-value">'..expertiseCap(r)..'级</span></div>'
     return '<div class="td2-expertise-card"><div class="td2-talent-detail"><div class="td2-talent-copy">'..table.concat(out)..'</div><div class="td2-talent-icon">'..frame:expandTemplate{title='TD2图标',args={['类别']='state',['键']='proficient'}}..'</div></div></div>'
 end
+local function dismantling(frame, record)
+    if record.kind == 'signature' then return '' end
+    local data = mw.loadData('Module:TD2武器分解数据')
+    local function rows(items)
+        local output = {}
+        for _, item in ipairs(items) do
+            local link = frame:expandTemplate{title='TD2物品', args={[1]=item.anchor}}
+            local quantity = item.chance < 100 and ('0 / ' .. num(item.amount)) or num(item.amount)
+            local condition = item.perk and ' title="' .. esc(data.perk) .. '"' or ''
+            local probability = item.chance < 100 and '<span class="td2-material-probability">[' .. num(item.chance) .. '%]</span>' or ''
+            output[#output+1] = '<div class="td2-material-row td2-material-' .. item.quality .. '"' .. condition ..
+                '><span class="td2-material-name">' .. link .. '</span><span class="td2-material-value"><span class="td2-material-quantity">' ..
+                quantity .. '</span>' .. probability .. '</span></div>'
+        end
+        return table.concat(output)
+    end
+    if record.kind == 'exotic' or record.kind == 'prototype' then
+        return '<div class="a-salv-single">' .. rows(data[record.kind]) .. '</div>'
+    end
+    local alloys = data.alloys[record.group]
+    if not alloys then error('武器类别分解规则未登记') end
+    return '<div class="a-salv-split"><div><div class="a-salv-hd">基础材料</div>' .. rows(data.base) ..
+        '</div><div class="a-hr v" aria-hidden="true"></div><div><div class="a-salv-hd">武器类别材料</div>' ..
+        rows(alloys) .. '</div></div>'
+end
+
 function p.render(frame)
     local args=frame:getParent().args
     local data=mw.loadData('Module:TD2装备映射');local id=args['资料ID'];local entity=data.entities[id]
     if not entity or not entity.weapons then error('武器资料身份未配置') end
     local effects=records.read(frame:preprocess(entity.fields['效果资料']))
     local sharedExpertise=hasSharedExpertise(entity.weapons)
-    local out={'<div class="td2-brand td2-weapons" data-brand="'..esc(entity.fields['装备名称'])..'">'}
+    local out={'<div class="td2-brand td2-weapons td2-inspector" data-td2-inspector="weapon" data-brand="'..esc(entity.fields['装备名称'])..'">'}
     for i,r in ipairs(entity.weapons) do
-        local named=i>1;local anchor=named and r['装备名称'] or '武器概览'
+        local named=i>1
         local level=named and 4 or 2
         if i==2 then out[#out+1]='<h2><span class="mw-headline">具名武器</span></h2><div class="td2-weapon-named-list">' end
         if i>2 then out[#out+1]='<div class="td2-weapon-named-divider" aria-hidden="true"></div>' end
-        out[#out+1]='<div class="td2-brand td2-equipment td2-weapon-unit td2-weapon-'..r.kind..'" id="'..esc(anchor)..'">'
+        -- MediaWiki assigns the named model's fragment to its h3 headline.
+        out[#out+1]='<div class="td2-brand td2-equipment td2-weapon-unit td2-weapon-'..r.kind..'"'..(named and '' or ' id="武器概览"')..'>'
         local art=''
         if r.image then
             local fit=r.art_fit
-            art='[[File:'..r.image..'|'..(fit and fit.width or 512)..'px|alt='..esc(r['装备名称'])..']]'
+            art='[[File:'..r.image..'|'..(fit and fit.width or 512)..'px|link=|alt=]]'
             if fit then
                 art='<div class="td2-weapon-art-window" style="--weapon-art-ratio:'..(fit.w/fit.h)..';--weapon-art-width:'..math.min(fit.w*1.5,540)..'px"><div class="td2-weapon-art-image" style="width:'..(100*fit.width/fit.w)..'%;left:'..(-100*fit.x/fit.w)..'%;top:'..(-100*fit.y/fit.h)..'%;">'..art..'</div></div>'
             end
@@ -357,11 +398,13 @@ function p.render(frame)
         local iconKey=r.kind=='signature' and signatureIcons[r.specialization.uid] or groupIcons[r.group]
         local typeIcon=frame:expandTemplate{title='TD2图标',args={['类别']='weapon',['键']=iconKey}}
         out[#out+1]='<div class="td2-brand-top"><div class="td2-brand-name-en" lang="en">'..esc(r['英文原名'])..'</div><div class="td2-brand-bonus-header">'..frame:expandTemplate{title='品牌套装信息框',args={['套装全称']=r['装备名称'],['品质']=quality,['品质名称']=qualityName,['品质图标内容']=typeIcon,['图标内容']=art,['附加类']='td2-weapon-infobox',['章节标题']=named and '是' or '否'}}..'</div></div>'
+        out[#out+1]=require('Module:TD2资料映射').nameNotice(frame,r['装备UID'],named)
         if r.description and r.description~='' then out[#out+1]='<p class="td2-equipment-flavor">'..frame:preprocess(r.description):gsub('\n','<br>')..'</p>' end
         local sublevel=named and level or level+1
-        local properties=section('核心数值',stats(r,entity.weapons[1]),sublevel)..attributes(frame,r,sublevel)..section('天赋',talents(frame,r,effects,args),sublevel)..section('武器控制力',controls(frame,r)..charts(r),sublevel)..section('伤害递减',range(r),sublevel)..mods(frame,r,sublevel,data.entities)
+        local properties=section('核心数值',stats(r,entity.weapons[1])..namedStats(r,entity.weapons[1]),sublevel)..attributes(frame,r,sublevel)..section('天赋',talents(frame,r,effects,args),sublevel)..section('武器控制力',controls(frame,r)..charts(r),sublevel)..section('伤害递减',range(r),sublevel)..mods(frame,r,sublevel,data.entities)
         out[#out+1]=named and properties or section('武器属性',properties,level)
         out[#out+1]=section('制作与获取',sources(frame,r,named and r.stable_id or id,data),level)
+        out[#out+1]=section('分解产物',dismantling(frame,r),level)
         if not sharedExpertise then out[#out+1]=section('专精',expertise(frame,r),level) end
         out[#out+1]='</div>'
     end

@@ -7,8 +7,8 @@ from tools import identity
 from tools.equipment.wikitext import WikiSubset
 
 ROOT = Path(__file__).resolve().parents[1]
-LINK = '<span class="td2-attribute-link">[[威胁度|提升威胁度]]</span>'
-REDUCED_LINK = '<span class="td2-attribute-link">[[威胁度|降低威胁度]]</span>'
+LINK = '<span class="td2-attribute-link">[[游戏机制/威胁度与索敌机制|提升威胁度]]</span>'
+REDUCED_LINK = '<span class="td2-attribute-link">[[游戏机制/威胁度与索敌机制|降低威胁度]]</span>'
 
 
 class AttributeLinksTests(unittest.TestCase):
@@ -17,8 +17,15 @@ class AttributeLinksTests(unittest.TestCase):
 
     def test_target_is_registered_mechanic_not_equipment(self):
         entry = next(row for row in identity.registry(ROOT) if row['id'] == 'mechanic-threat')
-        self.assertEqual((entry['namespace'], entry['title']), (0, '威胁度'))
-        self.assertEqual(entry['source'], 'wiki/pages/mechanics/威胁度.wiki')
+        self.assertEqual((entry['namespace'], entry['title']), (0, '游戏机制/威胁度与索敌机制'))
+        self.assertEqual(entry['source'], 'wiki/pages/mechanics/威胁度与索敌机制.wiki')
+
+    def test_game_term_redirects_straight_to_the_mechanic(self):
+        rows = {row['id']: row for row in identity.registry(ROOT)}
+        alias = rows['mechanic-threat-alias']
+        self.assertEqual((alias['kind'], alias['namespace'], alias['title']), ('redirects', 0, '威胁度'))
+        self.assertEqual((ROOT / alias['source']).read_text('utf8'),
+                         '#REDIRECT [[' + rows['mechanic-threat']['title'] + ']]\n')
 
     def test_brands_share_link_and_keep_mode_values(self):
         for name, value in [('5.11 Tactical', '100'), ('贝尔斯通军火', '100'), ('戈兰装备有限公司', '150')]:
@@ -29,7 +36,7 @@ class AttributeLinksTests(unittest.TestCase):
 
     def test_named_equipment_uses_same_mapping_without_changing_number(self):
         rendered = self.reader.expand(source_for('灾祸装备').read_text('utf8'), {})
-        self.assertIn('50.0% [[威胁度|降低威胁度]]', [row.text for row in nodes(rendered, 'td2-row-value')])
+        self.assertIn('50.0% [[游戏机制/威胁度与索敌机制|降低威胁度]]', [row.text for row in nodes(rendered, 'td2-row-value')])
         self.assertIn(REDUCED_LINK, self.reader.template('TD2次属性名称', {'1': 'minor_attribute_reduced_threat'}))
         self.assertIn(LINK, self.reader.template('TD2词条名称', {'1': 'bonus_increased_threat'}))
 

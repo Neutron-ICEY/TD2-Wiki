@@ -12,7 +12,7 @@ test('all registered talents expose independent stable keys without descriptions
   }
 });
 test('existing note remains PvE only with unchanged manual text',()=>{
-  const text=fs.readFileSync('wiki/pages/gear-sets/装备组-烈焰大炮.wiki','utf8'),s=domain.create(text);
+  const text=fs.readFileSync(require('../tools/identity.cjs').page('set:f58bdd56638db2e1000381f5e2a7136c').source,'utf8'),s=domain.create(text);
   assert.deepEqual(s.blockers,[]);assert.equal(s.serialize().raw,text);
   const t=catalog[hotshot].talents.find(t=>t.name==='头痛欲裂'),key=fields.talentKey(t.id,'PvE');
   assert.equal(s.state.fields[key].value,'从第4次连续爆头开始，只有该次爆头击杀目标，才会同时获得三项奖励。');

@@ -21,7 +21,7 @@ class LuaBoundary:
         g.json_decode=lambda value:self.lua.table_from(json.loads(value),recursive=True)
         g.decode=lambda value,*_:html.unescape(value)
         g.nowiki=lambda value:html.escape(str(value)).replace('[','&#91;').replace(']','&#93;')
-        g.read_module=lambda title:reader.sources.get('wiki/modules/'+title.split(':',1)[1]+'.lua') or (reader.root/'wiki/modules'/(title.split(':',1)[1]+'.lua')).read_text('utf8')
+        g.read_module=lambda title:reader.transclusion_source('modules',title.split(':',1)[1],'.lua')
         g.expand_template=lambda title,args:reader.template(title,{str(k):str(v) for k,v in g.dataBacking(args).items()})
         g.preprocess=lambda text:reader.expand(text,{})
         g.parent_title=lambda:reader.template_frames[-1][0] if reader.template_frames else ''

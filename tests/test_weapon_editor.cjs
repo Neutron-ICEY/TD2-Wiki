@@ -3,9 +3,10 @@ const database=require('../tools/equipment/database.cjs').load(),catalog=require
 const local=require('../ui/editor/src/local-session.js'),scope=require('../ui/editor/src/page-scope.js');
 test('weapon manual notes and prose roundtrip while fixed child facts remain read-only',()=>{
   const entity=Object.values(database.entities).find(e=>e.fields.装备名称==='ACS-12');
-  assert.equal(entity.page_title,'顶级武器-ACS-12');
+  assert.equal(entity.page_title,'常规武器/ACS-12');
   const named=entity.collections.武器型号资料.rows.find(r=>r.data.装备名称==='左边').data;
-  const entrance=fs.readFileSync('wiki/redirects/weapons/'+named.装备UID.toLowerCase()+'.wiki','utf8');
+  const key='weapon-named-'+named.装备UID.toLowerCase();
+  const entrance=fs.readFileSync(require('../tools/identity.cjs').registry().find(entry=>entry.id===key).source,'utf8');
   assert.equal(entrance.trim(),'#REDIRECT [['+entity.page_title+'#左边]]');
   assert(!scope.check(entrance,1).ok);
   const raw=fs.readFileSync(entity.source,'utf8'),session=local.create(raw,[],catalog.options);

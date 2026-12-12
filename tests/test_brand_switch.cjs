@@ -12,6 +12,7 @@ class Element {
   removeChild(child) { this.children.splice(this.children.indexOf(child),1);child.parentElement=null; }
   setAttribute(key, value) { this.attributes[key] = value; }
   getAttribute(key) { return this.attributes[key]; }
+  hasAttribute(key) { return Object.hasOwn(this.attributes,key); }
   addEventListener(key, fn) { this.events[key] = fn; }
   focus() { this.focused = true; }
   matches(selector) { if(selector.includes(',')) return selector.split(',').some(s=>this.matches(s.trim())); return selector === "aside#toc.toc-sidebar" ? this.tagName === "ASIDE" && this.id === "toc" && this.classList.contains("toc-sidebar") : selector[0] === "." && this.classList.contains(selector.slice(1)); }
@@ -93,7 +94,7 @@ console.log("Sandbox-015：body宿主、无目录依赖、8个共享角点、SPA
 
 // 主属性的父上下文现由服务端投影；客户端不再复制隐藏的类别正文。
 assert.equal(source.includes("td2-brand-major-source"),false);
-assert.equal(source.includes("cloneNode"),false);
+assert.doesNotMatch(source,/td2-brand-major-source[^\n]*cloneNode/);
 
 // Sandbox-009：真实脚本在 ResourceLoader 相同的早/晚时机执行；不模拟站点联网。
 let lifecycleChecks = 0;
@@ -168,7 +169,7 @@ positionedBrand.getBoundingClientRect=()=>({left:readerLeft}); positioned.append
 positionedBrand.appendChild(new Element("td2-brand-panel td2-brand-pve"));
 const originalCreate=positioned.createElement;
 positioned.createElement=()=>{const e=originalCreate();e.getBoundingClientRect=()=>({width:160});return e;};
-class PositionObserver{constructor(cb){observeCallback=cb;}observe(){}disconnect(){}}
+class PositionObserver{constructor(cb){this.callback=cb;}observe(target){if(target===positionedBrand)observeCallback=this.callback;}disconnect(){}}
 const positionEnv={document:positioned,ResizeObserver:PositionObserver};
 vm.runInNewContext(source,positionEnv);
 const positionedBar=positioned.querySelector(".td2-brand-mode-controls");

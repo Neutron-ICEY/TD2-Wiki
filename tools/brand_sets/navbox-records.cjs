@@ -4,8 +4,10 @@ const root = path.resolve(process.argv[2] || path.resolve(__dirname, '../..'));
 const parser = require(path.join(root, 'ui/editor/src/parser.js'));
 const registry = JSON.parse(fs.readFileSync(path.join(root, 'publishing/registry.json'), 'utf8'));
 const database = require('../equipment/database.cjs').load(root);
+require('../equipment/import.cjs').validateAdmission(root);
 const effectCatalog = require('../equipment/database.cjs').references(database);
-const pages = registry.entries.filter(row => row.kind === 'pages' && row.source.startsWith('wiki/pages/brands/') && row.namespace === 0);
+const pages = registry.entries.filter(row => row.kind === 'pages' && row.namespace === 0 &&
+  database.entities[row.related_entity]?.kind === 'brand_set');
 const records = pages.map(row => {
   const raw = fs.readFileSync(path.join(root, row.source), 'utf8');
   const main = parser.parse(raw, {textEnvelope: true}).main;

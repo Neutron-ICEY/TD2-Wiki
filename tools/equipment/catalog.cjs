@@ -37,17 +37,41 @@ function skillEditor(root){
 function data(root=path.resolve(__dirname,'../..'),records=require('./database.cjs').load(root)){
   return {catalog:[],options:{allowBody:true,equipmentCatalog:{...require('./projection.cjs').editor(records),...skillEditor(root)}}};
 }
-function lua(value){
-  if(value===null||value===undefined)return 'nil';
-  if(typeof value==='string')return '"'+value.replace(/\\/g,'\\\\').replace(/"/g,'\\"').replace(/[\x00-\x1f\x7f]/g,c=>'\\'+c.charCodeAt(0).toString().padStart(3,'0'))+'"';
-  if(typeof value!=='object')return String(value);
-  return '{ '+(Array.isArray(value)?value.map(lua):Object.entries(value).map(([k,v])=>'['+lua(k)+']='+lua(v))).join(',')+' }';
+const reserved=new Set('and break do else elseif end false for function goto if in local nil not or repeat return then true until while'.split(' '));
+function lua(value,{compact=false}={}){
+  const pad=compact?'':' ';
+  function encode(value){
+    if(value===null||value===undefined)return 'nil';
+    if(typeof value==='string')return '"'+value.replace(/\\/g,'\\\\').replace(/"/g,'\\"').replace(/[\x00-\x1f\x7f]/g,c=>'\\'+c.charCodeAt(0).toString().padStart(3,'0'))+'"';
+    if(compact && typeof value!=='object' && typeof value!=='boolean' && !Number.isFinite(value)){
+      throw new TypeError('Expected a finite Lua data literal');
+    }
+    if(typeof value!=='object')return String(value);
+    const entries=Array.isArray(value)?value.map(encode):Object.entries(value).map(([key,item])=>{
+      // AssetDependencies scans the literal ["image"] field in the generated module.
+      const bare=compact && key!=='image' && !reserved.has(key) && /^[A-Za-z_][A-Za-z0-9_]*$/.test(key);
+      return (bare?key:'['+encode(key)+']')+'='+encode(item);
+    });
+    return '{'+pad+entries.join(',')+pad+'}';
+  }
+  return encode(value);
 }
 function generate(root=path.resolve(__dirname,'../..'),check=false){
+  require('./import.cjs').validateAdmission(root);
   const entries=require('../identity.cjs').registry(root);
   const address=(kind)=>'<noinclude>由 Registry 派生；参数 1 为稳定登记 ID。</noinclude><includeonly>{{#switch:{{{1|}}}'+entries.filter(e=>e.kind===kind||(kind==='pages'&&e.kind==='redirects')).map(e=>'|'+e.id+'='+(kind==='assets'?e.title.split(':').slice(1).join(':'):e.title)).join('')+'|#default=}}</includeonly>';
-  const outputs={'wiki/templates/TD2资产.wiki':address('assets'),'wiki/templates/TD2页面地址.wiki':address('pages'),'wiki/modules/TD2编辑数据值.lua':'return {json='+lua(JSON.stringify(data(root)))+'}\n','wiki/modules/TD2效果映射.lua':'return '+lua(Object.fromEntries(references(root).map(r=>[r.id,r.modes])))+'\n',
-    'wiki/modules/TD2装备映射.lua':'return '+lua(require('./projection.cjs').reader(require('./database.cjs').load(root),{workspace:root}))+'\n'};
+  const registered = new Map(entries.map(entry => [entry.id, entry.source]));
+  const projections = {
+    'asset-address':address('assets'),
+    'page-address':address('pages'),
+    'equipment-editor-data-values':'return {json='+lua(JSON.stringify(data(root)))+'}\n',
+    'equipment-effect-mappings':'return '+lua(Object.fromEntries(references(root).map(r=>[r.id,r.modes])))+'\n',
+    'equipment-mapping-data':'return '+lua(require('./projection.cjs').reader(require('./database.cjs').load(root),{workspace:root}),{compact:true})+'\n'
+  };
+  const outputs = Object.fromEntries(Object.entries(projections).map(([id, text]) => {
+    if (!registered.has(id)) throw new Error('Missing registered equipment projection: '+id);
+    return [registered.get(id), text];
+  }));
   const registry=JSON.parse(fs.readFileSync(path.join(root,'publishing/registry.json'),'utf8')),generation=require('../generation.cjs');
   generation.apply(generation.plan(root,outputs,registry,'tools/equipment/catalog.cjs@v1'),check);
 }

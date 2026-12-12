@@ -92,18 +92,31 @@ def project(root):
     return result
 
 
-def markup(sections, wiki=True, config=None, *, section_labels=SECTIONS, group_labels=SLOT_LABELS, group_order=CARD_ORDER, label='装备导航', grouped=('named','exotics'), image_size='40x40px', watermark_size='40x40px'):
-    """Render identical structure for the Wiki template and local HTML review."""
+def index_title(entries, entry_id):
+    """Registered title of the overview page a navbox heading links to."""
+    titles = [row['title'] for row in entries if row['id'] == entry_id and row.get('namespace') == 0]
+    require(len(titles) == 1, 'Navbox index page must be registered once: ' + entry_id)
+    return titles[0]
+
+
+def markup(sections, wiki=True, config=None, *, section_labels=SECTIONS, group_labels=SLOT_LABELS, group_order=CARD_ORDER, label='装备导航', grouped=('named','exotics'), image_size='40x40px', watermark_size='40x40px', index=None):
+    """Render identical structure for the Wiki template and local HTML review.
+
+    ``index`` is the overview page title; the main heading links there and Reader adds a separate collapse button."""
+    def page_link(target, text):
+        if wiki:
+            return '[[' + target + '|' + text + ']]'
+        return '<a href="https://td2.huijiwiki.com/wiki/' + quote(target.split('#')[0].replace(' ', '_')) + ('#' + quote(target.split('#')[1]) if '#' in target else '') + '">' + text + '</a>'
+
     def wiki_image(filename, size):
         return '[[File:' + filename + ('|' + size if size else '') + '|link=|alt=]]'
 
     def card(row):
         name, target, icon = (escape(row[k], quote=True) for k in ('name', 'target', 'icon'))
+        label = page_link(target if wiki else row['target'], name)
         if wiki:
-            label = '[[' + target + '|' + name + ']]'
             art = wiki_image(icon, image_size) if icon else ''
         else:
-            label = '<a href="https://td2.huijiwiki.com/wiki/' + quote(row['target'].split('#')[0].replace(' ', '_')) + ('#' + quote(row['target'].split('#')[1]) if '#' in row['target'] else '') + '">' + name + '</a>'
             art = '<img src="images/' + quote(row['icon']) + '" alt="">' if icon else ''
         tooltip = ' title="' + escape(row['name'] + ' · ' + row['brand'], quote=True) + '"' if row.get('brand') else ''
         slot = row.get('slot_icon', '')
@@ -124,6 +137,8 @@ def markup(sections, wiki=True, config=None, *, section_labels=SECTIONS, group_l
         if wiki and key != 'all':
             anchor = '{{#if:{{{索引|}}}|id="td2-index-' + key + '" style="scroll-margin-top:4rem"}} '
         tag = 'h2' if key == 'all' else 'div'
+        if key == 'all' and index:
+            label = page_link(escape(index, quote=True) if wiki else index, label)
         heading = f'<{tag} class="td2-navbox-heading">{label}</{tag}>'
         return '<div ' + anchor + 'class="td2-navbox-panel" data-section="' + key + '"' + state + '>' + heading + '<div class="td2-navbox-body">' + body + '</div></div>'
 
@@ -137,7 +152,7 @@ def markup(sections, wiki=True, config=None, *, section_labels=SECTIONS, group_l
 
 
 def source(root):
-    return '<noinclude>自动生成，禁止手改；运行 python -m tools.brand_sets generate。名称、链接及图标来自既有品牌源与 Catalog；默认展开与排序由 ui/brand-sets/equipment-navbox.json 维护。</noinclude><includeonly>' + markup(project(root), config=read_json(root / CONFIG)) + '</includeonly>\n'
+    return '<noinclude>自动生成，禁止手改；运行 python -m tools.brand_sets generate。名称、链接及图标来自既有品牌源与 Catalog；默认展开与排序由 ui/brand-sets/equipment-navbox.json 维护。</noinclude><includeonly>' + markup(project(root), config=read_json(root / CONFIG), index=index_title(read_json(root / 'publishing/registry.json')['entries'], 'equipment-index')) + '</includeonly>\n'
 
 
 def generate(root, check=False):
@@ -158,7 +173,7 @@ def preview(root, output):
         shutil.copyfile(matches[0], output / 'images' / filename)
     for ext in ('css', 'js'):
         shutil.copyfile(root / ('ui/brand-sets/brand-sets.' + ext), output / ('reader.' + ext))
-    body = markup(sections, wiki=False, config=read_json(root / CONFIG))
+    body = markup(sections, wiki=False, config=read_json(root / CONFIG), index=index_title(read_json(root / 'publishing/registry.json')['entries'], 'equipment-index'))
     html = '<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>装备导航本地预览</title><link rel="stylesheet" href="reader.css"><style>body{margin:0;padding:24px;background:#151515;color:#eee;font:16px/1.5 sans-serif}main{max-width:1160px;margin:auto}body.narrow main{width:342px;max-width:100%}</style><main id="mw-content-text"><div class="mw-parser-output"><div class="td2-brand" data-brand="5.11 Tactical"><h1>5.11 Tactical</h1>' + body + '</div><p id="after-reader">正文末尾</p></div></main><script src="reader.js"></script></html>'
     (output / 'index.html').write_text(html, encoding='utf8')
     (output / 'narrow.html').write_text(html.replace('<main id=', '<body class="narrow"><main id='), encoding='utf8')

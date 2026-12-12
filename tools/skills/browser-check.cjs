@@ -20,6 +20,16 @@ async function main() {
   for(const [uid,line] of Object.entries(modFixture.specializations)) expectedMods[uid]=[line];
   const expertiseLimit = read('data/brand-sets/equipment-base-rules.json').expertise.max_level;
   const families = Object.values(records.families);
+  const byId = new Map(entries.map(row=>[row.id,row]));
+  const familyPage = family=>byId.get('skill-family-'+family.uid.toLowerCase());
+  const fileLabels = new Map(families.map(f=>[familyPage(f).id+'.html',f.name.zh || f.name.en]));
+  function familyUrl(sample, fragment) {
+    const matches=typeof sample==='string' ? families.filter(f=>f.name.zh===sample) : [sample];
+    assert.equal(matches.length,1,'registered skill family '+sample);
+    const address=new URL(familyPage(matches[0]).id+'.html',base);
+    if (fragment) address.hash=fragment;
+    return address;
+  }
   async function checkWorkbenchGap(page) {
     const {above, below, rem}=await page.evaluate(()=>{
       const heading=document.getElementById('技能属性').closest('h2');
@@ -58,11 +68,14 @@ async function main() {
     };
     await collectImages();
     assert.equal(await page.locator('.mw-parser-output > .td2-navbox-grid, #toc').count(),0,'index contains only the navigation');
-    const groups=page.locator('.td2-navbox-linked-heading > a');
+    // The main heading links to the skill index; on the index itself MediaWiki renders a self-link instead.
+    assert.equal(await page.locator('.td2-navbox-panel[data-section="all"] > .td2-navbox-heading a').first().getAttribute('href'),'index.html');
+    const groups=page.locator('.td2-navbox-body .td2-navbox-linked-heading > a');
     assert.equal(await groups.count(),12,'clickable family headings');
     for(const link of await groups.all()){
       const label=await link.textContent();
-      assert.equal(decodeURIComponent((await link.getAttribute('href')).split('#')[0]),'技能-'+label+'.html');
+      const filename=decodeURIComponent((await link.getAttribute('href')).split('#')[0]);
+      assert.equal(fileLabels.get(filename),label);
       const button=link.locator('..').getByRole('button');
       await button.click();
       assert.equal(await button.getAttribute('aria-expanded'),'false');
@@ -84,14 +97,14 @@ async function main() {
     results.originalNavigationIcons=indexIcons.length;
     const destinations = await page.locator('.mw-parser-output a[href]').evaluateAll(
       links=>links.map(link=>link.getAttribute('href')).filter(h=>h.includes('.html')));
-    for (const [id,family] of Object.entries(records.families)) {
-      const name = entries.find(r=>r.kind==='pages' && r.related_entity===id).title;
-      const address = new URL(name+'.html',base);
-      assert(destinations.some(link=>decodeURI(link).split('#')[0]===name+'.html'),name+' index');
+    for (const family of families) {
+      const registered=familyPage(family);
+      const address = familyUrl(family);
+      assert(destinations.some(link=>decodeURI(link).split('#')[0]===registered.id+'.html'),registered.title+' index');
       await page.goto(address.href);
       await page.waitForSelector('.td2-skills.td2-skill-ready');
       await collectImages();
-      const manual=fs.readFileSync(path.join(root,entries.find(r=>r.related_entity===id && r.kind==='pages').source),'utf8');
+      const manual=fs.readFileSync(path.join(root,registered.source),'utf8');
       const notes=Object.fromEntries([...manual.matchAll(/^\|天赋脚注:([^:]+):通用=(.+)$/gmu)].map(m=>[m[1],m[2].trim()]));
       const checks = await page.evaluate(({family,attrs,pools,meter,expertiseLimit,assetNames,notes,expectedMods})=>{
         const all=(selector,node=document)=>Array.from(node.querySelectorAll(selector));
@@ -173,7 +186,7 @@ async function main() {
             require(icons.length===(ids.length===tabs.length?0:ids.length),'variant qualifiers');
             icons.forEach((img,k)=>{
               const v=family.variants.find(v=>v.uid===ids[k]);
-              require(assetIs(img,v.symbol_ref) && img.alt===v.name.zh,'mod variant icon and name');
+              require(assetIs(img,v.symbol_ref) && img.alt==='' && img.closest('[role="img"]')?.getAttribute('aria-label')===v.name.zh,'mod variant icon and name');
             });
           });
           const details=mod.querySelector('details');
@@ -191,8 +204,8 @@ async function main() {
               const image=spec.querySelector('img'), text=document.createRange();
               text.selectNodeContents(label.firstChild);
               const words=text.getBoundingClientRect(), badge=image.getBoundingClientRect();
-              require(assetIs(image,model.specialization.asset_ref) && image.alt===model.specialization.name.zh &&
-                spec.title===image.alt && badge.left>=words.right && badge.width>0 &&
+              require(assetIs(image,model.specialization.asset_ref) && image.alt==='' && spec.getAttribute('aria-label')===model.specialization.name.zh &&
+                spec.title===model.specialization.name.zh && badge.left>=words.right && badge.width>0 &&
                 Math.abs((badge.top+badge.bottom-words.top-words.bottom)/2)<2,'inline tree reward icon');
               tally.rewards++;
             }
@@ -213,9 +226,10 @@ async function main() {
         });
         const sources=all('.td2-acquisition-result',root);
         require(sources.length===tabs.length,'acquisition entry count');
-        for(const mark of all('.td2-skill-tab:not(.td2-navbox-current) .td2-navbox-slot-watermark',root)){
-          require(Number(getComputedStyle(mark).opacity)>=.3 && getComputedStyle(mark.querySelector('img')).filter==='none',
-            'unselected tab watermark');
+        require(!root.querySelector('.td2-skill-tab .td2-navbox-slot-watermark'),'variant tiles carry no specialization mark');
+        for(const tab of tabs){
+          const tile=tab.closest('.td2-skill-tab').getBoundingClientRect(), icon=tab.closest('.td2-skill-tab').querySelector('.td2-navbox-icon').getBoundingClientRect();
+          require(icon.bottom<=tab.getBoundingClientRect().top+1 && Math.abs((icon.left+icon.right-tile.left-tile.right)/2)<1,'square tile: icon centred above the name');
         }
         for (const [i,v] of family.variants.entries()) {
           tabs[i].click();
@@ -245,14 +259,18 @@ async function main() {
             require(sourceText.includes('解锁平台时可任选一个分支') && sourceText.includes('追加分支消耗') &&
               sourceText.includes(v.cost.name.zh+' × '+v.cost.amount),'quartermaster first choice and additional cost');
           }
+          const headSpec=active.querySelector('.td2-skill-inspector-head > .td2-skill-inspector-spec');
+          require(Boolean(headSpec)===Boolean(v.specialization),'specialization icon on the variant head card');
           if(v.specialization) {
-            for(const current of [card,nav]){
-              const mark=current.querySelector('.td2-navbox-slot-watermark'), image=mark.querySelector('img');
-              const box=mark.getBoundingClientRect();
-              require(assetIs(image,v.specialization.asset_ref) && box.width===32 && box.height===32 &&
-                getComputedStyle(mark).opacity==='0.16' && getComputedStyle(image).filter==='brightness(0)','selected specialization watermark');
-              require(getComputedStyle(current.querySelector('.td2-navbox-icon')).opacity==='1','full-strength variant icon');
-            }
+            const mark=nav.querySelector('.td2-navbox-slot-watermark'), image=mark.querySelector('img');
+            const box=mark.getBoundingClientRect();
+            require(assetIs(image,v.specialization.asset_ref) && box.width===32 && box.height===32 &&
+              getComputedStyle(mark).opacity==='0.16' && getComputedStyle(image).filter==='brightness(0)','selected specialization watermark');
+            require(getComputedStyle(nav.querySelector('.td2-navbox-icon')).opacity==='1','full-strength variant icon');
+            const head=headSpec.parentElement.getBoundingClientRect(), spec=headSpec.getBoundingClientRect(), specImage=headSpec.querySelector('img');
+            require(assetIs(specImage,v.specialization.asset_ref) && headSpec.getAttribute('aria-label')===v.specialization.name.zh &&
+              headSpec.title===v.specialization.name.zh && head.right-spec.right<=20 && spec.left>head.left+head.width/2 &&
+              Math.abs((spec.top+spec.bottom-head.top-head.bottom)/2)<2,'specialization icon at the right of the head card');
           }
           if(i>0) require(heading.previousElementSibling.matches('.td2-divider-soft'),'source divider');
           for(const mode of ['pve','pvp']) {
@@ -382,8 +400,8 @@ async function main() {
     }
     assert.deepEqual([results.families,results.variants,results.statReadings,results.unresolved,results.models,
       results.treeRewards,results.skins,results.phoenixes,results.notes],[12,49,3990,0,113,12,62,4,8]);
-    await captureReleaseEvidence(page,base,dir,records,weaponPage,results);
-    const shield = new URL('技能-护盾.html',base);
+    await captureReleaseEvidence(page,base,dir,records,weaponPage,results,familyUrl);
+    const shield = familyUrl('护盾');
     const active = page.locator('[data-panel]:not([hidden])');
     await page.route(shield.href, async route=>{
       const response=await route.fetch();
@@ -439,7 +457,7 @@ async function main() {
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'index width '+width);
       await page.screenshot({path:path.join(dir,'技能索引-'+width+'.png')});
       for(const [family,variant] of [['脉冲','扫描'],['脉冲','嚎叫'],['蜂窝','恢复'],['护盾','堡垒']]){
-        await page.goto(new URL('技能-'+family+'.html#'+encodeURIComponent(variant),base).href);
+        await page.goto(familyUrl(family,variant).href);
         await page.waitForSelector('.td2-skill-ready');
         await page.evaluate(()=>window.scrollTo(0,0));
         assert.equal(await active.getAttribute('id'),variant);
@@ -474,8 +492,9 @@ async function main() {
     for(const width of widths) {
       await page.setViewportSize({width,height:850});
       const checkAll=width===390 || width===747;
-      for(const name of (checkAll?families.map(f=>f.name.zh):['护盾','蜂窝','无人机','智能掩护'])) {
-        await page.goto(new URL('技能-'+name+'.html',base).href);
+      for(const family of (checkAll?families:families.filter(f=>['护盾','蜂窝','无人机','智能掩护'].includes(f.name.zh)))) {
+        const name=family.name.zh || family.name.en;
+        await page.goto(familyUrl(family).href);
         await checkWorkbenchGap(page);
         assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name+' viewport '+width);
         const panel=page.locator('[data-panel]:not([hidden]) .td2-skill-mode:not([hidden])');
@@ -540,11 +559,10 @@ async function main() {
     await browser.close();
   }
 }
-async function captureReleaseEvidence(page,base,dir,records,weaponPage,results) {
+async function captureReleaseEvidence(page,base,dir,records,weaponPage,results,familyUrl) {
   const shot=(element,name)=>element.screenshot({path:path.join(dir,name+'.png'),animations:'disabled'});
   const visit=async(family,variant)=>{
-    const url=new URL('技能-'+family+'.html',base);
-    if(variant) url.hash=variant;
+    const url=familyUrl(family,variant);
     await page.goto(url.href);
     await page.waitForSelector('.td2-skill-ready');
     await page.locator('.mw-parser-output img').evaluateAll(imgs=>Promise.all(imgs.map(img=>img.decode())));

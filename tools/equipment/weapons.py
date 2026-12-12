@@ -3,18 +3,15 @@ import argparse,json
 from .weapon_chart_study import SIGNATURE_CHART_UIDS, SIGNATURE_RECOIL_UID
 from .weapons_native import ROOT,GROUPS
 from tools.identity import read_json,raw_json,asset
-from tools.brand_sets.navbox import markup
+from tools.brand_sets.navbox import index_title, markup
 from tools.brand_sets.icons import weapon_talent_icons
 from tools.generation import plan,apply
+from .admission import Admission, fragment
 
 AMMO_ICONS={'AssaultRifle':'ammo_ar','Rifle':'ammo_rifle','SniperRifle':'ammo_marksman',
             'SubMachinegun':'ammo_smg','LightMachinegun':'ammo_lmg','Shotgun':'ammo_shotgun','Pistol':'ammo_pistol'}
 
-PAGE_PREFIX = {'normal': '顶级武器', 'named': '具名武器', 'exotic': '奇特武器', 'signature': GROUPS['SignatureWeapon']}
-
-
-def model_title(model):
-    return PAGE_PREFIX[model['kind']] + '-' + model['装备名称']
+PAGE_PREFIX = {'normal': '常规武器', 'exotic': '奇特武器', 'signature': GROUPS['SignatureWeapon']}
 
 
 def named_entry_id(model):
@@ -22,17 +19,15 @@ def named_entry_id(model):
 
 
 def check_title(title, model):
-    expected = model_title(model)
-    if title == expected:
+    name = model['装备名称']
+    expected = (name, '常规武器/' + name) if model['kind'] == 'named' else (PAGE_PREFIX[model['kind']] + '/' + name,)
+    english = model.get('英文原名')
+    if title in expected or (english and english != name and any(title == item + '（' + english + '）' for item in expected)):
         return
-    if title.startswith(expected + '（') and title.endswith('）'):
-        qualifier = title[len(expected) + 1:-1]
-        if qualifier and qualifier == qualifier.strip() and '（' not in qualifier and '）' not in qualifier:
-            return
     raise ValueError(f'Weapon page title {title!r} does not match {expected!r}')
 
 
-def named_redirects(entities, registry):
+def named_redirects(entities, registry, admission=None):
     owned = {row['id']: row for row in registry['entries']
              if row['kind'] == 'redirects' and row.get('generator') == 'tools/equipment/weapons.py@v1'}
     outputs = {}
@@ -44,7 +39,7 @@ def named_redirects(entities, registry):
         base, = (model for model in models if model['kind'] != 'named')
         parent = entity['page_title']
         check_title(parent, base)
-        fragments = set()
+        fragments = {fragment('武器概览')}
         for model in models:
             if model['kind'] != 'named':
                 continue
@@ -55,10 +50,12 @@ def named_redirects(entities, registry):
             seen.add(key)
             check_title(entry['title'], model)
             name = model['装备名称']
-            fragment = '_'.join(name.replace('_', ' ').split())
-            if fragment in fragments:
-                raise ValueError(f'Duplicate named weapon anchor: {parent}#{name}')
-            fragments.add(fragment)
+            aliases = admission.legacy_anchors(model['装备UID']) if admission else ()
+            for anchor in (name, *aliases):
+                key_fragment = fragment(anchor)
+                if key_fragment in fragments:
+                    raise ValueError(f'Duplicate named weapon anchor: {parent}#{anchor}')
+                fragments.add(key_fragment)
             outputs[entry['source']] = '#REDIRECT [[' + parent + '#' + name + ']]\n'
     if seen != owned.keys():
         raise ValueError('Registered named weapon entrance has no model: ' + ', '.join(sorted(owned.keys() - seen)))
@@ -66,12 +63,14 @@ def named_redirects(entities, registry):
 
 def navigation():
     sections={'normal':[],'named':[],'exotics':[],'signature':[]}
+    admission=Admission.load(ROOT)
     ammo=read_json(ROOT/'data/brand-sets/equipment-ui.json')['weapon_icons']
     talents=weapon_talent_icons(ROOT)
     for entity in read_json(ROOT/'data/equipment/records.json')['entities'].values():
         if entity['template']!='武器信息':continue
         for record in entity['collections']['武器型号资料']['rows']:
             r=record['data']
+            admission.check(r['装备UID'],r['装备名称'],r['英文原名'])
             kind=r['kind']
             row={'name':r['装备名称'],'target':entity['page_title'],'slot':r['group'],'icon':''}
             if r.get('asset_ref'):
@@ -88,8 +87,9 @@ def navigation():
                         row.update(slot_icon=icon['wiki_file'],talent_watermark=True)
                         break
             sections['exotics' if kind=='exotic' else kind].append(row)
-    labels=(('normal','{{{普通武器标题|普通武器}}}'),('named','具名武器'),('exotics','奇特武器'),('signature',PAGE_PREFIX['signature']))
-    body=markup(sections,section_labels=labels,group_labels=GROUPS,group_order=list(GROUPS),label='武器导航',grouped=('normal','named','exotics'),image_size='64x32px')
+    labels=(('normal','{{{普通武器标题|常规武器}}}'),('named','具名武器'),('exotics','奇特武器'),('signature',PAGE_PREFIX['signature']))
+    body=markup(sections,section_labels=labels,group_labels=GROUPS,group_order=list(GROUPS),label='武器导航',grouped=('normal','named','exotics'),image_size='64x32px',
+               index=index_title(read_json(ROOT/'publishing/registry.json')['entries'],'weapon-index'))
     return body.replace('class="td2-navbox"','class="td2-navbox td2-weapon-navbox" data-anchor-current="true"',1)
 
 def chart_modules():
@@ -133,7 +133,7 @@ def generate(check=False):
     outputs.update(chart_modules())
     registry=json.loads((ROOT/'publishing/registry.json').read_text('utf8'))
     entities=read_json(ROOT/'data/equipment/records.json')['entities']
-    outputs.update(named_redirects(entities,registry))
+    outputs.update(named_redirects(entities,registry,Admission.load(ROOT)))
     batch=plan(ROOT,outputs,registry,{key:'tools/equipment/weapons.py@v1' for key in outputs})
     if check:
         stale=[relative for relative,_,_,changed in batch if changed]

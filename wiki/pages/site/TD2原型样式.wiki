@@ -1,0 +1,154 @@
+<style>
+/* 「游戏资料/原型」与「游戏机制/悖论机制与特例」共用。公共排版、表格、查询、图表与天赋条目由 TD2Reader 提供，此处只放两页独有的版式。 */
+.td2-proto-name { display:flex; align-items:center; gap:.6em; min-width:11em; }
+.td2-proto-name img { display:block; flex:none; }
+.td2-proto-name-zh { display:block; color:#f5f5f5; font-weight:600; line-height:1.45; }
+.td2-proto-op { display:inline-block; min-width:4.2em; margin-right:.45em; color:#8c8c8c; font-size:.8125em; }
+.td2-proto-talent-icon { display:inline-block; margin-right:.3em; vertical-align:middle; line-height:0; }
+.td2-proto-talent-icon img { display:block; }
+.td2-proto-sources { min-width:9em; font-size:.875em; line-height:1.5; }
+.td2-proto-effects { min-width:13em; }
+.td2-proto-source + .td2-proto-source { margin-top:.3em; }
+.td2-proto-machine { color:#b8b8b8; }
+
+/* 原型化流程：编号节点连成一条进度线，窄屏改为竖排。 */
+.td2-proto-steps { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); margin:1.5em 0 1.25em; padding:0; list-style:none; counter-reset:td2-step; }
+.td2-proto-steps > li { position:relative; display:grid; justify-items:center; align-content:start; gap:.2em; margin:0; padding:0 .75em; text-align:center; line-height:1.5; counter-increment:td2-step; }
+.td2-proto-steps > li::before { content:counter(td2-step); position:relative; z-index:1; display:grid; place-items:center; width:2.4em; height:2.4em; margin-bottom:.55em; border:2px solid #ff6a13; border-radius:50%; background:#1a1a1a; color:#ff6a13; font:600 1em/1 Arial,sans-serif; }
+.td2-proto-steps > li + li::after { content:""; position:absolute; top:1.2em; right:calc(50% + 1.2em); left:calc(-50% + 1.2em); height:2px; background:linear-gradient(90deg, #5a5a5a, #ff6a13); }
+.td2-proto-steps > li:first-child::before { background:#ff6a13; color:#111; }
+.td2-proto-steps strong { color:#f5f5f5; }
+.td2-proto-steps span { color:#b8b8b8; font-size:.875em; }
+
+/* 终极属性几率：横向几率条。 */
+.td2-proto-terminal { display:grid; gap:.45em; max-width:36em; margin:1em 0 1.35em; padding:0; list-style:none; }
+.td2-proto-terminal > li { display:grid; grid-template-columns:4.5em minmax(0, 1fr) 4em; align-items:center; gap:.75em; margin:0; }
+.td2-proto-terminal > li > span { grid-area:1 / 1; color:#b8b8b8; font-size:.875em; }
+.td2-proto-terminal > li::after { content:""; grid-area:1 / 2; height:.7em; width:var(--chance); background:#ff6a13; }
+.td2-proto-terminal > li::before { content:""; grid-area:1 / 2; height:.7em; background:#2a2a2a; }
+.td2-proto-terminal > li > b { grid-area:1 / 3; color:#f5f5f5; text-align:right; font-variant-numeric:tabular-nums; }
+
+/* 原型核心：材料与消耗清单。 */
+.td2-proto-core { display:grid; grid-template-columns:12em minmax(0, 1fr); max-width:40em; margin:1em 0 1.1em; border:1px solid #3a3a3a; background:#1b1b1b; }
+.td2-proto-core-id { display:grid; justify-items:center; align-content:center; gap:.3em; padding:1em; border-right:1px solid #3a3a3a; background:rgba(255,255,255,.03); text-align:center; }
+.td2-proto-core-id strong { color:#f5f5f5; font-size:1.05em; }
+.td2-proto-core-id span { color:#8c8c8c; font-size:.8125em; }
+.td2-proto-core-id b { color:#f5f5f5; font-variant-numeric:tabular-nums; }
+.td2-proto-core-costs { margin:0; padding:.4em 1.1em; }
+.td2-proto-core-costs > div { display:flex; align-items:baseline; gap:.6em; padding:.45em 0; }
+.td2-proto-core-costs > div + div { border-top:1px solid #2a2a2a; }
+.td2-proto-core-costs dt { flex:1; color:#d0d0d0; }
+.td2-proto-core-costs dd { margin:0; color:#ff6a13; font:600 1.15em/1.2 Arial,sans-serif; font-variant-numeric:tabular-nums; }
+@media (max-width:640px) {
+  .td2-proto-steps { grid-template-columns:minmax(0, 1fr); gap:.9em; }
+  .td2-proto-steps > li { grid-template-columns:2.4em minmax(0, 1fr); justify-items:start; column-gap:.8em; padding:0; text-align:left; }
+  .td2-proto-steps > li::before { grid-row:span 2; margin:0; }
+  .td2-proto-steps > li + li::after { top:-.9em; bottom:auto; left:1.15em; right:auto; width:2px; height:.9em; }
+  .td2-proto-core { grid-template-columns:minmax(0, 1fr); }
+  .td2-proto-core-id { border-right:0; border-bottom:1px solid #3a3a3a; }
+}
+
+/* 强化等级数值表：说明列带图标与单位；等级列等宽、左对齐，以竖线和隔列底色区分；窄容器只留 1 级与满级。 */
+.td2-proto-levels-wrap { container-type:inline-size; margin:1em 0 1.5em; }
+.td2-proto-levels { table-layout:fixed; }
+.td2-proto-levels th[scope="col"]:first-child { width:13em; }
+.td2-article .td2-proto-levels.td2-article-data :is(th, td) { text-align:left; vertical-align:middle; }
+.td2-proto-levels :is(th, td):not(:first-child) { padding-inline:.5em; border-left:1px solid #2e2e2e; }
+.td2-proto-levels :is(th, td):nth-child(odd):not(:first-child) { background-color:rgba(255,255,255,.04); }
+.td2-proto-levels :is(th, td):last-child { color:#ff6a13; }
+.td2-proto-level-name { display:flex; align-items:center; gap:.6em; font-weight:600; }
+.td2-proto-level-name img { display:block; flex:none; }
+.td2-proto-level-name .td2-query-sub { font-weight:400; }
+@container (max-width:44rem) {
+  .td2-proto-levels :is(th, td):nth-child(n+3):not(:last-child) { display:none; }
+  .td2-proto-levels { table-layout:auto; }
+  .td2-proto-levels th[scope="col"]:first-child { width:auto; }
+  .td2-proto-levels :is(th, td):not(:first-child) { width:4.5em; }
+  .td2-proto-level-name { min-width:0; }
+  .td2-proto-level-name .td2-query-sub { white-space:normal; }
+}
+
+/* 强化条目：与武器天赋同版式，文章内不需要页面级的底部留白。 */
+.td2-article .td2-proto-talents { padding-block-end:0; margin:1em 0 1.5em; }
+.td2-proto-talent-list { padding:.35rem .5rem; }
+.td2-proto-talent-list > [id] + [id] { border-block-start:var(--td2-content-divider); margin-block-start:.5rem; padding-block-start:.5rem; }
+.td2-proto-talent-en { margin-inline-start:.6em; color:#8c8c8c; font-size:.8125em; font-weight:400; }
+.td2-proto-talent-extra { margin-block:.2rem .4rem; color:#d0d0d0; font-size:.9375em; }
+.td2-proto-talent-extra ul { margin:.2em 0 0; padding-left:1.2em; }
+.td2-proto-talent-extra li { margin:.15em 0; }
+
+/* 悖论奇偶合并示意：每行一枪 8 颗弹丸，实心橙点为判定成功；只有成功次数的奇偶决定是否补弹。
+   MediaWiki 会把以内联标签开头的源码行包进同一个 <p>；每行以行容器开头，行容器不参与网格。 */
+.td2-paradox-parity-row { display:contents; }
+.td2-paradox-parity { display:grid; grid-template-columns:repeat(4, max-content); justify-content:start; align-items:center; column-gap:2em; row-gap:.7em; margin:1.4em 0 .6em; font-size:.9375em; }
+.td2-paradox-parity-head { color:#8c8c8c; font-size:.8125em; padding-bottom:.15em; border-bottom:1px solid #383838; }
+.td2-paradox-pellets { display:flex; gap:.45em; }
+.td2-paradox-pellet { display:inline-block; width:1em; height:1em; box-sizing:border-box; border:2px solid #555; border-radius:50%; }
+.td2-paradox-pellet-hit { border-color:#ff6a13; background:#ff6a13; box-shadow:0 0 0 3px rgba(255,106,19,.18); }
+.td2-paradox-count { color:#f0f0f0; font-variant-numeric:tabular-nums; }
+.td2-paradox-odd { color:#ff8a3d; font-weight:600; }
+.td2-paradox-even { color:#8c8c8c; }
+/* 两种结果框拉伸到同一列宽，「触发」与「不触发」大小一致、文字居中。 */
+.td2-paradox-result { justify-self:stretch; display:inline-flex; align-items:center; justify-content:center; box-sizing:border-box; padding:.1em .7em; border:1px solid #ff6a13; background:rgba(255,106,19,.16); color:#ff8a3d; font-weight:600; white-space:nowrap; }
+.td2-paradox-result-none { border-color:#3c3c3c; background:transparent; color:#8c8c8c; font-weight:400; }
+.td2-paradox-parity-key { display:flex; flex-wrap:wrap; align-items:center; gap:.45em; margin:0 0 1.4em; color:#8c8c8c; font-size:.8125em; }
+.td2-paradox-parity-key .td2-paradox-pellet { width:.85em; height:.85em; }
+.td2-paradox-parity-key .td2-paradox-pellet + .td2-paradox-pellet { margin-left:1.2em; }
+
+@media (max-width:640px) {
+  .td2-paradox-parity { column-gap:.9em; font-size:.875em; }
+  .td2-paradox-pellets { gap:.3em; }
+  .td2-paradox-pellet { width:.85em; height:.85em; }
+}
+
+/* 方案 A · Html:TD2原型样式（游戏资料/原型、游戏机制/悖论机制与特例）。整合时插在该页样式块的结束标签之前（注释里不能出现结束标签原文）。
+ * 编号节点改为直角方块（弹丸点保持圆形）；面板 = 标准面板 + 四角点；分隔用 Light 线；数值等宽粗体。 */
+
+/* 原型化流程：直角编号块 + 1px Medium 连线；第一步为当前步骤，橙实底反黑 */
+.td2-proto-steps > li::before { width: 2.2em; height: 2.2em; border: 1px solid var(--a-l-heavy); border-radius: 0; background: var(--a-tab-bg), #1a1a1a; color: #fff; font: 700 1em/1 "TD2 Latin Sansation", "Sansation", Arial, sans-serif; }
+.td2-proto-steps > li:first-child::before { border-color: var(--a-orange); background: var(--a-orange); color: #000; }
+.td2-proto-steps > li + li::after { top: 1.1em; height: 1px; right: calc(50% + 1.1em); left: calc(-50% + 1.1em); background: var(--a-l-med); }
+.td2-proto-steps strong { color: #fff; }
+.td2-proto-steps span { color: var(--a-muted); }
+@media (max-width: 640px) {
+  .td2-proto-steps > li + li::after { left: 1.1em; width: 1px; }
+}
+
+/* 终极属性几率：游戏属性条（细条 + 白 14.9% 底槽），数值白色粗体 */
+.td2-proto-terminal > li::before { height: 6px; background: var(--a-l-light); }
+.td2-proto-terminal > li::after { height: 6px; min-width: 2px; background: var(--a-orange); }
+.td2-proto-terminal > li > span { color: var(--a-muted); }
+.td2-proto-terminal > li > b { color: #fff; font-weight: 700; }
+
+/* 原型核心：标准面板 + 四角点；左侧物品区 = 分节标题底，右侧消耗 = 列表行 */
+.td2-proto-core { position: relative; border: 0; border-block: 1px solid var(--a-l-heavy); border-inline: 1px solid var(--a-l-light); background: var(--a-panel); }
+.td2-proto-core::after { content: ""; position: absolute; inset: -2.5px; pointer-events: none; background: var(--a-corners); }
+.td2-proto-core-id { border-right: 1px solid var(--a-l-light); background: var(--a-sh-bg); }
+.td2-proto-core-id strong { color: #fff; font-weight: 700; }
+.td2-proto-core-id span { color: var(--a-muted); }
+.td2-proto-core-id b { color: #fff; }
+.td2-proto-core-costs > div + div { border-top-color: var(--a-l-light); }
+.td2-proto-core-costs dt { color: #fff; }
+.td2-proto-core-costs dd { font-family: "TD2 Latin Sansation", "Sansation", Arial, sans-serif; font-weight: 700; }
+@media (max-width: 640px) { .td2-proto-core-id { border-right: 0; border-bottom: 1px solid var(--a-l-light); } }
+
+/* 强化等级数值表：沿用列表行；去掉专题的竖线与隔列底，满级列仍为橙色 */
+.td2-proto-levels :is(th, td):not(:first-child) { border-left: 0; }
+/* 专题的隔列底（:nth-child(odd)）特异性高于列表行规则，这里按行类型重新给出整格底色 */
+.td2-article .td2-proto-levels.td2-article-data > * > tr:has(> th[scope="col"]) > th { background: var(--a-sh-bg); }
+.td2-article .td2-proto-levels.td2-article-data > * > tr:not(:has(> th[scope="col"])) > * { background: rgb(0 0 0 / .3); }
+.td2-article .td2-proto-levels.td2-article-data > * > tr:not(:has(> th[scope="col"])):nth-child(even of :not([hidden])) > * { background: linear-gradient(rgb(255 255 255 / .04), rgb(255 255 255 / .04)), rgb(0 0 0 / .3); }
+/* 行名列多了 4px 标记条与内边距，加宽到 14rem（表头字号 12.5px，em 会偏小），避免「状态效果持续时间（%）」压到 1 级数值；
+ * 窄容器下专题本身改为 auto 宽度，这里不影响 */
+@container (min-width: 44.01rem) { .td2-proto-levels th[scope="col"]:first-child { width: 14rem; } }
+.td2-article .td2-proto-levels.td2-article-data td:last-child { color: var(--a-orange); }
+
+/* 悖论奇偶合并示意：弹丸点保持专题原本的圆形（不改）；结果标签 = 直角标签 */
+.td2-paradox-parity-head { color: var(--a-muted); border-bottom-color: var(--a-l-light); }
+.td2-paradox-count { color: #fff; }
+.td2-paradox-odd { color: var(--a-orange); font-weight: 700; }
+.td2-paradox-even { color: var(--a-muted); }
+.td2-paradox-result { border-color: var(--a-orange); background: var(--a-orange); color: #000; font-weight: 700; }
+.td2-paradox-result-none { border-color: var(--a-l-light); background: transparent; color: var(--a-muted); font-weight: 400; }
+.td2-paradox-parity-key { color: var(--a-muted); }
+</style>

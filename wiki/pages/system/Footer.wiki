@@ -18,9 +18,9 @@
 <div class="td2-site-footer-heading" role="heading" aria-level="2">站内链接</div>
 <ul>
 <li>[[首页]]</li>
-<li>[[装备索引]]</li>
-<li>[[武器索引]]</li>
-<li>[[技能索引]]</li>
+<li>[[{{TD2页面地址|td2-home}}#游戏资料|游戏资料]]</li>
+<li>[[{{TD2页面地址|td2-home}}#游戏机制|游戏机制]]</li>
+<li>[[{{TD2页面地址|site-damage-simulator}}|计算器]]</li>
 </ul>
 </div>
 </div>

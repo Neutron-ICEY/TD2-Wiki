@@ -53,7 +53,7 @@ async function check(engine, browser, width) {
     assert.equal((await styles(root.locator('optgroup').first()))[0].color, after.color);
     for (const index of [2,3]) assert.equal((await styles(root.locator('option').nth(index)))[0].color,'rgb(155, 159, 165)');
     await select.selectOption({label:'正常'});
-    assert.equal((await styles(normal))[0].backgroundColor,'rgb(244, 119, 39)');
+    assert.equal((await styles(normal))[0].backgroundColor,'rgb(255, 106, 19)');
     await select.focus();
     await page.keyboard.press('Tab');
     await page.keyboard.press('Shift+Tab');

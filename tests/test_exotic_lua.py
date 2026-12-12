@@ -4,6 +4,7 @@ import copy
 import re
 from pathlib import Path
 import unittest
+from current_identity import source_for
 from exotic_lua_support import ExoticLuaReader, ROOT, equipment_snapshot
 from tools.equipment_attributes.catalog import load as load_ordinary
 from tools.brand_sets.fixed_minor import resolve
@@ -40,7 +41,7 @@ class ExoticLuaTests(unittest.TestCase):
 
     def test_shared_preview_preserves_brand_heading_levels(self):
         from tools.equipment.preview import render as preview_render
-        raw=(ROOT/'wiki/pages/brands/品牌套装-5.11 Tactical.wiki').read_text(encoding='utf8')
+        raw=source_for('5.11 Tactical').read_text(encoding='utf8')
         html=preview_render(raw,ROOT/'tests/fixtures')
         self.assertIn('<h2>制作与获取</h2>',html)
         for title in ('装备图纸','图纸获取','装备获取'):
@@ -54,7 +55,7 @@ class ExoticLuaTests(unittest.TestCase):
 
     def test_preview_named_acquisition_titles_are_card_subheadings(self):
         from tools.equipment.preview import render as preview_render
-        raw=(ROOT/'wiki/pages/brands/品牌套装-道格拉斯与哈定企业.wiki').read_text(encoding='utf8')
+        raw=source_for('道格拉斯与哈定企业').read_text(encoding='utf8')
         result=preview_render(raw,ROOT/'tests/fixtures')
         headings = [node for node in nodes(result, 'td2-source-heading') if node.attrs.get('aria-level') == '4']
         self.assertEqual({node.text for node in headings}, {'图纸获取', '装备获取'})
@@ -240,7 +241,7 @@ class ExoticLuaTests(unittest.TestCase):
         self.assertEqual(render('A</color>B<color name="orange">C'), 'AB<span class="td2-text-orange">C</span>')
 
     def test_browser_saved_named_candidate_reaches_parent_reader(self):
-        raw=(ROOT/'wiki/pages/brands/品牌套装-捷克出产自律组织.wiki').read_text(encoding='utf8')
+        raw=source_for('捷克出产自律组织').read_text(encoding='utf8')
         html=ExoticLuaReader().expand(raw,{})
         section=html.split('id="named-gear_',2)[-1]
         self.assertIn('6%',section)

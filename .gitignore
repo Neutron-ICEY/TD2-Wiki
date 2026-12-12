@@ -174,3 +174,10 @@ token.json
 # Offline documentation parser for public validation.
 !/tools/doc_markup/package.json
 !/tools/doc_markup/package-lock.json
+
+# Material projection, publishing limits, calculator artwork and preview fixtures.
+!/data/materials/catalog.json
+!/tests/fixtures/frontend-review/compare.html
+!/tests/fixtures/frontend-review/preview-collapsible.js
+!/tools/publish/wiki-text-limits.json
+!/ui/calculators/artwork-ready.mjs

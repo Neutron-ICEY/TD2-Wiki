@@ -1,7 +1,9 @@
 import json
+import re
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from tools.publish.bundle import build, digest, report_for, title_key, verify_bundle
 from tools.publish.publisher import ManualPublisher
@@ -43,6 +45,15 @@ class PublishingTests(unittest.TestCase):
         verify_bundle(self.output)
         return (self.output / "publish-report.md").read_text(encoding="utf-8")
 
+    def test_last_oversized_page_blocks_the_entire_bundle_but_not_file_payloads(self):
+        self.add('large-image', 'assets', 'File:Large.png', 6, b'a' * 2097152, suffix='.png')
+        self.add('last', title='Last', text='中' * 699050 + 'a\n')
+        with self.assertRaisesRegex(ValueError, r'last.wiki.*2097152 B'):
+            self.run_build()
+        self.assertFalse(self.output.exists())
+        (self.root / 'wiki/pages/last.wiki').write_bytes(b'small\n')
+        self.assertEqual(len(self.run_build()['entries']), 2)
+
     def state(self, row, content=None):
         data = (self.root / row["source"]).read_bytes() if content is None else content
         state = {"title": row["title"], "namespace": row["namespace"], "content_hash": digest(data),
@@ -64,6 +75,21 @@ class PublishingTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, diagnostic + ': image'):
                     self.run_build()
                 self.assertFalse(self.output.exists())
+
+    def test_project_registry_build_checks_admission_before_export(self):
+        self.add('weapon-reader', 'modules', 'Module:Weapons', 828, 'return {}', suffix='.lua')
+        self.add('manually-added', title='敌人/未核实', ownership='manual')
+        catalog = self.root/'data/equipment/records.json'
+        catalog.parent.mkdir(parents=True)
+        self.write_json(catalog, {'entities': {}})
+        with self.assertRaisesRegex(FileNotFoundError, 'admission.json'):
+            self.run_build()
+        self.assertFalse(self.output.exists())
+        with patch('tools.equipment.admission.check_registry', side_effect=ValueError('pending manual entity')) as check:
+            with self.assertRaisesRegex(ValueError, 'pending manual entity'):
+                self.run_build()
+            check.assert_called_once_with(self.root, self.registry['entries'])
+        self.assertFalse(self.output.exists())
 
     def test_distribution_hold_excludes_renamed_bytes_and_indirect_consumers(self):
         image = self.add('held', 'assets', 'File:Held.png', 6, b'local evidence', suffix='.png')
@@ -251,6 +277,48 @@ class PublishingTests(unittest.TestCase):
         self.assertEqual(json.loads(self.baseline_path.read_text('utf8'))['entries'],[old])
         self.assertIn('`Item` → `类型-Item`',self.bundle_report())
 
+    def test_flat_id_payloads_keep_slash_titles_and_old_observations_distinct(self):
+        first = self.add('gear-guide', title='游戏资料/装备/指南', text='装备\n')
+        second = self.add('mechanic-guide', title='游戏机制/指南', text='机制\n')
+        third = self.add('helper-guide', 'templates', 'Template:资料/指南', 10, text='模板\n')
+        old_title = '游戏资料-旧指南'
+        source = dict(self.state(first), title=old_title, exists=True, observed_at='2026-12-07T14:00:00Z')
+        self.baseline['entries'] = [source]
+        transaction = self.root/'publishing/pending-moves.json'
+        transaction.parent.mkdir()
+        self.write_json(transaction, {'schema_version':1,'status':'LOCAL_ONLY_NOT_PUBLISHED','entries':[
+            dict(id=first['id'],namespace=0,from_title=old_title,from_source=first['source'],suppress_page_redirect=True)]})
+        initial=self.run_build([source])
+        self.assertEqual(initial['address_moves'][0]['execution_action'],'HOLD_ADDRESS_PREFLIGHT')
+        self.assertEqual(initial['delete_candidates'],[])
+        target=dict(title=first['title'],namespace=0,exists=False,observed_at=source['observed_at'])
+        self.output=self.root/'dist/with-target'
+        manifest=self.run_build([source,target])
+        self.assertEqual(manifest['address_moves'][0]['execution_action'],'MOVE_PAGE_NO_REDIRECT_KEEP_HISTORY')
+        self.assertEqual(manifest['address_moves'][0]['from_source'],first['source'])
+        expected={row['title']:(row['kind']+'/'+row['id']+'.wiki') for row in (first,second,third)}
+        self.assertEqual({row['title']:row['file'] for row in manifest['entries']},expected)
+        for row in manifest['entries']:
+            self.assertEqual((self.output/row['file']).read_bytes(),(self.root/row['source']).read_bytes())
+        self.assertIn(first['title'],ManualPublisher().prepare(self.output,root=self.root))
+
+    def test_file_contract_rejects_nonportable_ids_and_title_based_payloads(self):
+        row=self.add('stable',title='游戏资料/CON')
+        for unsafe in ('CON','NUL.any','c'*260):
+            with self.subTest(unsafe=unsafe[:9]):
+                row['id']=unsafe
+                with self.assertRaises(ValueError):
+                    self.run_build()
+                self.assertFalse(self.output.exists())
+        row['id']='stable'
+        manifest=self.run_build()
+        entry,=manifest['entries']
+        (self.output/entry['file']).rename(self.output/'pages/by-title.wiki')
+        entry['file']='pages/by-title.wiki'
+        self.reseal_for_test(manifest)
+        with self.assertRaisesRegex(ValueError,'登记 ID'):
+            verify_bundle(self.output)
+
     def add_move(self, entry_id, namespace):
         asset = namespace == 6
         row = self.add(entry_id, 'assets' if asset else 'pages',
@@ -325,6 +393,21 @@ class PublishingTests(unittest.TestCase):
             self.run_build()
         self.assertFalse(self.output.exists())
 
+    def test_prepare_rechecks_default_move_addresses_and_new_pending_ids(self):
+        source, target = self.add_move('paper', 0)
+        self.run_build([source, target])
+        path = self.root / 'publishing/pending-moves.json'
+        transaction = json.loads(path.read_bytes())
+        registered = transaction['entries'][0]
+        transaction['entries'] = [{**registered, 'from_title': 'Different source'}]
+        self.write_json(path, transaction)
+        with self.assertRaisesRegex(ValueError, 'Move address'):
+            ManualPublisher().prepare(self.output, root=self.root)
+        transaction['entries'] = [registered, {**registered, 'id': 'new-pending-id'}]
+        self.write_json(path, transaction)
+        with self.assertRaisesRegex(ValueError, 'Pending move transaction changed'):
+            ManualPublisher().prepare(self.output, root=self.root)
+
     def test_known_move_source_must_match_its_observed_version(self):
         snapshots = []
         cases = [('matched', {}), ('revision', {'revision_id': 102}), ('hash', {'content_hash': digest(b'changed')}),
@@ -386,23 +469,32 @@ class PublishingTests(unittest.TestCase):
         self.assertEqual(self.run_build()['delete_candidates'], [])
         self.assertEqual(self.baseline['entries'][0], retired)
 
-    def test_registered_weapon_titles_preserve_equipment_redirects(self):
+    def test_registered_weapon_titles_preserve_search_and_redirect_titles(self):
         root = Path(__file__).resolve().parents[1]
         registry = json.loads((root / 'publishing/registry.json').read_text('utf8'))['entries']
         baseline = json.loads((root / 'publishing/baseline.json').read_text('utf8'))['entries']
         reserved = {title_key(r['title'], 0) for r in baseline
                     if r['namespace'] == 0 and r.get('operation') == 'RETAINED_REDIRECT'}
+        reserved.update(title_key(r['title'], 0) for r in registry
+                        if r['namespace'] == 0 and r.get('search_targets'))
         pages = {r['related_entity']: r for r in registry if r['kind'] == 'pages'}
         weapons = {title_key(r['title'], 0) for r in pages.values()
                    if (r['related_entity'] or '').startswith('weapon:')}
         self.assertFalse(weapons & reserved)
         self.assertIn(title_key('煽动者', 0), reserved)
-        self.assertEqual(pages['exotic:b0050135668e79e60005319dc2f2754c']['title'], '奇特装备-煽动者')
+        self.assertEqual(pages['exotic:b0050135668e79e60005319dc2f2754c']['title'], '奇特装备/煽动者')
         weapon = pages['weapon:b005013569a6abf100317bb7f32d5a19']
-        self.assertEqual(weapon['title'], '奇特武器-煽动者')
+        self.assertEqual(weapon['title'], '奇特武器/煽动者')
         sources = {r['id']: (root / r['source']) for r in registry}
-        self.assertIn('[[奇特武器-煽动者|煽动者]]', sources['mechanic-threat'].read_text('utf8'))
-        self.assertIn('data-target="奇特武器-煽动者"', sources['weapon-navigation'].read_text('utf8'))
+        alias = next(r for r in registry if r['id'] == 'search-pid-856')
+        self.assertEqual((alias['kind'], alias['title']), ('pages', '煽动者'))
+        links = re.findall(r'\[\[([^\]|]+)(?:\|[^\]]*)?\]\]', sources[alias['id']].read_text('utf8'))
+        self.assertCountEqual(links, ['奇特武器/煽动者', '奇特装备/煽动者', '常规武器/定制 M44#煽动者'])
+        link='[[{{TD2页面地址|'+weapon['id']+'}}|煽动者]]'
+        self.assertIn(link, sources['mechanic-threat'].read_text('utf8'))
+        from tools.equipment.wikitext import WikiSubset
+        self.assertEqual(WikiSubset(root).expand(link,{}),'[['+weapon['title']+'|煽动者]]')
+        self.assertIn('data-target="'+weapon['title']+'"', sources['weapon-navigation'].read_text('utf8'))
 
     def test_formal_resource_titles_are_retained_without_expanding_exports(self):
         row = self.add()
@@ -437,6 +529,41 @@ class PublishingTests(unittest.TestCase):
         }})
         self.baseline['entries'] = [dict(self.state(row), title='零件:Reader.js', namespace=2300)]
         self.assertEqual([entry['title'] for entry in self.run_build()['delete_candidates']], ['零件:Reader.js'])
+
+    def test_verified_calculator_resources_are_excluded_from_generic_delete_only(self):
+        ordinary = self.add()
+        base = self.state(ordinary)
+        candidate_hash = digest(b'original dedicated content\n')
+        def frontend(namespace, title, **overrides):
+            return {**base, 'id': f'frontend/{namespace}/{title.split(":",1)[1]}',
+                    'title': title, 'namespace': namespace, 'status': 'PUBLISHED_VERIFIED',
+                    'candidate_sha256': candidate_hash, **overrides}
+        retained = [
+            frontend(8, 'MediaWiki:Gadget-TD2DamageSimulator'), frontend(2302, 'Gadget definition:TD2DamageSimulator'),
+            frontend(2300, 'Gadget:TD2DamageSimulator.js'),
+            frontend(2300, 'Gadget:TD2DamageSimulatorData-'+candidate_hash[:20]+'.js'),
+            frontend(2300, 'Gadget:TD2CalculatorStyle-'+candidate_hash[:20]+'.css')]
+        unrelated = [
+            frontend(2300, 'Gadget:OldReader.js'),
+            frontend(2300, 'Gadget:TD2CalculatorShell-'+candidate_hash[:20]+'.js', status='NOT_EXECUTED'),
+            frontend(2300, 'Gadget:TD2DamageSimulatorStyle-'+('a'*20)+'.css'),
+            frontend(2300, 'Gadget:TD2DamageSimulatorWorker-'+candidate_hash[:20]+'.js')]
+        self.baseline['entries'] = retained + unrelated
+        history = self.root/'publishing/history'
+        history.mkdir(parents=True)
+        receipt = dict(schema_version=1, target='test-wiki', status='STOPPED_MISSING_REVISION',
+                       simulator_manifest_sha256=digest(b'manifest'), entries=retained + unrelated[:-1])
+        self.write_json(history/'saved.json', receipt)
+        self.write_json(history/'another-site.json', {**receipt,'target':'different-wiki','entries':unrelated[-1:]})
+        result = self.run_build()
+        self.assertEqual([r['id'] for r in result['entries']], [ordinary['id']])
+        self.assertEqual({r['title'] for r in result['delete_candidates']}, {r['title'] for r in unrelated})
+        ManualPublisher().prepare(self.output, root=self.root)
+        # A stale or resealed manifest carries no authority to clean a separately published title.
+        result['delete_candidates'].append({**base,'title':retained[3]['title'],'namespace':2300})
+        self.reseal_for_test(result)
+        with self.assertRaisesRegex(ValueError, 'Separately published resource'):
+            ManualPublisher().prepare(self.output, root=self.root)
 
     def test_six_kinds_and_manual_source_preserved(self):
         manual = self.add(ownership="manual", text="Human narrative\n")

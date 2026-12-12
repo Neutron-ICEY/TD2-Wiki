@@ -53,7 +53,8 @@ class WeaponNames(unittest.TestCase):
         self.language('english',[(self.base_text,'New base')])
         result = self.project()
         page = result['entities'][0]
-        self.assertEqual(page['source'],'wiki/pages/weapons/'+self.base_uid.lower()+'.wiki')
+        from tools.identity import page as registered_page
+        self.assertEqual(page['source'],registered_page('weapon:'+self.base_uid.lower())['source'])
         units = page['units']
         rows = [u['semantic'] for u in units if u['target']['field']=='data']
         self.assertEqual([(r['装备UID'],r['装备名称']) for r in rows],

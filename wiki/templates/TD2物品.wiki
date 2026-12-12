@@ -1,0 +1,8 @@
+<includeonly>{{#invoke:TD2资源|item}}</includeonly><noinclude>
+行内物品链接：材料图标 + 名称，链到[[{{TD2页面地址|resource-index}}|资源]]页的对应条目。
+
+* <code><nowiki>{{TD2物品|奇特零件}}</nowiki></code>：按官方中文名称或条目锚点 ID（<code>material-…</code>）查找。
+* <code><nowiki>{{TD2物品|奇特零件|零件}}</nowiki></code>：第二个参数替换显示文字。
+
+示例：{{TD2物品|奇特零件}}、{{TD2物品|固线链接 M 零件}}
+</noinclude>

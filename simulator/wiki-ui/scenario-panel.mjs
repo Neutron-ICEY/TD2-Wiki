@@ -192,14 +192,15 @@ function applyVariantToTeamEntry(entry, group, variant) {
   }
 }
 
-export function updateRunControls(container, {busy, dirty}) {
-  const button = container.querySelector('[data-sim=btnRunSim]'), status = container.querySelector('[data-sim=runStatusText]');
-  if (!status || !button) return;
-  button.disabled = busy;
-  button.textContent = busy ? '计算中…' : '运行模拟';
-  if (busy) button.prepend(document.createElement('td2-loading'));
-  status.textContent = busy ? '' : dirty ? '配置已更改' : '模拟已完成';
-  status.className = 'run-status-text ' + (dirty ? 'is-dirty' : 'is-complete');
+/** Simulation runs automatically after every edit; this bar only reports progress and offers a retry after a failure. */
+export function updateRunControls(container, {busy, dirty, failed}) {
+  const status = container.querySelector('[data-sim=runStatusText]'), retry = container.querySelector('[data-sim=btnRetrySim]');
+  if (!status || !retry) return;
+  const state = busy || dirty && !failed ? 'busy' : failed ? 'failed' : 'complete';
+  status.replaceChildren(state === 'busy' ? '计算中…' : state === 'failed' ? '模拟失败' : '模拟已完成');
+  if (state === 'busy') status.prepend(el('td2-loading', {variant: 'compact'}));
+  status.className = 'run-status-text is-' + state;
+  retry.hidden = state !== 'failed';
 }
 
 export function renderScenarioPanel(container, ctx) {
@@ -305,14 +306,9 @@ export function renderScenarioPanel(container, ctx) {
 
   renderTargetInlineBar(sec, ctx, mode);
 
-  const runBtn = el('button', {
-    type: 'button', 'data-sim': 'btnRunSim', className: 'hud-btn hud-btn-primary',
-    onClick: () => onRun(),
-  });
-
   sec.append(el('div', {className: 'scenario-run-row'},
-    runBtn,
     el('span', {'data-sim': 'runStatusText', role: 'status'}),
+    el('button', {type: 'button', 'data-sim': 'btnRetrySim', className: 'hud-btn hud-btn-sm hud-btn-ghost', hidden: true, onClick: () => onRun()}, '重试'),
   ));
 
   updateRunControls(sec, ctx);

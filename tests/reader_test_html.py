@@ -56,7 +56,8 @@ def nodes(markup, class_name):
 
 
 def weapon_unit(markup, anchor):
-    unit, = [node for node in nodes(markup, 'td2-weapon-unit') if node.attrs.get('id') == anchor]
+    unit, = [node for node in nodes(markup, 'td2-weapon-unit') if node.attrs.get('id') == anchor or
+             any(heading.tag == 'h3' and heading.text == anchor for heading in node.find_all('td2-brand-name-zh'))]
     if unit.tag != 'div':
         raise AssertionError('The weapon model wrapper must survive the Wiki HTML filter')
     lines = [0, *(m.end() for m in re.finditer('\n', markup))]

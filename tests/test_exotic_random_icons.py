@@ -1,11 +1,12 @@
 import unittest
+from current_identity import source_for
 from exotic_lua_support import ExoticLuaReader, ROOT
 from reader_test_html import nodes
 
 
 class ExoticRandomIconTests(unittest.TestCase):
     def test_acosta_kneepads_uses_offense_then_defense_value_icons(self):
-        html=ExoticLuaReader().expand((ROOT/'wiki/pages/exotic-gear/奇特装备-阿科斯塔护膝.wiki').read_text(encoding='utf8'),{})
+        html=ExoticLuaReader().expand(source_for('阿科斯塔护膝').read_text(encoding='utf8'),{})
         rows=[row for row in nodes(html,'td2-equipment-row') if row.find_all('td2-row-label')[0].text=='次属性：']
         self.assertEqual(len(rows),2)
         for row,category in zip(rows,('offense','defense')):

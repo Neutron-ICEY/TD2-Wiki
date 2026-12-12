@@ -180,7 +180,17 @@ class Native:
             override=self.override(record)
             rows=[] if override is None else [f for f in override[0]['fields'] if f['field']==field and f['context']==override[1]]
         if len(rows)!=1: raise ValueError('Native text binding missing: '+field)
-        return self.texts[language][rows[0]['guid']]
+        guid=rows[0]['guid']
+        if field=='myUIName' and language=='zh' and not self.texts[language].get(guid):
+            from .admission import Admission
+            if not hasattr(self,'name_admission'):
+                self.name_admission=Admission.load(ROOT)
+            uid=record['resource_uid'].upper()
+            review=self.name_admission.reviews.get(uid,{})
+            if review.get('name_status')=='untranslated' and review.get('name_guid')==guid:
+                english=re.sub(r'</?color\b[^>]*>','',self.text(record,field,'en')).strip()
+                return self.name_admission.name(uid,None,english)
+        return self.texts[language][guid]
 
     def attribute(self,uid):
         if not self.attributes:

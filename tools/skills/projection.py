@@ -4,14 +4,15 @@ import json
 import re
 import subprocess
 from tools.brand_sets.equipment import load_base_rules
-from tools.brand_sets.navbox import markup
+from tools.brand_sets.navbox import index_title, markup
 from tools.brand_sets.dependencies import active_wikitext
+from tools.equipment.admission import Admission, fragment
 from tools.equipment.native import richtext
 from tools.equipment.wikitext import named_argument, segments
 from tools.generation import plan, apply
 from tools.identity import raw_json
 from .attachments import roll_values
-from .catalog import OWNER, RECORDS
+from .catalog import OWNER, RECORDS, ROOT
 
 UNITS = {'Value':'', 'HP':'HP', 'Seconds':'秒', 'Meters':'米', 'HPPerSecond':'HP/秒'}
 # Some Value entries feed typed timers, radii, angles or multipliers. The
@@ -28,6 +29,10 @@ VALUE_UNITS = {
 
 def label(text):
     return (text or {}).get('zh') or (text or {}).get('embedded') or (text or {}).get('en') or '—'
+
+
+def family_page_id(family):
+    return 'skill-family-'+family['uid'].lower()
 
 
 def display(value, attr, change=False):
@@ -93,12 +98,14 @@ def mod_bonuses(item, attrs, settings):
 
 def aliases(family, variant):
     """Only expose alternate entrances with a full name in the native Chinese text."""
-    name, group = label(variant['name']), label(family['name'])
+    name, group = variant['name'].get('zh'), family['name'].get('zh')
+    if not name or not group:
+        return []
     names = set()
-    boo = label(variant['boo_name'])
-    if boo != name:
+    boo = variant['boo_name'].get('zh')
+    if boo and boo != name:
         names.add(boo)
-    start = re.match(r'^<color name="orange">([^<]+)</color>(.*)',variant['description']['zh'])
+    start = re.match(r'^<color name="orange">([^<]+)</color>(.*)',variant['description'].get('zh') or '')
     if start:
         term, after = start.groups()
         if after.startswith(group):
@@ -139,9 +146,11 @@ def mode_table(v, mode, attrs):
     return result
 
 
-def projection(records, entries, expertise_cap):
+def projection(records, entries, expertise_cap, *, admission=None):
+    if admission is None:
+        admission = Admission.load(ROOT)
     assets = {r['id']:r['title'].split(':',1)[1] for r in entries if r['kind']=='assets'}
-    pages = {r['related_entity']:r for r in entries if r['kind']=='pages' and r.get('related_entity')}
+    pages = {r['id']:r for r in entries if r['kind']=='pages'}
     catalog, sections, nav_labels, redirects = {}, {}, [], {}
     attrs = records['attributes']
     meter = records['tier_meter']
@@ -150,18 +159,22 @@ def projection(records, entries, expertise_cap):
     meter_style = ('--td2-tier-aspect:'+str(meter['width'])+'/'+str(meter['height'])+
                    ';--td2-tier-filled:'+css_color(meter['equipped'])+';--td2-tier-empty:'+css_color(meter['empty']))
     for id,f in records['families'].items():
-        page = pages[id]['title']
+        page = pages[family_page_id(f)]['title']
         key = f['uid'].lower()
-        family = dict(name=label(f['name']), english=f['platform_name']['en'].strip(), banner=assets[f['banner_ref']],
+        family_name=admission.name(f['uid'],f['name'].get('zh'),f['name'].get('en'))
+        family = dict(name=family_name, english=f['platform_name']['en'].strip(), banner=assets[f['banner_ref']],
                       page=page, tier_note_id=key+'-tiers', mod_level=records['attachments']['level'],
                       expertise_cap=expertise_cap, meter_style=meter_style,
                       variants=[], mods=[], skins=[], controls=controls(f['controls']))
+        if admission.marker(f['uid']):
+            family['untranslated']=True
         catalog[id] = family
         nav_labels.append((key,'[['+page+'|'+family['name']+']]'))
         sections[key] = []
+        anchors = set()
         by_uid = {v['uid']:v for v in f['variants']}
         for v in f['variants']:
-            name = label(v['name'])
+            name = admission.name(v['uid'],v['name'].get('zh'),v['name'].get('en'))
             uid = v['uid'].lower()
             specialization = v.get('specialization')
             icon = assets[v['symbol_ref']]
@@ -177,10 +190,20 @@ def projection(records, entries, expertise_cap):
                 deployment = v['deployment_controls']
                 donor = {r['action']['guid']:r for r in by_uid[deployment['variant']]['controls']}
                 actions.extend(donor[guid] for guid in deployment['actions'])
+            anchor = fragment(name)
+            variant_aliases = {fragment(text) for text in (*aliases(f,v), *admission.legacy_anchors(v['uid']))}
+            fragment_ids = variant_aliases | {anchor}
+            if anchors & fragment_ids:
+                raise ValueError('Ambiguous skill variant anchors in '+id)
+            anchors.update(fragment_ids)
             overview = dict(id=uid, name=name, english=v['name']['en'].strip(), icon=icon,
-                            aliases=[a for a in aliases(f,v) if a!=name],
-                            description=richtext(v['description']['zh']), status=status, expertise=expertise,
+                            aliases=sorted(variant_aliases-{anchor}),
+                            description=richtext(v['description'].get('zh') or v['description'].get('en') or ''), status=status, expertise=expertise,
                             controls=controls(actions), modes={m:mode_table(v,m,attrs) for m in ('pve','pvp')})
+            if anchor != name:
+                overview['anchor'] = anchor
+            if admission.marker(v['uid']):
+                overview['untranslated']=True
             for m,data in overview['modes'].items():
                 native = v['tiers']['pvp_override'] if m=='pvp' and v['tiers']['pvp_override'] is not None else v['tiers']['pve']
                 data['segments'] = len(native)-meter['excluded_unlocks']
@@ -208,8 +231,8 @@ def projection(records, entries, expertise_cap):
             else:
                 overview['source'] = dict(text='—')
             family['variants'].append(overview)
-            sections[key].append(dict(name=name,target=page+'#'+name,icon=icon,slot_icon=overview.get('spec_icon','')))
-            redirects['skill-variant-'+uid] = '#REDIRECT [['+page+'#'+name+']]\n'
+            sections[key].append(dict(name=name,target=page+'#'+anchor,icon=icon,slot_icon=overview.get('spec_icon','')))
+            redirects['skill-variant-'+uid] = '#REDIRECT [['+page+'#'+anchor+']]\n'
         for slot in f['sockets']:
             if slot['slot']=='SkillSkin':
                 continue
@@ -223,28 +246,35 @@ def projection(records, entries, expertise_cap):
                              spec_icon=assets[m['specialization']['asset_ref']] if m['specialization'] else '')
                         for m in slot['mods'] if m.get('availability') not in ('developer_item','developer_cache')]))
         family['skins'] = [dict(name=label(s['name']),image=assets[s['asset_ref']]) for s in f['skins']]
-    nav = markup(sections, section_labels=nav_labels, grouped=(), label='技能导航', image_size=None, watermark_size=None)
+    nav = markup(sections, section_labels=nav_labels, grouped=(), label='技能导航', image_size=None, watermark_size=None,
+                 index=index_title(entries, 'skill-index'))
     nav = nav.replace('class="td2-navbox"', 'class="td2-navbox td2-skill-nav" data-anchor-current="true"',1)
     return catalog, nav, redirects
 
 
 def generated(root, records, registry):
-    catalog, nav, redirects = projection(records,registry['entries'],load_base_rules(root)['expertise']['max_level'])
+    entries = {r['id']:r for r in registry['entries']}
+    catalog, nav, redirects = projection(records,entries.values(),load_base_rules(root)['expertise']['max_level'],
+                                         admission=Admission.load(root))
     # Use the equipment Catalog's Lua 5.1 serializer, including control character escapes.
     serializer = "let s='';process.stdin.setEncoding('utf8').on('data',v=>s+=v).on('end',()=>process.stdout.write(require('./tools/equipment/catalog.cjs').lua(JSON.parse(s))));"
     lua = subprocess.run(['node','-e',serializer],cwd=root,input=json.dumps(catalog,ensure_ascii=False),
                          capture_output=True,encoding='utf8',check=True).stdout
-    out = {'wiki/modules/TD2技能映射.lua':'return '+lua+'\n',
-           'wiki/templates/TD2技能导航.wiki':'<noinclude>技能族与变体导航。</noinclude><includeonly>'+nav+'</includeonly>\n'}
-    for r in registry['entries']:
+    out = {entries['skill-data']['source']:'return '+lua+'\n',
+           entries['skill-navigation']['source']:'<noinclude>技能族与变体导航。</noinclude><includeonly>'+nav+'</includeonly>\n'}
+    qualified = set()
+    for r in entries.values():
         if r['kind']=='redirects' and r.get('generator')==OWNER:
             if r['id'].startswith('skill-alias-'):
                 uid = r['id'].split('-')[2]
-                primary = next(v for v in catalog[r['related_entity']]['variants'] if v['id']==uid)
-                out[r['source']] = '#REDIRECT [['+catalog[r['related_entity']]['page']+'#'+primary['name']+']]\n'
+                key = 'skill-variant-'+uid
+                if entries[key]['related_entity']!=r['related_entity']:
+                    raise ValueError('Skill alias and variant have different families: '+r['id'])
             else:
-                out[r['source']] = redirects.pop(r['id'])
-    if redirects:
+                key=r['id']
+                qualified.add(key)
+            out[r['source']] = redirects[key]
+    if qualified!=redirects.keys():
         raise ValueError('Unregistered skill variant entrances')
     return out
 
@@ -252,7 +282,6 @@ def generated(root, records, registry):
 def check_catalog(records, registry, root):
     entries = {r['id']: r for r in registry['entries']}
     families = records['families']
-    destinations = {r.get('related_entity'): r for r in entries.values() if r['kind']=='pages'}
     variants = set()
     media = records['media']
     if set(entries['skill-data']['asset_relationships']) != media.keys():
@@ -262,18 +291,21 @@ def check_catalog(records, registry, root):
         if entry.get('generator')!=OWNER or entry.get('content_sha256')!=graphic['sha256']:
             raise ValueError('Unreviewed skill artwork '+key)
     for key,family in families.items():
-        page=destinations[key]
+        page=entries[family_page_id(family)]
         calls = [node[0] for node in segments(active_wikitext((root/page['source']).read_text('utf8')))
                  if isinstance(node,tuple) and node[0][0].strip()=='技能信息']
         bindings = [arg[1].strip() for call in calls for part in call[1:]
                     if (arg:=named_argument(part)) and arg[0].strip()=='资料ID']
-        if (key!='skill_family:'+family['uid'].lower() or page['ownership']!='manual'
+        if (key!='skill_family:'+family['uid'].lower() or page['kind']!='pages' or page['related_entity']!=key or page['ownership']!='manual'
                 or len(calls)!=1 or bindings!=[key]):
             raise ValueError('Skill page identity mismatch '+key)
         names = [label(v['name']) for v in family['variants']]
         if not names or len(names)!=len(set(names)):
             raise ValueError('Ambiguous skill variant anchors in '+key)
         for v in family['variants']:
+            registration=entries['skill-variant-'+v['uid'].lower()]
+            if registration['kind']!='redirects' or registration['related_entity']!=key or registration.get('generator')!=OWNER:
+                raise ValueError('Skill variant registration mismatch '+v['uid'])
             if v['uid'] in variants:
                 raise ValueError('Duplicate skill variant '+v['uid'])
             variants.add(v['uid'])

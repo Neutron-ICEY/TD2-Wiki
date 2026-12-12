@@ -10,7 +10,7 @@ test('late template ownership failure performs zero generated writes',()=>{
 });
 test('approved core footnote remains independent of central text through edits',()=>{
   const gear=require('../ui/editor/src/mapped-domain.js');
-  const raw=fs.readFileSync(path.join(root,'wiki/pages/gear-sets/装备组-烈焰大炮.wiki'),'utf8'),s=gear.create(raw),note='从第4次连续爆头开始，只有该次爆头击杀目标，才会同时获得三项奖励。';
+  const raw=fs.readFileSync(path.join(root,require('../tools/identity.cjs').page('set:f58bdd56638db2e1000381f5e2a7136c').source),'utf8'),s=gear.create(raw),note='从第4次连续爆头开始，只有该次爆头击杀目标，才会同时获得三项奖励。';
   assert.deepEqual(s.blockers,[]);s.edit('天赋脚注:gear_effect:p_6cfec5e66374fe9f0003656879110b57:PvE',note);s.edit('其他机制','LOCAL TEST');
   const reopened=gear.create(s.serialize().raw);assert.equal(reopened.state.fields['天赋脚注:gear_effect:p_6cfec5e66374fe9f0003656879110b57:PvE'].value,note);assert.deepEqual(reopened.summary,s.summary);
   s.edit('天赋脚注:gear_effect:p_6cfec5e66374fe9f0003656879110b57:PvE','<script>bad</script>');assert.throws(()=>s.serialize(),/不支持/);
@@ -28,6 +28,20 @@ test('Navbox cycle keeps forward speed and both holds then returns continuously'
   assert.equal(Math.round((1-frames[3].offset)*options.duration),500);
   assert.equal(frames[3].easing,'ease-in-out');assert.equal(options.easing,'linear');
 });
+test('Editor rejects oversized compiled JavaScript before creating its candidate',()=>{
+  const file=path.resolve(root,'ui/editor/production/build.cjs'),real=createRequire(file);
+  const out=path.join(root,'dist/virtual-oversized-test'),writes=[];
+  const mock={...fs,existsSync:f=>f===out?false:fs.existsSync(f),
+    mkdirSync:f=>writes.push(f),writeFileSync:f=>writes.push(f)};
+  const req=name=>name==='fs'?mock:name.endsWith('/@babel/core')?
+    {transformSync:()=>({code:'中'.repeat(700000)})}:real(name);
+  req.resolve=real.resolve;
+  assert.throws(()=>vm.runInNewContext(fs.readFileSync(file,'utf8'),{require:req,__filename:file,
+    __dirname:path.dirname(file),process:{argv:['node',file,out],versions:process.versions},console}),
+    /正文超限: Gadget:TD2EditorRuntime.js/);
+  assert.deepEqual(writes,[]);
+});
+
 test('formal build version changes for recipe-only changes and records lock',()=>{
   const file=path.resolve(root,'ui/editor/production/build.cjs'),real=createRequire(file),source=fs.readFileSync(file,'utf8');
   function build(extra){const outputs=new Map(),out=path.join(root,'dist/virtual-build-test');const mock={...fs,existsSync:f=>String(f)===out?false:fs.existsSync(f),readFileSync(f,...a){const raw=fs.readFileSync(f,...a);return path.resolve(f)===file?Buffer.from(raw.toString()+extra):raw;},mkdirSync(){},writeFileSync:(f,v)=>outputs.set(path.basename(f),v)};

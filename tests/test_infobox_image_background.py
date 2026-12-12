@@ -50,7 +50,7 @@ class InfoboxImageBackgroundTests(unittest.TestCase):
             self.assertEqual(len(logos), 1)
             self.assertEqual(len(logos[0].find_all('td2-logo-art')), 1)
             self.assertEqual(output.count('[[File:' + filename + '|'), 1)
-            self.assertIn('[[File:' + filename + '|link=|alt=' + self.brand['zh_name'] + ']]', output)
+            self.assertIn('[[File:' + filename + '|link=|alt=]]', output)
         missing = self.call(**{'套装全称':'NON-GAME-FACT unmapped brand', '图标品牌':'unknown-id'})
         self.assertEqual(nodes(missing, 'td2-brand-logo')[0].text, '')
         self.assertNotIn('[[File:' + filename + '|', missing)

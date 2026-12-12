@@ -55,7 +55,7 @@ async function preview(candidate, port = 0) {
   const served = new Set();
   const raw = title => '/index.php?' + new URLSearchParams({title});
   const gallery = `<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>计算器加载动效</title><link rel="stylesheet" href="${raw(release.common_style)}">
+    <title>计算器加载动效</title><link rel="stylesheet" href="${raw('Gadget:TD2Reader.css')}"><link rel="stylesheet" href="${raw(release.common_style)}">
     <body style="margin:2rem;background:#191919;color:#eee;font:1rem system-ui"><main class="td2-calculator">
     <h1>计算器加载动效</h1>${[['native','首次加载'],['ring','常规加载'],['compact','局部计算']].map(([variant,label])=>
       '<section><h2>'+label+'</h2><div class="td2-calculator-status"><td2-loading variant="'+variant+'"></td2-loading></div></section>').join('')}

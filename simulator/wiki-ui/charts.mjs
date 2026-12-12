@@ -122,9 +122,12 @@ function drawPlot({title, series, endUs, formatVal = fmtCompact, crossings = [],
 
     if (series.length === 2) {
       const diff = vals[1 - baselineIndex] - vals[baselineIndex];
+      // Same rule as the game's string_differencecolorizer: compare the displayed (rounded) values;
+      // equal is white without a sign, higher is Positive In Menu with "+", lower is Negative In Menu.
+      const shown = formatVal(diff), equal = !/[1-9]/.test(shown);
       rows.push(el('div', {className: 'chart-tooltip-row', style: {borderTop: '1px solid var(--td2-divider)', marginTop: '3px', paddingTop: '3px'}},
         el('span', {className: 'muted'}, '相对基准'),
-        el('b', {style: {color: diff >= 0 ? 'var(--td2-ok)' : 'var(--td2-danger)'}}, (diff >= 0 ? '+' : '') + formatVal(diff)),
+        el('b', {style: {color: equal ? '#fff' : diff > 0 ? 'var(--td2-ok)' : 'var(--td2-danger)'}}, equal ? formatVal(0) : (diff > 0 ? '+' : '') + shown),
       ));
     }
 

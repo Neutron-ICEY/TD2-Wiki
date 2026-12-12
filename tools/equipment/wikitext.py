@@ -62,8 +62,15 @@ def segments(source):
     return tuple(chunks)
 
 
+@lru_cache(maxsize=8)
+def transclusion_paths(path, stamp, size):
+    from tools.publish.bundle import read_json
+    return {(r['kind'], r['title'].split(':', 1)[1]): r['source'] for r in read_json(path)['entries']
+            if r['kind'] in ('templates', 'modules')}
+
+
 class WikiSubset:
-    def __init__(self, root, existing_files=(), sources=None, acquisition=None, projection_modules=("TD2品牌投影",), *, today=None):
+    def __init__(self, root, existing_files=(), sources=None, acquisition=None, projection_modules=("TD2品牌投影",), *, today=None, page_title="试验品牌", namespace=0):
         self.root = root
         self.existing_files = set(existing_files)
         self.sources = sources or {}
@@ -74,6 +81,28 @@ class WikiSubset:
         self.ref_calls = []
         self.template_frames = []
         self.today = today or datetime.now(timezone.utc)
+        self.page_title = page_title
+        self.namespace = namespace
+        registry = root / 'publishing/registry.json'
+        if registry.is_file():
+            stat = registry.stat()
+            self.registered_sources = transclusion_paths(registry, stat.st_mtime_ns, stat.st_size)
+        else:
+            self.registered_sources = {}
+
+    def transclusion_source(self, kind, name, extension):
+        relative = self.registered_sources.get((kind, name))
+        if relative is None:
+            if any(part in ('', '.', '..') for part in name.split('/')) or '\\' in name or ':' in name:
+                raise ValueError('Invalid transclusion name: ' + name)
+            relative = 'wiki/' + kind + '/' + name + extension
+            if self.registered_sources and relative not in self.sources:
+                raise ValueError('Unregistered transclusion: ' + name)
+        if relative in self.sources:
+            return self.sources[relative]
+        if relative not in self._disk_templates:
+            self._disk_templates[relative] = (self.root / relative).read_text('utf8')
+        return self._disk_templates[relative]
 
     def template(self, name, params):
         name = re.sub(r'^(?:模板|Template):', '', name)
@@ -82,12 +111,7 @@ class WikiSubset:
             self.infobox_calls.append(dict(params))
             numbered = sorted((key for key in params if re.fullmatch(r'data\d+', key)), key=lambda key:int(key[4:]))
             return '\n'.join(params.get(key, '') for key in ('title', 'subheader', 'image', *numbered) if params.get(key, ''))
-        relative = "wiki/templates/" + name + ".wiki"
-        source = self.sources.get(relative)
-        if source is None:
-            if relative not in self._disk_templates:
-                self._disk_templates[relative] = (self.root / relative).read_text(encoding="utf-8")
-            source = self._disk_templates[relative]
+        source = self.transclusion_source('templates', name, '.wiki')
         source = re.sub(r"<noinclude>.*?</noinclude>", "", source, flags=re.S)
         source = re.sub(r"<!--.*?-->", "", source, flags=re.S)
         source = source.replace("<includeonly>", "").replace("</includeonly>", "")
@@ -107,7 +131,9 @@ class WikiSubset:
             branch = lambda n: expand(parts[n]) if len(parts) > n else ""
             if width == 3:
                 return params[head] if head in params else branch(1)
-            if head == "PAGENAME": return "试验品牌"
+            if head == "PAGENAME": return self.page_title
+            if head == "SUBPAGENAME": return self.page_title.rsplit('/', 1)[-1]
+            if head == "NAMESPACENUMBER": return str(self.namespace)
             if head == "#time:U":
                 if len(parts) > 1:
                     try:
@@ -135,6 +161,8 @@ class WikiSubset:
                 return '<ref' + name + '>' + body + '</ref>'
             if head.startswith("#if:"):
                 return branch(1 if head[4:].strip() else 2)
+            if head.startswith("#ifeq:"):
+                return branch(2 if head[6:].strip() == branch(1).strip() else 3)
             if head.startswith("#ifexist:"):
                 return branch(1 if head[9:] in self.existing_files else 2)
             if head.startswith("#switch:"):

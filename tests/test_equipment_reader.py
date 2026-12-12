@@ -17,7 +17,7 @@ class EquipmentReaderTests(unittest.TestCase):
         return self.reader.expand(source_for(title).read_text('utf8'),{})
 
     def test_two_acquisitions_use_own_identity_without_manual_fields(self):
-        raw=(ROOT/'wiki/pages/brands/品牌套装-5.11 Tactical.wiki').read_text('utf8')
+        raw=source_for('5.11 Tactical').read_text('utf8')
         before=self.reader.expand(raw,{})
         changed=raw.replace('|资料ID=', '|装备获取说明=NON-GAME-FACT 品牌补充\n|图纸获取说明=NON-GAME-FACT 品牌图纸\n|资料ID=',1)
         rendered=self.reader.expand(changed,{})
@@ -69,7 +69,7 @@ class EquipmentReaderTests(unittest.TestCase):
                 self.assertTrue(all(not re.search(r'<br>[。，、：；]',s) for s in descriptions))
 
     def test_named_talent_reference_uses_shared_mapping_and_independent_modes(self):
-        raw=(ROOT/'wiki/pages/brands/品牌套装-5.11 Tactical.wiki').read_text('utf8')
+        raw=source_for('5.11 Tactical').read_text('utf8')
         text=self.reader.expand(raw,{})
         self.assertNotIn('完美守护者',raw)
         titles=[n.text for n in nodes(text,'td2-talent-copy')];self.assertTrue(any('完美守护者' in t for t in titles))

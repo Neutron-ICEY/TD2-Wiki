@@ -1,0 +1,44 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TD2 Wiki 前端整合对照</title>
+<style>
+:root{color-scheme:dark}body{margin:0;background:#171719;color:#eee;font:15px/1.5 system-ui}
+header{display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding:12px 18px;border-bottom:1px solid #565659;position:sticky;top:0;background:#202023;z-index:1}
+label{display:flex;gap:7px;align-items:center}select{font:inherit;padding:4px 8px}
+a{color:#ffaa74}main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:18px}
+figure{margin:0;min-width:0}figcaption{font-weight:700;margin-bottom:10px}img{width:100%;height:auto;display:block}
+img[hidden]{display:none}.fit{overflow:auto}iframe{display:block;height:86vh;border:1px solid #555;margin:0}
+@media(max-width:720px){main{grid-template-columns:1fr}}
+</style>
+<header><label>页面 <select id="page"></select></label><label>视口 <select id="size">
+<option value="desktop">桌面 1280</option><option value="mobile">移动 390</option><option value="wiki">正文 912</option></select></label>
+<a id="direct" target="_blank" rel="noopener">在独立标签页查看候选</a></header>
+<main><figure><figcaption>已验收图像</figcaption><img id="accepted" alt="已验收页面"></figure>
+<figure><figcaption>候选正式源码预览</figcaption><div class="fit"><iframe id="frame" title="候选正式源码预览"></iframe></div></figure></main>
+<script>
+const names={"模拟器": "sim", "首页": "home", "威胁度与索敌机制": "threat", "装备索引": "equipment-index", "武器索引": "weapon-index", "技能索引": "skill-index", "制作与获取": "crafting-acquisition", "制作（旧页）": "crafting", "著作权": "copyright", "战利品（旧页）": "loot", "计算器指南": "guide", "原型": "prototype", "悖论机制与特例": "paradox", "资源": "resources", "机制组件": "mechanic-templates", "天命防御公司": "brand-providence", "突袭者战斗装备": "gearset-striker", "核心力量": "gearset-hardwired", "“土狼”的面具": "exotic-coyote", "忍者摩托车邮差包": "exotic-ninjabike", "投资者": "exotic-investor", "ACS-12": "weapon-acs12", "牛椋鸟": "weapon-oxpecker", "TAC-50 C 步枪": "weapon-tac50", "护盾": "skill-shield", "无人机": "skill-drone", "诱饵": "skill-decoy"};
+const topic=new Set(["paradox", "prototype", "resources"]);
+const early=new Set(["brand-providence", "exotic-coyote", "exotic-investor", "exotic-ninjabike", "gearset-hardwired", "gearset-striker", "skill-decoy", "skill-drone", "skill-shield", "weapon-acs12", "weapon-oxpecker", "weapon-tac50"]);
+const page=document.getElementById('page'), size=document.getElementById('size');
+for(const [label,key] of Object.entries(names)){const option=new Option(label,key); page.add(option);}
+if(Object.values(names).includes(location.hash.slice(1)))page.value=location.hash.slice(1);
+function show(){
+  const key=page.value, kind=size.value==='mobile'?'mobile':'desktop';
+  const img=document.getElementById('accepted'), frame=document.getElementById('frame'), open=document.getElementById('direct');
+  img.hidden = key === 'copyright' || key === 'crafting-acquisition';
+  img.previousElementSibling.textContent = img.hidden ? '暂无独立验收图像' : '已验收图像';
+  if (img.hidden) img.removeAttribute('src');
+  else img.src='accepted/'+(early.has(key)?'a-'+key:(topic.has(key)?'topic-':'')+key+'-a')+'-'+kind+'.png';
+  const link=key==='sim'?'sim/':'pages/a/'+key+'.html';
+  frame.src=link; frame.width=kind==='mobile'?390:size.value==='wiki'?970:1280; open.href=link;
+  fitFrame();
+  history.replaceState(null,'','#'+key);
+}
+function fitFrame(){
+  const frame=document.getElementById('frame');
+  const scale=Math.min(1,(frame.parentElement.clientWidth-2)/Number(frame.width || 1280));
+  frame.style.zoom=scale;
+  frame.style.height=Math.floor(Math.max(480,innerHeight-130)/scale)+'px';
+}
+window.addEventListener('resize',fitFrame);
+page.addEventListener('change',show);size.addEventListener('change',show);show();
+</script></html>

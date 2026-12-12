@@ -38,6 +38,7 @@ export function attach(node) {
     const tool = release.calculators[root.dataset.calculator];
     await Promise.all([stylesheet(tool.style), once(tool.dependencies.join('|'), () => mw.loader.using(tool.dependencies))]);
     await once(tool.runtime, () => mw.loader.getScript(mw.util.getUrl(tool.runtime, {action:'raw', ctype:'text/javascript'})));
-    return window[tool.module].start;
+    const start = window[tool.module].start;
+    return (content, signal) => start(content, signal, tool.runtime);
   }, () => stylesheet(release.commonStyle));
 }

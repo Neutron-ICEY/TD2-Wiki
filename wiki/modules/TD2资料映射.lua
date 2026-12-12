@@ -1,5 +1,19 @@
 local p = {}
 local data = mw.loadData('Module:TD2装备映射')
+function p.nameNotice(frame, subject, section)
+    local uid=tostring(subject or ''):match('(%x+)$')
+    local review=uid and (data.nameNotices or {})[uid:upper()]
+    if not review then return '' end
+    local out={}
+    if section then
+        for _,name in ipairs(review.anchors or {}) do
+            local id=mw.text.trim(name):gsub('[%s_]+','_')
+            out[#out+1]=tostring(mw.html.create('span'):attr('id',id))
+        end
+    end
+    if review.untranslated then out[#out+1]=frame:expandTemplate{title='未汉化',args={}} end
+    return table.concat(out)
+end
 function p.hasBlueprint(subject)
     local row=(data.acquisition or {})[subject]
     return row and row.hasBlueprint or false
@@ -51,7 +65,9 @@ function p.named(frame)
     local input=frame:getParent().args
     local row=data.named[mw.text.trim(input.stable_id or '')]
     if not row then error('具名装备身份未配置') end
-    return frame:expandTemplate{title='品牌装备摘要内容',args=merge(frame,input,row)}
+    local args=merge(frame,input,row)
+    args['名称标记']=p.nameNotice(frame,row['装备UID'],true)
+    return frame:expandTemplate{title='品牌装备摘要内容',args=args}
 end
 function p.render(frame)
     local input=frame:getParent().args
@@ -63,7 +79,7 @@ function p.render(frame)
         for _,id in ipairs(entity.named) do rows[#rows+1]=frame:expandTemplate{title='品牌装备摘要',args={stable_id=id}} end
         args['具名装备资料']=table.concat(rows,'\n')
     end
-    if entity.template=='品牌套装信息' then return frame:expandTemplate{title='品牌套装内容',args=args} end
-    return frame:expandTemplate{title='装备组内容',args=args}
+    local template=entity.template=='品牌套装信息' and '品牌套装内容' or '装备组内容'
+    return p.nameNotice(frame,input['资料ID'])..frame:expandTemplate{title=template,args=args}
 end
 return p

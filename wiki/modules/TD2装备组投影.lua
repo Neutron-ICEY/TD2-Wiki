@@ -51,13 +51,23 @@ function p.equipment(frame)
             if #parts>0 then links[#links+1]='<span class="td2-gear-talent-links td2-brand-panel td2-brand-' .. mode:lower() .. '">' .. table.concat(parts,' / ') .. '</span>' end
         end
         attributes=attributes .. call(frame,'TD2装备槽行',{['数量']=(slot=='backpack' or slot=='chest') and 1 or 0,['标签']='天赋位',['图标']='talent_slot',['无槽位内容']='无天赋槽位',['内容']=#links>0 and table.concat(links) or '固定专属天赋槽位'})
-        local names={}
+        local names,hasNotes={},false
         for _,row in ipairs(groups[slot]) do
             local notes={};for _,key in ipairs({'核心属性规则','次属性规则','来源说明'}) do if row[key]~='' then notes[#notes+1]=row[key] end end
-            names[#names+1]='<li>' .. escape(row['装备名称']) .. (row['英文原名']~='' and '<div class="td2-model-english">' .. escape(row['英文原名']) .. '</div>' or '') .. (#notes>0 and '<details class="td2-gear-notes"><summary>补充资料</summary>' .. table.concat(notes,'<br>') .. '</details>' or '') .. '</li>'
+            local notice=require('Module:TD2资料映射').nameNotice(frame,row['装备UID'],true)
+            local supplement=''
+            if #notes>0 then
+                hasNotes=true
+                -- MediaWiki 会把 li 唯一直属折叠块的按钮移到块外，使它命中外层型号列表。
+                supplement='<div><div class="td2-gear-notes mw-collapsible mw-collapsed" data-expandtext="补充资料" data-collapsetext="补充资料">'
+                    .. '<div class="mw-collapsible-content">' .. table.concat(notes,'<br>') .. '</div></div></div>'
+            end
+            names[#names+1]='<li>' .. escape(row['装备名称']) .. notice .. (row['英文原名']~='' and '<div class="td2-model-english">' .. escape(row['英文原名']) .. '</div>' or '') .. supplement .. '</li>'
         end
         local label='装备型号 · '..#names
-        output[#output+1]='<div class="td2-equipment-card">' .. call(frame,'装备标题卡',{['章节标题']='否',['中文名称']=slots[slot],['英文名称']=slot,['图标键']=slot,['品质']='gear_set'}) .. '<div class="td2-equipment-attributes"><p class="td2-base-armor">基础装甲：' .. call(frame,'TD2普通装备规则',{[1]='armor',['部位']=slot}) .. '</p><div class="td2-divider-soft" aria-hidden="true"></div><div class="td2-attribute-grid">' .. attributes .. '</div></div><div class="td2-models mw-collapsible mw-collapsed" data-expandtext="' .. label .. '" data-collapsetext="' .. label .. '"><div class="mw-collapsible-content"><ul class="td2-equipment-models">' .. table.concat(names) .. '</ul></div></div></div>'
+        -- 有补充资料时仅内层初始折叠，避免宿主先初始化后在型号列表上留下 hidden。
+        local modelsClass=hasNotes and 'td2-models mw-collapsible' or 'td2-models mw-collapsible mw-collapsed'
+        output[#output+1]='<div class="td2-equipment-card">' .. call(frame,'装备标题卡',{['章节标题']='否',['中文名称']=slots[slot],['英文名称']=slot,['图标键']=slot,['品质']='gear_set'}) .. '<div class="td2-equipment-attributes"><p class="td2-base-armor">基础装甲：' .. call(frame,'TD2普通装备规则',{[1]='armor',['部位']=slot}) .. '</p><div class="td2-divider-soft" aria-hidden="true"></div><div class="td2-attribute-grid">' .. attributes .. '</div></div><div class="' .. modelsClass .. '" data-expandtext="' .. label .. '" data-collapsetext="' .. label .. '"><div class="mw-collapsible-content"><ul class="td2-equipment-models">' .. table.concat(names) .. '</ul></div></div></div>'
     end end
     return table.concat(output)
 end

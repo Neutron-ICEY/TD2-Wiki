@@ -122,6 +122,13 @@ export const NON_DPS_ADAPTERS = new Set([
   'caduceus',     // 双蛇杖（暴击修甲）
   'protector',    // 守护者（蓝甲来源，与威吓解耦）
   'stabilize',    // 稳定之手（纯准确/稳定）
+  // 以下只给目标施加状态或修甲上限，不改武器伤害、射速、装弹、弹容与暴击；
+  // 依赖这些状态的增伤天赋启用时已由 CONDITIONAL_TALENT_ENV 自动满足条件。
+  'actumEst',     // 谢幕（电击弹施加电击）
+  'trauma',       // 创伤（命中施加出血/致盲）
+  'headConfuse',  // 雪中送乱（爆头施加混乱）
+  'ridgeway',     // 嗜血先锋（近距命中施加出血）
+  'hotshotChest', // 英勇无畏（只提高连续爆头的装甲奖励上限）
 ]);
 
 /** Environment flags auto-satisfied whenever a conditional DPS talent is enabled (turned off simply disables the talent). */

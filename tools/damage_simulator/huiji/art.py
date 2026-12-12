@@ -13,7 +13,7 @@ def png(image):
 
 def prepare(preview, manifest, entries):
     indexed = {e['source']: e['title'][5:] for e in entries if e['kind'] == 'assets'}
-    paths = {p for k, group in manifest.items() if k not in ('artFit', 'armorPicker')
+    paths = {p for k, group in manifest.items() if k not in ('artFit', 'armorPicker', 'pages')
              for p in group.values() if p}
     paths.update(row['icon'] for group in manifest['armorPicker'] for row in group['rows'] if row['icon'])
     names = {p: indexed[p] for p in sorted(paths & indexed.keys())}

@@ -3,13 +3,14 @@ local function trim(v) return mw.text.trim(tostring(v or '')) end
 local function escape(v) return tostring(v or ''):gsub('&','&amp;'):gsub('<','&lt;'):gsub('>','&gt;'):gsub('"','&quot;') end
 -- 仅在属性展示入口按稳定属性 ID 和已核实名称关联；目标标题经 Registry 核实。
 local attributeLinks = {
-    bonus_increased_threat = {page='威胁度', names={['威胁度']=true, ['提升威胁度']=true}},
-    minor_attribute_reduced_threat = {page='威胁度', names={['降低威胁度']=true}},
+    bonus_increased_threat = {page='mechanic-threat', names={['威胁度']=true, ['提升威胁度']=true}},
+    minor_attribute_reduced_threat = {page='mechanic-threat', names={['降低威胁度']=true}},
 }
 local function attributeName(frame, id, name)
     local link = attributeLinks[id]
     if not link or not link.names[name] then return name end
-    return '<span class="td2-attribute-link">[[' .. link.page .. '|' .. name .. ']]</span>'
+    local title = frame:expandTemplate{title='TD2页面地址', args={[1]=link.page}}
+    return '<span class="td2-attribute-link">[[' .. mw.text.trim(title) .. '|' .. name .. ']]</span>'
 end
 function p.attributeName(frame)
     return attributeName(frame, trim(frame.args.id), trim(frame.args.name))

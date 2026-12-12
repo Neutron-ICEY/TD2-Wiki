@@ -1,4 +1,4 @@
-"""Render the homepage and both destination indexes from their registered Wiki sources."""
+"""Render the homepage and its local review destinations from registered Wiki sources."""
 import argparse
 from datetime import datetime, time, timedelta, timezone
 from html import escape
@@ -7,12 +7,15 @@ from pathlib import Path
 import re
 import shutil
 
-from tools.equipment.preview import render
+from tools.equipment.preview import relative_images, render
 from tools.identity import ROOT, registry
 from tools.publish.asset_dependencies import AssetDependencies
 
 
-PAGES = {"td2-home": "index.html", "equipment-index": "equipment.html", "weapon-index": "weapons.html"}
+PAGES = {"td2-home": "index.html", "equipment-index": "equipment.html", "weapon-index": "weapons.html",
+         "skill-index": "skills.html", "mechanic-threat": "threat.html",
+         "resource-index": "resources.html",
+         "crafting-acquisition-guide": "crafting-acquisition.html"}
 HUD_NUMERALS = ROOT / "resources/game/current/raw_files/rogue/baked/fonts/preset fonts/borda/borda-medium.otf"
 MEDIA = {
     "skin.css": "tools/equipment/preview-skin.css",
@@ -58,7 +61,7 @@ def build(output, skin_snapshot=None, as_of=None, *, without_assets=False):
     deps = AssetDependencies(entries, source)
     icons = set()
     for key in ("td2-home", "td2-home-season-data", "td2-home-event-data", "td2-home-statistics",
-                "td2-home-navigation", "equipment-navbox", "weapon-navigation"):
+                "td2-home-navigation", "equipment-navbox", "weapon-navigation", "mechanic-threat", "resource-index"):
         icons.update(deps.resolve(by_id[key]))
 
     styles = source(by_id["td2-home-style"]).strip()
@@ -110,9 +113,13 @@ def build(output, skin_snapshot=None, as_of=None, *, without_assets=False):
                 epoch = int(preview_date.timestamp() * 1000)
                 script = f'<script>Date.now = () => {epoch} + Math.floor(performance.now());</script>' + script
         else:
+            if key == "resource-index":
+                raw = re.sub(r"\{\{#html:TD2资源样式\|\{\}\s*\}\}", "", raw)
+                style_link = source(by_id["resource-style"])
             heading = "<h1>" + escape(row["title"]) + "</h1>"
             script = '<script src="reader.js"></script>'
-        body = render(raw, output, page_urls, today=preview_date).replace('src="/images/', 'src="images/')
+        body = relative_images(render(raw, output, page_urls, today=preview_date, page_title=row["title"],
+                                      namespace=row["namespace"]))
 
         def bullet_list(match):
             return "<ul>" + "".join("<li>" + line[2:] + "</li>" for line in match[0].splitlines()) + "</ul>\n"

@@ -1,6 +1,8 @@
 article, aside, details, figcaption, figure, footer, header, hgroup, main, menu, nav, section, summary { display: block; }
 a { background-color: transparent; }
 b, strong { font-weight: bold; }
+code, kbd, pre, samp { font-family: Menlo, Monaco, Consolas, "Courier New", monospace; }
+code { padding: 2px 4px; font-size: 90%; color: rgb(199, 37, 78); background-color: rgb(249, 242, 244); border-radius: 4px; }
 img { border: 0px; }
 button, input, optgroup, select, textarea { color: inherit; font: inherit; margin: 0px; }
 input { line-height: normal; }

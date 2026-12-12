@@ -2,6 +2,14 @@
 
 所有 JSON 使用 UTF-8。Wiki 文本用 UTF-8 无 BOM、LF 换行，hash 为原始文件字节 SHA-256。`schema_version` 固定为 1。运行时校验在 `tools/publish/bundle.py`；此文档是字段说明。错误时 CLI 返回非零码，不输出 JSON 片段或凭据。
 
+### 正文字节与跨包检查
+
+容量按交付给 Wiki 的最终 UTF-8 字节计算，保留末尾 LF 和 JSON 实际空白。内容包、前端计划、模拟器和绑定后的 Entry 共用 [正文容量配置](../tools/publish/wiki-text-limits.json)。达到 85%、90%、95% 时报告达到的最高档，达到 2,097,152 B 即阻止输出。File 上传大小、模板展开限制及站点存储时的换行处理各自独立。
+
+同批预检使用 Registry 命名空间别名及 Gadget / 零件、Gadget definition / 零件定义。标题名称按 NFC、空格与下划线、全名大小写折叠保守归一，站点实际规范标题仍需上线前确认。同名正文和文件须具有相同 SHA-256。模拟器清单内无上传正文的已确认 File 依赖不计作第二份上传，但若本批另有同名文件，仍须核对摘要。预检不扫描其他历史目录。
+
+Editor 初次构建按含占位符的 Entry 计量，资源清单记录构建时容量配置的 SHA-256。绑定时须先核对该配置，再按实际修订号替换后的字节复验。阈值变化时重新构建候选。
+
 ## Registry
 
 `publishing/registry.json` 中 `target` 是稳定的部署目标标识，不是凭据。`mode` 当前只能为 `MANUAL`。`namespace_prefixes` 是本地映射配置，初始值只是常用命名空间约定，发布前必须与目标 Wiki 确认。未配置 namespace 拒绝导出；主命名空间目前保守地拒绝含冒号的标题。
@@ -32,6 +40,7 @@
 | related_entity | 字符串或显式 null（通用模板等基础设施可为 null） |
 | ownership | generated 或 manual；不支持 mixed |
 | generator | generated 必填，记录当前获准执行的生成维护所有者及版本，不表示历史生成来源；manual 不声明活动 generator |
+| search_targets | 搜索入口生成器使用的目标列表。每项目标的 `page` 是正文的稳定登记 ID，`fragment` 为可选章节。单个目标生成一跳重定向，多义短名生成消歧义正文。 |
 | change_reason | 必填的内部变更理由，随对应维护源更新。Wiki 编辑摘要独立填写 |
 | content_sha256 | 每个资产必填，取当前确认版本原始文件字节的 64 位小写十六进制 SHA-256 |
 | asset_relationships | 直接引用自动识别。此数组只补充由代码动态选择的资产 ID，通常为 `[]` |
@@ -39,9 +48,13 @@
 
 内容构建与 Reader / Editor 完整组装都从本次使用的 Wiki 源解析文件链接、`{{TD2资产|稳定ID}}` 和模板返回的已登记文件名。构建还从 `Module:TD2装备映射` 实际写出的 `image` 字段识别武器与皮肤图片，按文件名核对 Registry，未登记的引用会阻止构建。同一文件在一个消费者内只列一次。生成源更新后，新图片会自动进入发布清单，已有 baseline 不是纳入依赖的条件。注释、nowiki 等展示用文本不产生依赖。无法静态识别的动态选图由上述两个关系字段表达。
 
+`catalog.cjs` 只对 `equipment-mapping-data` 使用紧凑 Lua 表。合法 ASCII 标识符可作裸键，`["image"]`、保留字（含 `goto`）、数字串及其他键保留引号。该模块只承载数据，模板依赖从双引号字符串提取，避免把相邻表括号识别为模板。若引入可执行逻辑，须同步调整依赖扫描。前端组装要求解析出的模板与模块已登记，站点提供的 Infobox 除外。
+
 `templates`、`modules`、`categories`、`assets` 默认要求 namespace 10、828、14、6；`redirects` 可以在已配置的文本 namespace 中使用，源必须为单一 `#REDIRECT [[目标]]` 指令。Wiki 扩展名支持 `.wiki`、`.wikitext`、`.lua`、`.json`，JSON 会检查语法；不声称解析所有 wikitext 或执行 Lua。资产支持常见图片、音视频及 PDF 后缀，但具体上传许可、MIME、安全与授权需人工核验。资产 title 使用 `File:名称.扩展名` 等已配置别名。
 
 路径不允许越界、隐藏文件、跨根符号链接；标题采用保守归一化查重，发布前核对实际规范标题。未登记文件不会导出。
+
+规范标题使用斜杠表达内容层级；源文件仍从稳定登记 ID 的 `source` 读取。发布包按 ID 和真实源后缀命名，构建前检查 Windows 保留名称、长度和重名。prepare 同时核对当前待迁移事务与包内事务。生成搜索页使用 `python -m tools.search_pages generate`，检查使用 `check`。
 
 ## 分发登记
 
@@ -69,7 +82,9 @@ baseline 和图片回执继续保存最后确认的线上旧地址，不能用�
 
 正式源、资源名和 Gadget 定义由 `reader-editor-production.json` 登记。站点深色公共样式为 `MediaWiki:Common.css`，namespace 8、content_model 为 css。
 
-Editor 新候选按当前源码核对输入集合、工具链、版本与产物；Entry 根据实际 Runtime 回读绑定。操作命令见 [部署](deployment.md)。
+所有新发布或复用的 `Gadget:*.js` 可执行脚本和数据页均须在切换入口前具备经回读确认的 `edit=sysop` 保护。入口自身及按需加载的脚本、Worker 和数据分片均在此范围内。文件名含内容哈希、固定修订或正文未变均不免除保护要求。逐页留存标题、原保护、实际保护、修订和正文摘要，核对实际加载地址的响应类型与正文身份。保护操作可能产生正文相同的新修订，须区分保护记录和内容更新。不得仅凭保护修订改绑已验证的旧入口，也不得放宽移动或其他既有保护。
+
+Editor 新候选按当前源码核对输入集合、工具链、版本与产物。Entry 根据保护确认后的实际 Runtime 回读绑定，未绑定产物不得上线。操作命令见 [部署](deployment.md)。
 
 ## Baseline 与远端快照
 
@@ -131,7 +146,7 @@ Editor 新候选按当前源码核对输入集合、工具链、版本与产物�
 - `remote_observation`：可选的人工观察记录，无则 null。
 - `conflicts`：REMOTE_UNVERIFIED / REMOTE_EXISTS_WITHOUT_BASELINE / REMOTE_DELETED / REMOTE_DRIFT。
 
-删除仅在独立 `delete_candidates` 数组中报告，没有 delete operation。候选是 baseline 中不属于 registry 或现有 reader-editor-production.json 正式资源集合、且未标记 retired=true 的对象；正式资源配置不扩展通用包的 entries。报告的 CREATE/UPDATE/UPLOAD 表示本地意图，CONFLICT 可同时列出同一对象，冲突不是授权写入。UNCHANGED 也必须检查 drift。
+删除候选单列在 `delete_candidates` 中。筛选 baseline 时排除现行 Registry 标题、待移动源、已退役对象、reader-editor-production.json 管理的正式资源，以及计算器专包回执逐条确认为已发布的入口和哈希资源。这些专管资源保留原发布渠道。报告中的 CREATE、UPDATE、UPLOAD 表示本地意图，同一对象还可能有 CONFLICT。UNCHANGED 也要检查远端修订差异。
 
 `validation.json` 记录离线 validation 结果、manifest/report hash、条目数，`production_approved` 永远为 false。`prepare` 从包内原文重新核对可解析的资产依赖及顺序，并验证所有产物 hash、地址迁移与登记项的对应、两类重定向选项、空图片说明策略、未执行状态及报告一致性。报告的“资产依赖顺序”列出本批待创建、更新或移动的前置文件及受影响的消费者。旧合同的历史包只作证据，需要重新 build 才能 prepare。
 

@@ -62,14 +62,14 @@ class ReaderFinalTests(unittest.TestCase):
         wiki=WikiSubset(ROOT,files)
         args={'名称':'面具织物','材料ID':'weave_mask','数量':'0–1'}
         weave=wiki.template('TD2材料行',args)
-        self.assertIn('[[材料-面具织物|面具织物]]',weave);self.assertIn('0–1',weave)
+        self.assertIn('[[游戏资料/资源#material-b3cf2e925f72fa3100037834db56ba80|面具织物]]',weave);self.assertIn('0–1',weave)
         self.assertIn('File:'+self.ui['material_icons']['weave_mask']['wiki_file'],weave)
         absent=WikiSubset(ROOT).template('TD2材料行',args)
         self.assertIn('[[File:'+self.ui['material_icons']['weave_mask']['wiki_file']+'|',absent)
         self.assertNotIn('td2-icon-placeholder',absent)
         self.assertEqual([n.text for n in nodes(absent,'td2-material-name')],[n.text for n in nodes(weave,'td2-material-name')])
         alias=wiki.template('TD2材料行',{'名称':'防御性布料','材料ID':'protective_fabric','数量':'23 / 46'})
-        self.assertIn('[[材料-防具布料|防御性布料]]',alias);self.assertIn('|link=材料-防具布料|',alias)
+        self.assertIn('[[游戏资料/资源#material-4cdce5b25a9ebf6200007dc7b6a7fd24|防御性布料]]',alias);self.assertIn('|link=游戏资料/资源#material-4cdce5b25a9ebf6200007dc7b6a7fd24|',alias)
 
     def test_icon_resolver_has_one_size_and_optional_link(self):
         source=resolver_source(mappings(self.ui))

@@ -3,12 +3,16 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import patch
 
 from reader_test_html import nodes
 from tools.equipment.wikitext import WikiSubset
+from tools.equipment.admission import Admission
 from tools.skills.catalog import changes
-from tools.skills.projection import check_catalog, generated, mod_bonuses, mode_table, projection
+from tools.skills.maintenance import enroll
+from tools.skills.preview import build as build_preview
+from tools.skills.projection import check_catalog, family_page_id, generated, mod_bonuses, mode_table, projection
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -129,7 +133,8 @@ class SkillPagesTests(unittest.TestCase):
         for name,variant in [('伤害加成（每个敌人）','突袭者'),('偏离器伤害','偏移')]:
             icon,=mods[name].find_all('td2-icon')
             self.assertEqual(icon.attrs['title'],variant)
-            self.assertIn('|alt='+variant+']]',icon.children[0])
+            self.assertEqual((icon.attrs['role'],icon.attrs['aria-label']),('img',variant))
+            self.assertIn('|alt=]]',icon.children[0])
         self.assertFalse(mods['护盾生命值'].find_all('td2-icon'))
 
     def test_mod_models_resolve_their_own_pool_fixed_effect_and_tree_reward(self):
@@ -303,9 +308,115 @@ class SkillPagesTests(unittest.TestCase):
         self.assertIn('人工补充',result)
         self.assertIn('id="反弹护盾"',result)
         self.assertNotIn('#ifexist',result)
-        for title in ('技能-护盾-偏移','反弹护盾'):
-            self.assertEqual((ROOT/'wiki/redirects/skills'/(title+'.wiki')).read_text('utf8').strip(),
-                             '#REDIRECT [[技能-护盾#偏移]]')
+        by_title={r['title']:r for r in self.registry['entries']}
+        for title in ('技能/护盾/偏移','反弹护盾'):
+            entry=by_title[title]
+            self.assertEqual((ROOT/entry['source']).read_text('utf8').strip(),'#REDIRECT [[技能/护盾#偏移]]')
+
+    def test_enrollment_reuses_original_source_and_gives_new_entries_id_filenames(self):
+        family=copy.deepcopy(self.families['护盾'])
+        data={'families':{'skill_family:'+family['uid'].lower():family}}
+        uid=family_page_id(family)
+        page=next(copy.deepcopy(r) for r in self.registry['entries'] if r['id']==uid)
+        page['source']='wiki/pages/skills/kept-manual.wiki'
+        registry={'entries':[page]}
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            manual=root/page['source'];manual.parent.mkdir(parents=True)
+            manual.write_bytes('人工正文\n'.encode())
+            with patch('tools.skills.maintenance.Admission.load',return_value=Admission.load(ROOT)),patch('tools.skills.maintenance.generated',return_value={}):
+                writes=enroll(data,SimpleNamespace(entries={},payloads={}),registry,root)
+            self.assertEqual(manual.read_text('utf8'),'人工正文\n')
+            self.assertNotIn(page['source'],writes)
+            self.assertIn('wiki/pages/skills/skill-index.wiki',writes)
+            entrances=[e for e in registry['entries'] if e['kind']=='redirects']
+            self.assertTrue(entrances)
+            for e in entrances:
+                self.assertEqual(e['source'],'wiki/redirects/skills/'+e['id']+'.wiki')
+                if e['id'].startswith('skill-variant-'):
+                    self.assertTrue(e['title'].startswith('技能/护盾/'))
+            self.assertIn('反弹护盾',{e['title'] for e in entrances})
+
+    def test_untranslated_skill_marker_and_historical_variant_anchor_follow_the_same_uid(self):
+        data=copy.deepcopy(self.data)
+        fkey='skill_family:'+self.families['护盾']['uid'].lower()
+        family=data['families'][fkey]
+        v=family['variants'][0]
+        old_english=v['name']['en']+' Test';zh=v['name']['zh']
+        v['name']['en']=old_english
+        old_fragment=old_english.replace(' ','_')
+        review={'status':'live','version':'Y8S2','release_evidence':'正式服库存样本','name_status':'untranslated',
+                'name_guid':'A'*32,'english':old_english,'name_evidence':'原件对照'}
+        legacy=Admission.load(ROOT).legacy
+        v['name']['zh']=''
+        registry=copy.deepcopy(self.registry)
+        data_source=next(r['source'] for r in registry['entries'] if r['id']=='skill-data')
+        with patch('tools.skills.projection.Admission.load',return_value=Admission(legacy,{v['uid']:review})):
+            projected=generated(ROOT,data,registry)
+        html=WikiSubset(ROOT,sources=projected).expand('{{技能信息|资料ID='+fkey+'}}',{})
+        self.assertIn('id="'+old_fragment+'"',html)
+        self.assertIn('[[#'+old_fragment+'|'+old_english+']]',html)
+        variant=next(r for r in registry['entries'] if r['id']=='skill-variant-'+v['uid'].lower())
+        self.assertEqual(projected[variant['source']],'#REDIRECT [[技能/护盾#'+old_fragment+']]\n')
+        self.assertIn('暂用英文名的页面',html)
+        v['name']['zh']=zh
+        review.update(name_status='official',chinese=zh,legacy_anchors=[old_english])
+        with patch('tools.skills.projection.Admission.load',return_value=Admission(legacy,{v['uid']:review})):
+            corrected=generated(ROOT,data,registry)
+        self.assertNotEqual(corrected[data_source],projected[data_source])
+        html=WikiSubset(ROOT,sources=corrected).expand('{{技能信息|资料ID='+fkey+'}}',{})
+        self.assertIn('id="'+zh+'"',html)
+        self.assertIn('id="'+old_fragment+'"',html)
+        self.assertEqual(corrected[variant['source']],'#REDIRECT [[技能/护盾#'+zh+']]\n')
+        self.assertNotIn('暂用英文名的页面',html)
+        review.update(status='pending')
+        with self.assertRaisesRegex(ValueError,'Player catalog pending'):
+            projection(data,registry['entries'],30,admission=Admission(legacy,{v['uid']:review}))
+
+    def test_specialization_icon_sits_on_the_variant_head_card_and_navbox_links_the_index(self):
+        fkey='skill_family:'+self.families['脉冲']['uid'].lower()
+        projected=generated(ROOT,self.data,self.registry)
+        html=WikiSubset(ROOT,sources=projected).expand('{{技能信息|资料ID='+fkey+'}}',{})
+        tabs=html.split('<div class="td2-skill-tabs',1)[1].split('<div class="td2-skill-variant"',1)[0]
+        self.assertNotIn('td2-navbox-slot-watermark',tabs)
+        banshee=self.variant('脉冲','女妖')
+        head=html.split('id="女妖"',1)[1].split('td2-skill-overview',1)[0]
+        spec=head.split('<span class="td2-skill-inspector-spec"',1)[1]
+        self.assertTrue(spec.startswith(' role="img" aria-label="'+banshee['specialization']['name']['zh']+'"'))
+        self.assertEqual(head.count('td2-skill-inspector-spec'),1)
+        scanner=html.split('id="扫描"',1)[1].split('td2-skill-overview',1)[0]
+        self.assertNotIn('td2-skill-inspector-spec',scanner)
+        nav=next(text for path,text in projected.items() if path.endswith('TD2技能导航.wiki'))
+        self.assertIn('<h2 class="td2-navbox-heading">[[游戏资料/技能|技能导航]]</h2>',nav)
+
+    def test_preview_reuses_ids_for_same_leaf_and_resolves_qualified_and_short_links(self):
+        families={'skill_family:'+self.families[n]['uid'].lower():self.families[n] for n in ('脉冲','护盾')}
+        registry=copy.deepcopy(self.registry)
+        ids={family_page_id(f) for f in families.values()}
+        selected=[]
+        for r in registry['entries']:
+            if r['id'] in ids:
+                r['title']='技能/'+r['related_entity'][-5:]+'/同尾'
+            if r['id'] in ids|{'skill-index','skill-reader'} or r['kind']=='redirects' and r['related_entity'] in families:
+                selected.append(r)
+        pairs={r['related_entity']:r for r in selected if r['id'] in ids}
+        sources={}
+        for r in selected:
+            if r['kind']=='redirects':
+                frag=(ROOT/r['source']).read_text('utf8').partition('#REDIRECT [[')[2].partition('#')[2].split(']]')[0]
+                sources[r['source']]=('#REDIRECT [['+pairs[r['related_entity']]['title']+'#'+frag+']]\n').encode()
+        links={}
+        def render(raw,directory,urls,**kwargs):
+            links.update(urls)
+            return '<h2>章节</h2>'
+        with tempfile.TemporaryDirectory() as tmp,patch('tools.skills.preview.render',side_effect=render):
+            output=Path(tmp)/'preview'
+            self.assertEqual(build_preview(ROOT,output,{'families':families,'media':{}},{'entries':selected},sources),3)
+            self.assertEqual({f.name for f in output.glob('*.html')},{'index.html'}|{i+'.html' for i in ids})
+            self.assertEqual(len({links[p['title']] for p in pairs.values()}),2)
+            self.assertEqual(links['技能/护盾/偏移'],links['反弹护盾'])
+            self.assertIn('#',links['反弹护盾'])
+            self.assertTrue((output/links['反弹护盾'].split('#')[0]).is_file())
 
     def test_version_review_tracks_a_single_mode_cell_and_rejects_a_truncated_panel(self):
         v=self.variant('机枪塔','突击')

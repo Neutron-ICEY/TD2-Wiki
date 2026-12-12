@@ -29,8 +29,8 @@ class PreviewThumbnails(unittest.TestCase):
             images = directory / 'images'
             images.mkdir()
             Image.new('RGBA', (16, 8)).save(images / '原版.png')
-            markup = '[[File:原版.png|link=顶级武器-警用 M4|alt=警用 M4]] [[File:原版.png|link=]]'
-            page = Pictures(render(markup, directory, {'顶级武器-警用 M4': 'police-m4.html'}))
+            markup = '[[File:原版.png|link=常规武器/警用 M4|alt=警用 M4]] [[File:原版.png|link=]]'
+            page = Pictures(render(markup, directory, {'常规武器/警用 M4': 'police-m4.html'}))
             self.assertEqual(page.links, ['police-m4.html'])
             self.assertEqual(len(page.images), 2)
             self.assertEqual(page.images[0]['alt'], '警用 M4')

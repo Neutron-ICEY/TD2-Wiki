@@ -6,7 +6,7 @@ from pathlib import Path
 import re
 import shutil
 import sys
-from .preview import ROOT,copy_registered_pngs,render
+from .preview import ROOT,copy_registered_pngs,relative_images,render
 from tools.identity import read_json
 
 
@@ -24,7 +24,7 @@ def build(directory,*,without_assets=False):
         base=db['entities']['weapon:'+uid.lower()]
         if base['page_title'] not in titles:entities.append(base)
     reference=next(r for r in db['entities'].values() if r['fields'].get('装备名称')=='道奇城枪手枪套')
-    urls={r['page_title']:Path(r['source']).stem+'.html' for r in entities}
+    urls={r['page_title']:r['page_id']+'.html' for r in entities}
     urls[reference['page_title']]='equipment-reference.html'
     directory.mkdir(parents=True);(directory/'images').mkdir()
     for source,name in [('wiki/pages/site/Common.css','common.css'),('ui/brand-sets/brand-sets.css','reader.css'),('ui/brand-sets/brand-sets.js','reader.js'),('tools/equipment/preview-skin.css','skin.css')]:
@@ -37,9 +37,9 @@ def build(directory,*,without_assets=False):
         stub='window.mw={config:{get:function(k){return '+json.dumps(config,ensure_ascii=False)+'[k];}},util:{getUrl:function(){return location.href.split("#")[0];}}};'
         return '<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+html.escape(title)+' · TD2 Wiki</title><link rel="stylesheet" href="skin.css"><link rel="stylesheet" href="common.css"><link rel="stylesheet" href="reader.css"><style>'+css+'</style><body class="ns-subject sitedir-ltr"><main id="wiki-body"><div id="content"><nav class="preview-nav"><a href="index.html">武器预览</a><a href="navigation.html">完整导航</a><a href="narrow.html">窄屏预览</a></nav><header id="firstHeading" class="page-header"><h1>'+html.escape(title)+'</h1></header><div id="mw-content-text" class="mw-content-ltr"><div class="mw-parser-output">'+body+'</div></div></div></main><script>'+stub+'</script><script src="reader.js"></script></body></html>'
     for entity in entities+[reference]:
-        body=render((ROOT/entity['source']).read_text('utf8'),directory,urls).replace('src="/images/','src="images/').replace('href="/images/','href="images/')
+        body=relative_images(render((ROOT/entity['source']).read_text('utf8'),directory,urls,page_title=entity['page_title']))
         (directory/urls[entity['page_title']]).write_text(shell(entity['page_title'],body,entity['page_title']),encoding='utf8')
-    navigation=render('{{TD2武器导航}}',directory,urls).replace('src="/images/','src="images/')
+    navigation=relative_images(render('{{TD2武器导航}}',directory,urls))
     (directory/'navigation.html').write_text(shell('武器导航',navigation),encoding='utf8')
     hosts={r['data']['装备名称']:e['page_title'] for e in entities for r in e['collections']['武器型号资料']['rows']}
     samples=[(hosts['ACS-12'],'普通武器与具名武器',''),(hosts['左边'],'左边 · 独立外观','#左边'),(hosts['印花代理人'],'印花代理人','#印花代理人'),(hosts['ACR'],'ACR',''),(hosts['圣艾尔莫引擎'],'圣艾尔莫引擎',''),(hosts['圣诞颂歌'],'圣诞颂歌','#圣诞颂歌'),(hosts['头牌明星'],'头牌明星',''),(hosts['饥饿之人'],'饥饿之人','')]

@@ -5,6 +5,7 @@ import shutil
 import tempfile
 from pathlib import Path
 import unittest
+from current_identity import source_for
 
 from tools.brand_sets.navbox import CONFIG, SOURCE, generate, markup, project, exotic_rows
 from reader_test_html import nodes
@@ -20,10 +21,11 @@ class EquipmentNavboxTests(unittest.TestCase):
 
     def test_all_maintained_brands_and_only_real_named_armor(self):
         registry = json.loads((ROOT / 'publishing/registry.json').read_text(encoding='utf8'))
-        pages = {r['title']: r['source'] for r in registry['entries'] if r['source'].startswith('wiki/pages/brands/')}
+        records = identity_catalog.read_json(ROOT / 'data/equipment/records.json')['entities']
+        pages = {r['title']: r['source'] for r in registry['entries'] if r['kind']=='pages' and
+                 records.get(r.get('related_entity'), {}).get('kind')=='brand_set'}
         self.assertEqual({r['target'] for r in self.data['brands'][:-1]}, set(pages))
         self.assertEqual(len(pages), 37)
-        records = identity_catalog.read_json(ROOT / 'data/equipment/records.json')['entities']
         named_count = sum(len(entity.get('collections', {}).get('具名装备资料', {}).get('rows', []))
                           for entity in records.values() if entity['template'] == '品牌套装信息')
         self.assertEqual(len(self.data['named']), named_count)
@@ -71,6 +73,7 @@ class EquipmentNavboxTests(unittest.TestCase):
             root = Path(directory)
             for relative in ('publishing/registry.json', 'publishing/pending-moves.json',
                              'ui/editor/src/parser.js', CONFIG, 'data/equipment/records.json',
+                             'data/equipment/admission.json', 'data/equipment/crafting.json',
                              'data/brand-sets/brands.json', 'data/brand-sets/equipment-ui.json',
                              'data/brand-sets/talents.json', 'data/gear-sets/sets.json',
                              'data/exotic-gear/talents.json'):
@@ -80,12 +83,12 @@ class EquipmentNavboxTests(unittest.TestCase):
             shutil.copytree(ROOT / 'wiki/pages', root / 'wiki/pages')
             (root / 'publishing/baseline.json').write_text('{"entries":[]}', encoding='utf8')
             navigation = project(root)
-        brand = '品牌套装-5.11 Tactical'
+        brand = '常规装备/5.11 Tactical'
         self.assertIn(brand, {row['target'] for row in navigation['brands']})
         named = {row['name']: row['target'] for row in navigation['named']}
         self.assertEqual(named['看守人'], brand + '#named-gear_511_keeper')
         self.assertEqual(named['死亡之握'], brand + '#named-gear_511_deathgrips')
-        self.assertIn('奇特装备-“土狼”的面具', {row['target'] for row in navigation['exotics']})
+        self.assertIn('奇特装备/“土狼”的面具', {row['target'] for row in navigation['exotics']})
         self.assertEqual(navigation, self.data)
 
     def test_default_open_and_future_section_override(self):
@@ -172,7 +175,7 @@ class EquipmentNavboxTests(unittest.TestCase):
         text = (ROOT / SOURCE).read_text(encoding='utf8')
         self.assertNotIn('[[分类:', text)
         rendered = WikiSubset(ROOT).template('TD2装备导航', {})
-        self.assertEqual(re.findall(r'<h2[^>]*>(.*?)</h2>', rendered), ['装备导航'])
+        self.assertEqual(re.findall(r'<h2[^>]*>(.*?)</h2>', rendered), ['[[游戏资料/装备|装备导航]]'])
         self.assertEqual(rendered.count('class="td2-navbox-card"'), sum(len(rows) for rows in self.data.values()))
 
     def test_projection_is_current(self):
@@ -182,7 +185,7 @@ class EquipmentNavboxTests(unittest.TestCase):
         path = 'wiki/templates/品牌套装内容.wiki'
         current = (ROOT / path).read_text(encoding='utf8')
         previous = current.replace('</div>\n{{TD2装备导航}}\n</includeonly>', '</div></includeonly>')
-        page = (ROOT / 'wiki/pages/brands/品牌套装-5.11 Tactical.wiki').read_text(encoding='utf8')
+        page = source_for('5.11 Tactical').read_text(encoding='utf8')
         before = WikiSubset(ROOT, sources={path: previous}).expand(page, {})
         without_nav = WikiSubset(ROOT, sources={SOURCE: '<includeonly></includeonly>'}).expand(page, {})
         self.assertEqual(before.strip(), without_nav.strip())

@@ -3,6 +3,7 @@ import hashlib
 import json
 from pathlib import Path
 import unittest
+from current_identity import entity_id, source_for
 
 from formal_candidate import ROOT, candidate
 from tools.brand_sets.dependencies import dependencies
@@ -43,24 +44,34 @@ class ProductionReaderTests(unittest.TestCase):
         sources = {('module' if r['kind'] == 'modules' else 'template', r['title'].split(':', 1)[1]): r
                    for r in registry['entries'] if r['kind'] in ('templates', 'modules')}
         visited = set()
-        def visit(text):
-            for dep in dependencies(text):
+        def visit(text, source_id=None):
+            for dep in dependencies(text, source_id=source_id):
                 if dep == ('template', 'Infobox') or dep in visited:
                     continue
                 self.assertIn(dep, sources)
                 visited.add(dep)
-                visit((ROOT / sources[dep]['source']).read_text(encoding='utf8'))
-        page = (ROOT / 'wiki/pages/brands/品牌套装-5.11 Tactical.wiki').read_text(encoding='utf8')
+                visit((ROOT / sources[dep]['source']).read_text(encoding='utf8'), sources[dep]['id'])
+        page = source_for('5.11 Tactical').read_text(encoding='utf8')
         visit(page)
         self.assertGreater(len(visited), 30)
         self.assertTrue(all('Sandbox' not in n for k, n in visited))
         self.assertNotIn('{{品牌装备摘要',page)
-        entity=next(e for e in identity_catalog.read_json(ROOT/'data/equipment/records.json')['entities'].values() if e['source']=='wiki/pages/brands/品牌套装-5.11 Tactical.wiki')
+        entity=identity_catalog.read_json(ROOT/'data/equipment/records.json')['entities'][entity_id('5.11 Tactical')]
         self.assertEqual(sum(len(c['rows']) for key,c in entity['collections'].items() if key.endswith('型号资料')),14)
+
+    def test_compact_tables_keep_only_real_embedded_wiki_calls(self):
+        fixture = r'return {items={{name="a\"b",text="{{模板:示例|内容={{#invoke:模块名|f}}}}"},{foo=1}},empty={{}}}'
+        self.assertEqual(dependencies(fixture, source_id='equipment-mapping-data'),
+                         {('template', '示例'), ('module', '模块名')})
+        self.assertEqual(dependencies('{{普通模板|x=1}}'), {('template', '普通模板')})
+        row = next(r for r in identity_catalog.registry(ROOT) if r['id'] == 'equipment-mapping-data')
+        calls = dependencies((ROOT / row['source']).read_text('utf8'), source_id=row['id'])
+        expected = {'品牌型号' + slot for slot in ('面具', '背包', '胸甲', '手套', '枪套', '护膝')}
+        self.assertEqual(calls, {('template', name) for name in expected | {'装备效果', '装备组装备'}})
 
     def test_formal_reader_preserves_data_and_layout(self):
         acquisition = identity_catalog.read_json(ROOT / 'data/brand-sets/acquisition-methods.json')
-        page = (ROOT / 'wiki/pages/brands/品牌套装-5.11 Tactical.wiki').read_text(encoding='utf8')
+        page = source_for('5.11 Tactical').read_text(encoding='utf8')
         rendered = WikiSubset(ROOT, acquisition=acquisition).expand(page, {})
         for name in ('gear_511_keeper', 'gear_511_deathgrips', '完美守护者', '死亡之握', '分享就是关怀。'):
             self.assertIn(name, rendered)
@@ -82,7 +93,9 @@ class ProductionReaderTests(unittest.TestCase):
         self.assertTrue(all(not r['source'].endswith('/mvp/index.html') for r in manifest['inputs']))
 
     def test_formal_materials_use_the_shared_canonical_row(self):
-        materials = list((ROOT / 'wiki/pages/materials').glob('*.wiki'))
+        ui=identity_catalog.raw_json(ROOT/'data/brand-sets/equipment-ui.json')
+        refs={row['page_ref'] for row in ui['material_display'].values() if row.get('page_ref')}
+        materials=[ROOT/row['source'] for row in identity_catalog.registry(ROOT) if row['id'] in refs]
         self.assertEqual(len(materials), 12)
         for page in materials:
             text = page.read_text(encoding='utf8')

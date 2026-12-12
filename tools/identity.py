@@ -123,6 +123,8 @@ def validate(root=ROOT, check_bytes=True):
     for folder in ('brand-sets','gear-sets','exotic-gear'):
         for file in (root/'data'/folder).glob('*.json'):refs(raw_json(file))
     refs(records)
+    from tools.equipment.admission import check_registry
+    check_registry(root, entries)
     # A normalized same title is never enough to identify a source file or asset.
     return {'registrations':len(entries),'entities':len(records),'assets':sum(r['kind']=='assets' for r in entries),
             'asset_relationships':sum(len(row['asset_relationships']) for row in resolved)}

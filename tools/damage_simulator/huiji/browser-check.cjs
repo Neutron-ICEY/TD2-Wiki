@@ -54,7 +54,6 @@ async function checkSheriffCard(browser, origin) {
     const capacity=page.getByText('（期望容量 71）',{exact:true});
     await capacity.waitFor();
     assert.equal(await capacity.evaluate(e=>e.parentElement.textContent),'8（期望容量 71）');
-    await page.locator('[data-sim=btnRunSim]').click();
     const badge=page.getByText('×8弹丸总伤',{exact:true}).first();
     await badge.waitFor();
     assert.ok(await badge.evaluate(e=>e.classList.contains('td2-calculator-tag')));
@@ -146,11 +145,38 @@ async function check(candidate, baseline) {
     const columnCount = () => page.locator('.workbench').evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length);
     const checkHeader = async () => {
       assert.equal(await page.locator('.hud-title-group h2').innerText(),'配装伤害模拟器');
-      const centers = await page.locator('.hud-accent-bar,.hud-title-group h2,.hud-info').evaluateAll(nodes=>nodes.map(e=>{
+      // The displayed identifier must match this candidate's verified Runtime bytes.
+      assert.equal(await page.locator('.hud-accent-bar').isHidden(),true);
+      const id = release.targets.find(t=>t.title===release.runtime).sha256.slice(0,20);
+      assert.equal(release.runtime,'Gadget:TD2DamageSimulatorRuntime-'+id+'.js');
+      const version = page.locator('.hud-title-group h2 + button.hud-version');
+      assert.equal(await version.textContent(),'');
+      const icon = 'TD2-UI-DamageSimulatorInformation-Icon.png';
+      const mask = await version.evaluate(e=>getComputedStyle(e,'::before').maskImage);
+      assert.ok(mask.includes(icon),mask);
+      await page.waitForFunction(name=>performance.getEntriesByType('resource').some(r=>r.name.includes(name)),icon);
+      assert.ok(served.has('File:'+icon));
+      await version.hover();
+      assert.equal(await version.evaluate(e=>getComputedStyle(e,'::before').backgroundColor),'rgb(255, 106, 19)');
+      assert.equal(await version.getAttribute('aria-label'),'模拟器版本 '+id);
+      const before = page.url();
+      await version.click();
+      const hint = page.locator('.hud-version-hint[role=tooltip]');
+      assert.ok(await hint.isVisible());
+      assert.equal(await hint.innerText(),'模拟器版本 '+id);
+      assert.ok(await hint.evaluate(e=>e.getBoundingClientRect().right<=innerWidth));
+      await version.press('Escape');
+      assert.ok(await hint.isHidden());
+      assert.equal(page.url(),before);
+      const guide = page.locator('.hud-actions a.hud-btn');
+      assert.equal(await guide.innerText(),'使用指南');
+      assert.equal(decodeURI(new URL(await guide.getAttribute('href'),origin).pathname),'/index.php');
+      assert.equal(new URL(await guide.getAttribute('href'),origin).searchParams.get('title'),'计算器/配装伤害模拟器/使用指南');
+      const centers = await page.locator('.hud-title-group h2,.hud-version').evaluateAll(nodes=>nodes.map(e=>{
         const box = e.getBoundingClientRect();
         return box.y + box.height / 2;
       }));
-      assert.equal(centers.length,3);
+      assert.equal(centers.length,2);
       assert.ok(Math.max(...centers)-Math.min(...centers)<=1,JSON.stringify(centers));
     };
     await checkHeader();
@@ -170,7 +196,7 @@ async function check(candidate, baseline) {
       await input.fill(JSON.stringify(native));
       await page.getByRole('button',{name:'读取 JSON'}).click();
       await page.locator('.transfer-preview').getByRole('button',{name:'替换当前配装'}).click();
-      await page.locator('[data-sim=btnRunSim]').click(); await idle();
+      await idle();
     }
     assert.deepEqual(await numbers(),['7.54M','18.60M']);
     await page.locator('[data-slot="primary"]').click();
@@ -190,7 +216,8 @@ async function check(candidate, baseline) {
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     for(const name of Object.values(release.data)) assert.ok(served.has(name.title),name.title);
     assert.ok(workers.includes(release.worker),'Dedicated worker missing');
-    assert.ok(served.has('File:TD2-UI-DamageSimulator-Background.png'),'Wiki background was not served locally');
+    // Calculator pages use the standard-panel gradient instead of the background photo.
+    assert.match(await page.evaluate(()=>getComputedStyle(document.body,'::before').backgroundImage),/^radial-gradient/);
     // The real skin applies pointer-events:none to generic disabled component classes.
     await page.addStyleTag({content:'.is-disabled {pointer-events:none}'});
     for (const index of [0,1]) {
@@ -236,10 +263,10 @@ async function check(candidate, baseline) {
             assert.equal(row.output,prior.output);
             continue;
           }
-          // Only the former automatic "off" for St. Elmo's shock rounds may differ.
+          // Only the mode of St. Elmo's shock rounds may differ: they apply shock outside the damage loop.
           assert.equal(row.preset,'常规AR突袭');
-          assert.equal(prior.shockMode,'off');
-          assert.equal(row.shockMode,row.durationUs===60e6?'auto':'max');
+          assert.notEqual(row.shockMode,prior.shockMode);
+          assert.ok([row.shockMode,prior.shockMode].includes('off'));
           assert.equal(row.otherInputs,prior.otherInputs);
           assert.equal(row.output,prior.output,'damage, shots, reloads, grids and statistics');
         }

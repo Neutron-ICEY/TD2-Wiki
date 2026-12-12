@@ -3,6 +3,7 @@ const release = TD2_SIM_RELEASE;
 let artwork;
 const script = title => mw.util.getUrl(title, {action:'raw', ctype:'text/javascript'});
 const file = name => mw.util.getUrl('Special:FilePath/' + name);
+export const pageUrl = title => mw.util.getUrl(title);
 export const createSimulationWorker = () => new Worker(script(release.worker));
 
 const verified = new Map();
@@ -26,6 +27,7 @@ async function readData(name) {
 }
 export function assetUrl(path) {
   if (!path) return null;
+  if (path === 'assets/ui/information.png') return file(release.informationIcon);
   if (artwork.files[path]) return file(artwork.files[path]);
   if (artwork.cells[path]) return '/' + path;
   throw new Error('未登记的模拟器图片 · ' + path);

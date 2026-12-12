@@ -139,7 +139,8 @@ class WeaponNative(Native):
 
     def discover(self):
         rows=[];errors=[];excluded=[];signatures=self.signature_weapons()
-        unreleased=json.loads((ROOT/'data/equipment/native-map.json').read_text('utf8')).get('unreleased_items',{})
+        from .admission import Admission
+        unreleased=Admission.load(ROOT).blocked()
         for ns in ('hunter','rogue'):
             for file in sorted(self.file(ns+'/game system data/juice/item').glob('player_weapon*.mitem')):
                 source=file.relative_to(self.root).as_posix()

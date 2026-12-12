@@ -1,0 +1,478 @@
+{
+  "source": "hunter/game system data/juice/crafting/deconstruction_definitions.juice",
+  "source_sha256": "a223452de72b1e208667357a33d2c71716f8bd57fb8318c77b4b0b3f33b4c8ad",
+  "rules": {
+    "Economy_Gun": {
+      "Grey": [
+        {
+          "currency_uid": "4CDCE5B25A9EBF6200007DC6E7B57AA3",
+          "brackets": [
+            {
+              "A": "0.0",
+              "B": "0.01",
+              "C": "1.0",
+              "min_level": "Level1"
+            },
+            {
+              "A": "0.0",
+              "B": "0.0",
+              "C": "10.0",
+              "min_level": "WarlockLevel31"
+            }
+          ],
+          "chance_percent": 100.0,
+          "perk": false,
+          "extra_quantity": true
+        },
+        {
+          "currency_uid": "4CDCE5B25A9EC03E00006652A563DEF7",
+          "brackets": [
+            {
+              "A": "0.0",
+              "B": "0.0",
+              "C": "1.0",
+              "min_level": "Level1"
+            },
+            {
+              "A": "0.0",
+              "B": "0.0",
+              "C": "1.0",
+              "min_level": "WarlockLevel31"
+            }
+          ],
+          "chance_percent": 20.0,
+          "perk": true,
+          "extra_quantity": false
+        },
+        {
+          "currency_uid": "4CDCE5B25A9EC14A000066765D5BBCA1",
+          "brackets": [
+            {
+              "A": "0.0",
+              "B": "0.0",
+              "C": "1.0",
+              "min_level": "Level1"
+            },
+            {
+              "A": "0.0",
+              "B": "0.0",
+              "C": "1.0",
+              "min_level": "WarlockLevel31"
+            }
+          ],
+          "chance_percent": 10.0,
+          "perk": true,
+          "extra_quantity": false
+        }
+      ],
+      "Green": [
+        {
+          "currency_uid": "4CDCE5B25A9EBF6200007DC6E7B57AA3",
+          "brackets": [
+            {
+              "A": "0.0",
+              "B": "0.013",
+              "C": "2.0",
+              "min_level": "Level1"
+            },
+            {
+              "A": "0.0",
+              "B": "0.0",
+              "C": "14.0",
+              "min_level": "WarlockLevel31"
+            }
+          ],
+          "chance_percent": 100.0,
+          "perk": false,
+          "extra_quantity": true
+        },
+        {
+          "currency_uid": "4CDCE5B25A9EC03E00006652A563DEF7",
+          "brackets": [
+            {
+              "A": "0.0",
+              "B": "0.003",
+              "C": "2.0",
+              "min_level": "Level1"
+            },
+            {
+              "A": "0.0",
+              "B": "0.0",
+              "C": "4.0",
+              "min_level": "WarlockLevel31"
+            }
+          ],
+          "chance_percent": 20.0,
+          "perk": true,
+          "extra_quantity": false
+        },
+        {
+          "currency_uid": "4CDCE5B25A9EC14A000066765D5BBCA1",
+          "brackets": [
+            {
+              "A": "0.0",
+              "B": "0.003",
+              "C": "2.0",
+              "min_level": "Level1"
+            },
+            {
+              "A": "0.0",
+              "B": "0.0",
+              "C": "4.0",
+              "min_level": "WarlockLevel31"
+            }
+          ],
+          "chance_percent": 10.0,
+          "perk": true,
+          "extra_quantity": false
+        }
+      ],
+      "Blue": [
+        {
+          "currency_uid": "4CDCE5B25A9EBF6200007DC6E7B57AA3",
+          "brackets": [
+            {
+              "A": "0.0",
+              "B": "0.015",
+              "C": "3.0",
+              "min_level": "Level1"
+            },
+            {
+              "A": "0.0",
+              "B": "0.0",
+              "C": "16.0",
+              "min_level": "WarlockLevel31"
+            }
+          ],
+          "chance_percent": 100.0,
+          "perk": false,
+          "extra_quantity": true
+        },
+        {
+          "currency_uid": "4CDCE5B25A9EC03E00006652A563DEF7",
+          "brackets": [
+            {
+              "A": "0.0",
+              "B": "0.004",
+              "C": "3.0",
+              "min_level": "Level1"
+            },
+            {
+              "A": "0.0",
+              "B": "0.0",
+              "C": "6.0",
+              "min_level": "WarlockLevel31"
+            }
+          ],
+          "chance_percent": 20.0,
+          "perk": true,
+          "extra_quantity": false
+        },
+        {
+          "currency_uid": "4CDCE5B25A9EC14A000066765D5BBCA1",
+          "brackets": [
+            {
+              "A": "0.0",
+              "B": "0.004",
+              "C": "3.0",
+              "min_level": "Level1"
+            },
+            {
+              "A": "0.0",
+              "B": "0.0",
+              "C": "6.0",
+              "min_level": "WarlockLevel31"
+            }
+          ],
+          "chance_percent": 10.0,
+          "perk": true,
+          "extra_quantity": false
+        }
+      ],
+      "Purple": [
+        {
+          "currency_uid": "4CDCE5B25A9EBF6200007DC6E7B57AA3",
+          "brackets": [
+            {
+              "A": "0.0",
+              "B": "0.018",
+              "C": "4.0",
+              "min_level": "Level1"
+            },
+            {
+              "A": "0.0",
+              "B": "0.0",
+              "C": "20.0",
+              "min_level": "WarlockLevel31"
+            }
+          ],
+          "chance_percent": 100.0,
+          "perk": false,
+          "extra_quantity": true
+        },
+        {
+          "currency_uid": "4CDCE5B25A9EC03E00006652A563DEF7",
+          "brackets": [
+            {
+              "A": "0.0",
+              "B": "0.005",
+              "C": "4.0",
+              "min_level": "Level1"
+            },
+            {
+              "A": "0.0",
+              "B": "0.0",
+              "C": "8.0",
+              "min_level": "WarlockLevel31"
+            }
+          ],
+          "chance_percent": 20.0,
+          "perk": true,
+          "extra_quantity": false
+        },
+        {
+          "currency_uid": "4CDCE5B25A9EC14A000066765D5BBCA1",
+          "brackets": [
+            {
+              "A": "0.0",
+              "B": "0.005",
+              "C": "4.0",
+              "min_level": "Level1"
+            },
+            {
+              "A": "0.0",
+              "B": "0.0",
+              "C": "8.0",
+              "min_level": "WarlockLevel31"
+            }
+          ],
+          "chance_percent": 10.0,
+          "perk": true,
+          "extra_quantity": false
+        }
+      ],
+      "Orange": [
+        {
+          "currency_uid": "4CDCE5B25A9EBF6200007DC6E7B57AA3",
+          "brackets": [
+            {
+              "A": "0.0",
+              "B": "0.02",
+              "C": "5.0",
+              "min_level": "Level1"
+            },
+            {
+              "A": "0.0",
+              "B": "0.0",
+              "C": "23.0",
+              "min_level": "WarlockLevel31"
+            }
+          ],
+          "chance_percent": 100.0,
+          "perk": false,
+          "extra_quantity": true
+        },
+        {
+          "currency_uid": "4CDCE5B25A9EC03E00006652A563DEF7",
+          "brackets": [
+            {
+              "A": "0.0",
+              "B": "0.005",
+              "C": "6.0",
+              "min_level": "Level1"
+            },
+            {
+              "A": "0.0",
+              "B": "0.0",
+              "C": "10.0",
+              "min_level": "WarlockLevel31"
+            }
+          ],
+          "chance_percent": 20.0,
+          "perk": true,
+          "extra_quantity": false
+        },
+        {
+          "currency_uid": "4CDCE5B25A9EC14A000066765D5BBCA1",
+          "brackets": [
+            {
+              "A": "0.0",
+              "B": "0.005",
+              "C": "6.0",
+              "min_level": "Level1"
+            },
+            {
+              "A": "0.0",
+              "B": "0.0",
+              "C": "10.0",
+              "min_level": "WarlockLevel31"
+            }
+          ],
+          "chance_percent": 10.0,
+          "perk": true,
+          "extra_quantity": false
+        }
+      ],
+      "Prototype": [
+        {
+          "currency_uid": "1EAD7986699F023A012EB0D92EA62DD7",
+          "brackets": [
+            {
+              "A": "0.0",
+              "B": "0.0",
+              "C": "1.0",
+              "min_level": "Level1"
+            }
+          ],
+          "chance_percent": 100.0,
+          "perk": false,
+          "extra_quantity": false
+        }
+      ]
+    },
+    "Exotic": {
+      "Exotic": [
+        {
+          "currency_uid": "4CDCE5B25C45CE7F0003FD348154686B",
+          "brackets": [
+            {
+              "A": "0.0",
+              "B": "0.0",
+              "C": "1.0",
+              "min_level": "Level1"
+            }
+          ],
+          "chance_percent": 100.0,
+          "perk": false,
+          "extra_quantity": false
+        }
+      ]
+    },
+    "Economy_AssaultRifle": {
+      "Orange": [
+        {
+          "currency_uid": "B3CF2E925F72FA3100037828CF4A9DC3",
+          "brackets": [
+            {
+              "A": "0.0",
+              "B": "0.0",
+              "C": "1.0",
+              "min_level": "WarlockLevel40"
+            }
+          ],
+          "chance_percent": 100.0,
+          "perk": false,
+          "extra_quantity": false
+        }
+      ]
+    },
+    "Economy_LightMachineGun": {
+      "Orange": [
+        {
+          "currency_uid": "B3CF2E925F72FA3100037829E6869380",
+          "brackets": [
+            {
+              "A": "0.0",
+              "B": "0.0",
+              "C": "1.0",
+              "min_level": "WarlockLevel40"
+            }
+          ],
+          "chance_percent": 100.0,
+          "perk": false,
+          "extra_quantity": false
+        }
+      ]
+    },
+    "Economy_MarksmanRifle": {
+      "Orange": [
+        {
+          "currency_uid": "B3CF2E925F72FA310003782AAF90EFC2",
+          "brackets": [
+            {
+              "A": "0.0",
+              "B": "0.0",
+              "C": "1.0",
+              "min_level": "WarlockLevel40"
+            }
+          ],
+          "chance_percent": 100.0,
+          "perk": false,
+          "extra_quantity": false
+        }
+      ]
+    },
+    "Economy_Pistol": {
+      "Orange": [
+        {
+          "currency_uid": "B3CF2E925F72FA310003782BB54A760F",
+          "brackets": [
+            {
+              "A": "0.0",
+              "B": "0.0",
+              "C": "1.0",
+              "min_level": "WarlockLevel40"
+            }
+          ],
+          "chance_percent": 100.0,
+          "perk": false,
+          "extra_quantity": false
+        }
+      ]
+    },
+    "Economy_Rifle": {
+      "Orange": [
+        {
+          "currency_uid": "B3CF2E925F72FA310003782C2E7541E0",
+          "brackets": [
+            {
+              "A": "0.0",
+              "B": "0.0",
+              "C": "1.0",
+              "min_level": "WarlockLevel40"
+            }
+          ],
+          "chance_percent": 100.0,
+          "perk": false,
+          "extra_quantity": false
+        }
+      ]
+    },
+    "Economy_Shotgun": {
+      "Orange": [
+        {
+          "currency_uid": "B3CF2E925F72FA310003782DFCBDCD3D",
+          "brackets": [
+            {
+              "A": "0.0",
+              "B": "0.0",
+              "C": "1.0",
+              "min_level": "WarlockLevel40"
+            }
+          ],
+          "chance_percent": 100.0,
+          "perk": false,
+          "extra_quantity": false
+        }
+      ]
+    },
+    "Economy_SMG": {
+      "Orange": [
+        {
+          "currency_uid": "B3CF2E925F72FA310003782ED47BC397",
+          "brackets": [
+            {
+              "A": "0.0",
+              "B": "0.0",
+              "C": "1.0",
+              "min_level": "WarlockLevel40"
+            }
+          ],
+          "chance_percent": 100.0,
+          "perk": false,
+          "extra_quantity": false
+        }
+      ]
+    }
+  }
+}

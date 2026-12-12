@@ -31,7 +31,7 @@ async function measure(browser, origin, slot) {
     await page.goto(origin+'/tool');
     await page.locator('.kpi-dps b').first().waitFor();
     await page.waitForLoadState('networkidle');
-    const button = page.locator(slot === 'mask' ? '.is-gear-card:has(img[alt="面具"])' : '[data-slot="primary"]').first();
+    const button = page.locator(slot === 'mask' ? '.is-gear-card[data-slot="mask"]' : '[data-slot="primary"]').first();
     const samples = [];
     const metrics = async () => Object.fromEntries((await cdp.send('Performance.getMetrics')).metrics.map(m=>[m.name,m.value]));
     for (const cache of ['cold','warm']) {

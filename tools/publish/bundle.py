@@ -5,6 +5,7 @@ import hashlib
 import json
 import re
 import stat
+import warnings
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -15,6 +16,9 @@ KINDS = {"pages", "templates", "modules", "categories", "redirects", "assets"}
 EXPECTED_NS = {"templates": 10, "modules": 828, "categories": 14, "assets": 6}
 HASH = re.compile(r"[0-9a-f]{64}")
 ID = re.compile(r"[a-zA-Z0-9][a-zA-Z0-9_.-]*")
+_LIMITS = json.loads(Path(__file__).with_name("wiki-text-limits.json").read_bytes())
+WIKI_TEXT_LIMIT = _LIMITS["exclusiveBytes"]
+WARNING_PERCENT = tuple(_LIMITS["warningPercent"])
 
 
 def digest(data):
@@ -39,10 +43,17 @@ def validate_asset_digest(row, actual=None):
 
 
 def wiki_text(data, source):
+    """Measure the exact body, including its final LF, before storage normalization."""
     text = data.decode("utf-8")
     require(text.strip() and "\x00" not in text and not text.startswith("\ufeff"),
             "Wiki 源必须为非空 UTF-8 无 BOM 文本: " + source)
     require("\r" not in text, "Wiki 源必须采用 LF 换行以稳定 hash: " + source)
+    size = len(data)
+    require(size < WIKI_TEXT_LIMIT, f"Wiki 正文超限: {source} ({size} B >= {WIKI_TEXT_LIMIT} B)")
+    for threshold in reversed(WARNING_PERCENT):
+        if size * 100 >= threshold * WIKI_TEXT_LIMIT:
+            warnings.warn(f"Wiki 正文容量 {threshold}%: {source} ({size}/{WIKI_TEXT_LIMIT} B)", stacklevel=2)
+            break
     return text
 
 
@@ -70,12 +81,24 @@ def read_json(path, data=None):
     return json.loads(text, object_pairs_hook=unique)
 
 
-def safe_path(root, relative):
+def portable_relative_path(relative):
     from tools.asset_import.static_formats import safe_relative
     try:
-        path = Path(safe_relative(relative))
+        return safe_relative(relative)
     except ValueError:
         raise PublishError("路径不符合仓库与 Windows 安全文件名规则") from None
+
+
+def stable_filename(entry_id, suffix):
+    """Name a flat artifact by its registered ID, independently of its Wiki title."""
+    require(isinstance(entry_id, str) and ID.fullmatch(entry_id), "无效 entry id")
+    require(isinstance(suffix, str) and re.fullmatch(r"\.[a-z0-9]+", suffix), "无效产物扩展名")
+    require(len(entry_id)+len(suffix)<=255, "登记 ID 产物文件名过长")
+    return portable_relative_path(entry_id + suffix).name
+
+
+def safe_path(root, relative):
+    path = portable_relative_path(relative)
     resolved = (root / path).resolve()
     require(is_within(resolved, root.resolve()), "路径或符号链接逃逸根目录")
     return resolved
@@ -314,7 +337,7 @@ def report_for(manifest):
                   "2. 读取线上当前内容及 revision。无 baseline 的现有页面先人工对账；有 drift 时先将人工修改回收到 Git，再重建审核包。",
                   "3. 解决本批冲突，按依赖先发布资产、数据、模块和模板，再发布引用页面。",
                   "4. 按已审核的操作保存文本、首次上传图片或在原 File 地址上传新版本。图片摘要、原因和新文件简介留空。上传新版本及原生移动均保留现有文件简介与历史。删除走独立人工流程。",
-                  "5. 核对实际保存结果并更新成功项的 baseline 和回执；文本记录实际内容与 revision，文件以浏览器上传成功状态及必要轻量确认为准。",
+                  "5. 核对实际保存结果并更新成功项的 baseline 和回执；文本记录实际内容与 revision，文件以浏览器上传成功状态及必要轻量确认为准。线上即时功能验收统一使用 `?debug=1` 入口。",
                   "6. 部分失败只记录已验证成功的项，停止并重新核对其余项。", ""])
     return "\n".join(lines)
 
@@ -333,6 +356,42 @@ def formal_resource_titles(root):
     return titles
 
 
+def calculator_resource_titles(root, target):
+    """Collect front-end resources owned by confirmed calculator releases, including prior hashed versions."""
+    resources = set()
+    stable = {(2300, 'TD2DamageSimulator.js'), (2302, 'TD2DamageSimulator'), (8, 'Gadget-TD2DamageSimulator')}
+    hashed = re.compile(r'TD2(?:(?:DamageSimulator(?:Data|Runtime|Worker)|CalculatorShell)-([0-9a-f]{20})\.js'
+                        r'|(?:DamageSimulatorStyle|CalculatorStyle)-([0-9a-f]{20})\.css)')
+    for path in safe_path(root, 'publishing/history').glob('*.json'):
+        if path.is_symlink():
+            continue
+        raw = path.read_bytes()
+        if b'"simulator_manifest_sha256"' not in raw:
+            continue
+        receipt = read_json(path, data=raw)
+        if (receipt.get('schema_version') != 1 or receipt.get('target') != target
+                or not HASH.fullmatch(receipt.get('simulator_manifest_sha256') or '')):
+            continue
+        # Mixed releases also contain Reader, templates and images. A stopped
+        # batch can still have individually saved and verified resource rows.
+        for row in receipt.get('entries', []):
+            namespace, title = row.get('namespace'), row.get('title', '')
+            name = title.partition(':')[2]
+            if (row.get('status') != 'PUBLISHED_VERIFIED' or type(row.get('revision_id')) is not int
+                    or row['revision_id'] <= 0 or not HASH.fullmatch(row.get('content_hash') or '')
+                    or row.get('id') != f'frontend/{namespace}/{name}'):
+                continue
+            if (namespace, name) not in stable:
+                match = hashed.fullmatch(name)
+                candidate_hash = row.get('candidate_sha256') or row['content_hash']
+                if namespace != 2300 or not match or not HASH.fullmatch(candidate_hash):
+                    continue
+                if candidate_hash[:20] not in match.groups():
+                    continue
+            resources.add(title_key(title, namespace))
+    return resources
+
+
 def build(root, registry_path, baseline_path, output, snapshot_path=None):
     from . import distribution
     registry = read_json(registry_path)
@@ -341,6 +400,10 @@ def build(root, registry_path, baseline_path, output, snapshot_path=None):
     target = registry.get("target")
     require(isinstance(target, str) and target, "缺少 target")
     require(isinstance(registry.get("entries"), list), "entries 必须为数组")
+    if ((root/'data/equipment/records.json').is_file()
+            and any(row.get('id') == 'weapon-reader' for row in registry['entries'])):
+        from tools.equipment.admission import check_registry
+        check_registry(root, registry['entries'])
     baseline = load_state(baseline_path, target, root=root)
     remote = load_state(snapshot_path, target, snapshot=True)
     entries, blobs, titles, ids = [], {}, set(), set()
@@ -407,7 +470,7 @@ def build(root, registry_path, baseline_path, output, snapshot_path=None):
         previous = baseline.get(key)
         operation = baseline_operation(previous, kind, data, content_hash)
         conflict = assess_remote(previous, remote.get(key))
-        relative = f"{kind}/{entry_id}{path.suffix.lower()}"
+        relative = f"{kind}/{stable_filename(entry_id, path.suffix.lower())}"
         row = {field: source.get(field) for field in ("id", "source", "title", "namespace", "related_entity", "ownership", "generator", "change_reason", "asset_relationships")}
         if "asset_relationship_source" in source:
             row["asset_relationship_source"] = source["asset_relationship_source"]
@@ -466,7 +529,7 @@ def build(root, registry_path, baseline_path, output, snapshot_path=None):
         if planned['execution_action'] == 'HOLD_SOURCE_DRIFT':
             row['conflicts'].append('MOVE_SOURCE_DRIFT')
         move_plan.append(planned)
-    maintained_titles = titles | formal_resource_titles(root) | move_sources
+    maintained_titles = titles | formal_resource_titles(root) | calculator_resource_titles(root, target) | move_sources
     manifest = {"schema_version": 1, "mode": "MANUAL", "target": target,
                 "built_at": datetime.now(timezone.utc).isoformat(), "hash_algorithm": "sha256",
                 "address_moves": move_plan, "file_write_policy": file_write_policy(),
@@ -517,6 +580,10 @@ def verify_bundle(bundle, root=None):
                 'Distribution policy changed. Build a fresh publication bundle.')
         require(not any(row['kind'] == 'assets' and row['content_hash'] in held for row in rows.values()),
                 'Third-party file is blocked in the current distribution policy')
+        if manifest['delete_candidates']:
+            dedicated = formal_resource_titles(root) | calculator_resource_titles(root, manifest['target'])
+            require(all(title_key(row['title'], row['namespace']) not in dedicated for row in manifest['delete_candidates']),
+                    'Separately published resource listed as a deletion candidate; build a fresh bundle')
     moves = manifest.get('address_moves')
     require(isinstance(moves, list), 'Missing address move contract')
     current_moves = {m['id']: m for m in pending_moves(root)} if root is not None else {}
@@ -534,9 +601,9 @@ def verify_bundle(bundle, root=None):
                 'Native move redirect/history/reason policy is missing or unsafe')
         if root is not None:
             current = current_moves.get(entry_id, {})
-            if current.get('suppress_page_redirect') or move.get('suppress_page_redirect'):
-                require(all(move.get(k) == current.get(k) for k in ('namespace', 'from_title', 'from_source', 'suppress_page_redirect')),
-                        'Page redirect policy differs from the pending move transaction')
+            require(all(move.get(k) == current.get(k) for k in
+                        ('namespace', 'from_title', 'from_source', 'suppress_page_redirect')),
+                    'Move address or page redirect policy differs from the pending move transaction')
         require('source_baseline' in move, 'Missing move source baseline')
         old = move['source_baseline']
         if old is None:
@@ -553,6 +620,8 @@ def verify_bundle(bundle, root=None):
         require(('MOVE_SOURCE_DRIFT' in row['conflicts']) == (move['execution_action'] == 'HOLD_SOURCE_DRIFT'),
                 'Move source drift conflict does not match action')
     require(move_ids == {r['id'] for r in rows.values() if r.get('pending_move_from')}, 'Incomplete address move contract')
+    if root is not None:
+        require(move_ids == current_moves.keys(), 'Pending move transaction changed; build a fresh bundle')
     expected = {"manifest.json", "validation.json", "publish-report.md"}
     texts = {}
     for row in manifest["entries"]:
@@ -566,6 +635,9 @@ def verify_bundle(bundle, root=None):
             validate_asset_format(manifest["target"], row["source"], row["title"], path)
         else:
             texts[row["id"]] = wiki_text(data, row["source"])
+        require(row["kind"] in KINDS and row["file"] ==
+                f"{row['kind']}/{stable_filename(row['id'], portable_relative_path(row['source']).suffix.lower())}",
+                "包内文件须使用对应种类和登记 ID")
     assets = AssetDependencies(manifest["entries"], lambda row: texts[row["id"]])
     preceding = set()
     for row in manifest["entries"]:
@@ -593,6 +665,8 @@ def main():
     build_parser.add_argument("--output", default="dist/current")
     prepare_parser = commands.add_parser("prepare")
     prepare_parser.add_argument("--bundle", type=Path, required=True)
+    prepare_parser.add_argument("--frontend", type=Path, help="Reader / Editor package selected for the same batch")
+    prepare_parser.add_argument("--simulator", type=Path, help="Huiji simulator package selected for the same batch")
     prepare_parser.add_argument("--mode", choices=["MANUAL"], default="MANUAL")
     args = parser.parse_args()
     try:
@@ -605,7 +679,8 @@ def main():
             print(f"MANUAL: {len(manifest['entries'])} entries exported to {output}")
         else:
             from .publisher import ManualPublisher
-            print(ManualPublisher().prepare(args.bundle.resolve(), root=Path.cwd()))
+            print(ManualPublisher().prepare(args.bundle.resolve(), root=Path.cwd(),
+                                            frontend=args.frontend, simulator=args.simulator))
     except PublishError as error:
         parser.exit(1, f"发布流程失败：{error}\n")
     except (ValueError, OSError, KeyError, TypeError, AttributeError) as error:

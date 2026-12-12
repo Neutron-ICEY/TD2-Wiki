@@ -8,10 +8,10 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class ReferenceBoundaryTests(unittest.TestCase):
-    def test_current_note_template_expands_named_and_unnamed_ref_arguments(self):
+    def test_ref_tag_expands_named_and_unnamed_arguments(self):
         view = WikiSubset(ROOT)
         for name in ('', 'note<&"'):
-            text = view.template('TD2注释', {'1': 'NON-GAME-FACT {{#if:1|body|unused}}', '名称': name})
+            text = view.expand('{{#tag:ref|NON-GAME-FACT {{#if:1|body|unused}}|name={{{名称|}}}}}', {'名称': name})
             self.assertEqual(view.ref_calls[-1], {'body': 'NON-GAME-FACT body', 'attributes': {'name': name}})
             self.assertIn('>NON-GAME-FACT body</ref>', text)
             self.assertEqual('name=' in text, bool(name))

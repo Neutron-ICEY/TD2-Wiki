@@ -7,13 +7,16 @@ const root = path.resolve(__dirname, '..');
 const reader = fs.readFileSync(path.join(root, 'ui/brand-sets/brand-sets.js'), 'utf8');
 const entry = fs.readFileSync(path.join(root, 'ui/editor/src/site-entry.js'), 'utf8');
 const policy = require('../ui/editor/src/site-entry-policy');
-const raw = fs.readFileSync(path.join(root, 'wiki/pages/brands/品牌套装-5.11 Tactical.wiki'), 'utf8');
+const raw = fs.readFileSync(path.join(root, require('../tools/identity.cjs').page('set:4cdce5b25c405137000321f5482f6f7b').source), 'utf8');
 
 // 页面操作的 DOM 合同；布局和真实剪贴板另由浏览器预览验证。
 class Element {
   constructor(tag = 'div') { this.tagName = tag.toUpperCase(); this.children = []; this.attributes = {}; this.events = {}; this.dataset = {}; this.style = {}; this.className = ''; this.nodeType = 1; }
   appendChild(node) { node.remove(); this.children.push(node); node.parentElement = this; return node; }
   append(...nodes) { nodes.forEach(node => this.appendChild(node)); }
+  get firstChild() { return this.children[0] || null; }
+  get childNodes() { return this.children; }
+  get nextElementSibling() { const items=this.parentElement.children; return items[items.indexOf(this)+1] || null; }
   insertBefore(node, ref) { node.remove(); const i = this.children.indexOf(ref); this.children.splice(i < 0 ? this.children.length : i, 0, node); node.parentElement = this; }
   remove() { if (this.parentElement) this.parentElement.children = this.parentElement.children.filter(n => n !== this); this.parentElement = null; }
   setAttribute(k, v) { this.attributes[k] = String(v); }
@@ -30,17 +33,24 @@ class Element {
 }
 const flush = async () => { for(let i=0;i<16;i++) await Promise.resolve(); };
 function setup(options = {}) {
-  const title = options.form ? '品牌套装-5.11 Tactical' : '威胁度';
+  const title = options.title || (options.form ? '品牌套装-5.11 Tactical' : '威胁度');
   const values = {wgPageName:title, wgArticleId:903, wgNamespaceNumber:0, wgAction:'view', wgIsArticle:true,
     wgUserId:options.role==='admin'?1:options.role==='user'?2:0, wgUserName:options.role==='admin'?'Admin':null,
     wgUserGroups:options.role==='admin'?['sysop','verified']:options.role==='user'?['user','verified']:['*'], ...options.config};
   const doc = new Element('document'); doc.readyState='complete'; doc.body=doc; doc.documentElement=doc; doc.createElement=tag=>new Element(tag);
   const heading = new Element('header'); heading.id='firstHeading'; doc.appendChild(heading);
+  const h1 = heading.appendChild(new Element('h1'));
+  const label = options.wrap ? h1.appendChild(new Element('span')) : h1;
+  const text = label.appendChild(new Element()); text.nodeType=3; text.nodeValue=options.displayTitle ?? title;
+  const extra = h1.appendChild(new Element('button')); extra.textContent='皮肤入口';
+  doc.title=title+' · TD2 Wiki';
   const skinSlot = new Element('div'); skinSlot.id='huiji-h1-edit-button'; skinSlot.textContent=''; heading.appendChild(skinSlot);
   const native = new Element('a'); native.id='ca-edit'; native.textContent='skin edit'; skinSlot.appendChild(native);
   if(options.otherHeadingAction) skinSlot.appendChild(new Element('button'));
   const canonical = new Element('link'); canonical.href='https://td2.huijiwiki.com/wiki/' + encodeURIComponent(title);
-  const query = doc.querySelector.bind(doc); doc.querySelector=s=>s==='link[rel="canonical"]'?canonical:query(s);
+  const query = doc.querySelector.bind(doc);
+  doc.querySelector=s=>s==='link[rel="canonical"]'?canonical:
+    s==='.td2-inspector:not(.td2-skills) .td2-brand-name-zh' && options.identity ? {textContent:options.identity} : query(s);
   const calls=[], copied=[], timers=[];
   const response = {query:{userinfo:{id:values.wgUserId,name:values.wgUserName,groups:values.wgUserGroups,rights:['edit']},pages:[{pageid:values.wgArticleId,title,ns:0,actions:{edit:true}}]}};
   if(options.deny) options.deny(response);
@@ -62,7 +72,7 @@ function setup(options = {}) {
     setTimeout:fn=>timers.push(fn),clearTimeout:()=>{}};
   env.window=env;
   vm.runInNewContext(reader,env);
-  return {doc,mw,env,values,response,calls,copied,timers,native,init:()=>doc._td2BrandSetsRuntime.init(doc),
+  return {doc,mw,env,values,response,calls,copied,timers,native,h1,text,extra,init:()=>doc._td2BrandSetsRuntime.init(doc),
     row:()=>doc.getElementById('td2-page-actions'),labels:()=>doc.getElementById('td2-page-actions')?.children.filter(n=>!n.hidden).map(n=>n.textContent||n.querySelector('a')?.textContent)};
 }
 
@@ -86,6 +96,42 @@ test('moving the source edit link preserves neighbouring skin controls', async()
   const h=setup({role:'admin', otherHeadingAction:true}); await flush(); h.init();
   assert.equal(h.doc.getElementById('huiji-h1-edit-button').children[0].tagName,'BUTTON');
   assert.equal(h.native.parentElement,h.row());
+});
+test('late permissions and Editor entry both precede the inspector mode switch in DOM order',async()=>{
+  for(const formFirst of [true,false]){
+    const h=setup({role:'admin',form:true});
+    const mode=new Element();mode.className='td2-inspector-mode';mode.textContent='PvE/PvP';h.row().appendChild(mode);
+    const entry=new Element('a');entry.id='td2-js-edit-entry';entry.textContent='编辑表单';
+    if(formFirst)h.h1.appendChild(entry);
+    await flush();
+    if(!formFirst){assert.deepEqual(h.labels(),['复制链接','编辑源码','PvE/PvP']);h.h1.appendChild(entry);}
+    h.init();h.init();
+    assert.deepEqual(h.labels(),['复制链接','编辑表单','编辑源码','PvE/PvP']);
+    assert.equal(h.native.nextElementSibling,mode);
+  }
+});
+test('only the visible article label is shortened; the title, URL and clipboard stay canonical',async()=>{
+  for(const [title,expected,identity] of [
+    ['常规装备/5.11 Tactical','5.11 Tactical'], ['游戏资料/装备','装备'],
+    ['技能/无人机/前锋','无人机 · 前锋'], ['计算器/配装伤害模拟器/使用指南','配装伤害模拟器 · 使用指南'],
+    ['常规装备/名称A/B','名称A/B','名称A/B'], ['名称A/B','名称A/B','名称A/B'], ['首页','首页']
+  ])for(const role of ['guest','user']) {
+    const h=setup({title,role,identity,wrap:role==='user',query:'?debug=1#section',config:{wgPageName:title.replace(/ /g,'_')}});
+    h.init();h.init();assert.equal(h.text.nodeValue,expected);assert.equal(h.doc.title,title+' · TD2 Wiki');
+    assert.equal(h.extra.parentElement,h.h1);assert.equal(h.extra.textContent,'皮肤入口');
+    assert.equal(h.values.wgPageName,title.replace(/ /g,'_'));
+    assert.equal(h.env.location.href,'https://td2.huijiwiki.com/wiki/'+encodeURIComponent(title)+'?debug=1#section');
+    h.row().children[0].events.click();await flush();assert.deepEqual(h.copied,['https://td2.huijiwiki.com/p/903']);
+  }
+});
+test('sysop membership, non-reading contexts and custom labels preserve the full heading',()=>{
+  const title='游戏机制/威胁度与索敌机制';
+  for(const options of [{role:'admin'},{config:{wgUserGroups:['sysop']}},{config:{wgNamespaceNumber:10}},
+    {config:{wgAction:'edit'}},{config:{wgIsArticle:false}},{query:'?diff=5'},{query:'?oldid=2'}]){
+    assert.equal(setup({title,...options}).text.nodeValue,title);
+  }
+  assert.equal(setup({title,displayTitle:'作者自定义/保留'}).text.nodeValue,'作者自定义/保留');
+  const h=setup({title});h.values.wgUserGroups=['sysop'];h.init();assert.equal(h.text.nodeValue,title);
 });
 test('server permission, group, and page identity failures never expose edit controls',async()=>{
   for(const deny of [r=>r.query.pages[0].actions.edit=false,r=>r.query.userinfo.groups=['verified'],r=>r.query.userinfo.rights=[],

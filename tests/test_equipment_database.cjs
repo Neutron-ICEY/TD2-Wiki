@@ -1,7 +1,7 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs');
 const database=require('../tools/equipment/database.cjs'),{plan}=require('../tools/equipment/import.cjs'),effects=require('../ui/editor/src/page-effects.js'),page=require('../tools/equipment/page.cjs'),local=require('../ui/editor/src/local-session.js'),catalog=require('../tools/equipment/catalog.cjs').data();
-const db=database.load(),source='wiki/pages/exotic-gear/奇特装备-追悼.wiki',id=Object.keys(db.entities).find(k=>db.entities[k].source===source),raw=fs.readFileSync(source,'utf8');
+const db=database.load(),id='exotic:346395bc5eff309f0003a7d41bab9c36',source=db.entities[id].source,raw=fs.readFileSync(source,'utf8');
 const target=(row,field)=>({field,records:[{field:'效果资料',id:{效果ID:row.效果ID,模式:row.模式},template:'装备效果'}]});
 const unit=(row,field)=>({target:target(row,field),value:row[field],semantic:row[field]});
 const rows=db.entities[id].effects;

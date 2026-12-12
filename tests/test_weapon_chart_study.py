@@ -85,7 +85,7 @@ class WeaponChartChecks(unittest.TestCase):
         with TemporaryDirectory() as work:
             root=Path(work)
             inputs=['publishing/registry.json','publishing/baseline.json','data/equipment/records.json',
-                    'data/equipment/weapon-charts.json','data/equipment/weapon-navbox-talents.json',
+                    'data/equipment/weapon-charts.json','data/equipment/weapon-navbox-talents.json','data/equipment/admission.json',
                     'data/brand-sets/equipment-ui.json','data/brand-sets/talents.json']
             targets=['wiki/templates/武器信息.wiki','wiki/templates/TD2武器导航.wiki',
                      *['wiki/modules/TD2武器图表/'+group+'.lua' for group in weapons.GROUPS]]

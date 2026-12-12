@@ -1,0 +1,106 @@
+<style>
+/* 「游戏资料/资源」的材料卡片。查询控件、品质色变量与正文排版由 TD2Reader 提供，此处只放卡片版式。 */
+/* 品质色条宽度取 Reader 标准色条的一半，与计算器的条目色条一致；分类小标题与卡片共用。 */
+.td2-resource, .td2-resource-caps { --td2-resource-icon: 56px; --td2-resource-stripe: calc(var(--td2-heading-accent-width) / 2); }
+/* Reader 未定义的两种品质色，取原生 loot 品质色表（lootsystem.juice：Purple 0xffaf4296、Exotic 0xffff6337）。 */
+.td2-brand .td2-material-purple { --td2-material-accent: #af4296; }
+.td2-brand .td2-material-exotic { --td2-material-accent: #ff6337; }
+/* 无边框渐变色块，同 Reader 材料行（.td2-material-row）的起止色。 */
+.td2-resource-group h3, .td2-resource-cap-group { --td2-heading-accent: var(--td2-material-accent, var(--td2-quality-neutral-accent)); border:0; border-left:var(--td2-resource-stripe) solid var(--td2-heading-accent); background:linear-gradient(to right, color-mix(in srgb, color-mix(in srgb, var(--td2-heading-accent) 55%, #000) 50%, transparent), rgba(34, 34, 34, .15)); color:var(--td2-quality-heading-text); }
+/* 皮肤给正文 h3 加了上内边距与下边线（#wiki-body h3），这里按同等 ID 选择器覆盖。 */
+:is(#wiki-body, #content) .td2-brand.td2-resource .td2-resource-group h3 { margin:1rem 0 .5rem; padding:.2rem .6rem; border-top:0; border-right:0; border-bottom:0; font-size:1.0625em; font-weight:600; line-height:1.5; }
+.td2-resource-group h3 .mw-headline { color:inherit; }
+/* 标签胶囊，同计算器 .td2-calculator-tag。 */
+.td2-resource-tag { display:inline-flex; align-items:center; vertical-align:middle; white-space:nowrap; padding:1px 6px; border:1px solid #555; border-radius:999px; font-size:11px; font-weight:normal; line-height:1.35; background:rgba(0, 0, 0, .35); color:#c3c3c3; }
+.td2-item + .td2-item { margin-left:.75em; }
+.td2-resource-list { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 26rem), 1fr)); gap:.6rem; margin:.5rem 0 1.25rem; }
+.td2-resource-card { --td2-heading-accent: var(--td2-material-accent, var(--td2-quality-neutral-accent)); display:grid; grid-template-columns:var(--td2-resource-icon) minmax(0, 1fr); column-gap:.75rem; align-content:start; box-sizing:border-box; min-width:0; padding:.7rem .8rem .7rem .7rem; border-left:var(--td2-resource-stripe) solid var(--td2-heading-accent); background:#262626; line-height:1.55; scroll-margin-top:4rem; }
+.td2-resource-card:target { outline:1px solid var(--td2-heading-accent); background:#2e2e2e; }
+.td2-resource-icon { display:grid; place-items:center; width:var(--td2-resource-icon); }
+.td2-resource-icon img { display:block; max-width:48px; height:auto; }
+/* 图标与可换行的双语名称共用首行，不随下方说明和配方增高。 */
+.td2-resource-main { display:contents; }
+.td2-resource-main > * { grid-column:2; min-width:0; }
+.td2-resource-head { align-self:center; display:grid; grid-template-columns:minmax(0, 1fr) max-content; align-items:start; gap:.5em; }
+.td2-resource-name { display:block; color:var(--td2-heading-accent); font-weight:600; font-size:1.0625em; overflow-wrap:anywhere; }
+.td2-resource-names .td2-query-sub { color:#8c8c8c; font-size:.8125em; }
+.td2-resource-chips { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:.35em; padding-top:.2em; }
+.td2-resource-desc { margin:.3em 0 .4em; color:#d0d0d0; font-size:.9375em; }
+.td2-resource-desc p { margin:0 0 .3em; }
+.td2-resource-lore { color:#9a9a9a; font-size:.875em; }
+.td2-resource-lore .mw-collapsible-toggle { float:none; display:inline-block; font-size:.8125em; }
+.td2-resource-facts { display:grid; grid-template-columns:max-content minmax(0, 1fr); gap:.2em .75em; margin:0; font-size:.875em; }
+.td2-resource-facts dt { margin:0; color:#8c8c8c; font-weight:normal; }
+.td2-resource-facts dd { margin:0; color:#e0e0e0; overflow-wrap:anywhere; }
+.td2-resource-line + .td2-resource-line { margin-top:.2em; }
+.td2-resource-source { color:#f0f0f0; margin-right:.35em; }
+.td2-resource-yield { display:inline-block; margin-right:.7em; white-space:nowrap; color:#bdbdbd; }
+.td2-resource-yield b { color:#f5f5f5; font-weight:600; }
+.td2-resource-yield small, .td2-resource-note { color:#8c8c8c; }
+.td2-resource-note { display:block; }
+.td2-resource-inputs { display:inline-block; }
+.td2-resource-group[hidden] { display:none; }
+/* 「材料容量与升级」：每块为共享同一规则的分类，上限胶囊居右，例外按上限逐行列出。 */
+.td2-resource-caps { display:grid; gap:.5rem; margin:.5rem 0 1rem; }
+.td2-resource-cap { display:grid; grid-template-columns:minmax(0, 1fr) max-content; align-items:center; gap:.5rem .75rem; padding:.6rem .75rem; background:#262626; }
+.td2-resource-cap-groups { display:flex; flex-wrap:wrap; gap:.35rem; }
+.td2-resource-cap-group { padding:.1rem .6rem; font-size:.9375em; }
+.td2-resource-cap-exceptions { grid-column:1 / -1; display:grid; grid-template-columns:max-content minmax(0, 1fr); gap:.35rem .75rem; margin:0; padding-top:.5rem; border-top:1px solid #383838; font-size:.875em; }
+.td2-resource-cap-exceptions dt { margin:0; font-weight:normal; }
+.td2-resource-cap-exceptions dd { margin:0; color:#e0e0e0; line-height:1.8; }
+@container (max-width: 30rem) {
+  .td2-resource { --td2-resource-icon: 44px; }
+  .td2-resource-icon img { max-width:36px; }
+  .td2-resource-facts { grid-template-columns:1fr; gap:0; }
+  .td2-resource-facts dd + dt { margin-top:.3em; }
+}
+@media (max-width: 30rem) {
+  .td2-resource-cap-exceptions { grid-template-columns:1fr; }
+}
+
+/* 方案 A · Html:TD2资源样式（游戏资料/资源）。整合时插在该页样式块的结束标签之前（注释里不能出现结束标签原文）。
+ * 材料卡 = 背包行（§4.1，同 Navbox 卡片）：10px 品质条（左缘 Medium 竖线）+ 品质色渐变到黑 + 标准面板底，上下 Light 线；
+ * 分类小标题 = 分节标题条 + 品质条；上限标签 = 直角标签；品质色仍取各卡的 --td2-heading-accent。 */
+.td2-resource, .td2-resource-caps { --a-bar: 10px; }
+
+/* 分类小标题与容量块里的分类名：分节标题底 + 10px 品质条 + 品质色淡渐变 */
+:is(#wiki-body, #content) .td2-brand.td2-resource .td2-resource-group h3,
+.td2-resource-cap-group {
+  border: 0; border-block: 1px solid var(--a-l-light); padding-inline-start: calc(var(--a-bar) + .6rem);
+  background:
+    linear-gradient(to right, var(--a-l-med) 0 1px, var(--td2-heading-accent) 1px var(--a-bar), transparent var(--a-bar)),
+    linear-gradient(to right, color-mix(in srgb, var(--td2-heading-accent) 30%, transparent) var(--a-bar), transparent 70%),
+    var(--a-sh-bg);
+  color: #fff;
+}
+:is(#wiki-body, #content) .td2-brand.td2-resource .td2-resource-group h3 { margin: 1.25rem 0 .5rem; padding-block: .3rem; font-size: 15px; font-weight: 700; }
+.td2-resource-cap-group { padding-block: .15rem; font-weight: 700; }
+
+/* 材料卡 */
+.td2-resource-list { gap: 6px; }
+.td2-resource-card {
+  padding: .7rem .8rem .7rem calc(var(--a-bar) + .7rem); border: 0; border-block: 1px solid var(--a-l-light);
+  background:
+    linear-gradient(to right, var(--a-l-med) 0 1px, var(--td2-heading-accent) 1px var(--a-bar), transparent var(--a-bar)),
+    linear-gradient(to right, color-mix(in srgb, var(--td2-heading-accent) 22%, transparent) var(--a-bar), rgb(0 0 0 / .5) 60%),
+    var(--a-panel);
+  transition: box-shadow 140ms ease;
+}
+.td2-resource-card:hover { box-shadow: inset 0 0 0 999px rgb(255 255 255 / .04); }
+.td2-resource-card:target { outline: 1px solid var(--a-orange); outline-offset: -1px; background:
+    linear-gradient(to right, var(--a-l-med) 0 1px, var(--td2-heading-accent) 1px var(--a-bar), transparent var(--a-bar)),
+    linear-gradient(to right, color-mix(in srgb, var(--td2-heading-accent) 22%, transparent) var(--a-bar), rgb(0 0 0 / .5) 60%),
+    var(--a-panel); }
+.td2-resource-name { font-weight: 700; }
+.td2-resource-names .td2-query-sub, .td2-resource-facts dt, .td2-resource-yield small, .td2-resource-note { color: var(--a-muted); }
+.td2-resource-desc { color: #e6e6e6; }
+.td2-resource-yield b { color: #fff; font-weight: 700; }
+
+/* 上限标签保持专题原本的胶囊样式（不改） */
+
+/* 材料容量块 = 列表行：黑 30% 底、上下 Light 线；例外行用 Light 分隔 */
+.td2-resource-caps { gap: 3px; }
+.td2-resource-cap { border-block: 1px solid var(--a-l-light); background: rgb(0 0 0 / .3); }
+.td2-resource-cap-exceptions { border-top-color: var(--a-l-light); }
+@media (prefers-reduced-motion: reduce) { .td2-resource-card { transition: none; } }
+</style>
