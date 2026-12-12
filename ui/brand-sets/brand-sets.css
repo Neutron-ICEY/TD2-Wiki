@@ -61,19 +61,25 @@
 .td2-weapon-range-mode { margin-bottom:.35rem; font-weight:600; }
 .td2-weapon-range + .td2-weapon-range { margin-top:1rem; }
 .td2-weapon-control-value { margin-top:.25rem; font-variant-numeric:tabular-nums; }
-.td2-brand .td2-weapon-mod { display:grid; grid-template-columns:minmax(0,1fr) 40px; gap:1rem; align-items:center; padding:.65rem .5rem; }
-.td2-weapon-mod + .td2-weapon-mod { border-block-start:var(--td2-content-divider); }
-.td2-brand .td2-weapon-mod .td2-bonus-line { display:block; padding-inline-start:var(--td2-heading-accent-width); }
-.td2-weapon-mod .td2-bonus-line strong { font-weight:400; margin-right:.5rem; }
-.td2-weapon-mod > .td2-icon, .td2-weapon-mod > .td2-icon img { width:36px; height:36px; max-width:36px; max-height:36px; }
-.td2-brand .td2-weapon-skins { display:grid; grid-template-columns:repeat(auto-fill,min(100%,21rem)); gap:1.25rem; margin:1rem 0; padding:0 var(--td2-heading-accent-width); list-style:none; }
-.td2-brand .td2-weapon-skin-card { display:flex; flex-direction:column; min-width:0; margin:0; }
-.td2-weapon-skin-art { display:flex; align-items:center; justify-content:center; min-width:0; background:linear-gradient(135deg,rgba(127,127,127,.08),transparent); }
+.td2-weapon-mods, .td2-brand .td2-weapon-skins {
+  display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr)); gap:8px;
+}
+.td2-weapon-mod {
+  display:grid; grid-template-columns:30px minmax(0,1fr); gap:10px; align-items:center;
+  padding:9px 12px; border:1px solid var(--a-l-light); background:var(--a-panel);
+}
+.td2-weapon-mod > div { grid-column:2; }
+.td2-weapon-mod > .td2-icon { --td2-icon-size:26px; grid-row:1; grid-column:1; margin:0; }
+.td2-weapon-mod-label { font-size:12.5px; color:var(--a-muted); }
+.td2-weapon-mod-value { font-weight:700; }
+.td2-weapon-mod .td2-bonus-line { display:block; font-weight:400; }
+.td2-brand .td2-weapon-skins { grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr)); margin:0; padding:0; list-style:none; }
+.td2-brand .td2-weapon-skin-card { min-width:0; margin:0; padding:8px; text-align:center; }
 .td2-weapon-skin-art a, .td2-weapon-skin-art .mw-file-description, .td2-weapon-skin-art > span { display:block; width:100%; }
 /* 链向武器页的原型图保留替代文字作为链接名称；加载中或失败时不显示文字。 */
-.td2-weapon-skin-art img { display:block; width:100%; height:auto; color:transparent; }
+.td2-weapon-skin-art img { display:block; width:100%; height:auto; aspect-ratio:2 / 1; object-fit:contain; color:transparent; }
 .td2-weapon-skin-art a::after { content:""; position:absolute; inset:0; }
-.td2-weapon-skin-name { margin-top:auto; padding:.65rem 1rem; font-size:1.125rem; line-height:1.5; font-weight:600; background:rgba(0,0,0,.24); }
+.td2-weapon-skin-name { font-size:13px; line-height:1.5; overflow-wrap:anywhere; }
 .td2-weapon-skin-card:has(a):hover, .td2-weapon-skin-card:focus-within { --td2-frame-color:var(--td2-text-emphasis); }
 .td2-weapon-skin-art a:focus-visible { outline:none; }
 .td2-weapon-skin-art a:focus-visible::after { outline:2px solid var(--td2-text-emphasis); outline-offset:3px; }
@@ -124,6 +130,16 @@
 .td2-divider { border-block-start: var(--td2-frame-width) solid var(--td2-frame-color); }
 .td2-divider-soft, .td2-brand-infobox .td2-divider-soft > th, .td2-brand-infobox .td2-divider-soft > td { border-block-start: var(--td2-frame-width) solid var(--td2-frame-color); }
 .td2-surface { background-color: rgba(127, 127, 127, .12); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+
+/* 胶囊共用资源标签的尺寸。具名、警告、原型和套装件数仅覆盖语义色。 */
+.td2-inspector .td2-tag, .td2-resource-tag, .mk-mod .mk-chip,
+.td2-calculator-tag, :where(.td2-simulator) .set-bonus-count {
+  display: inline-flex; align-items: center; align-self: center; vertical-align: middle; white-space: nowrap;
+  padding: 1px 6px; border: 1px solid #555; border-radius: 999px;
+  font-size: 11px; font-weight: normal; line-height: 1.35;
+  background: rgb(0 0 0 / .35); color: #c3c3c3;
+}
+
 /* 仅给 PvP 数据面板淡紫底色；不对图片或图标使用滤镜、重新着色。 */
 :root { --td2-pvp-tint: rgba(132, 104, 180, .055); }
 .td2-mode-pvp { background-color: var(--td2-pvp-tint); }
@@ -176,12 +192,8 @@
 .td2-navbox-panel[data-section="all"] > .td2-navbox-body > .td2-navbox-panel { margin-block-start: 12px; }
 .td2-navbox-panel[data-section="all"] > .td2-navbox-body > .td2-navbox-panel > .td2-navbox-heading { border-block-start: 1px solid rgba(184, 184, 184, .35); }
 .td2-navbox-body[hidden] { display: none; }
-.td2-navbox-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); gap: 6px; }
-.mw-parser-output:has(.td2-brand) .td2-navbox { container:td2-article-nav / inline-size; margin-block-start:2rem; padding-block-start:0; }
-.mw-parser-output:has(.td2-brand) .td2-navbox-grid { grid-template-columns:repeat(auto-fill, min(100%, 214px)); }
-@container td2-article-nav (max-width: 433.99px) {
-  .mw-parser-output:has(.td2-brand) .td2-navbox-grid { grid-template-columns:1fr; }
-}
+.td2-navbox-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--td2-nav-card-min, 210px)), 1fr)); gap: 6px; }
+.mw-parser-output:has(.td2-brand) .td2-navbox { --td2-nav-card-min: 214px; margin-block-start: 2rem; padding-block-start: 0; }
 .td2-navbox .td2-navbox-slot-group + .td2-navbox-slot-group { margin-block-start: 18px; }
 .td2-navbox .td2-navbox-slot-label { margin: 0 0 6px; padding: 0; color: #b8b8b8; font-size: 13px; font-weight: 400; line-height: 1.4; }
 .td2-navbox-card { position: relative; isolation: isolate; display: grid; grid-template-columns: var(--td2-nav-art-width, 40px) minmax(0, 1fr); align-items: center; gap: 10px; min-width: 0; height: 60px; padding: 6px 10px; border: 1px solid var(--td2-control-border); border-radius: 0; box-shadow: none; background: var(--td2-control-surface); transition: var(--td2-control-transition); }
@@ -304,8 +316,8 @@ body:has([data-td2-js-editor]) #td2-page-actions :is(a#td2-js-edit-entry, #td2-j
 .td2-brand > dl, .td2-brand .td2-equipment dl, .td2-brand .td2-brand-panel dl { margin-block: .5rem; }
 .td2-brand > dl > dt, .td2-brand .td2-equipment dl > dt, .td2-brand .td2-brand-panel dt { font-weight: 600; margin-block: .45rem .15rem; }
 .td2-brand > dl > dd, .td2-brand .td2-equipment dl > dd { min-width: 0; margin-block: .15rem .5rem; }
-.td2-brand > ul, .td2-brand .td2-equipment-grid ul, .td2-brand .td2-equipment ul, .td2-brand .td2-ordinary-blueprints ul, .td2-brand .td2-acquisition-result ul { margin-block: .4rem .6rem; padding-inline-start: 1.25rem; }
-.td2-brand > ul li, .td2-brand .td2-equipment-grid li, .td2-brand .td2-equipment li, .td2-brand .td2-ordinary-blueprints li, .td2-brand .td2-acquisition-result li { margin-block: .25rem; }
+.td2-brand > ul, .td2-brand .td2-equipment-grid ul, .td2-brand .td2-equipment ul:not(.td2-weapon-skins, .td2-equipment-models), .td2-brand .td2-ordinary-blueprints ul, .td2-brand .td2-acquisition-result ul { margin-block: .4rem .6rem; padding-inline-start: 1.25rem; }
+.td2-brand > ul li, .td2-brand .td2-equipment-grid li, .td2-brand .td2-equipment li:not(.td2-weapon-skin-card, .td2-equipment-models > li), .td2-brand .td2-ordinary-blueprints li, .td2-brand .td2-acquisition-result li { margin-block: .25rem; }
 .td2-brand .td2-base-armor { margin-block: 0; padding-block: .3rem .5rem; }
 
 /* 视觉组合只排版，不在 CSS 中保存素材文件名；缺图容器无固定高度。 */
@@ -346,12 +358,9 @@ body:has([data-td2-js-editor]) #td2-page-actions :is(a#td2-js-edit-entry, #td2-j
 .td2-attribute-icon { display:inline-flex; align-items:center; vertical-align:middle; margin-inline-end:.25rem; }
 .td2-attribute-icon img { display:block; width:auto; height:auto; max-width:var(--td2-icon-size, 24px); max-height:var(--td2-icon-size, 24px); }
 .td2-icon-placeholder { display:inline-block; width:var(--td2-icon-size, 24px); height:var(--td2-icon-size, 24px); box-sizing:border-box; border:1px solid currentColor; opacity:.35; }
-.td2-equipment-models { padding-inline-start:1.4rem; }
-.td2-equipment-models li { margin-block:.3rem; }
-.td2-brand .td2-equipment-models { min-width: 0; overflow-wrap: anywhere; padding-inline-start: 1.25rem; }
-.td2-brand .td2-equipment-models li { margin-block: .25rem; }
-.td2-brand .td2-model-english { line-height: 1.4; overflow-wrap: anywhere; }
-.td2-model-named { list-style-type:circle; font-weight:600; }
+.td2-brand .td2-model-english { color: var(--a-muted); line-height: 1.4; overflow-wrap: anywhere; }
+.td2-brand .td2-model-english a { color: inherit; }
+.td2-model-named { font-weight:600; }
 .td2-model-ordinary { list-style-type:circle; }
 .td2-model-english { font-weight:normal; }
 .td2-brand .td2-ordinary-blueprints { padding-inline-start:var(--td2-heading-accent-width); }
@@ -522,9 +531,6 @@ body:has([data-td2-js-editor]) #td2-page-actions :is(a#td2-js-edit-entry, #td2-j
 
 .td2-brand .td2-expertise-card .td2-icon img { mix-blend-mode: difference; }
 
-.td2-brand .td2-models { margin-block: .5rem; }
-.td2-brand .td2-models > .mw-collapsible-toggle { float: none; display: inline-block; }
-.td2-brand .td2-models > summary { cursor: pointer; }
 @media (max-width: 640px) {
   .td2-brand .td2-brand-bonus-header { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
   .td2-brand .td2-brand-bonus-header > .td2-brand-infobox-frame { grid-column: 1; grid-row: 1; margin: 0; }
@@ -564,17 +570,13 @@ body:has([data-td2-js-editor]) #td2-page-actions :is(a#td2-js-edit-entry, #td2-j
 .td2-brand-panel:not(.td2-gear-effect-group) > [id]:has(> .td2-talent-detail) + [id]:has(> .td2-talent-detail) {
   border-block-start:var(--td2-content-divider); margin-block-start:.5rem; padding-block-start:.5rem;
 }
-.td2-brand .td2-models > summary { list-style: none; color: #ffb400; }
-.td2-brand .td2-models > summary::-webkit-details-marker { display: none; }
-.td2-brand .td2-models > summary::before { content: '['; }
-.td2-brand .td2-models > summary::after { content: ']'; }
 
 .td2-brand .td2-talent-title a { color: inherit; }
 
 .td2-brand { padding-block-end: 2rem; }
 /* 只沿末篇正文的最后一个内容分支收掉尾距。空脚注和解析器占位不构成章节。 */
 @scope (.mw-parser-output:has(.td2-navbox) > .td2-brand:not(:has(~ .td2-brand)))
-    to (:nth-last-child(n+2 of :not(.td2-navbox, .mw-empty-elt:empty, references:empty, .mw-references-wrap:not(:has(li)), .td2-section-hidden, meta, link, style))) {
+    to (:nth-last-child(n+2 of :not(.td2-navbox, .mw-empty-elt:empty, references:empty, .mw-references-wrap:not(:has(li)), meta, link, style))) {
   :scope, :scope :is(.td2-brand.td2-weapon-unit, .td2-weapon-section, .td2-brand-panel, .td2-talent-detail,
                      .td2-acquisition-result > ul, .mw-references-wrap, ol.references) {
     margin-block-end:0; padding-block-end:0;
@@ -585,17 +587,14 @@ body:has([data-td2-js-editor]) #td2-page-actions :is(a#td2-js-edit-entry, #td2-j
 
 .td2-brand h3 > a, .td2-brand h4 > a { color: inherit; }
 
-.td2-brand .td2-model-named, .td2-brand .td2-model-named a, .td2-brand .td2-model-named .td2-model-english { color: var(--td2-text-named); }
-.td2-brand .td2-model-craftable { list-style-type: disc; }
+.td2-brand .td2-model-named, .td2-brand .td2-model-named > a { color: var(--td2-text-named); }
 .td2-brand > p,
 .td2-brand .td2-brand-top > p,
 .td2-brand .td2-base-armor, .td2-brand .td2-equipment-flavor, .td2-brand .td2-equipment-attributes > .td2-equipment-row,
-.td2-brand .td2-models, .td2-brand .td2-equipment > :is(p,dl,h4),
-.td2-brand:not(.td2-weapons) .td2-expertise-card,
-.td2-weapons .td2-weapon-section > :is(.td2-weapon-stats, .td2-weapon-attribute, .td2-weapon-control, .td2-weapon-facts, .td2-weapon-range, .td2-weapon-mod, .td2-weapon-skins, .td2-talent-detail, .td2-expertise-card),
+.td2-brand .td2-equipment > :is(p,dl,h4),
 .td2-gear-set .td2-brand-bonuses .td2-gear-effect-group > h3 { padding-inline-start: var(--td2-heading-accent-width); }
 .td2-brand .td2-brand-panel { padding-inline-start: var(--td2-heading-accent-width); }
-:is(.td2-named-grid, .td2-exotic-gear, .td2-weapon-unit) .td2-brand-panel:has(> [id] > .td2-talent-detail) { padding-inline-start:0; }
+:is(.td2-named-grid, .td2-exotic-gear, .td2-weapon-unit) .td2-brand-panel:has(> [id] > .td2-talent-detail) { padding-inline:0; }
 
 .td2-brand .td2-acquisition-result > ul, .td2-brand ul.td2-blueprints { list-style: none; margin-inline: 0; padding-inline-start: 0; }
 .td2-brand .td2-acquisition-result > ul { display: block; margin-block: .4rem .6rem; }
@@ -666,8 +665,7 @@ html body.ns-0.action-view:not(.simulator-preview):has(#td2-damage-simulator)::b
 .td2-gear-set .td2-gear-notes { margin-block:.4rem; }
 .td2-gear-set .td2-gear-notes > .mw-collapsible-content { white-space:pre-wrap; overflow-wrap:anywhere; }
 .td2-gear-set .td2-gear-notes > .mw-collapsible-toggle { float:none; }
-.td2-gear-set .td2-models:has(.td2-gear-notes) > .mw-collapsible-toggle { display:inline-block; }
-.td2-gear-set .td2-models:has(.td2-gear-notes) .mw-collapsible-toggle:focus-visible { outline:2px solid #fff; outline-offset:2px; }
+.td2-gear-set .td2-gear-notes > .mw-collapsible-toggle:focus-visible { outline:2px solid #fff; outline-offset:2px; }
 .td2-gear-set .td2-gear-set-effect > .td2-talent-detail { white-space:normal; }
 .td2-gear-set .td2-talent-description { white-space:pre-wrap; }
 .td2-gear-set .td2-brand-bonuses .td2-gear-effect-group { padding-inline: 0; }
@@ -687,19 +685,7 @@ html body.ns-0.action-view:not(.simulator-preview):has(#td2-damage-simulator)::b
   .td2-gear-set .td2-brand-logo:not(:has(img)) { display: none; }
 }
 
-.td2-brand .td2-section-heading { cursor: pointer; }
-.td2-brand .td2-section-toggle { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; margin-inline-start: .35rem; padding: 0; border: 0; background: transparent; color: inherit; vertical-align: middle; cursor: pointer; }
-.td2-brand .td2-section-toggle::before { content: ""; flex: none; box-sizing: border-box; width: 8px; height: 8px; border-top: 1px solid currentColor; border-right: 1px solid currentColor; transform: translateY(2px) rotate(-45deg); }
-.td2-brand .td2-section-toggle[aria-expanded="false"]::before { transform: translateY(-2px) rotate(135deg); }
-.td2-brand .td2-section-toggle:hover { background: rgba(128, 128, 128, .15); }
-.td2-brand .td2-section-toggle:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 .td2-brand > h2[data-td2-notes-heading][hidden], #toc [data-td2-notes-link][hidden] { display: none !important; }
-@media screen {
-  .td2-brand .td2-section-hidden { display: none !important; }
-}
-@media print {
-  .td2-brand .td2-section-toggle { display: none; }
-}
 
 #wiki-body .td2-brand h2.td2-section-heading {
   display: flex;
@@ -710,10 +696,6 @@ html body.ns-0.action-view:not(.simulator-preview):has(#td2-damage-simulator)::b
   overflow-wrap: anywhere;
 }
 #wiki-body .td2-brand .td2-section-heading > .mw-headline { min-width: 0; }
-#wiki-body .td2-brand .td2-section-heading > .td2-section-toggle {
-  flex: none;
-  margin-inline-start: auto;
-}
 
 /* 展开加成标题容器，让身份卡与英文名共用顶区网格，标题横跨两列。 */
 #wiki-body .td2-brand .td2-brand-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 448px); column-gap: 1.25rem; }
@@ -860,49 +842,30 @@ html body.ns-0.action-view:not(.simulator-preview):has(#td2-damage-simulator)::b
 .td2-chart-panels .representative circle { r:1.5px; }
 
 /* Skill family pages share the Reader's frames, control palette, talent and stat components. */
-.td2-skills { container:td2-skill-page / inline-size; min-width:0; max-width:100%; }
+.td2-skills { min-width:0; max-width:100%; }
 .td2-skill-nav .td2-navbox-card:not(.td2-navbox-current) > .td2-navbox-slot-watermark { opacity:.36; }
 .td2-skills .td2-frame > .td2-frame-corners { display:contents; }
 .td2-skills .td2-skill-english { color:#bcbcbc; }
-.td2-skills .td2-skill-workbench { display:grid; grid-template-columns:220px minmax(0,1fr); gap:clamp(16px,2.4vw,32px); align-items:start; margin-block-start:.8rem; }
+.td2-skills .td2-skill-workbench { display:grid; grid-template-columns:232px minmax(0,1fr); gap:22px; align-items:start; margin-block-start:.8rem; }
 .td2-skills .td2-skill-rail, .td2-skills .td2-skill-rail-variant { display:grid; gap:14px; min-width:0; }
 .td2-skills .td2-skill-rail-variant { grid-template-columns:minmax(0,1fr); }
 .td2-skills .td2-skill-rail-variant[hidden] { display:none; }
-@media (min-width:961px) and (min-height:750px) {
-  .td2-skills .td2-skill-rail { position:sticky; top:1rem; }
+.td2-inspector :is(.td2-skill-family,.td2-skill-rail-card,.td2-skill-mod,.td2-skill-skin,.td2-weapon-skin-card) {
+  --td2-frame-node-size:4px; --td2-frame-color:var(--a-l-heavy);
+  min-width:0; border-color:var(--a-l-light); background:var(--a-panel); backdrop-filter:none;
 }
-.td2-skills .td2-skill-family { display:flex; flex-direction:column; height:304px; }
-.td2-skills .td2-skill-card-head { display:flex; align-items:center; justify-content:space-between; gap:.5rem; padding:.45rem .8rem; border-block-end:1px solid var(--td2-control-border); color:#ccc; line-height:1.35; }
-.td2-skills .td2-skill-family > .td2-skill-card-head { justify-content:center; font-size:1.16rem; color:#f5f5f5; }
-.td2-skills .td2-skill-banner { min-height:0; flex:1; overflow:hidden; display:grid; grid-template: minmax(0,1fr) / minmax(0,1fr); place-items:center; }
-.td2-skills .td2-skill-banner img { width:100%; max-width:none; height:100%; object-fit:cover; object-position:50% 42%; }
+.td2-skills :is(.td2-skill-family,.td2-skill-rail-card) { border-block-color:var(--a-l-heavy); align-self:start; }
+.td2-skills .td2-skill-card-head { display:flex; align-items:center; gap:8px; padding:10px 12px 0; font-weight:700; font-size:14px; }
+.td2-skills .td2-skill-family > .td2-skill-card-head { justify-content:center; padding:10px 8px 4px; font-size:17px; line-height:1.3; }
+.td2-skills .td2-skill-banner img { display:block; width:100%; max-width:none; height:auto; aspect-ratio:3 / 5; object-fit:cover; object-position:center top; }
 .td2-skills .td2-skill-banner > span { display:contents; }
-.td2-skills .td2-skill-card-body { padding:.65rem .8rem; }
-.td2-brand.td2-skills .td2-expertise-card { padding-inline-start:0; }
-.td2-skills .td2-skill-card-head .td2-icon { --td2-icon-size:20px; }
-.td2-skills .td2-skill-card-body strong { color:#f7c869; }
+.td2-skills .td2-skill-card-body { padding:.65rem .8rem; font-size:14px; }
+.td2-skills .td2-skill-card-head .td2-icon { --td2-icon-size:20px; order:-1; margin:0; }
+.td2-skills .td2-skill-card-body strong { color:#fff; }
 .td2-skills .td2-skill-action { display:flex; justify-content:space-between; align-items:baseline; gap:.55rem; line-height:1.45; }
 .td2-skills .td2-skill-action + .td2-skill-action { margin-block-start:.3rem; }
-.td2-skills .td2-skill-action > :last-child { color:var(--td2-text-emphasis); text-align:end; }
-.td2-skills summary { cursor:pointer; }
-.td2-skills .td2-skill-main { min-width:0; container:td2-skill-main / inline-size; }
-.td2-skills .td2-skill-tabs { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,9.2rem),1fr)); gap:8px; }
-.td2-skills .td2-skill-tabs:has(> :nth-child(4)) { grid-template-columns:repeat(2,minmax(0,1fr)); }
-@container td2-skill-main (min-width:28rem) {
-  .td2-skills .td2-skill-tabs:has(> :is(:nth-child(5),:nth-child(6)):last-child) { grid-template-columns:repeat(3,minmax(0,1fr)); }
-}
-@container td2-skill-main (min-width:38rem) {
-  .td2-skills .td2-skill-tabs:has(> :is(:nth-child(4),:nth-child(7)):last-child) { grid-template-columns:repeat(4,minmax(0,1fr)); }
-}
-@container td2-skill-main (min-width:48rem) {
-  .td2-skills .td2-skill-tabs:has(> :nth-child(5):last-child) { grid-template-columns:repeat(5,minmax(0,1fr)); }
-}
-@container td2-skill-main (min-width:58rem) {
-  .td2-skills .td2-skill-tabs:has(> :nth-child(6):last-child) { grid-template-columns:repeat(6,minmax(0,1fr)); }
-}
-@container td2-skill-main (min-width:68rem) {
-  .td2-skills .td2-skill-tabs:has(> :nth-child(7):last-child) { grid-template-columns:repeat(7,minmax(0,1fr)); }
-}
+.td2-skills .td2-skill-action > :last-child { text-align:end; }
+.td2-skills .td2-skill-main { min-width:0; }
 .td2-skills .td2-skill-tab { --td2-nav-art-width:34px; height:auto; min-height:62px; gap:.55rem; padding:.45rem .6rem; cursor:pointer; }
 .td2-skills .td2-skill-tab .td2-navbox-icon, .td2-skills .td2-skill-tab .td2-navbox-icon img { width:var(--td2-nav-art-width); height:var(--td2-nav-art-width); }
 .td2-skills .td2-skill-tab .td2-navbox-name { font-size:1rem; line-height:1.25; }
@@ -911,7 +874,7 @@ html body.ns-0.action-view:not(.simulator-preview):has(#td2-damage-simulator)::b
 .td2-skills .td2-skill-tab.td2-navbox-current small { color:#29211b; }
 .td2-skills .td2-skill-tab .td2-navbox-name a:focus-visible::after { outline-color:var(--td2-control-hover-ink); }
 .td2-skills .td2-skill-tiers tr:focus-visible { outline:2px solid var(--td2-control-hover-ink); outline-offset:-2px; }
-.td2-skills .td2-skill-overview { margin:.8rem 0; }
+.td2-skills .td2-skill-overview { margin:0; background:rgb(0 0 0 / .25); }
 .td2-skills .td2-skill-tier-talent .td2-talent-title { color:var(--td2-quality-heading-text); font-weight:600; }
 .td2-skills .td2-skill-tier-talent.td2-skill-boost .td2-talent-title { color:var(--td2-text-emphasis); }
 .td2-skills .td2-skill-status { font-size:.84rem; color:#bcbcbc; }
@@ -925,56 +888,71 @@ html body.ns-0.action-view:not(.simulator-preview):has(#td2-damage-simulator)::b
 .td2-skills .td2-skill-tiers th[scope=col] { background:rgba(127,127,127,.12); }
 .td2-skills .td2-skill-tiers th:first-child { width:1%; text-align:start; white-space:nowrap; }
 .td2-skills .td2-skill-tiers td { white-space:nowrap; }
-.td2-skills .td2-skill-tiers tbody tr:nth-child(odd) { background:rgba(127,127,127,.06); }
 .td2-skills .td2-skill-tiers tr[role=radio] { cursor:pointer; }
-.td2-skills .td2-skill-tiers tr[role=radio]:hover { background:var(--td2-control-hover); }
-.td2-skills .td2-skill-tiers tr[aria-checked=true] { box-shadow:inset 3px 0 var(--td2-text-emphasis); background:rgba(255,105,18,.15); }
-.td2-skills .td2-skill-tier-row { display:inline-flex; gap:.5rem; align-items:center; }
-.td2-skills .td2-skill-meter { display:inline-grid; vertical-align:middle; margin-inline-start:.6rem; grid-auto-flow:column; grid-auto-columns:1fr; gap:1px; width:6.875rem; aspect-ratio:var(--td2-tier-aspect); }
+.td2-skills .td2-skill-tiers tr[role=radio]:hover > * { box-shadow:inset 0 0 0 999px rgb(255 255 255 / .12); }
+.td2-skills .td2-skill-tiers tr[aria-checked=true] > :is(th,td) { background:var(--a-orange); color:#000; }
+.td2-skills .td2-skill-tierbar { display:flex; align-items:center; gap:14px; margin-bottom:12px; font-size:14px; font-weight:700; }
+.td2-skills .td2-skill-meter { display:inline-grid; grid-auto-flow:column; grid-auto-columns:1fr; gap:2px; width:min(168px,60%); aspect-ratio:var(--td2-tier-aspect); }
 .td2-skills .td2-skill-meter i { background:var(--td2-tier-empty); }
 .td2-skills .td2-skill-meter .filled { background:var(--td2-tier-filled); }
 .td2-skills .td2-skill-meter.is-overcharged .filled { background:var(--td2-text-emphasis); }
-.td2-skills tr[data-tier="7"] .td2-skill-tier-label { color:var(--td2-text-emphasis); }
-.td2-skills .td2-skill-indicator { display:none; }
-.td2-skills.td2-skill-ready .td2-skill-indicator { display:inline-block; border:1px solid #909090; width:8px; height:8px; }
-.td2-skills [aria-checked=true] .td2-skill-indicator { background:var(--td2-text-emphasis); border-color:var(--td2-text-emphasis); }
+.td2-skills tr[data-tier="7"]:not([aria-checked=true]) .td2-skill-tier-label { color:var(--a-orange); }
+.td2-skills .td2-skill-tier-hint { display:none; }
+.td2-skills.td2-skill-ready .td2-skill-tier-hint { display:inline; }
+.td2-skills .td2-skill-mod-hint,
+.td2-skills .td2-talent-section-title :is(.td2-skill-level,.td2-skill-tier-hint) {
+  margin-inline-start:auto; color:var(--a-muted); font-size:13px; font-weight:400;
+}
+.td2-skills .td2-weapon-stat dd .td2-skill-base { margin-inline-start:8px; font-size:12px; font-weight:400; color:var(--a-muted); }
+.td2-skills .td2-weapon-stat:has(.td2-skill-base:not([hidden])) { border-inline-start:2px solid var(--a-orange); }
+.td2-skills .td2-skill-unlock { margin:10px 0 4px; color:var(--a-muted); font-size:13px; }
 .td2-skills .td2-skill-boost { color:var(--td2-text-emphasis); }
 .td2-skills.td2-skill-ready .td2-skill-fallback-name { display:none; }
-.td2-skills .td2-skill-muted { opacity:.55; }
-.td2-skills .td2-skill-mod-variants { display:inline-flex; gap:.18rem; vertical-align:middle; flex-wrap:wrap; }
-.td2-skills .td2-skill-mod-name { display:inline-flex; align-items:center; gap:.35rem; max-width:100%; vertical-align:middle; }
-.td2-skills :is(.td2-skill-mod-variants,.td2-skill-mod-name) .td2-icon { --td2-icon-size:22px; margin:0; }
-.td2-skills .td2-skill-mod-context { color:#bcbcbc; font-size:.88rem; margin:.45rem 0; }
-.td2-skills .td2-skill-mod-effects { display:block; color:#ccc; }
-.td2-skills .td2-weapon-skins { grid-template-columns:repeat(auto-fill,minmax(min(100%,10rem),1fr)); }
-.td2-skills .td2-weapon-skin-art { position:relative; aspect-ratio:1; isolation:isolate; }
-.td2-skills .td2-weapon-skin-art::before { content:""; position:absolute; inset:0; z-index:-1; border-radius:50%; background:var(--td2-control-border); }
-.td2-skills .td2-weapon-skin-art img { display:block; width:95%; height:auto; margin-inline:auto; border-radius:50%; mask-image:radial-gradient(circle closest-side, #000 97%, transparent 100%); }
-.td2-skills .td2-weapon-skin-name { flex:1; margin-top:0; font-size:1rem; border-block-start:1px solid var(--td2-control-border); }
-@container td2-skill-page (max-width:57rem) {
-  .td2-skills .td2-skill-workbench { grid-template-columns:minmax(0,1fr); gap:1rem; }
-  .td2-skills .td2-skill-rail { position:static; grid-template-columns:minmax(110px,160px) minmax(0,1fr); }
-  .td2-skills .td2-skill-rail-variant { grid-column:-2 / -1; }
-  .td2-skills .td2-skill-family { height:auto; min-height:210px; }
-  .td2-skills .td2-skill-banner { contain:size; }
+.td2-skills .td2-skill-muted { opacity:.38; }
+.td2-skills .td2-skill-mods, .td2-skills .td2-skill-skins {
+  display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr)); gap:10px;
 }
-@container td2-skill-page (max-width:36rem) {
-  .td2-skills .td2-skill-rail { grid-template-columns:minmax(90px,32%) minmax(0,1fr); gap:10px; }
-  .td2-skills .td2-skill-meter { width:5.5rem; }
-  .td2-skills .td2-skill-tiers :is(th,td) { padding:.35rem .45rem; }
+.td2-skills .td2-skill-mod { padding:10px 12px; }
+#wiki-body .mw-parser-output .td2-skills :is(.td2-skill-mod,.td2-skill-source) .td2-source-heading {
+  margin:0 0 6px; padding:0; font-size:14px; font-weight:700;
 }
-@container td2-skill-page (max-width:27rem) {
-  .td2-skills .td2-skill-rail { grid-template-columns:minmax(0,1fr); }
-  .td2-skills .td2-skill-family { height:clamp(210px,70cqi,304px); }
+.td2-skills .td2-skill-mod-line {
+  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px;
+  padding:3px 0; border-bottom:1px solid var(--a-l-light);
 }
+.td2-skills :is(.td2-skill-mod-variants,.td2-skill-mod-name) { display:inline-flex; align-items:center; flex-wrap:wrap; gap:3px; }
+.td2-skills :is(.td2-skill-mod-variants,.td2-skill-mod-name) .td2-icon { --td2-icon-size:20px; margin:0; }
+.td2-skills .td2-skill-models { margin-top:6px; font-size:13px; }
+.td2-skills .td2-skill-models > .mw-collapsible-toggle { float:none; display:inline-block; cursor:pointer; color:var(--a-muted); }
+.td2-skills .td2-skill-models > .mw-collapsible-toggle .mw-collapsible-text { color:inherit; }
+.td2-skills .td2-skill-models > .mw-collapsible-toggle::after { content:none; }
+.td2-skills .td2-skill-models > .mw-collapsible-toggle::before { content:"▾ "; }
+.td2-skills .td2-skill-models.mw-collapsed > .mw-collapsible-toggle::before { content:"▸ "; }
+.td2-skills .td2-skill-models > .mw-collapsible-toggle:is(:hover,:focus-visible) { color:#fff; }
+.td2-skills .td2-skill-models > .mw-collapsible-toggle:focus-visible { outline:2px solid #fff; outline-offset:2px; }
+.td2-skills .td2-skill-models ul { margin:6px 0 0; padding:0; list-style:none; }
+.td2-skills .td2-skill-models li { margin:4px 0 0; padding:4px 6px; background:rgb(0 0 0 / .2); }
+.td2-skills .td2-skill-mod-name { font-weight:700; }
+.td2-skills .td2-skill-mod-effects { display:block; color:#ccc; font-size:inherit; }
+.td2-skills .td2-skill-skins { gap:8px; list-style:none; margin:0; padding:0; }
+.td2-skills .td2-skill-skin { display:grid; grid-template-columns:96px minmax(0,1fr); align-items:center; margin:0; min-height:96px; }
+.td2-skills .td2-skill-ring { display:grid; place-items:center; align-self:stretch; position:relative; border-right:1px solid var(--a-l-light); }
+.td2-skills .td2-skill-ring::before { content:""; position:absolute; width:80px; height:80px; box-sizing:border-box; border:2px solid var(--a-l-med); border-radius:50%; background:#000; }
+.td2-skills .td2-skill-ring img { position:relative; display:block; width:72px; height:72px; object-fit:contain; border-radius:50%; mask-image:radial-gradient(circle closest-side,#000 97%,transparent 100%); }
+.td2-skills .td2-skill-skin-name { padding:10px 14px; overflow-wrap:anywhere; }
+.td2-skill-source .td2-acquisition-result > p { margin:0; }
+
 @media print {
   .td2-skills .td2-skill-workbench { display:block; }
+  .td2-skills .td2-skill-models > .mw-collapsible-toggle { display:none; }
+  .td2-skills .td2-skill-models > .mw-collapsible-content { display:block !important; }
   .td2-skills .td2-skill-rail { position:static; }
   .td2-skills .td2-skill-tabs { display:none; }
   .td2-skills.td2-skill-ready .td2-skill-fallback-name,
   .td2-skills .td2-skill-mode[hidden], .td2-skills .td2-skill-variant[hidden],
   .td2-skills .td2-skill-rail-variant[hidden] { display:block !important; content-visibility:visible; }
   .td2-skills .td2-skill-muted { opacity:1; }
+  .td2-skills :is(.td2-skill-mod-hint, .td2-skill-tier-hint) { display:none !important; }
 }
 
 /* Article kit (TD2Reader.js initArticleKit). Neutral names shared by mechanism and catalogue pages. */
@@ -1168,7 +1146,24 @@ body:has([data-td2-js-editor]) #td2-page-actions :is(a#td2-js-edit-entry, #td2-j
 
 /* 脚注 */
 #wiki-body .mw-parser-output .mw-references-wrap { margin-top: 1rem; font-size: 13px; color: #cfcfcf; }
+/* 上标不应抬高首行，件数标签与天赋名称共用同一基线。 */
+.td2-inspector .td2-talent-title sup.reference { position:relative; top:-.4em; vertical-align:baseline; line-height:0; }
 #wiki-body sup.reference a { color: var(--a-orange); text-decoration: none; }
+
+/* ---------- 入口列表（总览页）：.td2-hub-list 包住的条目列表 = 背包行（无品质）：名称粗体、说明浅灰，整行可点，悬停白 20% */
+.td2-hub-list > ul { display: grid; gap: 6px; margin: 1rem 0 0; padding: 0; list-style: none; }
+.td2-hub-list > ul > li { position: relative; isolation: isolate; display: block; min-height: 52px; margin: 0; padding: 14px 16px 14px 20px;
+  padding-inline-end: 40px; border-block: 1px solid var(--a-l-light); color: var(--a-muted); line-height: 1.5; transition: box-shadow 140ms ease;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 12'%3E%3Cpath d='M1.5 1l5 5-5 5' fill='none' stroke='%23fff' stroke-opacity='.6' stroke-width='1.6'/%3E%3C/svg%3E") right 16px center / 8px 12px no-repeat, var(--a-panel); }
+.td2-hub-list > ul > li::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--a-l-heavy); }
+.td2-hub-list > ul > li > a:first-child { color: #fff; font-size: 16px; font-weight: 700; text-decoration: none; margin-inline-end: .35em; }
+.td2-hub-list > ul > li > a:first-child::after { content: ""; position: absolute; inset: 0; }
+.td2-hub-list > ul > li:hover { box-shadow: inset 0 0 0 999px rgb(255 255 255 / .2); }
+.td2-hub-list > ul > li:has(> a:first-child:focus-visible) { outline: 2px solid #fff; outline-offset: 2px; }
+.td2-hub-list > ul > li > a:first-child:focus-visible { outline: none; }
+.td2-hub-list > ul > li:active { box-shadow: none; background: var(--a-orange); color: #000; }
+.td2-hub-list > ul > li:active > a:first-child { color: #000; }
+@media (prefers-reduced-motion: reduce) { .td2-hub-list > ul > li { transition: none; } }
 
 /* ---------- 提示框（TD2提示框 / 机制页头）
  * 标准面板 + 左侧语义色实色块：蓝 = 校对/信息/指南，琥珀 = 变动/待补充，红 = 失效。
@@ -1220,7 +1215,10 @@ body:has([data-td2-js-editor]) #td2-page-actions :is(a#td2-js-edit-entry, #td2-j
 .td2-navbox-panel[data-section="all"] > .td2-navbox-body > .td2-navbox-panel > .td2-navbox-heading {
   position: relative; margin: 0 0 10px; border: 0; border-bottom: 1px solid var(--a-l-light); border-right: 1px solid var(--a-l-light); background: var(--a-sh-bg);
 }
-.td2-navbox-panel[data-section="all"] > .td2-navbox-body > .td2-navbox-panel > .td2-navbox-heading::after { content: ""; position: absolute; inset: auto -2.5px -2.5px -2.5px; height: 4px; pointer-events: none;
+/* 卡片没有左右边框，标题的右角点须额外跨过右边框才能与卡片对齐。 */
+.td2-navbox-panel[data-section="all"] > .td2-navbox-body > .td2-navbox-panel > .td2-navbox-heading::after {
+  content: ""; position: absolute; inset: auto var(--td2-frame-node-offset) var(--td2-frame-node-offset);
+  right: calc(var(--td2-frame-node-offset) - var(--td2-frame-width)); height: var(--td2-frame-node-size); pointer-events: none;
   background: linear-gradient(var(--a-l-heavy), var(--a-l-heavy)) left / 4px 4px no-repeat, linear-gradient(var(--a-l-heavy), var(--a-l-heavy)) right / 4px 4px no-repeat; }
 .td2-navbox-panel[data-section="all"] > .td2-navbox-body > .td2-navbox-panel > .td2-navbox-heading button { min-height: 34px; padding: 5px 0 5px 10px; font-size: 15px; font-weight: 700; }
 .td2-navbox-panel[data-section="all"] > .td2-navbox-body > .td2-navbox-panel > .td2-navbox-heading button:hover { box-shadow: inset 0 0 0 999px rgb(255 255 255 / .08); }
@@ -1595,23 +1593,24 @@ html body:has(#td2-damage-simulator, .td2-calculator, #td2-threat-content)::befo
 }
 
 /* 覆盖宿主 #wiki-body 的标题留白，保留具名定位锚点的尺寸。 */
-#wiki-body .td2-inspector h2.td2-section-heading:not(.td2-inspector-anchor),
-.td2-inspector :is(.a-sh, .td2-talent-section-title, .td2-brand-bonus-header > h2, .td2-section-heading:not(.td2-inspector-anchor)) {
+#wiki-body :is(.td2-inspector, .td2-gear-footer) h2.td2-section-heading:not(.td2-inspector-anchor),
+:is(.td2-inspector, .td2-gear-footer) :is(.a-sh, .td2-talent-section-title, .td2-brand-bonus-header > h2, .td2-section-heading:not(.td2-inspector-anchor)) {
   position: relative; display: flex; align-items: center; gap: 8px; margin: 18px 0 10px; padding: 5px 10px;
   background: var(--a-sh-bg); border: 0; border-inline-end: 1px solid var(--a-l-light); border-block-end: 1px solid var(--a-l-light);
   color: #fff; font-size: 15px; font-weight: 700; line-height: 1.4;
 }
-.td2-inspector :is(.a-sh, .td2-talent-section-title, .td2-brand-bonus-header > h2, .td2-section-heading:not(.td2-inspector-anchor))::after {
+:is(.td2-inspector, .td2-gear-footer) :is(.a-sh, .td2-talent-section-title, .td2-brand-bonus-header > h2, .td2-section-heading:not(.td2-inspector-anchor))::after {
   content: ""; position: absolute; inset: auto -2px -2px; height: 4px; pointer-events: none;
   background: linear-gradient(var(--a-l-heavy),var(--a-l-heavy)) left / 4px 4px no-repeat,
     linear-gradient(var(--a-l-heavy),var(--a-l-heavy)) right / 4px 4px no-repeat;
 }
-#wiki-body .td2-inspector h2.td2-section-heading:not(.td2-inspector-anchor),
-.td2-inspector .mw-heading2:has(> h2.td2-section-heading:not(.td2-inspector-anchor)) {
+#wiki-body :is(.td2-inspector, .td2-gear-footer) h2.td2-section-heading:not(.td2-inspector-anchor),
+:is(.td2-inspector, .td2-gear-footer) .mw-heading2:has(> h2.td2-section-heading:not(.td2-inspector-anchor)) {
   grid-column: 1 / -1; width: 100%; box-sizing: border-box;
 }
-.td2-inspector .td2-section-heading .mw-headline { font: inherit; }
-.td2-inspector .td2-section-heading > .td2-section-toggle { margin-inline-start: auto; }
+/* MediaWiki 的旧式片段锚点保留跳转位置，不占标题的 flex 间距。 */
+:is(.td2-inspector, .td2-gear-footer) .td2-section-heading > span[id^="."]:empty { position: absolute; inset-block-start: 0; }
+:is(.td2-inspector, .td2-gear-footer) .td2-section-heading .mw-headline { font: inherit; }
 .td2-inspector .td2-equipment-flavor { margin: 0; padding: 10px 20px 12px; color: #e8e8e8; background: rgb(0 0 0 / .25); border-block-end: 1px solid var(--a-l-med); }
 .td2-inspector .a-bonus { --bonus-ink: #fff; display: grid; gap: 10px; }
 /* 品牌的三个空锚点与模式面板同级，只在面板内的加成行之间留空。 */
@@ -1621,11 +1620,11 @@ html body:has(#td2-damage-simulator, .td2-calculator, #td2-threat-content)::befo
 .td2-inspector .a-bonus > .td2-brand-panel:not([hidden]) { display: grid; gap: 10px; }
 .td2-inspector .a-bonus-row { display: grid; grid-template-columns: 4.2em minmax(0, 1fr); gap: 14px; padding: 2px 0 2px 12px; border-inline-start: 4px solid var(--bonus-ink); }
 .td2-inspector .a-bonus-row .cnt,
-.td2-inspector .td2-equipment-row > .td2-row-label { color: var(--a-muted); font-size: 14px; line-height: 24px; white-space: nowrap; }
+:is(.td2-inspector, .td2-gear-footer) .td2-equipment-row > .td2-row-label { color: var(--a-muted); font-size: 14px; line-height: 24px; white-space: nowrap; }
 .td2-inspector .a-bonus-row .cnt { margin-block: 0; align-self: start; }
 .td2-inspector .a-bonus-row:has(> .val > :first-child > .td2-talent-detail) .cnt { margin-block-start: calc(.35rem + 12px); }
 .td2-inspector .a-bonus-row .val { display: grid; gap: 4px; min-width: 0; }
-.td2-inspector .a-bonus-row .td2-bonus-line { color: var(--bonus-ink); font-weight: 700; line-height: 1.6; }
+.td2-inspector .a-bonus-row .td2-bonus-line { color: #fff; font-weight: 700; line-height: 1.6; }
 .td2-inspector .td2-brand-panel.td2-mode-pvp { background: rgb(98 72 133 / .16); }
 .td2-inspector .td2-equipment-attributes, .td2-inspector .td2-attribute-grid { display: grid; gap: 4px; }
 .td2-inspector :is(.td2-equipment-attributes, .td2-weapon-attributes) .td2-equipment-row {
@@ -1635,25 +1634,26 @@ html body:has(#td2-damage-simulator, .td2-calculator, #td2-threat-content)::befo
 .td2-inspector .td2-equipment-row:has([data-icon-key$="/red"]) { --attribute-ink: #f04040; }
 .td2-inspector .td2-equipment-row:has([data-icon-key$="/blue"]) { --attribute-ink: #74b9ff; }
 .td2-inspector .td2-equipment-row:has([data-icon-key$="/yellow"]) { --attribute-ink: #ffd373; }
-.td2-inspector .td2-equipment-row > .td2-row-value { min-width: 0; padding-inline-start: 10px; }
+:is(.td2-inspector, .td2-gear-footer) .td2-equipment-row > .td2-row-value { min-width: 0; padding-inline-start: 10px; }
 .td2-inspector .td2-equipment-row:not(:has(> .td2-row-label)) { grid-template-columns: 22px minmax(0, 1fr); }
 .td2-inspector .td2-equipment-row:not(:has(> .td2-icon)) { grid-template-columns: minmax(3.6em, auto) minmax(0, 1fr); }
 .td2-inspector .td2-base-armor { width: max-content; max-width: 100%; padding: 8px 10px; margin: 0 0 4px; border-inline-start: 1px solid var(--a-l-light); background: var(--a-panel); font-variant-numeric: tabular-nums; }
 .td2-inspector .td2-talent-detail { padding: 12px 14px; border: 0; background: var(--a-panel); }
 .td2-inspector .td2-weapon-section .td2-talent-detail { background-image: linear-gradient(to right, rgb(255 106 19 / .2), transparent); }
-.td2-brand.td2-inspector .td2-expertise-card .td2-talent-detail { background: var(--a-panel); }
+.td2-brand:is(.td2-inspector, .td2-gear-footer) .td2-expertise-card .td2-talent-detail {
+  margin: 0; padding: 6px 10px; align-items: center; border: 0; background: var(--a-panel);
+}
 .td2-inspector .td2-weapon-stats:not(.td2-chart-readouts) { display: grid; grid-template-columns: repeat(auto-fill,minmax(132px,1fr)); gap: 8px; margin: 0; padding: 0; }
 .td2-inspector .td2-weapon-stats:not(.td2-chart-readouts) > .td2-weapon-stat { padding: 8px 10px 9px; background: var(--a-panel); border-inline-start: 1px solid var(--a-l-light); }
 .td2-inspector .td2-weapon-stats:not(.td2-chart-readouts) dt { color: var(--a-muted); font-size: 12.5px; }
 .td2-inspector .td2-weapon-stats:not(.td2-chart-readouts) dd { font-size: 22px; font-weight: 700; line-height: 1.2; color: #fff; }
 .td2-inspector .td2-weapon-stats dd.td2-text-gold { color: #fea900; }
 
-.td2-inspector .td2-models > .mw-collapsible-toggle { display: none; }
-.td2-inspector .a-models { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.td2-inspector .a-models { min-width: 0; overflow-wrap: anywhere; display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+#wiki-body .td2-inspector .a-models > li { margin-block: 0; }
 .td2-inspector .a-models > li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; padding: 6px 10px; background: var(--a-panel); border-inline-start: 1px solid var(--a-l-light); }
-.td2-inspector .a-models .td2-model-english { color: var(--a-muted); font-size: 12.5px; }
-.td2-inspector .td2-tag { border: 1px solid #555; border-radius: 999px; background: rgb(0 0 0 / .3); padding: 1px 6px; font-size: 11.5px; white-space: nowrap; }
-.td2-inspector .td2-tag.named { color: #fea900; border-color: currentColor; }
+.td2-inspector .a-models .td2-model-english { font-size: 12.5px; }
+.td2-inspector .td2-tag.named { color: var(--td2-text-named); border-color: currentColor; }
 .td2-inspector .a-salv-split { display: grid; grid-template-columns: minmax(0,1fr) 1px minmax(0,1fr); gap: 0 18px; }
 .td2-inspector .a-salv-hd { margin: 0 0 6px; color: var(--a-muted); font-size: 12.5px; font-weight: 700; letter-spacing: .04em; }
 .td2-inspector .a-salv-single { max-width: calc(50% - 10px); }
@@ -1686,10 +1686,7 @@ html body:has(#td2-damage-simulator, .td2-calculator, #td2-threat-content)::befo
 .td2-inspector .td2-chart-panels .modes button:hover { background: #232323; color: white; }
 .td2-inspector .td2-chart-readouts dd { font-size: clamp(1.45rem,5cqi,1.875rem); font-variant-numeric: tabular-nums; }
 
-.td2-skills.td2-inspector .td2-skill-workbench { grid-template-columns: 232px minmax(0,1fr); gap: 22px; }
-.td2-skills.td2-inspector .td2-skill-family { position: relative; background: var(--a-panel); border-block: 1px solid var(--a-l-heavy); border-inline: 1px solid var(--a-l-light); }
-.td2-skills.td2-inspector .td2-skill-family .td2-skill-card-head { padding: 10px 8px 4px; text-align: center; font-size: 17px; font-weight: 700; }
-.td2-skills.td2-inspector .td2-skill-banner img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 5; object-fit: cover; object-position: center top; }
+.td2-skills .td2-skill-inspector-family { font-size:14px; color:#ccc; }
 .td2-inspector .td2-skill-family-count { position: absolute; right: 0; bottom: 0; padding: 4px 10px 2px; color: #ddd; background: rgb(0 0 0 / .45); font-size: 22px; font-variant-numeric: tabular-nums; }
 /* 变体选择与装备/武器检视器的 .g-tile 同尺寸：上图下字、居中，选中橙底反黑 */
 .td2-inspector .td2-skill-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; }
@@ -1722,13 +1719,11 @@ html body:has(#td2-damage-simulator, .td2-calculator, #td2-threat-content)::befo
 .td2-skills.td2-inspector .td2-weapon-stats:not(.td2-chart-readouts) > .td2-weapon-stat { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; padding: 5px 10px; }
 .td2-skills.td2-inspector .td2-weapon-stats:not(.td2-chart-readouts) dt { color: #eee; font-size: inherit; }
 .td2-skills.td2-inspector .td2-weapon-stats:not(.td2-chart-readouts) dd { margin: 0; color: var(--a-orange); font-size: inherit; }
-.td2-inspector .td2-skill-tier-table tr[aria-checked="true"] { background: var(--a-orange); color: #000; }
-.td2-inspector .td2-skill-tier-table tr[aria-checked="true"] :is(th,td,small,span) { color: #000; }
-.td2-skills.td2-inspector .td2-weapon-skin-art { border-radius: 50%; border: 1px solid var(--a-l-light); overflow: hidden; }
 
 @container td2-inspector (max-width: 980px) {
   .td2-skills.td2-inspector .td2-skill-workbench { grid-template-columns: minmax(0,1fr); }
-  .td2-skills.td2-inspector .td2-skill-rail { display: grid; grid-template-columns: 128px minmax(0,1fr); gap: 14px; align-items: start; }
+  .td2-skills.td2-inspector .td2-skill-rail { grid-template-columns: min(32%, 140px) minmax(0,1fr); gap: 14px; }
+  .td2-skills .td2-skill-rail-variant { grid-column:2; }
 }
 @container td2-inspector (max-width: 640px) {
   #wiki-body .td2-brand.td2-inspector .td2-brand-infobox-frame.a-hero { min-height: 0; padding: 12px 14px; }
@@ -1745,6 +1740,7 @@ html body:has(#td2-damage-simulator, .td2-calculator, #td2-threat-content)::befo
   .td2-inspector .a-salv-split { grid-template-columns: minmax(0,1fr); gap: 12px; }
   .td2-inspector .a-salv-split > .a-hr.v { display: none; }
   .td2-inspector .a-salv-single { max-width: none; }
+  .td2-skills .td2-skill-tiers :is(th,td) { padding:.35rem .45rem; }
   .td2-inspector .td2-skill-tabs > .td2-skill-tab { width: calc((100% - 18px) / 4); height: 80px; font-size: 12px; }
   .td2-inspector .td2-skill-tab .td2-navbox-icon, .td2-inspector .td2-skill-tab .td2-navbox-icon img { width: 32px; height: 32px; }
   .td2-inspector .td2-skill-inspector-head { grid-template-columns: 52px minmax(0,1fr); padding: 10px 12px; gap: 12px; }
@@ -1764,8 +1760,7 @@ html body:has(#td2-damage-simulator, .td2-calculator, #td2-threat-content)::befo
 }
 @media print {
   .td2-inspector :is(.g-tiles, .td2-skill-tabs) { display: none !important; }
-  .td2-inspector :is([data-td2-inspector-detail], [data-panel], [data-for-variant], .td2-brand-panel)[hidden],
-  .td2-inspector .td2-section-hidden { display: block !important; content-visibility: visible !important; }
+  .td2-inspector :is([data-td2-inspector-detail], [data-panel], [data-for-variant], .td2-brand-panel)[hidden] { display: block !important; content-visibility: visible !important; }
   .td2-inspector [hidden="until-found"] { content-visibility: visible !important; }
   .td2-inspector .a-detail > :is(.td2-equipment-card, .td2-equipment) > .td2-equipment-heading-card, .td2-inspector .td2-inspector-anchor {
     position: static !important; width: auto !important; height: auto !important; overflow: visible; clip-path: none;
@@ -2095,7 +2090,7 @@ body.ns-0.action-view #firstHeading.page-header:has(> .td2-page-heading-rule)::a
 .mk-bar { display: block; block-size: 4px; background: rgba(184, 184, 184, .35); }
 .mk-bar > span { display: block; block-size: 100%; background: var(--mk-emph); }
 .mk-range { font-size: .7em; line-height: 1.2; color: var(--mk-dim); text-align: end; }
-.mk-chip { padding: .05em .45em; font-size: .78em; white-space: nowrap; border: 1px solid var(--mk-line); background: rgba(8, 7, 11, .55); }
+.mk-strip .mk-chip { padding: .05em .45em; font-size: .78em; white-space: nowrap; border: 1px solid var(--mk-line); background: rgba(8, 7, 11, .55); }
 /* 配装标签与属性汇总：背包行外形，方案色条 + 方案色渐变。 */
 .mk-tab {
   display: flex; align-items: center; gap: .55em; margin: .5em .75em 0; padding: .4em .6em .4em .7em;
@@ -2139,7 +2134,6 @@ body.ns-0.action-view #firstHeading.page-header:has(> .td2-page-heading-rule)::a
 .mk-mod { display: grid; min-width: 0; font-size: .8em; }
 .mk-mod-slot { display: flex; align-items: center; justify-content: space-between; gap: .4em; }
 .mk-mod-v { color: var(--mk-muted); }
-.mk-mod .mk-chip { font-size: .86em; border-radius: 1em; }
 .mk-controls { display: flex; flex: 1 1 auto; flex-wrap: wrap; gap: .4em; min-width: 0; }
 .mk-controls > .mk-btn { min-inline-size: 4.2em; justify-content: center; }
 .mk-controls > .mk-select { flex: 0 1 8em; }

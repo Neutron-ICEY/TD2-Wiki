@@ -107,16 +107,18 @@ class WikiCardTests(unittest.TestCase):
                              '来源说明=  ', '来源说明=来源乙')
         CardMarkup('TD2装备组投影', markup)
         self.assertEqual(markup.count('td2-gear-notes'), 2)
-        self.assertIn('class="td2-models mw-collapsible" data-expandtext="装备型号 · 3"', markup)
+        self.assertNotIn('td2-models', markup)
+        self.assertEqual(markup.count('mw-collapsible mw-collapsed'), 2)
         notes = ('<div><div class="td2-gear-notes mw-collapsible mw-collapsed" '
                  'data-expandtext="补充资料" data-collapsetext="补充资料">'
                  '<div class="mw-collapsible-content">')
-        self.assertIn('<div class="mw-collapsible-content"><ul class="td2-equipment-models">'
+        self.assertIn('<div role="heading" aria-level="3" class="a-sh">装备型号</div><ul class="td2-equipment-models a-models">'
                       '<li>示例1' + notes + '核心说明<br>次属性说明<br>来源甲</div></div></div></li>'
-                      '<li>示例2</li><li>示例3' + notes + '来源乙</div></div></div></li></ul></div></div>', markup)
+                      '<li>示例2</li><li>示例3' + notes + '来源乙</div></div></div></li></ul></div>', markup)
         empty = gear_models('核心属性规则= |次属性规则= |来源说明= ')
         self.assertNotIn('td2-gear-notes', empty)
-        self.assertIn('class="td2-models mw-collapsible mw-collapsed"', empty)
+        self.assertNotIn('mw-collapsible', empty)
+        self.assertIn('<div role="heading" aria-level="3" class="a-sh">装备型号</div><ul class="td2-equipment-models a-models">', empty)
 
     def test_gear_note_body_still_passes_through_the_markup_guard(self):
         markup = gear_models('来源说明=<details><summary>不支持</summary>正文</details>')

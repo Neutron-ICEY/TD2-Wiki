@@ -261,7 +261,7 @@ local function mods(frame,r,level,entities)
         if label and socket.slot~='WeaponSkin' then
             if #values>0 and socket.fixed==false then label=label..'（可更换）' end
             local icon=icons[socket.slot] and frame:expandTemplate{title='TD2图标',args={['类别']='weapon',['键']=icons[socket.slot]}} or ''
-            out[#out+1]='<div class="td2-weapon-mod"><div><div>'..esc(label)..'</div><div class="td2-weapon-mod-value">'..(#values>0 and table.concat(values,'<br>') or '空槽位')..'</div></div>'..icon..'</div>'
+            out[#out+1]='<div class="td2-weapon-mod">'..icon..'<div><div class="td2-weapon-mod-label">'..esc(label)..'</div><div class="td2-weapon-mod-value">'..(#values>0 and table.concat(values,'<br>') or '空槽位')..'</div></div></div>'
         end
     end
     local galleryLevel=#out>0 and level+1 or level
@@ -276,7 +276,7 @@ local function mods(frame,r,level,entities)
         end
     end
     if #out==0 then return galleries end
-    return section('改造模块',table.concat(out)..galleries,level)
+    return section('改造模块','<div class="td2-weapon-mods">'..table.concat(out)..'</div>'..galleries,level)
 end
 local function sources(frame,r,subject,data)
     local headingTag=r.kind=='named' and 'h5' or 'h3'

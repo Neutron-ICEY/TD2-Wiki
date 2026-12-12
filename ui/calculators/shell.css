@@ -17,12 +17,6 @@
   display: block; margin: 0; padding: 0; border: 0; font-size: 18px; line-height: 28px;
 }
 @scope (.td2-calculator) {
-.td2-calculator-tag {
-  display: inline-flex; align-items: center; vertical-align: middle; white-space: nowrap;
-  padding: 1px 6px; border: 1px solid var(--td2-border, #555); border-radius: 999px;
-  font-size: 11px; font-weight: normal; line-height: 1.35;
-  background: rgba(0, 0, 0, .35); color: var(--td2-ink-muted, #c3c3c3);
-}
 /* 顶部命令栏 */
 .hud-header {
   display: flex;
@@ -116,7 +110,6 @@ button.hud-version:is(:hover, :focus-visible) { color: var(--td2-navbox-selected
 }
 
 /* 计算器外壳：方案 A。只改表现，不改结构与行为。
- *   .td2-calculator-tag 保持胶囊样式；
  *   .hud-header 改标准面板（黑 19.6%，上下 Heavy、左右 Light，四角 4×4 Heavy 方点 §1），去掉 Wiki 自有的橙色短条。 */
 .td2-calculator {
   --a-l-light: rgb(255 255 255 / .149);

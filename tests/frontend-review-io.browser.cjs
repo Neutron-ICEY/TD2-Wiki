@@ -384,15 +384,90 @@ async function compareSimulator(browser, report) {
   }
 }
 
+// The frozen report records only link counts, so pin the expected preview hrefs to the current hub pages.
+const hubLinks = {
+  'hub-reference': ['equipment-index.html', 'weapon-index.html', 'skill-index.html', 'prototype.html'],
+  'hub-mechanics': ['threat.html', 'paradox.html'],
+  'hub-calculators': ['../../sim/', 'guide.html'],
+  'hub-versions': ['https://www.ubisoft.com/en-us/game/the-division/the-division-2/news-updates/3PTrbamgqs4rzoxSJ3bKQd/the-division-2-spearfall']
+};
+
+async function checkHub(page, target, kind) {
+  const label = target + '/' + kind;
+  const versions = target === 'hub-versions';
+  const article = page.locator('.mw-parser-output');
+  const rows = article.locator(versions ? ':scope > ul > li' : ':scope > .td2-hub-list > ul > li');
+  const links = article.locator('a');
+  const hrefs = hubLinks[target];
+  assert.equal(await article.locator('.td2-hub-list').count(), versions ? 0 : 1, label);
+  assert.equal(await rows.count(), hrefs.length, label);
+  assert.deepEqual(await links.evaluateAll(list => list.map(a => a.getAttribute('href'))), hrefs, label);
+  assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), label + ' page overflow');
+  const boxes = await rows.evaluateAll(items => items.map(li => {
+    const rect = li.getBoundingClientRect();
+    const text = document.createRange();
+    text.selectNodeContents(li);
+    const bounds = text.getBoundingClientRect();
+    const anchor = li.querySelector('a');
+    const title = anchor.getClientRects()[0];
+    const hit = (x, y) => document.elementFromPoint(x, y)?.closest('a') === anchor;
+    const y = rect.top + rect.height / 2;
+    return {
+      fits: li.scrollWidth <= li.clientWidth && bounds.left >= rect.left && bounds.right <= rect.right &&
+        bounds.top >= rect.top && bounds.bottom <= rect.bottom,
+      wrapped: bounds.height > parseFloat(getComputedStyle(li).lineHeight) * 1.5,
+      titleHit: hit(title.left + title.width / 2, title.top + title.height / 2),
+      rowHit: [rect.left + 6, rect.left + rect.width / 2, rect.right - 12].every(x => hit(x, y)),
+      right: rect.right - 12, y
+    };
+  }));
+  assert(boxes.every(b => b.fits), label + ' clipped row');
+  assert(boxes.every(b => b.titleHit), label + ' title hit area');
+  if (kind === 'mobile' && ['hub-mechanics', 'hub-calculators'].includes(target)) {
+    assert(boxes.some(b => b.wrapped), label + ' long description should wrap');
+  }
+  // Capture native activation without navigating away or contacting the external site.
+  const clicks = await page.evaluateHandle(() => {
+    const log = [];
+    document.addEventListener('click', event => {
+      event.preventDefault();
+      log.push(event.target.closest('a')?.getAttribute('href') ?? null);
+    });
+    return log;
+  });
+  await page.locator('#td2-page-actions button').focus();
+  for (let i = 0; i < hrefs.length; i++) {
+    await page.keyboard.press('Tab');
+    assert(await links.nth(i).evaluate(a => a.matches(':focus-visible')), label + ' Tab ' + i);
+    const focusRing = versions ? links.nth(i) : rows.nth(i);
+    assert(await focusRing.evaluate(el => parseFloat(getComputedStyle(el).outlineWidth) > 0), label + ' focus ring');
+    await page.keyboard.press('Enter');
+  }
+  assert.deepEqual(await clicks.jsonValue(), hrefs, label + ' keyboard');
+  if (versions) {
+    await rows.locator('b').click();
+    await rows.locator('a.external').click();
+    assert.deepEqual(await clicks.jsonValue(), [...hrefs, null, ...hrefs], label + ' independent external link');
+  } else {
+    for (const box of boxes) {
+      assert(box.rowHit, label + ' row hit area');
+      if (kind === 'mobile') await page.touchscreen.tap(box.right, box.y);
+      else await page.mouse.click(box.right, box.y);
+    }
+    assert.deepEqual(await clicks.jsonValue(), [...hrefs, ...hrefs], label + ' right edge');
+  }
+  return {hrefs, wrapped: boxes.map(b => b.wrapped), keyboard: true,
+    titleHits: boxes.filter(b => b.titleHit).length, rowHits: boxes.filter(b => b.rowHit).length};
+}
+
 async function checkArticles(browser, report) {
   report.articles = {};
-  const retiredHubs = new Set(['hub-reference', 'hub-mechanics', 'hub-calculators', 'hub-versions']);
   for (const check of expected.pages) {
-    if (retiredHubs.has(check.page)) continue;
     // The frozen report lists two retired guides. The Reader suite covers the current crafting-acquisition page.
     if (check.page === 'crafting' || check.page === 'loot') continue;
     const target = check.page.replace(/^topic-/,'');
-    const {page,context} = await open(browser,new URL('pages/a/' + target + '.html',preview));
+    const url = new URL('pages/a/' + target + '.html',preview);
+    const {page,context} = await open(browser,url);
     try {
       const actual = {};
       if (check.vision) {
@@ -423,11 +498,21 @@ async function checkArticles(browser, report) {
           await ref.context.close();
         }
       }
+      if (hubLinks[target]) {
+        actual.desktop = await checkHub(page, target, 'desktop');
+        const mobile = await open(browser, url, 'mobile');
+        try {
+          actual.mobile = await checkHub(mobile.page, target, 'mobile');
+        } finally {
+          await mobile.context.close();
+        }
+      }
       report.articles[target] = actual;
     } finally {
       await context.close();
     }
   }
+  for (const key of Object.keys(hubLinks)) assert(report.articles[key]?.mobile, key + ' missing');
 }
 
 (async () => {
@@ -444,5 +529,5 @@ async function checkArticles(browser, report) {
     fs.mkdirSync(path.dirname(reportPath),{recursive:true});
     fs.writeFileSync(reportPath,JSON.stringify(report,null,2)+'\n');
   }
-  console.log('5 simulator scenarios, 8 control states, threat vision, 23 Navbox sections and both queries passed.');
+  console.log('5 simulator scenarios, 8 control states, threat vision, 23 Navbox sections, both queries and 4 hubs passed.');
 })().catch(error => { console.error(error); process.exitCode = 1; });

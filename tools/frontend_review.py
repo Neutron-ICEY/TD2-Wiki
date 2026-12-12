@@ -12,11 +12,14 @@ import shutil
 from tools.equipment.preview import render, relative_images
 from tools.homepage_preview import huiji_snapshot
 from tools.identity import registry
+from tools.skills.preview import render_citations
 
 ROOT = Path(__file__).resolve().parents[1]
 PREVIEW_DATE = datetime(2026, 12, 9, 4, tzinfo=timezone.utc)
 ARTICLES = {
     'td2-home': 'home', 'weapon-index': 'weapon-index', 'equipment-index': 'equipment-index',
+    'hub-reference': 'hub-reference', 'hub-mechanics': 'hub-mechanics',
+    'hub-calculators': 'hub-calculators', 'hub-versions': 'hub-versions',
     'skill-index': 'skill-index', 'mechanic-threat': 'threat',
     'site-damage-simulator-guide': 'guide', 'crafting-acquisition-guide': 'crafting-acquisition',
     'prototype-index': 'prototype', 'mechanic-paradox-detail': 'paradox', 'resource-index': 'resources',
@@ -151,6 +154,7 @@ def thumbs(raw):
 
 
 def footnotes(body):
+    body = render_citations(body)
     notes = []
 
     def ref(m):
@@ -206,7 +210,9 @@ def build(output):
                      ('tests/fixtures/frontend-review/preview-collapsible.js','preview-collapsible.js')]:
         shutil.copyfile(ROOT/src,pages/dest)
     snapshot = json.loads((ROOT/'tools/homepage-preview-snapshot.json').read_bytes())
-    ids = ARTICLES | INSPECTOR_SAMPLES
+    skills = {key: INSPECTOR_SAMPLES.get(key, key) for key in entries if key.startswith('skill-family-')}
+    ids = ARTICLES | INSPECTOR_SAMPLES | skills
+    (pages/'skills.json').write_text(json.dumps(list(skills.values())), encoding='utf-8')
     urls = {entries[key]['title']: f'{name}.html' for key,name in ids.items()}
     urls[entries['site-damage-simulator']['title']] = '../../sim/'
     for key, slug in ids.items():

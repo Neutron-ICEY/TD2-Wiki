@@ -129,7 +129,7 @@ class SkillPagesTests(unittest.TestCase):
     def test_mod_variant_icons_preserve_parentheses_in_the_attribute_name(self):
         family_id='skill_family:'+self.families['护盾']['uid'].lower()
         markup=WikiSubset(ROOT).expand('{{技能信息|资料ID='+family_id+'}}',{})
-        mods={row.text.strip():row for row in nodes(markup,'td2-bonus-line')}
+        mods={row.text.strip():row for row in nodes(markup,'td2-skill-mod-line')}
         for name,variant in [('伤害加成（每个敌人）','突袭者'),('偏离器伤害','偏移')]:
             icon,=mods[name].find_all('td2-icon')
             self.assertEqual(icon.attrs['title'],variant)
@@ -196,23 +196,30 @@ class SkillPagesTests(unittest.TestCase):
         family='skill_family:'+self.families['萤火虫']['uid'].lower()
         markup=reader.expand('{{技能信息|资料ID='+family+'}}',{})
         self.assertEqual(len(nodes(markup,'td2-skill-variant')),3)
-        self.assertFalse(nodes(markup,'td2-skill-mod-context'))
+        self.assertNotIn('级 · 橙色品质',markup)
 
-    def test_meter_belongs_only_to_the_tier_heading(self):
+    def test_variant_sources_and_separate_tier_meter(self):
         family_id='skill_family:'+self.families['蜂窝']['uid'].lower()
         markup=WikiSubset(ROOT).expand('{{技能信息|资料ID='+family_id+'}}',{})
         for tag in ('<details','<summary','<thead','<tbody'):
             self.assertNotIn(tag,markup,'Huiji escapes this element in wikitext')
-        self.assertIn('class="td2-models mw-collapsible mw-collapsed"',markup)
+        self.assertIn('class="td2-skill-models mw-collapsible mw-collapsed"',markup)
+        self.assertIn('40 级 · 橙色品质',markup)
+        variants=nodes(markup,'td2-skill-variant')
+        self.assertEqual(len(variants),6)
+        for variant in variants:
+            self.assertEqual(len(variant.find_all('td2-skill-source')),1)
         blocks=nodes(markup,'td2-skill-mode')
         self.assertEqual(len(blocks),12)
         for block in blocks:
             stats,=block.find_all('td2-skill-stats-head')
-            self.assertEqual(stats.text,'数值')
+            self.assertEqual(stats.text,'数值分阶 0')
             heading,=block.find_all('td2-skill-tiers-head')
             self.assertEqual(heading.children[0],'技能分阶')
             meter,=block.find_all('td2-skill-meter')
-            self.assertIs(heading.children[1],meter)
+            bar,=block.find_all('td2-skill-tierbar')
+            self.assertIs(bar.children[0],meter)
+            self.assertFalse(heading.find_all('td2-skill-meter'))
             self.assertEqual(len(meter.children),6)
             self.assertFalse(heading.find_all('td2-icon'))
 

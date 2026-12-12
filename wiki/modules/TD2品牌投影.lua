@@ -104,7 +104,7 @@ end
 function p.models(frame)
     local slot = trim(frame.args.slot)
     if not slots[slot] then error('型号部位无效。') end
-    local result = mw.html.create('ul'):addClass('td2-equipment-models')
+    local result = mw.html.create('ul'):addClass('td2-equipment-models a-models')
     local count = 0
     local craftable = {}
     for name in (frame.args.blueprints or ''):gmatch('[^;]+') do
@@ -129,14 +129,13 @@ function p.models(frame)
                 if item.kind == 'named' then english = '[[#named-' .. item.stable_id .. '|' .. english .. ']]' end
                 row:tag('div'):addClass('td2-model-english'):wikitext(english)
             end
+            if item.kind == 'named' then row:tag('span'):addClass('td2-tag named'):wikitext('具名') end
+            if hasBlueprint then row:tag('span'):addClass('td2-tag'):wikitext('可制作') end
             count = count + 1
         end
     end
     if count == 0 then return '' end
-    local label = '装备型号 · ' .. count
-    return tostring(mw.html.create('div'):addClass('td2-models mw-collapsible mw-collapsed')
-        :attr('data-expandtext', label):attr('data-collapsetext', label)
-        :tag('div'):addClass('mw-collapsible-content'):wikitext(tostring(result)):done())
+    return '<div role="heading" aria-level="3" class="a-sh">装备型号</div>' .. tostring(result)
 end
 
 local function headingLink(frame, pageId, label)

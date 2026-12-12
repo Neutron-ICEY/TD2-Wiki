@@ -10,8 +10,6 @@
 /* 皮肤给正文 h3 加了上内边距与下边线（#wiki-body h3），这里按同等 ID 选择器覆盖。 */
 :is(#wiki-body, #content) .td2-brand.td2-resource .td2-resource-group h3 { margin:1rem 0 .5rem; padding:.2rem .6rem; border-top:0; border-right:0; border-bottom:0; font-size:1.0625em; font-weight:600; line-height:1.5; }
 .td2-resource-group h3 .mw-headline { color:inherit; }
-/* 标签胶囊，同计算器 .td2-calculator-tag。 */
-.td2-resource-tag { display:inline-flex; align-items:center; vertical-align:middle; white-space:nowrap; padding:1px 6px; border:1px solid #555; border-radius:999px; font-size:11px; font-weight:normal; line-height:1.35; background:rgba(0, 0, 0, .35); color:#c3c3c3; }
 .td2-item + .td2-item { margin-left:.75em; }
 .td2-resource-list { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 26rem), 1fr)); gap:.6rem; margin:.5rem 0 1.25rem; }
 .td2-resource-card { --td2-heading-accent: var(--td2-material-accent, var(--td2-quality-neutral-accent)); display:grid; grid-template-columns:var(--td2-resource-icon) minmax(0, 1fr); column-gap:.75rem; align-content:start; box-sizing:border-box; min-width:0; padding:.7rem .8rem .7rem .7rem; border-left:var(--td2-resource-stripe) solid var(--td2-heading-accent); background:#262626; line-height:1.55; scroll-margin-top:4rem; }

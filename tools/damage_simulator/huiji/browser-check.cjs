@@ -140,6 +140,19 @@ async function check(candidate, baseline) {
     };
     await idle();
     assert.deepEqual(await page.locator('.kpi-title').allTextContents(),['常规AR突袭','原型压力突袭']);
+    await page.locator('[data-calculator][aria-busy="false"]').waitFor();
+    const tags = await page.locator('.td2-calculator-tag:visible, .set-bonus-count:visible').evaluateAll(nodes=>nodes.map(el=>{
+      const css = getComputedStyle(el);
+      return {count:el.classList.contains('set-bonus-count'), color:css.color, border:css.borderTopColor,
+        size:[css.fontSize,css.lineHeight,css.padding,css.borderRadius], height:el.getBoundingClientRect().height};
+    }));
+    assert(tags.some(tag=>!tag.count) && tags.some(tag=>tag.count));
+    for (const tag of tags) {
+      assert.deepEqual(tag.size,['11px','14.85px','1px 6px','999px']);
+      assert(Math.abs(tag.height-18.85)<0.1);
+      if (tag.count) assert(['rgb(255, 175, 16)','rgb(93, 225, 130)'].includes(tag.color));
+      else assert.deepEqual([tag.color,tag.border],['rgb(195, 195, 195)','rgb(85, 85, 85)']);
+    }
     const numbers = () => page.locator('.kpi-dps b.num').allTextContents();
     assert.deepEqual(await numbers(),['7.54M','18.60M']);
     const columnCount = () => page.locator('.workbench').evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length);
