@@ -1,0 +1,473 @@
+{
+  "generator": "tools.enemy_reader.navigation",
+  "build": "26862566",
+  "source_id": "hunter-export-all-steam-26862566-20261126-001",
+  "factions": [
+    {
+      "uid": "faction/96C6A7A35D10DC8500062A9473C4033D",
+      "name": "净化者",
+      "asset_ref": "ui-enemy-navigation",
+      "rect": [
+        404,
+        136,
+        128,
+        128,
+        670,
+        536
+      ],
+      "sprite": "enemy_faction_cleaners",
+      "sheet": "hunter/ui/spritesheets/ui_hud_elements_spritesheet.spritesheet",
+      "sprite_id": -973739887
+    },
+    {
+      "uid": "faction/6B33C8FE592EB27000016163145E0C98",
+      "name": "真实之子",
+      "asset_ref": "ui-enemy-navigation",
+      "rect": [
+        2,
+        136,
+        128,
+        128,
+        670,
+        536
+      ],
+      "sprite": "enemy_faction_03",
+      "sheet": "hunter/ui/spritesheets/ui_hud_elements_spritesheet.spritesheet",
+      "sprite_id": -1031782555
+    },
+    {
+      "uid": "faction/6B33C8FE592EB2700001616450FE671B",
+      "name": "流亡者",
+      "asset_ref": "ui-enemy-navigation",
+      "rect": [
+        538,
+        2,
+        128,
+        128,
+        670,
+        536
+      ],
+      "sprite": "enemy_faction_02",
+      "sheet": "hunter/ui/spritesheets/ui_hud_elements_spritesheet.spritesheet",
+      "sprite_id": -1031568542
+    },
+    {
+      "uid": "faction/6B33C8FE592EB270000161655383C68D",
+      "name": "鬣狗",
+      "asset_ref": "ui-enemy-navigation",
+      "rect": [
+        404,
+        2,
+        128,
+        128,
+        670,
+        536
+      ],
+      "sprite": "enemy_faction_01",
+      "sheet": "hunter/ui/spritesheets/ui_hud_elements_spritesheet.spritesheet",
+      "sprite_id": -1032210581
+    },
+    {
+      "uid": "faction/6B33C8FE592EB27000016166FE8F1223",
+      "name": "黯牙",
+      "asset_ref": "ui-enemy-navigation",
+      "rect": [
+        136,
+        136,
+        128,
+        128,
+        670,
+        536
+      ],
+      "sprite": "enemy_faction_05",
+      "sheet": "hunter/ui/spritesheets/ui_hud_elements_spritesheet.spritesheet",
+      "sprite_id": -1031354529
+    },
+    {
+      "uid": "faction/6B33C8FE592EB27000016168B9348148",
+      "name": "地下世界",
+      "asset_ref": "ui-enemy-navigation",
+      "rect": [
+        3,
+        270,
+        128,
+        130,
+        670,
+        536
+      ],
+      "sprite": "enemy_faction_underground",
+      "sheet": "hunter/ui/spritesheets/ui_hud_elements_spritesheet.spritesheet",
+      "sprite_id": -684308350
+    },
+    {
+      "uid": "faction/6B33C8FE592EB27000016169F4CE8F4D",
+      "name": "伏击者",
+      "asset_ref": "ui-enemy-navigation",
+      "rect": [
+        270,
+        136,
+        128,
+        128,
+        670,
+        536
+      ],
+      "sprite": "enemy_faction_ambushers",
+      "sheet": "hunter/ui/spritesheets/ui_hud_elements_spritesheet.spritesheet",
+      "sprite_id": -1040783879
+    },
+    {
+      "uid": "faction/96C6A7A35D10DC8500062A95396C8E2C",
+      "name": "赖克斯帮",
+      "asset_ref": "ui-enemy-navigation",
+      "rect": [
+        538,
+        136,
+        128,
+        128,
+        670,
+        536
+      ],
+      "sprite": "enemy_faction_rikers",
+      "sheet": "hunter/ui/spritesheets/ui_hud_elements_spritesheet.spritesheet",
+      "sprite_id": -1797066214
+    },
+    {
+      "uid": "faction/6B33C8FE592EB270000161671A51FBA6",
+      "name": "猎人",
+      "asset_ref": "ui-enemy-navigation",
+      "rect": [
+        136,
+        270,
+        64,
+        64,
+        670,
+        536
+      ],
+      "sprite": "enemy_hunter",
+      "sheet": "hunter/ui/spritesheets/ui_enemy_spritesheet.spritesheet",
+      "sprite_id": 2035531439
+    },
+    {
+      "uid": "faction/96C6A7A35D10DC8500062A961F7E8506",
+      "name": "叛变特工",
+      "asset_ref": "ui-enemy-navigation",
+      "rect": [
+        136,
+        404,
+        64,
+        64,
+        670,
+        536
+      ],
+      "sprite": "rogue_agent",
+      "sheet": "hunter/ui/spritesheets/ui_map_spritesheet.spritesheet",
+      "sprite_id": 488059681
+    }
+  ],
+  "classes": [
+    {
+      "uid": "class/Assault",
+      "name": "突击兵",
+      "asset_ref": "ui-enemy-navigation",
+      "rect": [
+        2,
+        2,
+        64,
+        64,
+        670,
+        536
+      ],
+      "sprite": "enemy_assault",
+      "sheet": "hunter/ui/spritesheets/ui_enemy_spritesheet.spritesheet",
+      "sprite_id": -2139600069
+    },
+    {
+      "uid": "class/Controller",
+      "name": "控制员",
+      "asset_ref": "ui-enemy-navigation",
+      "rect": [
+        136,
+        2,
+        64,
+        64,
+        670,
+        536
+      ],
+      "sprite": "enemy_controller",
+      "sheet": "hunter/ui/spritesheets/ui_enemy_spritesheet.spritesheet",
+      "sprite_id": -1594320431
+    },
+    {
+      "uid": "class/Engineer",
+      "name": "工兵",
+      "asset_ref": "ui-enemy-navigation",
+      "rect": [
+        270,
+        2,
+        64,
+        64,
+        670,
+        536
+      ],
+      "sprite": "enemy_engineer",
+      "sheet": "hunter/ui/spritesheets/ui_enemy_spritesheet.spritesheet",
+      "sprite_id": 69375426
+    },
+    {
+      "uid": "class/Rusher",
+      "name": "猛击兵",
+      "asset_ref": "ui-enemy-navigation",
+      "rect": [
+        270,
+        270,
+        64,
+        64,
+        670,
+        536
+      ],
+      "sprite": "enemy_rusher",
+      "sheet": "hunter/ui/spritesheets/ui_enemy_spritesheet.spritesheet",
+      "sprite_id": 370989152
+    },
+    {
+      "uid": "class/Sniper",
+      "name": "狙击手",
+      "asset_ref": "ui-enemy-navigation",
+      "rect": [
+        404,
+        270,
+        64,
+        64,
+        670,
+        536
+      ],
+      "sprite": "enemy_sniper",
+      "sheet": "hunter/ui/spritesheets/ui_enemy_spritesheet.spritesheet",
+      "sprite_id": 2028872802
+    },
+    {
+      "uid": "class/Tank",
+      "name": "肉盾",
+      "asset_ref": "ui-enemy-navigation",
+      "rect": [
+        538,
+        270,
+        64,
+        64,
+        670,
+        536
+      ],
+      "sprite": "enemy_tank",
+      "sheet": "hunter/ui/spritesheets/ui_enemy_spritesheet.spritesheet",
+      "sprite_id": 644874911
+    },
+    {
+      "uid": "class/Thrower",
+      "name": "掷弹兵",
+      "asset_ref": "ui-enemy-navigation",
+      "rect": [
+        2,
+        404,
+        64,
+        64,
+        670,
+        536
+      ],
+      "sprite": "enemy_thrower",
+      "sheet": "hunter/ui/spritesheets/ui_enemy_spritesheet.spritesheet",
+      "sprite_id": -1945851437
+    },
+    {
+      "uid": "class/HeavyWeapons",
+      "name": "重装兵",
+      "asset_ref": "ui-enemy-classes",
+      "rect": [
+        2,
+        266,
+        64,
+        64,
+        924,
+        924
+      ],
+      "sprite": "enemy_heavy",
+      "sheet": "hunter/ui/spritesheets/ui_enemy_spritesheet.spritesheet",
+      "sprite_id": 1248274049
+    },
+    {
+      "uid": "class/Medic",
+      "name": "军医",
+      "asset_ref": "ui-enemy-classes",
+      "rect": [
+        794,
+        134,
+        64,
+        64,
+        924,
+        924
+      ],
+      "sprite": "enemy_healer",
+      "sheet": "hunter/ui/spritesheets/ui_enemy_spritesheet.spritesheet",
+      "sprite_id": 1367492132
+    },
+    {
+      "uid": "class/Support",
+      "name": "支援兵",
+      "asset_ref": "ui-enemy-classes",
+      "rect": [
+        134,
+        398,
+        64,
+        64,
+        924,
+        924
+      ],
+      "sprite": "enemy_support",
+      "sheet": "hunter/ui/spritesheets/ui_enemy_spritesheet.spritesheet",
+      "sprite_id": 513653023
+    },
+    {
+      "uid": "class/DroneOperator",
+      "name": "无人机操作员",
+      "asset_ref": "ui-enemy-classes",
+      "rect": [
+        530,
+        134,
+        64,
+        64,
+        924,
+        924
+      ],
+      "sprite": "enemy_droneoperator",
+      "sheet": "hunter/ui/spritesheets/ui_enemy_spritesheet.spritesheet",
+      "sprite_id": -218430848
+    },
+    {
+      "uid": "class/Flamer",
+      "name": "灼烧兵",
+      "asset_ref": "ui-enemy-classes",
+      "rect": [
+        662,
+        134,
+        64,
+        64,
+        924,
+        924
+      ],
+      "sprite": "enemy_flamer",
+      "sheet": "hunter/ui/spritesheets/ui_enemy_spritesheet.spritesheet",
+      "sprite_id": -711733058
+    },
+    {
+      "uid": "class/Hunter",
+      "name": "猎人",
+      "asset_ref": "ui-enemy-navigation",
+      "rect": [
+        136,
+        270,
+        64,
+        64,
+        670,
+        536
+      ],
+      "sprite": "enemy_hunter",
+      "sheet": "hunter/ui/spritesheets/ui_enemy_spritesheet.spritesheet",
+      "sprite_id": 2035531439
+    },
+    {
+      "uid": "class/Immobilizer",
+      "name": "制动兵",
+      "asset_ref": "ui-enemy-classes",
+      "rect": [
+        134,
+        266,
+        64,
+        64,
+        924,
+        924
+      ],
+      "sprite": "enemy_immobilizer",
+      "sheet": "hunter/ui/spritesheets/ui_enemy_spritesheet.spritesheet",
+      "sprite_id": 141618797
+    },
+    {
+      "uid": "class/Leader",
+      "name": "领袖",
+      "asset_ref": "ui-enemy-classes",
+      "rect": [
+        398,
+        266,
+        64,
+        64,
+        924,
+        924
+      ],
+      "sprite": "enemy_leader",
+      "sheet": "hunter/ui/spritesheets/ui_enemy_spritesheet.spritesheet",
+      "sprite_id": -471897024
+    },
+    {
+      "uid": "class/RPG",
+      "name": "火箭兵",
+      "asset_ref": "ui-enemy-classes",
+      "rect": [
+        2,
+        266,
+        64,
+        64,
+        924,
+        924
+      ],
+      "sprite": "enemy_heavy",
+      "sheet": "hunter/ui/spritesheets/ui_enemy_spritesheet.spritesheet",
+      "sprite_id": 1248274049
+    },
+    {
+      "uid": "class/RogueAgent",
+      "name": "叛变特工",
+      "asset_ref": "ui-enemy-navigation",
+      "rect": [
+        136,
+        404,
+        64,
+        64,
+        670,
+        536
+      ],
+      "sprite": "rogue_agent",
+      "sheet": "hunter/ui/spritesheets/ui_map_spritesheet.spritesheet",
+      "sprite_id": 488059681
+    },
+    {
+      "uid": "class/Shield",
+      "name": "持盾者",
+      "asset_ref": "ui-enemy-classes",
+      "rect": [
+        2,
+        398,
+        64,
+        64,
+        924,
+        924
+      ],
+      "sprite": "enemy_shield",
+      "sheet": "hunter/ui/spritesheets/ui_enemy_spritesheet.spritesheet",
+      "sprite_id": -1648753252
+    },
+    {
+      "uid": "class/BigDog",
+      "name": "战争猎犬",
+      "asset_ref": "ui-enemy-classes",
+      "rect": [
+        134,
+        2,
+        64,
+        64,
+        924,
+        924
+      ],
+      "sprite": "enemy_bigdog",
+      "sheet": "hunter/ui/spritesheets/ui_enemy_spritesheet.spritesheet",
+      "sprite_id": -390067087
+    }
+  ]
+}

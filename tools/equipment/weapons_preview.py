@@ -6,7 +6,7 @@ from pathlib import Path
 import re
 import shutil
 import sys
-from .preview import ROOT,copy_registered_pngs,relative_images,render
+from .preview import ROOT,copy_registered_pngs,relative_images,render,write_reader_css
 from tools.identity import read_json
 
 
@@ -27,7 +27,8 @@ def build(directory,*,without_assets=False):
     urls={r['page_title']:r['page_id']+'.html' for r in entities}
     urls[reference['page_title']]='equipment-reference.html'
     directory.mkdir(parents=True);(directory/'images').mkdir()
-    for source,name in [('wiki/pages/site/Common.css','common.css'),('ui/brand-sets/brand-sets.css','reader.css'),('ui/brand-sets/brand-sets.js','reader.js'),('tools/equipment/preview-skin.css','skin.css')]:
+    write_reader_css(ROOT, directory, without_assets=without_assets)
+    for source,name in [('wiki/pages/site/Common.css','common.css'),('ui/brand-sets/brand-sets.js','reader.js'),('tools/equipment/preview-skin.css','skin.css')]:
         shutil.copyfile(ROOT/source,directory/name)
     if not without_assets:
         copy_registered_pngs(directory/'images')

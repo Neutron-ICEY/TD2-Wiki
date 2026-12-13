@@ -36,6 +36,7 @@
 !/wiki/**/*.lua
 !/data/asset-import/*.json
 !/data/brand-sets/*.json
+!/data/enemies/navigation.json
 !/data/equipment/*.json
 /data/equipment/weapon-reference.json
 !/data/exotic-gear/*.json
@@ -49,6 +50,8 @@
 !/ui/**/*.css
 !/ui/**/*.md
 !/ui/brand-sets/equipment-navbox.json
+!/ui/tier-list/layout.html
+!/ui/tier-list/short-names.json
 !/ui/editor/tooling/package.json
 !/ui/editor/tooling/package-lock.json
 !/tools/**/*.py

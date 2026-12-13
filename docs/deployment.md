@@ -28,9 +28,9 @@ node ui/editor/production/build.cjs dist/frontend-review
 
 按 `publish-report.md` 的“资产依赖顺序”核对本批文件与消费者。每个消费者的完整前置资产 ID 在 `manifest.json` 的 `asset_relationships` 中。Reader / Editor 完整组装的 `resource-plan.json` 也列出对应 File 标题。导航新增链接时，先就绪目标页面及具名装备等章节锚点，再更新导航模板。
 
-切换入口前，所有新发布或复用的 `Gadget:*.js` 可执行脚本和数据页必须逐页确认已设置 `edit=sysop` 保护，包括入口自身、Reader、Shell、Runtime、Worker 和经 JavaScript 通道读取的数据分片。先核对正文和原保护，按授权补齐保护，再回读保护、实际修订与正文。已有入口先保护再更新，新标题未满足条件前不得接入加载链。任何一项未通过均停止切换，保留现有入口和回退资源。详见[发布契约](publishing-contract.md#reader--editor)。
+切换入口前，按[发布契约](publishing-contract.md#reader--editor)逐页核对新发布或复用的 Gadget 脚本与数据页。先根据页面信息和站点用户组权限确认实际可编辑范围。灰机 Gadget 命名空间的 `gadgets-edit` 已排除普通用户且满足交付要求时沿用默认限制。再核实实际加载通道、响应类型及内容，区分 ResourceLoader 登记与直接请求 JavaScript 的 `action=raw`。若权限不足、通道拒载或状态未知，保留现有入口和回退资源，查清原因后再切换。追加或解除页面保护均按授权单独处理。
 
-Runtime 和 Entry 分别位于 `Gadget:TD2EditorRuntime.js`、`Gadget:TD2EditorEntry.js`。Entry 初始为 UNBOUND。获得发布授权、保存 Runtime 并确认保护后，通过 `ui/editor/production/build.cjs --bind-entry <resources-directory> <runtime-receipt.json> <new-bound-directory>` 绑定实际回读的修订。运行时只加载被绑定的版本。构建方法见 [Editor 构建](../ui/editor/production/README.md)。
+Runtime 和 Entry 分别位于 `Gadget:TD2EditorRuntime.js`、`Gadget:TD2EditorEntry.js`。Entry 初始为 UNBOUND。获得发布授权、保存 Runtime 并确认实际编辑限制和脚本可加载后，通过 `ui/editor/production/build.cjs --bind-entry <resources-directory> <runtime-receipt.json> <new-bound-directory>` 绑定实际回读的修订。运行时只加载被绑定的版本。构建方法见 [Editor 构建](../ui/editor/production/README.md)。
 
 ## 保存与基准
 

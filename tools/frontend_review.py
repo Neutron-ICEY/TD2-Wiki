@@ -9,7 +9,7 @@ from pathlib import Path
 import re
 import shutil
 
-from tools.equipment.preview import render, relative_images
+from tools.equipment.preview import render, relative_images, write_reader_css
 from tools.homepage_preview import huiji_snapshot
 from tools.identity import registry
 from tools.skills.preview import render_citations
@@ -205,7 +205,8 @@ def build(output):
         if row['kind'] == 'assets' and (ROOT / row['source']).is_file():
             shutil.copyfile(ROOT/row['source'], images / Path(row['source']).name)
     shutil.copyfile(ROOT/'tools/homepage-preview-avatar.png', images/'homepage-preview-avatar.png')
-    for src,dest in [('wiki/pages/site/Common.css','common.css'),('ui/brand-sets/brand-sets.css','reader.css'),
+    write_reader_css(ROOT, pages, images='../images')
+    for src,dest in [('wiki/pages/site/Common.css','common.css'),
                      ('ui/brand-sets/brand-sets.js','reader.js'),('tools/equipment/preview-skin.css','skin.css'),
                      ('tests/fixtures/frontend-review/preview-collapsible.js','preview-collapsible.js')]:
         shutil.copyfile(ROOT/src,pages/dest)

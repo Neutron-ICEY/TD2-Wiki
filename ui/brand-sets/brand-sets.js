@@ -568,6 +568,14 @@
     });
   }
 
+  function pageLinkButton(scope) {
+    var copy = scope.createElement('button');
+    copy.type = 'button';
+    copy.textContent = '复制链接';
+    bindCopyButton(copy, function () { return pageShareURL(scope); });
+    return copy;
+  }
+
   function mountPageActions(scope) {
     var heading = scope.getElementById('firstHeading');
     var context = pageActionContext();
@@ -584,12 +592,7 @@
       row._td2PageKey = context.key;
       row.setAttribute('role', 'group');
       row.setAttribute('aria-label', '页面操作');
-      var copy = scope.createElement('button');
-      copy.type = 'button';
-      copy.textContent = '复制链接';
-      copy.setAttribute('aria-live', 'polite');
-      bindCopyButton(copy, function () { return pageShareURL(scope); });
-      row.appendChild(copy);
+      row.appendChild(pageLinkButton(scope));
       heading.appendChild(row);
       if (!heading.querySelector('.td2-page-heading-rule')) {
         var divider = readerRule(false);
@@ -1451,11 +1454,33 @@
       select(Math.max(0,panels.indexOf(target && target.closest('[data-panel]'))),false);
     });
   }
+  var tierListScript;
+  function loadTierList(scope) {
+    var root = scope.querySelector('#td2-tier');
+    if (!root || root.hasAttribute('data-mounted')) return;
+    root.setAttribute('data-mounted', '');
+    root.style.setProperty('--td2-calculator-top', Math.max(0, Math.round(root.getBoundingClientRect().top)) + 'px');
+    if (!tierListScript) {
+      tierListScript = Promise.resolve(mw.loader.using('mediawiki.util')).then(function () {
+        return mw.loader.getScript(mw.util.getUrl('Gadget:TD2TierList.js', {action: 'raw', ctype: 'text/javascript'}));
+      });
+    }
+    tierListScript.then(function () {
+      if (!root.isConnected) return;
+      var link = !scope.getElementById('firstHeading') && pageActionContext() ? pageLinkButton(scope) : null;
+      document._td2BrandSetsRuntime.mountTierList(root, link);
+    }).catch(function () {
+      tierListScript = null;
+      root.textContent = '排名加载失败，请刷新页面重试。';
+    });
+  }
+
   function initBrandSets(root) {
     var node = root && root[0] ? root[0] : root;
     var scope = node && node.ownerDocument ? node.ownerDocument : document;
     updateHomeSeasons(scope);
     mountHomeServerStatus(scope);
+    loadTierList(scope);
     var article = scope.querySelector('#mw-content-text');
     if (article) unwrapSkinSections(article);
     mountInspectors(scope);

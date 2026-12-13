@@ -11,7 +11,7 @@ from urllib.parse import quote
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from tools import identity
-from tools.equipment.preview import render
+from tools.equipment.preview import render, write_reader_css
 from tools.equipment.wikitext import WikiSubset
 
 
@@ -25,7 +25,8 @@ def build(directory):
              ('belstone', 'brand-page-346395bc5f16893600033057664d551b', 664, True),
              ('golan', 'brand-page-4cdce5b25aabbccb00068ab8525b92b5', 641, True),
              ('hotshot', 'gear-set-p', 700, True)]
-    for source, target in [('ui/brand-sets/brand-sets.js', 'reader.js'), ('ui/brand-sets/brand-sets.css', 'reader.css'),
+    write_reader_css(ROOT, directory)
+    for source, target in [('ui/brand-sets/brand-sets.js', 'reader.js'),
                            ('wiki/pages/site/Common.css', 'common.css'), ('tools/equipment/preview-skin.css', 'skin.css'),
                            ('tests/page_actions_preview.js', 'context.js')]:
         shutil.copyfile(ROOT / source, directory / target)

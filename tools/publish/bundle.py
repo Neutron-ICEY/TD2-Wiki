@@ -349,6 +349,8 @@ def formal_resource_titles(root):
         return set()
     naming = read_json(path)["resource_naming"]
     titles = {title_key(row["title"], 2300) for row in naming["reader"]}
+    if "tier_list" in naming:
+        titles.add(title_key(naming["tier_list"]["title"], 2300))
     titles.update(title_key(naming[role + "_title"], 2300) for role in ("runtime", "entry"))
     for gadget in naming["gadgets"]:
         titles.add(title_key("Gadget definition:" + gadget["name"], 2302))

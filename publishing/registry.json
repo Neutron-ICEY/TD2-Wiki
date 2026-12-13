@@ -1282,6 +1282,75 @@
       "asset_relationships": []
     },
     {
+      "id": "ui-enemy-navigation",
+      "kind": "assets",
+      "source": "assets/site/TD2-UI-EnemyNavigation-Icon.png",
+      "title": "File:TD2-UI-EnemyNavigation-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "敌人导航的势力与常用兵种图集。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "UI",
+        "subtype": null,
+        "english_label": "Enemy Navigation",
+        "evidence": [
+          "tools/enemy_reader/sprites.py#pack initial.png",
+          "data/enemies/navigation.json"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "8a29e2525362accbd113022bf2827c01049ed957f1306d6b90a3996ea5194c16"
+    },
+    {
+      "id": "ui-enemy-classes",
+      "kind": "assets",
+      "source": "assets/site/TD2-UI-EnemyClasses-Icon.png",
+      "title": "File:TD2-UI-EnemyClasses-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "敌人导航的其余兵种图集。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "UI",
+        "subtype": null,
+        "english_label": "Enemy Classes",
+        "evidence": [
+          "tools/enemy_reader/sprites.py#pack classes.png",
+          "data/enemies/navigation.json"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "32716de598a9f29927f5d10ddfe88adf169546a1d5d8d2aedfc329b3c1b398e0"
+    },
+    {
+      "id": "site-tier-list",
+      "kind": "pages",
+      "source": "wiki/pages/site/从夯到拉.wiki",
+      "title": "娱乐/从夯到拉",
+      "namespace": 0,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "按分类排列装备、武器和敌人，预览与复制排名图片。",
+      "asset_relationships": []
+    },
+    {
+      "id": "site-tier-list-style",
+      "kind": "pages",
+      "source": "wiki/pages/site/TD2排名样式.wiki",
+      "title": "Html:TD2排名样式",
+      "namespace": 274,
+      "related_entity": null,
+      "ownership": "generated",
+      "generator": "tools.tier_list",
+      "change_reason": "从夯到拉按需引用的排名界面样式。",
+      "asset_relationships": []
+    },
+    {
       "id": "td2-home-style",
       "kind": "pages",
       "source": "wiki/pages/site/TD2首页样式.wiki",
@@ -11945,6 +12014,30 @@
       },
       "content_sha256": "31c6563caf9fb410d8ec2207d6f8a414cdfa8fbb8d53ab7412e8427ad1bad147",
       "change_reason": "登记威胁度词条视野组件使用的界面图标。"
+    },
+    {
+      "id": "ui-navbox-direction-arrow",
+      "kind": "assets",
+      "source": "assets/TD2-UI-DirectionArrow-Icon.png",
+      "title": "File:TD2-UI-DirectionArrow-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "UI",
+        "subtype": "",
+        "english_label": "Direction Arrow",
+        "evidence": [
+          "resources/game/current/raw_files/hunter/ui/spritesheets/ui_frontend_spritesheet.spritesheet.decompiled:27",
+          "resources/game/current/images/hunter/baked/ui/spritesheets/ui_frontend_spritesheet.png",
+          "原生 directionarrow（Sprite ID 1660357504），图集坐标 (384, 0)，128×128 灰度格转白色透明度蒙版，裁至格内可见边界 [34, 11, 97, 116)。"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "7bc16c7024e1096fdb76268b2e5b91de05212311e915a5d835a93c22cdf124bb",
+      "change_reason": "导航箱总标题和分组的折叠箭头。"
     },
     {
       "id": "ui-callout-check",
