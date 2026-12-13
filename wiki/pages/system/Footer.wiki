@@ -20,7 +20,6 @@
 <li>[[首页]]</li>
 <li>[[{{TD2页面地址|td2-home}}#游戏资料|游戏资料]]</li>
 <li>[[{{TD2页面地址|td2-home}}#游戏机制|游戏机制]]</li>
-<li>[[{{TD2页面地址|site-damage-simulator}}|计算器]]</li>
 </ul>
 </div>
 </div>
