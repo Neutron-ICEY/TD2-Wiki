@@ -1,0 +1,60 @@
+<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="tl-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="1.5"/><path d="M4 16H3V3h13v1"/></symbol>
+  <symbol id="tl-image" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="1.5"/><circle cx="8" cy="9" r="1.6"/><path d="m3 18 5-5 3 3 5-6 6 7"/></symbol>
+  <symbol id="tl-undo" viewBox="0 0 24 24"><path d="m9 4-6 6 6 6M3 10h11a6 6 0 0 1 6 6v3"/></symbol>
+  <symbol id="tl-reset" viewBox="0 0 24 24"><path d="M3 4v6h6M3.4 10a8.7 8.7 0 1 1 1.8 8"/></symbol>
+  <symbol id="tl-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></symbol>
+  <symbol id="tl-close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+  <symbol id="tl-hand" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M8 6l4-4 4 4M8 18l4 4 4-4M6 8l-4 4 4 4M18 8l4 4-4 4"/></symbol>
+</svg>
+
+<div class="td2-inspector td2-skills">
+  <header class="mast">
+    <div class="identity">
+      <img class="tl-logo" alt="全境封锁 2" draggable="false">
+      <h1>从夯到拉</h1>
+    </div>
+    <div class="tl-actions">
+      <button class="g-tile command preview" type="button"><svg><use href="#tl-image"/></svg>预览</button>
+      <button class="g-tile command copy primary" type="button"><svg><use href="#tl-copy"/></svg>复制图片</button>
+    </div>
+  </header>
+  <nav class="tl-tabs" aria-label="排名分类"></nav>
+  <div class="workspace">
+    <section class="ranking" aria-label="排名">
+      <div class="tl-bar a-sh">
+        <h2>排名</h2>
+        <div class="guide" role="status" aria-atomic="true">
+          <svg aria-hidden="true"><use href="#tl-hand"/></svg>
+          <span><strong></strong><span class="instructions"></span></span>
+        </div>
+        <div class="tl-actions">
+          <button class="g-tile command return" type="button" hidden>移回待排区</button>
+          <button class="g-tile command cancel" type="button" hidden>取消</button>
+          <button class="g-tile command undo" title="撤销上一步 (Ctrl+Z)" type="button"><svg><use href="#tl-undo"/></svg>撤销</button>
+          <button class="g-tile command reset" title="重置当前分类，可撤销" type="button"><svg><use href="#tl-reset"/></svg>重置</button>
+        </div>
+      </div>
+      <div class="board"></div>
+    </section>
+    <section class="pool" data-zone="pool" aria-label="待排区">
+      <div class="tl-bar a-sh">
+        <h2>待排区</h2><b class="amount"></b>
+        <label class="tl-search"><svg><use href="#tl-search"/></svg><input type="search" aria-label="搜索待排卡片" placeholder="名称、拼音或首字母" autocomplete="off"></label>
+      </div>
+      <div class="shelf td2-tier-shelf" tabindex="0" role="region" aria-label="待排卡片"></div>
+    </section>
+  </div>
+
+  <dialog aria-label="排名图片预览" closedby="any">
+    <div class="tl-bar">
+      <h2>图片预览</h2>
+      <button class="g-tile command copy primary" type="button"><svg><use href="#tl-copy"/></svg>复制图片</button>
+      <button class="g-tile command tl-close" type="button" aria-label="关闭预览"><svg><use href="#tl-close"/></svg></button>
+    </div>
+    <p class="fallback" role="status" hidden></p>
+    <div class="paper"><img alt="排名图片"></div>
+  </dialog>
+  <div role="status" class="tl-toast" hidden></div>
+  <div class="sr" aria-live="polite"></div>
+</div>

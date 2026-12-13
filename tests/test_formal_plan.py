@@ -12,6 +12,11 @@ from tools.publish.bundle import read_json, title_key
 
 
 class FormalPlanTests(unittest.TestCase):
+    def test_reader_stylesheet_requires_navbox_arrow_before_publication(self):
+        plan = json.loads((candidate() / 'resource-plan.json').read_text(encoding='utf8'))
+        css = next(row for row in plan if row['title'] == 'Gadget:TD2Reader.css')
+        self.assertIn('File:TD2-UI-DirectionArrow-Icon.png', css['dependencies'])
+
     def test_content_plan_includes_the_files_used_by_shared_templates(self):
         catalog = read_json(ROOT / 'publishing/registry.json')['entries']
         assets = {row['id']: row['title'] for row in catalog if row['kind'] == 'assets'}

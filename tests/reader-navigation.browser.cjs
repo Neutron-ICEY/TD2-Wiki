@@ -2,6 +2,30 @@
 const assert = require('node:assert/strict');
 const {chromium} = require('playwright');
 
+async function arrowCenter(button) {
+  // The old two-border arrow moved inside a stationary CSS box. Measure its visible pixels.
+  const shot = await button.screenshot({scale:'css'});
+  return button.evaluate(async (_, png) => {
+    const img = new Image();
+    img.src = 'data:image/png;base64,' + png;
+    await img.decode();
+    const canvas = document.createElement('canvas');
+    canvas.width = 32;
+    canvas.height = img.height;
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(img, 32 - img.width, 0);
+    const pixels = ctx.getImageData(0, 0, 32, img.height).data;
+    const rows = [];
+    for (let y = 4; y < img.height - 4; y++) {
+      for (let x = 0; x < 32; x++) {
+        if (pixels[4 * (32 * y + x)] > 100) rows.push(y);
+      }
+    }
+    if (!rows.length) throw new Error('Missing Navbox arrow');
+    return (rows[0] + rows.at(-1) + 1 - img.height) / 2;
+  }, shot.toString('base64'));
+}
+
 async function inspectNames(page, reduced = false) {
   await page.waitForSelector('.td2-navbox .td2-name-window');
   await page.evaluate(async () => {
@@ -39,6 +63,18 @@ async function check(base) {
         await page.goto(new URL(path, base).href);
         const cards = await inspectNames(page);
         console.log(width, path, cards.length, 'cards,', cards.filter(card => card.moves).length, 'scrolling');
+        if (width === 1440) {
+          await page.emulateMedia({reducedMotion:'reduce'});
+          const buttons = page.locator('.td2-navbox-heading button');
+          for (const button of [buttons.first(), buttons.nth(1)]) {
+            const open = await arrowCenter(button);
+            await button.click();
+            assert.equal(await button.getAttribute('aria-expanded'), 'false');
+            assert.ok(Math.abs(await arrowCenter(button) - open) <= 1, path + ' arrow moved');
+            await button.click();
+          }
+          await page.emulateMedia({reducedMotion:'no-preference'});
+        }
         if (path === 'site/equipment.html') {
           // Exercise a tight article column and then a wider one in the same viewport.
           for (const [articleWidth, moves] of [[214, true], [310, false]]) {
@@ -74,9 +110,9 @@ async function check(base) {
       assert.equal(await link.getAttribute('data-hits'), '4');
       assert.equal(await link.getAttribute('href'), 'https://www.ubisoft.com/zh-cn/game/the-division/the-division-2/status');
       if (width === 1440) {
-        const color = tile => tile.evaluate(el => getComputedStyle(el).backgroundColor);
-        await page.locator('.td2-home-tile .td2-navbox-name a').first().focus();
-        const internal = page.locator('.td2-home-tile.td2-navbox-card').first();
+        const color = tile => tile.evaluate(el => getComputedStyle(el).borderTopColor);
+        const internal = page.locator('.td2-home-tile.td2-home-link').first();
+        await internal.locator('.td2-home-label a').focus();
         await internal.hover();
         const highlighted = await color(internal);
         assert.notEqual(await color(tile), highlighted);

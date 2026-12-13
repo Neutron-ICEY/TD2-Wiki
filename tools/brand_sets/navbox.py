@@ -163,6 +163,7 @@ def generate(root, check=False):
 
 def preview(root, output):
     """Create a fresh static review using production markup, CSS, JS and existing images."""
+    from tools.equipment.preview import write_reader_css
     require(not output.exists(), 'Use a fresh preview directory')
     sections = project(root)
     output.mkdir(parents=True)
@@ -171,8 +172,8 @@ def preview(root, output):
         matches = list((root / 'assets').rglob(filename))
         require(bool(matches), 'Missing local preview image: ' + filename)
         shutil.copyfile(matches[0], output / 'images' / filename)
-    for ext in ('css', 'js'):
-        shutil.copyfile(root / ('ui/brand-sets/brand-sets.' + ext), output / ('reader.' + ext))
+    write_reader_css(root, output)
+    shutil.copyfile(root / 'ui/brand-sets/brand-sets.js', output / 'reader.js')
     body = markup(sections, wiki=False, config=read_json(root / CONFIG), index=index_title(read_json(root / 'publishing/registry.json')['entries'], 'equipment-index'))
     html = '<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>装备导航本地预览</title><link rel="stylesheet" href="reader.css"><style>body{margin:0;padding:24px;background:#151515;color:#eee;font:16px/1.5 sans-serif}main{max-width:1160px;margin:auto}body.narrow main{width:342px;max-width:100%}</style><main id="mw-content-text"><div class="mw-parser-output"><div class="td2-brand" data-brand="5.11 Tactical"><h1>5.11 Tactical</h1>' + body + '</div><p id="after-reader">正文末尾</p></div></main><script src="reader.js"></script></html>'
     (output / 'index.html').write_text(html, encoding='utf8')

@@ -7,7 +7,7 @@ from pathlib import Path
 import re
 import shutil
 
-from tools.equipment.preview import relative_images, render
+from tools.equipment.preview import relative_images, render, write_reader_css
 from tools.identity import ROOT, registry
 from tools.publish.asset_dependencies import AssetDependencies
 
@@ -20,7 +20,6 @@ HUD_NUMERALS = ROOT / "resources/game/current/raw_files/rogue/baked/fonts/preset
 MEDIA = {
     "skin.css": "tools/equipment/preview-skin.css",
     "common.css": "wiki/pages/site/Common.css",
-    "reader.css": "ui/brand-sets/brand-sets.css",
     "reader.js": "ui/brand-sets/brand-sets.js",
 }
 
@@ -80,6 +79,7 @@ def build(output, skin_snapshot=None, as_of=None, *, without_assets=False):
         shutil.copyfile(HUD_NUMERALS, images / HUD_NUMERALS.name)
         local_numerals = ('<style>@font-face{font-family:"Borda Medium";src:local("Borda Medium"),'
                           'url("images/borda-medium.otf") format("opentype");unicode-range:U+0030-0039}</style>')
+    write_reader_css(ROOT, output, without_assets=without_assets)
     for name, relative in MEDIA.items():
         shutil.copyfile(ROOT / relative, output / name)
     if skin_snapshot is not None:

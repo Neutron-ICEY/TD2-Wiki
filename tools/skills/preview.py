@@ -6,7 +6,7 @@ import shutil
 import re
 from pathlib import Path
 from urllib.parse import quote
-from tools.equipment.preview import relative_images, render
+from tools.equipment.preview import relative_images, render, write_reader_css
 from tools.identity import raw_json
 from tools.publish.bundle import stable_filename
 from .catalog import OWNER, RECORDS
@@ -77,7 +77,8 @@ def build(root, directory, records=None, registry=None, staged=None):
             dest.write_bytes(staged[row['source']])
         else:
             shutil.copyfile(root/row['source'],dest)
-    for src,dst in [('wiki/pages/site/Common.css','common.css'),('ui/brand-sets/brand-sets.css','reader.css'),
+    write_reader_css(root, directory)
+    for src,dst in [('wiki/pages/site/Common.css','common.css'),
                     ('ui/brand-sets/brand-sets.js','reader.js'),('tools/equipment/preview-skin.css','skin.css'),
                     ('tests/fixtures/frontend-review/preview-collapsible.js','preview-collapsible.js')]:
         shutil.copyfile(root/src,directory/dst)

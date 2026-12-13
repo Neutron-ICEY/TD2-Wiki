@@ -15,7 +15,19 @@ from urllib.parse import quote
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT))
 from tools.equipment.wikitext import WikiSubset
-from tools.identity import registry
+from tools.identity import asset, registry
+
+
+def write_reader_css(root, directory, *, images='images', without_assets=False):
+    """Static previews have no Wiki Special:FilePath endpoint for the Navbox arrow."""
+    css = (root/'ui/brand-sets/brand-sets.css').read_text('utf8')
+    arrow = root/asset('ui-navbox-direction-arrow', root)['source']
+    url = f'url("/wiki/Special:FilePath/{arrow.name}")'
+    local = 'none'
+    if not without_assets:
+        shutil.copyfile(arrow, directory/images/arrow.name)
+        local = f'url("{images}/{arrow.name}")'
+    (directory/'reader.css').write_text(css.replace(url, local), 'utf8', newline='\n')
 
 
 def copy_registered_pngs(images):
@@ -125,7 +137,8 @@ def render(raw, directory, page_urls=None, *, today=None, sources=None, page_tit
 def build(directory,editor_export,*,without_assets=False):
     if directory.exists():raise ValueError('Use a fresh preview directory')
     directory.mkdir(parents=True);(directory/'images').mkdir()
-    for source,name in [(ROOT/'wiki/pages/site/Common.css','common.css'),(ROOT/'ui/brand-sets/brand-sets.css','reader.css'),(ROOT/'ui/brand-sets/brand-sets.js','reader.js'),(ROOT/'tools/equipment/preview.js','preview.js'),(editor_export/'modules.js','modules.js'),(editor_export/'config.json','config.json')]:shutil.copyfile(source,directory/name)
+    write_reader_css(ROOT, directory, without_assets=without_assets)
+    for source,name in [(ROOT/'wiki/pages/site/Common.css','common.css'),(ROOT/'ui/brand-sets/brand-sets.js','reader.js'),(ROOT/'tools/equipment/preview.js','preview.js'),(editor_export/'modules.js','modules.js'),(editor_export/'config.json','config.json')]:shutil.copyfile(source,directory/name)
     if not without_assets:
         copy_registered_pngs(directory/'images')
     data={}

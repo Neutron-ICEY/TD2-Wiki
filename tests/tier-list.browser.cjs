@@ -1,0 +1,345 @@
+'use strict';
+// node tests/tier-list.browser.cjs <tools.verify output> [new screenshot directory]
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const {chromium} = require('playwright');
+const dir = path.resolve(process.argv[2]);
+const shots = process.argv[3];
+const read = name => fs.readFileSync(path.join(dir, name), 'utf8');
+const plan = JSON.parse(read('frontend/resource-plan.json'));
+const entries = JSON.parse(read('publish/manifest.json')).entries;
+const assets = new Map(entries.filter(e => e.kind === 'assets').map(e => [e.title.slice(5), e.file]));
+const source = title => read('publish/' + entries.find(e => e.title === title).file);
+const resources = new Map(plan.filter(e => e.title.startsWith('Gadget:TD2Reader') || e.title === 'Gadget:TD2TierList.js')
+  .map(e => [e.title, read('frontend/' + e.file)]));
+const title = entries.find(e => e.id === 'site-tier-list').title;
+assert.equal(title, '娱乐/从夯到拉');
+const body = source(title).replace(/__[A-Z_]+__/g, '')
+  .replace('{{#html:TD2排名样式|{} }}', source('Html:TD2排名样式'))
+  .replace('{{TD2边框角节点}}', source('模板:TD2边框角节点').split('<includeonly>')[1].split('</includeonly>')[0]);
+const skin = fs.readFileSync(path.join(__dirname, '../tools/equipment/preview-skin.css'), 'utf8');
+const origin = 'http://127.0.0.1';
+const pageHtml = show => `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <style>${skin}\n${source('MediaWiki:Common.css')}\n${resources.get('Gadget:TD2Reader.css')}
+  body{background:#191919;margin:0;color:white}main{margin:auto;width:94%}</style>
+  <body class="ns-0 ns-subject action-view"><main id="wiki-body"><div id="mw-content-text"><div class="mw-parser-output">
+  ${show ? body : ''}</div></div></main><script>
+  window.mw={config:{get:k=>({wgPageName:${JSON.stringify(show ? title : '普通页面')},wgArticleId:2579,wgAction:'view',wgNamespaceNumber:0,wgUserGroups:[]})[k]},
+    util:{getUrl:(name,args)=>'/wiki/'+name+(args?'?'+new URLSearchParams(args):'')},
+    loader:{using:()=>Promise.resolve(),getScript:url=>new Promise((resolve,reject)=>{
+      const s=document.createElement('script');s.src=url;s.onload=resolve;s.onerror=reject;document.head.append(s);
+    })}};
+  Object.defineProperty(navigator,'clipboard',{value:{writeText:async text=>{window.copiedLink=text;},write:async items=>{
+    if(window.deny) throw Error('denied');
+    const png=await items[0].getType('image/png');
+    window.copied=[png.type,png.size];
+  }}});
+  </script><script src="/wiki/Gadget:TD2Reader.js"></script>`;
+
+async function checkLayout(page, wrapped=false) {
+  const geometry = await page.locator('#td2-tier').evaluate(root => {
+    const middle = el => {const r = el.getBoundingClientRect(); return r.top + r.height/2;};
+    const heads = [...root.querySelectorAll('.ranking .tl-bar h2, .pool .tl-bar h2')];
+    const x = heads[0].getBoundingClientRect().left;
+    return {
+      offsets: heads.map(h => h.getBoundingClientRect().left-x),
+      padding: heads.map(h => getComputedStyle(h).paddingTop),
+      amountOffset: middle(heads[1])-middle(root.querySelector('.amount')),
+      groups: [...root.querySelectorAll('.family')].map(group=>{
+        const name = group.querySelector('b'), button = group.querySelector('button').getBoundingClientRect();
+        const range = document.createRange();
+        range.selectNodeContents(name);
+        return [name.getBoundingClientRect().left-x,button.left-range.getBoundingClientRect().right,button.left,button.width];
+      }),
+      ranks: [...root.querySelectorAll('.lane .tier')].map(el => {
+        const {width,height} = el.getBoundingClientRect(), slots = el.parentNode.querySelector('.slots');
+        return {width,height,slotHeight:slots.getBoundingClientRect().height,offset:middle(el)-middle(slots)};
+      }),
+      overflow: root.scrollWidth-root.clientWidth
+    };
+  });
+  assert.deepEqual(geometry.padding,['0px','0px']);
+  assert.ok(Math.abs(geometry.amountOffset)<1 && geometry.offsets.every(x=>Math.abs(x)<1));
+  assert.equal(geometry.groups.length,3);
+  for (const [x,gap,left,w] of geometry.groups) {
+    assert.ok(Math.abs(x)<1 && gap>=12 && gap<=16, JSON.stringify(geometry.groups));
+    assert.deepEqual([left,w],geometry.groups[0].slice(2));
+  }
+  assert.equal(geometry.ranks.length,5);
+  for (const [index,r] of geometry.ranks.entries()) {
+    assert.ok(r.width > 0 && Math.abs(r.width-r.height)<0.1 && Math.abs(r.offset)<1,JSON.stringify(r));
+    if (wrapped && !index) assert.ok(r.slotHeight>r.height);
+    else assert.ok(Math.abs(r.slotHeight-r.height)<=1,JSON.stringify(r));
+  }
+  // TD2 边框的角标向外延伸 2px。
+  assert.ok(geometry.overflow<=2, 'overflow '+geometry.overflow);
+}
+
+async function checkPng(page) {
+  const squares = await page.locator('dialog[open] img[src]').evaluate(async img => {
+    await img.decode();
+    const canvas = document.createElement('canvas');
+    canvas.width = img.naturalWidth;
+    canvas.height = img.naturalHeight;
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(img,0,0);
+    const pixels = ctx.getImageData(0,0,canvas.width,canvas.height).data;
+    const color = (x,y) => pixels.slice((y*canvas.width+x)*4,(y*canvas.width+x)*4+3).join(',');
+    return [...document.querySelectorAll('.lane .tier')].map(tier => {
+      const tone = getComputedStyle(tier).backgroundColor.match(/\d+/g).join(',');
+      const ys = Array.from({length:canvas.height},(_,y)=>y).filter(y=>color(60,y)===tone);
+      const xs = Array.from({length:canvas.width},(_,x)=>x).filter(x=>color(x,ys[0]+8)===tone);
+      return [xs.at(-1)-xs[0]+1, ys.at(-1)-ys[0]+1];
+    });
+  });
+  for (const [width,height] of squares) assert.ok(width>0 && width===height,JSON.stringify(squares));
+}
+
+async function run() {
+  if (shots) fs.mkdirSync(shots);
+  const browser = await chromium.launch({channel:'msedge', chromiumSandbox:true});
+  try {
+    const page = await browser.newPage({viewport:{width:1440,height:1080}, hasTouch:true, serviceWorkers:'block'});
+    page.setDefaultTimeout(6000);
+    const errors = [];
+    let loads = 0;
+    let delivery = 'failure', release;
+    const delayed = new Promise(resolve => {release=resolve;});
+    await page.addInitScript(()=>{
+      window.loadingEvents = [];
+      document.addEventListener('animationstart',event=>{
+        if (event.animationName==='td2-tier-ready') window.loadingEvents.push(event.timeStamp);
+      });
+      const print = CanvasRenderingContext2D.prototype.fillText;
+      window.printed = [];
+      CanvasRenderingContext2D.prototype.fillText = function (...args) {
+        window.printed.push(args[0]);
+        return print.apply(this,args);
+      };
+    });
+    page.on('pageerror', e => errors.push(e.message));
+    await page.route('**/*', async route => {
+      const url = new URL(route.request().url());
+      if (url.origin !== origin) return route.abort();
+      const pathname = decodeURIComponent(url.pathname);
+      if (['/ordinary','/wiki/'+title].includes(pathname))
+        return route.fulfill({contentType:'text/html;charset=utf-8', body:pageHtml(pathname === '/wiki/'+title)});
+      const resource = pathname.slice('/wiki/'.length);
+      if (resource === 'Gadget:TD2TierList.js') {
+        assert.equal(url.searchParams.get('action'), 'raw');
+        assert.equal(url.searchParams.get('ctype'), 'text/javascript');
+        loads++;
+        if (delivery === 'failure') return route.abort();
+        if (delivery === 'slow') await delayed;
+      }
+      if (resources.has(resource)) return route.fulfill({contentType:'text/javascript;charset=utf-8', body:resources.get(resource)});
+      const file = assets.get(resource.replace(/^Special:FilePath\//, ''));
+      if (file) return route.fulfill({path:path.join(dir, 'publish', file)});
+      return route.abort();
+    });
+    const shot = async name => {
+      if (shots) await page.screenshot({path:path.join(shots, name+'.png'), animations:name==='loading'?'allow':'disabled'});
+    };
+    await page.goto(origin+'/ordinary');
+    assert.equal(loads, 0);
+    const loading = page.locator('.td2-tier-loading');
+    const url = origin+'/wiki/'+title;
+    await page.goto(url);
+    await page.getByText('排名加载失败，请刷新页面重试。').waitFor();
+    assert.equal(await loading.count(),0);
+    delivery='slow';
+    await page.reload({waitUntil:'domcontentloaded'});
+    const sweep = loading.locator('.td2-nl-sweep');
+    await sweep.waitFor({state:'attached'});
+    assert.equal(await loading.evaluate(e=>getComputedStyle(e).animationDelay),'0.2s');
+    await sweep.waitFor({state:'visible'});
+    await page.waitForFunction(()=>window.loadingEvents.length===1);
+    assert.ok((await sweep.evaluate(e=>getComputedStyle(e).animationName)).includes('td2-sweep-360'));
+    assert.ok(await page.evaluate(()=>getComputedStyle(document.body,'::before').backgroundImage.includes('radial-gradient')));
+    await shot('loading');
+    release();
+    await page.locator('.shelf .tile').first().waitFor();
+    assert.equal(await loading.count(),0);
+    delivery='fast';
+    loads = 0;
+    await page.goto(origin+'/wiki/'+title);
+    const tile = page.locator('.shelf .tile').first();
+    await tile.waitFor();
+    assert.deepEqual(await page.evaluate(()=>window.loadingEvents),[]);
+    assert.equal(await page.locator('#td2-tier h1').textContent(), '从夯到拉');
+    await page.evaluate(() => document._td2BrandSetsRuntime.init(document));
+    assert.equal(loads, 1);
+    assert.equal(await loading.count(),0);
+    assert.equal(await page.locator('.tl-progress').count(),0);
+    const link = page.getByRole('button',{name:'复制链接',exact:true});
+    assert.equal(await link.count(),1);
+    await link.click();
+    assert.equal(await page.evaluate(()=>window.copiedLink),origin+'/p/2579');
+    await checkLayout(page);
+    await page.setViewportSize({width:1280,height:720});
+    await checkLayout(page);
+    await page.setViewportSize({width:1440,height:1080});
+    await link.waitFor();
+    await shot('overview');
+    const categories = page.locator('#td2-tier .category');
+    assert.equal(await categories.count(), 9);
+    const counts = [];
+    for (const category of await categories.all()) {
+      await category.click();
+      const images = page.locator('.shelf .tile img');
+      await images.evaluateAll(list => Promise.all(list.map(img => img.decode())));
+      counts.push(await images.count());
+      assert.ok(counts.at(-1) > 0);
+      const box = await tile.boundingBox();
+      assert.ok(Math.abs(box.width - box.height) < 1);
+    }
+    console.log('Loaded', counts);
+    assert.equal(loads, 1);
+    assert.equal(await loading.count(),0);
+    assert.deepEqual(await page.evaluate(()=>window.loadingEvents),[]);
+    const first = page.locator('button.tier').first(), editor = page.locator('textarea.tier-edit');
+    const rename = async (name,key,index=0) => {
+      await page.locator('button.tier').nth(index).click();
+      await editor.fill(name);
+      if (key) await editor.press(key);
+      else await page.locator('.ranking h2').click();
+    };
+    await rename('超强','Enter');
+    await rename('取消改动','Escape');
+    assert.equal(await first.textContent(),'超强');
+    await rename('   ');
+    assert.equal(await first.textContent(),'超强');
+    await rename('临时名称','Enter',3);
+    await rename('   ','Enter',3);
+    assert.equal(await page.locator('button.tier').nth(3).textContent(),'NPC');
+    await rename('','Escape');
+    assert.equal(await first.textContent(),'超强');
+    await rename('','Enter');
+    assert.equal(await first.textContent(),'夯');
+    await rename('我的排名');
+    assert.equal(await first.textContent(),'我的排名');
+    assert.ok(await page.locator('.undo').isDisabled());
+    await tile.click();
+    await page.locator('.tier').first().click();
+    assert.equal(await editor.count(),0);
+    assert.ok((await page.locator('.sr').textContent()).includes('我的排名'));
+    await page.locator('.board .tile').click();
+    await page.locator('button.tier').nth(1).click();
+    assert.equal(await page.locator('.lane').nth(1).locator('.tile').count(),1);
+    await page.locator('.undo').click();
+    await page.locator('.preview').click();
+    await checkPng(page);
+    assert.ok(await page.evaluate(()=>window.printed.includes('我的排名')));
+    assert.ok(await page.evaluate(()=>!window.printed.some(s=>s.startsWith('已排 '))));
+    const preview = page.locator('dialog[open]');
+    const checkClosed = async () => {
+      await page.locator('dialog').waitFor({state:'hidden'});
+      await page.locator('dialog img[src]').waitFor({state:'detached'});
+    };
+    const box = await preview.boundingBox();
+    const x = box.x + box.width/2, y = box.y + box.height/2;
+    await page.mouse.click(x,y);
+    await page.mouse.wheel(0,180);
+    await page.waitForFunction(()=>document.querySelector('dialog .paper').scrollTop>0);
+    await page.mouse.click(box.x+5,y);
+    await page.mouse.down();
+    await page.mouse.move(box.x/2,y,{steps:4});
+    await page.mouse.up();
+    assert.ok(await preview.isVisible());
+    await page.mouse.click(box.x/2,y);
+    await checkClosed();
+    assert.equal(await page.locator('.board .tile').count(),1);
+    await page.locator('.preview').click();
+    await preview.waitFor();
+    await page.keyboard.press('Escape');
+    await checkClosed();
+    await page.locator('.preview').click();
+    await page.locator('.tl-close').click();
+    await checkClosed();
+    await categories.first().click();
+    assert.equal(await first.textContent(),'我的排名');
+    const search = page.locator('#td2-tier input');
+    for (const q of ['戈兰装备有限公司','戈兰','gelan','glzb']) {
+      await search.fill(q);
+      assert.equal(await tile.textContent(), '戈兰');
+    }
+    await search.fill('');
+    await tile.click();
+    const lanes = page.locator('.lane');
+    await lanes.nth(0).locator('.tier').click();
+    assert.equal(await page.locator('.amount').textContent(),'37');
+    await page.locator('.reset').click();
+    assert.equal(await page.locator('.tl-toast').textContent(),'已重置品牌排名');
+    await page.locator('.undo').click();
+    assert.equal(await page.locator('.amount').textContent(),'37');
+    await tile.hover();
+    await page.mouse.down();
+    await first.hover();
+    assert.match(await page.locator('.guide').innerText(), /我的排名/);
+    await page.keyboard.press('Escape');
+    await page.mouse.up();
+    await tile.dragTo(lanes.nth(1).locator('.slots'));
+    assert.equal(await page.locator('.board .tile').count(), 2);
+    await tile.click();
+    const empty = lanes.nth(2);
+    await empty.hover();
+    assert.ok(await empty.evaluate(row => {
+      const area = row.querySelector('.slots');
+      return area.clientHeight === row.clientHeight && getComputedStyle(area).boxShadow !== 'none';
+    }));
+    await shot('placement');
+    await page.keyboard.press('Escape');
+    await page.locator('.undo').click();
+    await page.reload();
+    await page.locator('.board .tile').waitFor();
+    assert.equal(await first.textContent(),'夯');
+    assert.equal(await page.locator('.board .tile').count(), 1);
+    await categories.last().click();
+    assert.equal(await page.locator('.board .tile').count(), 1);
+    await page.locator('.board .tile').dragTo(page.locator('.shelf'));
+    assert.equal(await page.locator('.board .tile').count(), 0);
+    await categories.nth(5).click();
+    await rename('分享档','Enter');
+    await tile.click();
+    await page.locator('.tier').first().click();
+    await page.locator('.mast .copy').click();
+    await page.waitForFunction(() => window.copied);
+    const [mime, bytes] = await page.evaluate(() => window.copied);
+    assert.ok(await page.evaluate(()=>window.printed.includes('分享档')));
+    assert.ok(await page.evaluate(()=>!window.printed.some(s=>s.startsWith('已排 '))));
+    assert.equal(mime, 'image/png');
+    assert.ok(bytes > 0);
+    await page.locator('.tl-toast').waitFor({state:'hidden'});
+    await page.evaluate(() => {window.deny=true;});
+    await page.locator('.mast .copy').click();
+    await page.locator('dialog .fallback').waitFor();
+    await page.locator('dialog img').evaluate(img => img.decode());
+    await shot('copy-fallback');
+    await page.mouse.click(5,5);
+    await checkClosed();
+    await page.setViewportSize({width:390,height:844});
+    await page.locator('.reset').click();
+    await page.locator('.undo').click();
+    assert.equal(await page.locator('.board .tile').count(), 1);
+    await checkLayout(page);
+    await page.locator('.tl-toast').waitFor({state:'hidden'});
+    await shot('mobile');
+    await page.setViewportSize({width:320,height:760});
+    await rename('这是一个特别长的档位名称测试','Enter');
+    assert.ok(await first.evaluate(e=>e.scrollHeight<=e.clientHeight && e.scrollWidth<=e.clientWidth));
+    await checkLayout(page);
+    for (let i=0;i<7;i++) {
+      await tile.click();
+      await lanes.first().locator('.tier').click();
+    }
+    await checkLayout(page,true);
+    await page.locator('.preview').click();
+    await checkPng(page);
+    await page.touchscreen.tap(5,5);
+    await checkClosed();
+    assert.deepEqual(errors, []);
+    console.log('Tier list passed', browser.version());
+  } finally { await browser.close(); }
+}
+run().catch(err => { console.error(err); process.exitCode=1; });

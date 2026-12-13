@@ -25,6 +25,11 @@
         "source": "ui/brand-sets/brand-sets.js"
       }
     ],
+    "tier_list": {
+      "title": "Gadget:TD2TierList.js",
+      "file": "TD2TierList.js",
+      "source": "ui/tier-list/app.js"
+    },
     "gadgets": [
       {
         "name": "TD2P16SandboxStyle",
@@ -116,6 +121,8 @@
     ]
   },
   "content_ids": [
+    "site-tier-list-style",
+    "site-tier-list",
     "reader-material-page-01",
     "reader-material-page-02",
     "reader-material-page-03",

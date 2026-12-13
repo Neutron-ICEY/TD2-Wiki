@@ -182,8 +182,12 @@
 .td2-navbox, .td2-navbox * { box-sizing: border-box; }
 .td2-navbox-heading { font-size: 1rem; font-weight: 600; }
 .td2-navbox-heading button { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; padding: .6rem 0; border: 0; border-radius: 0; box-shadow: none; background: transparent; color: inherit; font: inherit; text-align: start; cursor: pointer; }
-.td2-navbox-heading button::after { content: ""; flex: none; width: 8px; height: 8px; margin: 0 14px; border-top: 1px solid currentColor; border-right: 1px solid currentColor; transform: rotate(-45deg); transition: transform 140ms ease-out; }
-.td2-navbox-heading button[aria-expanded="false"]::after { transform: rotate(135deg); }
+.td2-navbox-heading button::after {
+  content: ""; flex: none; width: 9px; height: 15px; margin: 0 14px;
+  background: url("/wiki/Special:FilePath/TD2-UI-DirectionArrow-Icon.png") center / contain no-repeat;
+  transform-origin: center; transform: rotate(-90deg); transition: transform 140ms ease-out;
+}
+.td2-navbox-heading button[aria-expanded="false"]::after { transform: rotate(90deg); }
 :is(#wiki-body, .td2-navbox) .td2-navbox-panel[data-section="all"] > .td2-navbox-heading { margin: 0; padding: 0; border: 0; color: inherit; font-family: inherit; font-size: 30px; font-weight: 500; line-height: 1.1; }
 .td2-navbox-heading > .mw-headline { display: block; font: inherit; scroll-margin-top: 4rem; }
 .td2-navbox .td2-navbox-linked-heading { display:flex; align-items:center; gap:.5rem; }
@@ -194,8 +198,8 @@
 .td2-navbox-body[hidden] { display: none; }
 .td2-navbox-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--td2-nav-card-min, 210px)), 1fr)); gap: 6px; }
 .mw-parser-output:has(.td2-brand) .td2-navbox { --td2-nav-card-min: 214px; margin-block-start: 2rem; padding-block-start: 0; }
-.td2-navbox .td2-navbox-slot-group + .td2-navbox-slot-group { margin-block-start: 18px; }
-.td2-navbox .td2-navbox-slot-label { margin: 0 0 6px; padding: 0; color: #b8b8b8; font-size: 13px; font-weight: 400; line-height: 1.4; }
+:is(.td2-navbox, .td2-tier-shelf) .td2-navbox-slot-group + .td2-navbox-slot-group { margin-block-start: 18px; }
+:is(.td2-navbox, .td2-tier-shelf) .td2-navbox-slot-label { margin: 0 0 6px; padding: 0; color: #b8b8b8; font-size: 13px; font-weight: 400; line-height: 1.4; }
 .td2-navbox-card { position: relative; isolation: isolate; display: grid; grid-template-columns: var(--td2-nav-art-width, 40px) minmax(0, 1fr); align-items: center; gap: 10px; min-width: 0; height: 60px; padding: 6px 10px; border: 1px solid var(--td2-control-border); border-radius: 0; box-shadow: none; background: var(--td2-control-surface); transition: var(--td2-control-transition); }
 .td2-navbox-icon { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; pointer-events: none; }
 .td2-navbox-icon img { display: block; max-width: 40px; max-height: 40px; width: auto; height: auto; object-fit: contain; }
@@ -1236,13 +1240,13 @@ body:has([data-td2-js-editor]) #td2-page-actions :is(a#td2-js-edit-entry, #td2-j
 :is(#wiki-body, .td2-navbox) :is(.td2-navbox-panel[data-section="all"] > .td2-navbox-heading.td2-navbox-linked-heading, .td2-navbox-panel[data-section="all"] > .td2-navbox-heading > .td2-navbox-linked-heading) > a { flex: none; color: #fff; font: inherit; text-decoration: none; }
 :is(#wiki-body, .td2-navbox) :is(.td2-navbox-panel[data-section="all"] > .td2-navbox-heading.td2-navbox-linked-heading, .td2-navbox-panel[data-section="all"] > .td2-navbox-heading > .td2-navbox-linked-heading) > a:hover { text-decoration: underline; }
 :is(#wiki-body, .td2-navbox) :is(.td2-navbox-panel[data-section="all"] > .td2-navbox-heading.td2-navbox-linked-heading, .td2-navbox-panel[data-section="all"] > .td2-navbox-heading > .td2-navbox-linked-heading) > button { flex: 1; align-self: stretch; justify-content: flex-end; min-height: 0; padding-block: 0; background: none; }
-.td2-navbox .td2-navbox-slot-label { margin: 0 0 6px; color: var(--a-muted); font-size: 12.5px; letter-spacing: .08em; }
-.td2-navbox .td2-navbox-slot-group + .td2-navbox-slot-group { margin-block-start: 14px; }
+:is(.td2-navbox, .td2-tier-shelf) .td2-navbox-slot-label { margin: 0 0 6px; color: var(--a-muted); font-size: 12.5px; letter-spacing: .08em; }
+:is(.td2-navbox, .td2-tier-shelf) .td2-navbox-slot-group + .td2-navbox-slot-group { margin-block-start: 14px; }
 @media (prefers-reduced-motion: reduce) { .td2-navbox .td2-navbox-card, .td2-navbox .td2-navbox-card::after { transition: none; } }
 
 /* ---------- 计算器 / 模拟器页面背景：不用原背景图，改用方案 A 的渐变灰。
  * 正式规则带 :not(.simulator-preview) 等高特异性，这里用 !important 覆盖背景、滤镜与遮罩。 */
-html body:has(#td2-damage-simulator, .td2-calculator, #td2-threat-content)::before {
+html body:has(#td2-damage-simulator, .td2-calculator, #td2-threat-content, #td2-tier)::before {
   background: radial-gradient(120% 70% at 100% 0%, #3a3d42 0%, #222428 45%, #161616 100%) fixed !important;
   filter: none !important; -webkit-mask-image: none !important; mask-image: none !important;
 }
@@ -1258,7 +1262,8 @@ html body:has(#td2-damage-simulator, .td2-calculator, #td2-threat-content)::befo
   min-height: clamp(min(12rem, 40svh), 30svh, 18rem); padding: 24px 16px;
   color: rgb(255 255 255 / .8); font-size: 14px; line-height: 1.5; text-align: center; overflow-wrap: anywhere;
 }
-.td2-calculator[data-calculator="damage"] > .td2-calculator-status {
+.td2-calculator[data-calculator="damage"] > .td2-calculator-status,
+#td2-tier > .td2-calculator-status {
   min-height: max(min(16rem, 60svh), calc(100svh - 2 * var(--td2-calculator-top, 20svh)));
 }
 /* 旧缓存页面里只有裸文字的占位 */
@@ -1582,14 +1587,14 @@ html body:has(#td2-damage-simulator, .td2-calculator, #td2-threat-content)::befo
 .td2-inspector .g-tile.named > span { color: #fea900; }
 .td2-inspector .g-tile::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; transition: background-color 140ms ease; }
 .td2-inspector .g-tile:hover::after { background: rgb(255 255 255 / .2); }
-.td2-inspector .g-tile[aria-selected="true"] { border-color: var(--a-orange); }
-.td2-inspector .g-tile[aria-selected="true"]::after { background: var(--a-orange); mix-blend-mode: plus-lighter; }
-.td2-inspector .g-tile[aria-selected="true"] > span { color: #000; }
-.td2-inspector .g-tile[aria-selected="true"]:not(.wpn) > img { filter: brightness(0); }
+.td2-inspector .g-tile:is([aria-selected="true"], [aria-pressed="true"]) { border-color: var(--a-orange); }
+.td2-inspector .g-tile:is([aria-selected="true"], [aria-pressed="true"])::after { background: var(--a-orange); mix-blend-mode: plus-lighter; }
+.td2-inspector .g-tile:is([aria-selected="true"], [aria-pressed="true"]) > span { color: #000; }
+.td2-inspector .g-tile:is([aria-selected="true"], [aria-pressed="true"]):not(.wpn) > img { filter: brightness(0); }
 .td2-inspector .g-tile:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .td2-inspector .g-tiles > .a-hr.v { flex: 0 0 1px; margin: 2px 12px; }
 @supports not (mix-blend-mode: plus-lighter) {
-  .td2-inspector .g-tile[aria-selected="true"]::after { mix-blend-mode: screen; }
+  .td2-inspector .g-tile:is([aria-selected="true"], [aria-pressed="true"])::after { mix-blend-mode: screen; }
 }
 
 /* 覆盖宿主 #wiki-body 的标题留白，保留具名定位锚点的尺寸。 */

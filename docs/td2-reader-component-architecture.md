@@ -61,9 +61,19 @@ Node 使用 `equipment-inputs.cjs` 直接读取本地目录；浏览器只加载
 - `node tests/reader-interactions.browser.cjs dist/<预览目录>` 检查权限、键盘顺序、显示标题、目录、具名锚点和导航高亮。
 - `node tests/icon-alignment.browser.cjs dist/<预览目录>/pages dist/<灰机模拟器包> dist/<报告名>.json` 检查 1280、970、375 像素视口的可见图片、分节标题和属性标签。同行图标与文字的垂直中心差不得超过 2px，水平间隙不得小于 3px。双语名称按整个名称块测量，独立插图、水印与上下布局另计。报告按页面、视口和交互状态记录，同一图片可能多次出现。
 
+## 从夯到拉
+
+[娱乐/从夯到拉](../wiki/pages/site/从夯到拉.wiki) 引入 [局部样式](../wiki/pages/site/TD2排名样式.wiki) 和公共边框。Reader 检测到 `#td2-tier` 时才加载 `Gadget:TD2TierList.js`。脚本由 [tools.tier_list](../tools/tier_list.py) 组装，包含 [布局与交互](../ui/tier-list/)、共享拼音搜索和卡片数据。每个类别按稳定 ID 独立保存在浏览器中。
+
+- 装备与武器跟随各自 Navbox 的分组、次序和图标。武器裁切沿用装备记录中的 `art_fit`。仅在 [简称表](../ui/tier-list/short-names.json) 维护简称，缺省显示原名，搜索同时匹配两者。
+- 势力与兵种读取 [敌人导航数据](../data/enemies/navigation.json) 和已登记图集。图鉴更新时，先核对 Registry 中的两张图集与审核产物一致，再运行 `python -B -m tools.enemy_reader.navigation <图鉴产物目录> --write`。省略 `--write` 可核验原生图标、图集和导航数据。日常组装直接读取正式源。
+- 未选中卡片时点击档名可改名，回车或失焦确认，Esc 取消。清空后按回车恢复该档默认名称，清空后直接失焦保留原名。预览和复制图片使用当前档名，刷新页面恢复全部默认档名。选中卡片时点击档名仍会放置或移动卡片。
+- 排名页沿用 Reader 的计算器渐变背景。[页面样式](../ui/tier-list/style.css) 与计算器的 `loader.js` 原生图形、`loader.css` 由 `python -B -m tools.tier_list --write` 组装为 `Html:TD2排名样式`。初次加载超过 200 毫秒才显示动画，交互就绪或失败时停止。切换分类不加载计算器脚本。
+- 对 [离线构建](deployment.md#内容与前端) 生成的完整目录运行 `node tests/tier-list.browser.cjs dist/<验证目录>`。该检查使用 Playwright 和 Edge，在本地读取内容包与前端包，模拟剪贴板接收和拒绝写入两种情况。线上 PNG 导出需要图片重定向后的地址允许匿名跨域读取。
+
 ## 公共页面操作
 
-默认加载的 `Gadget:TD2Reader.js` / `TD2Reader.css` 在主命名空间阅读页面的 `#firstHeading` 挂载唯一 `#td2-page-actions`，包括无装备容器的人工词条。特殊页面、讨论、模板、编辑操作不挂载；历史/差异视图只提供当前词条的复制链接。
+默认加载的 `Gadget:TD2Reader.js` / `TD2Reader.css` 在主命名空间阅读页面的 `#firstHeading` 挂载唯一 `#td2-page-actions`，包括无装备容器的人工词条。「从夯到拉」隐藏原生标题时，在排名页顶栏复用公共“复制链接”按钮，分享页面短链，不包含浏览器中的个人排名。特殊页面、讨论、模板、编辑操作不挂载；历史/差异视图只提供当前词条的复制链接。
 
 背景由 `ui/brand-sets/brand-sets.css` 统一管理，以灰机页面的 `body.ns-0.action-view` 覆盖所有主命名空间阅读页，沿用装备页的背景图、灰度处理和渐隐效果；`body`、`#wiki-outer-body`、`#wiki-body` 设为透明，避免皮肤的灰色正文底板遮住背景。装备 Reader 与表单编辑器仍匹配同一组规则，本地 Reader 预览也可复用，无需修改各词条。
 

@@ -1,6 +1,7 @@
 """Prepare formal Reader / JS Editor resources for MANUAL review."""
 import argparse
 import hashlib
+import re
 import subprocess
 from pathlib import Path
 
@@ -8,6 +9,7 @@ from tools.publish.bundle import json_bytes, read_json, require, safe_path, load
 from tools.publish.batch import namespace_aliases, target_key
 from tools.publish.asset_dependencies import AssetDependencies
 from tools.publish import distribution
+from tools import tier_list
 from .dependencies import dependencies
 
 
@@ -58,8 +60,27 @@ def assemble(root, output, resources_only=False):
                          baseline_revision=previous['revision_id'] if previous else None,
                          requires_fresh_preflight=True, sha256=digest))
 
+    held = distribution.asset_reasons(registry['entries'], holds)
+    files = {r['title'].split(':', 1)[1]: r for r in registry['entries'] if r['kind'] == 'assets'}
+
+    def image_titles(names):
+        titles = []
+        for name in sorted(set(names)):
+            require(name in files, 'Unregistered Reader image: ' + name)
+            require(files[name]['id'] not in held, 'Reader image is on distribution hold: ' + name)
+            titles.append(files[name]['title'])
+        return titles
+
+    # A raw Gadget loaded on demand, kept out of the default Reader scripts and simulator.
+    ranking = migration['tier_list']
+    script, images = tier_list.bundle(root, registry['entries'], safe_path(root, ranking['source']))
+    add(ranking['title'], ranking['file'], script, ranking['source'], image_titles(images))
     for row in migration['reader']:
-        add(row['title'], row['file'], safe_path(root, row['source']).read_bytes(), row['source'])
+        content = safe_path(root, row['source']).read_bytes()
+        deps = []
+        if row['file'].endswith('.css'):
+            deps = image_titles(re.findall(r'''url\(\s*["']?/wiki/Special:FilePath/([^"'?#)]+)''', content.decode('utf8')))
+        add(row['title'], row['file'], content, row['source'], deps)
     for role in ('runtime', 'entry'):
         binding = bindings[role]
         content = (editor / binding['file']).read_bytes()
@@ -90,18 +111,22 @@ def assemble(root, output, resources_only=False):
             return texts[row['id']]
 
         assets = AssetDependencies(registry['entries'], source_text)
-        reasons = distribution.asset_reasons(registry['entries'], holds)
-        blocked = distribution.blocked_entries(registry['entries'], assets, reasons)
+        blocked = distribution.blocked_entries(registry['entries'], assets, held)
         for entry_id in config['content_ids']:
             if entry_id in blocked:
                 continue
             row = registered[entry_id]
             text = source_text(row)
+            if entry_id == 'site-tier-list-style':
+                require(text == tier_list.style_page(root), 'Run tools.tier_list --write')
             calls = dependencies(text, source_id=entry_id)
             deps = [('Module:' if k == 'module' else '模板:') + n for k, n in sorted(calls)]
             for dep in deps:
                 require(target_key(dep, prefixes) in known, f'Unregistered dependency: {entry_id} -> {dep}')
             deps.extend(registered[asset_id]['title'] for asset_id in assets.resolve(row))
+            if entry_id == 'site-tier-list':
+                deps.extend([registered['site-tier-list-style']['title'], ranking['title']])
+                deps.extend(item['title'] for item in migration['reader'])
             add(row['title'], entry_id + '.wiki', text.encode('utf8'), row['source'], deps)
     limits_hash = next(i['sha256'] for i in manifest['inputs'] if i['source'] == 'tools/publish/wiki-text-limits.json')
     destination.mkdir()
