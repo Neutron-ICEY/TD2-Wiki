@@ -1455,6 +1455,56 @@
     });
   }
   var tierListScript;
+  // The production build binds an immutable pair. Local previews own their transport.
+  var atlasRelease = null;
+  var atlasScript, atlasStyle, atlasRoot, atlasController;
+  function loadEnemyAtlas(scope) {
+    if (!atlasRelease || typeof mw === 'undefined' || !window.CSSScopeRule ||
+        !window.DecompressionStream || !window.crypto || !window.crypto.subtle) return;
+    var root = scope.querySelector('.td2-atlas[data-atlas="1"]');
+    if (atlasRoot === root) return;
+    if (atlasController) atlasController.abort();
+    atlasRoot = root;
+    if (!root) return;
+    var controller = atlasController = new AbortController();
+    var signal = controller.signal;
+    function retry() {
+      if (signal.aborted || !root.isConnected) return;
+      controller.abort();
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = '重新加载图鉴';
+      button.addEventListener('click', function () {
+        button.remove();
+        atlasRoot = null;
+        loadEnemyAtlas(document);
+      }, {once: true});
+      root.appendChild(button);
+    }
+    Promise.resolve(mw.loader.using('mediawiki.util')).then(function () {
+      if (signal.aborted) return;
+      if (!atlasStyle) {
+        atlasStyle = new Promise(function (resolve, reject) {
+          var link = document.createElement('link');
+          link.rel = 'stylesheet';
+          link.href = mw.util.getUrl(atlasRelease.style, {action:'raw', ctype:'text/css'});
+          link.onload = resolve;
+          link.onerror = function () { link.remove(); atlasStyle = null; reject(new Error('图鉴样式加载失败')); };
+          document.head.appendChild(link);
+        });
+      }
+      if (!atlasScript) {
+        atlasScript = Promise.resolve(mw.loader.getScript(mw.util.getUrl(atlasRelease.script, {action:'raw', ctype:'text/javascript'}))).then(function () {
+          if (!document._td2BrandSetsRuntime.atlas) throw new Error('图鉴入口加载失败');
+          return document._td2BrandSetsRuntime.atlas;
+        }).catch(function (error) { atlasScript = null; throw error; });
+      }
+      return Promise.all([atlasScript, atlasStyle]).then(function (pair) {
+        if (root.isConnected && !signal.aborted) return pair[0](root, signal);
+      });
+    }).catch(retry);
+  }
+
   function loadTierList(scope) {
     var root = scope.querySelector('#td2-tier');
     if (!root || root.hasAttribute('data-mounted')) return;
@@ -1481,6 +1531,7 @@
     updateHomeSeasons(scope);
     mountHomeServerStatus(scope);
     loadTierList(scope);
+    loadEnemyAtlas(scope);
     var article = scope.querySelector('#mw-content-text');
     if (article) unwrapSkinSections(article);
     mountInspectors(scope);
@@ -1600,7 +1651,7 @@
       return Array.from(m.addedNodes).concat(Array.from(m.removedNodes || [])).some(function (n) {
       return n.nodeType===1 && n.querySelector && (
         n.matches("#firstHeading, #td2-js-edit-entry, #ca-edit, #toc") || n.querySelector("#firstHeading, #td2-js-edit-entry, #ca-edit, #toc") ||
-        n.matches(".td2-navbox") || n.querySelector(".td2-navbox") ||
+        n.matches(".td2-navbox, .td2-atlas") || n.querySelector(".td2-navbox, .td2-atlas") ||
         n.matches(".td2-brand, .td2-brand-panel, .mw-references-wrap, .td2-threat-vision, h2") ||
         n.querySelector(".td2-brand, .td2-brand-panel, .td2-threat-vision"));
     });})) initBrandSets(document);
@@ -1681,7 +1732,7 @@
   function attachNavbox() {
     var current = document.querySelector('#mw-content-text .td2-navbox');
     // The previous published simulator still uses the two ID selectors during rollout.
-    var panels = new Set(document.querySelectorAll('.td2-simulator :is([data-sim=loadoutPanel], [data-sim=slotDrawerBody], #loadoutPanel, #slotDrawerBody)'));
+    var panels = new Set(document.querySelectorAll('.td2-simulator :is([data-sim=loadoutPanel], [data-sim=slotDrawerBody], #loadoutPanel, #slotDrawerBody), [data-td2-motion-panel]'));
     // Dynamic lists replace their rows inside a stable, named panel.
     document.querySelectorAll('.mw-parser-output .td2-name-window').forEach(function (clip) {
       if (clip.closest('.td2-navbox, .td2-simulator')) return;

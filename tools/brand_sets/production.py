@@ -75,11 +75,25 @@ def assemble(root, output, resources_only=False):
     ranking = migration['tier_list']
     script, images = tier_list.bundle(root, registry['entries'], safe_path(root, ranking['source']))
     add(ranking['title'], ranking['file'], script, ranking['source'], image_titles(images))
+    atlas_entry = None
+    if 'enemy_atlas' in migration:
+        from tools.enemy_reader import production as atlas
+        resources, atlas_entry = atlas.assemble(root, registry['entries'], migration['enemy_atlas'])
+        for title, file, body, source, images, dependencies_ in resources:
+            add(title, file, body, source, image_titles(images)+list(dependencies_))
+            previous = baseline.get(target_key(title, prefixes))
+            if previous:
+                require(rows[-1]['sha256'] in (previous.get('candidate_sha256'), previous['content_hash']),
+                        'Immutable atlas collision: '+title)
+                rows[-1]['operation'] = 'unchanged'
     for row in migration['reader']:
         content = safe_path(root, row['source']).read_bytes()
         deps = []
         if row['file'].endswith('.css'):
             deps = image_titles(re.findall(r'''url\(\s*["']?/wiki/Special:FilePath/([^"'?#)]+)''', content.decode('utf8')))
+        if atlas_entry and row['file']=='TD2Reader.js':
+            content=atlas.bind(content,atlas_entry)
+            deps.extend(atlas_entry.values())
         add(row['title'], row['file'], content, row['source'], deps)
     for role in ('runtime', 'entry'):
         binding = bindings[role]

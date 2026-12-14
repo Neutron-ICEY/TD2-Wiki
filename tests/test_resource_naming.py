@@ -37,7 +37,12 @@ assert.equal(reader.mw.td2EditorEntryPolicy.forms[0].runtime.exportName,'td2Edit
         plan = json.loads((output / 'resource-plan.json').read_text(encoding='utf8'))
         config = json.loads((ROOT / 'publishing/reader-editor-production.json').read_text(encoding='utf8'))
         resources = [r for r in plan if not r['source'].startswith('wiki/')]
-        self.assertEqual(len(resources), 5 + len(config['resource_naming']['gadgets']) * 2)
+        atlas = [r for r in resources if r['title'].startswith('Gadget:TD2EnemyAtlas')]
+        self.assertEqual(len(atlas),76)
+        self.assertEqual(sum('AtlasData-' in r['title'] for r in atlas),74)
+        for r in atlas:
+            self.assertIn('-'+r['sha256'][:20]+'.', r['title'])
+        self.assertEqual(len(resources)-len(atlas), 5 + len(config['resource_naming']['gadgets']) * 2)
         self.assertEqual(len(plan)-len(resources), len(config['content_ids']))
         sources={row['source'] for row in plan}
         for name in ('TD2效果映射','TD2装备属性数据','TD2奇特装备'):

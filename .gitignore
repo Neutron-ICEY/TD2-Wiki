@@ -37,6 +37,8 @@
 !/data/asset-import/*.json
 !/data/brand-sets/*.json
 !/data/enemies/navigation.json
+!/data/enemies/appearances.json
+!/data/enemies/reader.json
 !/data/equipment/*.json
 /data/equipment/weapon-reference.json
 !/data/exotic-gear/*.json

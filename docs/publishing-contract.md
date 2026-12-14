@@ -84,6 +84,8 @@ baseline 和图片回执继续保存最后确认的线上旧地址，不能用�
 
 `resource_naming.tier_list` 登记按需加载的 `Gadget:TD2TierList.js`，默认 Reader 脚本列表只包含公共入口。`resource-plan.json` 在排名脚本下列出图片依赖，在「娱乐/从夯到拉」页面下列出排名脚本、Reader 资源、局部样式和边框模板。
 
+敌人图鉴的正文只调用 `Module:TD2敌人图鉴` 输出静态封面。Reader 仅在有图鉴根节点且支持作用域样式、解压和摘要校验时读取独立脚本及样式。`resource_naming.enemy_atlas` 登记三类不可变资源，标题取保存正文 SHA-256 的前 20 位。Runtime 固定引用同一批次的索引、明细、搜索和标注数据。每页正文是 gzip 压缩后经 Base64 编码的 JSON 字符串，客户端解压后核对完整摘要、结构版本和游戏版本。图片从登记的文件名经 `Special:FilePath` 读取，透明部件图集只在需要时加载。同名异文停止发布，保留旧代资源供缓存中的入口使用。
+
 切换入口前，逐页核实所有新发布或复用的 `Gadget:*.js`，包括 Reader、Editor、计算器入口、Shell、Runtime、Worker、数据分片和按需加载的 `TD2TierList.js`。文件名含内容哈希、固定修订或正文未变均须核验。
 
 - **编辑权限**。结合命名空间限制、用户组实际授权和单页保护，确认普通用户（含认证用户）无法编辑。灰机 Gadget 默认要求 `gadgets-edit`，满足要求即可沿用。缺少单页 `edit=sysop` 本身不阻断发布。

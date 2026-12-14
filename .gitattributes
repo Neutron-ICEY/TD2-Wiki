@@ -46,6 +46,8 @@ tests/fixtures/equipment-native/rogue/** -text -whitespace
 /assets/.gitkeep td2-manual
 /AGENTS.md td2-manual
 /data/asset-import/batches.json td2-manual
+# The public projection omits the inline WebP icon strip.
+/data/enemies/reader.json td2-manual
 /data/asset-import/ui-project-copies.json td2-manual
 /docs/equipment-maintenance.md td2-manual
 /docs/skills-maintenance.md td2-manual

@@ -220,9 +220,9 @@ class HomepageIndexTests(unittest.TestCase):
         navigation = wiki.template("TD2首页导航", {})
         labels = [n.text for n in nodes(navigation, "td2-home-label")]
         self.assertEqual(labels, ["[[游戏资料/装备|装备]]", "[[游戏资料/武器|武器]]", "天赋", "[[游戏资料/技能|技能]]", "[[游戏资料/制作与获取|制作与获取]]",
-                                  "[[游戏资料/资源|资源]]", "专精", "[[游戏资料/原型|原型]]", "活动", "地图", "敌人图鉴",
+                                  "[[游戏资料/资源|资源]]", "专精", "[[游戏资料/原型|原型]]", "活动", "地图", "[[敌人图鉴|敌人图鉴]]",
                                   "[https://www.ubisoft.com/zh-cn/game/the-division/the-division-2/status 服务器状态]"])
-        self.assertEqual(len(nodes(navigation, "td2-home-link")), 7)
+        self.assertEqual(len(nodes(navigation, "td2-home-link")), 8)
         server, = nodes(navigation, "plainlinks")
         self.assertEqual(server.text, labels[-1])
         potato, = nodes(navigation, "td2-home-potato")

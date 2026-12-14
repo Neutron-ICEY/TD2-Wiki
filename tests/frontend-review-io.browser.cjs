@@ -335,7 +335,9 @@ async function compareSimulator(browser, report) {
       const body = Buffer.from(await request.arrayBuffer());
       const fingerprint = sha(body);
       if (resource === '/sim/reader.js') {
-        assert(body.equals(fs.readFileSync(path.join(root,'ui/brand-sets/brand-sets.js'))), 'Use the assembled candidate Reader');
+        const source = fs.readFileSync(path.join(root,'ui/brand-sets/brand-sets.js'));
+        assert(body.equals(source), 'Local simulator preview must use the exact Reader source');
+        assert.match(body.toString(),/var atlasRelease = null;/);
       } else if (resource === '/data/assets-manifest.json') {
         const normalized = JSON.stringify(canonical(JSON.parse(body)));
         const digest = crypto.createHash('sha256').update(normalized).digest('hex');

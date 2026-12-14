@@ -143,6 +143,10 @@ def build(out, stage_art=False):
     existing = json.loads((ROOT/'publishing/reader-editor-production.json').read_bytes())
     for dependency in existing['resource_naming']['reader']:
         pages[dependency['title']] = (ROOT / dependency['source']).read_bytes()
+    if 'enemy_atlas' in existing['resource_naming']:
+        from tools.enemy_reader import production as atlas
+        _, release = atlas.assemble(ROOT, entries, existing['resource_naming']['enemy_atlas'])
+        pages['Gadget:TD2Reader.js'] = atlas.bind(pages['Gadget:TD2Reader.js'], release)
     reader = next(g for g in existing['resource_naming']['gadgets'] if g['name']=='TD2P16SandboxScripts')
     definition = reader['definition']
     definition['module'] = {**definition['module'],'scripts':['TD2DamageSimulator.js'],'dependencies':['mediawiki.util']}

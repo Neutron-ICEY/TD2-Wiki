@@ -1,0 +1,1435 @@
+{
+ "build": "26862566",
+ "shared": {
+  "end_suicidedrone_skyscraper": "end_assaultdrone_skyscraper",
+  "inc02_boss03_skill_seekermine": "mm41_ratqueen_seekermine_explosive",
+  "ninc01_assaultdrone_b08_L": "npc_drone_asssault",
+  "ninc01_boss02_drone_bombardier": "npc_drone_gas",
+  "ninc01_turret_sniper": "npc_turret_sniper",
+  "npc_drone_reflector": "npc_drone_guardian",
+  "npc_lt_trap_explosive": "npc_trap_shock"
+ },
+ "models": {
+  "amb_assault": {
+   "root": "hunter/graph objects/gear/fac_ambu_ass_m_npc.mgraphobject",
+   "glb_sha256": "eda48a8122e18a64c76ee1bf61f59bbfe864fe73231ce420e6dd23d85f9a061d",
+   "uids": [
+    "6B33C8FE59F1C58E0000E6F193122BB0"
+   ],
+   "frames": 8,
+   "parts": false
+  },
+  "amb_rusher": {
+   "root": "hunter/graph objects/gear/fac_ambu_rus_m_npc.mgraphobject",
+   "glb_sha256": "ee59e7f30a9c80aabe7b600d6ee1fc1f527f7792c73c70faa2f3fb62f75bc486",
+   "uids": [
+    "6B33C8FE59F1C5A60000E7248E9B2714"
+   ],
+   "frames": 8,
+   "parts": true
+  },
+  "bla_assault": {
+   "root": "hunter/graph objects/gear/fac_blac_ass_m_npc.mgraphobject",
+   "glb_sha256": "301af6b0af1828661a65ac31808e4d67dff07dda3d8c18b4932e8f0dd8799677",
+   "uids": [
+    "6B33C8FE5983230B0000FA9D4EA0D6D7"
+   ],
+   "frames": 8,
+   "parts": false
+  },
+  "bla_controller": {
+   "root": "hunter/graph objects/gear/fac_blac_con_f_a1_npc.mgraphobject",
+   "glb_sha256": "381e1079b74f6c77b3a42316104c097ebcd2dd769ba9d7ac35de7ad40bd1643f",
+   "uids": [
+    "6B33C8FE5992FE260000F94F5F497459"
+   ],
+   "frames": 8,
+   "parts": true
+  },
+  "bla_engineer": {
+   "root": "hunter/graph objects/gear/fac_blac_eng_m_npc.mgraphobject",
+   "glb_sha256": "6d5956b69e658a5763559114e5c266efe3490d01637bf742841f8a3109355c60",
+   "uids": [
+    "6B33C8FE59B7C81400031A0F7D61CB65"
+   ],
+   "frames": 8,
+   "parts": true
+  },
+  "bla_medic": {
+   "root": "hunter/graph objects/gear/fac_blac_med_f_a1_npc.mgraphobject",
+   "glb_sha256": "a92ed7ed7262964daa91f0851c8f6fa15390abda512ff25615916f8d698fd395",
+   "uids": [
+    "6B33C8FE5A0D8EBF0002FEA89B1F1D8A"
+   ],
+   "frames": 8,
+   "parts": true
+  },
+  "bla_rccar": {
+   "root": "hunter/graph objects/character/fac_blac_rcar_m_a2.mgraphobject",
+   "glb_sha256": "cd7796b09bcc5ec9d5145ae6a6dd9438519d5cc54f863bb2fde7a1aa1864a4b1",
+   "uids": [
+    "6B33C8FE5992FC890000F63CCE744544"
+   ],
+   "frames": 1,
+   "parts": false
+  },
+  "bla_rusher": {
+   "root": "hunter/graph objects/gear/fac_blac_rus_f_npc.mgraphobject",
+   "glb_sha256": "69fc5f3d785bbf6f879e7f1f0e424551a81bd79abe789853fc1aee61550e696b",
+   "uids": [
+    "6B33C8FE5A0AD9E00000C18258D2B2B5"
+   ],
+   "frames": 8,
+   "parts": true
+  },
+  "bla_shield": {
+   "root": "hunter/graph objects/gear/fac_blac_shd_m_npc.mgraphobject",
+   "glb_sha256": "e80418f8088025b16b250969d45b5bf6488bc189445c67edd65b4f2fa66d0c2a",
+   "uids": [
+    "6B33C8FE5A2E54AD000381EC61DDEE03"
+   ],
+   "frames": 8,
+   "parts": true
+  },
+  "bla_sniper": {
+   "root": "hunter/graph objects/gear/fac_blac_snp_f_npc.mgraphobject",
+   "glb_sha256": "cac8420af064f043cabc5c48e8f9cb39b096d9dd78599be8407b4758bbfdf562",
+   "uids": [
+    "6B33C8FE598344450001B2E48DFCD4FC"
+   ],
+   "frames": 8,
+   "parts": false
+  },
+  "bla_tank": {
+   "root": "hunter/graph objects/gear/fac_blac_tnk_m_npc.mgraphobject",
+   "glb_sha256": "2e3b6fa8ecd80002f05b58f7acc247d99a45d2f1db174e548e2ede384ad30b72",
+   "uids": [
+    "6B33C8FE59847A6800034A9F9E2E68A3"
+   ],
+   "frames": 8,
+   "parts": true
+  },
+  "bla_thrower": {
+   "root": "hunter/graph objects/gear/fac_blac_thr_f_a1_npc.mgraphobject",
+   "glb_sha256": "8794d6947655bf9a3e2e472bcbbb4595935928b1ed6e60000142ea7e39829183",
+   "uids": [
+    "6B33C8FE59833D830000F86292858BBC"
+   ],
+   "frames": 8,
+   "parts": true
+  },
+  "bla_turret": {
+   "root": "hunter/graph objects/prop/fac_blac_tur_m_a.mgraphobject",
+   "glb_sha256": "d596a3f643c43d6a6b5120ae8ec50fc6ba551621ce2dd7ef9ab1aa25e9c74702",
+   "uids": [
+    "6B33C8FE59B7C92000031B9EEC20C7D5"
+   ],
+   "frames": 1,
+   "parts": false
+  },
+  "cle_assault": {
+   "root": "hunter/graph objects/gear/fac_clea_ass_m_npc.mgraphobject",
+   "glb_sha256": "5987ecf2eea481194cc48e510963eec036539c4cfb9ba0f97eb9f61ce1f5fe08",
+   "uids": [
+    "96C6A7A35D134AAA0004A48F86DA8D2A"
+   ],
+   "frames": 8,
+   "parts": true
+  },
+  "cle_bigdog_flamer_y8s3_killsquad": {
+   "root": "hunter/graph objects/character/npc_blacktuskbigdog_flamer.mgraphobject",
+   "glb_sha256": "148a4d20d5e181ee5a22248e02dd208ec2bf4289f8fd9c863f6a66a429e6a303",
+   "uids": [
+    "A21C7E1F637B704800059F101ED28715",
+    "FD0361236A589C010003DCAC055E45A7"
+   ],
+   "frames": 8,
+   "parts": false
+  },
+  "cle_bombdrone": {
+   "root": "hunter/graph objects/character/w_npc_dr_bomb.mgraphobject",
+   "glb_sha256": "9524fab346319b5f9f46f7b1ed5082633e0ade0e12d51d94beea4e57a011cffc",
+   "uids": [
+    "96C6A7A35D1360F90004F02580CAF6F5"
+   ],
+   "frames": 1,
+   "parts": true
+  },
+  "cle_controller": {
+   "root": "hunter/graph objects/gear/fac_clea_con_m_npc.mgraphobject",
+   "glb_sha256": "3b5a09ea253537500dfd554671aeb927b48fc524bb2ec9a0bbe4f0d0ea025bfe",
+   "uids": [
+    "96C6A7A35D13623F0004F64FE862DB1C"
+   ],
+   "frames": 8,
+   "parts": true
+  },
+  "cle_engineer": {
+   "root": "hunter/graph objects/gear/fac_clea_eng_m_npc.mgraphobject",
+   "glb_sha256": "fc567b41a4df3c6c889036ced9fada075859f5185ad20f40c365deb7bfeea06a",
+   "uids": [
+    "96C6A7A35D1365BB0004FD6DE83263A9"
+   ],
+   "frames": 8,
+   "parts": true
+  },
+  "cle_jumpercar": {
+   "root": "hunter/graph objects/character/w_npc_jumper_car.mgraphobject",
+   "glb_sha256": "6b539e822e3e2217814d486c0da6573472e726ebcccd0a8ad03d15ab89b76599",
+   "uids": [
+    "96C6A7A35D13595E0004DAD3FF2564DA"
+   ],
+   "frames": 1,
+   "parts": false
+  },
+  "cle_rusher": {
+   "root": "hunter/graph objects/gear/fac_clea_rus_m_npc.mgraphobject",
+   "glb_sha256": "1bda1e234a7b1690b4f890679ad1b686689bd36635f43a9ce12fb4337e093c9e",
+   "uids": [
+    "96C6A7A35D1350CC0004B09E9AF1D7BA"
+   ],
+   "frames": 8,
+   "parts": true
+  },
+  "cle_sniper": {
+   "root": "hunter/graph objects/gear/fac_clea_snp_f_npc.mgraphobject",
+   "glb_sha256": "529612f8093167b74418cb4ec1263ec5e7d65b6dd941ea1a292aa2229e85299a",
+   "uids": [
+    "96C6A7A35D1355FB0004CBC17579056A"
+   ],
+   "frames": 8,
+   "parts": true
+  },
+  "cle_tank": {
+   "root": "hunter/graph objects/gear/fac_clea_tnk_h_npc.mgraphobject",
+   "glb_sha256": "a9e965976ca4707d80294c1365c0161d7d7b0d9b5358df30bcf829671dee2645",
+   "uids": [
+    "96C6A7A35D135CDF0004E2E63D5B1016"
+   ],
+   "frames": 8,
+   "parts": true
+  },
+  "cle_thrower": {
+   "root": "hunter/graph objects/gear/fac_clea_thr_f_npc.mgraphobject",
+   "glb_sha256": "5862864253871e2ef247ca7706062b721ebad42ab7b692b453fb1e5ad7b3c323",
+   "uids": [
+    "96C6A7A35D1352F70004BDB3267EEB5B"
+   ],
+   "frames": 8,
+   "parts": true
+  },
+  "cle_turret": {
+   "root": "hunter/graph objects/prop/w_npc_clea_turret.mgraphobject",
+   "glb_sha256": "c4d6d24231af69c9715eec9d2276f21ec70b60e02bb3b0cf3c8b9d99dff21fd6",
+   "uids": [
+    "96C6A7A35D136A11000513825168D231"
+   ],
+   "frames": 1,
+   "parts": false
+  },
+  "com_supportstation": {
+   "root": "hunter/graph objects/gear/fac_com_lmb_sup_box.mgraphobject",
+   "glb_sha256": "075295ea423305f932accc30146573dd7119fb1b70b207d78104741cbb1e532a",
+   "uids": [
+    "C54B7AE26ABD12B50003FA5D74DE7CA2"
+   ],
+   "frames": 1,
+   "parts": false
+  },
+  "cul_ammocrate": {
+   "root": "rogue/graph objects/prop/sk_npc_ammo_crate.mgraphobject",
+   "glb_sha256": "7e0d47218f440fc91bf55e2113af6f3786d63fb5fb7728f06f26fb2f9bfcd928",
+   "uids": [
+    "6B33C8FE5A33C91500017ABE4C2E8159"
+   ],
+   "frames": 1,
+   "parts": false
+  },
+  "cul_assault": {
+   "root": "hunter/graph objects/gear/fac_cult_ass_m_npc.mgraphobject",
+   "glb_sha256": "6012ca007898db8f5d50b1fc30abbfef9bb6f92438f948b23f99cd56e9f4bdb1",
+   "uids": [
+    "6B33C8FE5950D7790003AD70544FC9DA"
+   ],
+   "frames": 8,
+   "parts": false
+  },
+  "cul_controller": {
+   "root": "hunter/graph objects/gear/fac_cult_con_f_a1_npc.mgraphobject",
+   "glb_sha256": "19fa8d38afbc8eb6affcb83d7ad0edc1857228b8788115de7669b46df716bf0e",
+   "uids": [
+    "595E8DFF5A1429550000D067E088C774"
+   ],
+   "frames": 8,
+   "parts": false
+  },
+  "cul_flamer": {
+   "root": "hunter/graph objects/gear/fac_cult_flm_f_a1_npc.mgraphobject",
+   "glb_sha256": "db58b3f30be2fb05c35cceadb7104c3c043ae5e3c4557b621c37376e3f21dae9",
+   "uids": [
+    "6B33C8FE5956598A0000F84CA6D6CA8E"
+   ],
+   "frames": 8,
+   "parts": false
+  },
+  "cul_heavyweapons": {
+   "root": "hunter/graph objects/gear/fac_cult_hev_h_npc.mgraphobject",
+   "glb_sha256": "c5a0658cdf5c5a84f85e7fa26f772ee61ee41e1b5db1fe653750c409ffe6c777",
+   "uids": [
+    "6B33C8FE59551C630000F5C7AAB14FCE"
+   ],
+   "frames": 8,
+   "parts": true
+  },
+  "cul_rusher": {
+   "root": "hunter/graph objects/gear/fac_cult_rus_m_npc.mgraphobject",
+   "glb_sha256": "f67659a442807a17ecab396d9d06c123a5793157aa1492f380357e2edc51b31a",
+   "uids": [
+    "6B33C8FE59527B0B000236F92173797A"
+   ],
+   "frames": 8,
+   "parts": true
+  },
+  "cul_sniper": {
+   "root": "hunter/graph objects/gear/fac_cult_snp_m_npc.mgraphobject",
+   "glb_sha256": "20804b22901b165ad2e74961ef2d3ac9e5b80bd9c431405d6906dca0cfa9a8d8",
+   "uids": [
+    "6B33C8FE59BB9CCA0000F79E7C9ECA4B"
+   ],
+   "frames": 8,
+   "parts": true
+  },
+  "cul_support": {
+   "root": "hunter/graph objects/gear/fac_cult_sup_m_npc.mgraphobject",
+   "glb_sha256": "f9f6790e22330a948b5d369f79016193a135b9ea84fdbd0e76408db1b2399f0e",
+   "uids": [
+    "6B33C8FE5A33A3B60002C216DCC0BD64"
+   ],
+   "frames": 8,
+   "parts": true
+  },
+  "cul_tank": {
+   "root": "hunter/graph objects/gear/fac_cult_tnk_h_npc.mgraphobject",
+   "glb_sha256": "32bcad8e503f7a11ef253f1b27d3eab75c05346013214479cac06277ec919ecd",
+   "uids": [
+    "6B33C8FE595D1262000102380768B9B1"
+   ],
+   "frames": 8,
+   "parts": true
+  },
+  "cul_thrower": {
+   "root": "hunter/graph objects/gear/fac_cult_thr_m_npc.mgraphobject",
+   "glb_sha256": "e53d5d231a24df20e238ad20149f1e386f9fc1db546f44b595291c681e067e9b",
+   "uids": [
+    "6B33C8FE595241930000F57D6C9134E4"
+   ],
+   "frames": 8,
+   "parts": true
+  },
+  "end_assault": {
+   "root": "hunter/graph objects/gear/fac_endg_ass_m_npc.mgraphobject",
+   "glb_sha256": "be872864e494750578e58909bed9776c9c4be8ecf225e597cddc82b38f35adf9",
+   "uids": [
+    "6B33C8FE596784AD0002DCDDEAFC9575"
+   ],
+   "frames": 8,
+   "parts": false
+  },
+  "end_assaultdrone_skyscraper": {
+   "root": "hunter/graph objects/character/w_npc_dr_assault.mgraphobject",
+   "glb_sha256": "2bdbd0c2b9f33720ad507a5e4466a77115d2aca0312804ee69fbe2e1192f48c6",
+   "uids": [
+    "96C6A7A35F5622BD002128C84EDC7190"
+   ],
+   "frames": 1,
+   "parts": false
+  },
+  "end_bigdog": {
+   "root": "hunter/graph objects/gear/w_npc_blacktuskbigdogarmoredmule.mgraphobject",
+   "glb_sha256": "cc3406836a2562e0e350bd3f95f221c2c2f7bee6675b38a7b9e48eff6a651a05",
+   "uids": [
+    "6B33C8FE5A1FC8650000C07B8DAED9CE",
+    "B1046E3B5D9E026E00039DFFE5C5B3EC"
+   ],
+   "frames": 8,
+   "parts": true
+  },
+  "end_bigdog_grenadier": {
+   "root": "hunter/graph objects/gear/w_npc_blacktuskbigdogarmoredmule_grenadier.mgraphobject",
+   "glb_sha256": "07691cd38d02efaf43ee8df9305768e9a09794080737c3012e39f54f5c02cde8",
+   "uids": [
+    "96C6A7A35D53F0150003D3066022BCF0",
+    "B1046E3B5D9E02BE0003A3FF13AA9BAD"
+   ],
+   "frames": 8,
+   "parts": true
+  },
+  "end_bigdog_minigun": {
+   "root": "hunter/graph objects/gear/w_npc_blacktuskbigdogarmoredmule_minigun.mgraphobject",
+   "glb_sha256": "0efe15250203d12fc48d307ef28e6490bc43f4a813e860c118a789055295adb2",
+   "uids": [
+    "96C6A7A35D53F3B60003DEFD1DD297C7",
+    "B1046E3B5D9E02970003A0FBC4B20CB6"
+   ],
+   "frames": 8,
+   "parts": true
+  },
+  "end_bigdog_small_a": {
+   "root": "hunter/graph objects/gear/w_npc_blacktuskbigdogarmoredmule_small.mgraphobject",
+   "glb_sha256": "76a13c07120749c33df86de0f31c5add5e79d25658fa40a5530333209a634ba8",
+   "uids": [
+    "C54B7AE268B193EC0003DC645488EA82"
+   ],
+   "frames": 8,
+   "parts": false
+  },
+  "end_boss_alpha_y4s10_thrower": {
+   "root": "hunter/graph objects/gear/end_boss_alpha_y4s10_thrower2_npc.mgraphobject",
+   "glb_sha256": "75edc74943a45628cc90c66b8a95b5a7304025a7608985c797c47f93170cf41d",
+   "uids": [
+    "D12369E0628E3D20001B9D9572AD2312"
+   ],
+   "frames": 8,
+   "parts": true
+  },
+  "end_boss_alpha_y4s11_controller": {
+   "root": "hunter/graph objects/gear/fac_endg_chunks_alpha_controller_yr4s11_npc.mgraphobject",
+   "glb_sha256": "f21994a9e8bf7f28865131ab0d5bc97993f2a89e484dab497068f4dc691477bc",
+   "uids": [
+    "A212B22863492081001BB6A0EA4B5DF5"
+   ],
+   "frames": 8,
+   "parts": false
+  },
+  "end_boss_bravo_y4s10_controller": {
+   "root": "hunter/graph objects/gear/end_boss_bravo_y4s10_controller_npc.mgraphobject",
+   "glb_sha256": "7fc67666427ec460761983a9b035e9ec9be8c1e3f6cf272399e838bc08442030",
+   "uids": [
+    "D12369E0628F38BA001C87D444DBCA5D"
+   ],
+   "frames": 8,
+   "parts": false
+  },
+  "end_boss_charlie_y4s10_sniper": {
+   "root": "hunter/graph objects/gear/end_boos_charlie_y4s10_sniper_npc.mgraphobject",
+   "glb_sha256": "8038d0d4aea9c1747f044197d0edf16ab1dfa01a7ec187ea73b73f7acab6d67e",
+   "uids": [
+    "D12369E0628F4DB6003CA1D39E588B5E"
+   ],
+   "frames": 8,
+   "parts": true
+  },
+  "end_boss_charlie_y4s11_tank": {
+   "root": "hunter/graph objects/gear/end_boss_charlie_y4s11_tank_npc.mgraphobject",
+   "glb_sha256": "96e9ad684aa781eec9f86e5ea86e77885aae03998c8909317baf126edca3787b",
+   "uids": [
+    "A212B228634926BE001BB6EB2C5367FC"
+   ],
+   "frames": 8,
+   "parts": true
+  },
+  "end_boss_redmoon_dronehelicopter": {
+   "root": "hunter/graph objects/character/fac_endg_boss_helid_s_redmoon.mgraphobject",
+   "glb_sha256": "8d61bbba9316a7c9f9814723e4ef7432302415587de39b6dc13272201eb00b5d",
+   "uids": [
+    "F966A4EA6A6C581200037E4352CE525C"
+   ],
+   "frames": 8,
+   "parts": false
+  },
+  "end_controller": {
+   "root": "hunter/graph objects/gear/fac_endg_con_m_npc.mgraphobject",
+   "glb_sha256": "159078fad7e6beee221b02eb921a138ef8ac7d0538df9e3a824815e9cd7ba5be",
+   "uids": [
+    "6B33C8FE5A1D773500029EA0FF863544"
+   ],
+   "frames": 8,
+   "parts": false
+  },
+  "end_decoy_distraction_keiko": {
+   "root": "hunter/graph objects/character/si_dc_fac_end_keiko_f.mgraphobject",
+   "glb_sha256": "f9cb558d27754f46e3205690164083fcf618c8721830bc960c544afadd336779",
+   "uids": [
+    "C54B7AE26840454D0003BA72727692DA"
+   ],
+   "frames": 1,
+   "parts": false
+  },
+  "end_droneoperator": {
+   "root": "hunter/graph objects/gear/fac_endg_rus_f_npc.mgraphobject",
+   "glb_sha256": "7a6e0d3df1f328245fb4b250cf194194a7879bf3b30759a55857599933c5dafe",
+   "uids": [
+    "96C6A7A35D1EFF430003D0B7472C1EB1"
+   ],
+   "frames": 8,
+   "parts": true
+  },
+  "end_medic": {
+   "root": "hunter/graph objects/gear/fac_endg_med_m_npc.mgraphobject",
+   "glb_sha256": "d57f2d4b2861fb7e4212b2a20e754d49a8debc0039dbd489ac6d1ce5bbe9dd37",
+   "uids": [
+    "6B33C8FE598487BB00042BBEFC870473"
+   ],
+   "frames": 8,
+   "parts": true
+  },
+  "end_revivedrone": {
+   "root": "hunter/graph objects/character/w_npc_dr_revive.mgraphobject",
+   "glb_sha256": "760cb92b38aad46ec6eeacf75b60c4ce702491cca1c17ea26b37e2e97791f953",
+   "uids": [
+    "6B33C8FE59BBC7EC0001B789B90724EE",
+    "B1046E3B5D9E01430003903466F12A20"
+   ],
+   "frames": 1,
+   "parts": false
+  },
+  "end_rusher": {
+   "root": "hunter/graph objects/gear/fac_endg_lmb_rus_f_a1_npc.mgraphobject",
+   "glb_sha256": "fc919e5231bd4b799c5247cb46700ab7ce0731825e8315b20202a3130ff48e43",
+   "uids": [
+    "6B33C8FE597F1D2B000248AAC5C9564B"
+   ],
+   "frames": 8,
+   "parts": false
+  },
+  "end_sniper": {
+   "root": "hunter/graph objects/gear/fac_endg_snp_f_npc.mgraphobject",
+   "glb_sha256": "2a60c30b6e727f191dd76c32297388951edbecf8c9691a14dc7ab44c33646561",
+   "uids": [
+    "6B33C8FE5981DE660006329E3A371604"
+   ],
+   "frames": 8,
+   "parts": true
+  },
+  "end_suicidedrone_skyscraper": {
+   "root": "hunter/graph objects/character/w_npc_dr_suicide.mgraphobject",
+   "glb_sha256": "2bdbd0c2b9f33720ad507a5e4466a77115d2aca0312804ee69fbe2e1192f48c6",
+   "uids": [
+    "96C6A7A35F5DF5C30064C328C9F0D20C",
+    "B1046E3B5D9E021D0003985C77D49963"
+   ],
+   "frames": 1,
+   "parts": false
+  },
+  "end_support": {
+   "root": "hunter/graph objects/gear/fac_endg_lmb_sup_m_a1_npc.mgraphobject",
+   "glb_sha256": "1f9d5b4f37900a46d73fef5bef717c727e1a8153217f7084328a5d6b958f7e14",
+   "uids": [
+    "96C6A7A35D1F03CC00042A0BCFFA05FF"
+   ],
+   "frames": 8,
+   "parts": true
+  },
+  "end_tank": {
+   "root": "hunter/graph objects/gear/fac_endg_tnk_h_npc.mgraphobject",
+   "glb_sha256": "8be8c4450c8d97512b667d33c4b33527c81bd7bf75d3590e75b52e5ae2a9cb9d",
+   "uids": [
+    "6B33C8FE59806EEE0001D958DC124FD5"
+   ],
+   "frames": 8,
+   "parts": true
+  },
+  "end_taserdrone": {
+   "root": "hunter/graph objects/character/w_npc_dr_taser.mgraphobject",
+   "glb_sha256": "fdff56c52d1d1151b5ae811004857630e4c9351ab0a5fa14721867d7494c3a46",
+   "uids": [
+    "2736B3655A96ED4200011A6C9AD3612C",
+    "6B33C8FE5981E366000637E380C1B64C",
+    "B1046E3B5D9E000C00038A03B5AA0FCA"
+   ],
+   "frames": 1,
+   "parts": false
+  },
+  "end_thrower": {
+   "root": "hunter/graph objects/gear/fac_endg_thr_m_npc.mgraphobject",
+   "glb_sha256": "9f79d2f2b5042d5198f8c438f453a43e841fb89713d26fc047ba7b83786902e7",
+   "uids": [
+    "6B33C8FE597EEBEE00049EA5A01E6806"
+   ],
+   "frames": 8,
+   "parts": true
+  },
+  "hun_decoy_distraction_hunter": {
+   "root": "hunter/graph objects/character/si_dc_hunter.mgraphobject",
+   "glb_sha256": "e83a4bd91490bb0d31c4779773c30e46100990fa5a03b6fa4325e1f7812e1883",
+   "uids": [
+    "96C6A7A35DEA746D0008E41B0E52958E"
+   ],
+   "frames": 1,
+   "parts": false
+  },
+  "hun_hunter_y7s2_h": {
+   "root": "hunter/graph objects/gear/fac_hunt_hun_m_y7s2_a1_npc.mgraphobject",
+   "glb_sha256": "1c5ee912ef2531564d683d466acfda3cb70054c6ffa9d813053060f3b98ec1ea",
+   "uids": [
+    "C54B7AE268A865DD0003F5D5EC48C5FB"
+   ],
+   "frames": 8,
+   "parts": false
+  },
+  "inc02_boss03_skill_seekermine": {
+   "root": "hunter/graph objects/character/inc02_boss03_skill_seekermine.mgraphobject",
+   "glb_sha256": "e3789e4a85916d4001d09bca41cdebc5efe71086904e72b149873977f28e4ec6",
+   "uids": [
+    "D68B02A45D02696B000E5E07C26C79D6"
+   ],
+   "frames": 1,
+   "parts": false
+  },
+  "leg_assault": {
+   "root": "hunter/graph objects/gear/fac_leg_ass_m_npc.mgraphobject",
+   "glb_sha256": "3a77773a15e102bf0a164d3023fe3b10e0ba33034559e63466a63aab97ee58f8",
+   "uids": [
+    "B1046E3B5D9C94F8000389043679B19F"
+   ],
+   "frames": 8,
+   "parts": false
+  },
+  "leg_controller": {
+   "root": "hunter/graph objects/gear/fac_leg_con_m_npc.mgraphobject",
+   "glb_sha256": "b52dedc485b20d143aab48f18ddc3361e8a667d1e6def79a8067e20f479e452c",
+   "uids": [
+    "B1046E3B5D9E017E0003923E1D00548E"
+   ],
+   "frames": 8,
+   "parts": false
+  },
+  "leg_droneoperator": {
+   "root": "hunter/graph objects/gear/fac_leg_rus_f_npc.mgraphobject",
+   "glb_sha256": "9bb100c7419d624e9f756b84fa49cae989a2c9a9e50734ee0b3be6388d2a7acf",
+   "uids": [
+    "B1046E3B5D9E01F700039655A76BE539"
+   ],
+   "frames": 8,
+   "parts": true
+  },
+  "leg_medic": {
+   "root": "hunter/graph objects/gear/fac_leg_med_m_npc.mgraphobject",
+   "glb_sha256": "ebdc9a2bb02f6e02fd13c5e0bbc7b781ad23caa2db21aea70b40adeb5f66731f",
+   "uids": [
+    "B1046E3B5D9E011200038E2A464FC3D0"
+   ],
+   "frames": 8,
+   "parts": true
+  },
+  "leg_rusher": {
+   "root": "hunter/graph objects/gear/fac_leg_lmb_rus_f_npc.mgraphobject",
+   "glb_sha256": "aed1d49c4a8a06dfa1f673b1905a3468ff6e8c99678c56d7beed4b08b98c2576",
+   "uids": [
+    "B1046E3B5D9C957800038B0DECE26CD3"
+   ],
+   "frames": 8,
+   "parts": false
+  },
+  "leg_sniper": {
+   "root": "hunter/graph objects/gear/fac_leg_snp_f_npc.mgraphobject",
+   "glb_sha256": "1b97fe53d7a514337cc2865b7fd1540ec21905fe466af3d1b0f7b985971e983b",
+   "uids": [
+    "B1046E3B5D9C96B000038F222C80C32F"
+   ],
+   "frames": 8,
+   "parts": false
+  },
+  "leg_support": {
+   "root": "hunter/graph objects/gear/fac_leg_lmb_sup_m_npc.mgraphobject",
+   "glb_sha256": "13ed8c397bf547c64bfa10a778ecad11c06edc45fe817e01b2422cd7d7c588fb",
+   "uids": [
+    "B1046E3B5D9E024100039A6817B4EE23"
+   ],
+   "frames": 8,
+   "parts": true
+  },
+  "leg_supportstation": {
+   "root": "hunter/graph objects/gear/fac_end_lmb_sup_box.mgraphobject",
+   "glb_sha256": "0d070499d7c4e788a46192ff828982fa43650a614ac85b701b8c8c9b1e71b115",
+   "uids": [
+    "5FC82E906385D7770037176DE62273F3",
+    "B1046E3B5DA5D09E0003F2C4E5E1D1B4"
+   ],
+   "frames": 1,
+   "parts": false
+  },
+  "leg_tank": {
+   "root": "hunter/graph objects/gear/fac_leg_tnk_h_npc.mgraphobject",
+   "glb_sha256": "3319add366c4c41c3cf9c0d3178a6a0653214469827c8f0f39c7456482ea174f",
+   "uids": [
+    "B1046E3B5D9E004500038C13B26AECFE"
+   ],
+   "frames": 8,
+   "parts": true
+  },
+  "leg_thrower": {
+   "root": "hunter/graph objects/gear/fac_leg_thr_m_npc.mgraphobject",
+   "glb_sha256": "b1cdcf1d82398695db1fa658989827f058b06f64fe5bcbc45be9f09f27e4f392",
+   "uids": [
+    "B1046E3B5D9C959E00038D164B646FC0"
+   ],
+   "frames": 8,
+   "parts": true
+  },
+  "mil_assault": {
+   "root": "hunter/graph objects/gear/fac_mili_ass_m_npc.mgraphobject",
+   "glb_sha256": "426823150fb71052f6ff3c7b156e5cf8395fbe3a359f26941944e086d9826392",
+   "uids": [
+    "6B33C8FE59661A3C0000F84C3872F057"
+   ],
+   "frames": 8,
+   "parts": false
+  },
+  "mil_boss_alpha_y3s8_engineer": {
+   "root": "hunter/graph objects/gear/fac_mili_yr3s8_target1_npc.mgraphobject",
+   "glb_sha256": "8677dcd023c5ac03bb0bdcd36998da379611192bd08bebb0b1820f2be5dca971",
+   "uids": [
+    "F8D3681860E45D1C0019276E152C3FC7"
+   ],
+   "frames": 8,
+   "parts": true
+  },
+  "mil_boss_beta_y3s8_rpg": {
+   "root": "hunter/graph objects/gear/fac_mili_yr3s8_target2_npc.mgraphobject",
+   "glb_sha256": "d5a703d83f930b6d0b36ff06b6fc1c554349665dadb1b44af66ff70a26c5b3a1",
+   "uids": [
+    "F8D3681860E45F49001927BF6D14C2F5"
+   ],
+   "frames": 8,
+   "parts": false
+  },
+  "mil_boss_bravo_y4s11_engineer": {
+   "root": "hunter/graph objects/gear/mil_boss_bravo_y4s11_engineer_npc.mgraphobject",
+   "glb_sha256": "45e7100d4366eb29e35baca83b69b0aaacab06218b533b42fb255c49b938efc0",
+   "uids": [
+    "A212B2286349240E001BB6CD537442D5"
+   ],
+   "frames": 8,
+   "parts": false
+  },
+  "mil_boss_charlie_y3s8_heavyweapons": {
+   "root": "hunter/graph objects/gear/fac_mili_yr3s8_target3_npc.mgraphobject",
+   "glb_sha256": "ccc4f2e80de17a30bf488e0619a3eecb2c5587f795ad8de25d93c1a649589084",
+   "uids": [
+    "F8D3681860E460A3001927FD207630C1"
+   ],
+   "frames": 8,
+   "parts": true
+  },
+  "mil_boss_delta_y3s8_sniper": {
+   "root": "hunter/graph objects/gear/fac_mili_yr3s8_target4_npc.mgraphobject",
+   "glb_sha256": "575ac908a377e168a5d459789e81b292b62b1c20a185d8b18a85ae66c060693c",
+   "uids": [
+    "F8D3681860E461FA0019283A40FB7F96"
+   ],
+   "frames": 8,
+   "parts": false
+  },
+  "mil_boss_delta_y4s11_sniper": {
+   "root": "hunter/graph objects/gear/fac_mili_auntie_delta_sniper_yr4s11_npc.mgraphobject",
+   "glb_sha256": "8897ed15d7c3ea15c602296d8fff8d63837517fcd2f7d4644e381deb23d842ed",
+   "uids": [
+    "A212B22863493411001C5829B72A92F7"
+   ],
+   "frames": 8,
+   "parts": false
+  },
+  "mil_engineer": {
+   "root": "hunter/graph objects/gear/fac_mili_eng_m_npc.mgraphobject",
+   "glb_sha256": "6afc8495dd7c620cfe793e95888c6584b7085bebf3187e9c2b5510981b14ad2c",
+   "uids": [
+    "6B33C8FE59848F7A00042E80F5ED6626"
+   ],
+   "frames": 8,
+   "parts": true
+  },
+  "mil_heavyweapons": {
+   "root": "hunter/graph objects/gear/fac_mili_hev_m_npc.mgraphobject",
+   "glb_sha256": "8a2a937f607ea22c93604d537c472fe0c9e29f1d38baf447b28f1ec14224c9ed",
+   "uids": [
+    "6B33C8FE5982EC2400025A0C989DEBCA"
+   ],
+   "frames": 8,
+   "parts": true
+  },
+  "mil_immobilizer": {
+   "root": "hunter/graph objects/gear/fac_mili_imo_m_npc.mgraphobject",
+   "glb_sha256": "0ba27534e5503c51dcf69bd392d3b7dbd9c84aa8bac9aeae2b698bc7ac831e21",
+   "uids": [
+    "6B33C8FE5A37B90400050272CA420C73"
+   ],
+   "frames": 8,
+   "parts": true
+  },
+  "mil_medic": {
+   "root": "hunter/graph objects/gear/fac_mili_med_m_npc.mgraphobject",
+   "glb_sha256": "b8a2d5cf4a426f9bf7bb3a484f7c2f3c450d78ded9bd67a15cc50fae8053f6e7",
+   "uids": [
+    "6B33C8FE59B13CA700049E763B35F09C"
+   ],
+   "frames": 8,
+   "parts": true
+  },
+  "mil_rpg": {
+   "root": "hunter/graph objects/gear/fac_mili_rpg_f_npc.mgraphobject",
+   "glb_sha256": "e25b18c81eee91a6e3235f0e30059ef347eeb37f76cf20f9d9e176ee4b69b77c",
+   "uids": [
+    "6B33C8FE5A391EAE0000B7BAD7816B97"
+   ],
+   "frames": 8,
+   "parts": true
+  },
+  "mil_rusher": {
+   "root": "hunter/graph objects/gear/fac_mili_rus_m_npc.mgraphobject",
+   "glb_sha256": "78f34146a3b13c83b55b5c98922b461e7e2ead7bbe892ec90acb75f55ca71e29",
+   "uids": [
+    "6B33C8FE596724F00000F762DBA479FA"
+   ],
+   "frames": 8,
+   "parts": false
+  },
+  "mil_sniper": {
+   "root": "hunter/graph objects/gear/fac_mili_snp_f_a1_npc.mgraphobject",
+   "glb_sha256": "d2fd8cbcf60a38d844c9aff30e7c3c057ebd61772b13dc41b4be5b621e9483c0",
+   "uids": [
+    "6B33C8FE59675EF10000F88DFB906548"
+   ],
+   "frames": 8,
+   "parts": false
+  },
+  "mil_tank": {
+   "root": "hunter/graph objects/gear/fac_mili_tnk_h_npc.mgraphobject",
+   "glb_sha256": "395c9f1e11b9fbe0f68fdf404f2f2093c1edc4fc5c43251a452908831a44101f",
+   "uids": [
+    "6B33C8FE598440D80000F6A57455AE2F"
+   ],
+   "frames": 8,
+   "parts": true
+  },
+  "mil_thrower": {
+   "root": "hunter/graph objects/gear/fac_mili_thr_f_npc.mgraphobject",
+   "glb_sha256": "39b26d994935f692e7ad5b4d1f3716ebab82fd7222253f78648b8bdd9d6852b9",
+   "uids": [
+    "6B33C8FE59675DCF0000F74B82E5F9BD"
+   ],
+   "frames": 8,
+   "parts": true
+  },
+  "mil_turret": {
+   "root": "hunter/graph objects/gear/fac_mili_tur_s_a1.mgraphobject",
+   "glb_sha256": "34c5c726ea5e60e5e739f70969d22293760e925374ea91ab2bb33312a383ff7b",
+   "uids": [
+    "6B33C8FE59AEC9B700030437A064DEE3"
+   ],
+   "frames": 1,
+   "parts": false
+  },
+  "mm41_ratqueen_seekermine_explosive": {
+   "root": "hunter/graph objects/character/si_se_exp.mgraphobject",
+   "glb_sha256": "e3789e4a85916d4001d09bca41cdebc5efe71086904e72b149873977f28e4ec6",
+   "uids": [
+    "6B33C8FE5B69478400080DAD5D4C32D4",
+    "949AEC1164C8E0FA000412B39C87FE92",
+    "96C6A7A35DB6F13F0005B7069D18F8D5"
+   ],
+   "frames": 1,
+   "parts": false
+  },
+  "ninc01_assaultdrone_b08_L": {
+   "root": "hunter/graph objects/character/si_dr_ass_ninc01.mgraphobject",
+   "glb_sha256": "634be8762f47bb789f983f627fa4ecfebee8d113ca7a5d3d54aad4a96b0b7b0a",
+   "uids": [
+    "5FC82E906406CE060003AACB2745FF5A"
+   ],
+   "frames": 1,
+   "parts": false
+  },
+  "ninc01_boss02_drone_bombardier": {
+   "root": "hunter/graph objects/character/si_dr_ass.mgraphobject",
+   "glb_sha256": "dc6b6182acde1767d8b19bb64fcfd9ba480289031db8af1560ccd3373da7a055",
+   "uids": [
+    "5FC82E9062F0C6D800133944B041FD03",
+    "6B33C8FE5B6947A40008AA9B6CFD2E78",
+    "96C6A7A35DB6BCC1000397E7489F04A0"
+   ],
+   "frames": 1,
+   "parts": false
+  },
+  "ninc01_boss02_drone_guardian": {
+   "root": "hunter/graph objects/character/w_npc_dr_bomb_ninc01.mgraphobject",
+   "glb_sha256": "8cf9c953fdd6fde8c52fda825e1de84bd341523a761cc9b7d66c4176b7153bc7",
+   "uids": [
+    "5FC82E9062E27F7D0003BF61041DBC57"
+   ],
+   "frames": 1,
+   "parts": false
+  },
+  "ninc01_turret_sniper": {
+   "root": "rogue/graph objects/character/sk_turret_ninc01.mgraphobject",
+   "glb_sha256": "67f2451df51fcbb8c3a50a76812fa5d65051a502e5ce83ec4300a25635d3a244",
+   "uids": [
+    "5FC82E90632953230052872D6EA9451B"
+   ],
+   "frames": 1,
+   "parts": false
+  },
+  "npc_drone_asssault": {
+   "root": "hunter/graph objects/character/si_dr_ass.mgraphobject",
+   "glb_sha256": "634be8762f47bb789f983f627fa4ecfebee8d113ca7a5d3d54aad4a96b0b7b0a",
+   "uids": [
+    "6B33C8FE5B6947E5000A5FB83065C316",
+    "96C6A7A35DB6BA72000390D2FF9F340A"
+   ],
+   "frames": 1,
+   "parts": false
+  },
+  "npc_drone_gas": {
+   "root": "hunter/graph objects/character/si_dr_ass.mgraphobject",
+   "glb_sha256": "dc6b6182acde1767d8b19bb64fcfd9ba480289031db8af1560ccd3373da7a055",
+   "uids": [
+    "C54B7AE26A0EF47C0003F501FD932A0A"
+   ],
+   "frames": 1,
+   "parts": false
+  },
+  "npc_drone_guardian": {
+   "root": "hunter/graph objects/character/si_dr_ass.mgraphobject",
+   "glb_sha256": "6ea68aaa0f05ed410bc3c86e61486e102da77ec59807f8da0bda959b17b653ba",
+   "uids": [
+    "6B33C8FE5B6947F4000A697ED3F7105E",
+    "96C6A7A35DB6C8570003A83F0E2C0FDE"
+   ],
+   "frames": 1,
+   "parts": false
+  },
+  "npc_drone_reflector": {
+   "root": "hunter/graph objects/character/si_dr_ass.mgraphobject",
+   "glb_sha256": "6ea68aaa0f05ed410bc3c86e61486e102da77ec59807f8da0bda959b17b653ba",
+   "uids": [
+    "C54B7AE26A0EF9B4000404AACBA6F9E9"
+   ],
+   "frames": 1,
+   "parts": false
+  },
+  "npc_drone_repair": {
+   "root": "hunter/graph objects/character/si_dr_ass.mgraphobject",
+   "glb_sha256": "cbbaa007f63c00be60250dc1e879523bc4b8d8c3e227170dad9ccf44c574bce7",
+   "uids": [
+    "6B33C8FE5B6947D30009CE028988EC5A",
+    "96C6A7A35DB6C5AA0003A134DA0C130D"
+   ],
+   "frames": 1,
+   "parts": false
+  },
+  "npc_firefly_blind": {
+   "root": "hunter/graph objects/character/si_ff_base.mgraphobject",
+   "glb_sha256": "25dc4739975d21853c3eb84be8ccbc96750f26d257b20c14f79a5d40ef5994aa",
+   "uids": [
+    "96C6A7A35BE1C241000442E2EF267969",
+    "96C6A7A35DB6F7690005CCD3954B8A37"
+   ],
+   "frames": 1,
+   "parts": false
+  },
+  "npc_firefly_hardpoint": {
+   "root": "hunter/graph objects/character/si_ff_base.mgraphobject",
+   "glb_sha256": "4726162640f0a81dc710dc1e1ae0e05415d28f6e0f3cd7692b41b49b9ca9d273",
+   "uids": [
+    "96C6A7A35BE1C25F000443CD92440E71"
+   ],
+   "frames": 1,
+   "parts": false
+  },
+  "npc_firefly_magneticshrapnel": {
+   "root": "hunter/graph objects/character/si_ff_base.mgraphobject",
+   "glb_sha256": "35ad7ae94f499201b4214581240721517b0d96abb2ac02e200425646bdaef209",
+   "uids": [
+    "96C6A7A35BE1C272000444B857A7C395"
+   ],
+   "frames": 1,
+   "parts": false
+  },
+  "npc_hive_electronicdefense": {
+   "root": "hunter/graph objects/prop/si_hi_was.mgraphobject",
+   "glb_sha256": "b6f22b0ef988a70599730560a91ad3a99563201fc9c5ffd711c2c9023917e679",
+   "uids": [
+    "6B33C8FE5B694838000C14D50D931CCB"
+   ],
+   "frames": 1,
+   "parts": false
+  },
+  "npc_hive_leech": {
+   "root": "hunter/graph objects/prop/si_hi_was.mgraphobject",
+   "glb_sha256": "37cd35d0956e6a10c50627536f32e38e69c8c215ec0c6638ef7d558e41fa7d68",
+   "uids": [
+    "C54B7AE26A0F0430000409855EEBACFE"
+   ],
+   "frames": 1,
+   "parts": false
+  },
+  "npc_hive_repair": {
+   "root": "hunter/graph objects/prop/si_hi_was.mgraphobject",
+   "glb_sha256": "ddf219384636609c667e861db5c7332644ef5efa9e6a39b3f54f66c5e1c5c606",
+   "uids": [
+    "6B33C8FE5B69487A000DC9EF761449B3",
+    "96C6A7A35DB6F0040005B1F2756C417F"
+   ],
+   "frames": 1,
+   "parts": false
+  },
+  "npc_hive_revive": {
+   "root": "hunter/graph objects/prop/si_hi_was.mgraphobject",
+   "glb_sha256": "fec10e009272e2d54abbf605161ee70a8e8447ffb13ac2725560bce085b391f6",
+   "uids": [
+    "6B33C8FE5B694889000E471614557BE9"
+   ],
+   "frames": 1,
+   "parts": false
+  },
+  "npc_hive_wasp": {
+   "root": "hunter/graph objects/prop/si_hi_was.mgraphobject",
+   "glb_sha256": "d00fdd7a1c50428355cdab3d1a0e77960825deaad6221e8e9cf9f8d7637d1c3e",
+   "uids": [
+    "6B33C8FE5B694899000E6474A8DB4E1D",
+    "96C6A7A35DB6EE190005A36C3206C235"
+   ],
+   "frames": 1,
+   "parts": false
+  },
+  "npc_lt_trap_explosive": {
+   "root": "hunter/graph objects/character/npc_trap.mgraphobject",
+   "glb_sha256": "efc26be5f4e86b17922db5a74985db1a6d1ee64731587846e10d1b765cd417ff",
+   "uids": [
+    "A21C7E1F6627EA7100037A253FB667A7",
+    "C54B7AE268527BC90007E416A2604BF5"
+   ],
+   "frames": 1,
+   "parts": false
+  },
+  "npc_seekermine_airburst": {
+   "root": "hunter/graph objects/character/si_se_exp.mgraphobject",
+   "glb_sha256": "c03a7219e4d452302d6c0f1f007fcbe2d01466618c5e8de7b0fb21ba4ff21e5e",
+   "uids": [
+    "6B33C8FE5B69474C000663B098F8BB67",
+    "96C6A7A35DB6F5610005C54C2FAFF782"
+   ],
+   "frames": 1,
+   "parts": false
+  },
+  "npc_seekermine_armorrepair": {
+   "root": "hunter/graph objects/character/si_se_exp.mgraphobject",
+   "glb_sha256": "d02f2d01bd563d7104874f88e80c03a91dd787fcf18a7ec612adb566e249a0cf",
+   "uids": [
+    "6B33C8FE5B694770000773958AA642B3",
+    "96C6A7A35DB6F3930005C02895489FA9"
+   ],
+   "frames": 1,
+   "parts": false
+  },
+  "npc_seekermine_blackout": {
+   "root": "hunter/graph objects/character/si_se_exp.mgraphobject",
+   "glb_sha256": "560f7acaf70a8bd8a85ec218d890a502716fe74d0578ae336e431f07db792c44",
+   "uids": [
+    "C54B7AE26A0EF60D0003FE89B5B3105F"
+   ],
+   "frames": 1,
+   "parts": false
+  },
+  "npc_seekermine_cluster": {
+   "root": "hunter/graph objects/character/si_se_exp.mgraphobject",
+   "glb_sha256": "47a81ab2682b134816dafad21ebba6bc0211d382307dd412732588bc95e0aaf9",
+   "uids": [
+    "C54B7AE26A0F064B0003979D43D53431"
+   ],
+   "frames": 1,
+   "parts": false
+  },
+  "npc_trap_shock": {
+   "root": "hunter/graph objects/character/si_tr_sho.mgraphobject",
+   "glb_sha256": "efc26be5f4e86b17922db5a74985db1a6d1ee64731587846e10d1b765cd417ff",
+   "uids": [
+    "96C6A7A35DD7D6B90005E3B520CA0304",
+    "96C6A7A35DD7D7000005E6C6EF278A43",
+    "96C6A7A35DD7D71A0005E8E31DCED884",
+    "96C6A7A35E57D14B0003A2D4EDA77F52",
+    "C54B7AE26A0EFBE2000406AC303C5DC6"
+   ],
+   "frames": 1,
+   "parts": false
+  },
+  "npc_turret_assault": {
+   "root": "rogue/graph objects/character/sk_turret.mgraphobject",
+   "glb_sha256": "d99b47417c550a33b31d187db0a821e2b0561901868bc9f51ed6e0f5084d8551",
+   "uids": [
+    "6B33C8FE5B6946B800026E5F2253F7B9",
+    "96C6A7A35DB6DC910003AD4E22F670DD"
+   ],
+   "frames": 1,
+   "parts": false
+  },
+  "npc_turret_flame": {
+   "root": "rogue/graph objects/character/sk_turret_flamethrower.mgraphobject",
+   "glb_sha256": "ecf80e6d676f3447680f4091783e3740fc3a2e34896ae017c221d5f6d5cb64d2",
+   "uids": [
+    "6B33C8FE5B6946F800049DB1CFC7124C",
+    "96C6A7A35DB6DE2D0003B569222E4BF6"
+   ],
+   "frames": 1,
+   "parts": false
+  },
+  "npc_turret_mortar": {
+   "root": "rogue/graph objects/character/sk_turret.mgraphobject",
+   "glb_sha256": "6dc06fb395eb8a907241f78bdf1d9e18715cb8238d33d954eaa5829bfb451815",
+   "uids": [
+    "6B33C8FE5B6946D30003859904E6A0D5",
+    "96C6A7A35DB6E09E0003BE7093BDD84C"
+   ],
+   "frames": 1,
+   "parts": false
+  },
+  "npc_turret_sniper": {
+   "root": "rogue/graph objects/character/sk_turret.mgraphobject",
+   "glb_sha256": "67f2451df51fcbb8c3a50a76812fa5d65051a502e5ce83ec4300a25635d3a244",
+   "uids": [
+    "6B33C8FE5B6947130005408A261E246F",
+    "96C6A7A35DB6E2360003C4874773486E"
+   ],
+   "frames": 1,
+   "parts": false
+  },
+  "player_decoy_distraction_male": {
+   "root": "hunter/graph objects/character/si_dc_dis_male.mgraphobject",
+   "glb_sha256": "1661361e15606bdd6b6301c34b433a2495bc7d3b10a5976c13b58d971484bd3e",
+   "uids": [
+    "544DB9085DE7DCDD0003E3F07CD5E5B1"
+   ],
+   "frames": 1,
+   "parts": false
+  },
+  "rik_assault": {
+   "root": "hunter/graph objects/gear/fac_rike_ass_m_npc.mgraphobject",
+   "glb_sha256": "1f6e861c2c469ed7d34e73ff9a1d0b6e2e3b6fee58fd96d6ee685a524e0f8777",
+   "uids": [
+    "96C6A7A35D148F7F0006E0118C1B814B"
+   ],
+   "frames": 8,
+   "parts": false
+  },
+  "rik_decoy_distraction_assault": {
+   "root": "hunter/graph objects/character/si_dc_rike_ass_char.mgraphobject",
+   "glb_sha256": "e83a4bd91490bb0d31c4779773c30e46100990fa5a03b6fa4325e1f7812e1883",
+   "uids": [
+    "96C6A7A35DD7EB4F000B1D139801A449"
+   ],
+   "frames": 1,
+   "parts": false
+  },
+  "rik_heavyweapons": {
+   "root": "hunter/graph objects/gear/fac_rike_hev_m_npc.mgraphobject",
+   "glb_sha256": "b869c3e142731743474f42f90c5e1b705279bffa1e19dd8b7594c0f8c50224ae",
+   "uids": [
+    "96C6A7A35D14B7CA00071979D8CE63B3"
+   ],
+   "frames": 8,
+   "parts": true
+  },
+  "rik_leader_male": {
+   "root": "hunter/graph objects/gear/fac_rike_lead_m_npc.mgraphobject",
+   "glb_sha256": "71bd015823edb70e8067b167575989c45e8c334d11ce1be5c870c50dc880c0dc",
+   "uids": [
+    "96C6A7A35D289B150003D56A35D089D0"
+   ],
+   "frames": 8,
+   "parts": false
+  },
+  "rik_rusher": {
+   "root": "hunter/graph objects/gear/fac_rike_rus_f_npc.mgraphobject",
+   "glb_sha256": "a1baf9923ea1f2833813979640a32eeed989b7059b250d2e55a95b1e52208f24",
+   "uids": [
+    "96C6A7A35D149DD30006EB227A153B34"
+   ],
+   "frames": 8,
+   "parts": false
+  },
+  "rik_sniper": {
+   "root": "hunter/graph objects/gear/fac_rike_snp_m_npc.mgraphobject",
+   "glb_sha256": "8ba836c73a0bba176f79fcb8df016a0695f0887c974c32279377f2431d4f382c",
+   "uids": [
+    "96C6A7A35D14A06C0006F92E80A4E75D"
+   ],
+   "frames": 8,
+   "parts": true
+  },
+  "rik_stationarymg": {
+   "root": "hunter/graph objects/prop/fac_rike_stationarymg.mgraphobject",
+   "glb_sha256": "9cbbb197366f3bf2023e9e9e5ed9e608ef148f9dbd9a2bca4fd0feb079abeec5",
+   "uids": [
+    "96C6A7A35D14BC590007229E22DD8907"
+   ],
+   "frames": 1,
+   "parts": true
+  },
+  "rik_tank": {
+   "root": "hunter/graph objects/gear/fac_rike_tnk_h_npc.mgraphobject",
+   "glb_sha256": "9239ae98e04c0f87ad2bd4506783c6506bb8004dda256f456c344fec7dbbcea8",
+   "uids": [
+    "96C6A7A35D14A2410007034211E894E6"
+   ],
+   "frames": 8,
+   "parts": true
+  },
+  "rik_thrower": {
+   "root": "hunter/graph objects/gear/fac_rike_thr_f_npc.mgraphobject",
+   "glb_sha256": "543ad0874569f32eba2785856b1411c24b72ff74d8d18e203eef230f669e3913",
+   "uids": [
+    "96C6A7A35D14B52B00070F5EF0765CEA"
+   ],
+   "frames": 8,
+   "parts": true
+  },
+  "rog_boss_alpha_y2s1_rogueagent": {
+   "root": "hunter/graph objects/gear/fac_endg_rog_y2s1_target1_npc.mgraphobject",
+   "glb_sha256": "1d208d447ff4cbccd74aefb98c3d52d7c12057776fc4381ab3fce729cf0c32e0",
+   "uids": [
+    "96C6A7A35DC2CEE80007E9FF4BA87604"
+   ],
+   "frames": 8,
+   "parts": false
+  },
+  "rog_boss_alpha_y2s2_rogueagent": {
+   "root": "hunter/graph objects/gear/fac_endg_rog_f_y2s2_target1_a1_npc.mgraphobject",
+   "glb_sha256": "e741269e0655fb1d0146ce415ad3779b1702f207e4701c3e4240ab9e2cb25b05",
+   "uids": [
+    "96C6A7A35DC2D5EA000399ECAF0CA788"
+   ],
+   "frames": 8,
+   "parts": false
+  },
+  "rog_boss_alpha_y2s3_rogueagent": {
+   "root": "hunter/graph objects/gear/fac_endg_rog_y2s3_target1_npc.mgraphobject",
+   "glb_sha256": "a7304fa6078f4c0b19e2e35dd966797bac93db51465163d24e619f5731ee1fb1",
+   "uids": [
+    "96C6A7A35DC2D61C00039D044F33E051"
+   ],
+   "frames": 8,
+   "parts": false
+  },
+  "rog_boss_alpha_y2s4_rogueagent": {
+   "root": "hunter/graph objects/gear/fac_endg_rog_y2s4_target1_npc.mgraphobject",
+   "glb_sha256": "0ade00b453920d7c233f2dd630f71bd9bcf927985fc5c838dfc3270a327d2595",
+   "uids": [
+    "96C6A7A35DC2D64800039F20EE77E6CD"
+   ],
+   "frames": 8,
+   "parts": false
+  },
+  "rog_boss_alpha_y8s3_rogueagent": {
+   "root": "hunter/graph objects/gear/fac_endg_rog_y8s3_m_a1_npc.mgraphobject",
+   "glb_sha256": "a4b131b92c4df70e86ae49a8df40667c92b96322e14b0ee07fb1ae78e303d725",
+   "uids": [
+    "F966A4EA6AA270430003D77CF49B3A3C"
+   ],
+   "frames": 8,
+   "parts": false
+  },
+  "rog_boss_bravo_y2s1_rogueagent": {
+   "root": "hunter/graph objects/gear/fac_endg_rog_y2s1_target2_npc.mgraphobject",
+   "glb_sha256": "bd4fa0bc922290eb8b01ec2efbe44e1616e0b8712d4f677acb552d59dc38490b",
+   "uids": [
+    "96C6A7A35DC2CFAF0007F02A1C6CE672"
+   ],
+   "frames": 8,
+   "parts": false
+  },
+  "rog_boss_bravo_y2s2_rogueagent": {
+   "root": "hunter/graph objects/gear/fac_endg_rog_f_y2s2_target2_a1_npc.mgraphobject",
+   "glb_sha256": "095a35cca6a65600d6cb600eaeaaa2d84ada811b8cfb5895be704ffdea815406",
+   "uids": [
+    "96C6A7A35DC2D54F000393AB60F6ED67"
+   ],
+   "frames": 8,
+   "parts": false
+  },
+  "rog_boss_bravo_y2s3_rogueagent": {
+   "root": "hunter/graph objects/gear/fac_endg_rog_y2s3_target2_npc.mgraphobject",
+   "glb_sha256": "851c824879f5344781b2bd994e6e6a3cb01df2785dffd5c5f843909c1aeab884",
+   "uids": [
+    "96C6A7A35DC2D58A000395BDAD8EF939"
+   ],
+   "frames": 8,
+   "parts": false
+  },
+  "rog_boss_bravo_y2s4_rogueagent": {
+   "root": "hunter/graph objects/gear/fac_endg_rog_y2s4_target2_npc.mgraphobject",
+   "glb_sha256": "a491365baafc507eea9483772ee13b428abd1ce30b1dbf2bacfdd7139199a55f",
+   "uids": [
+    "96C6A7A35DC2D5B2000397CF37FD9876"
+   ],
+   "frames": 8,
+   "parts": false
+  },
+  "rog_boss_bravo_y8s3_rogueagent": {
+   "root": "hunter/graph objects/gear/fac_endg_rog_y8s3_m_b1_npc.mgraphobject",
+   "glb_sha256": "a2cc428cd667f19888e56230c6fdc0f0d72c7d81146f238c6fcf5bdb5dad8fa3",
+   "uids": [
+    "F966A4EA6AA273210003E4DDFD492CE3"
+   ],
+   "frames": 8,
+   "parts": false
+  },
+  "rog_boss_charlie_y2s1_rogueagent": {
+   "root": "hunter/graph objects/gear/fac_endg_rog_y2s1_target3_npc.mgraphobject",
+   "glb_sha256": "dafe9e349f6c967be4cfbad6852258b2d249fb13e252c76c72f4ab59c2e5bce8",
+   "uids": [
+    "96C6A7A35DC2D7850003AC9C4B516EA4"
+   ],
+   "frames": 8,
+   "parts": false
+  },
+  "rog_boss_charlie_y2s2_rogueagent": {
+   "root": "hunter/graph objects/gear/fac_endg_rog_m_y2s2_target3_a1_npc.mgraphobject",
+   "glb_sha256": "6cae00b63ee0090316ae536734a7cc805b48d4da14f155f666e896e9af35307f",
+   "uids": [
+    "96C6A7A35DC2D7C30003AEB05B2D66EC"
+   ],
+   "frames": 8,
+   "parts": false
+  },
+  "rog_boss_charlie_y2s3_rogueagent": {
+   "root": "hunter/graph objects/gear/fac_endg_rog_y2s3_target3_npc.mgraphobject",
+   "glb_sha256": "cffefedf12b7538a1395a058b6fd4b1dcca9539d11d2e84cc7a4ad1231acd964",
+   "uids": [
+    "96C6A7A35DC2D7E80003B0C25DDCB189"
+   ],
+   "frames": 8,
+   "parts": false
+  },
+  "rog_boss_charlie_y2s4_rogueagent": {
+   "root": "hunter/graph objects/gear/fac_endg_rog_y2s4_target3_npc.mgraphobject",
+   "glb_sha256": "020bea646f2588f3b541e7c31cbc82f22e6f60334b03b8ae226fb93e50ebbd72",
+   "uids": [
+    "96C6A7A35DC2D8120003B2D44552828B"
+   ],
+   "frames": 8,
+   "parts": false
+  },
+  "rog_boss_charlie_y8s3_rogueagent": {
+   "root": "hunter/graph objects/gear/fac_endg_rog_y8s3_m_c1_npc.mgraphobject",
+   "glb_sha256": "0aea0194062038d41dd149d02718be568687d94f738edd65a622a30d87f7b259",
+   "uids": [
+    "F966A4EA6AA2947D0003D2CAA44B1D70"
+   ],
+   "frames": 8,
+   "parts": false
+  },
+  "rog_boss_delta_y2s1_rogueagent": {
+   "root": "hunter/graph objects/gear/fac_endg_rog_y2s1_target4_npc.mgraphobject",
+   "glb_sha256": "23eafcdae9aac7f3f9007e8302457a1a1da93d409a21d944e0648275c278613d",
+   "uids": [
+    "96C6A7A35DC2D69A0003A23AAB6C8EE5"
+   ],
+   "frames": 8,
+   "parts": false
+  },
+  "rog_boss_delta_y2s2_rogueagent": {
+   "root": "hunter/graph objects/gear/fac_endg_rog_m_y2s2_target4_a1_npc.mgraphobject",
+   "glb_sha256": "38a07a044604a801666cabf9fd37700cd89d1da276385448a656b6b4f31e4dda",
+   "uids": [
+    "96C6A7A35DC2D6CC0003A4562113CE2B"
+   ],
+   "frames": 8,
+   "parts": false
+  },
+  "rog_boss_delta_y2s3_rogueagent": {
+   "root": "hunter/graph objects/gear/fac_endg_rog_y2s3_target4_npc.mgraphobject",
+   "glb_sha256": "70a629c8752a0ee586a31aa2d4de70780e18f56211d18883079d3985efcc2e9c",
+   "uids": [
+    "96C6A7A35DC2D7010003A76E9A710A25"
+   ],
+   "frames": 8,
+   "parts": false
+  },
+  "rog_boss_delta_y2s4_rogueagent": {
+   "root": "hunter/graph objects/gear/fac_endg_rog_y2s4_target4_npc.mgraphobject",
+   "glb_sha256": "9d9e88aad6fdc4bb4762321ae20a1ed1ca89eefff60a569730b758c60753c405",
+   "uids": [
+    "96C6A7A35DC2D7270003A98ADEE5E353"
+   ],
+   "frames": 8,
+   "parts": false
+  },
+  "rog_boss_delta_y8s3_rogueagent": {
+   "root": "hunter/graph objects/gear/fac_endg_rog_y8s3_f_d1_npc.mgraphobject",
+   "glb_sha256": "16d688268b32d66a98bae3b70f0835d49f0cc504fe51c0c590f8edc2225224ec",
+   "uids": [
+    "F966A4EA6AA295BA0003D3C2F8062B4C"
+   ],
+   "frames": 8,
+   "parts": false
+  },
+  "rog_boss_echo_y8s3_rogueagent": {
+   "root": "hunter/graph objects/gear/fac_endg_rog_y8s3_m_e1_npc.mgraphobject",
+   "glb_sha256": "fd3f610e462a1dfe2c859829c8e513a8e5bc48189ef4d317e987da756f142242",
+   "uids": [
+    "F966A4EA6AA295D90003D3D3E5FB78AA"
+   ],
+   "frames": 8,
+   "parts": false
+  },
+  "rog_boss_foxthrot_y8s3_rogueagent": {
+   "root": "hunter/graph objects/gear/fac_endg_rog_y8s3_f_f1_npc.mgraphobject",
+   "glb_sha256": "c840d2959fd9b12c2fb9cd3279b377877093858c20087f0883cd27bbe9248249",
+   "uids": [
+    "F966A4EA6AA296020003D3E2C667DB31"
+   ],
+   "frames": 8,
+   "parts": false
+  },
+  "und_assault": {
+   "root": "hunter/graph objects/gear/fac_undg_ass_m_npc.mgraphobject",
+   "glb_sha256": "a1982fa54dcf24ad9c13a36f6ab1cf5fd845972292bb8e8893211992edec810f",
+   "uids": [
+    "6B33C8FE59F1C4B80000E5221159E430"
+   ],
+   "frames": 8,
+   "parts": false
+  },
+  "und_boss_krampuslauf_tank_h": {
+   "root": "hunter/graph objects/gear/fac_undg_tnk_boss_krampuslauf_h_npc.mgraphobject",
+   "glb_sha256": "e68c3fd3a1a924a422c0f5bb006675e6122bf300a2158893e63c18c51e41e393",
+   "uids": [
+    "C54B7AE26909EE4E0003D5FCCD2B638F"
+   ],
+   "frames": 8,
+   "parts": true
+  },
+  "und_rusher": {
+   "root": "hunter/graph objects/gear/fac_undg_rus_m_npc.mgraphobject",
+   "glb_sha256": "35a3524bee204b44f5a23ea16645812721559900a621ccc49864ceb2fe72c4de",
+   "uids": [
+    "6B33C8FE59F1C4C80000E555C8A122EE"
+   ],
+   "frames": 8,
+   "parts": false
+  },
+  "und_tank": {
+   "root": "hunter/graph objects/gear/fac_undg_tnk_h_npc.mgraphobject",
+   "glb_sha256": "c5c84d978a2357f4fe0cb220f59a669990fd8a126b75c0036ebc6b97cfd49009",
+   "uids": [
+    "6B33C8FE59F1C4ED0000E5C0F2CE1947"
+   ],
+   "frames": 8,
+   "parts": true
+  },
+  "und_thrower": {
+   "root": "hunter/graph objects/gear/fac_undg_thr_m_npc.mgraphobject",
+   "glb_sha256": "96d8114c9a46f129085bf2ced44fd4470fce114966a2d1a2375e0afcffa37392",
+   "uids": [
+    "6B33C8FE59F1C4DD0000E58BD1DC320E"
+   ],
+   "frames": 8,
+   "parts": true
+  }
+ },
+ "sprites": {
+  "classes.png": "32716de598a9f29927f5d10ddfe88adf169546a1d5d8d2aedfc329b3c1b398e0",
+  "devices.png": "b9ce36af063c6e834e01bd446e14695d97e05dd4fbdc9baa26ddaf0101cae2a5",
+  "initial.png": "8a29e2525362accbd113022bf2827c01049ed957f1306d6b90a3996ea5194c16"
+ }
+}

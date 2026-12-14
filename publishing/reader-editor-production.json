@@ -25,6 +25,9 @@
         "source": "ui/brand-sets/brand-sets.js"
       }
     ],
+    "enemy_atlas": {
+      "prefix": "TD2EnemyAtlas"
+    },
     "tier_list": {
       "title": "Gadget:TD2TierList.js",
       "file": "TD2TierList.js",
