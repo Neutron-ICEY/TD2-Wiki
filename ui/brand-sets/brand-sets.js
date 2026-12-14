@@ -1621,7 +1621,7 @@
   var reduced = matchMedia('(prefers-reduced-motion: reduce)');
   var entries = new Map();
   var navbox = null;
-  var simulatorPanels = [];
+  var motionPanels = [];
   var pending = false;
   function schedule() {
     if (pending) return;
@@ -1645,7 +1645,7 @@
       entries.set(link, {window: window, text: text, distance: -1, animation: null});
       resize.observe(window);
     });
-    simulatorPanels.forEach(function (root) {
+    motionPanels.forEach(function (root) {
       root.querySelectorAll('.td2-name-window').forEach(function (window) {
         if (entries.has(window)) return;
         entries.set(window, {window: window, text: window.firstElementChild, distance: -1, animation: null});
@@ -1681,22 +1681,29 @@
   function attachNavbox() {
     var current = document.querySelector('#mw-content-text .td2-navbox');
     // The previous published simulator still uses the two ID selectors during rollout.
-    var panels = document.querySelectorAll('.td2-simulator :is([data-sim=loadoutPanel], [data-sim=slotDrawerBody], #loadoutPanel, #slotDrawerBody)');
-    if (current === navbox && panels.length === simulatorPanels.length &&
-        simulatorPanels.every(function (panel, i) { return panel === panels[i]; })) return;
+    var panels = new Set(document.querySelectorAll('.td2-simulator :is([data-sim=loadoutPanel], [data-sim=slotDrawerBody], #loadoutPanel, #slotDrawerBody)'));
+    // Dynamic lists replace their rows inside a stable, named panel.
+    document.querySelectorAll('.mw-parser-output .td2-name-window').forEach(function (clip) {
+      if (clip.closest('.td2-navbox, .td2-simulator')) return;
+      var panel = clip.closest('.mw-parser-output [id]');
+      if (panel) panels.add(panel);
+    });
+    if (current === navbox && panels.size === motionPanels.length &&
+        motionPanels.every(function (panel) { return panels.has(panel); })) return;
     changes.disconnect();
     navbox = current;
-    simulatorPanels = Array.from(panels);
+    motionPanels = Array.from(panels);
     if (navbox) changes.observe(navbox, {subtree: true, childList: true, attributes: true, attributeFilter: ['hidden']});
-    simulatorPanels.forEach(function (panel) { changes.observe(panel, {subtree: true, childList: true}); });
+    motionPanels.forEach(function (panel) { changes.observe(panel, {subtree: true, childList: true}); });
     schedule();
   }
-  document._td2NavboxMotion = attachNavbox;
+  // Mount callbacks may run just before the first rows are inserted.
+  document._td2NavboxMotion = function () { queueMicrotask(attachNavbox); };
   reduced.addEventListener('change', schedule);
   document.addEventListener('visibilitychange', schedule);
   document.fonts.ready.then(schedule);
   document.fonts.addEventListener('loadingdone', schedule);
-  attachNavbox();
+  document._td2NavboxMotion();
   }
 }());
 

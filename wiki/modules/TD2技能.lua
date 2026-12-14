@@ -35,7 +35,8 @@ local function rail(frame, family, corners)
     local count = 0
     for _ in ipairs(family.variants) do count = count + 1 end
     local out = {'<div class="td2-skill-rail"><div class="td2-frame td2-surface td2-skill-family">' .. corners ..
-        '<div class="td2-skill-card-head">' .. esc(family.name) .. '</div><div class="td2-skill-banner">' ..
+        '<div class="td2-skill-card-head"><span>' .. esc(family.name) .. '</span><span class="td2-skill-english" lang="en">' ..
+        esc(family.english) .. '</span></div><div class="td2-skill-banner">' ..
         picture(family.banner,'440px') .. '</div><span class="td2-skill-family-count" title="变体数">' .. string.format('%02d',count) .. '</span></div>'}
     local badge = frame:expandTemplate{title='TD2图标',args={['类别']='state',['键']='proficient'}}
     for _,v in ipairs(family.variants) do
@@ -196,8 +197,8 @@ function p.render(frame)
     if not f then error('技能族资料身份未配置') end
     local corners = frame:expandTemplate{title='TD2边框角节点',args={}}
     local out = {f.untranslated and frame:expandTemplate{title='未汉化',args={}} or '',
-        '<div class="td2-brand td2-skills td2-control-palette td2-inspector" data-td2-inspector="skill" data-brand="' .. esc(f.page) .. '"><div class="td2-skill-english" lang="en">' ..
-        esc(f.english) .. '</div>', title('技能属性'), workbench(frame,args,f,corners), attachments(frame,args,f,corners)}
+        '<div class="td2-brand td2-skills td2-control-palette td2-inspector" data-td2-inspector="skill" data-brand="' .. esc(f.page) .. '">',
+        title('技能属性'), workbench(frame,args,f,corners), attachments(frame,args,f,corners)}
     if f.skins[1] then
         out[#out+1] = title('技能外观') .. '<ul class="td2-skill-skins">'
         for _,s in ipairs(f.skins) do

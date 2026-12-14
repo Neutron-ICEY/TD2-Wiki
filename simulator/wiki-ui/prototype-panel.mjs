@@ -196,7 +196,6 @@ export function summarizeSlotPrototype(catalog, protoDb, manifest, protoState) {
 
   return {
     augName, augIcon, augmentLevel: protoState.augmentLevel ?? 1,
-    canIncreaseLevel: (protoState.augmentLevel ?? 1) < (protoDb.system.xp?.myPrototypeMaxLevel ?? 10),
     layoutName, ordTalentUid, ordTalentName, ordTalentIcon,
     talentReplacedBySchematic, chips,
   };

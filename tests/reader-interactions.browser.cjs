@@ -35,6 +35,18 @@ async function checkRole(page, role) {
   assert.equal(await page.evaluate(() => mw.config.get('wgPageName')), '技能/无人机');
   const editable = role === 'admin';
   assert.equal(await page.locator('#ca-edit:visible, #td2-js-edit-entry:visible').count(), editable ? 2 : 0);
+  if (editable) {
+    const gaps = await page.locator('#td2-page-actions').evaluate(row => {
+      const buttons = [...row.querySelectorAll('button, a')].filter(el => !el.closest('.td2-inspector-mode') && el.checkVisibility());
+      const edges = buttons.map(el => {
+        const rect = el.getBoundingClientRect(), box = getComputedStyle(el), dots = getComputedStyle(el,'::after');
+        return [rect.left+parseFloat(box.borderLeftWidth)+parseFloat(dots.left), rect.right-parseFloat(box.borderRightWidth)-parseFloat(dots.right)];
+      });
+      return edges.slice(1).map(([left],i) => left-edges[i][1]);
+    });
+    assert.equal(gaps.length,2);
+    assert.ok(gaps.every(gap => gap >= 2), JSON.stringify(gaps));
+  }
   const expected = ['复制链接', ...(editable ? ['编辑表单', '编辑源码'] : []), 'PvE', '切换 PvE / PvP', 'PvP'];
   const focus = [];
   for (const label of expected) {
@@ -66,6 +78,29 @@ async function checkFixture(page, name, test, id) {
   assert.deepEqual(results.filter(row => !row.pass), [], name);
 }
 
+async function checkListMotion(page) {
+  await page.emulateMedia({reducedMotion: 'no-preference'});
+  const panel = page.locator('#test-names');
+  await page.evaluate(() => {
+    const root = document.createElement('div');
+    root.id = 'test-names';
+    document.querySelector('.mw-parser-output').prepend(root);
+    document._td2NavboxMotion();
+    root.innerHTML = '<span class="td2-name-window" style="display:block;overflow:hidden;width:40px">' +
+      '<span class="td2-name-motion" style="display:inline-block;white-space:nowrap">一段放不下的名称</span></span>';
+  });
+  const animationCount = count => page.waitForFunction(expected =>
+    document.querySelector('#test-names .td2-name-motion').getAnimations().length === expected, count);
+  await animationCount(1);
+  await panel.evaluate(root => root.replaceChildren(root.firstElementChild.cloneNode(true)));
+  await animationCount(1);
+  await page.emulateMedia({reducedMotion: 'reduce'});
+  await animationCount(0);
+  await page.emulateMedia({reducedMotion: 'no-preference'});
+  await animationCount(1);
+  await panel.evaluate(root => { root.remove(); document._td2NavboxMotion(); });
+}
+
 async function check() {
   const assets = new Map(['reader.js', 'reader.css', 'skin.css', 'common.css', 'preview-collapsible.js'].map(name => [name, read(name)]));
   assert.equal(assets.get('reader.js'), fs.readFileSync(path.join(__dirname, '../ui/brand-sets/brand-sets.js'), 'utf8'), '请重建 Reader 预览');
@@ -95,6 +130,7 @@ async function check() {
     await page.goto(base + 'guide.html');
     report.guide = {heading: await page.locator('#firstHeading h1').textContent(), title: await page.title()};
     assert.deepEqual(report.guide, {heading: '配装伤害模拟器 · 使用指南', title: '计算器/配装伤害模拟器/使用指南'});
+    await checkListMotion(page);
     await checkFixture(page, 'sections', 'reader_sections.browser.js', 'results');
     for (const name of ['equipment-index', 'weapon-index']) await checkFixture(page, name, 'navbox-highlight.browser.js', 'highlight-results');
     assert.deepEqual(report.errors, []);

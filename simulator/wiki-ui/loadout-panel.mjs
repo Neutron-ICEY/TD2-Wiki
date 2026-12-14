@@ -2,7 +2,7 @@ import {buildEquippedPrototype, equippedTalentUids, linkedWhiplash, weaponDestin
 import {grantOptions, slotNames, weaponSlots} from '../catalog.mjs';
 import {
   defaultGear, defaultWeapon, equippedModel, fittingMods, gearModOptions,
-  gearRollSlots, resolveFighter, weaponRollSlots,
+  gearRollSlots, negotiatorMarkCap, resolveFighter, weaponRollSlots,
 } from '../loadout.mjs';
 import {pickerArt} from '../../ui/calculators/picker-art.mjs';
 import {fetchData} from './platform.mjs';
@@ -10,10 +10,12 @@ import {searchRows} from '../../ui/search/index.mjs';
 import {WHIPLASH} from '../extra-mechanisms.mjs';
 import {loadedMagazineCapacity,fighterParadox,formatExpectedShots} from '../paradox.mjs';
 import {describeTalent, setTalentParents} from '../mechanisms.mjs';
+import {binaryModes} from './loadout-jobs.mjs';
+import {collectTeamContributions, renderTeamPanel} from './team-panel.mjs';
 import {
   ATTRIBUTE_GROUPS, BUILD_COLOR_PRESETS, CATEGORY_NAMES, EXTRA_OVERRIDE_DEFS, WEAPON_SLOT_NAMES,
   QUALITY_NAMES, STAT_LABELS, TALENT_INLINE_PARAMS, WEAPON_SOCKET_NAMES, assetUrl, attributeColor, badge, buildColorValue, editorChoice, editorRow, equipmentRollEditor, el, rollIconKey, socketField, talentSlot, findSpecWeaponTier3,
-  fmt, fmtPct, formatEquipmentAttribute, gearIconUrl, gearQualityKey, isNamedItemTalent, isNonDpsTalent,
+  fmt, fmtPct, formatEquipmentAttribute, gearIconUrl, gearQualityKey, isNamedItemTalent,
   isSpecWeaponDamageNode, renderTalentTooltip, specDisplayName, syncSpecWeaponNode, talentIconUrl,
   rangeControl, setRangeValue, uiIconUrl, weaponQualityKey,
 } from './ui-helpers.mjs';
@@ -27,8 +29,6 @@ import {equipmentQualityOptions, prototypeOptions, prototypeText} from '../proto
 
 const GEAR_GRID_ORDER = ['mask', 'backpack', 'chest', 'gloves', 'holster', 'kneepads'];
 const inactiveWeapons = new WeakMap();
-const openDetailsState = new Map();
-const batchSelectionState = {sec: '暴击机率', mod: null, aug: null};
 
 // Specialization-exclusive weapon attachments (native attachment UID -> owning specialization UID).
 const SPEC_EXCLUSIVE_MODS = {
@@ -46,7 +46,7 @@ function isModAllowedForSpec(modUid, specUid) {
   return !requiredSpec || requiredSpec === specUid;
 }
 
-function persistentDetails(key, defaultOpen, summaryNode, ...children) {
+function persistentDetails({details: openDetailsState}, key, defaultOpen, summaryNode, ...children) {
   const isOpen = openDetailsState.has(key) ? openDetailsState.get(key) : defaultOpen;
   const det = el('details', {className: 'hud-details', open: isOpen}, summaryNode, ...children);
   det.addEventListener('toggle', () => { openDetailsState.set(key, det.open); });
@@ -187,7 +187,7 @@ function smartSwapWeapon(catalog, oldWeapon, newWeaponDef, specUid = null) {
   return next;
 }
 
-/** Resolve fighter safely by auto-disabling non-DPS & unadapted fixed talents on a cloned build. */
+/** Resolve with the host's talent policy on a cloned build. */
 export function resolveBuildSafe(catalog, build, slot = build.active ?? 'primary', prepareBuildFn = null) {
   const prepared = prepareBuildFn ? prepareBuildFn(build) : build;
   return resolveFighter(catalog, prepared, slot);
@@ -446,7 +446,7 @@ function inventorySlot(classes, quality, props, ...content) {
     quality === 'prototype' ? prototypeTileLayers() : null, ...content);
 }
 
-// Native prototype_tile_bg layers: the static circuit texture plus two sweeps that only run while the augment can level up.
+// Both card types use the prototype circuit sweeps as a quality marker, including at maximum level.
 function prototypeTileLayers() {
   const layers = el('span', {className: 'proto-tile-layers', 'aria-hidden': 'true'},
     ...['proto-tile-pattern', 'proto-tile-sweep', 'proto-tile-sweep is-second'].map(className => el('span', {className})));
@@ -527,7 +527,7 @@ function renderWeaponCard(ctx, slot, main) {
   const art = manifest.weapons[entry.uid] ?? manifest.weapons[w.uid];
   const grants = grantOptions(catalog, w.uid, w.quality);
   const talentUids = grants.fixed.length ? grants.fixed : (entry.talent ? [entry.talent] : []);
-  const card = inventorySlot('is-weapon-card' + (main ? ' is-active-weapon' : '') + (protoSum?.canIncreaseLevel ? ' is-proto-upgradable' : ''), qKey,
+  const card = inventorySlot('is-weapon-card' + (main ? ' is-active-weapon' : ''), qKey,
     {'data-slot': slot, 'aria-label': role + ' · ' + w.name, onClick: open});
 
   // Middle column: Weapon Core (core:weapon) -> Weapon Minor (weapon:minor) -> Schematic Add
@@ -645,7 +645,7 @@ function renderGearCard(ctx, {slot, rows, item, piece, proto}) {
     inventoryLines('vacant-slot-lines', 'M0 0 L100 100 M0 100 L100 0'));
   const qKey = proto ? 'prototype' : gearQualityKey(item, catalog.combat.sets[item.wikiId]);
   const talents = equippedTalentUids(catalog, piece, item.quality);
-  return inventorySlot('is-gear-card' + (proto?.canIncreaseLevel ? ' is-proto-upgradable' : ''), qKey, {onClick: open, 'data-slot': slot, 'aria-label': `${slotNames[slot]} · ${name}`},
+  return inventorySlot('is-gear-card', qKey, {onClick: open, 'data-slot': slot, 'aria-label': `${slotNames[slot]} · ${name}`},
     el('div', {className: 'inventory-card gear-card-2col'},
       el('div', {className: 'card-identity'},
         itemHeading(name, qKey === 'named' ? '顶级' : QUALITY_NAMES[qKey], slotIcon, slotNames[slot], Boolean(item.rule?.id?.startsWith('named:'))),
@@ -714,11 +714,10 @@ function classifyTalentOrigin(catalog, build, uid) {
   return {group: 3, qCls: 'is-q-highend', isNamedPerfect: isNamedItemTalent(catalog, uid)};
 }
 
-const binaryModes = [['off', '禁用'], ['auto', '启用']];
 
 function talentModeSwitch(name, mode, options, change, lockedOff = false) {
   return el('div', {className: 'segmented segmented-sm talent-mode-seg', role: 'group',
-    'aria-label': name + (options === binaryModes ? '开关' : '状态')},
+    'aria-label': name + (options.length === 2 ? '开关' : '状态')},
     ...options.map(([value, label]) => el('button', {type: 'button',
       className: value === mode ? 'active' + (value === 'auto' ? '' : ' is-' + value) : '',
       'aria-pressed': String(mode === value), disabled: value === 'off' && lockedOff,
@@ -756,6 +755,7 @@ function renderBonusesAndTalentsSection(container, ctx, fighter) {
   const visibleControls = fighter.controls.filter(c =>
     !['passive', 'itemCount'].includes(c.def.adapter) && !specTalentUids.has(c.def.uid),
   );
+  visibleControls.push(...(ctx.policy.carried?.(ctx, fighter) ?? []));
   const protoAugs = collectBuildPrototypeAugments(protoDb, manifest, build, fighter.sums.augmentEfficiency ?? 0);
   const activeAugments = protoAugs.dps.filter(aug => !aug.carried);
   const totalTalents = visibleControls.length + activeAugments.length + protoAugs.nonDps.length;
@@ -783,7 +783,7 @@ function renderBonusesAndTalentsSection(container, ctx, fighter) {
           ? `${effect.pieces}件`
           : (u.virtual ? `${u.pieces}+${u.virtual}件` : `${u.pieces}件`);
       const value = Number(effect.value);
-      // 套装名 · 件数（胶囊，样式见 sim.css .set-bonus-count）· 词条名 · 数值；件数自带分隔，不再用「·」
+      // 套装名 · 件数（胶囊，样式见 workbench.css .set-bonus-count）· 词条名 · 数值；件数自带分隔，不再用「·」
       bonusList.append(el('span', {className: 'set-bonus-pill' + (isBrand ? ' is-brand' : '')},
         el('span', {className: 'set-bonus-set'}, set?.name ?? ''),
         el('span', {className: 'set-bonus-count'}, pieceTag),
@@ -800,12 +800,16 @@ function renderBonusesAndTalentsSection(container, ctx, fighter) {
     .sort((a, b) => (a.origin.group - b.origin.group) || (a.idx - b.idx));
 
   const list = el('div', {className: 'talent-control-list'});
-  const hasNegotiatorChest = fighter.controls.some(c => c.def.adapter === 'negotiatorChest' && c.control.mode !== 'off');
+  const neg = fighter.controls.find(c => c.def.adapter === 'negotiator');
+  const markCap = neg && negotiatorMarkCap(neg.def, fighter.controls);
+  const fieldMarks = ctx.policy.fieldMarks;
+  // Omitted marks mean the native cap in a field, or just the primary for solo damage.
+  const minStoredMarks = fieldMarks ? 1 : 2;
 
   const renderControlRow = ({entry: {def, control}, origin}) => {
-    const nonDps = isNonDpsTalent(def);
+    const excluded = ctx.policy.exclude(def);
     const stored = (build.talents ?? []).find(t => t.uid === def.uid);
-    const current = stored ?? control;
+    const current = stored ?? (ctx.policy.hostTalent?.(def) ? {mode: 'auto'} : control);
     const curMode = current.mode === 'off' ? 'off' : current.mode === 'max' ? 'max' : 'auto';
     const isEnabled = curMode !== 'off';
 
@@ -819,31 +823,35 @@ function renderBonusesAndTalentsSection(container, ctx, fighter) {
     const parentInactive = parent && !fighter.controls.some(c => c.def.adapter === parent && c.control.mode !== 'off');
     if (parentInactive) {
       ctrlNodes.push(badge('需启用四件套', '', '装备并启用对应四件套后生效'));
-    } else if (nonDps) {
-      if (def.adapter === 'plague') ctrlNodes.push(badge('不计入伤害计算', '', '瘟疫叠层、跳伤和传播的实战差异较大，仅计算武器子弹伤害'));
+    } else if (excluded) {
+      const hint = ctx.policy.excludedHint?.(def);
+      if (hint) ctrlNodes.push(badge(ctx.policy.excludedLabel, '', hint));
       else if (def.displayTag === 'fixed-active') ctrlNodes.push(badge('固定生效', '', '已计入装备属性'));
       else if (['pending', 'unknown'].includes(def.scope) || !def.scope && (def.displayTag === 'baseline-only' || !def.adapter && !def.outsideWeaponDps && def.status !== 'outside'))
         ctrlNodes.push(badge('机制未计入', 'warn', def.reason));
-      else ctrlNodes.push(badge('不计入伤害计算', '', def.reason));
+      else ctrlNodes.push(badge(ctx.policy.excludedLabel, '', def.reason));
     }
 
-    if (!nonDps && !parentInactive) {
+    if (!excluded && !parentInactive) {
       if (def.adapter === 'negotiator' && isEnabled) {
-        const cap = hasNegotiatorChest ? 5 : 3;
-        const curMarks = clamp(Number(current.marks ?? 1) || 1, 1, cap);
+        const cap = markCap;
+        const curMarks = fieldMarks && current.marks == null ? 0 : clamp(Number(current.marks) || 1, 1, cap);
         const mSel = el('select', {
           style: {width: 'auto', minHeight: '24px', fontSize: '12px'},
-          title: '总标记目标数（含主目标；额外标记暴击伤害直接结算至主目标）',
+          'aria-label': '总标记数',
+          title: fieldMarks ? '含主目标。开启派生传伤后按距离分配其余标记。' : '总标记目标数（含主目标；额外标记暴击伤害直接结算至主目标）',
           onChange: () => {
-            const val = clamp(Number(mSel.value) || 1, 1, cap);
-            if (curMode === 'max') setTalentEntry({uid: def.uid, mode: 'max', ...(val > 1 && {marks: val})});
-            else setTalentEntry(val === 1 ? null : {uid: def.uid, mode: 'auto', marks: val});
+            const val = Number(mSel.value);
+            const explicit = val >= minStoredMarks;
+            setTalentEntry(curMode === 'max' || explicit
+              ? {uid: def.uid, mode: curMode, ...(explicit && {marks: val})} : null);
             onTalentChange();
           },
-        }, ...Array.from({length: cap}, (_, i) => i + 1).map(n => el('option', {
+        }, fieldMarks && el('option', {value: '0', selected: !curMarks}, '按上限（' + cap + '）'),
+        ...Array.from({length: cap}, (_, i) => i + 1).map(n => el('option', {
           value: String(n),
           selected: curMarks === n,
-        }, n === 1 ? '1 标记（仅主目标）' : `${n} 标记（+${n - 1} 传递）`)));
+        }, n === 1 ? '1 标记（仅主目标）' : n + ' 标记（+' + (n - 1) + ' 传递）')));
         ctrlNodes.push(el('span', {className: 'muted'}, '总标记数'), mSel);
       }
 
@@ -864,37 +872,30 @@ function renderBonusesAndTalentsSection(container, ctx, fighter) {
       const applyMode = nextMode => {
         if (nextMode === 'off') {
           setTalentEntry({uid: def.uid, mode: 'off'});
-        } else if (nextMode === 'max') {
-          const extra = def.adapter === 'negotiator' && current.marks > 1
-            ? {marks: clamp(current.marks, 1, hasNegotiatorChest ? 5 : 3)}
-            : {};
-          setTalentEntry({uid: def.uid, mode: 'max', ...extra});
         } else {
-          if (def.adapter === 'negotiator' && current.marks > 1) {
-            setTalentEntry({uid: def.uid, mode: 'auto', marks: clamp(current.marks, 1, hasNegotiatorChest ? 5 : 3)});
-          } else {
-            setTalentEntry(null);
-          }
+          const explicit = def.adapter === 'negotiator' && current.marks >= minStoredMarks;
+          const extra = explicit ? {marks: clamp(current.marks, 1, markCap)} : {};
+          setTalentEntry(nextMode === 'max' || explicit ? {uid: def.uid, mode: nextMode, ...extra} : null);
         }
-        if (def.adapter === 'negotiatorChest' && nextMode === 'off') {
-          const negotiator = fighter.controls.find(c => c.def.adapter === 'negotiator');
-          const markControl = build.talents.find(t => t.uid === negotiator?.def.uid);
-          if (markControl?.marks > 3) markControl.marks = 3;
+        if (def.adapter === 'negotiatorChest' && nextMode === 'off' && neg) {
+          const markControl = build.talents.find(t => t.uid === neg.def.uid);
+          const baseCap = negotiatorMarkCap(neg.def, []);
+          if (markControl?.marks > baseCap) markControl.marks = baseCap;
         }
         onTalentChange();
       };
 
-      const options = def.adapter === 'bighorn' ? [['off', '禁用'], ['auto', '关镜'], ['max', '开镜']]
-        : def.hasDynamicState && def.adapter !== 'coyote' ? [['off', '禁用'], ['auto', '实战'], ['max', '满层']] : binaryModes;
+      const options = ctx.policy.modes(def);
+      if (isEnabled) ctx.policy.talentInputs?.(ctx, def, ctrlNodes);
       const weapon = slotWeaponModel(catalog, build);
       const fixed = weapon && ['binary', 'charge', 'bulletKing'].includes(def.adapter)
         && grantOptions(catalog, weapon.uid, weapon.quality).fixed.includes(def.uid);
-      ctrlNodes.push(talentModeSwitch(def.name, options === binaryModes && isEnabled ? 'auto' : curMode, options, applyMode, fixed));
+      ctrlNodes.push(talentModeSwitch(def.name, !options.some(([key]) => key === curMode) && isEnabled ? 'auto' : curMode, options, applyMode, fixed));
     }
 
     list.append(talentCard({name: def.name, quality: origin.qCls, perfect: origin.isNamedPerfect,
       icon: talentIconUrl(manifest, def.uid, def.name), note: renderTalentTooltip(catalog, def),
-      controls: ctrlNodes, off: parentInactive || !nonDps && !isEnabled}));
+      controls: ctrlNodes, off: parentInactive || !excluded && !isEnabled}));
   };
 
   const weaponAugDps = activeAugments.filter(a => a.weapon);
@@ -909,7 +910,7 @@ function renderBonusesAndTalentsSection(container, ctx, fighter) {
     const randomStatus = protoDb.augments[aug.uid].name.en === 'Amalgam';
     list.append(augmentCard(aug, onTalentChange, randomStatus
       ? badge('机制未计入', 'warn', '随机状态的种类、持续时间和派生伤害未模拟')
-      : badge('不计入伤害计算', '', '此强化的面板参数不直接产生普通武器伤害')));
+      : badge(ctx.policy.excludedLabel, '', '此强化的面板参数不直接产生普通武器伤害')));
   }
 
   if (!totalTalents) {
@@ -951,7 +952,7 @@ function renderExtraOverridesSection(container, ctx) {
   const summary = el('summary', {},
     el('span', {}, `额外属性补正${activeCount ? ` · 已调整 ${activeCount} 项` : ''}`),
   );
-  const det = persistentDetails('extra-overrides', activeCount > 0, summary);
+  const det = persistentDetails(ctx.editorState, 'extra-overrides', activeCount > 0, summary);
 
   const body = el('div', {className: 'details-body'});
   const fGrid = el('div', {className: 'form-grid form-grid-tight'});
@@ -1001,42 +1002,6 @@ function renderExtraOverridesSection(container, ctx) {
   container.append(det);
 }
 
-function collectTeamContributions(build, scenario, talentStatus) {
-  const out = [];
-  const team = build?._team ?? scenario?.team;
-  if (!team?.length || !talentStatus) return out;
-  const futureChestDef = [...talentStatus.values()].find(t => t.adapter === 'futureChest');
-  for (const entry of team) {
-    const def = talentStatus.get(entry.uid);
-    if (!def) continue;
-    const p = def.params ?? [];
-    if (def.adapter === 'coyote') {
-      const d = entry.hitDistanceM ?? 10;
-      const near = p[0] ?? 15, mid = p[1] ?? 25;
-      if (d < near) {
-        out.push({stat: 'criticalDamage', value: p[2] ?? 0.25, source: `队友增益 · 群体本能 (0–${near}m)`, _sourceKind: 'team'});
-      } else if (d <= mid) {
-        out.push({stat: 'criticalChance', value: p[3] ?? 0.1, source: `队友增益 · 群体本能 (${near}–${mid}m)`, _sourceKind: 'team'});
-        out.push({stat: 'criticalDamage', value: p[4] ?? 0.1, source: `队友增益 · 群体本能 (${near}–${mid}m)`, _sourceKind: 'team'});
-      } else {
-        out.push({stat: 'criticalChance', value: p[5] ?? 0.25, source: `队友增益 · 群体本能 (${mid}m+)`, _sourceKind: 'team'});
-      }
-    } else if (def.adapter === 'future') {
-      const val = (p[0] ?? 0.15) + (entry.chest ? (futureChestDef?.params?.[2] ?? 0.1) : 0);
-      out.push({stat: 'gearTalentDamage', value: val, source: `队友增益 · 地面控制${entry.chest ? '（含胸甲）' : ''}`, _sourceKind: 'team'});
-    } else if (def.adapter === 'opportunistic') {
-      out.push({stat: 'amplifiedDamage', value: p[0] ?? 0.1, source: `队友增益 · ${def.name}`, _sourceKind: 'team'});
-    } else if (def.adapter === 'overwatch') {
-      out.push({stat: 'gearTalentDamage', value: p[1] ?? 0.12, source: `队友增益 · ${def.name}`, _sourceKind: 'team'});
-    } else if (def.adapter === 'vindictive') {
-      const val = p[1] ?? 0.15;
-      out.push({stat: 'criticalChance', value: val, source: `队友增益 · ${def.name}`, _sourceKind: 'team'});
-      out.push({stat: 'criticalDamage', value: val, source: `队友增益 · ${def.name}`, _sourceKind: 'team'});
-    }
-  }
-  return out;
-}
-
 function renderStatSummarySection(container, ctx, fighter) {
   const {catalog, build, prepareBuild} = ctx;
   if (!fighter) {
@@ -1075,23 +1040,24 @@ function renderStatSummarySection(container, ctx, fighter) {
     magNode = [String(capacity), el('span', {className: 'stat-val-note muted', title}, `（期望容量 ${expCap}）`)];
   }
 
-  const cells = [
-    ['面板单发/齐射', p.pellets > 1 ? `${fmt(p.volley / p.pellets)} ×${p.pellets}` : fmt(p.volley), 'accent'],
-    ['每分钟射速', fmt(p.rpm), ''],
-    ['弹匣容量', magNode, ''],
-    ['装弹 / 空匣', `${(p.reloadMs / 1000).toFixed(2)}s / ${(p.emptyReloadMs / 1000).toFixed(2)}s`, ''],
-    ['暴击机率', chcNode, chcCls],
-    ['暴击伤害', fmtPct(p.criticalDamage), ''],
-    ['爆头伤害', fmtPct(p.headshotDamage), ''],
-    ['有效射程', p.range ? `${fmt(p.range.optimal, 0)}m / ${fmt(p.range.long, 0)}m` : '—', ''],
-    ['对离开掩体目标的伤害', fmtPct(tb.outOfCover), ''],
-    ['对装甲的伤害', fmtPct(tb.ordinaryArmor), ''],
-    ['生命值伤害', fmtPct(tb.health), ''],
-    ['独立增伤补正', `${ampExtra >= 0 ? '+' : ''}${fmtPct(ampExtra)}`, ampExtra !== 0 ? 'accent' : ''],
-  ];
+  const cells = {
+    volley: ['面板单发/齐射', p.pellets > 1 ? `${fmt(p.volley / p.pellets)} ×${p.pellets}` : fmt(p.volley), 'accent'],
+    rpm: ['每分钟射速', fmt(p.rpm), ''],
+    magazine: ['弹匣容量', magNode, ''],
+    reload: ['装弹 / 空匣', `${(p.reloadMs / 1000).toFixed(2)}s / ${(p.emptyReloadMs / 1000).toFixed(2)}s`, ''],
+    criticalChance: ['暴击机率', chcNode, chcCls],
+    criticalDamage: ['暴击伤害', fmtPct(p.criticalDamage), ''],
+    headshotDamage: ['爆头伤害', fmtPct(p.headshotDamage), ''],
+    range: ['有效射程', p.range ? `${fmt(p.range.optimal, 0)}m / ${fmt(p.range.long, 0)}m` : '—', ''],
+    outOfCover: ['对离开掩体目标的伤害', fmtPct(tb.outOfCover), ''],
+    armor: ['对装甲的伤害', fmtPct(tb.ordinaryArmor), ''],
+    health: ['生命值伤害', fmtPct(tb.health), ''],
+    amplifier: ['独立增伤补正', `${ampExtra >= 0 ? '+' : ''}${fmtPct(ampExtra)}`, ampExtra !== 0 ? 'accent' : ''],
+  };
 
   const grid = el('div', {className: 'stat-summary-grid'});
-  for (const [label, val, cls] of cells) {
+  const display = ctx.policy.stats(cells, fighter, ctx);
+  for (const [label, val, cls] of display) {
     const valEl = el('span', {className: 'stat-val ' + cls});
     if (Array.isArray(val)) valEl.append(...val);
     else valEl.textContent = val;
@@ -1102,9 +1068,12 @@ function renderStatSummarySection(container, ctx, fighter) {
   }
   sec.append(grid);
 
-  // Extra stat overrides & team buffs live inside 属性汇总 above 属性分类明细
+  ctx.policy.afterStats?.(sec, ctx, fighter);
   renderExtraOverridesSection(sec, ctx);
-  if (ctx.teamPanel) sec.append(ctx.teamPanel);
+  if (ctx.teamPanel) {
+    renderTeamPanel(ctx);
+    sec.append(ctx.teamPanel);
+  }
 
   // Grouped Attribute Breakdown by Player Category (hide empty / zero categories)
   const fixedModNames = new Map();
@@ -1126,10 +1095,10 @@ function renderStatSummarySection(container, ctx, fighter) {
       ...c,
       _sourceKind: String(c.source ?? '').startsWith('补正 · ') ? 'override' : 'base',
     })),
-    ...collectTeamContributions(build, ctx.scenario, ctx.talentStatus),
+    ...(ctx.teamPanel ? collectTeamContributions(build, ctx.talentStatus) : []),
   ];
 
-  const provDet = persistentDetails('stat-breakdown', false, el('summary', {}, '属性分类明细'));
+  const provDet = persistentDetails(ctx.editorState, 'stat-breakdown', false, el('summary', {}, '属性分类明细'));
   const provBody = el('div', {className: 'details-body'});
 
   for (const grp of ATTRIBUTE_GROUPS) {
@@ -1178,10 +1147,10 @@ function renderStatSummarySection(container, ctx, fighter) {
       }
     }
 
-    const grpDet = persistentDetails('stat-group:' + grp.id, !grp.collapsed,
-      el('summary', {},
+    const grpDet = persistentDetails(ctx.editorState, 'stat-group:' + grp.id, !grp.collapsed,
+      el('summary', {className: 'attr-summary'},
         el('span', {}, grp.title),
-        el('span', {className: 'row-inline', style: {gap: '4px'}}, ...summaryChips.slice(0, 6)),
+        el('span', {className: 'row-inline'}, ...summaryChips.slice(0, 6)),
       ),
     );
     grpDet.style.marginTop = '0';
@@ -1835,6 +1804,7 @@ function renderSpecializationDrawer(body, ctx) {
 /* ==================== Quick Batch Loadout Tools ==================== */
 
 function renderQuickBatchTools(container, ctx) {
+  const batchSelectionState = ctx.editorState.batch;
   const {catalog, protoDb, build, onMutate} = ctx;
   const db = catalog.combat;
 
@@ -2170,7 +2140,7 @@ function renderQuickBatchTools(container, ctx) {
     ),
   );
 
-  const det = persistentDetails('quick-batch-tools', false,
+  const det = persistentDetails(ctx.editorState, 'quick-batch-tools', false,
     el('summary', {}, el('span', {}, '批量设置')),
     body,
   );

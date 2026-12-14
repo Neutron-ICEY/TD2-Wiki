@@ -1,5 +1,6 @@
 * text=auto
 /LICENSES/CC-BY-NC-SA-4.0.txt text eol=lf
+/LICENSES/MIT.txt text eol=lf
 *.py text eol=lf
 *.md text eol=lf
 *.json text eol=lf
@@ -48,6 +49,7 @@ tests/fixtures/equipment-native/rogue/** -text -whitespace
 /data/asset-import/ui-project-copies.json td2-manual
 /docs/equipment-maintenance.md td2-manual
 /docs/skills-maintenance.md td2-manual
+/docs/damage-simulator/配装仇恨模拟器.md td2-manual
 /docs/readme-assets/** td2-manual
 /simulator/data-build.mjs text eol=lf
 /simulator/wiki-ui/compatibility.mjs td2-manual

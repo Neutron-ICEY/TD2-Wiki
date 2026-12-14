@@ -114,8 +114,9 @@ class PlayerAdmissionTests(unittest.TestCase):
         if not (ROOT/'data/damage-simulator/combat.json').is_file():
             return  # The collaboration checkout validates its distributed player sources.
         counts=check_default_inputs(ROOT)
-        self.assertEqual(counts['presets'],2)
-        self.assertEqual(counts['preset_slots'],14)
+        self.assertEqual(counts['presets'],6)
+        # Six armor pieces and a primary per build, plus two holstered Agitators.
+        self.assertEqual(counts['preset_slots'],6 * 7 + 2)
         uid='B005013566FBEFE6000531DB88C1AEAD'
         policy=Admission.load(ROOT)
         policy.reviews[uid]={'status':'excluded'}

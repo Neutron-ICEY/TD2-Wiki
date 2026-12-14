@@ -1,7 +1,7 @@
 #td2-tier {
   --gap:6px; --card-size:96px; --slot-inset:6px; --heading-inset:12px;
   --rank-side:calc(var(--card-size) + 2 * var(--slot-inset));
-  width:100%; max-width:1460px; margin:auto; padding:16px 0 28px;
+  width:100%; max-width:1460px; margin:auto; padding-bottom:28px;
   font:15px/1.45 "TD2 Latin Sansation","PingFang SC","Helvetica Neue",Arial,"Microsoft YaHei",sans-serif;
   color:#fafafa; font-variant-numeric:tabular-nums;
 }
@@ -23,9 +23,9 @@
 @keyframes td2-tier-ready { to { visibility:visible; } }
 
 #td2-tier .mast, #td2-tier .identity, #td2-tier .tl-actions, #td2-tier .tl-bar, #td2-tier .tl-search { display:flex; align-items:center; }
-#td2-tier .mast { position:relative; flex-wrap:wrap; gap:8px; justify-content:space-between; padding:3px 0 14px; }
+#td2-tier .mast { position:relative; flex-wrap:wrap; gap:8px; justify-content:space-between; padding-bottom:14px; }
 #td2-tier .mast .tl-actions { margin-left:auto; }
-#td2-tier .mast::after { content:""; position:absolute; bottom:-2px; inset-inline:0; height:4px; background:var(--a-line); }
+#td2-tier .mast::after { content:""; position:absolute; bottom:var(--td2-node-edge); inset-inline:var(--td2-node-edge); height:var(--td2-frame-node-size); background:var(--a-line); }
 #td2-tier .identity { gap:18px; }
 #td2-tier .tl-logo { width:clamp(136px,12vw,174px); height:44px; object-fit:cover; }
 #td2-tier h1 { padding-left:18px; border-left:1px solid #666; }
@@ -75,7 +75,7 @@
 #td2-tier .tl-search input { background:none; outline:none; padding:0; width:100%; min-width:0; }
 #td2-tier .tl-search input::placeholder { color:#aaa; }
 #td2-tier .tl-search:focus-within { border-color:var(--a-orange); }
-#td2-tier .shelf { --td2-nav-card-min:var(--card-size); padding:3px;
+#td2-tier .shelf { --td2-nav-card-min:var(--card-size); padding:var(--td2-node-buffer); margin:calc(-1 * var(--td2-node-buffer));
     max-height:clamp(250px,46dvh,490px); overflow-y:auto; scrollbar-width:thin; scrollbar-color:#666 #151515;
     overflow-anchor:none; }
 #td2-tier .shelf .td2-navbox-grid { gap:var(--gap); }
@@ -113,7 +113,7 @@
 #td2-tier .sr { clip-path:inset(50%); position:absolute; width:1px; height:1px; overflow:hidden; }
 @media (prefers-reduced-motion:reduce) { #td2-tier button { transition:none !important; } }
 @media (max-height:940px), (max-width:850px) {
-  #td2-tier .mast { padding:0 0 9px; }
+  #td2-tier .mast { padding-bottom:9px; }
   #td2-tier .tl-logo { width:124px; height:35px; }
   #td2-tier .mast button { height:34px; }
   #td2-tier .tl-tabs { margin:12px 0; }
@@ -166,7 +166,7 @@
   #td2-tier .tl-bar.a-sh:has(.return:not([hidden])) .undo, #td2-tier .tl-bar.a-sh:has(.return:not([hidden])) .reset { display:none; }
 }
 @media (max-height:940px), (max-width:850px) {
-  #td2-tier { --card-size:88px; --slot-inset:4px; padding-top:10px; }
+  #td2-tier { --card-size:88px; --slot-inset:4px; }
 }
 @media (max-width:620px) {
   #td2-tier { --card-size:76px; --gap:5px; }

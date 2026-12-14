@@ -28,7 +28,7 @@ const samples = {
   'skill-drone': {kind:'skill', tabs:7, panels:7},
   'skill-shield': {kind:'skill', tabs:4, panels:4}
 };
-const articles = ['home','equipment-index','weapon-index','skill-index','threat','crafting-acquisition','guide',
+const articles = ['home','equipment-index','weapon-index','skill-index','threat','crafting-acquisition','guide','threat-guide',
   'prototype','paradox','resources','mechanic-templates','copyright'];
 const viewports = {desktop:{width:1280,height:900},wiki:{width:970,height:900},mobile:{width:390,height:844}};
 const panels = '[data-td2-inspector-detail],[data-td2-inspector] [data-panel]';
@@ -175,7 +175,14 @@ async function layout(page, slug, facts, viewport) {
     const selector = slug === 'threat' ? '.td2-threat-vision' : '.td2-query';
     measurements.filterButtons = await checkFilterButtons(page,selector);
   }
-  if (slug === 'guide') measurements.callouts = await checkCallouts(page);
+  if (slug === 'guide' || slug === 'threat-guide') {
+    const links = await page.locator('.mw-parser-output a').evaluateAll(as => as.map(a => a.getAttribute('href')));
+    for (const target of slug === 'guide' ? ['../../sim/', 'threat-guide.html'] : ['../../threat/', 'guide.html']) {
+      assert(links.includes(target), slug + ' link to ' + target);
+    }
+    assert(!links.some(href => !href || href === '#' || href.includes('{{')), slug + ' unresolved link');
+    measurements.callouts = await checkCallouts(page, slug);
+  }
   if (['brand-providence','guide','resources'].includes(slug)) {
     const tags = await page.locator('.td2-tag, .td2-resource-tag, .mk-mod .mk-chip').evaluateAll(nodes=>nodes.map(el=>{
       const css = getComputedStyle(el);
@@ -230,7 +237,7 @@ async function layout(page, slug, facts, viewport) {
 // Mock UI blocks: each tag's title row stays on its anchor's line in the label column without overlapping
 // or spilling below the block,
 // and containers narrower than 640px fall back to number badges with a visible legend.
-async function checkCallouts(page) {
+async function checkCallouts(page, slug) {
   const blocks = await page.evaluate(() => {
     const mid = r => r.top + r.height / 2;
     const shown = node => getComputedStyle(node).display !== 'none' && node.getBoundingClientRect().width > 1;
@@ -258,7 +265,10 @@ async function checkCallouts(page) {
         mode: tags.length ? 'line' : legend ? 'legend' : 'none', problems, overflow: co.getBoundingClientRect().right - article.right};
     });
   });
-  assert.equal(blocks.length, 5, 'guide mock UI blocks');
+  assert.equal(blocks.length, slug === 'guide' ? 5 : 1, slug + ' mock UI blocks');
+  const clipped = await page.locator('.mk-select, .mk-field, .mk-search, .mk-track > span').evaluateAll(items =>
+    items.filter(item => item.scrollWidth > item.clientWidth + 1).map(item => item.textContent));
+  assert.deepEqual(clipped, [], slug + ' clipped control labels');
   for (const block of blocks) {
     assert.deepEqual(block.problems, [], block.label);
     assert(block.overflow <= .5, block.label + ' overflow');

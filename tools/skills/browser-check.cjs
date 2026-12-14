@@ -33,13 +33,13 @@ async function main() {
   async function checkWorkbenchGap(page) {
     const {above, below, rem}=await page.evaluate(()=>{
       const heading=document.getElementById('技能属性').closest('h2');
-      const english=document.querySelector('.td2-skill-english').getBoundingClientRect();
+      const reader=document.querySelector('.td2-skills').getBoundingClientRect();
       const card=document.querySelector('.td2-skill-family').getBoundingClientRect();
       const box=heading.getBoundingClientRect();
-      return {above:box.top+parseFloat(getComputedStyle(heading).paddingTop)-english.bottom,
+      return {above:box.top-reader.top,
         below:card.top-box.bottom, rem:parseFloat(getComputedStyle(document.documentElement).fontSize)};
     });
-    assert(Math.abs(above-1.25*rem)<1,'identity to first chapter: '+above);
+    assert(Math.abs(above)<1,'reader starts with the first chapter: '+above);
     assert(Math.abs(below-.8*rem)<1,'weapon chapter spacing above skill cards: '+below);
   }
   const iconIds = families.flatMap(f=>f.variants.flatMap(v=>
@@ -126,6 +126,13 @@ async function main() {
           return a.key==='drone_bombardier_bomb_radius_flat_Bonus'?'米':'';
         };
         const tabs=all('[role=tab]'), root=document.querySelector('.td2-skills');
+        const familyHead=root.querySelector('.td2-skill-family > .td2-skill-card-head');
+        const [zh,en]=familyHead.children;
+        require(all('.td2-skill-english',root).length===1 && en.matches('.td2-skill-english[lang=en]') &&
+          zh.textContent===family.name.zh && en.textContent===family.platform_name.en.trim(),'bilingual family card title');
+        const first=zh.getBoundingClientRect(), second=en.getBoundingClientRect();
+        require(second.height>0 && second.top>=first.bottom &&
+          Math.abs(first.x+first.width/2-second.x-second.width/2)<1,'English name centered below Chinese name');
         const chapters=['技能属性','改造模块',...(family.skins.length?['技能外观']:[]),...(Object.keys(notes).length?['注释']:[]),'技能导航'];
         const toc=all('#toc li a');
         require(JSON.stringify(toc.map(a=>decodeURIComponent(a.hash.slice(1))))===JSON.stringify(chapters),'public sections only in the TOC');
@@ -376,11 +383,10 @@ async function main() {
       const heading=page.getByRole('heading',{level:2,name:/^技能属性/});
       const workbench=page.locator('.td2-skill-workbench');
       const headingBox=await heading.boundingBox(), benchBox=await workbench.boundingBox();
-      const englishBox=await page.locator('.td2-skill-english').boundingBox();
       await checkWorkbenchGap(page);
-      assert(headingBox && benchBox && englishBox && englishBox.y+englishBox.height<=headingBox.y &&
+      assert(headingBox && benchBox &&
         headingBox.y+headingBox.height<=benchBox.y && Math.abs(headingBox.x-benchBox.x)<1 &&
-        Math.abs(headingBox.width-benchBox.width)<1,'visible full-width chapter between English name and workbench');
+        Math.abs(headingBox.width-benchBox.width)<1,'visible full-width chapter above workbench');
       assert.equal(await heading.getByRole('button').count(),0);
       assert(await workbench.isVisible(),'static workbench');
       assert(await page.getByRole('heading',{level:2,name:/^改造模块/}).isVisible(),'next chapter stays visible');

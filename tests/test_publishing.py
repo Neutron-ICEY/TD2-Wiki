@@ -542,9 +542,13 @@ class PublishingTests(unittest.TestCase):
             frontend(8, 'MediaWiki:Gadget-TD2DamageSimulator'), frontend(2302, 'Gadget definition:TD2DamageSimulator'),
             frontend(2300, 'Gadget:TD2DamageSimulator.js'),
             frontend(2300, 'Gadget:TD2DamageSimulatorData-'+candidate_hash[:20]+'.js'),
+            frontend(2300, 'Gadget:TD2ThreatCalculatorStyle-'+candidate_hash[:20]+'.css'),
+            *[frontend(2300, 'Gadget:TD2ThreatCalculator'+kind+'-'+candidate_hash[:20]+'.js')
+              for kind in ('Worker', 'Runtime', 'Data')],
             frontend(2300, 'Gadget:TD2CalculatorStyle-'+candidate_hash[:20]+'.css')]
         unrelated = [
             frontend(2300, 'Gadget:OldReader.js'),
+            frontend(2300, 'Gadget:TD2ThreatCalculatorRuntime-'+('a'*20)+'.js'),
             frontend(2300, 'Gadget:TD2CalculatorShell-'+candidate_hash[:20]+'.js', status='NOT_EXECUTED'),
             frontend(2300, 'Gadget:TD2DamageSimulatorStyle-'+('a'*20)+'.css'),
             frontend(2300, 'Gadget:TD2DamageSimulatorWorker-'+candidate_hash[:20]+'.js')]

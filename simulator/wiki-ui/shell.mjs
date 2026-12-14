@@ -2,8 +2,8 @@ import {calculatorHeader} from '../../ui/calculators/header.js';
 
 let nextId = 0;
 
-export function mountSimulator(root) {
-  const prefix = 'td2-sim-' + ++nextId + '-';
+export function mountSimulator(root, tool) {
+  const prefix = 'td2-' + tool.id + '-' + ++nextId + '-';
   root.innerHTML = `
     <div class="simulator-layout">
         <div class="hud-actions">
@@ -30,17 +30,12 @@ export function mountSimulator(root) {
           <div data-sim="statsPanel"></div>
         </section>
 
-        <section class="pane-analysis" aria-label="战斗场景与模拟结果">
+        <section class="pane-analysis" aria-label="${tool.analysisLabel}">
           <div data-sim="scenarioPanel"></div>
           <div data-sim="resultsPanel"></div>
         </section>
       </main>
     </div>
-
-    <dialog data-sim="chartDialog" class="chart-dialog" aria-labelledby="${prefix}chartDialogTitle">
-      <header class="modal-header"><h2 id="${prefix}chartDialogTitle" data-sim="chartDialogTitle">伤害曲线</h2><button type="button" data-sim="btnCloseCharts" class="hud-btn hud-btn-sm" autofocus>收起</button></header>
-      <div data-sim="enlargedCharts"></div>
-    </dialog>
 
     <div data-sim="slotDrawerBackdrop" class="drawer-backdrop" hidden>
       <aside data-sim="slotDrawer" class="slot-drawer td2-frame" role="dialog" aria-modal="true" aria-labelledby="${prefix}slotDrawerTitle">
@@ -68,8 +63,9 @@ export function mountSimulator(root) {
       </div>
     </div>
   `;
+  tool.decorate?.(root, prefix);
   const actions = root.querySelector('.hud-actions');
   const layout = actions.parentNode;
-  const header = calculatorHeader('配装伤害模拟器', actions);
+  const header = calculatorHeader(tool.title, actions);
   layout.prepend(header);
 }

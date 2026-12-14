@@ -121,8 +121,8 @@
 .td2-proto-terminal > li > b { color: #fff; font-weight: 700; }
 
 /* 原型核心：标准面板 + 四角点；左侧物品区 = 分节标题底，右侧消耗 = 列表行 */
-.td2-proto-core { position: relative; border: 0; border-block: 1px solid var(--a-l-heavy); border-inline: 1px solid var(--a-l-light); background: var(--a-panel); }
-.td2-proto-core::after { content: ""; position: absolute; inset: -2.5px; pointer-events: none; background: var(--a-corners); }
+.td2-proto-core { position: relative; border-block: var(--td2-frame-width) solid var(--a-l-heavy); border-inline: var(--td2-frame-width) solid var(--a-l-light); background: var(--a-panel); }
+.td2-proto-core::after { content: ""; position: absolute; inset: var(--td2-frame-node-offset); pointer-events: none; background: var(--a-corners); }
 .td2-proto-core-id { border-right: 1px solid var(--a-l-light); background: var(--a-sh-bg); }
 .td2-proto-core-id strong { color: #fff; font-weight: 700; }
 .td2-proto-core-id span { color: var(--a-muted); }

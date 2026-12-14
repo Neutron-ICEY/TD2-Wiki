@@ -51,7 +51,8 @@ async function simReady(page) {
   const guide = page.locator('.hud-actions [data-sim=lnkGuide]');
   assert(await guide.isVisible());
   assert.equal(await guide.innerText(), '使用指南');
-  assert.equal(decodeURI(await guide.getAttribute('href')), 'https://td2.huijiwiki.com/wiki/计算器/配装伤害模拟器/使用指南');
+  assert.equal(await guide.getAttribute('href'), new URL('pages/a/guide.html', preview).href);
+  assert.equal(await page.locator('link[rel=help]').getAttribute('href'), '../pages/a/guide.html');
   const version = page.locator('.hud-title-group button.hud-version');
   assert(await version.isVisible());
   assert.equal(await version.textContent(), '');
@@ -388,7 +389,7 @@ async function compareSimulator(browser, report) {
 const hubLinks = {
   'hub-reference': ['equipment-index.html', 'weapon-index.html', 'skill-index.html', 'prototype.html'],
   'hub-mechanics': ['threat.html', 'paradox.html'],
-  'hub-calculators': ['../../sim/', 'guide.html'],
+  'hub-calculators': ['../../sim/', 'guide.html', '../../threat/', 'threat-guide.html'],
   'hub-versions': ['https://www.ubisoft.com/en-us/game/the-division/the-division-2/news-updates/3PTrbamgqs4rzoxSJ3bKQd/the-division-2-spearfall']
 };
 

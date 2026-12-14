@@ -584,15 +584,22 @@ export class Effects {
     // Native parameter slots ordered new, waxing, full, waning.
     return r.p[[0,3,7,1,8,2,6,4,5][r.n]];
   }
-  modifiers(ammo,flags,target,distance) {
+  modifiers(ammo,flags,target,distance,separateHits=false) {
     const w=this.ctx.fighter(),changes={}, q=this.ctx.queue;
-    let amp=1,armorAmp=1;
+    let amp=1,armorAmp=1,blossom;
     const add=(k,v)=>{changes[k]=(changes[k]??0)+v;};
     this.weapons.applyTransfers(changes,w.slot);
     for (const r of this.list) {
       if (r.control.mode==='off') continue;
       const {n,p,t,forced}=r, automatic=this.auto(r);
       const active=condition=>automatic?condition:n>0;
+      if(t==='blossom') {
+        const rate=this.weapons.blossomBonus(r,target);
+        // The shared battlefield settles ChangeHealth separately. Solo combat-pve-7 keeps its combined grid.
+        if(separateHits) blossom={uid:r.def.uid,rate};
+        else amp*=1+rate;
+        continue;
+      }
       amp*=this.weapons.modifier(r,changes,target,distance);
       switch (t) {
       case 'glass':amp*=1+p[0];break;
@@ -705,6 +712,6 @@ export class Effects {
       case 'statusDamage':if(active(statusAffected(flags,target,q.now)))amp*=1+p[0];break;
       }
     }
-    return {changes,amp,armorAmp};
+    return {changes,amp,armorAmp,blossom};
   }
 }

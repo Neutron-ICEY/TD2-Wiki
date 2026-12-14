@@ -1,89 +1,23 @@
-import {activeGearSetEffects} from '../loadout.mjs';
 import {readConfiguration} from '../configuration.mjs';
-import {describeTalent} from '../mechanisms.mjs';
-import {makeDefaultScene} from './presets-loadout.mjs';
-import {equippedTalentUids, applyPrototypeEditors, linkedWhiplash, slotGearItem, slotWeaponModel} from './prototype-state.mjs';
-import {CONDITIONAL_TALENT_ENV, FIXED_DURATION_US, FIXED_SEED, TALENT_INLINE_PARAMS,
-  isNonDpsTalent, syncSpecWeaponNode} from './ui-helpers.mjs';
+import {createLoadoutJobs, normalizeTeam, standardTalentModes} from './loadout-jobs.mjs';
+import {CONDITIONAL_TALENT_ENV, FIXED_DURATION_US, FIXED_SEED, isNonDpsTalent} from './ui-helpers.mjs';
+
+export const damagePolicy = {
+  exclude: isNonDpsTalent,
+  excludedLabel: '不计入伤害计算',
+  excludedHint: def => def.adapter === 'plague' ? '瘟疫叠层、跳伤和传播的实战差异较大，仅计算武器子弹伤害' : null,
+  modes: standardTalentModes,
+  stats: Object.values,
+};
 
 export function createSimulationJobs(catalog, talentStatus) {
-  /** Collect all granted talent UIDs for a loadout build so non-DPS/unadapted talents are cleanly turned off. */
-  function collectGrantedTalents(build) {
-    const uids = new Set();
-    if (build.kind !== 'loadout') {
-      for (const t of build.talents ?? []) uids.add(t.uid);
-      return uids;
-    }
-    const db = catalog.combat;
-    const active = build.active ?? 'primary';
-    const entry = build.weapons?.[active], weapon = slotWeaponModel(catalog, build, active);
-    if (weapon) for (const uid of equippedTalentUids(catalog, entry, weapon.quality)) uids.add(uid);
-    for (const [slot, piece] of Object.entries(build.gear ?? {})) {
-      const item = slotGearItem(catalog, build, slot);
-      if (item) for (const uid of equippedTalentUids(catalog, piece, item.quality)) uids.add(uid);
-    }
-    for (const {effect} of activeGearSetEffects(catalog, build)) {
-      if (effect.value != null) continue;
-      const uid = effect.id.split('_').at(-1).toUpperCase();
-      if (db.talents[uid]) uids.add(uid);
-    }
-    for (const u of build.specialization?.talents ?? []) uids.add(u);
-    return uids;
-  }
-
-  /** Clone a build, attach live Prototype configs, sync spec weapon node, auto-disable non-DPS talents. */
-  function prepareBuild(rawBuild, {burstMax = false} = {}) {
-    const b = structuredClone(rawBuild);
-    applyPrototypeEditors(b, b._prototype);
-    delete b._prototype;
-    for (const field of ['name', 'author', 'tags', 'note', 'talentParameters', '_d2bt', '_team']) delete b[field];
-
-    if (b.kind === 'loadout') {
-      for (const [slot, entry] of Object.entries(b.weapons)) {
-        if (entry) entry.holstered = slot !== (b.active ?? 'primary');
-      }
-      if (b.extraMechanisms?.whiplash && !linkedWhiplash(b)) delete b.extraMechanisms.whiplash;
-    }
-
-    syncSpecWeaponNode(catalog, b);
-    delete b._specWeaponDmg;
-
-    const granted = collectGrantedTalents(b);
-    const byUid = new Map((b.talents ?? []).filter(t => granted.has(t.uid)).map(t => [t.uid, t]));
-
-    for (const uid of granted) {
-      const def = talentStatus.get(uid) ?? describeTalent(catalog, uid);
-      if (['passive', 'itemCount'].includes(def.adapter)) continue;
-      if (isNonDpsTalent(def)) {
-        byUid.set(uid, {uid, mode: 'off'});
-        continue;
-      }
-      const existing = byUid.get(uid);
-      // Respect explicitly disabled talents in BOTH Combat and Theoretical Burst / 4-grid (highest priority)
-      if (existing?.mode === 'off') continue;
-      if (burstMax && def.controls.includes('max')) {
-        const extra = def.adapter === 'negotiator' && existing?.marks > 1 ? {marks: existing.marks} : {};
-        byUid.set(uid, {uid, mode: 'max', ...extra});
-      }
-    }
-    b.talents = [...byUid.values()];
-    return b;
-  }
+  const {inlineConditions, prepareBuild, validateImported} = createLoadoutJobs(catalog, talentStatus, damagePolicy);
 
   function getOocRatio(target) {
     if (typeof target?.outOfCoverRatio === 'number' && Number.isFinite(target.outOfCoverRatio)) {
       return Math.min(1, Math.max(0, target.outOfCoverRatio));
     }
     return target?.outOfCover === false ? 0 : 1;
-  }
-
-  /** Normalize team buffs to always-active [0, durationUs] intervals. */
-  function normalizeTeam(rawTeam, durationUs) {
-    return (rawTeam ?? []).map(e => ({
-      ...e,
-      startUs: 0,
-      endUs: durationUs,
-    }));
   }
 
   /** Build effective scenario applying fixed 60s duration, deterministic expected mode, permanent team buffs, and enabled conditional talent env. */
@@ -124,26 +58,13 @@ export function createSimulationJobs(catalog, talentStatus) {
     s.target.outOfCoverRatio = ratio;
     s.target.outOfCover = ratio > 0;
 
-    // Auto-satisfy environment conditions for any equipped & ENABLED conditional DPS talents
-    const activeAdapters = new Set();
-    const offUids = new Set((build.talents ?? []).filter(t => t.mode === 'off').map(t => t.uid));
-    for (const uid of collectGrantedTalents(build)) {
-      if (offUids.has(uid)) continue;
-      const def = talentStatus.get(uid);
-      if (def && !isNonDpsTalent(def)) activeAdapters.add(def.adapter);
-    }
-
-    for (const adapter of activeAdapters) {
+    // Only damage comparisons assume all supporting conditions are met.
+    const flags = inlineConditions(build, talentParameters, adapter => {
       const envCfg = CONDITIONAL_TALENT_ENV[adapter];
-      if (envCfg) {
-        if (envCfg.condKey) s.conditions[envCfg.condKey] = envCfg.onVal;
-        if (envCfg.targetFlag) s.target[envCfg.targetFlag] = envCfg.onVal;
-      }
-      const paramCfg = TALENT_INLINE_PARAMS[adapter];
-      if (paramCfg) {
-        s.conditions[paramCfg.condKey] = talentParameters[adapter] ?? paramCfg.defaultVal;
-      }
-    }
+      if (envCfg?.condKey) s.conditions[envCfg.condKey] = envCfg.onVal;
+      if (envCfg?.targetFlag) s.target[envCfg.targetFlag] = envCfg.onVal;
+    });
+    Object.assign(s.conditions, flags);
     return s;
   }
 
@@ -156,21 +77,6 @@ export function createSimulationJobs(catalog, talentStatus) {
     return {kind: 'invincible', armorRatio, outOfCoverRatio: getOocRatio(target),
       headEligible: target.headEligible !== false, critEligible: target.critEligible !== false,
       mechanical: target.mechanical === true, aimsAtPlayer: target.aimsAtPlayer};
-  }
-
-  function validateImported(build) {
-    for (const control of build.talents ?? []) {
-      if (!Object.hasOwn(catalog.combat.talents, control.uid)) throw new TypeError('未知天赋策略 · ' + control.uid);
-    }
-    for (const e of build._team ?? []) {
-      const adapter = talentStatus.get(e.uid)?.adapter;
-      if (!['coyote','future','opportunistic','vindictive','overwatch'].includes(adapter) ||
-          e.recipient !== (adapter === 'opportunistic' ? 'target' : 'player') ||
-          e.chest !== undefined && adapter !== 'future' || e.hitDistanceM !== undefined && adapter !== 'coyote')
-        throw new TypeError('无效队友效果 · ' + e.uid);
-    }
-    readConfiguration(catalog, {schema: 2, build: catalog.build,
-      builds: [prepareBuild(build)], scenario: makeDefaultScene()});
   }
 
   function simulationJob(raw, sharedScene) {

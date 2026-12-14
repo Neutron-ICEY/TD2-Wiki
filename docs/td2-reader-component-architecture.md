@@ -36,6 +36,10 @@
 
 Reader 视觉与排版以桌面端灰机 Wiki 为基准。普通窄屏下的换行、间距、图标占位和局部遮挡不单独优化；任务明确要求或出现实际影响操作的布局与交互缺陷时，仍按对应视口做视觉核查。
 
+主命名空间阅读页由 `#firstHeading` 的 `--td2-page-gap` 独自留出分割线到首块内容的 18px。正文、索引和检视器的首块不再加顶距。目录、隐藏占位和章节外壳不计作首章。后续章节保留各自段间距。
+
+Reader 的 `:root` 为页面、计算器和局部样式提供角点几何。以边框盒外缘为起点，方点中心向内半个线宽。无边框侧用 `--td2-node-edge`（线宽减点宽再除以二），有边框侧用 `--td2-frame-node-offset`（再减线宽，换算到内边距边缘）。线宽 1px、点宽 4px 时分别是 −1.5px 和 −2.5px。滚动容器用 `--td2-node-buffer` 留出半个点宽的绘制空间，同量负外边距维持内容对齐。
+
 灰机把 `[[File:]]` 输出为 `span[typeof="mw:File"]`，无链接的图片内层再包一个 `span`。弹性或网格图标容器中的图片按块显示，不受皮肤行高影响。以内联标签开头的源码行会被包进 `<p>`，网格和弹性容器的每一行须以块级标签开头。装饰图和旁边已有名称的图片写 `alt=`；没有相邻名称的语义图标由容器的 `role="img"` 与 `aria-label` 命名；带链接的图片保留替代文字作为链接名称，由样式隐藏加载中显示的文字。`tools.frontend_review` 的离线页面按同样的图片结构和段落规则渲染，并保留皮肤的浅色 `code`。
 
 Node 使用 `equipment-inputs.cjs` 直接读取本地目录；浏览器只加载 `catalog.cjs` 生成的实体身份摘要。完整固定事实由 `projection.cjs` 生成 Reader 数据模块。Runtime 只包含程序、人工字段合同、样式与工具链，普通数据更新不改变 Runtime 版本。正式构建由 `ui/editor/production/build.cjs` 执行（`--verify-inputs` 校验完整输入集与产物，不重新编译），`tools.brand_sets.production` 按 `publishing/reader-editor-production.json` 组装前端资源，Entry 须按实际 Runtime 回读绑定；详见 [Editor 构建](../ui/editor/production/README.md)。Editor 集中回归入口为 `ui/editor/production/formal.test.cjs`，全套离线检查入口为 `tools.verify`。
@@ -48,17 +52,20 @@ Node 使用 `equipment-inputs.cjs` 直接读取本地目录；浏览器只加载
 
 ## 深色原生控件
 
-带表单的新 Wiki 组件在自有根节点使用 `.td2-control-palette`。默认加载的 Reader 样式在该范围和装备 Editor 根节点内提供文字输入、按钮及下拉选项的基础配色。灰机皮肤直接给 `option` 指定深色文字，`color-scheme: dark` 只能选择原生控件外观，因此 `option` 和 `optgroup` 需要显式的文字与不透明底色。浏览器或操作系统可以接管原生菜单高亮。复选框、单选框保留原生绘制，提示文字按字段自身的前景色计算。
+带表单的新 Wiki 组件在自有根节点使用 `.td2-control-palette`。默认加载的 Reader 样式在该范围和装备 Editor 根节点内提供文字输入、按钮及下拉选项的基础配色。灰机皮肤直接给 `option` 指定深色文字，`color-scheme: dark` 只能选择原生控件外观，因此 `option` 和 `optgroup` 需要显式的文字与不透明底色。浏览器或操作系统可以接管原生菜单高亮。提示文字按字段自身的前景色计算。
+
+方案 A 直角复选框只作用于 `.td2-control-palette`、`.td2-atlas`、`.td2-calculator` 和 `#td2-damage-simulator` 内的原生复选框。沿用键盘操作和可见焦点，强制配色时由系统绘制。单选框保留原生外观。
 
 阅读页背景适用于整页，控件样式只作用于自有容器。页头搜索、源码编辑和灰机弹窗由皮肤管理。嵌入平台组件时将其放在自有表单容器之外。`Common.css` 维护站点字体与页脚。业务组件负责布局、按钮语义色及有意设置的字段配色，例如装备 Editor 的浅色输入区和只读字段。
 
-回归时在仓根运行 `node tests/native_controls.browser.cjs edge firefox webkit`，需有可用的 Playwright 运行环境和对应浏览器。用灰机皮肤样本检查控件状态、平台隔离与 390 / 1440 像素视口，再通过计算器浏览器专项检查实际候选中的 Reader 加载和预设计算。
+回归时在仓根运行 `node tests/native_controls.browser.cjs edge firefox webkit`，需有可用的 Playwright 运行环境和对应浏览器。用灰机皮肤样本检查控件状态、平台隔离与 390 / 1440 像素视口，再通过[配装工作台](damage-simulator/前端接入.md#共用配装工作台)的浏览器专项检查两种计算器的 Reader 加载、预设计算和同页隔离。
 
 ## Reader 离线交互与图标对齐
 
 从仓根用 `python -m tools.frontend_review --output dist/<预览目录>/pages` 生成本地页面。使用 Playwright 和 Edge 运行以下检查，灰机模拟器候选按[部署说明](deployment.md)组装。
 
 - `node tests/reader-interactions.browser.cjs dist/<预览目录>` 检查权限、键盘顺序、显示标题、目录、具名锚点和导航高亮。
+- `node tests/page-layout.browser.cjs dist/<预览目录>/pages dist/<灰机模拟器包> [dist/<截图目录>]` 检查 1920、1440、970、390 像素视口下正文和两款配装模拟器的首块顶距、角点中线、分割线端点及横向滚动边界，覆盖带目录占位与章节外壳的技能页。
 - `node tests/icon-alignment.browser.cjs dist/<预览目录>/pages dist/<灰机模拟器包> dist/<报告名>.json` 检查 1280、970、375 像素视口的可见图片、分节标题和属性标签。同行图标与文字的垂直中心差不得超过 2px，水平间隙不得小于 3px。双语名称按整个名称块测量，独立插图、水印与上下布局另计。报告按页面、视口和交互状态记录，同一图片可能多次出现。
 
 ## 从夯到拉

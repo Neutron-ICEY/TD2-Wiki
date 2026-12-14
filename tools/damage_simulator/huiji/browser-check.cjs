@@ -83,6 +83,9 @@ async function firstCalculations(browser, origin) {
           const row = {preset:message.builds[0].id, durationUs:message.scenario.durationUs};
           window.calculations.push(row);
           digest(message).then(hash=>{row.request=hash;});
+          const identityFree = structuredClone(message);
+          delete identityFree.builds[0].id;
+          digest(identityFree).then(hash=>{row.withoutName=hash;});
           const normalized=structuredClone(message), build=normalized.builds[0];
           const uid='6CFEC5E6641C6CDD000AD91900EA2AEE';
           row.shockMode=build.talents.find(t=>t.uid===uid)?.mode??'auto';
@@ -113,7 +116,7 @@ async function firstCalculations(browser, origin) {
       };
     });
     await page.goto(origin+'/tool');
-    await page.waitForFunction(()=>window.calculations.length===4 && window.calculations.every(r=>r.request && r.result && r.comparable && r.output && r.otherInputs));
+    await page.waitForFunction(()=>window.calculations.length===4 && window.calculations.every(r=>r.request && r.result && r.comparable && r.output && r.otherInputs && r.withoutName));
     return await page.evaluate(()=>window.calculations);
   } finally { await page.close(); }
 }
@@ -139,7 +142,7 @@ async function check(candidate, baseline) {
       assert.equal(await page.locator('[data-sim=runStatusText]').textContent(),'模拟已完成',await page.locator('[data-sim=globalAlert]').textContent());
     };
     await idle();
-    assert.deepEqual(await page.locator('.kpi-title').allTextContents(),['常规AR突袭','原型压力突袭']);
+    assert.deepEqual(await page.locator('.kpi-title').allTextContents(),['常规突袭 · 雷神','原型突袭 · 压力莱克星顿']);
     await page.locator('[data-calculator][aria-busy="false"]').waitFor();
     const tags = await page.locator('.td2-calculator-tag:visible, .set-bonus-count:visible').evaluateAll(nodes=>nodes.map(el=>{
       const css = getComputedStyle(el);
@@ -262,9 +265,14 @@ async function check(candidate, baseline) {
         for (const [index,row] of calculations.entries()) {
           const prior=reference[index];
           if (row.result===prior.result) {assert.deepEqual(row,prior);continue;}
+          if (row.preset !== prior.preset && row.ruleset === prior.ruleset) {
+            assert.equal(row.withoutName, prior.withoutName, 'only the display name changed');
+            for (const key of ['avg','shots','expectedShots','output']) assert.equal(row[key], prior[key], key);
+            continue;
+          }
           if (row.request===prior.request && row.ruleset!==prior.ruleset) {
             assert.notEqual(row.runId,prior.runId);
-            if(row.ruleset==='combat-pve-7' && prior.ruleset==='combat-pve-6' && row.preset==='原型压力突袭'){
+            if(row.ruleset==='combat-pve-7' && prior.ruleset==='combat-pve-6' && row.preset==='原型突袭 · 压力莱克星顿'){
               assert.ok(Math.abs(row.expectedShots-296.093719)<0.00001);
               if(row.durationUs===60e6){
                 assert.equal(row.shots,968);
@@ -277,7 +285,7 @@ async function check(candidate, baseline) {
             continue;
           }
           // Only the mode of St. Elmo's shock rounds may differ: they apply shock outside the damage loop.
-          assert.equal(row.preset,'常规AR突袭');
+          assert.equal(row.preset,'常规突袭 · 雷神');
           assert.notEqual(row.shockMode,prior.shockMode);
           assert.ok([row.shockMode,prior.shockMode].includes('off'));
           assert.equal(row.otherInputs,prior.otherInputs);

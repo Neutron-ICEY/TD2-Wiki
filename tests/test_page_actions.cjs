@@ -114,6 +114,7 @@ test('only the visible article label is shortened; the title, URL and clipboard 
   for(const [title,expected,identity] of [
     ['常规装备/5.11 Tactical','5.11 Tactical'], ['游戏资料/装备','装备'],
     ['技能/无人机/前锋','无人机 · 前锋'], ['计算器/配装伤害模拟器/使用指南','配装伤害模拟器 · 使用指南'],
+    ['计算器/配装仇恨模拟器/使用指南','配装仇恨模拟器 · 使用指南'],
     ['常规装备/名称A/B','名称A/B','名称A/B'], ['名称A/B','名称A/B','名称A/B'], ['首页','首页']
   ])for(const role of ['guest','user']) {
     const h=setup({title,role,identity,wrap:role==='user',query:'?debug=1#section',config:{wgPageName:title.replace(/ /g,'_')}});

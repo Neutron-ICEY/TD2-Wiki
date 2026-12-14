@@ -1,18 +1,22 @@
 import {check, freeze, readProjection} from './contracts.mjs';
 
-export async function readCombatCatalog(baseBytes, combatBytes) {
-  const base = await readProjection(baseBytes);
-  const text = typeof combatBytes === 'string' ? combatBytes : new TextDecoder().decode(combatBytes);
+export async function readCatalogPayload(bytes,name) {
+  const text = typeof bytes === 'string' ? bytes : new TextDecoder().decode(bytes);
   const start = /^\{"sha256":"([0-9a-f]{64})","data":\n/.exec(text);
-  check(start && text.endsWith('\n}\n'), 'Invalid combat projection');
+  check(start && text.endsWith('\n}\n'), 'Invalid '+name.toLowerCase()+' projection');
   const payload = text.slice(start[0].length,-3);
   const digest = new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(payload)));
   const revision = [...digest].map(v=>v.toString(16).padStart(2,'0')).join('');
-  check(revision===start[1], 'Combat projection checksum mismatch');
-  const combat = JSON.parse(payload);
+  check(revision===start[1], name+' projection checksum mismatch');
+  return {...JSON.parse(payload),revision};
+}
+
+export async function readCombatCatalog(baseBytes, combatBytes) {
+  const base = await readProjection(baseBytes);
+  const combat = await readCatalogPayload(combatBytes,'Combat');
   check(combat.schema===2 && combat.build===base.build && combat.baseRevision===base.revision,'Combat and base revisions differ');
   check(base.weapons.every(w=>combat.weapons[w.uid]) && base.talents.every(t=>combat.talents[t.uid]),'Broken combat catalog bindings');
-  return freeze({...base, combat:{...combat,revision}});
+  return freeze({...base, combat});
 }
 
 export const slots = ['mask','chest','holster','backpack','gloves','kneepads'];

@@ -3,8 +3,14 @@ import {describeTalent} from '../mechanisms.mjs';
 import {FIXED_DURATION_US, FIXED_SEED} from './ui-helpers.mjs';
 import striker from './presets/striker-ar.json' with {type: 'json'};
 import prototypeStriker from './presets/striker-prototype.json' with {type: 'json'};
+import cloak from './presets/striker-cloak.json' with {type: 'json'};
+import prototypeCloak from './presets/striker-cloak-prototype.json' with {type: 'json'};
+import negotiator from './presets/negotiator-ar.json' with {type: 'json'};
+import prototypeNegotiator from './presets/negotiator-prototype.json' with {type: 'json'};
 
-export const loadoutPresets = [striker, prototypeStriker];
+export const loadoutPresets = [striker, prototypeStriker, cloak, prototypeCloak, negotiator, prototypeNegotiator];
+export const damageDefaults = [striker, prototypeStriker];
+export const threatDefaults = [striker, cloak];
 
 export function buildStrikerBaseline(catalog, id = striker.id) {
   if (striker.build !== catalog.build) throw new Error('基准配装与当前游戏版本不一致');

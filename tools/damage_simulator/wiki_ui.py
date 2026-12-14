@@ -1,6 +1,7 @@
-"""Build and serve the Wiki Damage Simulator frontend candidate on loopback."""
+"""Build and serve the Wiki loadout calculators on loopback."""
 import argparse
 from collections import defaultdict
+import errno
 import functools
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import json
@@ -21,6 +22,7 @@ from tools.skills.media import Media, mask, png, sprite_id
 from .__main__ import ROOT, OUTPUT, SCOPE
 from .combat_catalog import COMBAT
 from .prototype_view import VIEW
+from .threat_catalog import DEST as THREAT, validate_projection
 from .armor_picker import armor_picker
 
 # A review can keep its existing loopback server live while another build is inspected.
@@ -229,6 +231,16 @@ def build_asset_manifest(prototype_crops=None):
                 if src and data.get('art_fit'):
                     art_fit[src] = data['art_fit']
 
+    deployments = {}
+    for kind, ref in {
+        'decoy': 'skill-symbol-skill-decoy',
+        'turret': 'skill-symbol-skill-turret-assault',
+        'drone': 'skill-symbol-skill-drone-assault',
+    }.items():
+        register(deployments, kind, by_id[ref]['source'])
+        if kind not in deployments:
+            raise ValueError('Missing deployment icon: ' + ref)
+
     ui_icons = {}
     for key, rel in UI_ICON_RELS.items():
         register(ui_icons, key, by_rel.get(rel))
@@ -359,8 +371,12 @@ def build_asset_manifest(prototype_crops=None):
         'talents': talents_by_uid,
         'talentsByName': talents_by_name,
         'ui': ui_icons,
+        'deployments': deployments,
         # Page titles come from the Registry so the runtime never hard-codes a Wiki address.
-        'pages': {'guide': next(e['title'] for e in entries if e['id'] == 'site-damage-simulator-guide')},
+        'pages': {
+            'guide': next(e['title'] for e in entries if e['id'] == 'site-damage-simulator-guide'),
+            'threatGuide': next(e['title'] for e in entries if e['id'] == 'site-threat-calculator-guide'),
+        },
     }
     add_equipment_talent_icons(combat, prototype_data, manifest, prototype_crops)
     return manifest, referenced, search_index(aliases)
@@ -385,6 +401,7 @@ def information_icon(entries):
 
 def assets():
     files = {p.name: p for p in (ROOT / 'simulator').glob('*.mjs')}
+    files.update({'threat/' + p.name: p for p in (ROOT / 'simulator/threat').glob('*.mjs')})
     if UI_DIR.is_dir():
         for p in sorted(UI_DIR.rglob('*')):
             if p.is_file() and (p.suffix in {'.mjs', '.css'}
@@ -404,6 +421,8 @@ def assets():
         'sim/embed.wiki': ROOT / 'wiki/pages/site/配装伤害模拟器.wiki',
         'data/game-updates.json': ROOT / 'data/game-updates.json',
         'data/projection.json': OUTPUT,
+        'threat/embed.wiki': ROOT / 'wiki/pages/site/配装仇恨模拟器.wiki',
+        'data/threat.json': THREAT,
         'data/combat.json': COMBAT,
         'data/prototypes.json': VIEW,
         'data/scope.json': SCOPE,
@@ -412,6 +431,7 @@ def assets():
 
 
 def build():
+    validate_projection()
     files = assets()
     if DEST.resolve() != ROOT.resolve() / 'dist' / DEST.name:
         raise ValueError('Build destination leaves the expected project directory')
@@ -438,15 +458,25 @@ def build():
 
     # Keep the public mount URL while preserving the runtime module tree used by the optional importer.
     template = (ROOT/'wiki/templates/TD2计算器.wiki').read_text('utf8').split('<includeonly>')[1].split('</includeonly>')[0]
-    article = files['sim/embed.wiki'].read_text('utf8').replace('__NOTOC__','').replace('{{TD2计算器|damage}}',template.replace('{{{1}}}','damage'))
-    payloads = {'sim/app.mjs': b"""import {mount} from '../ui/calculators/host.js';
-for (const root of document.querySelectorAll('[data-calculator="damage"]')) {
-  mount(root, async () => (await import('../wiki-ui/app.mjs')).start);
-}
-""",
-                'sim/index.html': (UI_DIR/'index.html').read_text('utf8').replace('<!-- calculator -->',article).encode(),
-                'data/picker-search.json': json.dumps(search, ensure_ascii=False, separators=(',', ':')).encode(),
-                'data/talent-display.json': json.dumps(talent_display_parameters(), separators=(',', ':')).encode()}
+    html = (UI_DIR / 'index.html').read_text('utf8')
+    payloads = {
+        'data/picker-search.json': json.dumps(search, ensure_ascii=False, separators=(',', ':')).encode(),
+        'data/talent-display.json': json.dumps(talent_display_parameters(), separators=(',', ':')).encode(),
+    }
+    for tool, path, entry, title, style in (
+            ('damage', 'sim', 'app', '配装伤害模拟器', 'sim'),
+            ('threat', 'threat', 'threat-app', '配装仇恨模拟器', 'threat')):
+        article = files[path + '/embed.wiki'].read_text('utf8').replace('__NOTOC__', '')
+        tag = '{{TD2计算器|' + tool + '}}'
+        if article.count(tag) != 1:
+            raise ValueError('Invalid calculator mount: ' + tool)
+        page = html.replace('<!-- calculator -->', article.replace(tag, template.replace('{{{1}}}', tool)))
+        payloads[path + '/index.html'] = page.replace('{{title}}', title).replace('{{style}}', style).encode()
+        payloads[path + '/app.mjs'] = f"""import {{mount}} from '../ui/calculators/host.js';
+for (const root of document.querySelectorAll('[data-calculator="{tool}"]')) {{
+  mount(root, async () => (await import('../wiki-ui/{entry}.mjs')).start);
+}}
+""".encode()
     media = Media(ROOT)
     for sheet, targets in crops.items():
         atlas, _, cells = media.atlas(sheet, set(targets), {sid: bounds for sid, (_, bounds) in targets.items()})
@@ -479,6 +509,16 @@ class StaticWikiSim(SimpleHTTPRequestHandler):
         self.research_files = research_files
         super().__init__(*args, directory=str(DEST), **kwargs)
 
+    def handle_one_request(self):
+        # Navigation can drop an idle HTTP/1.1 connection while we await the next request line.
+        self.raw_requestline = None
+        try:
+            super().handle_one_request()
+        except ConnectionResetError:
+            if self.raw_requestline is not None:
+                raise
+            self.close_connection = True
+
     def send_head(self):
         name = unquote(urlsplit(self.path).path)
         if name == '/wiki/Special:FilePath/TD2-UI-DamageSimulator-Background.png':
@@ -494,14 +534,15 @@ class StaticWikiSim(SimpleHTTPRequestHandler):
             self.send_header('Content-Length', str(source.stat().st_size))
             self.end_headers()
             return source.open('rb')
-        if name in ('/', '/sim', '/sim/'):
-            if name != '/sim/':
+        if name in ('/', '/sim', '/sim/', '/threat', '/threat/'):
+            entry = '/threat/' if name.startswith('/threat') else '/sim/'
+            if name != entry:
                 self.send_response(302)
-                self.send_header('Location', '/sim/')
+                self.send_header('Location', entry)
                 self.send_header('Content-Length', '0')
                 self.end_headers()
                 return None
-            name = '/sim/index.html'
+            name = entry + 'index.html'
         if name.removeprefix('/') not in self.allowed:
             self.send_error(404)
             return None
@@ -542,7 +583,8 @@ def server(port=8768):
         try:
             return ThreadingHTTPServer(('127.0.0.1', candidate), handler)
         except OSError as exc:
-            if exc.errno not in (98, 48, 10048):
+            if not port or (exc.errno != errno.EADDRINUSE and
+                            getattr(exc, 'winerror', None) not in (10013, 10048)):
                 raise
     raise OSError('No available loopback port in the requested range')
 
@@ -550,6 +592,7 @@ def server(port=8768):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action', choices=('build', 'serve'), default='serve', nargs='?')
+    parser.add_argument('--calculator', choices=('damage', 'threat'), default='damage')
     parser.add_argument('--port', type=int, default=8768)
     parser.add_argument('--open', action='store_true', help='Open in the default browser')
     args = parser.parse_args()
@@ -557,8 +600,9 @@ def main():
         print(f'{len(build())} files -> {DEST}')
         return
     with server(args.port) as http:
-        url = f'http://127.0.0.1:{http.server_port}/sim/'
-        print(f'TD2 Wiki Damage Simulator  {url}  (Ctrl+C to stop)', flush=True)
+        entry = 'sim' if args.calculator == 'damage' else 'threat'
+        url = f'http://127.0.0.1:{http.server_port}/{entry}/'
+        print(f'TD2 Wiki  {url}  (Ctrl+C to stop)', flush=True)
         if args.open:
             webbrowser.open(url)
         try:

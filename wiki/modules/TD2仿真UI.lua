@@ -157,7 +157,7 @@ function PRESETS.weaponDrawer(item, A)
 				.. span('mk-range', '范围：0 – 30')) .. A('expertise')),
 	}
 	for i, roll in ipairs(list(item.rolls, 'rolls', 1, 3)) do
-		out[#out + 1] = div('mk-row', span('mk-ico', WEAPON_ATTRIBUTE[i == 1 and 'core' or 'minor'])
+		out[#out + 1] = div('mk-row mk-roll', span('mk-ico', WEAPON_ATTRIBUTE[i == 1 and 'core' or 'minor'])
 			.. span('mk-select', text(roll.label, 'rolls.label')) .. span('mk-field', text(roll.value, 'rolls.value'))
 			.. span('mk-slide', span('mk-bar', '<span' .. percent(roll.fill, 'rolls.fill') .. '></span>')
 				.. span('mk-range', '范围：' .. text(roll.range, 'rolls.range'))) .. A('roll' .. i))
@@ -172,7 +172,8 @@ function PRESETS.weaponDrawer(item, A)
 	end
 	out[#out + 1] = div('mk-mods', span('mk-mod-grid', table.concat(mods)) .. A('mods'))
 	out[#out + 1] = div('mk-section', '更换武器')
-	out[#out + 1] = div('mk-row', span('mk-search', '搜索武器名、型号或拼音…') .. span('mk-select mk-narrow', '全部类别') .. A('search'))
+	out[#out + 1] = div('mk-row', span('mk-search', '搜索武器名、型号或拼音…'))
+	out[#out + 1] = div('mk-row', span('mk-select', '全部类别') .. span('mk-select', '全部品质') .. A('search'))
 	return div('mk mk-drawer', table.concat(out))
 end
 
@@ -207,7 +208,8 @@ function PRESETS.resultCompare(item, A)
 	local heads = {}
 	for i, s in ipairs(series) do
 		pick(COLORS, s.color, 'series.color')
-		heads[i] = span('mk-th mk-end mk-series mk-c-' .. s.color, span('mk-t', text(s.name, 'series.name')))
+		local name = text(s.name, 'series.name'):gsub(' · (.+)$', span('mk-sep', ' · ') .. span('mk-model', '%1'))
+		heads[i] = span('mk-th mk-end mk-series mk-c-' .. s.color, span('mk-t', name))
 	end
 	local cells = {span('mk-th', span('mk-t', '指标')), heads[1], heads[2], span('mk-th mk-d', span('mk-t', '差值') .. A('header'))}
 	for i, row in ipairs(list(item.rows, 'rows', 1, 4)) do
@@ -228,7 +230,32 @@ function PRESETS.resultCompare(item, A)
 		.. div('mk-band-row', span('mk-lab', '累计伤害领先') .. span('mk-band', table.concat(band)) .. A('band')))
 end
 
+SLOTS['threat-timeline'] = {'enemy1', 'enemy2', 'enemy3', 'enemy4'}
+function PRESETS.threatTimeline(item, A)
+	local colors = {P1 = 'red', P2 = 'blue', D1 = 'decoy'}
+	local ticks = {}
+	for t = 0, 60, 10 do ticks[#ticks + 1] = span('mk-tick', tostring(t)) end
+	local rows = {div('mk-section', '仇恨归属'), div('mk-row', span('mk-lab', '秒')
+		.. span('mk-axis', table.concat(ticks)) .. SPACER)}
+	for i, track in ipairs(list(item.tracks, 'tracks', 1, 4)) do
+		local intervals, start = {}, 0
+		for _, segment in ipairs(list(track, 'track', 1, 12)) do
+			local target, finish = segment[1], tonumber(segment[2])
+			local color = pick(colors, target, 'target')
+			if not finish or finish <= start or finish > 60 then fail('锁定区间须按时间递增') end
+			intervals[#intervals + 1] = '<span class="mk-c-' .. color .. '"'
+				.. percent((finish - start) / 60 * 100, 'duration') .. '>' .. target .. '</span>'
+			start = finish
+		end
+		if start ~= 60 then fail('锁定区间须覆盖 60 秒') end
+		rows[#rows + 1] = div('mk-row', span('mk-lab', 'E' .. i)
+			.. span('mk-track', table.concat(intervals)) .. A('enemy' .. i))
+	end
+	return div('mk mk-timeline', table.concat(rows))
+end
+
 local RENDER = {
+	['threat-timeline'] = PRESETS.threatTimeline,
 	['loadout-compare'] = PRESETS.loadoutCompare,
 	['gear-slot'] = PRESETS.gearSlot,
 	['weapon-drawer'] = PRESETS.weaponDrawer,
