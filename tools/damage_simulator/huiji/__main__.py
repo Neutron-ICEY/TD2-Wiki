@@ -77,22 +77,32 @@ def build(out, stage_art=False):
             raise ValueError('Image identity or distribution mismatch: ' + name)
         files[name] = row
     manifest['huijiArt'] = art
-    for name in ('projection.json','combat.json','prototypes.json','assets-manifest.json','picker-search.json','talent-display.json','game-updates.json'):
+    def pack_data(name, owner):
+        """Share content addresses for common inputs, keep each tool's own data private to its Runtime."""
         if 'data/' + name not in allowed:
             raise ValueError('Unverified build input: ' + name)
         body = js(manifest) if name == 'assets-manifest.json' else (preview / 'data' / name).read_bytes()
         packed = js(base64.b64encode(gzip.compress(body, mtime=0)).decode())
-        title = 'Gadget:TD2DamageSimulatorData-' + digest(packed)[:20] + '.js'
+        title = f'Gadget:TD2{owner}Data-' + digest(packed)[:20] + '.js'
         pages[title] = packed
-        data[name] = dict(title=title, sha256=digest(body))
-    css = (wiki_ui.UI_DIR/'sim.css').read_text('utf8')
-    start = css.index('.simulator-preview {')
-    css = css[:start] + css[css.index('.td2-simulator {',start):]
-    css += '\n.td2-simulator .td2-weapon-art-image svg.inventory-item-image {display:block;width:100%;height:auto}\n'
-    style = 'Gadget:TD2DamageSimulatorStyle-' + digest(css.encode())[:20] + '.css'
-    pages[style] = css.encode()
+        return dict(title=title, sha256=digest(body))
+
+    for name in ('projection.json','combat.json','prototypes.json','assets-manifest.json','picker-search.json','talent-display.json','game-updates.json'):
+        data[name] = pack_data(name, 'DamageSimulator')
+    threat_data = {**data, 'threat.json': pack_data('threat.json', 'ThreatCalculator')}
+
+    def stylesheet(filename, owner):
+        css = (wiki_ui.UI_DIR / filename).read_text('utf8').encode()
+        title = f'Gadget:TD2{owner}Style-' + digest(css)[:20] + '.css'
+        pages[title] = css
+        return title
+
+    style = stylesheet('sim.css', 'DamageSimulator')
+    threat_style = stylesheet('threat.css', 'ThreatCalculator')
     common = ROOT / 'ui/calculators'
     common_css = b'\n'.join((common / name).read_bytes() for name in ('loader.css','shell.css'))
+    common_css += b'\n' + (wiki_ui.UI_DIR / 'workbench.css').read_bytes()
+    common_css += b'\n.td2-simulator .td2-weapon-art-image svg.inventory-item-image {display:block;width:100%;height:auto}\n'
     common_style = 'Gadget:TD2CalculatorStyle-' + digest(common_css)[:20] + '.css'
     pages[common_style] = common_css
     with TemporaryDirectory(dir=ROOT / 'dist') as temporary:
@@ -112,14 +122,20 @@ def build(out, stage_art=False):
             bundle_inputs[title] = json.loads((tmp / (name + '.js.inputs.json')).read_bytes())
             return title
         worker = bundle('simulator/worker.mjs','DamageSimulatorWorker')
+        threat_worker = bundle('simulator/threat/worker.mjs', 'ThreatCalculatorWorker')
         # The version button belongs to the Runtime, independently of the loadout data.
         info = wiki_ui.information_icon(entries)
         icon_name = info['title'].removeprefix('File:')
         files[icon_name] = info
         runtime = bundle('simulator/wiki-ui/app.mjs','DamageSimulatorRuntime','TD2DamageSimulatorRuntime',
                          dict(worker=worker, data=data, informationIcon=icon_name))
-        calculators = {'damage':dict(runtime=runtime, style=style, module='TD2DamageSimulatorRuntime',
-            dependencies=['ext.gadget.TD2P16SandboxStyle','ext.gadget.TD2P16SandboxScripts'])}
+        threat_runtime = bundle('simulator/wiki-ui/threat-app.mjs', 'ThreatCalculatorRuntime', 'TD2ThreatCalculatorRuntime',
+                                dict(worker=threat_worker, data=threat_data, informationIcon=icon_name))
+        dependencies = ['ext.gadget.TD2P16SandboxStyle', 'ext.gadget.TD2P16SandboxScripts']
+        calculators = {
+            'damage': dict(runtime=runtime, style=style, module='TD2DamageSimulatorRuntime', dependencies=dependencies),
+            'threat': dict(runtime=threat_runtime, style=threat_style, module='TD2ThreatCalculatorRuntime', dependencies=dependencies),
+        }
         shell = bundle('ui/calculators/huiji.js','CalculatorShell','TD2CalculatorShell',
                        dict(commonStyle=common_style, calculators=calculators))
     boot = (common/'entry.js').read_text('utf8').replace('__SHELL__', shell)
@@ -131,9 +147,9 @@ def build(out, stage_art=False):
     definition = reader['definition']
     definition['module'] = {**definition['module'],'scripts':['TD2DamageSimulator.js'],'dependencies':['mediawiki.util']}
     pages['Gadget definition:TD2DamageSimulator'] = js(definition)
-    pages['MediaWiki:Gadget-TD2DamageSimulator'] = '配装伤害模拟器'.encode()
-    # The player guide is an ordinary Reader page and goes out with the general publishing batch.
-    for title in ('模板:TD2计算器','配装伤害模拟器'):
+    pages['MediaWiki:Gadget-TD2DamageSimulator'] = '配装伤害模拟器与配装仇恨模拟器'.encode()
+    # Both guides are ordinary Reader pages in the general publishing batch.
+    for title in ('模板:TD2计算器','配装伤害模拟器','配装仇恨模拟器'):
         pages[title] = (ROOT/registry[title]['source']).read_bytes()
     for row in entries:
         if row['source'].startswith('assets/site/calculators/') or row['id'] == 'damage-simulator-background':
@@ -154,7 +170,8 @@ def build(out, stage_art=False):
                          bytes=len(body),baseline_revision=old.get('revision_id'),baseline_matches=current))
     payloads['manifest.json'] = js(dict(mode='MANUAL',entry='Gadget:TD2DamageSimulator.js',runtime=runtime,
         shell=shell,common_style=common_style,calculators=calculators,bundle_inputs=bundle_inputs,
-        worker=worker,style=style,data=data,targets=rows))
+        worker=worker,style=style,data=data,targets=rows,
+        threat=dict(worker=threat_worker, data=threat_data)))
     with TemporaryDirectory(dir=out.parent) as staging:
         staged = Path(staging) / 'candidate'
         (staged / 'pages').mkdir(parents=True)

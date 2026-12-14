@@ -362,8 +362,8 @@ def calculator_resource_titles(root, target):
     """Collect front-end resources owned by confirmed calculator releases, including prior hashed versions."""
     resources = set()
     stable = {(2300, 'TD2DamageSimulator.js'), (2302, 'TD2DamageSimulator'), (8, 'Gadget-TD2DamageSimulator')}
-    hashed = re.compile(r'TD2(?:(?:DamageSimulator(?:Data|Runtime|Worker)|CalculatorShell)-([0-9a-f]{20})\.js'
-                        r'|(?:DamageSimulatorStyle|CalculatorStyle)-([0-9a-f]{20})\.css)')
+    hashed = re.compile(r'TD2(?:(?:(?:DamageSimulator|ThreatCalculator)(?:Data|Runtime|Worker)|CalculatorShell)-([0-9a-f]{20})\.js'
+                        r'|(?:DamageSimulatorStyle|ThreatCalculatorStyle|CalculatorStyle)-([0-9a-f]{20})\.css)')
     for path in safe_path(root, 'publishing/history').glob('*.json'):
         if path.is_symlink():
             continue

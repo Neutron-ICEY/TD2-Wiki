@@ -161,7 +161,7 @@ async function run() {
       page.on('pageerror',e=>errors.push(e.message));
       await page.route(/^https?:/,route=>new URL(route.request().url()).origin===sim.origin ? route.continue() : route.abort());
       async function record(slug,state='initial') {
-        const scope = state==='initial' || slug==='simulator' ? 'body' : '[data-td2-inspector]';
+        const scope = state==='initial' || slug==='simulator' || slug==='threat-calculator' ? 'body' : '[data-td2-inspector]';
         await page.evaluate(async selector=>{
           await document.fonts.ready;
           await Promise.all([...document.querySelectorAll(selector+' img')].filter(i=>i.offsetWidth && !i.complete).map(i=>{
@@ -198,6 +198,20 @@ async function run() {
       await page.locator('.slot-card:visible').first().click();
       await page.locator('.editor-choice:visible').first().waitFor();
       await record('simulator','drawer');
+      if (sim.release.calculators?.threat) {
+        await page.goto(sim.origin+'/threat');
+        await page.locator('[data-calculator=threat][aria-busy=false] .tc-kpis').waitFor();
+        await ready();
+        await record('threat-calculator');
+        await page.locator('[data-sim=buildTabs] [role=tab]').nth(1).click();
+        for (const id of ['inputs', 'enemy', 'events']) {
+          await page.locator('[data-native=' + id + '] > summary').click();
+        }
+        assert.equal(await page.locator('.tc-native [data-native][open]').count(), 3);
+        assert.ok(await page.locator('.tc-chart').isVisible());
+        await ready();
+        await record('threat-calculator','inputs');
+      }
       await page.close();
       console.log(width,rows.length);
     }
@@ -205,7 +219,7 @@ async function run() {
     if (server) server.close();
     await browser.close();
   }
-  const summary = {pages:slugs.length+1,states:rows.length,errors};
+  const summary = {pages:new Set(rows.map(r=>r.slug)).size,states:rows.length,errors};
   for (const key of ['images','paired','failures','broken','boxes']) summary[key]=rows.reduce((n,r)=>n+(r[key].length??r[key]),0);
   console.log(summary);
   fs.writeFileSync(report,JSON.stringify({summary,rows},null,2)+'\n');
@@ -213,7 +227,7 @@ async function run() {
     assert.deepEqual(errors,[]);
     for(const key of ['failures','broken','boxes']) assert.equal(summary[key],0,key);
     for(const row of rows.filter(r=>r.state==='initial')) {
-      if (['weapon-acs12','brand-providence','resources','simulator','home','guide','skill-drone','prototype','threat'].includes(row.slug))
+      if (['weapon-acs12','brand-providence','resources','simulator','home','guide','skill-drone','prototype','threat','threat-calculator'].includes(row.slug))
         assert(row.paired>0,row.slug);
       if (row.slug==='weapon-acs12') assert(row.components['td2-item/td2-item']>0,'salvage material links');
       if (row.slug==='resources') assert.equal(row.paired,row.images,'all resource names');

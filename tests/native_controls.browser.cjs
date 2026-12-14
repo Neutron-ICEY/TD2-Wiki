@@ -10,8 +10,8 @@ const controls = `<select><optgroup label="分组"><option>当前</option><optio
 
 async function styles(locator, pseudo) {
   return locator.evaluateAll((nodes, pseudo) => nodes.map(node => {
-    const {color, backgroundColor, colorScheme, opacity, outlineStyle} = getComputedStyle(node, pseudo);
-    return {color, backgroundColor, colorScheme, opacity, outlineStyle};
+    const {color, backgroundColor, colorScheme, opacity, outlineStyle, appearance, borderRadius} = getComputedStyle(node, pseudo);
+    return {color, backgroundColor, colorScheme, opacity, outlineStyle, appearance, borderRadius};
   }), pseudo);
 }
 
@@ -68,6 +68,19 @@ async function check(engine, browser, width) {
     await button.hover();
     assert.equal((await styles(button))[0].backgroundColor,'rgb(55, 57, 62)');
     assert.equal((await styles(root.locator('button:disabled')))[0].color,'rgb(155, 159, 165)');
+    const checkbox = root.getByRole('checkbox');
+    const radio = root.getByRole('radio');
+    assert.notEqual((await styles(radio))[0].appearance,'none');
+    await checkbox.hover();
+    assert.equal(await checkbox.evaluate(el=>getComputedStyle(el).borderTopColor),'rgb(255, 255, 255)');
+    await checkbox.focus();
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('Shift+Tab');
+    assert.equal((await styles(checkbox))[0].outlineStyle,'solid');
+    await page.keyboard.press('Space');
+    assert.ok(await checkbox.isChecked());
+    assert.equal((await styles(checkbox))[0].backgroundColor,'rgb(255, 106, 19)');
+    assert.match(await checkbox.evaluate(el=>getComputedStyle(el,'::before').clipPath),/^polygon/);
     for (const role of ['checkbox','radio']) {
       const box = root.getByRole(role);
       await box.check();
@@ -76,6 +89,26 @@ async function check(engine, browser, width) {
       await box.evaluate(node => { node.disabled = true; });
       assert.ok(await box.isDisabled());
       assert.equal((await styles(box))[0].color,'rgb(155, 159, 165)');
+    }
+    assert(Number((await styles(checkbox))[0].opacity)<1);
+    await page.evaluate(()=>{
+      for (const name of ['td2-atlas','td2-calculator','td2-damage-simulator']) {
+        const sample=document.createElement('div');
+        if(name==='td2-damage-simulator')sample.id=name;else sample.className=name;
+        sample.innerHTML='<input type="checkbox" checked>';
+        document.querySelector('main').append(sample);
+      }
+    });
+    const owned = page.locator('main input[type=checkbox]');
+    const states = await styles(owned);
+    assert.equal(states.length,4);
+    assert(states.every(s=>s.appearance==='none'&&s.borderRadius==='0px'&&s.backgroundColor==='rgb(255, 106, 19)'));
+    assert.deepEqual(await styles(platform),original);
+    if(engine==='edge'){
+      await page.emulateMedia({forcedColors:'active'});
+      assert((await styles(owned)).every(s=>s.appearance==='auto'));
+      assert(await owned.evaluateAll(xs=>xs.every(x=>x.checked&&getComputedStyle(x,'::before').content==='none')));
+      await page.emulateMedia({forcedColors:'none'});
     }
     const text = root.locator('input[type=text]');
     assert.equal((await styles(text))[0].color, after.color);

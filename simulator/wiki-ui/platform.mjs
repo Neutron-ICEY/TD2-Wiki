@@ -1,6 +1,7 @@
-export const createSimulationWorker = () => new Worker(new URL('../worker.mjs', import.meta.url), {type: 'module'});
+export const createSimulationWorker = (entry = '../worker.mjs') => new Worker(new URL(entry, import.meta.url), {type: 'module'});
 export const assetUrl = rel => rel ? new URL('../' + rel, import.meta.url).href : null;
 export const atlasImage = () => null;
 export const fetchData = name => fetch(new URL('../data/' + name, import.meta.url));
-// Local previews link to the published Wiki page.
-export const pageUrl = title => 'https://td2.huijiwiki.com/wiki/' + encodeURI(title.replaceAll(' ', '_'));
+// The combined Reader preview includes offline guides. Standalone previews use the Wiki.
+export const pageUrl = title => document.querySelector('link[rel="help"]')?.href ??
+  'https://td2.huijiwiki.com/wiki/' + encodeURI(title.replaceAll(' ', '_'));

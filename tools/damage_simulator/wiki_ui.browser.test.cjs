@@ -833,7 +833,10 @@ async function main() {
     await page.locator('[data-sim=btnResetDefault]').click(); await idle();
     await page.setViewportSize({width:1010,height:967});
     const teamPanel=page.locator('[data-sim=teamPanel] details');
+    assert.equal(await teamPanel.locator('summary').innerText(), '队友增益与敌方减益');
+    assert.equal(await teamPanel.evaluate(n => n.open), false);
     await teamPanel.locator('summary').click();
+    assert.equal(await teamPanel.getByRole('group', {name:/投机取巧/}).count(), 1);
     const teamModes=teamPanel.getByRole('group',{name:/地面控制/});
     await teamModes.getByRole('button').nth(1).click();
     await teamModes.getByRole('button',{name:'关闭'}).click();
@@ -856,6 +859,25 @@ async function main() {
     const breakdown=page.locator('[data-sim=statsPanel] > section > details').filter({has:page.locator(':scope > summary', {hasText:'属性分类明细'})});
     assert.equal(await breakdown.locator(':scope > summary').innerText(),'属性分类明细');
     await breakdown.locator(':scope > summary').click();
+    const summaryGeometry = [];
+    for (const width of [1440,1920,390,320,1010]) {
+      await page.setViewportSize({width,height:967});
+      const groups = await breakdown.locator('summary.attr-summary').evaluateAll(rows => rows.map(row => {
+        const bounds = node => node.getBoundingClientRect();
+        const box = bounds(row), title = bounds(row.firstElementChild);
+        const chips = row.querySelector('.row-inline');
+        const values = Array.from(chips.children, bounds);
+        const right = Math.max(...values.map(v=>v.right));
+        return {name: row.firstChild.textContent, inset: box.right-right, margin: getComputedStyle(chips).marginInlineEnd,
+          fits: title.right <= Math.min(...values.map(v=>v.left)) && right <= box.right && chips.scrollWidth <= chips.clientWidth + 1};
+      }));
+      const edges = groups.map(g => g.inset);
+      assert.ok(groups.length >= 5 && groups.every(g => g.fits && g.margin === '10px') &&
+        Math.max(...edges)-Math.min(...edges) < 1, JSON.stringify({width,groups}));
+      summaryGeometry.push({width,groups});
+      if (width === 1440 || width === 390) await breakdown.screenshot({path:path.join(output,'attribute-summary-'+width+'.png')});
+    }
+    await fs.writeFile(path.join(output,'attribute-summary.json'), JSON.stringify(summaryGeometry,null,2));
     for (const title of ['装弹速度','准确度','稳定度','切换速度','强化效率']) {
       const stat=breakdown.locator('details').filter({has:page.locator('summary > span:first-child').filter({hasText:new RegExp('^'+title+'$')})});
       assert.equal(await stat.count(),1,title);
@@ -964,7 +986,7 @@ async function main() {
     });
     await page.route('**/wiki/embedded-check', route=>route.fulfill({contentType:'text/html',body:
       '<!doctype html><meta charset=utf-8><meta name="viewport" content="width=device-width, initial-scale=1">'+
-      '<link rel="icon" href="data:,"><link rel="stylesheet" href="/sim/reader.css"><link rel="stylesheet" href="/sim/sim.css"><link rel="stylesheet" href="/ui/calculators/shell.css"><link rel="stylesheet" href="/ui/calculators/loader.css"><script defer src="/sim/reader.js"></script>'+
+      '<link rel="icon" href="data:,"><link rel="stylesheet" href="/sim/reader.css"><link rel="stylesheet" href="/sim/workbench.css"><link rel="stylesheet" href="/sim/sim.css"><link rel="stylesheet" href="/ui/calculators/shell.css"><link rel="stylesheet" href="/ui/calculators/loader.css"><script defer src="/sim/reader.js"></script>'+
       '<body style="margin:0"><nav id="skin-root" style="position:fixed;inset:0 0 auto;height:50px;z-index:99;background:#222">Wiki</nav>'+
       '<article style="width:min(100%,1100px);margin:78px auto 150px">'+entry+'</article><script type="module" src="/sim/app.mjs"></script>'}));
     await assertNoStorage(page);

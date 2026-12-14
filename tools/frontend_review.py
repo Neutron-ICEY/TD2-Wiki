@@ -21,7 +21,8 @@ ARTICLES = {
     'hub-reference': 'hub-reference', 'hub-mechanics': 'hub-mechanics',
     'hub-calculators': 'hub-calculators', 'hub-versions': 'hub-versions',
     'skill-index': 'skill-index', 'mechanic-threat': 'threat',
-    'site-damage-simulator-guide': 'guide', 'crafting-acquisition-guide': 'crafting-acquisition',
+    'site-damage-simulator-guide': 'guide', 'site-threat-calculator-guide': 'threat-guide',
+    'crafting-acquisition-guide': 'crafting-acquisition',
     'prototype-index': 'prototype', 'mechanic-paradox-detail': 'paradox', 'resource-index': 'resources',
     'site-copyright': 'copyright',
 }
@@ -29,7 +30,7 @@ STYLE_PAGES = {
     'td2-home': 'TD2首页样式', 'prototype-index': 'TD2原型样式',
     'mechanic-paradox-detail': 'TD2原型样式', 'resource-index': 'TD2资源样式',
 }
-INSPECTOR_SAMPLES = {'brand-page-4cdce5b25aaa433f0004b8cee95d08ec': 'brand-providence', 'exotic-page-coyote': 'exotic-coyote', 'exotic-page-investor': 'exotic-investor', 'exotic-page-f58bdd56639c3065000c8c94b6c52400': 'exotic-ninjabike', 'gear-set-z': 'gearset-hardwired', 'gear-set-j': 'gearset-striker', 'skill-family-fe84e8db5db2bf060003daf36b70060b': 'skill-decoy', 'skill-family-d165bd135b75584e0001cecf0bbf2002': 'skill-drone', 'skill-family-d165bd135b7558b60001ced9956cb876': 'skill-shield', 'weapon-page-5d4179f1569771580000db08f5a8cf47': 'weapon-acs12', 'weapon-page-b00501356785344d000383ab4f58da24': 'weapon-oxpecker', 'weapon-page-5d4179f15ad5f40900006e66c5e6ec16': 'weapon-tac50'}
+INSPECTOR_SAMPLES = {'brand-page-4cdce5b25aaa433f0004b8cee95d08ec': 'brand-providence', 'exotic-page-coyote': 'exotic-coyote', 'exotic-page-investor': 'exotic-investor', 'exotic-page-f58bdd56639c3065000c8c94b6c52400': 'exotic-ninjabike', 'gear-set-a1': 'gearset-ortiz', 'gear-set-z': 'gearset-hardwired', 'gear-set-j': 'gearset-striker', 'skill-family-fe84e8db5db2bf060003daf36b70060b': 'skill-decoy', 'skill-family-d165bd135b75584e0001cecf0bbf2002': 'skill-drone', 'skill-family-d165bd135b7558b60001ced9956cb876': 'skill-shield', 'weapon-page-5d4179f1569771580000db08f5a8cf47': 'weapon-acs12', 'weapon-page-b00501356785344d000383ab4f58da24': 'weapon-oxpecker', 'weapon-page-5d4179f15ad5f40900006e66c5e6ec16': 'weapon-tac50'}
 
 MAGIC_WORDS = re.compile(r'__(?:NOTITLE|NOTOC|NOEDITSECTION|NOCOMMENT|NOREC|FORCETOC)__')
 
@@ -186,8 +187,8 @@ body {{margin:0; min-height:100vh; color:#f5f5f5; line-height:1.5; background:#1
 main {{max-width:74rem; margin:auto; padding:clamp(.8rem, 3vw, 2.5rem)}}
 html:has(body.ns-0.action-view) body.ns-0:not(:has(#td2-threat-content,.td2-calculator,#td2-damage-simulator))::before {{background-image:url("../images/TD2-UI-DamageSimulator-Background.png")}}
 </style>{styles}</head><body class="ns-0 ns-subject action-view sitedir-ltr{' td2-home-page' if home else ''}">
-<main id="wiki-body"><div id="content">{heading}<div id="mw-content-text" class="mw-content-ltr">
-<div class="mw-parser-output">{body}</div></div></div></main><script>{stub}</script>
+<main id="wiki-body"><div id="content">{heading}<div id="bodyContent"><div id="mw-content-text" class="mw-content-ltr">
+<div class="mw-parser-output">{body}</div></div></div></div></main><script>{stub}</script>
 <script src="reader.js"></script><script src="preview-collapsible.js"></script></body></html>"""
 
 
@@ -216,6 +217,7 @@ def build(output):
     (pages/'skills.json').write_text(json.dumps(list(skills.values())), encoding='utf-8')
     urls = {entries[key]['title']: f'{name}.html' for key,name in ids.items()}
     urls[entries['site-damage-simulator']['title']] = '../../sim/'
+    urls[entries['site-threat-calculator']['title']] = '../../threat/'
     for key, slug in ids.items():
         row = entries[key]
         home = key == 'td2-home'
@@ -247,6 +249,10 @@ def bundle(output, simulator):
         raise ValueError('Use an assembled Wiki simulator in dist')
     build(output/'pages')
     shutil.copytree(simulator,output,dirs_exist_ok=True)
+    for folder, key in [('sim', 'site-damage-simulator-guide'), ('threat', 'site-threat-calculator-guide')]:
+        path = output / folder / 'index.html'
+        help_link = f'<link rel="help" href="../pages/a/{ARTICLES[key]}.html">'
+        path.write_text(path.read_text('utf8').replace('</head>', help_link + '</head>'), encoding='utf8')
     evidence = ROOT/'evidence/frontend/accepted-20261210'
     screenshots = output/'accepted'
     screenshots.mkdir()

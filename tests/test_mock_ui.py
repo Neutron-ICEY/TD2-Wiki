@@ -28,6 +28,34 @@ class MockUiTests(unittest.TestCase):
         cls.entries = {row['id']: row for row in entries}
         cls.files = {row['title'].split(':', 1)[1] for row in entries if row['kind'] == 'assets'}
 
+    def test_guide_matches_both_default_loadout_names(self):
+        presets = ROOT / 'simulator/wiki-ui/presets'
+        guide = GUIDE.read_text('utf8')
+        for index, filename in enumerate(('striker-ar.json', 'striker-prototype.json'), 1):
+            name = json.loads((presets / filename).read_text('utf8'))['id']
+            self.assertIn(name, guide)
+            self.assertEqual(self.data.loadout.item.builds[index].name, name)
+            self.assertEqual(self.data.result.item.series[index].name, name)
+
+    def test_shared_presets_and_guide_links(self):
+        damage = GUIDE.read_text('utf8')
+        threat = self.entries['site-threat-calculator-guide']
+        self.assertEqual((threat['title'], threat['namespace'], threat['ownership']),
+                         ('计算器/配装仇恨模拟器/使用指南', 0, 'manual'))
+        source = (ROOT / threat['source']).read_text('utf8')
+        presets = ROOT / 'simulator/wiki-ui/presets'
+        for filename in ('striker-ar', 'striker-prototype', 'striker-cloak', 'striker-cloak-prototype',
+                         'negotiator-ar', 'negotiator-prototype'):
+            name = json.loads((presets / (filename + '.json')).read_text('utf8'))['id']
+            self.assertIn(name, damage)
+            if filename in ('striker-ar', 'striker-cloak'):
+                self.assertIn(name, source)
+        for text, own, other in [(source, 'threat-calculator', 'damage-simulator'),
+                                 (damage, 'damage-simulator', 'threat-calculator')]:
+            self.assertIn('{{TD2页面地址|site-' + own + '}}', text)
+            self.assertIn('{{TD2页面地址|site-' + other + '-guide}}', text)
+            self.assertIn('schema: 1', text)
+
     def block(self, **fields):
         return self.module.block(self.lua.table_from(fields, recursive=True))
 
@@ -43,10 +71,15 @@ class MockUiTests(unittest.TestCase):
         return self.block(**fields)
 
     def test_guide_blocks_render_as_one_parser_safe_line(self):
-        source = GUIDE.read_text('utf8')
+        self.check_blocks(GUIDE, '配装伤害模拟器', self.data)
+        self.check_blocks(ROOT / self.entries['site-threat-calculator-guide']['source'], '配装仇恨模拟器',
+                          self.lua.eval("require('Module:TD2仿真UI/配装仇恨模拟器')"))
+
+    def check_blocks(self, path, name, data):
+        source = path.read_text('utf8')
         calls = INVOKE.findall(source)
-        self.assertEqual({page for page, _ in calls}, {'配装伤害模拟器'})
-        self.assertEqual(sorted(key for _, key in calls), sorted(dict(self.data.items())))
+        self.assertEqual({page for page, _ in calls}, {name})
+        self.assertEqual(sorted(key for _, key in calls), sorted(dict(data.items())))
         for page, key in calls:
             call = '{{#invoke:TD2仿真UI|render|' + page + '|' + key + '}}'
             with self.subTest(block=key):
@@ -112,6 +145,7 @@ class MockUiTests(unittest.TestCase):
 
     def test_registered_as_manual_modules(self):
         for key, title in (('mock-ui-module', 'Module:TD2仿真UI'),
+                           ('mock-ui-threat-calculator-guide', 'Module:TD2仿真UI/配装仇恨模拟器'),
                            ('mock-ui-damage-simulator-guide', 'Module:TD2仿真UI/配装伤害模拟器')):
             row = self.entries[key]
             self.assertEqual((row['title'], row['namespace'], row['kind'], row['ownership']), (title, 828, 'modules', 'manual'))

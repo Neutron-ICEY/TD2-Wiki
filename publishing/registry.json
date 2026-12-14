@@ -35529,6 +35529,28 @@
       "asset_relationships": []
     },
     {
+      "id": "site-threat-calculator",
+      "kind": "pages",
+      "source": "wiki/pages/site/配装仇恨模拟器.wiki",
+      "title": "配装仇恨模拟器",
+      "namespace": 0,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "配装仇恨模拟器独立入口，区分原生输入和实验性推演。",
+      "asset_relationships": []
+    },
+    {
+      "id": "site-threat-calculator-guide",
+      "kind": "pages",
+      "source": "wiki/pages/site/配装仇恨模拟器使用指南.wiki",
+      "title": "计算器/配装仇恨模拟器/使用指南",
+      "namespace": 0,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "配装仇恨模拟器玩家指南，说明沙盘操作、结果读法与实验性模型边界。",
+      "asset_relationships": []
+    },
+    {
       "id": "site-damage-simulator",
       "kind": "pages",
       "source": "wiki/pages/site/配装伤害模拟器.wiki",
@@ -35685,6 +35707,17 @@
       "related_entity": null,
       "ownership": "manual",
       "change_reason": "仿真界面功能块与引线标注的公共渲染：固定壳体、语义槽位、离散宽度与折线偏移，未知槽位报错；样式在 Reader。",
+      "asset_relationships": []
+    },
+    {
+      "id": "mock-ui-threat-calculator-guide",
+      "kind": "modules",
+      "source": "wiki/modules/TD2仿真UI/配装仇恨模拟器.lua",
+      "title": "Module:TD2仿真UI/配装仇恨模拟器",
+      "namespace": 828,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "配装仇恨模拟器使用指南的默认战场仇恨归属图。",
       "asset_relationships": []
     },
     {

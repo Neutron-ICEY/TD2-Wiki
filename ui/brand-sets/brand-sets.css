@@ -3,7 +3,6 @@
 .td2-brand {
   --td2-icon-size: 24px;
   --td2-content-divider: 1px solid #404040;
-  --td2-first-chapter-gap: 1.25rem;
   display: flow-root; min-width: 0; line-height: 1.6; overflow-wrap: anywhere;
 }
 /* The shared information card keeps its frame and quality treatment; only
@@ -110,23 +109,19 @@
   --td2-accent-surface: rgba(149, 103, 31, .22);
 
 }
-/* 统一装饰参数。角点定位的参照是 padding edge：边框中心在 -线宽/2，
-   再减去节点半宽，节点中心便与横竖线中心相交。内容不用定位补偿。 */
 .td2-brand, .td2-frame, .td2-divider, .td2-divider-soft, .td2-brand-mode-controls, .td2-navbox {
   --td2-frame-color: #b8b8b8;
-  --td2-frame-width: 1px;
-  --td2-frame-node-size: 2px;
-  --td2-frame-node-offset: calc((0px - var(--td2-frame-node-size) - var(--td2-frame-width)) / 2);
+  --td2-frame-inline-offset: var(--td2-frame-node-offset);
 }
 .td2-frame { position: relative; border: var(--td2-frame-width) solid var(--td2-frame-color); }
 /* 明确四边，避免 h3 的皮肤标题边线覆盖通用 frame。 */
 .td2-brand .td2-equipment-heading-card.td2-frame { border: var(--td2-frame-width) solid var(--td2-frame-color); }
 .td2-frame-corners { pointer-events: none; }
 .td2-corner-node { position: absolute; width: var(--td2-frame-node-size); height: var(--td2-frame-node-size); background: var(--td2-frame-color); pointer-events: none; }
-.td2-corner-nw { inset-block-start: var(--td2-frame-node-offset); inset-inline-start: var(--td2-frame-node-offset); }
-.td2-corner-ne { inset-block-start: var(--td2-frame-node-offset); inset-inline-end: var(--td2-frame-node-offset); }
-.td2-corner-sw { inset-block-end: var(--td2-frame-node-offset); inset-inline-start: var(--td2-frame-node-offset); }
-.td2-corner-se { inset-block-end: var(--td2-frame-node-offset); inset-inline-end: var(--td2-frame-node-offset); }
+.td2-corner-nw { inset-block-start: var(--td2-frame-node-offset); inset-inline-start: var(--td2-frame-inline-offset); }
+.td2-corner-ne { inset-block-start: var(--td2-frame-node-offset); inset-inline-end: var(--td2-frame-inline-offset); }
+.td2-corner-sw { inset-block-end: var(--td2-frame-node-offset); inset-inline-start: var(--td2-frame-inline-offset); }
+.td2-corner-se { inset-block-end: var(--td2-frame-node-offset); inset-inline-end: var(--td2-frame-inline-offset); }
 .td2-divider { border-block-start: var(--td2-frame-width) solid var(--td2-frame-color); }
 .td2-divider-soft, .td2-brand-infobox .td2-divider-soft > th, .td2-brand-infobox .td2-divider-soft > td { border-block-start: var(--td2-frame-width) solid var(--td2-frame-color); }
 .td2-surface { background-color: rgba(127, 127, 127, .12); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
@@ -178,7 +173,38 @@
   outline: 2px solid var(--td2-navbox-selected);
   outline-offset: 1px;
 }
-.td2-navbox { clear: both; margin-block: 1.5rem; padding: .5rem 0; border: 0; border-radius: 0; background: transparent; color: #f5f5f5; }
+
+/* 方案 A 复选框。保留原生输入的键盘行为，强制配色时交还系统绘制。 */
+:is(.td2-control-palette, .td2-atlas, .td2-calculator, #td2-damage-simulator) input[type="checkbox"] {
+  appearance: none; box-sizing: border-box; display: inline-grid; place-content: center; flex: none;
+  width: 16px; height: 16px; min-height: 0; padding: 0; margin: 0; vertical-align: middle;
+  border: 1px solid rgb(255 255 255 / .65); border-radius: 0; background: var(--a-panel); cursor: pointer;
+}
+:is(.td2-control-palette, .td2-atlas, .td2-calculator, #td2-damage-simulator) input[type="checkbox"]:checked {
+  background: var(--a-orange); border-color: var(--a-orange);
+}
+:is(.td2-control-palette, .td2-atlas, .td2-calculator, #td2-damage-simulator) input[type="checkbox"]:checked::before {
+  content: ""; width: 12px; height: 10px; background: #111;
+  clip-path: polygon(0 48%, 14% 31%, 39% 60%, 86% 0, 100% 17%, 39% 96%);
+}
+:is(.td2-control-palette, .td2-atlas, .td2-calculator, #td2-damage-simulator) input[type="checkbox"]:enabled:hover {
+  border-color: #fff; box-shadow: inset 0 0 0 8px rgb(255 255 255 / .14);
+}
+:is(.td2-control-palette, .td2-atlas, .td2-calculator, #td2-damage-simulator) input[type="checkbox"]:focus-visible {
+  outline: 2px solid #fff; outline-offset: 2px;
+}
+:is(.td2-control-palette, .td2-atlas, .td2-calculator, #td2-damage-simulator) input[type="checkbox"]:disabled {
+  opacity: .46; cursor: not-allowed;
+}
+@media (forced-colors: active) {
+  :is(.td2-control-palette, .td2-atlas, .td2-calculator, #td2-damage-simulator) input[type="checkbox"] {
+    appearance: auto; accent-color: auto; opacity: 1;
+  }
+  :is(.td2-control-palette, .td2-atlas, .td2-calculator, #td2-damage-simulator) input[type="checkbox"]:checked::before {
+    content: none;
+  }
+}
+.td2-navbox { clear: both; margin-block: 2rem; padding: 0; border: 0; border-radius: 0; background: transparent; color: #f5f5f5; }
 .td2-navbox, .td2-navbox * { box-sizing: border-box; }
 .td2-navbox-heading { font-size: 1rem; font-weight: 600; }
 .td2-navbox-heading button { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; padding: .6rem 0; border: 0; border-radius: 0; box-shadow: none; background: transparent; color: inherit; font: inherit; text-align: start; cursor: pointer; }
@@ -188,16 +214,14 @@
   transform-origin: center; transform: rotate(-90deg); transition: transform 140ms ease-out;
 }
 .td2-navbox-heading button[aria-expanded="false"]::after { transform: rotate(90deg); }
-:is(#wiki-body, .td2-navbox) .td2-navbox-panel[data-section="all"] > .td2-navbox-heading { margin: 0; padding: 0; border: 0; color: inherit; font-family: inherit; font-size: 30px; font-weight: 500; line-height: 1.1; }
+:is(#wiki-body, .td2-navbox) .td2-navbox-panel[data-section="all"] > .td2-navbox-heading { position: relative; margin: 0; padding: 0; border: 0; color: inherit; font-family: inherit; font-size: 26px; font-weight: 500; line-height: 1.1; }
 .td2-navbox-heading > .mw-headline { display: block; font: inherit; scroll-margin-top: 4rem; }
 .td2-navbox .td2-navbox-linked-heading { display:flex; align-items:center; gap:.5rem; }
 .td2-navbox .td2-navbox-linked-heading > a { color:inherit; font:inherit; }
 .td2-navbox .td2-navbox-linked-heading > button { flex:1; width:auto; justify-content:flex-end; min-height:2.4rem; }
-.td2-navbox-panel[data-section="all"] > .td2-navbox-body > .td2-navbox-panel { margin-block-start: 12px; }
-.td2-navbox-panel[data-section="all"] > .td2-navbox-body > .td2-navbox-panel > .td2-navbox-heading { border-block-start: 1px solid rgba(184, 184, 184, .35); }
 .td2-navbox-body[hidden] { display: none; }
 .td2-navbox-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--td2-nav-card-min, 210px)), 1fr)); gap: 6px; }
-.mw-parser-output:has(.td2-brand) .td2-navbox { --td2-nav-card-min: 214px; margin-block-start: 2rem; padding-block-start: 0; }
+.mw-parser-output:has(.td2-brand) .td2-navbox { --td2-nav-card-min: 214px; }
 :is(.td2-navbox, .td2-tier-shelf) .td2-navbox-slot-group + .td2-navbox-slot-group { margin-block-start: 18px; }
 :is(.td2-navbox, .td2-tier-shelf) .td2-navbox-slot-label { margin: 0 0 6px; padding: 0; color: #b8b8b8; font-size: 13px; font-weight: 400; line-height: 1.4; }
 .td2-navbox-card { position: relative; isolation: isolate; display: grid; grid-template-columns: var(--td2-nav-art-width, 40px) minmax(0, 1fr); align-items: center; gap: 10px; min-width: 0; height: 60px; padding: 6px 10px; border: 1px solid var(--td2-control-border); border-radius: 0; box-shadow: none; background: var(--td2-control-surface); transition: var(--td2-control-transition); }
@@ -272,25 +296,23 @@
   font: inherit; padding: .3rem .9rem; min-height: 2.5rem; min-width: 0;
 }
 body:has([data-td2-js-editor]) .td2-brand-mode-controls { display: none; }
-.td2-brand-mode-controls button.td2-frame, #td2-page-actions button, #td2-page-actions a {
+.td2-brand-mode-controls button.td2-frame {
   box-sizing: border-box; color: #f5f5f5; cursor: pointer;
   border: 1px solid var(--td2-control-border); border-radius: 0; box-shadow: none;
   background: var(--td2-control-surface);
   -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
   transition: var(--td2-control-transition);
 }
-.td2-brand-mode-controls button:hover, #td2-page-actions button:hover, #td2-page-actions a:hover { border-color: #b8b8b8; background: var(--td2-control-hover); color: var(--td2-control-hover-ink); }
-#td2-page-actions button.td2-copy-success,
-body:has([data-td2-js-editor]) #td2-page-actions :is(a#td2-js-edit-entry, #td2-js-edit-entry a) { border-color: var(--td2-navbox-selected); background: var(--td2-navbox-selected); color: #101010; }
+.td2-brand-mode-controls button:hover { border-color: #b8b8b8; background: var(--td2-control-hover); color: var(--td2-control-hover-ink); }
 .td2-brand-mode-controls button[aria-pressed="true"] {
   --td2-frame-color: var(--td2-mode-active-ink);
   color: var(--td2-mode-active-ink); border-color: var(--td2-mode-active-surface);
   background-color: var(--td2-mode-active-surface);
 }
 .td2-brand-mode-controls .td2-frame-corners { display: none; }
-.td2-brand-mode-controls button:focus-visible, #td2-page-actions :is(button,a):focus-visible { outline: 2px solid var(--td2-navbox-selected); outline-offset: 2px; }
+.td2-brand-mode-controls button:focus-visible { outline: 2px solid var(--td2-navbox-selected); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) {
-  .td2-brand-mode-controls button.td2-frame, #td2-page-actions button, #td2-page-actions a { transition: none; }
+  .td2-brand-mode-controls button.td2-frame { transition: none; }
 }
 .td2-brand-panel[hidden] { display: none !important; }
 /* 逐槽共用基线保留；品牌网格只在Reader父级scope内定义。 */
@@ -306,7 +328,6 @@ body:has([data-td2-js-editor]) #td2-page-actions :is(a#td2-js-edit-entry, #td2-j
 .td2-equipment-row img { max-width:var(--td2-icon-size, 24px); max-height:var(--td2-icon-size, 24px); width:auto; height:auto; vertical-align:middle; }
 .td2-equipment-flavor { font-style: italic; }
 /* 自动TOC也可能位于Reader内；新留白只作用于正文标题，不选中目录标题/列表。 */
-.td2-brand > h2, .td2-brand > .mw-heading2 > h2, .td2-brand .td2-brand-top > h2, .td2-brand .td2-brand-top > .mw-heading2 > h2 { position: relative; margin-block: 1.25rem .55rem; padding-block-end: .3rem; border: 0; border-block-end: var(--td2-frame-width) solid var(--td2-frame-color); }
 .td2-brand .td2-brand-top > h2, .td2-brand .td2-brand-top > .mw-heading2 { display: flow-root; }
 .td2-brand .td2-brand-panel h3 { margin-block: .85rem .4rem; }
 .td2-brand > h3, .td2-brand > .mw-heading3 > h3 { font-size: 1.17em; font-weight: 700; line-height: inherit; color: inherit; margin-block: .85rem .4rem; padding-inline-start: var(--td2-heading-accent-width); }
@@ -337,7 +358,6 @@ body:has([data-td2-js-editor]) #td2-page-actions :is(a#td2-js-edit-entry, #td2-j
 /* 共用身份信息卡约束长名称和图片尺寸。 */
 .td2-brand .td2-brand-bonus-header { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 448px); align-items: end; column-gap: 1.25rem; min-width: 0; }
 .td2-brand .td2-brand-bonus-header > h2, .td2-brand .td2-brand-bonus-header > .mw-heading2 { grid-column: 1 / -1; grid-row: 1; min-width: 0; margin: 0; }
-#wiki-body .td2-brand .td2-brand-bonus-header > h2, #wiki-body .td2-brand .td2-brand-bonus-header > .mw-heading2 > h2 { position: relative; margin: 0; padding-block: 0 15px; padding-inline-end: calc(448px + 1.25rem); border: 0; border-block-end: var(--td2-frame-width) solid var(--td2-frame-color); }
 .td2-brand-infobox-frame { --td2-heading-accent: var(--td2-quality-neutral-accent); --td2-heading-start: var(--td2-quality-neutral-start); --td2-heading-end: var(--td2-quality-neutral-end); }
 .td2-brand .td2-brand-infobox-frame { --td2-brand-card-accent: var(--td2-heading-accent, var(--td2-quality-neutral-accent)); display: grid; grid-template-columns: minmax(0, 1fr) 128px; align-items: center; gap: 16px; box-sizing: border-box; width: 448px; max-width: 100%; height: 146px; padding: 8px 12px 8px 28px; margin: 0; overflow-wrap: anywhere; }
 .td2-brand-infobox-frame.td2-quality-high_end { --td2-brand-label-color: var(--td2-text-quality); }
@@ -439,16 +459,6 @@ body:has([data-td2-js-editor]) #td2-page-actions :is(a#td2-js-edit-entry, #td2-j
   .td2-brand .td2-equipment-grid { grid-template-columns: 1fr; }
 }
 
-/* 分割线模板、Reader 标题和具名武器条目共用端点。
-   水平线没有左右边框，端点中心直接落在各端；下偏移仍复用线宽公式。 */
-.td2-weapon-named-divider::before, .td2-weapon-named-divider::after,
-.td2-brand > h2::before, .td2-brand > h2::after, .td2-brand > .mw-heading2 > h2::before, .td2-brand > .mw-heading2 > h2::after, .td2-brand .td2-brand-top > h2::before, .td2-brand .td2-brand-top > h2::after, .td2-brand .td2-brand-top > .mw-heading2 > h2::before, .td2-brand .td2-brand-top > .mw-heading2 > h2::after, .td2-brand .td2-brand-bonus-header > h2::before, .td2-brand .td2-brand-bonus-header > h2::after, .td2-brand .td2-brand-bonus-header > .mw-heading2 > h2::before, .td2-brand .td2-brand-bonus-header > .mw-heading2 > h2::after { content: ""; position: absolute; bottom: var(--td2-frame-node-offset); width: var(--td2-frame-node-size); height: var(--td2-frame-node-size); background: var(--td2-frame-color); pointer-events: none; }
-.td2-weapon-named-divider::before,
-.td2-brand > h2::before, .td2-brand > .mw-heading2 > h2::before, .td2-brand .td2-brand-top > h2::before, .td2-brand .td2-brand-top > .mw-heading2 > h2::before, .td2-brand .td2-brand-bonus-header > h2::before, .td2-brand .td2-brand-bonus-header > .mw-heading2 > h2::before { inset-inline-start: calc(0px - var(--td2-frame-node-size) / 2); }
-.td2-weapon-named-divider::after,
-.td2-brand > h2::after, .td2-brand > .mw-heading2 > h2::after, .td2-brand .td2-brand-top > h2::after, .td2-brand .td2-brand-top > .mw-heading2 > h2::after, .td2-brand .td2-brand-bonus-header > h2::after, .td2-brand .td2-brand-bonus-header > .mw-heading2 > h2::after { inset-inline-end: calc(0px - var(--td2-frame-node-size) / 2); }
-.td2-weapon-named-divider { position: relative; border-block-end: var(--td2-frame-width) solid var(--td2-frame-color); }
-
 /* 安全留白同时供定位测量使用；透明 padding 不产生按钮外背景。 */
 .td2-brand-mode-controls { padding-left: max(var(--td2-mode-left), env(safe-area-inset-left, 0px)); }
 
@@ -463,15 +473,6 @@ body:has([data-td2-js-editor]) #td2-page-actions :is(a#td2-js-edit-entry, #td2-j
   font-size: inherit;
   line-height: inherit;
 }
-.td2-brand > h2,
-.td2-brand > .mw-heading2 > h2,
-.td2-brand .td2-brand-top > h2,
-.td2-brand .td2-brand-top > .mw-heading2 > h2,
-.td2-brand .td2-brand-bonus-header > h2,
-.td2-brand .td2-brand-bonus-header > .mw-heading2 > h2 {
-  border-bottom: var(--td2-frame-width) solid var(--td2-frame-color) !important;
-}
-
 /* 为白色原图提供局部对比底色。 */
 .td2-brand .td2-slot-image { max-width: 128px; background-color: #30343a; }
 .td2-brand .td2-slot-image img { width: auto; height: auto; max-width: 128px; max-height: 128px; object-fit: contain; }
@@ -539,7 +540,6 @@ body:has([data-td2-js-editor]) #td2-page-actions :is(a#td2-js-edit-entry, #td2-j
   .td2-brand .td2-brand-bonus-header { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
   .td2-brand .td2-brand-bonus-header > .td2-brand-infobox-frame { grid-column: 1; grid-row: 1; margin: 0; }
   .td2-brand .td2-brand-bonus-header > h2, .td2-brand .td2-brand-bonus-header > .mw-heading2 { grid-row: 2; }
-  #wiki-body .td2-brand .td2-brand-bonus-header > h2, #wiki-body .td2-brand .td2-brand-bonus-header > .mw-heading2 > h2 { padding-inline-end: 0; }
   .td2-brand .td2-brand-infobox-frame { gap: 8px; width: 100%; padding: 8px 8px 8px 24px; }
   .td2-brand .td2-brand-infobox .td2-brand-name-zh { font-size: 18px; line-height: 1.3; }
   .td2-brand .td2-brand-infobox .td2-brand-name-en { font-size: 13px; }
@@ -556,7 +556,6 @@ body:has([data-td2-js-editor]) #td2-page-actions :is(a#td2-js-edit-entry, #td2-j
 .td2-brand .td2-text-blue { color: #000cff; }
 .td2-brand .td2-text-light_blue { color: #9fccf6; }
 .td2-brand .td2-brand-top > .td2-brand-name-en { margin-block: 0 .75rem; overflow-wrap: anywhere; }
-#wiki-body .mw-parser-output .td2-brand .td2-talent-section-title { background: #303030; color: var(--td2-quality-heading-text); font-size: 18px; line-height: 1.1; padding: .3rem var(--td2-heading-accent-width); margin-block: .6rem; font-weight: normal; border:0; }
 .td2-brand .td2-talent-section-title :where(span, a) { color: inherit; }
 #wiki-body .td2-brand :is(.td2-talent-section-title,.td2-source-heading) > .mw-headline { font:inherit; }
 .td2-brand .td2-talent-detail { display: flex; align-items: flex-start; gap: 1rem; }
@@ -605,23 +604,15 @@ body:has([data-td2-js-editor]) #td2-page-actions :is(a#td2-js-edit-entry, #td2-j
 .td2-brand .td2-acquisition-result > ul > li { margin-block: .25rem; }
 .td2-brand .td2-acquisition-result { padding-inline-start: calc(var(--td2-heading-accent-width) + 1.5rem); }
 .td2-brand .td2-acquisition-result:has(> .td2-blueprint-sources) { padding-inline-start: 0; }
-#firstHeading.page-header:has(~ #bodyContent .td2-brand) { margin-block-end: .375rem; }
 
 .td2-brand .td2-ordinary-blueprints > dd { padding-inline-start: 1.5rem; }
 .td2-brand .td2-brand-panel dd { padding-inline-start: var(--td2-heading-accent-width); }
 .td2-brand > h3 + p, .td2-brand > .mw-heading3 + p,
 .td2-brand .td2-equipment > h4 + p, .td2-brand .td2-equipment > dl + p { padding-inline-start: calc(var(--td2-heading-accent-width) + 1.5rem); }
 
-#td2-page-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin-block-start: .5rem; }
-#td2-page-actions > span { display: contents; }
-#td2-page-actions button, #td2-page-actions a { display: inline-flex; align-items: center; justify-content: center; padding: .25rem .65rem; font: inherit; line-height: 1.5; text-decoration: none; white-space: nowrap; }
-#td2-page-actions > button { width: calc(4em + 1.3rem + 2px); flex: none; }
-#td2-page-actions #ca-edit::before { content: none; }
-#td2-page-actions [hidden], #ca-edit[hidden] { display: none; }
 .td2-attribute-link a { color: inherit; text-decoration: underline; text-decoration-color: currentColor; text-underline-offset: .15em; }
 .td2-attribute-link a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 @media (max-width: 640px), (pointer: coarse) {
-  #td2-page-actions button, #td2-page-actions a { min-height: 44px; }
   #bodyContent > .huiji-ad-slot-pilot:has(+ #mw-content-text .td2-brand-top)
     > .huiji-ad-slot-pilot__ad--320:has(> .adwork-net:only-child:empty) {
     min-height: 0;
@@ -691,14 +682,6 @@ html body.ns-0.action-view:not(.simulator-preview):has(#td2-damage-simulator)::b
 
 .td2-brand > h2[data-td2-notes-heading][hidden], #toc [data-td2-notes-link][hidden] { display: none !important; }
 
-#wiki-body .td2-brand h2.td2-section-heading {
-  display: flex;
-  align-items: center;
-  gap: .35rem;
-  padding-inline-end: 0;
-  min-block-size: 36px;
-  overflow-wrap: anywhere;
-}
 #wiki-body .td2-brand .td2-section-heading > .mw-headline { min-width: 0; }
 
 /* 展开加成标题容器，让身份卡与英文名共用顶区网格，标题横跨两列。 */
@@ -707,14 +690,8 @@ html body.ns-0.action-view:not(.simulator-preview):has(#td2-damage-simulator)::b
 #wiki-body .td2-brand .td2-brand-bonus-header { display: contents; }
 #wiki-body .td2-brand .td2-brand-bonus-header > .td2-brand-infobox-frame { grid-column: 2; grid-row: 1; align-self: start; margin-block: 0; }
 #wiki-body .td2-brand .td2-brand-bonus-header > h2,
-#wiki-body .td2-brand .td2-brand-bonus-header > .mw-heading2 { grid-column: 1 / -1; grid-row: 2; margin-block-start: var(--td2-first-chapter-gap); }
+#wiki-body .td2-brand .td2-brand-bonus-header > .mw-heading2 { grid-column: 1 / -1; grid-row: 2; }
 #wiki-body .td2-brand .td2-brand-bonuses { grid-column: 1 / -1; grid-row: 3; }
-/* 首章也可能在身份卡外，隔着简介或旧锚点。仅在此处替换灰机标题的 50px 顶距。 */
-#wiki-body .td2-brand > :is(.td2-skill-english, .td2-brand-top:not(:has(h2))) ~ :nth-child(1 of h2, .mw-heading2) {
-  margin-block-start: var(--td2-first-chapter-gap);
-  padding-block-start: 0;
-  & > h2 { margin-block-start: 0; padding-block-start: 0; }
-}
 @media (max-width: 640px) {
   #wiki-body .td2-brand .td2-brand-top { grid-template-columns: minmax(0, 1fr); }
   #wiki-body .td2-brand .td2-brand-bonus-header > .td2-brand-infobox-frame { grid-column: 1; grid-row: 2; margin-block-start: .75rem; }
@@ -722,16 +699,6 @@ html body.ns-0.action-view:not(.simulator-preview):has(#td2-damage-simulator)::b
   #wiki-body .td2-brand .td2-brand-bonus-header > .mw-heading2 { grid-row: 3; }
   #wiki-body .td2-brand .td2-brand-bonuses { grid-row: 4; }
 }
-
-/* Mechanism articles: only top-level chapter headings receive dividers.
-   The threat article keeps its published td2-threat-* names; new articles use td2-article-*.
-   Keep the two selectors separate: :is() would give .td2-article the ID specificity of #td2-threat-content
-   and override the article heading rules further down. */
-#wiki-body #td2-threat-content > h2, #wiki-body .td2-article > h2 { position:relative; border-bottom:1px solid #b8b8b8 !important; margin-bottom:16px; }
-#wiki-body #td2-threat-content > h2::before, #wiki-body .td2-article > h2::before,
-#wiki-body #td2-threat-content > h2::after, #wiki-body .td2-article > h2::after { content:""; position:absolute; bottom:-1.5px; width:2px; height:2px; background:#b8b8b8; pointer-events:none; }
-#wiki-body #td2-threat-content > h2::before, #wiki-body .td2-article > h2::before { left:-1px; }
-#wiki-body #td2-threat-content > h2::after, #wiki-body .td2-article > h2::after { right:-1px; }
 
 /* Mechanism articles: tables, formulas, and modular entries. */
 .td2-threat [id^="threat-"], .td2-threat-entry, .td2-article [id], .td2-article-entry { scroll-margin-top:4.5rem; }
@@ -849,18 +816,18 @@ html body.ns-0.action-view:not(.simulator-preview):has(#td2-damage-simulator)::b
 .td2-skills { min-width:0; max-width:100%; }
 .td2-skill-nav .td2-navbox-card:not(.td2-navbox-current) > .td2-navbox-slot-watermark { opacity:.36; }
 .td2-skills .td2-frame > .td2-frame-corners { display:contents; }
-.td2-skills .td2-skill-english { color:#bcbcbc; }
 .td2-skills .td2-skill-workbench { display:grid; grid-template-columns:232px minmax(0,1fr); gap:22px; align-items:start; margin-block-start:.8rem; }
 .td2-skills .td2-skill-rail, .td2-skills .td2-skill-rail-variant { display:grid; gap:14px; min-width:0; }
 .td2-skills .td2-skill-rail-variant { grid-template-columns:minmax(0,1fr); }
 .td2-skills .td2-skill-rail-variant[hidden] { display:none; }
 .td2-inspector :is(.td2-skill-family,.td2-skill-rail-card,.td2-skill-mod,.td2-skill-skin,.td2-weapon-skin-card) {
-  --td2-frame-node-size:4px; --td2-frame-color:var(--a-l-heavy);
+  --td2-frame-color:var(--a-l-heavy);
   min-width:0; border-color:var(--a-l-light); background:var(--a-panel); backdrop-filter:none;
 }
 .td2-skills :is(.td2-skill-family,.td2-skill-rail-card) { border-block-color:var(--a-l-heavy); align-self:start; }
 .td2-skills .td2-skill-card-head { display:flex; align-items:center; gap:8px; padding:10px 12px 0; font-weight:700; font-size:14px; }
-.td2-skills .td2-skill-family > .td2-skill-card-head { justify-content:center; padding:10px 8px 4px; font-size:17px; line-height:1.3; }
+.td2-skills .td2-skill-family > .td2-skill-card-head { flex-direction:column; gap:2px; text-align:center; padding:10px 8px 4px; font-size:17px; line-height:1.3; }
+.td2-skills .td2-skill-english { color:#bcbcbc; font-size:14px; font-weight:400; }
 .td2-skills .td2-skill-banner img { display:block; width:100%; max-width:none; height:auto; aspect-ratio:3 / 5; object-fit:cover; object-position:center top; }
 .td2-skills .td2-skill-banner > span { display:contents; }
 .td2-skills .td2-skill-card-body { padding:.65rem .8rem; font-size:14px; }
@@ -1020,13 +987,15 @@ body.ns-0 #wiki-body .mw-parser-output :not(pre) > code { padding:.05em .35em; b
 .td2-chart[data-orient="rows"] .td2-article-data th[scope="row"] { background:#242424; font-weight:600; white-space:nowrap; vertical-align:middle; }
 .td2-chart[data-orient="rows"] .td2-article-data td { text-align:center; border-left:1px solid #2a2a2a; font-weight:600; font-variant-numeric:tabular-nums; white-space:nowrap; }
 
-/* 方案 A 全站补全层（Reader 公共样式）。只改表现：页头与操作栏、端点分割线、正文排版、Navbox、威胁度、入口列表。
- * 取值对应游戏 UI 规范：
- *   标准面板 §1（黑 19.6%，上下 Heavy 45.1%、左右 Light 14.9%，四角 4×4 Heavy）；分割线 styleguide_line §3（白 33.3% + 两端 4×4 不透明白）；
- *   分节标题 itemdetail_sectionheader §5.2；标签页 styleguide_tabelement；背包行 §4.1（10px 品质条 + Medium 竖线 + 品质色 50% 渐变）；
- *   悬停 = 白 20% 叠加，选中 = Division Orange #ff6a13 加色层 + 反黑；品质色 lootsystem §2。
- * 作用范围：不改 .td2-brand 内的条目页（条目页另有模板实现），只改公共部件与正文页。 */
+/* 方案 A 公共几何。方点中心从外缘向内半个线宽，绝对定位从 padding edge 起算。 */
 :root {
+  --td2-page-gap: 18px;
+  --td2-frame-width: 1px;
+  --td2-frame-node-size: 4px;
+  --td2-node-buffer: calc(var(--td2-frame-node-size) / 2);
+  --td2-node-edge: calc(var(--td2-frame-width) / 2 - var(--td2-node-buffer));
+  --td2-frame-node-offset: calc(var(--td2-node-edge) - var(--td2-frame-width));
+  --td2-section-inset: auto var(--td2-frame-node-offset) var(--td2-frame-node-offset) var(--td2-node-edge);
   --a-orange: #ff6a13;
   --a-panel: rgb(0 0 0 / .196);
   --a-l-light: rgb(255 255 255 / .149);
@@ -1037,22 +1006,19 @@ body.ns-0 #wiki-body .mw-parser-output :not(pre) > code { padding:.05em .35em; b
   --a-muted: #a9a9a9;
   --a-tab-bg: linear-gradient(to bottom, transparent 54.4%, rgb(0 0 0 / .488) 83.7%), rgb(0 0 0 / .3);
   --a-q-high-end: #ffaf10; --a-q-gear-set: #01ff90; --a-q-exotic: #ff6337; --a-q-named: #fea900; --a-gs-text: #5de182;
-  /* 四角 4×4 Heavy 方点（一个伪元素画四个；伪元素外扩 2.5px，方点中心压在 1px 边框中线上） */
+  --a-dot: var(--td2-frame-node-size) var(--td2-frame-node-size) no-repeat;
+  --a-heavy: linear-gradient(var(--a-l-heavy), var(--a-l-heavy));
+  --a-dark: linear-gradient(rgb(0 0 0 / .5), rgb(0 0 0 / .5));
+  --a-ends: var(--a-heavy) left / var(--a-dot), var(--a-heavy) right / var(--a-dot);
   --a-corners:
-    linear-gradient(rgb(255 255 255 / .451), rgb(255 255 255 / .451)) left top / 4px 4px no-repeat,
-    linear-gradient(rgb(255 255 255 / .451), rgb(255 255 255 / .451)) right top / 4px 4px no-repeat,
-    linear-gradient(rgb(255 255 255 / .451), rgb(255 255 255 / .451)) left bottom / 4px 4px no-repeat,
-    linear-gradient(rgb(255 255 255 / .451), rgb(255 255 255 / .451)) right bottom / 4px 4px no-repeat;
+    var(--a-heavy) left top / var(--a-dot), var(--a-heavy) right top / var(--a-dot),
+    var(--a-heavy) left bottom / var(--a-dot), var(--a-heavy) right bottom / var(--a-dot);
   --a-corners-dark:
-    linear-gradient(rgb(0 0 0 / .5), rgb(0 0 0 / .5)) left top / 4px 4px no-repeat,
-    linear-gradient(rgb(0 0 0 / .5), rgb(0 0 0 / .5)) right top / 4px 4px no-repeat,
-    linear-gradient(rgb(0 0 0 / .5), rgb(0 0 0 / .5)) left bottom / 4px 4px no-repeat,
-    linear-gradient(rgb(0 0 0 / .5), rgb(0 0 0 / .5)) right bottom / 4px 4px no-repeat;
-  /* styleguide_line：放在 4px 高的条带里，线居中，两端 4×4 不透明白 */
+    var(--a-dark) left top / var(--a-dot), var(--a-dark) right top / var(--a-dot),
+    var(--a-dark) left bottom / var(--a-dot), var(--a-dark) right bottom / var(--a-dot);
   --a-line:
-    linear-gradient(#fff, #fff) left center / 4px 4px no-repeat,
-    linear-gradient(#fff, #fff) right center / 4px 4px no-repeat,
-    linear-gradient(rgb(255 255 255 / .333), rgb(255 255 255 / .333)) center / calc(100% - 4px) 1px no-repeat;
+    linear-gradient(white, white) left / var(--a-dot), linear-gradient(white, white) right / var(--a-dot),
+    linear-gradient(var(--a-l-div), var(--a-l-div)) center / calc(100% - var(--td2-frame-node-size)) var(--td2-frame-width) no-repeat;
 }
 
 /* ---------- 选中橙统一为 Division Orange（原 #f47727）；控件线框换成分档白 */
@@ -1062,25 +1028,34 @@ body.ns-0 #wiki-body .mw-parser-output :not(pre) > code { padding:.05em .35em; b
 
 
 /* ---------- 页面标题与操作栏（#firstHeading + #td2-page-actions） */
-body.ns-0.action-view #firstHeading.page-header { margin-block-end: 18px; padding-bottom: 0; border-bottom: 0; }
-body.ns-0.action-view #firstHeading.page-header::after {
-  content: ""; display: block; height: 4px; margin: 14px 0 0; background: var(--a-line);
+body.ns-0.action-view #firstHeading.page-header {
+  position: relative; margin-block-end: var(--td2-page-gap);
+  padding-block-end: calc(12px + var(--td2-frame-width)); border-bottom: 0;
 }
-#td2-page-actions { gap: 8px; margin-block-start: 10px; }
+body.ns-0.action-view #firstHeading.page-header::after {
+  content: ""; position: absolute; inset: auto var(--td2-node-edge) var(--td2-node-edge);
+  height: var(--td2-frame-node-size); background: var(--a-line); pointer-events: none;
+}
+body.ns-0.action-view #firstHeading.page-header:has(> .td2-page-heading-rule)::after { content: none; }
+#firstHeading > .td2-page-heading-rule { position: absolute; inset: auto 0 0; margin: 0; }
+#td2-page-actions > span { display: contents; }
+#td2-page-actions #ca-edit::before { content: none; }
+#td2-page-actions [hidden], #ca-edit[hidden] { display: none; }
+#td2-page-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-block-start: 10px; }
 #td2-page-actions button, #td2-page-actions a {
+  display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+  font: inherit; text-decoration: none; white-space: nowrap; box-shadow: none;
   position: relative; box-sizing: border-box; min-height: 34px; min-width: 100px; padding: 0 16px;
-  border: 1px solid var(--a-l-light); border-radius: 0; background: var(--a-tab-bg);
-  -webkit-backdrop-filter: none; backdrop-filter: none;
+  border: var(--td2-frame-width) solid var(--a-l-light); border-radius: 0; background: var(--a-tab-bg);
   color: #fff; font-size: 13.5px; font-weight: 700; line-height: 1;
   transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, box-shadow 140ms ease;
 }
-#td2-page-actions > button { width: auto; }
+#td2-page-actions > button { flex: none; }
 #td2-page-actions button:hover, #td2-page-actions a:hover { border-color: var(--a-l-heavy); background: var(--a-tab-bg); color: #fff; box-shadow: inset 0 0 0 999px rgb(255 255 255 / .2); }
 #td2-page-actions button.td2-copy-success,
 body:has([data-td2-js-editor]) #td2-page-actions :is(a#td2-js-edit-entry, #td2-js-edit-entry a) { border-color: var(--a-orange); background: var(--a-orange); color: #000; box-shadow: none; }
-/* 按钮：标签页底 + 四角 4×4 方点（白 45.1%，外扩 1px 对齐 1px 边框外缘与下方分割线端点）；橙底状态方点改黑 50% */
 #td2-page-actions :is(button, a)::after {
-  content: ""; position: absolute; inset: -1px; pointer-events: none; background: var(--a-corners);
+  content: ""; position: absolute; inset: var(--td2-frame-node-offset); pointer-events: none; background: var(--a-corners);
 }
 #td2-page-actions button.td2-copy-success::after,
 body:has([data-td2-js-editor]) #td2-page-actions :is(a#td2-js-edit-entry, #td2-js-edit-entry a)::after { background: var(--a-corners-dark); }
@@ -1088,30 +1063,38 @@ body:has([data-td2-js-editor]) #td2-page-actions :is(a#td2-js-edit-entry, #td2-j
 @media (max-width: 640px), (pointer: coarse) { #td2-page-actions button, #td2-page-actions a { min-height: 44px; } } /* 保持正式工程的 44px 触控目标 */
 @media (prefers-reduced-motion: reduce) { #td2-page-actions button, #td2-page-actions a { transition: none; } }
 
-/* ---------- 正文页排版（标题与列表只作用于 .mw-parser-output 及威胁度正文的直接子级，不进入 .td2-brand、首页、Navbox 与计算器；
- * 下方表格规则另作用于正文内任意层级的 table.wikitable）
- * 标题：Header 02 = 26px（48 → 26），下接 styleguide_line；小标题 Sub Header = 正文同号加粗 → 18px 粗体；数字一律等宽 §5.1 */
-.ns-subject:not(.ns-2) #wiki-body .mw-parser-output > h2,
-.ns-subject:not(.ns-2) #wiki-body .mw-parser-output > .mw-heading2 > h2,
-.ns-subject:not(.ns-2) #wiki-body #td2-threat-content > h2 {
-  position: relative; margin: 0 0 1rem; padding: 2.1rem 0 .7rem;
-  border: 0 !important; /* 正式威胁度 h2 的下边框带 !important（brand-sets.css「#td2-threat-content > h2」），线改由背景绘制 */
+/* 页头独占首块顶距。忽略目录、元数据和空锚点，章节间距只赋给标题或其 MediaWiki 外壳。 */
+:where(body.ns-0.action-view) #wiki-body :where(.mw-parser-output, .td2-article, #td2-threat-content, .td2-hub-list, .td2-brand)
+  > :nth-child(1 of :where(:not(style, script, link, meta, [hidden], #toc, .toc, .mw-empty-elt, :empty))):where(p, ul, ol, dl, .td2-navbox, .td2-query, .td2-threat-vision, .a-hr) {
+  margin-block-start: 0;
+}
+:where(.mw-parser-output, .td2-article, #td2-threat-content, .td2-brand)
+  > :nth-child(1 of :where(:not(style, script, link, meta, [hidden], #toc, .toc, .mw-empty-elt, :empty))):is(h2, h3, h4, .mw-heading2, .mw-heading3, .mw-heading4),
+.td2-inspector > :nth-child(1 of h2, .mw-heading2, .td2-brand-top):is(h2, .mw-heading2) {
+  --td2-heading-gap: 0px;
+}
+
+.ns-subject:not(.ns-2) #wiki-body :is(.mw-parser-output, .td2-article, :where(#td2-threat-content)) > h2,
+.ns-subject:not(.ns-2) #wiki-body :is(.mw-parser-output, .td2-article, :where(#td2-threat-content)) > .mw-heading2 > h2 {
+  position: relative; margin: 0 0 1rem; padding: var(--td2-heading-gap, 2.1rem) 0 .7rem; border: 0;
   font-size: 26px; font-weight: 500; line-height: 1.25; letter-spacing: .01em;
-  background: var(--a-line); background-position: left bottom, right bottom, center bottom 1.5px; background-size: 4px 4px, 4px 4px, calc(100% - 4px) 1px; background-repeat: no-repeat;
 }
-.ns-subject:not(.ns-2) #wiki-body #td2-threat-content > h2::before,
-.ns-subject:not(.ns-2) #wiki-body #td2-threat-content > h2::after { content: none; }
-.ns-subject:not(.ns-2) #wiki-body .mw-parser-output > h2 > .mw-headline,
-.ns-subject:not(.ns-2) #wiki-body .mw-parser-output > .mw-heading2 > h2 > .mw-headline,
-.ns-subject:not(.ns-2) #wiki-body #td2-threat-content > h2 > .mw-headline { font: inherit; }
-.ns-subject:not(.ns-2) #wiki-body .mw-parser-output > h3,
-.ns-subject:not(.ns-2) #wiki-body .mw-parser-output > .mw-heading3 > h3,
-.ns-subject:not(.ns-2) #wiki-body #td2-threat-content > h3 {
-  margin: 0; padding: 1.6rem 0 .55rem; border: 0; font-size: 18px; font-weight: 700; line-height: 1.35;
+:is(.mw-parser-output, .td2-article, :where(#td2-threat-content)) > h2::after,
+:is(.mw-parser-output, .td2-article, :where(#td2-threat-content)) > .mw-heading2 > h2::after,
+.td2-navbox-panel[data-section="all"] > .td2-navbox-heading::after,
+.td2-threat-vision .controls::after, .td2-query-controls::after {
+  content: ""; position: absolute; inset-inline: var(--td2-node-edge); bottom: 0;
+  height: var(--td2-frame-node-size); background: var(--a-line); pointer-events: none;
 }
-.ns-subject:not(.ns-2) #wiki-body :is(.mw-parser-output, #td2-threat-content) > h3 > .mw-headline,
-.ns-subject:not(.ns-2) #wiki-body .mw-parser-output > .mw-heading3 > h3 > .mw-headline { font: inherit; }
-.ns-subject:not(.ns-2) #wiki-body :is(.mw-parser-output, #td2-threat-content) > h4 { margin: 1.2rem 0 .4rem; padding: 0; font-size: 15px; font-weight: 700; color: #e6e6e6; }
+.ns-subject:not(.ns-2) #wiki-body :is(.mw-parser-output, .td2-article, :where(#td2-threat-content)) > :is(h2,h3) > .mw-headline,
+.ns-subject:not(.ns-2) #wiki-body :is(.mw-parser-output, .td2-article, :where(#td2-threat-content)) > .mw-heading > :is(h2,h3) > .mw-headline { font: inherit; }
+.ns-subject:not(.ns-2) #wiki-body :is(.mw-parser-output, .td2-article, :where(#td2-threat-content)) > h3,
+.ns-subject:not(.ns-2) #wiki-body :is(.mw-parser-output, .td2-article, :where(#td2-threat-content)) > .mw-heading3 > h3 {
+  margin: 0; padding: var(--td2-heading-gap, 1.6rem) 0 .55rem; border: 0; font-size: 18px; font-weight: 700; line-height: 1.35;
+}
+.ns-subject:not(.ns-2) #wiki-body :is(.mw-parser-output, .td2-article, :where(#td2-threat-content)) > h4 {
+  margin: var(--td2-heading-gap, 1.2rem) 0 .4rem; padding: 0; font-size: 15px; font-weight: 700; color: #e6e6e6;
+}
 #wiki-body .mw-parser-output > p, #wiki-body .mw-parser-output > :is(ul, ol), #td2-threat-content > :is(ul, ol) { line-height: 1.8; }
 #wiki-body .mw-parser-output > ul, #td2-threat-content > ul, .td2-threat-entry-body > ul { list-style: square; }
 #wiki-body .mw-parser-output > ul > li::marker, #td2-threat-content > ul > li::marker, .td2-threat-entry-body > ul > li::marker { color: var(--a-l-heavy); }
@@ -1155,8 +1138,9 @@ body:has([data-td2-js-editor]) #td2-page-actions :is(a#td2-js-edit-entry, #td2-j
 #wiki-body sup.reference a { color: var(--a-orange); text-decoration: none; }
 
 /* ---------- 入口列表（总览页）：.td2-hub-list 包住的条目列表 = 背包行（无品质）：名称粗体、说明浅灰，整行可点，悬停白 20% */
-.td2-hub-list > ul { display: grid; gap: 6px; margin: 1rem 0 0; padding: 0; list-style: none; }
-.td2-hub-list > ul > li { position: relative; isolation: isolate; display: block; min-height: 52px; margin: 0; padding: 14px 16px 14px 20px;
+.td2-hub-list > ul { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+#wiki-body :where(.td2-hub-list > ul) > li { margin: 0; }
+.td2-hub-list > ul > li { position: relative; isolation: isolate; display: block; min-height: 52px; padding: 14px 16px 14px 20px;
   padding-inline-end: 40px; border-block: 1px solid var(--a-l-light); color: var(--a-muted); line-height: 1.5; transition: box-shadow 140ms ease;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 12'%3E%3Cpath d='M1.5 1l5 5-5 5' fill='none' stroke='%23fff' stroke-opacity='.6' stroke-width='1.6'/%3E%3C/svg%3E") right 16px center / 8px 12px no-repeat, var(--a-panel); }
 .td2-hub-list > ul > li::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--a-l-heavy); }
@@ -1173,8 +1157,8 @@ body:has([data-td2-js-editor]) #td2-page-actions :is(a#td2-js-edit-entry, #td2-j
  * 标准面板 + 左侧语义色实色块：蓝 = 校对/信息/指南，琥珀 = 变动/待补充，红 = 失效。
  * 图标为已登记的原生白色蒙版图，在色块上统一压成黑色。 */
 .td2-callout { --td2-callout-color: #4ba3e3; position: relative; display: flex; align-items: stretch; min-width: 0; min-height: 58px; margin: 0 0 1.25rem;
-  background: var(--a-panel); border-block: 1px solid var(--a-l-heavy); border-inline: 1px solid var(--a-l-light); color: #f5f5f5; }
-.td2-callout::after { content: ""; position: absolute; inset: -2.5px; pointer-events: none; background: var(--a-corners); }
+  background: var(--a-panel); border-block: var(--td2-frame-width) solid var(--a-l-heavy); border-inline: var(--td2-frame-width) solid var(--a-l-light); color: #f5f5f5; }
+.td2-callout::after { content: ""; position: absolute; inset: var(--td2-frame-node-offset); pointer-events: none; background: var(--a-corners); }
 .td2-callout-warn { --td2-callout-color: #ffaf10; }
 .td2-callout-invalid { --td2-callout-color: #e5483b; }
 .td2-callout-icon { flex: none; display: grid; place-items: center; width: 58px; background: var(--td2-callout-color); line-height: 0; }
@@ -1188,12 +1172,13 @@ body:has([data-td2-js-editor]) #td2-page-actions :is(a#td2-js-edit-entry, #td2-j
  * 卡片：标准面板 + 上下 Light；品质分区（data-section）带 10px 品质条（左缘 Medium 竖线）与品质色 50% → 黑 50% 渐变；
  * 悬停白 20% 叠加；当前页 = Division Orange 加色层叠在品质底上 + 文字反黑（实物武器图不反色）。
  * 品质来自分区：品牌 / 具名 = 高端 #ffaf10，装备组 #01ff90，奇特 #ff6337；普通武器、特有武器、技能无品质条。 */
-.td2-navbox { --td2-frame-color: rgb(255 255 255 / .298); --td2-frame-node-size: 4px; --a-q: transparent; --a-bar: 0px; --a-bar-line: transparent; }
+.td2-navbox { --td2-frame-color: var(--a-l-med); --a-q: transparent; --a-bar: 0px; --a-bar-line: transparent; }
 .td2-navbox-panel:is([data-section="brands"], [data-section="named"]) { --a-q: var(--a-q-high-end); --a-bar: 10px; --a-bar-line: var(--a-l-med); }
 .td2-navbox-panel[data-section="gear_sets"] { --a-q: var(--a-q-gear-set); --a-bar: 10px; --a-bar-line: var(--a-l-med); }
 .td2-navbox-panel[data-section="exotics"] { --a-q: var(--a-q-exotic); --a-bar: 10px; --a-bar-line: var(--a-l-med); }
 .td2-navbox .td2-navbox-card {
-  height: 58px; padding: 6px 10px 6px calc(var(--a-bar) + 10px); border: 0; border-block: 1px solid var(--a-l-light);
+  --td2-frame-inline-offset: var(--td2-node-edge);
+  height: 58px; padding: 6px 10px 6px calc(var(--a-bar) + 10px); border: 0; border-block: var(--td2-frame-width) solid var(--a-l-light);
   background:
     linear-gradient(to right, var(--a-bar-line) 0 1px, var(--a-q) 1px var(--a-bar), transparent var(--a-bar)),
     linear-gradient(to right, color-mix(in srgb, var(--a-q) 50%, transparent) var(--a-bar), rgb(0 0 0 / .5) 95%),
@@ -1217,13 +1202,8 @@ body:has([data-td2-js-editor]) #td2-page-actions :is(a#td2-js-edit-entry, #td2-j
 /* 分区标题 = itemdetail_sectionheader：白 10.2% 底，右 / 下 Light 线，下两角 Heavy 方点，正文同号粗体；展开箭头保留在右 */
 .td2-navbox-panel[data-section="all"] > .td2-navbox-body > .td2-navbox-panel { margin-block-start: 18px; }
 .td2-navbox-panel[data-section="all"] > .td2-navbox-body > .td2-navbox-panel > .td2-navbox-heading {
-  position: relative; margin: 0 0 10px; border: 0; border-bottom: 1px solid var(--a-l-light); border-right: 1px solid var(--a-l-light); background: var(--a-sh-bg);
+  position: relative; margin: 0 0 10px; border: 0; border-bottom: var(--td2-frame-width) solid var(--a-l-light); border-right: var(--td2-frame-width) solid var(--a-l-light); background: var(--a-sh-bg);
 }
-/* 卡片没有左右边框，标题的右角点须额外跨过右边框才能与卡片对齐。 */
-.td2-navbox-panel[data-section="all"] > .td2-navbox-body > .td2-navbox-panel > .td2-navbox-heading::after {
-  content: ""; position: absolute; inset: auto var(--td2-frame-node-offset) var(--td2-frame-node-offset);
-  right: calc(var(--td2-frame-node-offset) - var(--td2-frame-width)); height: var(--td2-frame-node-size); pointer-events: none;
-  background: linear-gradient(var(--a-l-heavy), var(--a-l-heavy)) left / 4px 4px no-repeat, linear-gradient(var(--a-l-heavy), var(--a-l-heavy)) right / 4px 4px no-repeat; }
 .td2-navbox-panel[data-section="all"] > .td2-navbox-body > .td2-navbox-panel > .td2-navbox-heading button { min-height: 34px; padding: 5px 0 5px 10px; font-size: 15px; font-weight: 700; }
 .td2-navbox-panel[data-section="all"] > .td2-navbox-body > .td2-navbox-panel > .td2-navbox-heading button:hover { box-shadow: inset 0 0 0 999px rgb(255 255 255 / .08); }
 /* 带链接的分区标题（技能导航）：标题文字与按钮式标题同样内缩 10px，和下方卡片的图标左缘对齐；右侧折叠按钮不再重复内缩 */
@@ -1231,11 +1211,10 @@ body:has([data-td2-js-editor]) #td2-page-actions :is(a#td2-js-edit-entry, #td2-j
 .td2-navbox-panel[data-section="all"] > .td2-navbox-body > .td2-navbox-panel > .td2-navbox-linked-heading > a { flex: none; padding: 5px 0 5px 10px; color: #fff; font-size: 15px; font-weight: 700; line-height: 24px; text-decoration: none; }
 .td2-navbox-panel[data-section="all"] > .td2-navbox-body > .td2-navbox-panel > .td2-navbox-linked-heading > a:hover { text-decoration: underline; }
 .td2-navbox-panel[data-section="all"] > .td2-navbox-body > .td2-navbox-panel > .td2-navbox-linked-heading > button { padding-inline-start: 0; }
-:is(#wiki-body, .td2-navbox) .td2-navbox-panel[data-section="all"] > .td2-navbox-heading { font-size: 26px; font-weight: 500; }
-:is(#wiki-body, .td2-navbox) .td2-navbox-panel[data-section="all"] > .td2-navbox-heading button { padding-block: .4rem .75rem; background: var(--a-line); background-position: left bottom, right bottom, center bottom 1.5px; background-size: 4px 4px, 4px 4px, calc(100% - 4px) 1px; background-repeat: no-repeat; }
-/* 带链接的总标题：文字链接到该类总索引，右侧按钮只负责折叠；底线改画在整行上 */
+:is(#wiki-body, .td2-navbox) .td2-navbox-panel[data-section="all"] > .td2-navbox-heading button { padding-block: 0 .75rem; }
+/* 总标题的文字链接到索引，右侧按钮只负责折叠。 */
 :is(#wiki-body, .td2-navbox) :is(.td2-navbox-panel[data-section="all"] > .td2-navbox-heading.td2-navbox-linked-heading, .td2-navbox-panel[data-section="all"] > .td2-navbox-heading > .td2-navbox-linked-heading) {
-  display: flex; align-items: center; gap: .5rem; padding-block: .4rem .75rem; background: var(--a-line); background-position: left bottom, right bottom, center bottom 1.5px; background-size: 4px 4px, 4px 4px, calc(100% - 4px) 1px; background-repeat: no-repeat;
+  display: flex; align-items: center; gap: .5rem; padding-block: 0 .75rem;
 }
 :is(#wiki-body, .td2-navbox) :is(.td2-navbox-panel[data-section="all"] > .td2-navbox-heading.td2-navbox-linked-heading, .td2-navbox-panel[data-section="all"] > .td2-navbox-heading > .td2-navbox-linked-heading) > a { flex: none; color: #fff; font: inherit; text-decoration: none; }
 :is(#wiki-body, .td2-navbox) :is(.td2-navbox-panel[data-section="all"] > .td2-navbox-heading.td2-navbox-linked-heading, .td2-navbox-panel[data-section="all"] > .td2-navbox-heading > .td2-navbox-linked-heading) > a:hover { text-decoration: underline; }
@@ -1278,15 +1257,10 @@ html body:has(#td2-damage-simulator, .td2-calculator, #td2-threat-content, #td2-
 .td2-calculator-alert-head {
   position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px;
   min-height: 40px; padding: 0 8px 0 16px; background: #ff6a13; color: #000; font-size: 17px; font-weight: 700;
-  outline: 1px solid rgb(255 255 255 / .451); animation: td2-alert-head .18s ease-out both;
+  border: var(--td2-frame-width) solid var(--a-l-heavy); animation: td2-alert-head .18s ease-out both;
 }
 .td2-calculator-alert-head::before {
-  content: ""; position: absolute; inset: -2px; pointer-events: none;
-  background:
-    linear-gradient(rgb(255 255 255 / .451), rgb(255 255 255 / .451)) left top / 4px 4px no-repeat,
-    linear-gradient(rgb(255 255 255 / .451), rgb(255 255 255 / .451)) right top / 4px 4px no-repeat,
-    linear-gradient(rgb(255 255 255 / .451), rgb(255 255 255 / .451)) left bottom / 4px 4px no-repeat,
-    linear-gradient(rgb(255 255 255 / .451), rgb(255 255 255 / .451)) right bottom / 4px 4px no-repeat;
+  content: ""; position: absolute; inset: var(--td2-frame-node-offset); pointer-events: none; background: var(--a-corners);
 }
 .td2-calculator-alert-icon {
   flex: none; width: 35px; height: 35px; filter: brightness(0);
@@ -1314,11 +1288,11 @@ html body:has(#td2-damage-simulator, .td2-calculator, #td2-threat-content, #td2-
 }
 .td2-calculator-status button > span { display: inline-flex; align-items: center; gap: 10px; }
 .td2-calculator-status button > span::before {
-  content: ""; width: 4px; height: 1.75em;
+  content: ""; width: var(--td2-frame-node-size); height: 1.75em;
   background:
-    linear-gradient(currentColor, currentColor) center top / 4px 4px no-repeat,
-    linear-gradient(currentColor, currentColor) center bottom / 4px 4px no-repeat,
-    linear-gradient(rgb(255 255 255 / .333), rgb(255 255 255 / .333)) center / 1px calc(100% - 4px) no-repeat;
+    linear-gradient(currentColor, currentColor) center top / var(--a-dot),
+    linear-gradient(currentColor, currentColor) center bottom / var(--a-dot),
+    linear-gradient(rgb(255 255 255 / .333), rgb(255 255 255 / .333)) center / var(--td2-frame-width) calc(100% - var(--td2-frame-node-size)) no-repeat;
   animation: td2-key-divider .1s ease-in both;
 }
 @keyframes td2-key-divider { from { transform: scaleY(0); } }
@@ -1326,9 +1300,9 @@ html body:has(#td2-damage-simulator, .td2-calculator, #td2-threat-content, #td2-
 .td2-calculator-status button:is(:hover, :focus-visible) .td2-calculator-key { filter: brightness(0); }
 .td2-calculator-status button:is(:hover, :focus-visible) > span::before {
   background:
-    linear-gradient(#000, #000) center top / 4px 4px no-repeat,
-    linear-gradient(#000, #000) center bottom / 4px 4px no-repeat,
-    linear-gradient(rgb(0 0 0 / .5), rgb(0 0 0 / .5)) center / 1px calc(100% - 4px) no-repeat;
+    linear-gradient(#000, #000) center top / var(--a-dot),
+    linear-gradient(#000, #000) center bottom / var(--a-dot),
+    linear-gradient(rgb(0 0 0 / .5), rgb(0 0 0 / .5)) center / var(--td2-frame-width) calc(100% - var(--td2-frame-node-size)) no-repeat;
 }
 .td2-calculator-status button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) {
@@ -1352,7 +1326,6 @@ html body:has(#td2-damage-simulator, .td2-calculator, #td2-threat-content, #td2-
 .td2-threat-entry-title { font-size: 16px; font-weight: 700; }
 /* 视野对照：配置 / 视野 / 状态三行标签页；选中橙实底反黑；悬停白 20% */
 .td2-threat-vision .controls { gap: 8px; padding-bottom: 18px; border-bottom: 0; position: relative; }
-.td2-threat-vision .controls::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--a-line); }
 .td2-threat-vision .control-row { align-items: center; gap: 12px; }
 .td2-threat-vision .control-label { flex: 0 0 2.5em; padding-top: 0; color: var(--a-muted); font-size: 12.5px; letter-spacing: .04em; }
 :is(.td2-threat-vision, .td2-weapon-charts) button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
@@ -1378,18 +1351,6 @@ html body:has(#td2-damage-simulator, .td2-calculator, #td2-threat-content, #td2-
  * td2-article-* 是威胁度版式的中性版本，这里沿用威胁度与正文的同一套规则。
  * 只改外观：查询、排序、图表读数、锚点等行为由 Reader Gadget 脚本负责。 */
 
-/* ---------- 标题与正文：同正文页（Header 02 = 26px + styleguide_line；Sub Header = 18px 粗体） */
-.ns-subject:not(.ns-2) #wiki-body .td2-article > h2 {
-  position: relative; margin: 0 0 1rem; padding: 2.1rem 0 .7rem;
-  border: 0 !important; /* 专题 Reader 给 .td2-article > h2 的下边框带 !important（同威胁度），线改由背景绘制 */
-  font-size: 26px; font-weight: 500; line-height: 1.25; letter-spacing: .01em;
-  background: var(--a-line); background-position: left bottom, right bottom, center bottom 1.5px; background-size: 4px 4px, 4px 4px, calc(100% - 4px) 1px; background-repeat: no-repeat;
-}
-.ns-subject:not(.ns-2) #wiki-body .td2-article > h2::before,
-.ns-subject:not(.ns-2) #wiki-body .td2-article > h2::after { content: none; }
-.ns-subject:not(.ns-2) #wiki-body .td2-article > :is(h2, h3) > .mw-headline { font: inherit; }
-.ns-subject:not(.ns-2) #wiki-body .td2-article > h3 { margin: 0; padding: 1.6rem 0 .55rem; border: 0; font-size: 18px; font-weight: 700; line-height: 1.35; }
-.ns-subject:not(.ns-2) #wiki-body .td2-article > h4 { margin: 1.2rem 0 .4rem; padding: 0; font-size: 15px; font-weight: 700; color: #e6e6e6; }
 .td2-article > ul, .td2-article-entry-body > ul { list-style: square; }
 .td2-article > ul > li::marker, .td2-article-entry-body > ul > li::marker { color: var(--a-l-heavy); }
 
@@ -1441,18 +1402,15 @@ html body:has(#td2-damage-simulator, .td2-calculator, #td2-threat-content, #td2-
 
 /* ---------- 查询（方案列表 / 材料列表）：同威胁度视野对照的选项组；搜索框 = 面板 + Light 线 */
 .td2-query-controls { gap: 8px; padding-bottom: 18px; border-bottom: 0; position: relative; }
-.td2-query-controls::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--a-line); }
 .td2-query .control-row { align-items: center; gap: 12px; }
 .td2-query .control-label { flex: 0 0 2.5em; padding-top: 0; color: var(--a-muted); font-size: 12.5px; letter-spacing: .04em; }
-/* 视野对照与查询筛选按钮 = 标准按钮（标签页底 + 四角 4×4 方点，同页面操作按钮），尺寸同页面操作按钮；
- * 方点外扩 2px，按钮间距 8px 保证相邻方点不相连；选中 = 橙实底反黑，方点转黑 50% */
 :is(.td2-threat-vision, .td2-query) .buttons { gap: 8px; }
 :is(.td2-threat-vision, .td2-query) .buttons button {
-  position: relative; min-height: 34px; padding: 0 16px; border: 1px solid var(--a-l-light); background: var(--a-tab-bg); color: #fff;
+  position: relative; min-height: 34px; padding: 0 16px; border: var(--td2-frame-width) solid var(--a-l-light); background: var(--a-tab-bg); color: #fff;
   font: 700 13.5px/1 "TD2 Latin Sansation", "Sansation", "PingFang SC", "Microsoft YaHei", sans-serif;
   transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, box-shadow 140ms ease;
 }
-:is(.td2-threat-vision, .td2-query) .buttons button::after { content: ""; position: absolute; inset: -2px; pointer-events: none; background: var(--a-corners); }
+:is(.td2-threat-vision, .td2-query) .buttons button::after { content: ""; position: absolute; inset: var(--td2-frame-node-offset); pointer-events: none; background: var(--a-corners); }
 :is(.td2-threat-vision, .td2-query) .buttons button:hover { border-color: var(--a-l-heavy); box-shadow: inset 0 0 0 999px rgb(255 255 255 / .2); }
 :is(.td2-threat-vision, .td2-query) .buttons button[aria-pressed="true"] { color: #000; background: var(--a-orange); border-color: var(--a-orange); box-shadow: none; }
 :is(.td2-threat-vision, .td2-query) .buttons button[aria-pressed="true"]::after { background: var(--a-corners-dark); }
@@ -1461,8 +1419,8 @@ html body:has(#td2-damage-simulator, .td2-calculator, #td2-threat-content, #td2-
 .td2-query input.td2-query-search::placeholder { color: var(--a-muted); }
 .td2-query input.td2-query-search:focus { border-color: #fff; }
 /* 「重置」= 操作按钮：标签页底 + 四角方点 */
-.td2-query-reset { position: relative; height: 38px; padding: 0 16px; border: 1px solid var(--a-l-light); background: var(--a-tab-bg); color: #fff; font-weight: 700; }
-.td2-query-reset::after { content: ""; position: absolute; inset: -2px; pointer-events: none; background: var(--a-corners); }
+.td2-query-reset { position: relative; height: 38px; padding: 0 16px; border: var(--td2-frame-width) solid var(--a-l-light); background: var(--a-tab-bg); color: #fff; font-weight: 700; }
+.td2-query-reset::after { content: ""; position: absolute; inset: var(--td2-frame-node-offset); pointer-events: none; background: var(--a-corners); }
 .td2-query-reset:hover { border-color: var(--a-l-heavy); box-shadow: inset 0 0 0 999px rgb(255 255 255 / .2); }
 .td2-query-status { color: var(--a-muted); font-size: 12.5px; }
 .td2-query-table th .td2-query-sort::after { border-top-color: var(--a-l-heavy); }
@@ -1480,15 +1438,17 @@ html body:has(#td2-damage-simulator, .td2-calculator, #td2-threat-content, #td2-
 .td2-chart-legend, .td2-chart-caption { color: var(--a-muted); }
 .td2-chart-key::before { width: 10px; height: 10px; }
 
-/* styleguide_line is shared by article sections, inventory rows and navigation. */
-.a-hr { position: relative; flex: none; overflow: visible; height: 1px; margin: 26px 2px; border: 0; background: rgb(255 255 255 / .333); }
-.a-hr::before, .a-hr::after { content: ""; position: absolute; top: -1.5px; width: 4px; height: 4px; background: #fff; pointer-events: none; }
-.a-hr::before { left: -2px; }
-.a-hr::after { right: -2px; }
-.a-hr.v { width: 1px; height: auto; margin: 2px 0; align-self: stretch; }
-.a-hr.v::before, .a-hr.v::after { left: -1.5px; right: auto; }
-.a-hr.v::before { top: -2px; }
-.a-hr.v::after { top: auto; bottom: -2px; }
+.a-hr, .td2-weapon-named-divider {
+  position: relative; flex: none; height: var(--td2-frame-width); overflow: visible; border: 0; background: var(--a-l-div);
+}
+.a-hr { margin: 26px 0; }
+:is(.a-hr, .td2-weapon-named-divider)::before, :is(.a-hr, .td2-weapon-named-divider)::after {
+  content: ""; position: absolute; width: var(--td2-frame-node-size); height: var(--td2-frame-node-size);
+  background: #fff; pointer-events: none;
+}
+:is(.a-hr, .td2-weapon-named-divider)::before { top: var(--td2-node-edge); left: var(--td2-node-edge); }
+:is(.a-hr, .td2-weapon-named-divider)::after { bottom: var(--td2-node-edge); right: var(--td2-node-edge); }
+.a-hr.v { width: var(--td2-frame-width); height: auto; margin: 0; align-self: stretch; }
 
 .td2-inspector { container: td2-inspector / inline-size; }
 .td2-inspector [data-td2-inspector-detail][hidden] { display: none; }
@@ -1504,10 +1464,10 @@ html body:has(#td2-damage-simulator, .td2-calculator, #td2-threat-content, #td2-
 #wiki-body .td2-inspector .td2-brand-top { display: block; float: none; margin: 0 0 16px; }
 #wiki-body .td2-inspector .td2-brand-bonus-header { display: block; }
 .td2-brand.td2-inspector .td2-brand-infobox-frame.a-hero {
-  --td2-frame-node-size: 4px; --td2-frame-color: var(--a-l-heavy); --td2-frame-node-offset: -2px;
+  --td2-frame-color: var(--a-l-heavy);
   display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; width: 100%; height: auto;
   min-height: 120px; margin: 0 0 16px; padding: 12px 20px; gap: 12px 20px;
-  border-block: 1px solid var(--a-l-heavy); border-inline: 1px solid var(--a-l-light);
+  border-block: var(--td2-frame-width) solid var(--a-l-heavy); border-inline: var(--td2-frame-width) solid var(--a-l-light);
   background: linear-gradient(to right, color-mix(in srgb, var(--td2-brand-card-accent) 40%, transparent), rgb(0 0 0 / .4));
   backdrop-filter: none;
 }
@@ -1577,7 +1537,7 @@ html body:has(#td2-damage-simulator, .td2-calculator, #td2-threat-content, #td2-
 .td2-inspector .g-tile {
   position: relative; isolation: isolate; display: grid; justify-items: center; align-content: center;
   flex: 0 0 auto; gap: 6px; width: 104px; height: 96px; min-width: 0; padding: 8px 4px 10px;
-  background: var(--a-panel); border: 1px solid var(--a-l-light); font-size: 13px; color: #fff;
+  background: var(--a-panel); border: var(--td2-frame-width) solid var(--a-l-light); font-size: 13px; color: #fff;
   text-decoration: none; transition: border-color 140ms ease, color 140ms ease;
 }
 .td2-inspector .g-tile.wpn { width: 168px; }
@@ -1592,27 +1552,31 @@ html body:has(#td2-damage-simulator, .td2-calculator, #td2-threat-content, #td2-
 .td2-inspector .g-tile:is([aria-selected="true"], [aria-pressed="true"]) > span { color: #000; }
 .td2-inspector .g-tile:is([aria-selected="true"], [aria-pressed="true"]):not(.wpn) > img { filter: brightness(0); }
 .td2-inspector .g-tile:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
-.td2-inspector .g-tiles > .a-hr.v { flex: 0 0 1px; margin: 2px 12px; }
+.td2-inspector .g-tiles > .a-hr.v { margin-inline: 12px; }
 @supports not (mix-blend-mode: plus-lighter) {
   .td2-inspector .g-tile:is([aria-selected="true"], [aria-pressed="true"])::after { mix-blend-mode: screen; }
 }
 
-/* 覆盖宿主 #wiki-body 的标题留白，保留具名定位锚点的尺寸。 */
-#wiki-body :is(.td2-inspector, .td2-gear-footer) h2.td2-section-heading:not(.td2-inspector-anchor),
-:is(.td2-inspector, .td2-gear-footer) :is(.a-sh, .td2-talent-section-title, .td2-brand-bonus-header > h2, .td2-section-heading:not(.td2-inspector-anchor)) {
-  position: relative; display: flex; align-items: center; gap: 8px; margin: 18px 0 10px; padding: 5px 10px;
-  background: var(--a-sh-bg); border: 0; border-inline-end: 1px solid var(--a-l-light); border-block-end: 1px solid var(--a-l-light);
+/* 章节只在右侧和下方绘制边框。直接标题与 MediaWiki 包裹的标题共用同一条边线。 */
+#wiki-body :is(.td2-brand, .td2-brand-top, .td2-brand-bonus-header) > h2:not(.td2-inspector-anchor),
+#wiki-body :is(.td2-brand, .td2-brand-top, .td2-brand-bonus-header) > .mw-heading2 > h2:not(.td2-inspector-anchor),
+#wiki-body .mw-parser-output .td2-brand .td2-talent-section-title,
+:is(.td2-inspector, .td2-gear-footer) .a-sh {
+  position: relative; display: flex; align-items: center; gap: 8px; margin: var(--td2-heading-gap, 18px) 0 10px; padding: 5px 10px;
+  background: var(--a-sh-bg); border: 0; border-inline-end: var(--td2-frame-width) solid var(--a-l-light); border-block-end: var(--td2-frame-width) solid var(--a-l-light);
   color: #fff; font-size: 15px; font-weight: 700; line-height: 1.4;
 }
-:is(.td2-inspector, .td2-gear-footer) :is(.a-sh, .td2-talent-section-title, .td2-brand-bonus-header > h2, .td2-section-heading:not(.td2-inspector-anchor))::after {
-  content: ""; position: absolute; inset: auto -2px -2px; height: 4px; pointer-events: none;
-  background: linear-gradient(var(--a-l-heavy),var(--a-l-heavy)) left / 4px 4px no-repeat,
-    linear-gradient(var(--a-l-heavy),var(--a-l-heavy)) right / 4px 4px no-repeat;
+:is(.td2-brand, .td2-brand-top, .td2-brand-bonus-header) > h2:not(.td2-inspector-anchor)::after,
+:is(.td2-brand, .td2-brand-top, .td2-brand-bonus-header) > .mw-heading2 > h2:not(.td2-inspector-anchor)::after,
+:is(.td2-inspector, .td2-gear-footer) :is(.a-sh, .td2-talent-section-title)::after,
+.td2-navbox-panel[data-section="all"] > .td2-navbox-body > .td2-navbox-panel > .td2-navbox-heading::after {
+  content: ""; position: absolute; inset: var(--td2-section-inset); height: var(--td2-frame-node-size);
+  pointer-events: none; background: var(--a-ends);
 }
-#wiki-body :is(.td2-inspector, .td2-gear-footer) h2.td2-section-heading:not(.td2-inspector-anchor),
-:is(.td2-inspector, .td2-gear-footer) .mw-heading2:has(> h2.td2-section-heading:not(.td2-inspector-anchor)) {
+:is(.td2-brand, .td2-brand-top, .td2-brand-bonus-header) > :is(h2, .mw-heading2) {
   grid-column: 1 / -1; width: 100%; box-sizing: border-box;
 }
+.td2-brand h2.td2-section-heading { min-block-size: 36px; overflow-wrap: anywhere; }
 /* MediaWiki 的旧式片段锚点保留跳转位置，不占标题的 flex 间距。 */
 :is(.td2-inspector, .td2-gear-footer) .td2-section-heading > span[id^="."]:empty { position: absolute; inset-block-start: 0; }
 :is(.td2-inspector, .td2-gear-footer) .td2-section-heading .mw-headline { font: inherit; }
@@ -1699,7 +1663,7 @@ html body:has(#td2-damage-simulator, .td2-calculator, #td2-threat-content, #td2-
 .td2-inspector .td2-skill-tabs > .td2-skill-tab {
   position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0,1fr); justify-items: center; align-content: center;
   flex: 0 0 auto; gap: 6px; width: 104px; height: 96px; min-width: 0; min-height: 0; padding: 8px 4px 10px;
-  background: var(--a-panel); border: 1px solid var(--a-l-light); color: #fff; font-size: 13px; transition: border-color 140ms ease, color 140ms ease;
+  background: var(--a-panel); border: var(--td2-frame-width) solid var(--a-l-light); color: #fff; font-size: 13px; transition: border-color 140ms ease, color 140ms ease;
 }
 .td2-inspector .td2-skill-tab::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; transition: background-color 140ms ease; }
 .td2-inspector .td2-skill-tab:hover::after { background: rgb(255 255 255 / .2); }
@@ -1738,10 +1702,7 @@ html body:has(#td2-damage-simulator, .td2-calculator, #td2-threat-content, #td2-
   .td2-inspector .g-tile.wpn { width: calc((100% - 6px) / 2); }
   .td2-inspector .g-tile > img { width: 32px; height: 32px; }
   .td2-inspector .g-tile.wpn > img { width: 96px; height: 36px; }
-  .td2-inspector .g-tiles > .a-hr.v { flex-basis: 100%; width: auto; height: 1px; margin: 6px 2px; }
-  .td2-inspector .g-tiles > .a-hr.v::before, .td2-inspector .g-tiles > .a-hr.v::after { top: -1.5px; bottom: auto; }
-  .td2-inspector .g-tiles > .a-hr.v::before { left: -2px; }
-  .td2-inspector .g-tiles > .a-hr.v::after { left: auto; right: -2px; }
+  .td2-inspector .g-tiles > .a-hr.v { flex-basis: 100%; width: auto; height: var(--td2-frame-width); margin: 6px 0; }
   .td2-inspector .a-salv-split { grid-template-columns: minmax(0,1fr); gap: 12px; }
   .td2-inspector .a-salv-split > .a-hr.v { display: none; }
   .td2-inspector .a-salv-single { max-width: none; }
@@ -1772,10 +1733,8 @@ html body:has(#td2-damage-simulator, .td2-calculator, #td2-threat-content, #td2-
   }
 }
 
-body.ns-0.action-view #firstHeading.page-header:has(> .td2-page-heading-rule)::after { content: none; }
-#firstHeading > .td2-page-heading-rule { margin: 12px 2px 0; }
 .td2-inspector :is(.g-tile, .td2-skill-tab)::before {
-  content: ""; position: absolute; inset: -2px; pointer-events: none; z-index: 2; background: var(--a-corners);
+  content: ""; position: absolute; inset: var(--td2-frame-node-offset); pointer-events: none; z-index: 2; background: var(--a-corners);
 }
 .td2-inspector .td2-skill-tab > .td2-frame-corners { display: none; }
 .td2-inspector .td2-accuracy-legend { color: var(--a-muted); font-size: 12.5px; font-weight: 400; white-space: nowrap; }
@@ -1805,11 +1764,10 @@ body.ns-0.action-view #firstHeading.page-header:has(> .td2-page-heading-rule)::a
 #td2-page-actions .td2-inspector-mode > button:hover { box-shadow: none; }
 
 .td2-inspector-sources { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,240px),1fr)); gap: 10px; }
-.td2-inspector-source { position: relative; min-width: 0; padding: 10px 14px; border-top: 1px solid var(--a-l-heavy); background: var(--a-panel); }
+.td2-inspector-source { position: relative; min-width: 0; padding: 10px 14px; border-top: var(--td2-frame-width) solid var(--a-l-heavy); background: var(--a-panel); }
 .td2-inspector-source::before {
-  content: ""; position: absolute; inset: -2.5px -2px auto; height: 4px; pointer-events: none;
-  background: linear-gradient(var(--a-l-heavy),var(--a-l-heavy)) left / 4px 4px no-repeat,
-              linear-gradient(var(--a-l-heavy),var(--a-l-heavy)) right / 4px 4px no-repeat;
+  content: ""; position: absolute; inset: var(--td2-frame-node-offset) var(--td2-node-edge) auto;
+  height: var(--td2-frame-node-size); pointer-events: none; background: var(--a-ends);
 }
 .td2-inspector .td2-inspector-source .td2-source-heading { margin: 0 0 6px; padding: 0; color: var(--a-muted); font-size: 13px; font-weight: 700; }
 .td2-inspector-source > .td2-divider-soft { display: none; }
@@ -1986,7 +1944,7 @@ body.ns-0.action-view #firstHeading.page-header:has(> .td2-page-heading-rule)::a
 .co-ld { color: var(--co-ink-muted); }
 /* 图例始终在 DOM 中供读屏与复制；方案 A 桌面态视觉隐藏。 */
 .co:not([data-style="key"]) .co-legend { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.co-cap { margin: .5em 0 0; font-size: .8em; color: var(--co-ink-muted); }
+.co-cap { margin: .5em .75em 0; font-size: .8em; color: var(--co-ink-muted); }
 /* 方案 A（line，默认）：锁定块 + 1px 白线 + 白色端点 + 纯文字说明。
    标题独占一行并与引线对齐，说明在下方；--co-th 为标题行半高，引线、折线与端点都从标题行中线出发。 */
 .co[data-style="line"] .co-tag {
@@ -2088,7 +2046,12 @@ body.ns-0.action-view #firstHeading.page-header:has(> .td2-page-heading-rule)::a
   content: ""; position: absolute; inset-inline-end: .6em; inset-block-start: 50%; inline-size: .4em; block-size: .4em;
   border-inline-end: 1px solid var(--mk-muted); border-block-end: 1px solid var(--mk-muted); transform: translateY(-70%) rotate(45deg);
 }
-.mk-select.mk-narrow { flex: none; }
+.mk-roll .mk-select { white-space: normal; text-wrap: balance; overflow-wrap: anywhere; }
+@container co (width < 400px) {
+  .mk-roll { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; row-gap: .3em; }
+  .mk-roll .mk-slide { grid-column: 2 / 4; grid-row: 2; inline-size: auto; grid-template-columns: 1fr auto; align-items: center; gap: .6em; }
+  .mk-roll .co-a, .mk-roll .co-sp { grid-column: 4; grid-row: 1; }
+}
 .mk-field { flex: none; inline-size: 2.8em; font-variant-numeric: tabular-nums; }
 .mk-search { flex: 1 1 auto; color: var(--mk-dim); }
 .mk-slide { display: grid; flex: none; inline-size: 6.5em; gap: .15em; }
@@ -2143,6 +2106,12 @@ body.ns-0.action-view #firstHeading.page-header:has(> .td2-page-heading-rule)::a
 .mk-controls > .mk-btn { min-inline-size: 4.2em; justify-content: center; }
 .mk-controls > .mk-select { flex: 0 1 8em; }
 /* 战斗场景与结果对比。 */
+.mk-timeline .mk-lab { flex: 0 0 1.6em; }
+.mk-axis, .mk-track { display: flex; flex: 1; min-width: 0; }
+.mk-axis { justify-content: space-between; font-size: .8em; color: var(--mk-muted); }
+.mk-tick { width: 0; display: flex; justify-content: center; }
+.mk-track > span { background: var(--mk-c); text-align: center; color: #101010; font-weight: 700; font-size: .84em; line-height: 1.9; }
+.mk-c-decoy { --mk-c: #5ed487; }
 .mk-strip { display: flex; flex-wrap: wrap; align-items: center; gap: .35em; padding: .55em .75em; background: var(--mk-surface-alt); border-block-end: 1px solid var(--mk-divider); }
 .mk-status { display: flex; align-items: center; gap: .5em; padding: .35em .75em; color: var(--mk-ok); border-block-end: 1px solid var(--mk-divider); }
 .mk-status > .mk-k { flex: 1 1 auto; font-size: .86em; }
@@ -2150,7 +2119,6 @@ body.ns-0.action-view #firstHeading.page-header:has(> .td2-page-heading-rule)::a
 .mk-tbl { display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto; column-gap: .9em; padding: .2em .75em .4em; }
 .mk-tbl > span { padding: .38em 0; border-block-end: 1px solid var(--mk-divider); font-variant-numeric: tabular-nums; }
 .mk-tbl > .mk-th { color: var(--mk-muted); padding-block: .35em .2em; }
-.mk-th > .mk-t { white-space: nowrap; }
 .mk-th > .mk-t, .mk-tbl > .mk-td:nth-child(4n + 1) { font-size: .82em; }
 .mk-tbl > .mk-series { color: var(--mk-c); }
 .mk-tbl > .mk-end { text-align: end; }
@@ -2162,7 +2130,9 @@ body.ns-0.action-view #firstHeading.page-header:has(> .td2-page-heading-rule)::a
 .mk-band { display: flex; flex: 1 1 auto; block-size: .45em; background: rgba(184, 184, 184, .14); }
 .mk-band > span { display: block; block-size: 100%; background: var(--mk-c); }
 @container co (width < 640px) {
-  .mk-tbl { grid-template-columns: minmax(5.5em, 1fr) auto auto auto; column-gap: .45em; padding-inline: .6em; }
+  .mk-tbl { grid-template-columns: minmax(4em, 1fr) auto auto auto; column-gap: .45em; padding-inline: .6em; }
   .mk-th > .mk-t { font-size: .72em; }
+  .mk-th .mk-sep { display: none; }
+  .mk-th .mk-model { display: block; }
   .mk-tbl > .mk-td.mk-end, .mk-dv { font-size: .86em; }
 }

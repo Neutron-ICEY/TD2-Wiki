@@ -23,12 +23,17 @@ async function preview(candidate, port = 0) {
   }
   const source = title => files.get(title).toString('utf8');
   const skin = await fs.readFile(path.join(root,'tools/equipment/preview-skin.css'));
-  const body = source('配装伤害模拟器').replace('__NOTOC__','');
-  // Archived releases used a literal mount in the article and have no template target.
-  const embed = body.includes('{{TD2计算器|damage}}')
-    ? source('模板:TD2计算器').match(/<includeonly>([\s\S]*?)<\/includeonly>/)[1].replace('{{{1}}}','damage')
-    : body;
-  const article = body.replace('{{TD2计算器|damage}}', embed);
+  function mount(title, key) {
+    const body = source(title).replace('__NOTOC__','');
+    // Archived releases used a literal mount in the article and have no template target.
+    const tag = '{{TD2计算器|' + key + '}}';
+    const embed = body.includes(tag)
+      ? source('模板:TD2计算器').match(/<includeonly>([\s\S]*?)<\/includeonly>/)[1].replace('{{{1}}}', key)
+      : body;
+    return {embed, article: body.replace(tag, embed)};
+  }
+  const {article, embed} = mount('配装伤害模拟器', 'damage');
+  const threat = files.has('配装仇恨模拟器') && mount('配装仇恨模拟器', 'threat');
   const policy = "default-src 'self'; script-src 'self'; worker-src 'self'; connect-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; object-src 'none'";
   const bootstrap = `
     const getUrl=(title,params={})=>'/index.php?'+new URLSearchParams({title,...params});
@@ -44,7 +49,7 @@ async function preview(candidate, port = 0) {
       }
       return hooks.get(name);
     }
-    window.mw={util:{getUrl},config:{get:key=>({wgNamespaceNumber:0,wgAction:'view',wgIsArticle:true,wgPageName:'配装伤害模拟器'})[key]},
+    window.mw={util:{getUrl},config:{get:key=>({wgNamespaceNumber:0,wgAction:'view',wgIsArticle:true,wgPageName:document.title})[key]},
       hook,
       loader:{getScript,load,using:async ids=>{
         if(ids.join()!=='ext.gadget.TD2P16SandboxStyle,ext.gadget.TD2P16SandboxScripts')throw Error(ids);
@@ -82,9 +87,11 @@ async function preview(candidate, port = 0) {
           }
           button.textContent = paused ? '继续动画' : '暂停动画';
         };`);
-      if (['/tool','/multi','/ordinary'].includes(url.pathname)) {
-        const markup = url.pathname === '/ordinary' ? '' : url.pathname === '/multi' ? embed + embed : article;
-        return send('text/html; charset=utf-8','<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>配装伤害模拟器</title><link rel="stylesheet" href="/wiki-skin.css"><body class="ns-0 ns-subject action-view" style="margin:0;background:#191919"><div id="wiki-body"><div id="content"><div id="mw-content-text" class="mw-parser-output" style="width:calc(100% - 30px);max-width:1330px;margin:auto">'+markup+'</div></div></div><script src="/mock-mediawiki.js"></script>');
+      const articles = {'/tool': article, '/multi': embed + embed, '/ordinary': ''};
+      if (threat) Object.assign(articles, {'/threat': threat.article, '/both': article + threat.article});
+      if (Object.hasOwn(articles, url.pathname)) {
+        const markup = articles[url.pathname], title = url.pathname === '/threat' ? '配装仇恨模拟器' : '配装伤害模拟器';
+        return send('text/html; charset=utf-8','<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+'</title><link rel="stylesheet" href="/wiki-skin.css"><body class="ns-0 ns-subject action-view" style="margin:0;background:#191919"><div id="wiki-body"><div id="content"><div id="mw-content-text" class="mw-parser-output" style="width:calc(100% - 30px);max-width:1330px;margin:auto">'+markup+'</div></div></div><script src="/mock-mediawiki.js"></script>');
       }
       const filePath = '/wiki/Special:FilePath/';
       const title = url.pathname.startsWith(filePath) ? 'File:'+decodeURIComponent(url.pathname.slice(filePath.length))

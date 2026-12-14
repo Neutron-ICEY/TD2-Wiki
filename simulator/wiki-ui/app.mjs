@@ -1,160 +1,98 @@
-import {readCombatCatalog} from '../catalog.mjs';
-import {artworkReady} from '../../ui/calculators/artwork-ready.mjs';
-import {mountSimulator} from './shell.mjs';
-import {assetUrl, createSimulationWorker, fetchData, pageUrl} from './platform.mjs';
-import {wikiTooltip} from '../../ui/calculators/header.js';
+import {startWorkbench} from './workbench.mjs';
+import {createSimulationWorker} from './platform.mjs';
+import {buildColorValue} from './ui-helpers.mjs';
 import {resizeCharts, renderChartPair} from './charts.mjs';
-import {createSimulationJobs} from './simulation-jobs.mjs';
-import {slotWeaponModel} from './prototype-state.mjs';
+import {createSimulationJobs, damagePolicy} from './simulation-jobs.mjs';
 import {theoreticalBurstDps} from '../analysis.mjs';
-import {describeTalent} from '../mechanisms.mjs';
-import {readPrototypeCatalog, withPrototypeCatalog} from '../prototypes.mjs';
-import {countBuildAttributes, renderLoadoutPanel, resolveBuildSafe} from './loadout-panel.mjs';
-import {loadoutPresets, scenarioPresets, makeDefaultScene, buildStrikerBaseline} from './presets-loadout.mjs';
-import {MAX_BUILDS, createLeaveGuard, limitHint, moveBuild, placeBuild, removeBuild, uniqueName} from './comparison.mjs';
-import {readNativeLoadout} from './loadout-transfer.mjs';
-import {placementButtons, renderExport, renderImport} from './transfer-panel.mjs';
+import {loadoutPresets, damageDefaults, scenarioPresets, makeDefaultScene, buildStrikerBaseline} from './presets-loadout.mjs';
 import {renderResultsPanel} from './results-panel.mjs';
 import {renderScenarioPanel, updateRunControls} from './scenario-panel.mjs';
-import {
-  buildColorValue, computeGearSupport, computeWeaponSupport,
-  el, ensureBuildColors, uiIconUrl,
-} from './ui-helpers.mjs';
 
-export async function start(simulator, signal, runtimeTitle) {
-  simulator.classList.add('td2-simulator');
-  const $ = key => simulator.querySelector('[data-sim="' + key + '"]');
-  const leaveGuard = createLeaveGuard(globalThis);
+export function start(simulator, signal, runtimeTitle) {
+  return startWorkbench(simulator, signal, runtimeTitle, {
+    id: 'damage', guide: 'guide', title: '配装伤害模拟器', versionLabel: '模拟器版本',
+    analysisLabel: '战斗场景与模拟结果', team: true, baseline: true,
+    decorate(root, prefix) {
+      root.insertAdjacentHTML('beforeend', `
+    <dialog data-sim="chartDialog" class="chart-dialog" aria-labelledby="${prefix}chartDialogTitle">
+      <header class="modal-header"><h2 id="${prefix}chartDialogTitle" data-sim="chartDialogTitle">伤害曲线</h2><button type="button" data-sim="btnCloseCharts" class="hud-btn hud-btn-sm" autofocus>收起</button></header>
+      <div class="workbench-scroll" data-sim="enlargedCharts"></div>
+    </dialog>`);
+    },
+    createWorker: createSimulationWorker, create: createDamage,
+  });
+}
 
-  let simulation;
-  const state = {
-    catalog: null,
-    protoDb: null,
-    manifest: null,
-    baseBytes: null,
-    combatBytes: null,
-    protoBytes: null,
-    weaponStatus: null,
-    gearStatus: null,
-    talentStatus: null,
+function createDamage({state, $, signal, onMutate, runNow}) {
+  const simulation = createSimulationJobs(state.catalog, state.talentStatus);
+  const weaponModes = new Map(state.catalog.weapons.map(w => [w.weaponUid, w.mode]));
 
-    config: null,
-    activeBuildIndex: 0,
-    baselineIndex: 0,
-    result: null,
-
-    worker: null,
-    requestId: 0,
-    liveJob: null,
-    busy: false,
-    dirty: true,
-    failed: false,
-    runVersion: 0,
-    autoTimer: null,
-  };
-
-  function showAlert(message, level = 'info') {
-    const box = $('globalAlert');
-    if (!message) { box.hidden = true; return; }
-    box.textContent = message;
-    box.dataset.level = level;
-    box.hidden = false;
-  }
-
-  function disposeWorker() {
-    if (state.worker) {
-      state.worker.onmessage = state.worker.onmessageerror = state.worker.onerror = null;
-      state.worker.terminate();
-    }
-    state.worker = null;
-    if (state.liveJob) { state.liveJob.reject(new Error('计算已取消')); state.liveJob = null; }
-  }
-
-  function callWorker(action, body) {
-    const id = ++state.requestId;
-    return new Promise((resolve, reject) => {
-      state.liveJob = {id, resolve, reject};
-      state.worker.postMessage({id, action, ...body});
+  function renderScenario() {
+    renderScenarioPanel($('scenarioPanel'), {
+      signal,
+      catalog: state.catalog,
+      scenario: state.config.scenario,
+      scenarioPresets,
+      busy: state.busy,
+      dirty: state.dirty,
+      failed: state.failed,
+      onMutate,
+      onRun: () => runNow(),
+      onResetTarget: () => { state.config.scenario.target = makeDefaultScene().target; onMutate(); },
+      onApplyPreset: preset => { state.config.scenario = preset.create(); onMutate(); runNow(); },
     });
   }
 
-  async function ensureWorker() {
-    if (state.worker) return;
-    state.worker = createSimulationWorker();
-    state.worker.onmessage = ({data}) => {
-      if (data.id !== state.liveJob?.id) return;
-      const job = state.liveJob;
-      state.liveJob = null;
-      if (data.ok) job.resolve(data.result ?? data.revision);
-      else job.reject(new Error(data.error));
-    };
-    state.worker.onmessageerror = () => disposeWorker();
-    state.worker.onerror = e => {
-      if (state.liveJob) state.liveJob.reject(new Error(e.message));
-      state.liveJob = null;
-      disposeWorker();
-    };
-    await callWorker('load', {base: state.baseBytes, combat: state.combatBytes, prototypes: state.protoBytes ?? undefined});
+  function renderResults() {
+    const colors = state.config.builds.map((b, i) => buildColorValue(b, i));
+    renderResultsPanel($('resultsPanel'), state.result, state.baselineIndex, openChartDialog, colors, weaponModes);
+    resizeCharts($('resultsPanel'));
   }
 
-  function onMutate(fullRedraw = true) {
-    cancelPendingSimulation();
-    state.dirty = true;
-    state.failed = false;
-    showAlert(null);
-    if (fullRedraw) renderAll();
-    else {
-      renderBuildTabs();
-      updateRunControls($('scenarioPanel'), state);
-    }
-    leaveGuard.observe(state);
-    scheduleSimulation();
+  function openChartDialog(options) {
+    const dialog = $('chartDialog'), holder = $('enlargedCharts');
+    holder.replaceChildren(renderChartPair(options));
+    dialog.showModal();
+    resizeCharts(holder);
   }
 
-  // Every edit reruns the comparison. Sliders and typing settle for AUTO_RUN_DELAY_MS first;
-  // discrete actions (talent modes, presets, imports, roster changes) call runNow and start at once.
-  const AUTO_RUN_DELAY_MS = 250;
-  function clearScheduledSimulation() {
-    clearTimeout(state.autoTimer);
-    state.autoTimer = null;
+  const redrawCharts = () => {
+    resizeCharts($('resultsPanel'));
+    if ($('chartDialog').open) resizeCharts($('enlargedCharts'));
+  };
+  const chartObserver = new ResizeObserver(redrawCharts);
+  signal.addEventListener('abort', () => chartObserver.disconnect(), {once: true});
+  chartObserver.observe($('resultsPanel'));
+  chartObserver.observe($('enlargedCharts'));
+  function observePixelRatio() {
+    matchMedia('(resolution: ' + window.devicePixelRatio + 'dppx)').addEventListener('change', () => {
+      redrawCharts(); observePixelRatio();
+    }, {once: true, signal});
   }
+  observePixelRatio();
+  const charts = $('chartDialog');
+  $('btnCloseCharts').onclick = () => charts.close();
+  charts.onclick = event => {
+    if (event.target !== charts) return;
+    const {left, right, top, bottom} = charts.getBoundingClientRect();
+    if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) charts.close();
+  };
+  charts.onclose = () => { $('enlargedCharts').replaceChildren(); resizeCharts($('resultsPanel')); };
 
-  function scheduleSimulation() {
-    clearScheduledSimulation();
-    state.autoTimer = setTimeout(() => { state.autoTimer = null; void runSimulation(); }, AUTO_RUN_DELAY_MS);
-  }
-
-  function runNow() {
-    clearScheduledSimulation();
-    return runSimulation();
-  }
-
-  function cancelPendingSimulation() {
-    if (!state.busy) return;
-    state.runVersion++;
-    disposeWorker();
-    state.busy = false;
-  }
-
-  async function runSimulation() {
-    clearScheduledSimulation();
-    if (state.busy) return;
-    const version = ++state.runVersion;
-    let jobs;
-    try {
-      jobs = state.config.builds.map(b => simulation.simulationJob(b, state.config.scenario));
-    } catch (error) {
-      state.dirty = true;
-      state.failed = true;
-      updateRunControls($('scenarioPanel'), state);
-      showAlert('配置校验失败：' + error.message, 'error');
-      return;
-    }
-    state.busy = true;
-    showAlert(null);
-    renderScenario();
-    try {
-      await ensureWorker();
+  return {
+    ...simulation,
+    policy: damagePolicy,
+    presets: loadoutPresets, defaults: () => damageDefaults, makeScene: makeDefaultScene,
+    newBuild: id => buildStrikerBaseline(state.catalog, id),
+    scenario: renderScenario, results: renderResults,
+    updateStatus: () => updateRunControls($('scenarioPanel'), state),
+    remove(index) { state.result.runs.splice(index, 1); },
+    reorder(from, to) {
+      const [run] = state.result.runs.splice(from, 1);
+      state.result.runs.splice(to, 0, run);
+    },
+    plan: () => state.config.builds.map(b => simulation.simulationJob(b, state.config.scenario)),
+    async calculate(jobs, callWorker) {
       const runs = [];
       let eventCount = 0;
       for (const job of jobs) {
@@ -170,548 +108,7 @@ export async function start(simulator, signal, runtimeTitle) {
         run._burstMagazine = br.static?.perMagazine;
         runs.push(run);
       }
-      if (version !== state.runVersion) return;
-      state.result = {runs, metric: 'effective'};
-      state.dirty = false;
-      state.failed = false;
-    } catch (error) {
-      if (version !== state.runVersion) return;
-      state.dirty = true;
-      state.failed = true;
-      showAlert(error.message, 'error');
-    } finally {
-      if (version === state.runVersion) {
-        state.busy = false;
-        renderScenario();
-        renderResults();
-      }
-    }
-  }
-
-  function renderBuildTabs() {
-    const holder = $('buildTabs');
-    const previousName = holder.querySelector('.build-tab.active .build-tab-name')?.textContent;
-    holder.replaceChildren();
-    const builds = state.config.builds;
-    ensureBuildColors(builds);
-    const full = builds.length >= MAX_BUILDS;
-    for (const [id, hint] of [['btnCloneBuild', '复制当前配装'], ['btnNewBuild', '基于默认基准新增一套配装']]) {
-      const btn = $(id);
-      btn.disabled = full;
-      btn.title = full ? limitHint : hint;
-      if (id === 'btnNewBuild') {
-        if (full) btn.dataset.limitHint = limitHint;
-        else delete btn.dataset.limitHint;
-      }
-    }
-    $('btnExportBuild').disabled = builds[state.activeBuildIndex].kind !== 'loadout';
-    const starUrl = uiIconUrl(state.manifest, 'star');
-    builds.forEach((b, idx) => {
-      const color = buildColorValue(b, idx);
-      const weaponName = slotWeaponModel(state.catalog, b)?.name ?? '未装配';
-      const counts = countBuildAttributes(state.catalog, state.protoDb, state.manifest, b);
-
-      const attrBar = el('span', {className: 'core-pill-bar build-tab-attrs', 'aria-label': '防具主属性与次属性数量'});
-      for (const [kind, icon, labelPrefix] of [['core', 'state:', '主属性'], ['minor', 'core:', '次属性']]) {
-        const group = el('span', {className: 'core-pill-group'});
-        for (const [cKey, cLabel] of [['red', '攻击'], ['blue', '防御'], ['yellow', '效能']]) {
-          const val = counts[kind][cKey];
-          group.append(el('span', {className: 'core-pill-item', title: `${cLabel}${labelPrefix} ${val}`},
-            el('img', {src: uiIconUrl(state.manifest, icon + cKey), alt: ''}),
-            el('span', {className: 'num'}, String(val))));
-        }
-        attrBar.append(group);
-      }
-
-      const selectThis = () => {
-        state.activeBuildIndex = idx; renderBuildTabs(); renderLoadout();
-        holder.querySelectorAll('.build-tab-main')[idx].focus({preventScroll: true});
-      };
-
-      const tab = el('div', {
-        className: 'build-tab' + (idx === state.activeBuildIndex ? ' active' : '') + (idx === 0 ? ' is-baseline' : '') + (builds.length > 1 ? ' is-draggable' : ''),
-        style: {'--tab-color': color},
-        dataset: {index: String(idx)},
-      },
-        el('div', {className: 'build-tab-head'},
-          el('button', {type: 'button', className: 'build-tab-main', role: 'tab', 'aria-selected': String(idx === state.activeBuildIndex),
-            onClick: () => { if (!tab.dataset.dragged) selectThis(); }},
-            el('span', {className: 'build-tab-name', title: b.id}, b.id),
-          ),
-          idx === 0 ? el('span', {
-            className: 'baseline-star',
-            title: '当前基准配装（水平拖动配装卡可调整顺序）',
-            'aria-label': '当前基准配装',
-            style: starUrl ? {'--star-icon': `url("${starUrl}")`} : {},
-          }) : null,
-          builds.length > 1 ? el('button', {
-            type: 'button', className: 'build-tab-del', title: '移除此配装方案', 'aria-label': '移除 ' + b.id,
-            onClick: ev => {
-              ev.stopPropagation();
-              if (!removeBuild(state, idx)) return;
-              state.baselineIndex = 0;
-              if (state.result && !state.dirty && !state.busy) {
-                state.result.runs.splice(idx, 1);
-                leaveGuard.observe(state);
-                renderAll();
-              } else rosterChanged();
-            },
-          }, '×') : null,
-        ),
-        el('div', {className: 'build-tab-body', onClick: () => { if (!tab.dataset.dragged) selectThis(); }},
-          el('span', {className: 'build-tab-weapon', title: weaponName}, weaponName),
-          attrBar,
-        ),
-      );
-
-      if (builds.length > 1) {
-        tab.addEventListener('pointerdown', ev => {
-          if (ev.button !== 0 || ev.target.closest('.build-tab-del')) return;
-          const tabs = [...holder.querySelectorAll('.build-tab')];
-          const rects = tabs.map(node => node.getBoundingClientRect());
-          const stripRect = holder.getBoundingClientRect();
-          const origin = rects[idx];
-          const gap = tabs.length > 1 ? Math.max(0, rects[1].left - rects[0].right) : 8;
-          const shiftPx = origin.width + gap;
-          const startX = ev.clientX;
-          const minDx = stripRect.left - origin.left;
-          const maxDx = stripRect.right - origin.right;
-          let dragging = false;
-          let targetIdx = idx;
-
-          const onMove = moveEv => {
-            const rawDx = moveEv.clientX - startX;
-            if (!dragging && Math.abs(rawDx) < 6) return;
-            if (!dragging) {
-              dragging = true;
-              tab.dataset.dragged = '1';
-              tab.setPointerCapture?.(ev.pointerId);
-              tab.classList.add('is-dragging');
-              tabs.forEach((node, j) => { if (j !== idx) node.classList.add('is-sliding'); });
-            }
-            const dx = Math.max(minDx, Math.min(maxDx, rawDx));
-            tab.style.transform = `translate3d(${dx}px, 0, 0)`;
-            const center = origin.left + origin.width / 2 + dx;
-            let nextIdx = 0;
-            for (let j = 0; j < rects.length; j++) {
-              if (j === idx) continue;
-              if (center > rects[j].left + rects[j].width / 2) nextIdx++;
-            }
-            if (nextIdx !== targetIdx) {
-              targetIdx = nextIdx;
-              tabs.forEach((node, j) => {
-                if (j === idx) return;
-                let offset = 0;
-                if (idx < targetIdx && j > idx && j <= targetIdx) offset = -shiftPx;
-                else if (idx > targetIdx && j >= targetIdx && j < idx) offset = shiftPx;
-                node.style.transform = offset ? `translate3d(${offset}px, 0, 0)` : '';
-              });
-            }
-          };
-
-          const finish = commit => {
-            window.removeEventListener('pointermove', onMove);
-            window.removeEventListener('pointerup', onUp);
-            window.removeEventListener('pointercancel', onCancel);
-            if (!dragging) return;
-            if (tab.hasPointerCapture?.(ev.pointerId)) tab.releasePointerCapture(ev.pointerId);
-            tabs.forEach(node => {
-              node.classList.remove('is-dragging', 'is-sliding');
-              node.style.transform = '';
-            });
-            setTimeout(() => { delete tab.dataset.dragged; }, 0);
-            if (commit && targetIdx !== idx && moveBuild(state, idx, targetIdx)) {
-              if (state.result && !state.dirty && !state.busy) {
-                const [movedRun] = state.result.runs.splice(idx, 1);
-                state.result.runs.splice(targetIdx, 0, movedRun);
-              }
-              leaveGuard.observe(state);
-              renderBuildTabs();
-              renderResults();
-            }
-          };
-          const onUp = () => finish(true);
-          const onCancel = () => finish(false);
-          window.addEventListener('pointermove', onMove, {signal});
-          window.addEventListener('pointerup', onUp, {signal});
-          window.addEventListener('pointercancel', onCancel, {signal});
-        });
-      }
-      holder.append(tab);
-    });
-    if (previousName !== builds[state.activeBuildIndex].id) {
-      const current = holder.querySelector('.build-tab.active').getBoundingClientRect();
-      const strip = holder.getBoundingClientRect();
-      if (current.right > strip.right) holder.scrollLeft += current.right - strip.right;
-      else if (current.left < strip.left) holder.scrollLeft -= strip.left - current.left;
-    }
-  }
-
-  let teamPanelNode = null;
-  function getTeamPanel() {
-    if (!teamPanelNode) teamPanelNode = el('div', {'data-sim': 'teamPanel'});
-    return teamPanelNode;
-  }
-
-  function renderLoadout() {
-    renderLoadoutPanel($('loadoutPanel'), {
-      statsPanel: $('statsPanel'),
-      signal,
-      teamPanel: getTeamPanel(),
-      catalog: state.catalog,
-      protoDb: state.protoDb,
-      manifest: state.manifest,
-      build: state.config.builds[state.activeBuildIndex],
-      scenario: state.config.scenario,
-      talentStatus: state.talentStatus,
-      weaponStatus: state.weaponStatus,
-      gearStatus: state.gearStatus,
-      armorByUid: state.armorByUid,
-      onRename: name => {
-        const build = state.config.builds[state.activeBuildIndex];
-        build.id = uniqueName(state.config.builds, name, state.activeBuildIndex);
-        rosterChanged();
-      },
-      onColorChange: colorKey => {
-        const build = state.config.builds[state.activeBuildIndex];
-        build._color = colorKey;
-        renderBuildTabs();
-        renderResults();
-      },
-      prepareBuild: simulation.prepareBuild,
-      onTalentChange: () => {
-        const button = simulator.ownerDocument.activeElement;
-        const label = button?.closest('.talent-mode-seg')?.getAttribute('aria-label');
-        onMutate(true);
-        if (label) {
-          const group = [...$('loadoutPanel').querySelectorAll('.talent-mode-seg')].find(g => g.getAttribute('aria-label') === label);
-          group?.querySelector('[aria-pressed="true"]')?.focus({preventScroll: true});
-        }
-        void runNow();
-      },
-      onMutate,
-      openDrawer,
-    });
-  }
-
-  function renderScenario() {
-    renderScenarioPanel($('scenarioPanel'), {
-      signal,
-      teamPanel: getTeamPanel(),
-      catalog: state.catalog,
-      build: state.config.builds[state.activeBuildIndex],
-      scenario: state.config.scenario,
-      talentStatus: state.talentStatus,
-      scenarioPresets,
-      busy: state.busy,
-      dirty: state.dirty,
-      failed: state.failed,
-      onMutate,
-      onRun: () => runNow(),
-      onResetTarget: () => { state.config.scenario.target = makeDefaultScene().target; onMutate(); },
-      onApplyPreset: preset => { state.config.scenario = preset.create(); onMutate(); runNow(); },
-    });
-  }
-
-  function renderResults() {
-    const colors = state.config.builds.map((b, i) => buildColorValue(b, i));
-    renderResultsPanel($('resultsPanel'), state.result, state.baselineIndex, openChartDialog, colors, state.weaponModes);
-    resizeCharts($('resultsPanel'));
-  }
-
-  function renderAll() {
-    const team = getTeamPanel();
-    const focusedTeamCtrl = team.contains(document.activeElement) ? document.activeElement.dataset?.teamControl : null;
-    renderBuildTabs();
-    renderLoadout();
-    renderScenario();
-    if (focusedTeamCtrl) team.querySelector(`[data-team-control="${CSS.escape(focusedTeamCtrl)}"]`)?.focus({preventScroll: true});
-    renderResults();
-  }
-
-  /* ==================== Drawers & Modals ==================== */
-
-  let activeLayer = null;
-  let layerOpener = null;
-  let hostObserver = null;
-
-  function positionLayer() {
-    if (!activeLayer) return;
-    const host = simulator.getBoundingClientRect();
-    const nav = document.getElementById('skin-root')?.getBoundingClientRect();
-    const navBottom = nav && nav.top <= 0 && nav.bottom > 0 ? nav.bottom : 0;
-    const width = document.documentElement.clientWidth;
-    const height = document.documentElement.clientHeight;
-    const top = Math.max(0, navBottom, host.top);
-    Object.assign(activeLayer.style, {
-      left: Math.max(0, host.left) + 'px', right: Math.max(0, width - host.right) + 'px',
-      top: Math.min(top, height) + 'px', bottom: Math.max(0, height - host.bottom) + 'px',
-    });
-  }
-
-  function onOutsidePointerDown(ev) {
-    if (!activeLayer || activeLayer.hidden) return;
-    const panel = activeLayer.querySelector('.slot-drawer, .modal-dialog');
-    if (panel && panel.contains(ev.target)) return;
-    if (activeLayer === $('slotDrawerBackdrop')) closeDrawer();
-    else if (activeLayer === $('modalBackdrop')) closeModal();
-  }
-
-  function showLayer(layer, closeButton) {
-    if (!activeLayer) {
-      layerOpener = document.activeElement;
-      hostObserver = new ResizeObserver(positionLayer);
-      hostObserver.observe(simulator);
-      const nav = document.getElementById('skin-root');
-      if (nav) hostObserver.observe(nav);
-      window.addEventListener('resize', positionLayer, {signal});
-      document.addEventListener('scroll', positionLayer, {capture: true, signal});
-      document.addEventListener('pointerdown', onOutsidePointerDown, {capture: true, signal});
-    }
-    activeLayer = layer;
-    layer.hidden = false;
-    positionLayer();
-    closeButton.focus({preventScroll: true});
-  }
-
-  function hideLayer(layer) {
-    layer.hidden = true;
-    if (activeLayer !== layer) return;
-    activeLayer = null;
-    hostObserver.disconnect();
-    window.removeEventListener('resize', positionLayer);
-    document.removeEventListener('scroll', positionLayer, true);
-    document.removeEventListener('pointerdown', onOutsidePointerDown, true);
-    if (layerOpener?.isConnected) layerOpener.focus({preventScroll: true});
-  }
-
-  function openDrawer(kicker, title, renderFn) {
-    $('slotDrawerKicker').textContent = kicker;
-    $('slotDrawerTitle').textContent = title;
-    const body = $('slotDrawerBody');
-    const actions = $('slotDrawerActions');
-    body.replaceChildren();
-    actions.replaceChildren();
-    renderFn(body, $('slotDrawerTitle'), actions);
-    showLayer($('slotDrawerBackdrop'), $('btnCloseDrawer'));
-  }
-  function closeDrawer() {
-    hideLayer($('slotDrawerBackdrop'));
-    $('slotDrawerBody').replaceChildren();
-  }
-
-  function openModal(title, renderFn) {
-    $('modalTitle').textContent = title;
-    const body = $('modalBody');
-    body.replaceChildren();
-    renderFn(body);
-    showLayer($('modalBackdrop'), $('btnCloseModal'));
-  }
-  function closeModal() { hideLayer($('modalBackdrop')); }
-
-  function renderVersionInfo() {
-    const version = simulator.querySelector('.hud-version');
-    version.style.setProperty('--info-icon', `url("${assetUrl('assets/ui/information.png')}")`);
-    // The shell knows the Runtime's content address only after the bundle has been hashed.
-    const build = runtimeTitle ? runtimeTitle.match(/-([0-9a-f]{20})\.js$/)?.[1] || '未知' : '本地开发版';
-    wikiTooltip(version, '模拟器版本 ' + build, signal);
-    version.hidden = false;
-  }
-
-  function rosterChanged() {
-    state.result = null;
-    onMutate();
-    void runNow();
-  }
-
-  function restoreDefaultComparison() {
-    cancelPendingSimulation();
-    const builds = loadoutPresets.map(doc => {
-      const {build} = readNativeLoadout(doc, simulation.validateImported);
-      return build;
-    });
-    state.config = {schema: 2, build: state.catalog.build, builds, scenario: makeDefaultScene()};
-    state.activeBuildIndex = state.baselineIndex = 0;
-    state.result = null;
-    onMutate();
-    leaveGuard.reset(state);
-    return runNow();
-  }
-
-  function acceptBuild(build, action) {
-    placeBuild(state, build, action);
-    closeModal();
-    rosterChanged();
-  }
-
-  function openPresetsModal() {
-    openModal('预设方案', body => {
-      const grid = el('div', {className: 'preset-grid'});
-      const full = state.config.builds.length >= MAX_BUILDS;
-      const hint = el('span', {className: 'muted', hidden: !full}, limitHint);
-      for (const doc of loadoutPresets) {
-        const model = slotWeaponModel(state.catalog, doc);
-        grid.append(el('article', {className: 'preset-card'},
-          el('b', {className: 'preset-card-title'}, doc.name || doc.id),
-          el('span', {className: 'preset-card-desc'}, [model?.name, ...(doc.tags ?? []), doc.author, doc.note].filter(Boolean).join(' · ')),
-          placementButtons(full, action => {
-            try {
-              const loaded = readNativeLoadout(doc, simulation.validateImported);
-              if (!loaded.build) throw new Error(loaded.reason);
-              acceptBuild(loaded.build, action);
-            } catch (error) { hint.hidden = false; hint.textContent = error.message; }
-          })));
-      }
-      if (full) body.append(el('div', {className: 'row-inline preset-toolbar'}, hint));
-      body.append(grid);
-    });
-  }
-
-  function openChartDialog(options) {
-    const dialog = $('chartDialog'), holder = $('enlargedCharts');
-    holder.replaceChildren(renderChartPair(options));
-    dialog.showModal();
-    resizeCharts(holder);
-  }
-
-  /* ==================== Bootstrap ==================== */
-
-  async function init() {
-    mountSimulator(simulator);
-    // Number fields and the build name commit on change, which may come after a reload shortcut.
-    let editingField, initialValue;
-    const fieldValue = field => field.type === 'number' ? field.valueAsNumber : field.value.trim();
-    simulator.addEventListener('focusin', ({target}) => {
-      editingField = target.matches('input[type="number"], .build-name-input') ? target : null;
-      if (editingField) initialValue = fieldValue(editingField);
-    });
-    simulator.addEventListener('input', ({target}) => {
-      if (target === editingField && !Object.is(fieldValue(target), initialValue)) leaveGuard.markEdited();
-    });
-    document._td2NavboxMotion?.();
-    const redrawCharts = () => {
-      resizeCharts($('resultsPanel'));
-      if ($('chartDialog').open) resizeCharts($('enlargedCharts'));
-    };
-    const chartObserver = new ResizeObserver(redrawCharts);
-    signal.addEventListener('abort', () => {
-      clearScheduledSimulation();
-      ++state.runVersion;
-      disposeWorker();
-      chartObserver.disconnect();
-      hostObserver?.disconnect();
-      leaveGuard.dispose();
-      queueMicrotask(() => document._td2NavboxMotion?.());
-    }, {once: true});
-    chartObserver.observe($('resultsPanel'));
-    chartObserver.observe($('enlargedCharts'));
-    function observePixelRatio() {
-      matchMedia('(resolution: ' + window.devicePixelRatio + 'dppx)').addEventListener('change', () => {
-        redrawCharts(); observePixelRatio();
-      }, {once: true, signal});
-    }
-    observePixelRatio();
-    if (document.body.classList.contains('simulator-preview') && new URLSearchParams(location.search).get('view') === 'wiki') {
-      document.body.classList.add('wiki-width-preview', 'ns-0', 'action-view');
-    }
-    async function fetchFile(name) {
-      const res = await fetchData(name);
-      if (!res.ok) throw new Error('无法读取本地数据：' + name);
-      return res;
-    }
-
-    const [baseBytes, combatBytes, protoBytes, talentDisplay, manifest] = await Promise.all([
-      fetchFile('projection.json').then(r => r.arrayBuffer()),
-      fetchFile('combat.json').then(r => r.arrayBuffer()),
-      fetchFile('prototypes.json').then(r => r.arrayBuffer()),
-      fetchFile('talent-display.json').then(r => r.json()),
-      fetchFile('assets-manifest.json').then(r => r.json()),
-      // Keep verifying the release's game update map independently of the Runtime version.
-      fetchFile('game-updates.json').then(r => r.json()),
-    ]);
-
-    signal.throwIfAborted();
-    state.baseBytes = baseBytes;
-    state.combatBytes = combatBytes;
-    state.protoBytes = protoBytes;
-    state.manifest = manifest;
-    // Native prototype tile textures come from registered Files; sim.css only reads these variables.
-    for (const [name, key] of [['--td2-proto-tile-bg', 'proto:bg'], ['--td2-proto-tile-bg2', 'proto:bg2'], ['--td2-proto-tile-quality', 'proto:quality']]) {
-      simulator.style.setProperty(name, `url("${uiIconUrl(manifest, key)}")`);
-    }
-    state.armorByUid = new Map(manifest.armorPicker.flatMap(group =>
-      group.rows.flatMap(row => row.members.map(uid => [uid, row]))));
-    const baseCatalog = await readCombatCatalog(baseBytes, combatBytes);
-    state.protoDb = protoBytes ? await readPrototypeCatalog(baseCatalog, protoBytes) : null;
-    state.catalog = {...(state.protoDb ? withPrototypeCatalog(baseCatalog, state.protoDb) : baseCatalog), talentDisplay};
-    state.weaponModes = new Map(state.catalog.weapons.map(w => [w.weaponUid, w.mode]));
-    signal.throwIfAborted();
-    state.weaponStatus = computeWeaponSupport(state.catalog);
-    state.gearStatus = computeGearSupport(state.catalog);
-    state.talentStatus = new Map(Object.keys(state.catalog.combat.talents).map(u => [u, describeTalent(state.catalog, u)]));
-
-    simulation = createSimulationJobs(state.catalog, state.talentStatus);
-    renderVersionInfo();
-    $('lnkGuide').href = pageUrl(manifest.pages.guide);
-
-    $('btnPresets').onclick = openPresetsModal;
-    $('btnImportBuild').onclick = () => openModal('导入配装', body => renderImport(body, {
-      catalog: state.catalog, armorPicker: state.manifest.armorPicker, validate: simulation.validateImported,
-      full: state.config.builds.length >= MAX_BUILDS,
-      apply(build, action, summary) {
-        acceptBuild(build, action);
-        showAlert(['已导入 ' + state.config.builds[state.activeBuildIndex].id, summary].filter(Boolean).join(' · '));
-      },
-    }));
-    $('btnExportBuild').onclick = () => openModal('导出当前配装', body =>
-      renderExport(body, state.config.builds[state.activeBuildIndex]));
-    $('btnResetDefault').onclick = restoreDefaultComparison;
-    const charts = $('chartDialog');
-    $('btnCloseCharts').onclick = () => charts.close();
-    charts.onclick = event => {
-      if (event.target !== charts) return;
-      const {left, right, top, bottom} = charts.getBoundingClientRect();
-      if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) charts.close();
-    };
-    charts.onclose = () => { $('enlargedCharts').replaceChildren(); resizeCharts($('resultsPanel')); };
-    $('btnCloseDrawer').onclick = closeDrawer;
-    $('slotDrawerBackdrop').onclick = ev => { if (ev.target === $('slotDrawerBackdrop')) closeDrawer(); };
-    $('btnCloseModal').onclick = closeModal;
-    $('modalBackdrop').onclick = ev => { if (ev.target === $('modalBackdrop')) closeModal(); };
-    window.addEventListener('keydown', ev => {
-      if (!activeLayer) return;
-      if (ev.key === 'Escape') {
-        if (activeLayer === $('modalBackdrop')) closeModal(); else closeDrawer();
-      } else if (ev.key === 'Tab') {
-        const controls = [...activeLayer.querySelectorAll('button, input, select, textarea, a[href], summary, [tabindex="0"]')]
-          .filter(node => !node.disabled && node.getClientRects().length);
-        const first = controls[0], last = controls.at(-1);
-        if (ev.shiftKey && document.activeElement === first || !ev.shiftKey && document.activeElement === last) {
-          ev.preventDefault();
-          (ev.shiftKey ? last : first).focus();
-        }
-      }
-    }, {signal});
-
-    $('btnCloneBuild').onclick = () => {
-      const current = state.config.builds[state.activeBuildIndex];
-      const clone = {...current, id: current.id + ' 副本'};
-      delete clone._color;
-      placeBuild(state, clone, 'add');
-      rosterChanged();
-    };
-
-    $('btnNewBuild').onclick = () => {
-      placeBuild(state, buildStrikerBaseline(state.catalog, '新建基准配装 ' + (state.config.builds.length + 1)), 'add');
-      rosterChanged();
-    };
-
-    await restoreDefaultComparison();
-    signal.throwIfAborted();
-    if (!state.result) throw new Error($('globalAlert').textContent || '首次计算失败');
-    await artworkReady(simulator, signal);
-    signal.throwIfAborted();
-  }
-
-  await init();
+      return {runs, metric: 'effective'};
+    },
+  };
 }

@@ -1,12 +1,6 @@
 import {representativeNpc, representativeNpcs} from '../encounter.mjs';
 import {el, fmtCompact, rangeControl, setRangeValue} from './ui-helpers.mjs';
-
-const ROLE_DEFS = [
-  {role: 'None', label: '一般', cls: 'npc-role-red'},
-  {role: 'Veteran', label: '老练', cls: 'npc-role-purple'},
-  {role: 'Elite', label: '精英', cls: 'npc-role-gold'},
-  {role: 'Named', label: '具名', cls: 'npc-role-named'},
-];
+import {availableRole, difficulties, roleButtons, roleName} from './npc-controls.mjs';
 
 const ESCALATION_TIERS = [
   [0, '关闭 (×1.0)'],
@@ -61,11 +55,9 @@ function writeNpcPresetTarget(s, catalog, {archetype = 'assault', role = 'Elite'
   const ratio = currentOocRatio(s.target);
   const summaries = representativeNpcs(catalog, difficulty);
   const sum = summaries.find(x => x.archetype === archetype) ?? summaries[0];
-  const validRole = sum.validRoles.includes(role)
-    ? role
-    : (sum.validRoles.includes('Elite') ? 'Elite' : sum.validRoles[0]);
+  const validRole = availableRole(sum, role);
   const esc = difficulty === 4 ? escalationTier : 0;
-  const roleLabel = ROLE_DEFS.find(r => r.role === validRole)?.label ?? validRole;
+  const roleLabel = roleName(validRole);
   s.target = {
     kind: 'npc-preset',
     id: `${roleLabel}${sum.name}`,
@@ -79,117 +71,6 @@ function writeNpcPresetTarget(s, catalog, {archetype = 'assault', role = 'Elite'
     outOfCover: ratio > 0,
     outOfCoverRatio: ratio,
   };
-}
-
-/** Build the 5 clean team-buff categories dynamically from native catalog talents. */
-function buildTeamBuffCatalog(talentStatus) {
-  const all = [...talentStatus.values()];
-  const byAdapter = adapter => all.filter(t => t.adapter === adapter);
-
-  const groups = [];
-  const coyote = byAdapter('coyote')[0];
-  if (coyote) {
-    const p = coyote.params ?? [15, 25, 0.25, 0.1, 0.1, 0.25];
-    groups.push({
-      key: 'coyote',
-      label: '群体本能（土狼面具）',
-      recipient: 'player',
-      variants: [
-        {id: 'near', label: `0–${p[0]}m（+${Math.round(p[2] * 100)}% 暴伤）`, uid: coyote.uid, hitDistanceM: Math.max(1, p[0] - 5)},
-        {id: 'mid', label: `${p[0]}–${p[1]}m（+${Math.round(p[3] * 100)}% 暴率 / +${Math.round(p[4] * 100)}% 暴伤）`, uid: coyote.uid, hitDistanceM: (p[0] + p[1]) / 2},
-        {id: 'far', label: `${p[1]}m+（+${Math.round(p[5] * 100)}% 暴率）`, uid: coyote.uid, hitDistanceM: p[1] + 5},
-      ],
-    });
-  }
-
-  const future = byAdapter('future')[0];
-  const futureChest = byAdapter('futureChest')[0];
-  if (future) {
-    const basePct = Math.round((future.params?.[0] ?? 0.15) * 100);
-    const chestPct = Math.round(((future.params?.[0] ?? 0.15) + (futureChest?.params?.[2] ?? 0.1)) * 100);
-    groups.push({
-      key: 'future',
-      label: '地面控制（未来主动权）',
-      recipient: 'player',
-      variants: [
-        {id: 'base', label: `基础 4 件（+${basePct}% 总武伤）`, uid: future.uid, chest: false},
-        {id: 'chest', label: `含未来胸甲（+${chestPct}% 总武伤）`, uid: future.uid, chest: true},
-      ],
-    });
-  }
-
-  const opp = byAdapter('opportunistic').sort((a, b) => (a.params?.[0] ?? 0) - (b.params?.[0] ?? 0));
-  if (opp.length) {
-    groups.push({
-      key: 'opportunistic',
-      label: '投机取巧（敌方易伤）',
-      recipient: 'target',
-      variants: opp.map(d => ({
-        id: d.uid,
-        label: `${d.name}（+${Math.round((d.params?.[0] ?? 0) * 100)}% 易伤）`,
-        uid: d.uid,
-      })),
-    });
-  }
-
-  const ovw = byAdapter('overwatch').sort((a, b) => (a.params?.[1] ?? 0) - (b.params?.[1] ?? 0));
-  if (ovw.length) {
-    groups.push({
-      key: 'overwatch',
-      label: '掩体掩护',
-      recipient: 'player',
-      variants: ovw.map(d => ({
-        id: d.uid,
-        label: `${d.name}（+${Math.round((d.params?.[1] ?? 0) * 100)}% 总武伤）`,
-        uid: d.uid,
-      })),
-    });
-  }
-
-  const vind = byAdapter('vindictive').sort((a, b) => (a.params?.[1] ?? 0) - (b.params?.[1] ?? 0));
-  if (vind.length) {
-    groups.push({
-      key: 'vindictive',
-      label: '报复之心',
-      recipient: 'player',
-      variants: vind.map(d => ({
-        id: d.uid,
-        label: `${d.name}（+${Math.round((d.params?.[1] ?? 0) * 100)}% 暴率/暴伤）`,
-        uid: d.uid,
-      })),
-    });
-  }
-  return groups;
-}
-
-function matchTeamGroupAndVariant(groups, entry, talentStatus) {
-  const adapter = talentStatus.get(entry.uid)?.adapter;
-  const g = groups.find(x => x.key === adapter) ?? groups[0];
-  if (!g) return {group: null, variant: null};
-  if (g.key === 'coyote') {
-    const d = entry.hitDistanceM ?? 10;
-    const v = d < 15 ? g.variants[0] : d <= 25 ? g.variants[1] : g.variants[2];
-    return {group: g, variant: v ?? g.variants[0]};
-  }
-  if (g.key === 'future') {
-    const v = entry.chest ? g.variants[1] : g.variants[0];
-    return {group: g, variant: v ?? g.variants[0]};
-  }
-  const v = g.variants.find(x => x.uid === entry.uid) ?? g.variants[0];
-  return {group: g, variant: v};
-}
-
-function applyVariantToTeamEntry(entry, group, variant) {
-  entry.uid = variant.uid;
-  entry.recipient = group.recipient;
-  if (variant.hitDistanceM != null) entry.hitDistanceM = variant.hitDistanceM;
-  else delete entry.hitDistanceM;
-  if (group.key === 'future') {
-    if (variant.chest) entry.chest = true;
-    else delete entry.chest;
-  } else {
-    delete entry.chest;
-  }
 }
 
 /** Simulation runs automatically after every edit; this bar only reports progress and offers a retry after a failure. */
@@ -312,22 +193,8 @@ export function renderScenarioPanel(container, ctx) {
   ));
 
   updateRunControls(sec, ctx);
-  const teamList = ctx.build ? (ctx.build._team ?? []) : (s.team ?? []);
-  const teamCount = teamList.length;
-  const advLabel = `队友增益与敌方减益${teamCount ? ` · 已启用 ${teamCount} 项` : ''}`;
-  let advDet = ctx.teamPanel.querySelector('details');
-  if (!advDet) {
-    advDet = el('details', {className: 'hud-details', open: teamCount > 0}, el('summary'));
-    ctx.teamPanel.append(advDet);
-  }
-  advDet.firstElementChild.textContent = advLabel;
-  const previousFocus = advDet.contains(document.activeElement) ? document.activeElement.dataset.teamControl : null;
-  const advBody = el('div', {className: 'details-body'});
-  renderAdvancedScenario(advBody, ctx);
-  if (advDet.children[1]) advDet.children[1].replaceWith(advBody);
-  else advDet.append(advBody);
-  if (previousFocus) advBody.querySelector(`[data-team-control="${CSS.escape(previousFocus)}"]`)?.focus({preventScroll: true});
-
+  s.kills = {mode: 'entity'};
+  s.switchUs = 0;
   container.append(sec);
 }
 
@@ -405,32 +272,10 @@ function renderTargetInlineBar(parent, ctx, mode) {
     }, ...summaries.map(x => el('option', {value: x.archetype, selected: t.archetype === x.archetype}, x.name)));
     row.append(el('div', {className: 'field'}, el('label', {}, '代表兵种'), archSel));
 
-    // Separate color-coded quality/role selector
-    const roleBtns = el('div', {className: 'segmented segmented-sm npc-role-seg', role: 'group', 'aria-label': '老练度'},
-      ...ROLE_DEFS.map(rd => {
-        const valid = curSum.validRoles.includes(rd.role);
-        const legendaryNamed = t.difficulty === 5 && rd.role === 'Named' && t.archetype !== 'hunter';
-        return el('button', {
-          type: 'button',
-          disabled: !valid,
-          title: valid ? (legendaryNamed ? '白牙标准具名' : rd.label) : legendaryNamed
-            ? `${curSum.name}缺少可核实的白牙标准具名原型` : `${curSum.name}无此老练度`,
-          'aria-pressed': String(t.role === rd.role),
-          className: `${rd.cls}${t.role === rd.role ? ' active' : ''}`,
-          onClick: () => {
-            if (!valid) return;
-            writeNpcPresetTarget(s, catalog, {
-              archetype: t.archetype,
-              role: rd.role,
-              difficulty: Number(t.difficulty ?? 4),
-              party: Number(t.party ?? 4),
-              escalationTier: Number(t.escalationTier ?? 0),
-            });
-            onMutate(true);
-          },
-        }, rd.label);
-      }),
-    );
+    const roleBtns = roleButtons(curSum, t, role => {
+      writeNpcPresetTarget(s, catalog, {...t, role});
+      onMutate(true);
+    });
     row.append(el('div', {className: 'field'}, el('label', {}, '老练度'), roleBtns));
 
     const diffSel = el('select', {
@@ -445,7 +290,7 @@ function renderTargetInlineBar(parent, ctx, mode) {
         });
         onMutate(true);
       },
-    }, ...[[1, '一般'], [2, '困难'], [3, '挑战'], [4, '英雄'], [6, '大师'], [5, '传奇']].map(([v, txt]) =>
+    }, ...difficulties.map(([v, txt]) =>
       el('option', {value: String(v), selected: Number(t.difficulty ?? 4) === v}, txt),
     ));
     row.append(el('div', {className: 'field'}, el('label', {}, '难度'), diffSel));
@@ -515,104 +360,4 @@ function renderTargetInlineBar(parent, ctx, mode) {
   }
 
   parent.append(bar);
-}
-
-function renderAdvancedScenario(body, ctx) {
-  const {scenario: s, talentStatus, onMutate} = ctx;
-  s.kills = {mode: 'entity'};
-  s.switchUs = 0;
-
-  const groups = buildTeamBuffCatalog(talentStatus);
-  const getTeam = () => (ctx.build ? (ctx.build._team ?? []) : (s.team ?? []));
-  const setTeam = next => {
-    if (ctx.build) ctx.build._team = next;
-    else s.team = next;
-  };
-  const team = getTeam();
-  const durationUs = s.durationUs ?? 60_000_000;
-
-  // Helper to classify a Coyote hitDistanceM into band id ('near' | 'mid' | 'far')
-  const coyoteBandOf = (entry, coyoteParams) => {
-    const p = coyoteParams ?? [15, 25];
-    const d = entry.hitDistanceM ?? 10;
-    return d < p[0] ? 'near' : d <= p[1] ? 'mid' : 'far';
-  };
-
-  const list = el('div', {className: 'team-buff-grid'});
-
-  for (const group of groups) {
-    const row = el('div', {className: 'team-buff-row'});
-    const labelWrap = el('div', {className: 'team-buff-label'},
-      el('b', {}, group.label),
-      group.key === 'coyote'
-        ? el('span', {className: 'muted', style: {fontSize: '11px'}}, '同距离与自身不叠加，不同距离可共存')
-        : null,
-    );
-
-    if (group.key === 'coyote') {
-      const coyoteDef = [...talentStatus.values()].find(t => t.adapter === 'coyote');
-      const bandWrap = el('div', {className: 'row-inline', style: {gap: '8px', flexWrap: 'wrap'}});
-      for (const v of group.variants) {
-        const isChecked = team.some(e =>
-          talentStatus.get(e.uid)?.adapter === 'coyote' && coyoteBandOf(e, coyoteDef?.params) === v.id,
-        );
-        const chk = el('input', {
-          type: 'checkbox',
-          dataset: {teamControl: group.key + '-' + v.id},
-          checked: isChecked,
-          onChange: () => {
-            const next = getTeam().filter(e =>
-              !(talentStatus.get(e.uid)?.adapter === 'coyote' && coyoteBandOf(e, coyoteDef?.params) === v.id),
-            );
-            if (chk.checked) {
-              const entry = {source: `队友土狼(${v.id})`, startUs: 0, endUs: durationUs};
-              applyVariantToTeamEntry(entry, group, v);
-              next.push(entry);
-            }
-            setTeam(next);
-            onMutate(true);
-          },
-        });
-        bandWrap.append(el('label', {className: 'inline-toggle team-coyote-chk'}, chk, v.label));
-      }
-      row.append(labelWrap, bandWrap);
-    } else {
-      // Single-select segmented control: 关闭 | variant 1 | variant 2 ... (guarantees zero duplicates)
-      const activeEntry = team.find(e => talentStatus.get(e.uid)?.adapter === group.key);
-      const activeVarId = activeEntry
-        ? matchTeamGroupAndVariant(groups, activeEntry, talentStatus).variant?.id ?? null
-        : null;
-
-      const seg = el('div', {className: 'segmented segmented-sm', role: 'group', 'aria-label': group.label},
-        el('button', {
-          type: 'button',
-          className: activeVarId == null ? 'active' : '',
-          dataset: {teamControl: group.key + '-off'}, 'aria-pressed': String(activeVarId == null),
-          onClick: () => {
-            if (activeVarId == null) return;
-            setTeam(getTeam().filter(e => talentStatus.get(e.uid)?.adapter !== group.key));
-            onMutate(true);
-          },
-        }, '关闭'),
-        ...group.variants.map(v => el('button', {
-          type: 'button',
-          className: activeVarId === v.id ? 'active' : '',
-            dataset: {teamControl: group.key + '-' + v.id}, 'aria-pressed': String(activeVarId === v.id),
-          onClick: () => {
-            if (activeVarId === v.id) return;
-            const next = getTeam().filter(e => talentStatus.get(e.uid)?.adapter !== group.key);
-            const entry = {source: `队友 · ${group.label}`, startUs: 0, endUs: durationUs};
-            applyVariantToTeamEntry(entry, group, v);
-            next.push(entry);
-            setTeam(next);
-            onMutate(true);
-          },
-        }, v.label)),
-      );
-      row.append(labelWrap, seg);
-    }
-    list.append(row);
-  }
-
-  body.append(list);
 }

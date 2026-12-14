@@ -15,6 +15,7 @@ IMPORT_INPUTS = {
 PRIVATE_TESTS = {
     'private skill-native catalog data/skills/records.json': (
         'test_skills.SkillPagesTests',
+        'test_damage_simulator_data.ThreatProjectionTests.test_threat_device_tiers_match_skill_records',
         'test_damage_simulator_data.DamageDataTests.test_projection_fingerprints_and_input_versions',
     ),
     'installed game quality definitions used for the native prototype comparison': (
@@ -50,6 +51,7 @@ PRIVATE_TESTS = {
         'test_equipment_rules.EquipmentRulesTests.test_actual_configs_keep_core_count_candidates_and_selection_independent',
     ),
     'registered Wiki image files': (
+        'test_damage_simulator_data.ThreatProjectionTests.test_preview_includes_deployment_files',
         'test_brand_publication.BrandPublicationTests.test_page_identity_stays_separate_from_verified_file_publication',
         'test_brand_publication.BrandPublicationTests.test_stage_blocks_unknown_remote_state_and_alternative_payload',
         'test_exotic_lua.ExoticLuaTests.test_talent_logos_reuse_registered_files_and_acosta_remains_distinct',

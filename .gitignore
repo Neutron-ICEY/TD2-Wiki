@@ -147,6 +147,7 @@ token.json
 
 # Native simulator sources and verified combat projections.
 !/simulator/*.mjs
+!/simulator/threat/*.mjs
 !/simulator/index.d.mts
 !/simulator/examples/*.json
 !/simulator/lab/*.mjs

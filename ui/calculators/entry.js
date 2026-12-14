@@ -1,12 +1,26 @@
 (function () {
   'use strict';
-  var shell, observer;
+  var shell, observer, removals;
+  var waiting = new Set(), starting = new WeakSet();
   // Calculators near the first screen mount at once; ones further down wait until they approach the viewport.
   var MARGIN = 400;
+  function stopWaiting(root) {
+    if (!waiting.delete(root)) return;
+    observer.unobserve(root);
+    if (!waiting.size) removals.disconnect();
+  }
   function start(root) {
+    stopWaiting(root);
+    if (!root.isConnected || starting.has(root)) return;
+    starting.add(root);
     if (!shell) shell = mw.loader.getScript(mw.util.getUrl('__SHELL__', {action: 'raw', ctype: 'text/javascript'}));
-    shell.then(function () { window.TD2CalculatorShell.attach(root); }, function () {
+    shell.then(function () {
+      starting.delete(root);
+      if (root.isConnected) window.TD2CalculatorShell.attach(root);
+    }, function () {
+      starting.delete(root);
       shell = null;
+      if (!root.isConnected) return;
       // Same markup and Space shortcut as host.js failure(); the shell that owns them did not load.
       var el = function (tag, className, text) {
         var node = document.createElement(tag);
@@ -27,7 +41,13 @@
       retry.type = 'button';
       retry.setAttribute('aria-keyshortcuts', 'Space');
       retry.append(key, el('span', '', '重试'));
-      retry.onclick = function () { listening.abort(); start(root); };
+      // Before the shell loads there is no host unmount handler for this shortcut.
+      var removal = new MutationObserver(function () {
+        if (!retry.isConnected) listening.abort();
+      });
+      removal.observe(document.body, {childList: true, subtree: true});
+      listening.signal.addEventListener('abort', function () { removal.disconnect(); }, {once: true});
+      retry.addEventListener('click', function () { listening.abort(); start(root); }, {signal: listening.signal});
       document.addEventListener('keydown', function (event) {
         if (event.code !== 'Space' || event.repeat || event.defaultPrevented || event.ctrlKey || event.altKey || event.metaKey) return;
         if (event.target.closest && event.target.closest('input, textarea, select, button, a, [contenteditable]:not([contenteditable="false"]), [role="textbox"]')) return;
@@ -41,17 +61,24 @@
     });
   }
   function schedule(root) {
+    if (!root.isConnected || starting.has(root) || root.hasAttribute('aria-busy')) return;
     var box = root.getBoundingClientRect();
     // Lets the full-page loading area centre its glyph in the viewport (see Reader CSS).
     root.style.setProperty('--td2-calculator-top', Math.max(0, Math.round(box.top)) + 'px');
     if (!window.IntersectionObserver || box.top < innerHeight + MARGIN && box.bottom > -MARGIN) return start(root);
     observer = observer || new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        observer.unobserve(entry.target);
-        start(entry.target);
+        if (entry.isIntersecting && waiting.has(entry.target)) start(entry.target);
       });
     }, {rootMargin: MARGIN + 'px 0px'});
+    // Before first visibility there is no mounted host to release an off-screen root.
+    removals = removals || new MutationObserver(function (changes) {
+      if (changes.some(function (change) { return change.removedNodes.length; })) {
+        waiting.forEach(function (node) { if (!node.isConnected) stopWaiting(node); });
+      }
+    });
+    if (!waiting.size) removals.observe(document.body, {childList: true, subtree: true});
+    waiting.add(root);
     observer.observe(root);
   }
   mw.hook('wikipage.content').add(function ($content) {

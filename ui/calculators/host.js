@@ -41,16 +41,15 @@ function shortcut(button, signal) {
   }, {signal});
 }
 
-function retryButton(onRetry) {
+function retryButton(onRetry, signal) {
   const button = element('button');
   button.type = 'button';
   button.setAttribute('aria-keyshortcuts', 'Space');
   const key = element('i', 'td2-calculator-key');
   key.setAttribute('aria-hidden', 'true');
   button.append(key, element('span', '', '重试'));
-  const listening = new AbortController();
-  shortcut(button, listening.signal);
-  button.onclick = () => { listening.abort(); onRetry(); };
+  shortcut(button, signal);
+  button.addEventListener('click', onRetry, {signal});
   return button;
 }
 
@@ -68,6 +67,7 @@ async function reveal(root, status, content) {
     })),
     new Promise(resolve => setTimeout(resolve, 400)),
   ]);
+  if (status.parentNode !== root) return;
   status.remove();
   root.classList.remove('is-revealing');
 }
@@ -77,6 +77,7 @@ export function unmount(root) {
   if (!instance) return;
   instances.delete(root);
   instance.abort();
+  root.classList.remove('is-revealing');
   root.removeAttribute('aria-busy');
   root.replaceChildren();
   if (!instances.size) removals.disconnect();
@@ -124,6 +125,9 @@ export async function mount(root, load, prepare) {
     instance.abort();
     content.remove();
     root.setAttribute('aria-busy', 'false');
-    failure(status, error?.message, retryButton(() => { unmount(root); mount(root, load, prepare); }));
+    // The failed job is already aborted. The retry shortcut belongs to the remaining mount.
+    const retry = new AbortController();
+    instances.set(root, retry);
+    failure(status, error?.message, retryButton(() => { unmount(root); mount(root, load, prepare); }, retry.signal));
   }
 }

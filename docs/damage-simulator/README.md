@@ -2,11 +2,11 @@
 
 本地功能工作台使用 PC Steam build **26862566**、物品生成 **code 1 / data 24**。在工作台可编辑快速面板、型号加手填汇总或完整配装。三种输入使用同一个普通 PvE 单发公式和动态战斗核心。[人工验收](验收指南.md) · [前端接入](前端接入.md) · [实机待测](实机验证.md)
 
-「常规AR突袭」与「原型压力突袭」由项目维护者设计。正式预设使用游戏 UID，按 Wiki 单配装格式交换。[内置预设](../../simulator/wiki-ui/presets) · [权利说明](../../RIGHTS.md)
+「常规突袭 · 雷神」与「原型突袭 · 压力莱克星顿」由项目维护者设计。正式预设使用游戏 UID，按 Wiki 单配装格式交换。[内置预设](../../simulator/wiki-ui/presets) · [权利说明](../../RIGHTS.md)
 
 ## 本地运行
 
-在仓库根目录运行 `python -m tools.damage_simulator.lab serve --open`，浏览器会打开工作台，终端会显示本次监听地址。
+在仓库根目录运行 `python -m tools.damage_simulator.lab serve --open` 打开功能工作台。Wiki 版运行 `python -m tools.damage_simulator.wiki_ui serve --open` 打开伤害模拟器，追加 `--calculator threat` 可打开[配装仇恨模拟器](配装仇恨模拟器.md)。两个入口共用配装编辑与交换格式，各自持有场景、Worker 和结果。
 
 在仓库根使用项目指定的 Python 3.12+ 和 Node。已生成投影可直接用于 Node 或浏览器 ES 模块。重建投影才需要本地原件。完整工作台使用基础与战斗两份投影。下列 CLI 保留基础投影的普通射击调用。以下 PowerShell 示例中的 `$py` 指向项目解释器。
 
@@ -21,7 +21,7 @@ node tools/damage_simulator/run.mjs events simulator/examples/famas.json
 node tools/damage_simulator/run.mjs compare simulator/examples/comparison.json
 ```
 
-每条命令向标准输出写 JSON。用 PowerShell 7 将 `events` 输出保存为 UTF-8 文件后，运行 `node tools/damage_simulator/run.mjs read-events 文件名.json` 即可独立回读事件、检查因果链并统计金额。保存输入文件中的 `builds` 和 `scenario` 可复用配装与场景。结果保留原输入、场景版本指纹、配装输入指纹、规则版本和种子。可在配装输入中设置 `datasetRevision` 锁定投影。[有限生命靶示例](../../simulator/examples/famas.json) · [三方案共用场景](../../simulator/examples/comparison.json)
+战斗投影变化时，按[威胁度投影的更新顺序](配装仇恨模拟器.md#数据维护)同步生成并核验绑定。上面的 Node 命令向标准输出写 JSON。用 PowerShell 7 将 `events` 输出保存为 UTF-8 文件后，运行 `node tools/damage_simulator/run.mjs read-events 文件名.json` 即可独立回读事件、检查因果链并统计金额。保存输入文件中的 `builds` 和 `scenario` 可复用配装与场景。结果保留原输入、场景版本指纹、配装输入指纹、规则版本和种子。可在配装输入中设置 `datasetRevision` 锁定投影。[有限生命靶示例](../../simulator/examples/famas.json) · [三方案共用场景](../../simulator/examples/comparison.json)
 
 ```js
 import {readProjection, simulate, exportEvents, scenarioSpec, normalizeBuild, clockPolicy, firingTimeline}
@@ -94,7 +94,7 @@ const frames = [...firingTimeline(weapon.panel, scenario, clockPolicy(weapon.pan
 
 扩展目录按同版 2,470 个 NPC 原型筛选，现有可计算的等级为 30、40，难度输入为 1–5，人数为 1–4。真实 NPC 可选择单独扣原生生命的候选路由。其原生护甲值独立展示。自定义多池目标允许停止在未知边界、丢弃溢出或传递余量。在实际跨池时，后两种策略产生的死亡时间带候选标记。[目标与成长](../../simulator/encounter.mjs)
 
-每笔伤害沿父事件记录发起者、持有者、目标、来源及原生武器类别。请求、候选 Raw/Final 通知、唯一结算及池变化分别导出。威胁度工具可独立用 `readEventExport` 核对请求、因果链、结算平衡并汇总。解析期望单独存储。多种子采样使用共同的发射随机序列，击杀日程和天赋抽样各用独立序列。[事件消费](../../simulator/events.mjs) · [统计与参数扫描](../../simulator/analysis.mjs)
+每笔伤害沿父事件记录发起者、持有者、目标、来源及原生武器类别。请求、候选 Raw/Final 通知、唯一结算及池变化分别导出。离线可用 `readEventExport` 核对请求、因果链、结算平衡并汇总。威胁度 Worker 通过 [simulateSharedTargets](../../simulator/battle.mjs) 按事件顺序消费同一个战斗核心的输出。解析期望单独存储。多种子采样使用共同的发射随机序列，击杀日程和天赋抽样各用独立序列。[事件消费](../../simulator/events.mjs) · [统计与参数扫描](../../simulator/analysis.mjs)
 
 工作台的 **数据与覆盖** 显示 93 项功能、6 项产品能力及每个武器、天赋和 NPC 的状态。角色自身状态和队友操作可作为外部输入。完整技能 DPS、PvP、真实副本及完整生存模拟维持延期。[正式范围](scope.json)
 

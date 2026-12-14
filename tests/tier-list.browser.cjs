@@ -42,7 +42,16 @@ async function checkLayout(page, wrapped=false) {
     const middle = el => {const r = el.getBoundingClientRect(); return r.top + r.height/2;};
     const heads = [...root.querySelectorAll('.ranking .tl-bar h2, .pool .tl-bar h2')];
     const x = heads[0].getBoundingClientRect().left;
+    const mast = root.querySelector('.mast'), shelf = root.querySelector('.shelf');
+    const edge = el => {
+      const line = getComputedStyle(el, '::after'), box = getComputedStyle(el);
+      return [parseFloat(line.left)+parseFloat(box.borderLeftWidth), parseFloat(line.right)+parseFloat(box.borderRightWidth)];
+    };
     return {
+      top: mast.getBoundingClientRect().top-root.getBoundingClientRect().top+parseFloat(getComputedStyle(mast).paddingTop),
+      ends: [mast, ...heads.map(h=>h.closest('.tl-bar'))].map(edge),
+      buffer: [getComputedStyle(shelf).paddingLeft,getComputedStyle(shelf).marginLeft],
+      pageOverflow: document.documentElement.scrollWidth-innerWidth,
       offsets: heads.map(h => h.getBoundingClientRect().left-x),
       padding: heads.map(h => getComputedStyle(h).paddingTop),
       amountOffset: middle(heads[1])-middle(root.querySelector('.amount')),
@@ -72,7 +81,11 @@ async function checkLayout(page, wrapped=false) {
     if (wrapped && !index) assert.ok(r.slotHeight>r.height);
     else assert.ok(Math.abs(r.slotHeight-r.height)<=1,JSON.stringify(r));
   }
-  // TD2 边框的角标向外延伸 2px。
+  assert.equal(geometry.top,0);
+  for (const ends of geometry.ends) assert.deepEqual(ends,[-1.5,-1.5]);
+  assert.deepEqual(geometry.buffer,['2px','-2px']);
+  assert.ok(geometry.pageOverflow<=0);
+  // scrollWidth 按整数像素记录，包含外扩 1.5px 的角点与滚动区缓冲。
   assert.ok(geometry.overflow<=2, 'overflow '+geometry.overflow);
 }
 

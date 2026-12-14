@@ -28,7 +28,6 @@
   gap: var(--home-panel-gap);
   min-width: 0;
 }
-.td2-home :is(.td2-home-mast, .td2-home-columns) { margin-inline: 2px; }
 .td2-home .td2-home-mast {
   --home-logo-width: clamp(14rem, 28.5cqi, 20rem);
   position: relative;
@@ -435,7 +434,7 @@
  * 资料矩阵磁贴 = scheme-a .g-tile：面板底 + Light 线，名称粗体；悬停白 20% 叠加，按下橙实底反黑（与 Navbox、条目页磁贴同一套）；
  * 机制 / 计算器入口 = 背包行（无品质），悬停白 20%。 */
 .td2-home { --home-orange: #ff6a13; --home-muted: #a9a9a9; }
-.td2-home .td2-frame { --td2-frame-color: rgb(255 255 255 / .451); --td2-frame-node-size: 4px; }
+.td2-home .td2-frame { --td2-frame-color: var(--a-l-heavy); }
 .td2-home .td2-home-panel {
   background: rgb(0 0 0 / .32);
   border-block-color: rgb(255 255 255 / .451);

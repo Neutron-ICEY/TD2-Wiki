@@ -242,6 +242,15 @@ export class WeaponEffects {
       break;
     }
   }
+  blossomBonus({p,forced},target) {
+    if(forced)return Math.floor(1/p[1]+1e-9)*p[0];
+    const initial=target.initial;
+    const finite=[initial.health,initial.ordinaryArmor].every(Number.isFinite);
+    if(target.part && this.ctx.flags.remainingFraction==null)throw new Unsupported(['部件目标需要明确指定总血甲剩余比例']);
+    const fraction=finite&&!target.part?(target.health+target.ordinaryArmor)/(initial.health+initial.ordinaryArmor):
+      number(this.ctx.flags.remainingFraction??0.5,'场景剩余血甲比例',0,1);
+    return Math.floor(fraction/p[1]+1e-9)*p[0];
+  }
   modifier(r,changes,target,distance) {
     const {p,n}=r,now=this.ctx.queue.now;
     switch(r.t){
@@ -252,15 +261,6 @@ export class WeaponEffects {
     case 'restrained':if(n)return 1+p[0];break;
     case 'precisionStrike':if(r.forced)return 1+n*p[2];if(r.buffEnd>now && distance<=p[1])return 1+r.spent*p[2];break;
     case 'strega':if(r.forced)return 1+n*p[1];if(target.strega?.until>now)return 1+target.strega.stacks*p[1];break;
-    case 'blossom':{
-      if(r.forced)return 1+Math.floor(1/p[1]+1e-9)*p[0];
-      const initial=target.initial;
-      const finite=[initial.health,initial.ordinaryArmor].every(Number.isFinite);
-      if(target.part && this.ctx.flags.remainingFraction==null)throw new Unsupported(['部件目标需要明确指定总血甲剩余比例']);
-      const fraction=finite&&!target.part?(target.health+target.ordinaryArmor)/(initial.health+initial.ordinaryArmor):
-        number(this.ctx.flags.remainingFraction??0.5,'场景剩余血甲比例',0,1);
-      return 1+Math.floor(fraction/p[1]+1e-9)*p[0];
-    }
     case 'startling':add(changes,'outOfCoverDamage',p[1]);break;
     case 'mantis':add(changes,'headFlat',p[0]);break;
     case 'shroud':add(changes,'weaponDamage',p[0]);break;

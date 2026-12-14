@@ -45,9 +45,9 @@ function currentPanel(w,changes) {
     criticalDamage:Math.max(0,p.criticalDamage+(changes.criticalDamage??0)),headshotDamage:p.headshotDamage+(changes.headFlat??0),
     reloadMs:p.reloadMs/Math.max(0.00001,relative('reload',changes.reloadSpeed)),emptyReloadMs:p.emptyReloadMs/Math.max(0.00001,relative('reload',changes.reloadSpeed))};
 }
-function echoExpectation(shot,chance) {
-  if (!chance) return shot;
-  const factor=1+chance;
+function expectedBonus(shot,bonus) {
+  if (!bonus) return shot;
+  const factor=1+bonus;
   return {...shot,grid:Object.fromEntries(Object.entries(shot.grid).map(([cell,n])=>[cell,n*factor])),
     perHit:shot.perHit*factor,perProjectile:shot.perProjectile*factor,perShot:shot.perShot*factor,
     perfectBodyPerShot:shot.perfectBodyPerShot*factor};
@@ -66,7 +66,7 @@ function weightedTrace(catalog,w,spec,s) {
   const mix=weightedDamage(w,s,s.target),clock=clockPolicy(w.panel,s),expected=[];
   const chance=w.prototypeAugments?.echoChance;
   if (chance) {
-    for (const member of mix.members) member.shot=echoExpectation(member.shot,chance);
+    for (const member of mix.members) member.shot=expectedBonus(member.shot,chance);
     mix.perHit*=1+chance;
     mix.perShot*=1+chance;
   }
@@ -86,7 +86,70 @@ function weightedTrace(catalog,w,spec,s) {
 }
 
 export function simulateCombat(catalog,spec,input) {
-  const s=combatScenario(input),q=new Schedule(s.durationUs);
+  return prepareCombat(catalog,spec,input);
+}
+
+// One clock for the whole field. A shooter keeps a single designated target, even
+// during respawn. Secondary hits must settle against that same target instance,
+// including enemies that currently have no direct attackers.
+export function simulateSharedTargets(catalog,targets,actors,{durationUs,respawnUs,onEvent,onSpawn,sources=[]}) {
+  check(actors.length>=1 && actors.length<=4 && typeof onEvent==='function','共享战斗参与者无效');
+  const permanent = t => !t.repeat && !t.spawnUs && (['npc','invincible'].includes(t.kind) ||
+    (t.kind == null && t.pool === 'health' && Number.isFinite(t.capacity)));
+  check(targets.length>=1 && targets.length<=4 && targets.every(permanent),'共享战斗需要常驻目标');
+  integer(respawnUs,'重生延迟',1);
+  const queue=new Schedule(durationUs);
+  const victims=encounter(catalog,{target:{kind:'entities',members:targets}});
+  const groups=new Map();
+  function live(ids) {
+    return ids.map(id=>groups.get(id).victim).filter(t=>t.spawned && !t.terminal);
+  }
+  function death(dead) {
+    const group=groups.get(dead.id);
+    for(const listener of group.listeners) listener.pause();
+    queue.at(queue.now+respawnUs,0,()=>{
+      // Never let delayed effects or marks cross incarnations.
+      group.victim={...group.original,spawned:true,spawnUs:queue.now,respawns:dead.respawns+1};
+      onSpawn(group.victim,queue.now);
+      for(const listener of group.listeners) listener.spawn(group.victim);
+    });
+  }
+  victims.forEach((victim,i)=>{
+    groups.set(victim.id,{queue,target:targets[i],victim,original:{...victim},listeners:[],death,live,onEvent});
+    queue.at(0,0,()=>{victim.spawned=true;onSpawn(victim,0);});
+  });
+  const openings=actors.map(actor=>{
+    const group=groups.get(actor.target);
+    check(group,'没有指定攻击目标');
+    // Silent participants need panel metrics only. Do not run even forced on-spawn effects.
+    const preview=actor.silent?{...group,victim:{...group.original},queue:new Schedule(durationUs),listeners:[],onEvent:()=>{}}:group;
+    return prepareCombat(catalog,actor.build,{...actor.scenario,target:group.target,durationUs},preview,actor);
+  });
+  // Additional direct hits share the target incarnation and death callbacks, but no
+  // player talents. Resolve simultaneous shots after the player fire queue (priority 5).
+  for (const source of sources) {
+    const group=groups.get(source.target);
+    check(group,'没有指定攻击目标');
+    number(source.damage,'独立来源伤害',0);
+    for (const timeUs of source.times) queue.at(timeUs,6,()=>{
+      const victim=group.victim;
+      if (!victim.spawned || victim.terminal) return;
+      const common={targetId:victim.id,timeUs,damageSource:source.kind};
+      onEvent(source,{...common,type:'weapon.fire',rpm:source.rpm});
+      const result=settle(victim,source.damage,timeUs,'stop-unknown');
+      onEvent(source,{...common,type:'damage.resolved',...result});
+      if (result.transition==='dead') {
+        onEvent(source,{...common,type:'target.death'});
+        death(victim);
+      }
+    });
+  }
+  queue.run();
+  return openings;
+}
+
+function prepareCombat(catalog,spec,input,group,actor) {
+  const s=combatScenario(input),q=group?.queue??new Schedule(s.durationUs);
   const fighters=new Map();
   const slots=fighterSlots(spec);
   for (const slot of slots) fighters.set(slot,resolveFighter(catalog,spec,slot));
@@ -94,7 +157,7 @@ export function simulateCombat(catalog,spec,input) {
   check(w,'未装备起始武器');
   const opening=w;
   if (s.target.kind==='mixture') return weightedTrace(catalog,w,spec,s);
-  const targets=encounter(catalog,s);
+  const targets=group?[group.victim]:encounter(catalog,s);
   const templates=targets.map(t=>t.repeat?{...t}:null),deathRecords=[];
   const targetOrder=new Map(targets.map((t,index)=>[t.id,index]));
   let target=targets[0], distance=s.distanceM, held=true, nextUs=s.firstShotUs+w.startupUs,fireTicket=0,reload=null;
@@ -114,10 +177,12 @@ export function simulateCombat(catalog,spec,input) {
   const {runId,events}=ledger;
   const emit=(type,parent=null,details={},victim=target,policy='discrete-simulation')=>{
     check(events.length<180000,'事件账本超过 180000 条，请缩短场景或样本数');
-    return ledger.emit(type,q.now,parent,{weaponUid:w.uid,weaponDefinitionUid:w.weaponUid,weaponCategory:w.category,
+    const record=ledger.emit(type,q.now,parent,{weaponUid:w.uid,weaponDefinitionUid:w.weaponUid,weaponCategory:w.category,
       threatPerBullet:w.threatPerBullet,threatAttributeUid:w.threatAttributeUid,weaponInstance:runId+'/weapon/'+w.slot,
       targetId:victim?.id??null,entityInstance:victim?runId+'/target/'+encodeURIComponent(victim.id)+(victim.respawns?'/respawn/'+victim.respawns:''):null,
       distanceM:distance,trajectory:random,...details},policy);
+    group?.onEvent(actor,record);
+    return record;
   };
   const context={scene:s,spec,catalog,queue:q,emit,flags,targets,fighter:()=>w,target:()=>target,distance:()=>distance};
   const fx=new Effects(context,fighters),expected=[],teamDefs=new Map(),marks=new Map(),infection=new Map();
@@ -177,7 +242,7 @@ export function simulateCombat(catalog,spec,input) {
     });
   }
   function modifiers(ammo=clip().ammo) {
-    const state=fx.modifiers(ammo,flags,target,distance), groups=new Map();
+    const state=fx.modifiers(ammo,flags,target,distance,!!group), groups=new Map();
     if (w.sums.amplifiedDamage) state.amp*=Math.max(0,1+w.sums.amplifiedDamage);
     state.amp*=scorpioFactor(target);
     const mosquito=fx.find('mosquito');
@@ -215,6 +280,9 @@ export function simulateCombat(catalog,spec,input) {
       if(k==='amp') state.amp*=1+v;else add(state.changes,k,v);
     }
     return state;
+  }
+  function bonusRate(mods) {
+    return (w.prototypeAugments?.echoChance??0)+(mods.blossom?.rate??0);
   }
   function scorpioFactor(victim) {
     const scorpio=fx.find('scorpio');
@@ -278,7 +346,7 @@ export function simulateCombat(catalog,spec,input) {
     const identity=origin?{weaponUid:origin.weaponUid,weaponDefinitionUid:origin.weaponDefinitionUid,weaponInstance:origin.weaponInstance,
       weaponCategory:origin.weaponCategory,threatPerBullet:origin.threatPerBullet}:{};
     const common={damageSource:source,damageType:parent?.damageType??'physical',magazine:origin?.magazine??parent?.magazine??clip().mag,...identity};
-    if(!['weapon','negotiator','echo'].includes(source)){
+    if(!['weapon','negotiator','turmoil','echo','blossom'].includes(source)){
       amount*=1+(fx.find('glass')?.p[0]??0);
       amount*=scorpioFactor(victim)*(1+fx.moonBonus());
       const patriot=fx.find('patriot');
@@ -299,6 +367,7 @@ export function simulateCombat(catalog,spec,input) {
     if (result.transition==='dead') {
       deathRecords.push({id:victim.id,timeUs:q.now,takenUs:q.now-victim.spawnUs,exact:!victim.limitation});
       const death=emit('target.death',record,common,victim);
+      group?.death(victim);
       const kill=emit('actor.kill',death,{...common,damageId:req.id,head:!!impact.head,critical:!!impact.critical},victim);
       notifyKill(kill,{...impact,head:source==='weapon'?!!impact.head:null,amount:s.policies.lethal==='effective'?result.effective:amount,
         damageSource:source,statusAffected:statusAffected(flags,victim,q.now)});
@@ -385,18 +454,17 @@ export function simulateCombat(catalog,spec,input) {
     if (deterministic && !hasRealMarks) return shot.perHit>0 ? shot.hitChance*shot.criticalChance : 0;
     return critical ? 1 : 0;
   }
-  function expectedCritBasis(victim,shot) {
+  function expectedCritBasis(victim,shot,share) {
     const {critBody,critHead}=shot.grid, head=shot.headGivenHit;
     const amount=requested=>s.policies.transfer==='effective'
-      ? settle({...victim},requested,q.now,crossingRoute(victim)).effective : requested;
+      ? settle({...victim},requested*share,q.now,crossingRoute(victim)).effective : requested*share;
     // A finite pool can cap a head crit differently from a body crit. Both see the same pre-hit pools.
     return (head<1?(1-head)*amount(critBody):0)+(head>0?head*amount(critHead):0);
   }
   function transferMarks(neg,markTargets,victim,resolved,basis) {
     const rate=neg.p[2]+(fx.find('negotiatorPack')?.p[2]??0);
     if (markTargets.length) {
-      for (const id of markTargets) {
-        const t=findTarget(id);
+      for (const t of markTargets) {
         if (t && !t.terminal) {
           const derived=emit('damage.derived',resolved,{fromDamageId:resolved.damageId,talentUid:neg.def.uid},t);
           damage(t,basis*rate,'negotiator',derived);
@@ -552,7 +620,7 @@ export function simulateCombat(catalog,spec,input) {
     if(determined && p.pellets!==1)throw new Unsupported(['坚决果断的多弹丸触发与消耗时序未确认']);
     const openingShot=adjustedShot(p,victim,post,round);
     const {echoChance=0}=w.prototypeAugments??{};
-    expected.push({timeUs:q.now,type:'expectation.volley',expected:openingShot.perShot*(1+echoChance),magazine,
+    expected.push({timeUs:q.now,type:'expectation.volley',expected:openingShot.perShot*(1+bonusRate(post)),magazine,
       ...(c.model && {rpm:p.rpm})});
     if(c.model && (c.cycle?c.cycle.returns(ammoBefore):perkRandom()<c.model.probability)){
       const before=c.ammo;
@@ -603,9 +671,10 @@ export function simulateCombat(catalog,spec,input) {
       if (eligible && sameShot) {fx.hit(roll,hit,recipient,fired,shockBullet);shot=triggeredShot();}
       if (roll.hit && hh && !hh.forced && snapshot && !consumed) {fx.set(hh,0,'next-hit-consumed',hit);consumed=true;}
       const amount=deterministic?shot.perProjectile:shot.grid[roll.cell];
-      const markTargets=neg?.forced?targets.filter(t=>t!==victim && t.spawned && !t.terminal)
-        .slice(0,(neg.marks??negotiatorMarkCap(neg.def,w.controls))-1).map(t=>t.id):
-        neg?[...marks.keys()].filter(id=>id!==victim.id):[];
+      const cap=neg?(neg.marks??negotiatorMarkCap(neg.def,w.controls))-1:0;
+      const markTargets=!neg?[]:group?group.live(actor.marks).slice(0,cap):
+        neg.forced?targets.filter(t=>t!==victim && t.spawned && !t.terminal).slice(0,cap):
+        [...marks.keys()].filter(id=>id!==victim.id).map(findTarget);
       if (disease && !disease.forced && eligible) infect(victim,{p:disease.p,base:p.volley,uid:disease.def.uid,origin:fired},1,hit);
       if (neg && !neg.forced && roll.critical && eligible)applyMark(victim,neg,hit);
       const afterburn=fx.find('afterburn');
@@ -640,12 +709,26 @@ export function simulateCombat(catalog,spec,input) {
       if(directive && eligible && (statusAffected(flags,victim,q.now) || specialBullet)){
         victim.directiveUntil=q.now+seconds(directive.p[1]);emit('status.change',hit,{status:'directive-mark',expiresUs:victim.directiveUntil});
       }
-      const weight=transferWeight(neg,markTargets.length>0,shot,roll.critical);
-      const expectedBasis=deterministic && weight ? expectedCritBasis(victim,shot) : 0;
-      const resolved=damage(victim,amount,'weapon',hit,impact);
+      // A shared field has concrete recipients. Never fold virtual marks back into its primary.
+      const weight=group && (!markTargets.length || victim.terminal)?0:transferWeight(neg,markTargets.length>0,shot,roll.critical);
+      const split=actor?.split;
+      const recipients=split && !victim.terminal && !victim.part?group.live(split.ids).filter(t=>!t.part):[];
+      const share=recipients.length?1-split.rate:1;
+      const expectedBasis=deterministic && weight ? expectedCritBasis(victim,shot,share) : 0;
+      const resolved=damage(victim,amount*share,'weapon',hit,impact);
+      for(const other of recipients) {
+        const derived=emit('damage.derived',resolved,{fromDamageId:resolved.damageId,talentUid:split.uid},other,'candidate-equal-split');
+        damage(other,amount*split.rate/recipients.length,'turmoil',derived);
+      }
       const intent=fx.find('firmIntent');
       if (roll.hit && intent && p.pellets===1 && resolved.effective>0 && q.now>=intent.lockedUntil)
         intent.lockedUntil=q.now+seconds(intent.p[0]);
+      // Both scripts listen for projectiles. Never feed a derived hit back to either listener.
+      if (post.blossom?.rate && !victim.terminal) {
+        const derived=emit('damage.derived',resolved,{damageSource:'blossom',fromDamageId:resolved.damageId,
+          talentUid:post.blossom.uid,magazine},victim,'candidate-pre-hit-health-step');
+        damage(victim,resolved.requested*post.blossom.rate,'blossom',derived);
+      }
       if (echoChance && (deterministic || perkTriggers('echo',echoChance))) {
         const derived=emit('damage.derived',resolved,{damageSource:'echo',fromDamageId:resolved.damageId,magazine},victim);
         damage(victim,deterministic?amount*echoChance:amount,'echo',derived);
@@ -724,10 +807,19 @@ export function simulateCombat(catalog,spec,input) {
     if (!c.ammo || switchingUntil>q.now || victim.terminal && !targets.some(t=>t.spawned && !t.terminal)) fx.firing(false,fired);
     if (!c.ammo && s.autoReload && c.reserve!==0) {
       const slot=w.slot;
-      q.at(q.now+Math.round(p.autoDelayMs*1000),4,()=>{if(w.slot===slot && !c.ammo && select())beginReload(fired);});
+      q.at(q.now+Math.round(p.autoDelayMs*1000),4,()=>{if(w.slot===slot && !c.ammo && (group || select()))beginReload(fired);});
     } else arm();
   }
   fx.initialize();
+  if (actor?.pandora) {
+    const prior=number(actor.pandora.holstered,'此前收起时长',0);
+    const elapsed=number(actor.pandora.elapsed,'已拔出时长',0);
+    for(const r of fx.records.values()) {
+      if(r.t!=='pandora' || !fx.auto(r)) continue;
+      if(r.slot!==w.slot) r.holsteredAt=-seconds(prior);
+      else if(prior>=r.p[1] && elapsed<r.p[5]) fx.set(r,1,'primed-draw',first,r.p[5]-elapsed);
+    }
+  }
   for (const t of targets) q.at(t.spawnUs,0,()=>{
     t.spawned=true;const spawn=emit('target.spawn',first,{origin:t.origin,pools:t.initial,source:t.source,nativeArmor:t.nativeArmor},t);
     primePlague(t,spawn);
@@ -818,8 +910,8 @@ export function simulateCombat(catalog,spec,input) {
   const initialMods=modifiers();
   const initialPanel=panel(initialMods);
   const openingRound=roundBonuses(initialPanel,target);
-  const openingShotFor=(victim,ratio)=>echoExpectation(
-    adjustedShot(initialPanel,victim,initialMods,openingRound,undefined,ratio),w.prototypeAugments?.echoChance);
+  const openingShotFor=(victim,ratio)=>expectedBonus(
+    adjustedShot(initialPanel,victim,initialMods,openingRound,undefined,ratio),bonusRate(initialMods));
   const initialShot=openingShotFor(target,target.armorRatioForBurst??target.armorRatio);
   const gridsForPool=ratio=>({
     cover:openingShotFor({...target,outOfCoverRatio:0},ratio).grid,
@@ -856,7 +948,7 @@ export function simulateCombat(catalog,spec,input) {
     for(const last of [...ends].filter(n=>n>0 && n<=model.limit).sort((a,b)=>a-b)){
       const share=model.shotShare(first,last,cycle);
       const mods=modifiers(last),p=panel(mods);
-      const shot=echoExpectation(adjustedShot(p,target,mods,roundBonuses(p,target),undefined,target.armorRatioForBurst??target.armorRatio),w.prototypeAugments?.echoChance);
+      const shot=expectedBonus(adjustedShot(p,target,mods,roundBonuses(p,target),undefined,target.armorRatioForBurst??target.armorRatio),bonusRate(mods));
       shotMean+=share*shot.perShot;bodyMean+=share*shot.perfectBodyPerShot;timeMean+=share*interval(p);
       first=last+1;
     }
@@ -865,6 +957,23 @@ export function simulateCombat(catalog,spec,input) {
     timeMean+=(gap-interval(panel(modifiers(load))))/cycle.expectedShots;
     steady={...steady,theoreticalSustainedDps:shotMean*SECOND/timeMean,perfectBodySustainedDps:bodyMean*SECOND/timeMean,
       perMagazine:shotMean===0?0:shotMean*cycle.expectedShots,basis:'finite-magazine-occupation'};
+  }
+  if(group) {
+    group.listeners.push({
+      pause(){
+        fireTicket++;trigger=null;fireSince=null;chargeReady=false;burst=0;
+        fx.firing(false,first);
+      },
+      spawn(fresh){
+        target=targets[0]=fresh;
+        marks.clear();infection.clear();
+        const spawn=emit('target.spawn',first,{origin:fresh.origin,pools:fresh.initial,respawn:fresh.respawns},fresh);
+        primePlague(fresh,spawn);
+        announceTaunt(fresh,spawn);
+        arm();
+      }
+    });
+    return {panel:initialPanel,shot:initialShot,steady};
   }
   q.run();
   const curves={theoretical:stepCurve(expected,'expectation.volley','expected'),requested:stepCurve(events,'damage.request','amount'),

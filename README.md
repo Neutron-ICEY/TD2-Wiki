@@ -44,7 +44,8 @@
 | --- | --- |
 | `data/` | 装备与武器记录、制作关系、原生基准与武器图表<br>[装备维护](docs/equipment-maintenance.md) |
 | `wiki/` | 首页、各类词条、重定向、模板、Lua 与站点样式<br>[首页维护](docs/homepage.md) · [技能维护](docs/skills-maintenance.md) · [组件关系](docs/td2-reader-component-architecture.md) |
-| `simulator/` | [配装伤害模拟器](https://td2.huijiwiki.com/p/2346) · [玩家指南](https://td2.huijiwiki.com/p/2344) · [维护说明](docs/damage-simulator/README.md) |
+| `simulator/` | [配装伤害模拟器](https://td2.huijiwiki.com/p/2346) · [伤害指南](https://td2.huijiwiki.com/p/2344) · [维护说明](docs/damage-simulator/README.md) |
+| `simulator/threat/` | [配装仇恨模拟器](https://td2.huijiwiki.com/p/2591) · [仇恨指南](https://td2.huijiwiki.com/p/2592) · [模型与验收](docs/damage-simulator/配装仇恨模拟器.md) |
 | `ui/tier-list/` | [娱乐/从夯到拉](https://td2.huijiwiki.com/p/2579) · [排名数据与交互](docs/td2-reader-component-architecture.md#从夯到拉) |
 | `ui/calculators/`、`ui/search/` | [计算器公共外壳、加载动效与搜索接入](docs/damage-simulator/前端接入.md) |
 | `ui/` | Reader 样式脚本、JS Editor 源码与构建锁文件<br>[组件关系](docs/td2-reader-component-architecture.md) · [Editor 构建](ui/editor/production/README.md) |

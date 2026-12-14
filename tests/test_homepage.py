@@ -220,12 +220,11 @@ class HomepageIndexTests(unittest.TestCase):
         navigation = wiki.template("TD2首页导航", {})
         labels = [n.text for n in nodes(navigation, "td2-home-label")]
         self.assertEqual(labels, ["[[游戏资料/装备|装备]]", "[[游戏资料/武器|武器]]", "天赋", "[[游戏资料/技能|技能]]", "[[游戏资料/制作与获取|制作与获取]]",
-                                  "专精", "[[游戏资料/原型|原型]]", "活动", "地图", "敌人图鉴",
-                                  "[https://www.ubisoft.com/zh-cn/game/the-division/the-division-2/status 服务器状态]",
-                                  "[[游戏资料/资源|资源]]"])
+                                  "[[游戏资料/资源|资源]]", "专精", "[[游戏资料/原型|原型]]", "活动", "地图", "敌人图鉴",
+                                  "[https://www.ubisoft.com/zh-cn/game/the-division/the-division-2/status 服务器状态]"])
         self.assertEqual(len(nodes(navigation, "td2-home-link")), 7)
         server, = nodes(navigation, "plainlinks")
-        self.assertEqual(server.text, labels[-2])
+        self.assertEqual(server.text, labels[-1])
         potato, = nodes(navigation, "td2-home-potato")
         self.assertEqual(potato.children, ["🥔"])
         self.assertEqual(potato.attrs["aria-hidden"], "true")
@@ -233,11 +232,18 @@ class HomepageIndexTests(unittest.TestCase):
         self.assertEqual([wiki.expand(n.text, {}) for n in nodes(home_source, "td2-home-guide-title")],
                          ["[[游戏机制/威胁度与索敌机制|威胁度与索敌机制]]",
                           "[[游戏机制/悖论机制与特例|悖论机制与特例]]",
-                          "[[配装伤害模拟器]]"])
-        *_, tool = nodes(home_source, "td2-home-guide-item")
-        self.assertNotIn("td2-home-guide-muted", tool.attrs["class"].split())
-        icon, = tool.find_all("td2-home-guide-icon")
-        self.assertEqual(icon.children, ["[[File:TD2-UI-CoreAttributeWeapon-Icon.png|22px|link=|alt=]]"])
+                          "[[配装伤害模拟器|配装伤害模拟器]]", "[[配装仇恨模拟器|配装仇恨模拟器]]"])
+        calculators = (("site-damage-simulator", "TD2-UI-CoreAttributeWeapon-Icon.png"),
+                       ("site-threat-calculator", "TD2-Skill-Symbol-Decoy-Icon.png"))
+        hub = (ROOT / rows["hub-calculators"]["source"]).read_text("utf8")
+        tools = nodes(home_source, "td2-home-guide-item")[-2:]
+        for tool, (key, image) in zip(tools, calculators, strict=True):
+            link = "[[{{TD2页面地址|" + key + "}}|" + rows[key]["title"] + "]]"
+            self.assertEqual(home_source.count(link), 1)
+            self.assertEqual(hub.count(link), 1)
+            self.assertNotIn("td2-home-guide-muted", tool.attrs["class"].split())
+            icon, = tool.find_all("td2-home-guide-icon")
+            self.assertEqual(icon.children, ["[[File:" + image + "|22px|link=|alt=]]"])
         self.assertNotIn("分类:游戏机制", home_source)
         for heading in ("游戏资料", "游戏机制", "计算器"):
             self.assertIn(f'id="{heading}"', home_source)
