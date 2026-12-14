@@ -210,8 +210,8 @@ def load_equipment(root):
     return (load_base_rules(root), ui)
 
 
-IMAGE_CATEGORIES = {'Brand','GearSet','Talent','Attribute','Weapon','Gear','Skill','Material','UI','Status'}
-IMAGE_PURPOSES = {'Logo', 'Icon', 'Background', 'Pattern'}
+IMAGE_CATEGORIES = {'Brand','GearSet','Talent','Attribute','Weapon','Gear','Skill','Material','UI','Status','Enemy'}
+IMAGE_PURPOSES = {'Logo', 'Icon', 'Background', 'Pattern', 'View', 'PartsAtlas'}
 IMAGE_EXTENSIONS = {'png', 'jpg', 'jpeg', 'webp', 'gif'}
 
 
@@ -238,6 +238,8 @@ def validate_image_filename(filename):
 def asset_image_name(category, approved_label, purpose, extension='png', *, subtype='', owner=''):
     """Generate a candidate from verified English; never infer a game identity."""
     require(category in IMAGE_CATEGORIES and purpose in IMAGE_PURPOSES and extension in IMAGE_EXTENSIONS, 'IMAGE_NAMING_CATEGORY_OR_PURPOSE')
+    if category == 'Enemy' or purpose in ('View', 'PartsAtlas'):
+        require(category == 'Enemy' and purpose in ('View', 'PartsAtlas') and extension == 'webp', 'ENEMY_IMAGE_PURPOSE')
     def token(value):
         require(isinstance(value, str), 'IMAGE_LABEL_TEXT_REQUIRED')
         # Native color markup affects presentation, never the visible name.

@@ -53,11 +53,21 @@ def projection(product):
                 'Review the registered enemy sheet: ' + key)
         with Image.open(path) as image:
             sheets[file] = image.convert('RGBA')
-    native = {r['native']['name']: r['native'] for group in ('factions', 'units')
-              for r in bindings[group].values() if r['native'].get('name')}
+    # The local device sheet is checked against the native atlas, never exported to navigation.
+    if any(cell['sheet'] == 'devices.png' for cell in sprites.values()):
+        with Image.open(product/'site/icons/devices.png') as image:
+            sheets['devices.png'] = image.convert('RGBA')
+    # A reader substitution has its own native atlas cell. Verify the displayed pixels.
+    native = {}
+    for group in (bindings['factions'], bindings['units'], bindings.get('reserved', {})):
+        for row in group.values():
+            for proof in (row['native'], row.get('replacement')):
+                if proof and proof['name']:
+                    native[proof['name']] = proof
     media = Media(ROOT)
     cells = {}
     for name, cell in sprites.items():
+        require(name in native, 'Missing enemy sprite evidence: ' + name)
         proof = native[name]
         atlas, _, glyphs = media.atlas(proof['atlas'], [proof['sprite']])
         source, box = glyphs[proof['sprite']]
@@ -67,6 +77,8 @@ def projection(product):
         require(source == name and icon.size == (w, h)
                 and sheets[cell['sheet']].crop((x, y, x+w, y+h)).tobytes() == icon.tobytes(),
                 'Enemy icon differs from native sprite: ' + name)
+        if cell['sheet'] not in SHEETS:
+            continue
         cells[cell['id']] = dict(asset_ref=SHEETS[cell['sheet']], rect=[x, y, w, h, *sheets[cell['sheet']].size],
                                  sprite=name, sheet=proof['atlas'], sprite_id=proof['sprite'])
     result = dict(generator='tools.enemy_reader.navigation', build=settings['build'],

@@ -105,7 +105,7 @@ function measure(first) {
 }
 
 async function run() {
-  const [pages, candidate, shots]=process.argv.slice(2);
+  const [pages, candidate, shots, frontend]=process.argv.slice(2);
   const dist=fs.realpathSync(path.resolve(__dirname,'../dist'))+path.sep;
   const dir=fs.realpathSync(path.join(pages,'a'));
   assert(dir.startsWith(dist));
@@ -119,6 +119,18 @@ async function run() {
   try {
     browser=await chromium.launch({channel:'msedge'});
     const page=await browser.newPage({reducedMotion:'reduce'});
+    page.on('request',r=>{
+      if(decodeURIComponent(r.url()).includes('TD2EnemyAtlas'))errors.push('Unexpected atlas request '+r.url());
+    });
+    if(frontend){
+      const script=fs.readFileSync(path.join(frontend,'resources/TD2Reader.js'));
+      await page.route(url=>url.protocol==='file:'&&url.pathname.endsWith('/reader.js'),
+        r=>r.fulfill({contentType:'text/javascript',body:script}));
+      await page.goto(pathToFileURL(path.join(dir,'home.html')).href);
+      const atlas = page.locator('.td2-home-matrix').getByRole('link',{name:'敌人图鉴',exact:true});
+      assert.equal(await atlas.count(),1);
+      assert.equal(decodeURIComponent(await atlas.getAttribute('href')),'https://td2.huijiwiki.com/wiki/敌人图鉴');
+    }
     page.on('pageerror',e=>errors.push(e.message));
     await page.route(/^https?:/,route=>new URL(route.request().url()).origin===sim.origin ? route.continue() : route.abort());
     // The calculator fixture normally omits the MediaWiki header.
@@ -132,7 +144,7 @@ async function run() {
         .replace('<script src="/mock-mediawiki.js">','</div><script src="/mock-mediawiki.js">');
       await route.fulfill({response,body});
     });
-    for (const width of [1920,1440,970,390]) {
+    for (const width of [1920,1440,1280,970,390,320]) {
       await page.setViewportSize({width,height:900});
       for (const [slug,first] of Object.entries(samples)) {
         const route=calculators[slug];

@@ -113,6 +113,7 @@ def main(argv=None):
         ('dependencies', python + ['-c', dependency_check]),
         ('identity', python + ['-m', 'tools.identity']),
         ('version-smoke', python + ['-m', 'tools.verify_tests', 'smoke']),
+        ('enemy-atlas', python + ['-m', 'tools.enemy_reader.production', '--check']),
         ('player-catalog', python + ['-m', 'tools.equipment.admission', '--default-inputs']),
         ('brand-generation', python + ['-m', 'tools.brand_sets', 'check']),
         ('gear-generation', [node, 'tools/gear_sets/generate.cjs', 'check']),

@@ -349,6 +349,16 @@ def formal_resource_titles(root):
         return set()
     naming = read_json(path)["resource_naming"]
     titles = {title_key(row["title"], 2300) for row in naming["reader"]}
+    if "enemy_atlas" in naming and (root/'publishing/baseline.json').is_file():
+        prefix = re.escape(naming['enemy_atlas']['prefix'])
+        for row in read_json(root/'publishing/baseline.json')['entries']:
+            name = row['title'].partition(':')[2]
+            match = re.fullmatch(prefix+r'(Data|Runtime|Style)-([a-f0-9]{20})\.(js|css)', name)
+            if row['namespace'] == 2300 and match:
+                require((match[1]=='Style')==(match[3]=='css') and
+                        row.get('candidate_sha256',row['content_hash']).startswith(match[2]),
+                        'Invalid immutable atlas baseline: '+name)
+                titles.add(title_key(row['title'],2300))
     if "tier_list" in naming:
         titles.add(title_key(naming["tier_list"]["title"], 2300))
     titles.update(title_key(naming[role + "_title"], 2300) for role in ("runtime", "entry"))

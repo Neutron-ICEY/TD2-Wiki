@@ -99,6 +99,11 @@ def validate(root=ROOT, check_bytes=True):
         if row['kind']=='assets':
             if path.name!=row['title'].split(':',1)[-1]:raise ValueError('ASSET_SOURCE_TITLE_MISMATCH: '+row['id'])
             naming=row.get('naming',{})
+            if naming.get('category')=='Enemy' or path.name.startswith('TD2-Enemy-'):
+                import re
+                if (naming.get('category')!='Enemy' or naming.get('status')!='ready'
+                        or not re.fullmatch(r'TD2-Enemy-[A-Za-z0-9]+-(?:Angle(?:000|045|090|135|180|225|270|315)-View|PartsAtlas)\.webp',path.name)):
+                    raise ValueError('INVALID_ATLAS_NAME: '+row['id'])
             if naming.get('status')=='ready':
                 if not naming.get('evidence') or not naming.get('english_label'):raise ValueError('ASSET_NAME_EVIDENCE_REQUIRED: '+row['id'])
                 if not path.name.isascii():raise ValueError('ASSET_ENGLISH_NAME_REQUIRED: '+row['id'])

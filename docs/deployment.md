@@ -62,6 +62,12 @@ Runtime 和 Entry 分别位于 `Gadget:TD2EditorRuntime.js`、`Gadget:TD2EditorE
 
 发布后统一使用已登录会话的 `?debug=1` 页面核对保存的修订、实际加载的资源和页面交互。权限负例由本地自动化测试覆盖。报告性能观测时请注明登录状态与缓存条件。
 
+## 敌人图鉴
+
+在完整工程内核对外观映射和三张固定图表，运行 `python -m tools.enemy_reader.artwork check`。正式投影由 `python -m tools.enemy_reader.production <已复核产品目录>` 比对，经审核更新时加 `--write`。图片身份变更先核对命名和共用依据，再用 `python -m tools.enemy_reader.artwork register` 登记，执行 `node tools/equipment/catalog.cjs generate` 更新资产与地址模板。
+
+用 `python -m tools.enemy_reader.production --check` 核对分片，再按前端资源计划与内容包分别核对目标。依次确认图片、数据、脚本和样式、Lua 与模板、Reader 入口、正文。验收静态封面、深链接、筛选和部件交互后再开放导航。回退时先撤入口，按修订恢复受影响页面，不覆盖或移除已被引用的不可变资源。
+
 ## 配装伤害模拟器
 
 在 `tools/damage_simulator/huiji` 执行 `npm ci` 安装锁定的构建依赖。回到仓根，运行 `python -m tools.damage_simulator.huiji --output dist/<新目录>`，生成带 SHA-256 的 `manifest.json`、页面正文和待上传文件。在该目录已存在时，构建停止。生成素材变更时先使用同一命令的 `--stage-art`，核对原生图集与 Registry 文件身份，再构建正式候选。玩家指南随常规 Reader 批次发布。计算器候选同时包含公共模板、配装伤害模拟器与配装仇恨模拟器页面及其依赖。打包前校验基础、战斗、原型与[威胁度投影](damage-simulator/配装仇恨模拟器.md#数据维护)的版本绑定。

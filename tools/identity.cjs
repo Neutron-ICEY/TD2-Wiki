@@ -9,6 +9,11 @@ function fileTitle(row) {
 function addressIndex(root) {
   const pages = new Map(), assets = new Map();
   for (const row of registry(root)) {
+    if (row.kind==='assets' && (row.naming?.category==='Enemy' || fileTitle(row).startsWith('TD2-Enemy-'))) {
+      assert(row.naming?.category==='Enemy' && row.naming.status==='ready' &&
+        /^TD2-Enemy-[A-Za-z0-9]+-(?:Angle(?:000|045|090|135|180|225|270|315)-View|PartsAtlas)\.webp$/.test(fileTitle(row)),
+        'INVALID_ATLAS_NAME: '+row.id);
+    }
     let index, key;
     if (row.kind === 'pages') { index = pages; key = row.related_entity; }
     else if (row.kind === 'assets') { index = assets; key = row.id; }

@@ -111,6 +111,7 @@ def run(root, output, python, node, dependency_check, run_step):
     steps = [
         ('dependencies', python + ['-c', dependency_check]),
         ('public-documents', python + ['-m', 'tools.public_docs']),
+        ('enemy-atlas', python + ['-m', 'tools.enemy_reader.production', '--public-check']),
         ('brand-generation', python + ['-m', 'tools.brand_sets', 'check']),
         ('gear-generation', [node, 'tools/gear_sets/generate.cjs', 'check']),
         ('editor-data', [node, 'tools/equipment/catalog.cjs', 'check']),

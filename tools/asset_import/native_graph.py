@@ -3,7 +3,7 @@ from collections import defaultdict
 import re
 
 
-def frames(owner, raw):
+def frames(owner, raw, *, implicit_ids=False):
     groups=defaultdict(lambda:dict(nodes={},edges=[]))
     stack={}
     for i,line in enumerate((raw/(owner+".decompiled")).read_text("utf8").splitlines(),1):
@@ -16,6 +16,9 @@ def frames(owner, raw):
         if line.endswith("= {") or line=="{":
             stack[level]=line.removesuffix("= {").strip() if line!="{" else "{"
             if parents and parents[-1]=="nodesById":
+                # Dense compound arrays encode the local ID by position instead of [id].
+                if implicit_ids and line=="{":
+                    stack[level]=f"[{len(groups[parents[:-1]]['nodes'])}]"
                 m=re.fullmatch(r"\[(\d+)\]",stack[level])
                 if m:
                     groups[parents[:-1]]["nodes"][int(m[1])]=dict(line=i)

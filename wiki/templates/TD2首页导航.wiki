@@ -9,7 +9,7 @@
 {{TD2首页入口|名称=原型|图标=TD2-UI-PrototypeLayout-Icon.png|目标={{TD2页面地址|prototype-index}}}}
 {{TD2首页入口|名称=活动|图标=TD2-UI-MissionMain-Icon.png}}
 {{TD2首页入口|名称=地图|图标=TD2-UI-WorldBracket-Icon.png}}
-{{TD2首页入口|名称=敌人图鉴|图标=TD2-UI-EnemyHunter-Icon.png}}
+{{TD2首页入口|名称=敌人图鉴|图标=TD2-UI-EnemyHunter-Icon.png|目标={{TD2页面地址|enemy-atlas}}}}
 {{TD2首页入口|名称=服务器状态|图标=TD2-Talent-Weapon-Technophobia-Icon.png|外链=https://www.ubisoft.com/zh-cn/game/the-division/the-division-2/status|彩蛋=土豆熟度}}
 {{TD2首页入口}}
 {{TD2首页入口}}

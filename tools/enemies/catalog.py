@@ -125,6 +125,15 @@ def name_id(node):
     return head.split(" <")[0].partition(" ")[2].strip('"'), ID.search(head)[1]
 
 
+def included_symbol(owner, name, kind):
+    """Resolve a bare symbol value (no target UID) through the owner's direct includes."""
+    matches = [dict(name=found, uid=uid.upper(), source=target, resolution="included_symbol")
+               for target in includes(read(owner), owner) if (RAW / target).is_file()
+               for n in read(target)["children"] if n["header"].startswith(kind + " ") and ID.search(n["header"])
+               for found, uid in [name_id(n)] if found.casefold() == name.casefold()]
+    return matches[0] if len(matches) == 1 else None
+
+
 def run(out):
     out.mkdir(parents=True, exist_ok=True)
     files = sorted(p for ns in ("hunter", "rogue") for p in (RAW / ns / "game system data/juice/ai/npc").glob("*.mnpc"))
@@ -250,6 +259,8 @@ def run(out):
                         name = v.partition(" > = ")[2].strip('"')
                         if uid := faction_symbols.get(name.casefold()):
                             v = dict(name=name, uid=uid, resolution="unique_faction_symbol")
+                    elif k == "myAttributeProgression" and k in owners and isinstance(v, str) and " > = " in v:
+                        v = included_symbol(owners[k][0], v.partition(" > = ")[2].strip('"'), "AttributeProgression") or v
                 effective[k] = v
             fac = effective["myDefaultFaction"]
             fac_id = fac["uid"] if isinstance(fac, dict) else "unresolved"
