@@ -28,7 +28,7 @@ def categories(index):
             continue
         standalone.add(role)
     for uid, entry in factions:
-        if entry.get('name'):
+        if entry.get('name') and entry.get('icon'):
             yield 'factions', 'faction/' + uid, entry
     for i, (kind, entry) in enumerate(classes):
         if i not in standalone or entry['group'] not in ('common', 'exclusive', 'machine'):
@@ -53,10 +53,11 @@ def projection(product):
                 'Review the registered enemy sheet: ' + key)
         with Image.open(path) as image:
             sheets[file] = image.convert('RGBA')
-    # The local device sheet is checked against the native atlas, never exported to navigation.
-    if any(cell['sheet'] == 'devices.png' for cell in sprites.values()):
-        with Image.open(product/'site/icons/devices.png') as image:
-            sheets['devices.png'] = image.convert('RGBA')
+    # Reader-only glyphs still require native pixel checks.
+    for file in {cell['sheet'] for cell in sprites.values()} - SHEETS.keys():
+        require(file in {'devices.png','looter.png'}, 'Unregistered reader sheet')
+        with Image.open(product/'site/icons'/file) as image:
+            sheets[file] = image.convert('RGBA')
     # A reader substitution has its own native atlas cell. Verify the displayed pixels.
     native = {}
     for group in (bindings['factions'], bindings['units'], bindings.get('reserved', {})):

@@ -27,6 +27,12 @@ def projection(payload,rules):
     return dict(schema=1,data=data,icons=rules)
 
 
+def cover_path(data):
+    idx=data['index']
+    model=data['d-0'][idx['units'][idx['start']][0]]['model']
+    return f'art/{model}/0.webp'
+
+
 def static_module(root, data):
     idx=data['index']
     uid,name,fac,_,bits,*_=idx['units'][idx['start']]
@@ -36,7 +42,7 @@ def static_module(root, data):
     hero=dict(title=title,text=re.sub('<[^>]*>','',item.get('official') or ''),
               metric='m-'+str((int(metric[1:])+idx['metricsPerFile']-1)//idx['metricsPerFile']) if metric else '')
     if idx.get('poster'):
-        hero['poster']=idx['poster']
+        hero.update(poster=idx['poster'],width=artwork.FRAME[0])
     return (root/SRC/'reader.lua').read_text('utf8').replace('TD2_ATLAS_HERO',lua(hero)).encode()
 
 
@@ -71,6 +77,25 @@ def groups(data):
                 yield 'art/'+model,rows
 
 
+def routes(data,media):
+    """Resolve the dependent keys once, before the browser requests a card."""
+    idx=data['index']
+    cards={uid:card for key,group in data.items() if key.startswith('d-') for uid,card in group.items()}
+    size=idx['metricsPerFile']
+    result=[]
+    covers={}
+    for uid,*_ in idx['units']:
+        card=cards[uid]
+        ranks=card.get('ranks',{})
+        model=card.get('model')
+        if model:
+            path=f'art/{model}/0.webp'
+            covers[path]=media[path]
+        result.append([model,bool(card.get('pins')),
+                       *[(int(ranks[role][1:])+size-1)//size if role in ranks else None for role in idx['roles']]])
+    return dict(routes=result,covers=covers,frame=artwork.FRAME)
+
+
 def assemble(root,entries,config):
     source=raw_json(root/INPUT)
     require(source['schema']==1,'Unknown atlas projection')
@@ -81,8 +106,8 @@ def assemble(root,entries,config):
     media={path:registered[ref]['title'].split(':',1)[1] for path,ref in refs.items()}
     require(set(refs.values())==set(registered['enemy-atlas']['asset_relationships']),'Atlas dependency drift')
     idx=data['index']
-    require(len(idx['units'])==184 and len(data['redirects'])==179 and len(media)==962,'Atlas scope drift')
-    idx['poster']=media['art/cle_tank/0.webp']
+    require(len(idx['units'])==189 and len(data['redirects'])==180 and len(media)==1005,'Atlas scope drift')
+    idx['poster']=media[cover_path(data)]
     require((root/artwork.MODULE).read_bytes()==static_module(root,data),'Rebuild atlas module')
     prefix=config['prefix']
     rows=[]
@@ -92,7 +117,7 @@ def assemble(root,entries,config):
         rows.append((title,name,content,source,images,deps))
         return title
 
-    release=dict(build=plan['build'],groups={},keys={},links={k:registered[v]['title'] for k,v in LINKS.items()})
+    release=dict(build=plan['build'],groups={},keys={},**routes(data,media),links={k:registered[v]['title'] for k,v in LINKS.items()})
     delivered=set()
     for id,group in groups(data):
         models={card['model'] for key,values in group.items() if key.startswith('d-')
@@ -107,7 +132,7 @@ def assemble(root,entries,config):
             require(k not in release['keys'],'Duplicate atlas key')
             release['keys'][k]=id
     require(delivered=={k for k in media if k.startswith('art/')},'Unreachable art')
-    require(len(release['groups'])==74,'Review atlas partition')
+    require(len(release['groups'])==76,'Review atlas partition')
     icons=source['icons']
     names=set()
     for name in artwork.SHEETS:
@@ -118,7 +143,7 @@ def assemble(root,entries,config):
     css=resource('Style','css',style(root,icons).encode(),SRC+'/reader.css',names)
     script=resource('Runtime','js',bundle_script(root,release),SRC+'/online.js',
                     deps=[v['title'] for v in release['groups'].values()])
-    return rows,dict(script=script,style=css)
+    return rows,dict(script=script,style=css,first=release['groups']['first']['title'])
 
 
 def bind(script,entry):
@@ -169,7 +194,7 @@ if __name__=='__main__':
                     'Embedded artwork in public atlas projection')
         config=raw_json(ROOT/'publishing/reader-editor-production.json')['resource_naming']['enemy_atlas']
         resources,entry=assemble(ROOT,registry(),config)
-        require(len(resources)==76 and len({r[0] for r in resources})==76,'Atlas resource count')
+        require(len(resources)==78 and len({r[0] for r in resources})==78,'Atlas resource count')
         print('Atlas transport checked',entry)
         raise SystemExit
     require(args.product is not None,'Provide a reviewed product')

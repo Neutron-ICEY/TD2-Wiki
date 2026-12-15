@@ -1455,7 +1455,7 @@
     });
   }
   var tierListScript;
-  // The production build binds an immutable pair. Local previews own their transport.
+  // Production binds the matching runtime, style and first data group.
   var atlasRelease = null;
   var atlasScript, atlasStyle, atlasRoot, atlasController;
   function loadEnemyAtlas(scope) {
@@ -1499,8 +1499,13 @@
           return document._td2BrandSetsRuntime.atlas;
         }).catch(function (error) { atlasScript = null; throw error; });
       }
-      return Promise.all([atlasScript, atlasStyle]).then(function (pair) {
-        if (root.isConnected && !signal.aborted) return pair[0](root, signal);
+      var first = fetch(mw.util.getUrl(atlasRelease.first, {action:'raw', ctype:'text/javascript'}), {signal:signal})
+        .then(function (response) {
+          if (!response.ok) throw new Error('图鉴资料读取失败');
+          return response.json();
+        });
+      return Promise.all([atlasScript, atlasStyle, first]).then(function (parts) {
+        if (root.isConnected && !signal.aborted) return parts[0](root, signal, parts[2]);
       });
     }).catch(retry);
   }
