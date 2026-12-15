@@ -44401,6 +44401,30 @@
       "content_sha256": "b9ce36af063c6e834e01bd446e14695d97e05dd4fbdc9baa26ddaf0101cae2a5"
     },
     {
+      "id": "ui-enemy-looter",
+      "kind": "assets",
+      "title": "File:TD2-UI-EnemyLooter-Icon.png",
+      "namespace": 6,
+      "source": "assets/enemies/TD2-UI-EnemyLooter-Icon.png",
+      "ownership": "generated",
+      "generator": "tools.enemy_reader.artwork@v1",
+      "related_entity": null,
+      "asset_relationships": [],
+      "change_reason": "敌人图鉴",
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "UI",
+        "subtype": null,
+        "english_label": "Enemy Looter",
+        "evidence": [
+          "data/enemies/appearances.json#sprites",
+          "tools/enemy_reader/sprites.py"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "abd1def09eb8ccfd5af317c571e2b39038f5340863f1687ae3c1397d20615ef6"
+    },
+    {
       "id": "enemy-view-amb-assault-0",
       "kind": "assets",
       "title": "File:TD2-Enemy-AmbAssault-Angle000-View.webp",
@@ -44812,7 +44836,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "db8cc97bbf67466823454b34cafcb2ee6f1d59afaad0de65a121880e2acaed90"
+      "content_sha256": "60ec86d029fe118940028d89a8fb39a56fce21872b1bc5723927ee07faafda2f"
     },
     {
       "id": "enemy-view-bla-assault-1",
@@ -44835,7 +44859,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "2213fd3eaa1f93df670d99551b520c6199b6dc002015a5c78c582b8de60f73ce"
+      "content_sha256": "61293eab53a573c5a2ce40851de7ee5b8fcb1df84ac84e8ce121dced5f7f2a1b"
     },
     {
       "id": "enemy-view-bla-assault-2",
@@ -44858,7 +44882,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "22d8e4a36f0c7be146f7843b9671afc47aa93132046027e691f30659841da165"
+      "content_sha256": "f869a5528fdf81b1ab04485af40f46b207635228985af60eb9c39e1f5d55aa0c"
     },
     {
       "id": "enemy-view-bla-assault-3",
@@ -44881,7 +44905,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "20a822d701bd839db9873e401335821f4fda3c14894ddb30c60d3f41084491eb"
+      "content_sha256": "389c44fae86694ba694eac53a630d004d20c3eafa4b3f10432ec9a95ce0d96cf"
     },
     {
       "id": "enemy-view-bla-assault-4",
@@ -44904,7 +44928,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "899cc953c9d5787ae4401d12a89a8238930870a5c9ee6c7c8bc1d9af593790b8"
+      "content_sha256": "44600475e844d6237b9fa7724a3718d53792d24114df5a58a18cc5565d3ac3ec"
     },
     {
       "id": "enemy-view-bla-assault-5",
@@ -44927,7 +44951,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "103a7af544ad9ce399127778dc1c01c8051d924585f10fc5fca026deb2955468"
+      "content_sha256": "b7bec252702b930cd13d75637d338391c169f1b00443cd164171622bab240611"
     },
     {
       "id": "enemy-view-bla-assault-6",
@@ -44950,7 +44974,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "7ab92eb518fadcf00670bedfd73bfd058cb9e478e9e1b979a56a5954ea23afc7"
+      "content_sha256": "184e1be114b5bc6d39eb2772b4a880cb5f89fe36a98139f5ef1eabe69afdbc61"
     },
     {
       "id": "enemy-view-bla-assault-7",
@@ -44973,7 +44997,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "ad89b8cb1a5cfbf4bcea92f590133f00f4bb7d002ba5f487aee592833beb257e"
+      "content_sha256": "1bd128e570775a6101d068371e70422c86b4bfad976b33ec19c49e4b47ee2343"
     },
     {
       "id": "enemy-view-bla-controller-0",
@@ -45640,7 +45664,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "8bf92bba9e3daae152be801f06c7deb4be0d6557afe4a358e7dc35d6cb208188"
+      "content_sha256": "08b2d6dc9218ec0516cee43f522fed15ccba4e63ebeb9194f2fe69392534f18e"
     },
     {
       "id": "enemy-view-bla-rusher-1",
@@ -45663,7 +45687,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "560ca2bf505fd38224e456e1fe6ffe1b8fb317c27b5bf8a7b12969149e812aab"
+      "content_sha256": "d480671dac6961a3a8dc5869ea9220bb8095d421baaf9e4bc57f2eca707f67ad"
     },
     {
       "id": "enemy-view-bla-rusher-2",
@@ -45686,7 +45710,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "893256fb703443a26cb23c92e6fa2f1c3f6ecd7ff061ec4fe012c7e3507009d1"
+      "content_sha256": "ee95cc567adfb9ccb0e9dc7a1394d9a9b585b4067d5ddce005222773d0d92152"
     },
     {
       "id": "enemy-view-bla-rusher-3",
@@ -45709,7 +45733,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "3db2251b1a0d89082869bb050a79d4170cd958fbfdb7de7c317dc67b65ab5366"
+      "content_sha256": "742980dc391deb7cb4c156919cf3e95f4dd4ace1703dfd7ac31a53cc2d6ff634"
     },
     {
       "id": "enemy-view-bla-rusher-4",
@@ -45732,7 +45756,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "a125aea861fce9c10bba5ba3e4a26d74888e3e1c901b5d997366e10fc3f83b86"
+      "content_sha256": "f09c7900fa0e2566db168ce7220ef3b0acdef47a09df37e237cba3e55d50b14b"
     },
     {
       "id": "enemy-view-bla-rusher-5",
@@ -45755,7 +45779,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "f09036443133bf378715f993ee3dbccdf8a0807f19fcdf652c4e9351e74a7f01"
+      "content_sha256": "465089dc081d3f4f9a1fef671bfd25ef9befffc1811ec81fd85ab0a4f116ba79"
     },
     {
       "id": "enemy-view-bla-rusher-6",
@@ -45778,7 +45802,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "5dc328aa37c77e2cc1b83ed3692e9466e37ab2394b7d8d77b3c406efc67978f3"
+      "content_sha256": "a1713260682599b8ac161cb28ef9326c9cb58965b37e76f3445bcf5da7e0fb7a"
     },
     {
       "id": "enemy-view-bla-rusher-7",
@@ -45801,7 +45825,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "ec1e91c50b42c806a535a63918009b572316537ab8eb88048d5ef9bee4f823e6"
+      "content_sha256": "85aa89f9636421a86749c4453e1dc048db7145217fa4573fd7471ef3120057c6"
     },
     {
       "id": "enemy-parts-bla-rusher",
@@ -45824,7 +45848,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "a78b69e935bb66371be6825050dc0ee58bb8a828310ecaeb4c72c180d189b7dc"
+      "content_sha256": "abd97764b757af976d44cd0db674633becf0d89db86458166b8da292ee0af78c"
     },
     {
       "id": "enemy-view-bla-shield-0",
@@ -46054,7 +46078,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "6b88da9b2c4c614ebb386a6aee087bd0f3461fd0237472d59b758a528930cd77"
+      "content_sha256": "f1efd5889a8da7828551f61a0a837b392e98f1c346987b070fb9056ee56200a9"
     },
     {
       "id": "enemy-view-bla-sniper-1",
@@ -46077,7 +46101,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "0e01e1c11501ce6cca342aefd59f10608d30f834aa58c0acf461d071b791c8ea"
+      "content_sha256": "06cbffa644bbf8f43c67d4dd3e93ac28e98b7c1dbc8b2382192a7f10f5765f63"
     },
     {
       "id": "enemy-view-bla-sniper-2",
@@ -46100,7 +46124,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "96297eab3708ddac4b9b4a521862dc42ef597c1293c5c66774c52568bdeaec2a"
+      "content_sha256": "dc441284a2880ccec1983cff25189a58049a11e7128fe76a3567cabd6d26ee97"
     },
     {
       "id": "enemy-view-bla-sniper-3",
@@ -46123,7 +46147,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "72bbc831883a226732ccdaa9d90bc9823b8f70e3228fa945df95b2bad3d70257"
+      "content_sha256": "395f653145b8cb2be9f790f9848ab365159bce5c632a34579294bf22da881c1d"
     },
     {
       "id": "enemy-view-bla-sniper-4",
@@ -46146,7 +46170,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "dddcb67c440ff916ac71e515a4688f4e24a7f4c1edb8a19c6c63d0fdfdd07910"
+      "content_sha256": "9cf15967d293847985678d940bfdddcff05cf140062599e5d8a66987612e44fb"
     },
     {
       "id": "enemy-view-bla-sniper-5",
@@ -46169,7 +46193,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "940def809bfe4b6d5400b9f484551f796503d229a2cccd98cda203f262964a01"
+      "content_sha256": "7f29bbfad2e991aca9bb716a578ba33fa2d0888f4cc23fd9ff59a0d3de385b54"
     },
     {
       "id": "enemy-view-bla-sniper-6",
@@ -46192,7 +46216,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "79132b107db1f2c864204e238614cf112412852d828796b81757af033a0dbe74"
+      "content_sha256": "2aa1431994922108061b1232e0ea740f9c5b887f29686a2c6ed6405d2475efc9"
     },
     {
       "id": "enemy-view-bla-sniper-7",
@@ -46215,7 +46239,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "95177df8533e2bbe632951f30f401681f1cb77191e506384038365703b315cc2"
+      "content_sha256": "c73a099b7bc2783dfd500d61ff30c3663b10bd775ef615a5f256b7c59fd676bd"
     },
     {
       "id": "enemy-view-bla-tank-0",
@@ -46675,7 +46699,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "e15428605a5f2fa93e56e384389b34704ae6bf683ef21303617d43cf31703296"
+      "content_sha256": "dd7d5a16033fa7b1767dd4bd640bcbdf915a70ed94d814bfcebab8eec3d82f79"
     },
     {
       "id": "enemy-view-cle-assault-1",
@@ -46698,7 +46722,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "3ae8add01e57fe036e38d5b583c4f712c7b1024cfcbf8ee7d056557a7a2cc4f4"
+      "content_sha256": "0dd5754a6be250b8b9c1dfad1fdb81558cccb3ae0b69199508b87455855d3f4d"
     },
     {
       "id": "enemy-view-cle-assault-2",
@@ -46721,7 +46745,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "3471a6fd928015282b8c54f0c4e3ef30980e1b00b844362d0f197f193ac3f156"
+      "content_sha256": "ad564ebfa4929a0ceab733fce711a297ad114fab8179270d2569825af2ddb2fc"
     },
     {
       "id": "enemy-view-cle-assault-3",
@@ -46744,7 +46768,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "4933aadc948db4c44cddf2ed31d49e195c99d9f864a47e57e096da409181e85a"
+      "content_sha256": "d16703a1ddd370de854d477f34513a82b05aaecf0c2dc43d759c15b9897aaa50"
     },
     {
       "id": "enemy-view-cle-assault-4",
@@ -46767,7 +46791,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "816437a54eadb97f14b962c280532057d91e3580bfbd88ee7f8692564358ed01"
+      "content_sha256": "d1a2b03a72c4febd6acf090eb9058abb79d4f30f9d2ed3685451f24937ddc20f"
     },
     {
       "id": "enemy-view-cle-assault-5",
@@ -46790,7 +46814,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "2be70f3d87b9d0035a71f22764c9cd0a80a6916afc206cf9dda827c24e6a3826"
+      "content_sha256": "6c276daf12bc7e91a785eab1bfe17c496d1a7547167fea3f4e0a5a0c594a6ee5"
     },
     {
       "id": "enemy-view-cle-assault-6",
@@ -46813,7 +46837,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "9eda0a5998ea7dcab218331db87806b2efac5cd8f5f4af78ab1f0ce8085ce148"
+      "content_sha256": "a6c9d128bc5025bef7ba928936a1c7c017a89b766504cd333f176e9994f2ec37"
     },
     {
       "id": "enemy-view-cle-assault-7",
@@ -46836,7 +46860,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "0a36f8672438776fac470520872945649cc5eac61f69acd9a5829c37bd93080a"
+      "content_sha256": "404ce1f498d2ec57997600684025f9d18e1b138bfa1fe84ed31ed4ab9b30f718"
     },
     {
       "id": "enemy-parts-cle-assault",
@@ -46859,7 +46883,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "fbcfaf46c4e62b9bb22be17b7530156a3e64dc8815b6db8468135ce350bd7ecc"
+      "content_sha256": "35524adf904ce910441a4ac43c03f315f335669342a1380a8e73da223267d9d7"
     },
     {
       "id": "enemy-view-cle-bigdog-flamer-y8s3-killsquad-0",
@@ -47112,7 +47136,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "6ce5de067ead34015ab5aa4a9639c02670e91ed317fd06bf4c15d5ec73234107"
+      "content_sha256": "146171b8e16f3610bbba824adc599376055e197aed337c12882be74e49131795"
     },
     {
       "id": "enemy-view-cle-controller-1",
@@ -47135,7 +47159,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "b20e788049217ef82a6e56520ad316cba0cf659fcac105657b5d0a883ec1e827"
+      "content_sha256": "8a88b15de11c06d57b78de9cf74fe0ecc6b0820a616425bed851cc621c7039f7"
     },
     {
       "id": "enemy-view-cle-controller-2",
@@ -47158,7 +47182,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "70f12899535684ba8eca01713391416749e2eb89a59b9322de8696a46f31c2b4"
+      "content_sha256": "a31870492b9c35d5317a102c2d3fb69e8ea6c1b0c78c5a3a6627214c1b5b4054"
     },
     {
       "id": "enemy-view-cle-controller-3",
@@ -47181,7 +47205,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "d5cdc00806fd0eeb363a52cf1d0cb85ad7c956097773e171f80e6a7750d733aa"
+      "content_sha256": "7f2919ce186058362329168292de7b962e9eb5966a955ddc38697b87aaac4457"
     },
     {
       "id": "enemy-view-cle-controller-4",
@@ -47204,7 +47228,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "485e9356566810291aad7de2b67711965ad3ba5bf2c8c10195ab4c6ece6230d1"
+      "content_sha256": "fe45e5045e34cc08614794d2ddf60bb69eabe3045c5aaf89e412426507b01d2d"
     },
     {
       "id": "enemy-view-cle-controller-5",
@@ -47227,7 +47251,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "6c070273a357647642177b0b36405f67c7c98fc2180a5c9285b8c52659dcaa2a"
+      "content_sha256": "10294bc3bb961f6778a8d5d31c654cb5942ff93d77c156f956e516ec7bcaeca7"
     },
     {
       "id": "enemy-view-cle-controller-6",
@@ -47250,7 +47274,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "4aa2bdbdb9d32d340d8d4a1d1ad1a3886f07df6933ead56ffb012fb5c35ff1d1"
+      "content_sha256": "7a516e76dbbe191212392293c0ddc3b37496aeea33bd4d9949dcb0772ab41260"
     },
     {
       "id": "enemy-view-cle-controller-7",
@@ -47273,7 +47297,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "9e91bcacd2e63a4ffd139fbaf591546631cf784b8543576e63116a40b37cbc30"
+      "content_sha256": "f8f6cb7a573521512715c0a695cfc4bb2248e4dd9064fc5bcf21c20a584dcf0c"
     },
     {
       "id": "enemy-parts-cle-controller",
@@ -47296,7 +47320,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "426fe0477a0307846c20a503b88eeba016e76418863ca73515efbbceeff6bde1"
+      "content_sha256": "040a26811ec32b6fb8f4382cba8dc8ddfbf8f4297227522429e713acc1b79a03"
     },
     {
       "id": "enemy-view-cle-engineer-0",
@@ -47549,7 +47573,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "9ff82f4f4c0f95081fda67fe6fa67ced02fc6b3f13d7cb1ee42bbb619603dbb9"
+      "content_sha256": "99110dad4d24baa793293a39037a37275b3c60e4ddf4679d7f2ca36489206b22"
     },
     {
       "id": "enemy-view-cle-rusher-1",
@@ -47572,7 +47596,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "36cc5526bde2ce9c8f554d2d6f7b030e0aac583e3e41ddc2b9dc588ec0ac4a68"
+      "content_sha256": "5227749e172263ec4dfad3af93fed433081ee5306924ef372a4d2d68ba6a3ed0"
     },
     {
       "id": "enemy-view-cle-rusher-2",
@@ -47595,7 +47619,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "9ceaecf014d41995913a94d02c8f6a6a77dd09b8c62d9bff814e61213cb8b03c"
+      "content_sha256": "8b8f624716199082adfa71068e929c749db623eb8c21154da18bf19a45abecc8"
     },
     {
       "id": "enemy-view-cle-rusher-3",
@@ -47618,7 +47642,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "48c2feb9402961535d7aa636899551543a7c9b9273c5f1233b8f3a8b032ccb4f"
+      "content_sha256": "fcef5b1c80c666c732b22f3e535a9a456610a9feeaf45fc7e82d781058954261"
     },
     {
       "id": "enemy-view-cle-rusher-4",
@@ -47641,7 +47665,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "62398f48dc2bbb22abf6e81022ece5e1272efca362e1b74af00613f8d8dd0c05"
+      "content_sha256": "1054b584a104a175455f6181e7ee08966b7418937cc39e16e9a84def8b862f67"
     },
     {
       "id": "enemy-view-cle-rusher-5",
@@ -47664,7 +47688,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "24afdf8333506faabb22b0f67254a63bf6310c08783ded64905461d8606176ff"
+      "content_sha256": "8723a264000bca7033de22487014d8326d4ef01d92c632ba8dcd66ee240978e8"
     },
     {
       "id": "enemy-view-cle-rusher-6",
@@ -47687,7 +47711,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "0c412f2d7325f531a5439e366259b5180d19189efae2c238534b6d20565166b8"
+      "content_sha256": "4cbca95daa09d9ac4573975bec846ab593d669f4ef739094dc2f09856b79a9a1"
     },
     {
       "id": "enemy-view-cle-rusher-7",
@@ -47710,7 +47734,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "25c43f33c7174f26a85199fc8a3abc4bfefb60a5e3bae950d97aee5b8a231683"
+      "content_sha256": "df86106ac66b398d851b5de4acbc3ba9daa7287e165ac2cf6707b05c8c43c222"
     },
     {
       "id": "enemy-parts-cle-rusher",
@@ -47733,7 +47757,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "7c974fca3f4604dca3fb74e09474794d02c2eb6ebdb1950303931ceee117f4fd"
+      "content_sha256": "7276cc433a7ec616d734052fb5e1c244336f49af154e1517871b5aa05d55f984"
     },
     {
       "id": "enemy-view-cle-sniper-0",
@@ -47756,7 +47780,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "b57dfb93a982c1d41ac94537d84df393d86da89e712ddf3c3fef21943bd3fd7d"
+      "content_sha256": "43e59f852b64bbf8c73fa090ded30557487e9fa0c0d008a34c0ad692b88711e2"
     },
     {
       "id": "enemy-view-cle-sniper-1",
@@ -47779,7 +47803,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "2005e35c7321a591f6111476f812b9a2a144c5b90fc9d1b8bceef851032eaf62"
+      "content_sha256": "e15b0ca978d561331ee42a1deacc00e16678e066b1986aec521e015b49cba71b"
     },
     {
       "id": "enemy-view-cle-sniper-2",
@@ -47802,7 +47826,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "31cca0b0fccc18c716b29cfc4c909c697fb04bc6b8641f2665272b6a6e8e16db"
+      "content_sha256": "0f816f324e0152c8796ef2bc05338e0627d0ba0bdf541b49e54a68d0ef53b007"
     },
     {
       "id": "enemy-view-cle-sniper-3",
@@ -47825,7 +47849,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "caaf7825e820c11f9b968cfab8a8a116876e9df43e9fbd401ba33c9d6486c588"
+      "content_sha256": "4c57e9a337d2be9b8843ca03ad3916e03d2c174ca0425d3c80d99f4678655806"
     },
     {
       "id": "enemy-view-cle-sniper-4",
@@ -47848,7 +47872,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "9c7019383bda5355f87cf3879fc82e974630917af2ca1f1872edfec088dbc87d"
+      "content_sha256": "c54f1c325146ddc40d51a038d41efd49b996c7384bdfd161ca09a9353703f990"
     },
     {
       "id": "enemy-view-cle-sniper-5",
@@ -47871,7 +47895,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "05122eb6e6228bf9102fcd4be8980ef977de479112a257e5a6f627a6adb07afb"
+      "content_sha256": "95052da8da73a18f9700b2c4047ff9323c41f8ab133a212e502de65c59283185"
     },
     {
       "id": "enemy-view-cle-sniper-6",
@@ -47894,7 +47918,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "0d51f4216b7a5d06a9208b6835f24724d7c9c3d8efb43d90af8c5db26a449072"
+      "content_sha256": "cf0e600759d932c56946f73172a796bda6beaaef67ab610d0a6d6afe7a20424b"
     },
     {
       "id": "enemy-view-cle-sniper-7",
@@ -47917,7 +47941,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "bcca938e497364b385f81aa1925826bf9611add4fc9d17969490aec2aca4d933"
+      "content_sha256": "5f4a34821899c8455d33f71f4fdbf873da03fb12b70a767b4557f1613bc000bc"
     },
     {
       "id": "enemy-parts-cle-sniper",
@@ -47940,7 +47964,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "f4025e3497f487f3efdaca5372219062f460518e3d46d18113b328482f85d832"
+      "content_sha256": "71f5857986ca3f29bf5eaaef9f9c633444bcf370958376e998b8526858f61dc0"
     },
     {
       "id": "enemy-view-cle-tank-0",
@@ -49205,7 +49229,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "df8ef04507a99a168993233d4f7267075b05a8723288673605568fc51a3ebba9"
+      "content_sha256": "0e34fa9d8fc87c1d60b02743c88111670a7e9fd747dcace456f29e2f4a731412"
     },
     {
       "id": "enemy-view-cul-rusher-1",
@@ -49228,7 +49252,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "b6965f521a03b9a32993fa3fba9cc40c73086d32d762f4a95cdb7512f2286d7e"
+      "content_sha256": "bf490b32ea870acc07434368cae199a5e69495bd7de9cd145616e36971e0553e"
     },
     {
       "id": "enemy-view-cul-rusher-2",
@@ -49251,7 +49275,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "a87b5e6c8fb431d8bb49281445b20002b619f54ab95bf1de8a9ba01b80f962f2"
+      "content_sha256": "690794b82c89d448d64c351a21d3dac7b0da50b84bbe52472c1a278aaf585c07"
     },
     {
       "id": "enemy-view-cul-rusher-3",
@@ -49274,7 +49298,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "c61e8d5192e348c801159cc65879268576c75bc0d47b1fa9623ac9457031ad2d"
+      "content_sha256": "2914775ddc1e73e1d2efbc4161a3a7f2e10b2880fd8aaa34703c8df8f1aab143"
     },
     {
       "id": "enemy-view-cul-rusher-4",
@@ -49297,7 +49321,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "293837cf396eabcd63e1cc40aebffe19bd419455b3c7cae78754e0d1834fc12f"
+      "content_sha256": "67116834af525f331581030bb28c94555d9c59f153e232f8d00ecae032275a77"
     },
     {
       "id": "enemy-view-cul-rusher-5",
@@ -49320,7 +49344,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "11da0fbb7e887d91a216f57c0808846fe1cc71afbbf1550cd2d18c5fbfbe9e48"
+      "content_sha256": "242c0f2d9d40e91f0929c69656d794a2224a05194e2d50ac5e519fcc5c95ab75"
     },
     {
       "id": "enemy-view-cul-rusher-6",
@@ -49343,7 +49367,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "0ecd30344f7f17230864cf8d03aa6add5a313ff89fbee153571686e914cd9b07"
+      "content_sha256": "d0db53b34cd2a0dce6de04ca18a45ce03d19c1a03ef6dc1a64574e9899385ad8"
     },
     {
       "id": "enemy-view-cul-rusher-7",
@@ -49366,7 +49390,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "8aa7e450a54c79bf7946a0cc47a6060eef93844b6706f213371c70490f050dd9"
+      "content_sha256": "d41daeb03538886f18f17e76651e30b26acaecfb816be5f251c81819505e7cf9"
     },
     {
       "id": "enemy-parts-cul-rusher",
@@ -49389,7 +49413,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "9cda5570eb9de50caf7f30577625b5f32904e9d19dc754faa9932530db9f6d4b"
+      "content_sha256": "a2ea168cb197978fbd6cac4b62d2b0f5f1b220aa871a0aaac24820e87cf45547"
     },
     {
       "id": "enemy-view-cul-sniper-0",
@@ -51459,7 +51483,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "432bf723f7615033619c36340e86191786a7a641d387c05e572ce50209f9e85c"
+      "content_sha256": "e0caaca5ddaf368dd2e88722ae8db52ec7cac93bbc4dfaa3d331f9598aa3d92c"
     },
     {
       "id": "enemy-view-end-boss-alpha-y4s11-controller-1",
@@ -51482,7 +51506,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "db8d8d96b3791e456e3d0c4cf78b8a34d44063f9435aa6bef5887be4c61a566f"
+      "content_sha256": "4e2309b8d7e13a3754964cd8ad3c7360516d8f1b5de3dcfc046ff6f30dd7fbfa"
     },
     {
       "id": "enemy-view-end-boss-alpha-y4s11-controller-2",
@@ -51505,7 +51529,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "bffc604d31da2d483818eb593619ce9e096de290798ea25fc8f2421f25395d89"
+      "content_sha256": "e6f4284be1d9e6c900b87d4cba631cf19e3d43e2c5da760ae458ab1403ed27f5"
     },
     {
       "id": "enemy-view-end-boss-alpha-y4s11-controller-3",
@@ -51528,7 +51552,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "05a3c68f6dda963aa3f36edcd932e40915753d7e985f2b97449c925e5fde1cb0"
+      "content_sha256": "142404dae4f50328d9166214b9a0dc782e810aaf5bfb9cb884702d95eecb2634"
     },
     {
       "id": "enemy-view-end-boss-alpha-y4s11-controller-4",
@@ -51551,7 +51575,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "167fd510a14e300a8a3a96d09b0655aa1dcf60a31d2667985e12ae2d34b10738"
+      "content_sha256": "e60e1d5dafcabb7d2fbd5d45cc764729b86c77f5d33f1674764e57d3aedc807a"
     },
     {
       "id": "enemy-view-end-boss-alpha-y4s11-controller-5",
@@ -51574,7 +51598,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "02dd1b2877c138b56b54bbc856f2fbafa7b6a008f28ce9566d78db31966864bb"
+      "content_sha256": "58f12bc9715453ed753db59e07b8f7969f1fa8fc3664bca1ec0249ba9c3a5e8c"
     },
     {
       "id": "enemy-view-end-boss-alpha-y4s11-controller-6",
@@ -51597,7 +51621,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "2604d0fe0449729391dddc7b1f900155a4d1f9007f69b3fb88a0b2c47107d700"
+      "content_sha256": "a8623d7ae7fe4dcddf17a2917f4ce454c7a1b1cee4d81c391b0a57e4121b084b"
     },
     {
       "id": "enemy-view-end-boss-alpha-y4s11-controller-7",
@@ -51620,7 +51644,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "97966d160fd5383881b7587b7208299f0e191140137b1f29f41f0dfd616b2584"
+      "content_sha256": "b1487cd665cedc21b5ff623cc6bcdbf8a9ac482ad0174496f7b8158eff7e91b0"
     },
     {
       "id": "enemy-view-end-boss-bravo-y4s10-controller-0",
@@ -51643,7 +51667,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "acfc6d5e7c747d479c71505a4bbb8842ca1c67f9bb92b345f8e7cfa16d6a5154"
+      "content_sha256": "030e39fb2379e37027be9d17de688832546135f3214e809d541511c4ced519d0"
     },
     {
       "id": "enemy-view-end-boss-bravo-y4s10-controller-1",
@@ -51666,7 +51690,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "b38e5414b0d1b40cd842078a37a6e66ed8b9e3378295d4680435690010fdae20"
+      "content_sha256": "1dd403c5d7d8be9fe9d531ad6ea7556c33b5d82cfaf01d0b955587f3a2196ffb"
     },
     {
       "id": "enemy-view-end-boss-bravo-y4s10-controller-2",
@@ -51689,7 +51713,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "75c463a17fdf0f08d84370a87fdcd0b320cc520a0b1a118ad97d647b847d0a73"
+      "content_sha256": "a29261d1bd475c881efb76434919187a2022080285cd7f34fe796739f5dba7cf"
     },
     {
       "id": "enemy-view-end-boss-bravo-y4s10-controller-3",
@@ -51712,7 +51736,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "e29b3de357816cb822e628d8a71fbfa27f806bc837ef2c5172a4acfd65a3f5d5"
+      "content_sha256": "1a7993570a338c5b8d83b392e8c7008a158f8d8b73ff4f1edab42b09aead8541"
     },
     {
       "id": "enemy-view-end-boss-bravo-y4s10-controller-4",
@@ -51735,7 +51759,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "4f943a739761ecd537f44edc69242aa81a0778669e19c65233399d5c3ee430a5"
+      "content_sha256": "21055f399f8ac32fabb02b4170b2613aa5ec5410fe5b6ab2b21810c4dae5c941"
     },
     {
       "id": "enemy-view-end-boss-bravo-y4s10-controller-5",
@@ -51758,7 +51782,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "dbe82ebce4a80ea8757e74d0cc60901be32ee1dca120bbd590a473eff644cacf"
+      "content_sha256": "afaba38c2f122541419d7f78535167b0d478b897e6f45e6f146711ae7e252d57"
     },
     {
       "id": "enemy-view-end-boss-bravo-y4s10-controller-6",
@@ -51781,7 +51805,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "2a128095add52013e29b120422ad2b0ec9f2280093d00178d3a291445a9d2ae2"
+      "content_sha256": "74ae48fd43d98c42986d25590237cb9fa02df2a25fe4f9670a58ca0ac905cba4"
     },
     {
       "id": "enemy-view-end-boss-bravo-y4s10-controller-7",
@@ -51804,7 +51828,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "2cc49950d8a9bb80c78883b9cda8b415075e076e753edfcfed12963aea357c0f"
+      "content_sha256": "a85ae40b5f797b1127a05a932197a3ddfa6d34876e7d56ac0942cf0a8e783f2f"
     },
     {
       "id": "enemy-view-end-boss-charlie-y4s10-sniper-0",
@@ -52034,7 +52058,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "8ed65e2c1c2ca6f9b86ed0b6f528fbbd05bbca2c6a239b3f79508d4de19da8a7"
+      "content_sha256": "9732dc0a8e06aea7d1177f5f8a4d81c3ef09cc39ea6741433d2c0593c20b28b7"
     },
     {
       "id": "enemy-view-end-boss-charlie-y4s11-tank-1",
@@ -52057,7 +52081,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "ff235f3792aa6baeac61ac7bc17fb968ed6781aacda6737f90a62a0f4c69447d"
+      "content_sha256": "f83586cdc604dcfafbed5b62c33be396405f22b6663dbcffc48ae5e597d5ddb4"
     },
     {
       "id": "enemy-view-end-boss-charlie-y4s11-tank-2",
@@ -52080,7 +52104,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "3fb628f97ff734309fda1c407549716590c3225284c53107cf627e2d7a1e8631"
+      "content_sha256": "46d9bb85c40bddff74163fcc305fdbbdc001650b2416ea004c6563f80bf33b5a"
     },
     {
       "id": "enemy-view-end-boss-charlie-y4s11-tank-3",
@@ -52103,7 +52127,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "f0e578e21f660bb2d5e615aa5d76e5179812a25b8e415329bcd05d66d9459b2a"
+      "content_sha256": "0c0874f6e6f90565b8a1cd45f329d9ff51a86bb9ee4714f351aed10c870a2182"
     },
     {
       "id": "enemy-view-end-boss-charlie-y4s11-tank-4",
@@ -52126,7 +52150,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "ce56cebae33f9da757e0af50d64a028786b3f66d7f4ee75f813f574ced6ed618"
+      "content_sha256": "fd54c9545191029c9bddc230a906a228fe36306f0baa4ef171176adefb53c7b1"
     },
     {
       "id": "enemy-view-end-boss-charlie-y4s11-tank-5",
@@ -52149,7 +52173,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "974d9a4cda455d62d0ffef9d6c156aed0413525dea12a900b50d551ed24720cb"
+      "content_sha256": "bb06227c04776f85f334392796b9bde8547699f69f9c85d206270c0646d7da4d"
     },
     {
       "id": "enemy-view-end-boss-charlie-y4s11-tank-6",
@@ -52172,7 +52196,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "e1933932a11ab3e2c6a0f3b0bbb8c3e9c6477e1366cc11bd78c0bbc7abbc3814"
+      "content_sha256": "cac497c539ef5790bcc9b020287ff65c4d38d24e2223a959995637034473565d"
     },
     {
       "id": "enemy-view-end-boss-charlie-y4s11-tank-7",
@@ -52195,7 +52219,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "4285112b389af8f5dd78683778634a0878fecca15e66a1ae8cd677865b96d134"
+      "content_sha256": "3516998fd1dbefd4a4b806d289646247f524dc2c6e6d304a1b5e4eec72209d43"
     },
     {
       "id": "enemy-parts-end-boss-charlie-y4s11-tank",
@@ -52218,7 +52242,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "3750bb4f549c27e6974f0551269e800606a6969f145bbfb2b46e5583f09a3396"
+      "content_sha256": "c1cb0122c9f6c6b79fb61337e38f7a771d63079ca81acd7bb9888de6f1ee4375"
     },
     {
       "id": "enemy-view-end-boss-redmoon-dronehelicopter-0",
@@ -52632,7 +52656,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "32173cd19a829b1a57c34a37fa5f69abcce04463d4582e4b8586d808a15affaa"
+      "content_sha256": "e02191cfe29915d07b41f75de428a987c67f70cbbde146d95802d2e42be1cefa"
     },
     {
       "id": "enemy-view-end-droneoperator-1",
@@ -52655,7 +52679,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "a1d854d048c5a2621842bbfaf6fb6fe263b65ea56659d0bb4d34785eb32075c2"
+      "content_sha256": "87a828957f0a03fc828171d8d92bf6f2331a310c90150e858bdfd3f77399c112"
     },
     {
       "id": "enemy-view-end-droneoperator-2",
@@ -52678,7 +52702,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "30a998b5a8da55ca4115ce2f520aeae18a2db64dbcfaeb7852de8e45584724fe"
+      "content_sha256": "70ef1ee885409803349c6aedc88e05f3ef4d7c41d15498b5a185170e34fbb251"
     },
     {
       "id": "enemy-view-end-droneoperator-3",
@@ -52701,7 +52725,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "c003ae7ad436acfd097729fd5ece96797125469970ce17042fb11cdb90e19b75"
+      "content_sha256": "6741319412680e10f5891b209a0fd811b6c5a2aeaecca05acc2209fe0a6177d3"
     },
     {
       "id": "enemy-view-end-droneoperator-4",
@@ -52724,7 +52748,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "4a367030b5e0b4956cf2aa6ed0bdb6b14380a1e53de0e40151faa8a066585719"
+      "content_sha256": "04c3db49358d9469bd03ce660f2d1d01f737665b0bbbef88cc7ed59a7b38b20a"
     },
     {
       "id": "enemy-view-end-droneoperator-5",
@@ -52747,7 +52771,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "a5fd54563fb78f481bb09a792501565a12d698e24633d8d71ea54843bccad390"
+      "content_sha256": "7cadb8c739d7f84b360cf2dc46fbbc74e000f38e7041b6f3cac7d69635a4c0a0"
     },
     {
       "id": "enemy-view-end-droneoperator-6",
@@ -52770,7 +52794,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "111c76f8154a14bb23a6211c69f57016deeeb1cadee6c0f91a9a37a220e8481a"
+      "content_sha256": "6c95d8d830d8ed95f37407f21967c9ba5bd7d3c10f2031b82c05c9a839424d42"
     },
     {
       "id": "enemy-view-end-droneoperator-7",
@@ -52793,7 +52817,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "588bdb09e5b59f56b0a425c47c60951a2edbb16c225633604417d106caa0be63"
+      "content_sha256": "b79eb5c4eb32e5c213291987bb60c899afd3aaac9f414142bba1e8a14901a622"
     },
     {
       "id": "enemy-parts-end-droneoperator",
@@ -52816,7 +52840,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "84a1ac92a96ebf356c73a1654343af8fcb2cf72af66c12168f7dd653a060e0b8"
+      "content_sha256": "03c03511c2735532801b4ce16aef9f42ac9cefcfbc957b5be051629ceae37bad"
     },
     {
       "id": "enemy-view-end-medic-0",
@@ -53667,7 +53691,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "048e558b867b9032edd2b4084fc6251f7c6bf304e0bfea5c42add17e2cfe26f8"
+      "content_sha256": "4aacea6f519378034a6ffea12092081f52d17db83240614bd918479352f7feca"
     },
     {
       "id": "enemy-view-end-tank-1",
@@ -53690,7 +53714,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "96abfae772351d65fa2e051fb17b259baa614d843a9aeae97fdd01a9561a2189"
+      "content_sha256": "353caaa978278645102089fead8b01c4d1212b3707198e57255400494c5843df"
     },
     {
       "id": "enemy-view-end-tank-2",
@@ -53713,7 +53737,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "8e710d300e4804993fab15606bd880a987bb4820d540a40be0c1f2a3f2096e79"
+      "content_sha256": "30e0031624e59edf2050fc0619d90e6a01218ae878607c6e7f6e09d47fe8c634"
     },
     {
       "id": "enemy-view-end-tank-3",
@@ -53736,7 +53760,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "b5bca507946f32e721741ccd82d2a6a8b5abd176a7d287c421555bf2139eb7d7"
+      "content_sha256": "b7843365baa33071b299206d6dc07eb7767fac4e8a797a4719ce29a87b650d12"
     },
     {
       "id": "enemy-view-end-tank-4",
@@ -53759,7 +53783,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "892a0aa016002b96f9a8eecd835661e6b00968929755c53cdbdf33b712f27975"
+      "content_sha256": "fc274a0c6ca243ce9d0121f9072d2b90011ee17026214063bf4664d58220c883"
     },
     {
       "id": "enemy-view-end-tank-5",
@@ -53782,7 +53806,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "c793d9a9669f243392f2572df51f1d8111ece572afe27c61a2c1badc12357309"
+      "content_sha256": "5d52a92ec5130c31029e67717a649b7f8af0036838367f22103e21b4bf05abf6"
     },
     {
       "id": "enemy-view-end-tank-6",
@@ -53805,7 +53829,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "ed6b673ee4ba056bcafb0c45343ee0d8ec18be8ab304556faa0d465b917a5777"
+      "content_sha256": "bf63fbae66b14658f1e21703432ed1afba665e1dc25e6cd76de596ff0c28a432"
     },
     {
       "id": "enemy-view-end-tank-7",
@@ -53828,7 +53852,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "3f4a50d940d6913d5532ca070637a96f1fbbc218bede8342f1f58aee39bf6fb4"
+      "content_sha256": "f82a1978c9eb580e0753854073ed8aceff1db54ce9c2f92f78b548893d2fdc28"
     },
     {
       "id": "enemy-parts-end-tank",
@@ -53851,7 +53875,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "270d098fb30b4d11af29657de0949fab41b7eb5171587d16e9341760baf745f4"
+      "content_sha256": "3671c90c293f8c727613271b8fc4cadf62c255180ffee0bc7364225d5a2c1d72"
     },
     {
       "id": "enemy-view-end-taserdrone-0",
@@ -54127,7 +54151,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "41b41fa339c1a2b433ff8f1f24a20252072ca4faa566474a71db42eca638c9c2"
+      "content_sha256": "ff5c12c9dbef72817c9c6eb9611879f075eb74292c4647a23f9dba52ddcd0f42"
     },
     {
       "id": "enemy-view-hun-hunter-y7s2-h-1",
@@ -54150,7 +54174,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "db597037edb7f4985e1e2dd302161530ad30ce2b4d393ec8fbf4dac0a03b4246"
+      "content_sha256": "9564989c9a6b27347c7524f7fdddc2cc60050eb34eedc45b621f4159efbd7254"
     },
     {
       "id": "enemy-view-hun-hunter-y7s2-h-2",
@@ -54173,7 +54197,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "5de735b3b7f2813d1c0090eaf4275318e7d1fd2d38f17297c11fe937aaef544c"
+      "content_sha256": "98f2dccde296e38840baef1e4531ba5b44fd459f6d58e77dc5e65f778cbc996b"
     },
     {
       "id": "enemy-view-hun-hunter-y7s2-h-3",
@@ -54196,7 +54220,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "aea6a44b244b3155b9308277f7651a11d7d016023bd1fbbb0423924c55b9e622"
+      "content_sha256": "4f98698ac7927ef93dd00ba9b8d95ad3a8ebded5b179649eb6c19c192b479c9e"
     },
     {
       "id": "enemy-view-hun-hunter-y7s2-h-4",
@@ -54219,7 +54243,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "2b5d54292995737da84f5098a0f806ad46823f99826e8d610aa6270f490e5ecf"
+      "content_sha256": "12d2ef1a4fb5b3816420c888cec58e2a4301d280490b6fb82bd0725fd478a290"
     },
     {
       "id": "enemy-view-hun-hunter-y7s2-h-5",
@@ -54242,7 +54266,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "4389a6fcaa354b6efbf6c016e3f088329c081a2e599ffe585cf87b0723257c26"
+      "content_sha256": "9a8518a50093f6f2ffcd83fae5f0fc8a58cb0939ed3a7dd9fad63b07e26238b1"
     },
     {
       "id": "enemy-view-hun-hunter-y7s2-h-6",
@@ -54265,7 +54289,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "baad8984a2e1d52b11f87ef62b6786b714c5b8907011328446296d9400f5ec33"
+      "content_sha256": "1e67d5ba3edecb5563428947134b6db1863c628d259a9eda752df4e17ccc103f"
     },
     {
       "id": "enemy-view-hun-hunter-y7s2-h-7",
@@ -54288,7 +54312,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "579f689ee56daf584ac037f42e5dad9a3b0344234074e394a65051efc49ad98c"
+      "content_sha256": "96031af595bb7cbe7f4b9195cea150b5da80343b40a9e3ce1d13be1ca5a6a250"
     },
     {
       "id": "enemy-view-leg-assault-0",
@@ -54679,7 +54703,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "a0312c9b85ac32ba05e254fdc6df52d2af0fd0ee4e109dd57773678c6f7d89ce"
+      "content_sha256": "b303d9110bf28536d5b11b070c9200d9b5a4838dc7e4307c80fe64c89853f9e0"
     },
     {
       "id": "enemy-view-leg-droneoperator-1",
@@ -54702,7 +54726,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "6ca4f9be87ce3a38b8106cdb82aa2829498195c3e529f88c5e6e9dbc651ffe72"
+      "content_sha256": "1ddd07f497618febabe8e8978806bab1985f35bcc7ed2fa39f604a98f8e2aec8"
     },
     {
       "id": "enemy-view-leg-droneoperator-2",
@@ -54725,7 +54749,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "567dc59fb477bd8c8863660bc6c0c83dafbd4ff73ce17c24317f07c90ccf5555"
+      "content_sha256": "aea48a7f5cf038800c597a6a7f97f86d67c00a3a4648f66060fd06d70652d084"
     },
     {
       "id": "enemy-view-leg-droneoperator-3",
@@ -54748,7 +54772,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "2cd6ac4140f5574497b47722a138777b5fd6d6b49438b4d15790eb85f84fccb7"
+      "content_sha256": "3763deec0d722641453acbecf3aadf84260f31fc6f6362748a2f805373cfac2e"
     },
     {
       "id": "enemy-view-leg-droneoperator-4",
@@ -54771,7 +54795,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "e5744db7f638dbcef0660d49144552c3b32f08ec24597f071949b8e6c8836a87"
+      "content_sha256": "992659e3e54e8a2dc53eff83b422c0b20d29934440265a84eec4eb08f9a9f2b8"
     },
     {
       "id": "enemy-view-leg-droneoperator-5",
@@ -54794,7 +54818,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "d34b4ca4a4d5267adb0b1bc1153af890d2b424fc0d576f0f7d2c66a51b651cb6"
+      "content_sha256": "dfcf60250968c42a5361d10093b2bf9cdae14c7755704f90e7d2201bcaf5c1a3"
     },
     {
       "id": "enemy-view-leg-droneoperator-6",
@@ -54817,7 +54841,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "e055ccb301c1c69fccda58bbb285e688518faa98ad53cdbd6e2ac4dd15f9fdf7"
+      "content_sha256": "3ee70cddf69a875e189f18ccab4df6ab0067b2ad221b9caabffaf5e5add20e62"
     },
     {
       "id": "enemy-view-leg-droneoperator-7",
@@ -54840,7 +54864,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "6c4e5369ce78a75b4b9f2292214ca7d10a0f70da174f1bb2dd87ca224a9aec69"
+      "content_sha256": "7b9e38c8189df7f09cf89a952627aa3f1ee8a802fbcdf87c879fb18a4c472a8b"
     },
     {
       "id": "enemy-parts-leg-droneoperator",
@@ -54863,7 +54887,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "f30b1f0a49257e3979291e7db233ca3f8ce1613e3600e5e928c077241da2c785"
+      "content_sha256": "f5a6f2b202ea8a7d8405dd4b2dee49751e380bf6e07e17406bbff9f901cc62cb"
     },
     {
       "id": "enemy-view-leg-medic-0",
@@ -55691,7 +55715,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "9899cc4d273e7f217a30d9c31b8c148fbbe887bf268869e2a64c01f9cc85d600"
+      "content_sha256": "13438368a0b303022d997eea40a667d7e8f32c46b81de28a3219c0383b842d35"
     },
     {
       "id": "enemy-view-leg-tank-1",
@@ -55714,7 +55738,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "a9b02756d0fc437ea920c2d5467364f0ba9a781e1ca6e9384e699b0c8ed2b1e2"
+      "content_sha256": "f5693f503522ee5440030220c161ac69ae53b6d61015efdb02706d0fd2a3f7f1"
     },
     {
       "id": "enemy-view-leg-tank-2",
@@ -55737,7 +55761,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "92ac9fc7c6a654ea95543e41837b033064c40810498427bb720e6142a61a8b0b"
+      "content_sha256": "0ebdbcf999029b49dc82c141a1006ec5a1fd4262619e336717645c9304b7ba44"
     },
     {
       "id": "enemy-view-leg-tank-3",
@@ -55760,7 +55784,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "366727f93d71b2a4a1842d741fba45dabfcc0db3a5737776696f7731dd4a46f5"
+      "content_sha256": "8b0a83f9d64ae7da519104a13e6afa42d5674fa5cd3a559677cf5742aa5e24f9"
     },
     {
       "id": "enemy-view-leg-tank-4",
@@ -55783,7 +55807,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "6e5dcb297c95fe195d070963c6a9d086b75af9d2b4ea425ff6077754cbc6e96a"
+      "content_sha256": "7b408d6a2acdf07476053bdd2ec44d7a59394c7e2d633bd93b6c73357ccbb608"
     },
     {
       "id": "enemy-view-leg-tank-5",
@@ -55806,7 +55830,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "787ee9a54b5fe1f7f30a96f8e1435d27f5d647c6ecd41457696ff629905c6a83"
+      "content_sha256": "cbb1ce271afc6c33c588de1492565f8e48e32d5738fa42ad9387ed73852a04f3"
     },
     {
       "id": "enemy-view-leg-tank-6",
@@ -55829,7 +55853,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "a99d3a9dd846cf9686bee482a53f0a161d9ab7af81600a776d3543284beb2772"
+      "content_sha256": "3680a98918ac85fc02996968d491468f61e7561c99a5eed520afca69872ca467"
     },
     {
       "id": "enemy-view-leg-tank-7",
@@ -55852,7 +55876,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "1ce65ae129a479e4aad3cbbf118a1a29a953fd06dd7f9f66b807e7ca71f40fae"
+      "content_sha256": "f761be016ce0a03bda5d4ecf5cba21f81e7bb734b21fc796246ff16acbf937cc"
     },
     {
       "id": "enemy-parts-leg-tank",
@@ -55875,7 +55899,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "6bc34a7ffdf2d9433ccaf2a9f616b63ae0965474b80d957153462db28339a88c"
+      "content_sha256": "5ae649e7a161d3c9254615518a58cb646a1e9e19f273df0a984944319c5673bb"
     },
     {
       "id": "enemy-view-leg-thrower-0",
@@ -56105,7 +56129,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "e357624f39049423233bfbc7de221def07256808ec318f8b6ef5c3bec8f59616"
+      "content_sha256": "6afa7c6ac19e8cc8a288079becb332d2dfde3eeeaea4045a85efb6c322a8c801"
     },
     {
       "id": "enemy-view-mil-assault-1",
@@ -56128,7 +56152,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "1fa7c56d3567ad1140e4c293a5f0ca89e06c644f2b1e79ce66d73a54994eeb53"
+      "content_sha256": "42dc718df82b2644f5d5ce932848a6ac96c9838da9deb24eef121f4ac7fbbdf4"
     },
     {
       "id": "enemy-view-mil-assault-2",
@@ -56151,7 +56175,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "2181c14a58dbbe2fecf39dbfc9e3cc427a3d317410f0917dc7c7203526733d79"
+      "content_sha256": "2812aad8d08ca2b46118a376464cb473573db6b7b0eb72bd0f2192310f713b2c"
     },
     {
       "id": "enemy-view-mil-assault-3",
@@ -56174,7 +56198,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "10e90fa3911f34430e6b79d2a72b1d99c03ce549542156e74e597fc5ce1aeed4"
+      "content_sha256": "b8b44ebfda923593bd434f4a8c869e34a2b6e75f049aa6a56ab9c8af365e4853"
     },
     {
       "id": "enemy-view-mil-assault-4",
@@ -56197,7 +56221,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "9fdceb6ee77aea79e6d49d22082b6648cbeec755668ee664ddf257ef42dcc22b"
+      "content_sha256": "30168a958228b5aa8b2d79d104b399bb7b0f3a54bd345e2f638aaa9e8ac58811"
     },
     {
       "id": "enemy-view-mil-assault-5",
@@ -56220,7 +56244,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "03f1e8d8f7d7c56338af6257bc2e984231b8d71cc4f2d5e5b84055be32d9c45f"
+      "content_sha256": "f50f8b078518e6f6ce96eb6c4bc999c91057ad9925f9bfa2a48eb28ea18463b4"
     },
     {
       "id": "enemy-view-mil-assault-6",
@@ -56243,7 +56267,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "9e73ec45127dc4bbead62b6cbc49a4fa1d6e7b2e293581ae68b8fd3536617be0"
+      "content_sha256": "24e65ef582c833b86ee37dc5b98b79a0ef097b1a6dba4496a6a584a38ae3234d"
     },
     {
       "id": "enemy-view-mil-assault-7",
@@ -56266,7 +56290,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "427b18276ba3827eeb5a17b61f725b31e3beebedfd37a51f88e3b6b3ade615b9"
+      "content_sha256": "7db3b694de81f184c6fcd07eea1535f15bcb48c5689dc7e056185db22dacca5f"
     },
     {
       "id": "enemy-view-mil-boss-alpha-y3s8-engineer-0",
@@ -56289,7 +56313,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "1adaba15003d6a07e9b8e1a09bb021c430edee27f57203bd7e18dd09557334ec"
+      "content_sha256": "76d713ad62be5df308bb677b1578ea83d68b04a0f60d51dbfd1ea6cc6496e141"
     },
     {
       "id": "enemy-view-mil-boss-alpha-y3s8-engineer-1",
@@ -56312,7 +56336,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "2fca71637bc6e5064bdf0775d6b4253e4108b705eb1dafec7284022d82866ca3"
+      "content_sha256": "48c8737835184029a42efcc1eae5617392db1f98dfa2c7f80ba96b7d8a3b4aca"
     },
     {
       "id": "enemy-view-mil-boss-alpha-y3s8-engineer-2",
@@ -56335,7 +56359,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "1cf01cf3385194ff6549cf36297b46d41289e48f12189d7dfd63a8c1ec38e27d"
+      "content_sha256": "065e9d3f07a864cf4a10a3f0ffd59df25194705a9bc3c37500827c5a169c914e"
     },
     {
       "id": "enemy-view-mil-boss-alpha-y3s8-engineer-3",
@@ -56358,7 +56382,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "f311566f8e6f6a27d5332ecc23ee0fb77b714556a33ac779c8ceaa8335301ac2"
+      "content_sha256": "1c05a4f64f77e3ed0b8ac68e297deb794563bf3264eaf90410132bb2ed558ff5"
     },
     {
       "id": "enemy-view-mil-boss-alpha-y3s8-engineer-4",
@@ -56427,7 +56451,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "56d749a7984a46c7dc06ce7d72b57a13e01c99a67c7e562e5c1e998ba21c8c12"
+      "content_sha256": "e875dd88c90178146f99b8b87981d3d3824b68ef2b0315cea54be18f19c835c9"
     },
     {
       "id": "enemy-view-mil-boss-alpha-y3s8-engineer-7",
@@ -56450,7 +56474,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "166520d2da0ea4d5f415dc063f97c45de8661ca99d476ae150212124da9f566e"
+      "content_sha256": "6389e3e15df8dae10a7212335619777bd2d1087ed92a9865bc82056daa1f3907"
     },
     {
       "id": "enemy-parts-mil-boss-alpha-y3s8-engineer",
@@ -57071,7 +57095,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "f6750ab5da3238333552df738dd3397c5cd79b0fe63f7ad8987f4cb1e37f4017"
+      "content_sha256": "9bb763655d8838391ea84af72aa5140b102bfc3c583be6cca2e204fb5303da5a"
     },
     {
       "id": "enemy-view-mil-boss-delta-y3s8-sniper-1",
@@ -57094,7 +57118,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "6181d03f4965a262613a39995d8ac94fa73067451fee02fc027db78db3440388"
+      "content_sha256": "b291a358710284dff137a689deae7b0fb514fa4e9c2f10b189319b17ecf86cbc"
     },
     {
       "id": "enemy-view-mil-boss-delta-y3s8-sniper-2",
@@ -57117,7 +57141,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "d61d46afbed525eb8b0d362546be64ebbd588636964c429b33e5763b9b4963d7"
+      "content_sha256": "c937c9ba7ac65a468efaf81854d61310eb189b949a4e356b76ab8c1f31675bef"
     },
     {
       "id": "enemy-view-mil-boss-delta-y3s8-sniper-3",
@@ -57140,7 +57164,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "a31cbe3972fb7e4af11f208e8b5df70f6adf7c287adb7253acef2011f3bcab35"
+      "content_sha256": "2b1711af748fbf32686c58b7b63fb50a7690e1425023ffe511c49382f0457c14"
     },
     {
       "id": "enemy-view-mil-boss-delta-y3s8-sniper-4",
@@ -57163,7 +57187,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "bc553d8538f07d1abe4b538ea58ef5f27ecb217b7b103736eeaca2705da13770"
+      "content_sha256": "472997cec696f70099a9e657dbce29dd7666a72cd7f3a3dba186d7948ff03783"
     },
     {
       "id": "enemy-view-mil-boss-delta-y3s8-sniper-5",
@@ -57186,7 +57210,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "161a5765180aa268126ded9395a123959b51292ee557f37ced68ebdaf0c70503"
+      "content_sha256": "b1205b6d3fa16d9e1010b8714e96fe2be5bf58015ef9f54eb38225cb103614ca"
     },
     {
       "id": "enemy-view-mil-boss-delta-y3s8-sniper-6",
@@ -57209,7 +57233,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "ae7fdcfc48f4b522d322fd21ec0fee4bb43e96469129fe790102c97c6a46632f"
+      "content_sha256": "3f1550c1241bb72b991917ea1f4aebe6042124dd223de76fbb43b660073f12c7"
     },
     {
       "id": "enemy-view-mil-boss-delta-y3s8-sniper-7",
@@ -57232,7 +57256,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "d9c1991a02793b6383608d932f16d25764cf0392ed42b0eff4e782fcb725ef59"
+      "content_sha256": "2acc5d61baba9e8937a94111d22922a56e6ef47f766242b05c8006f60c3c97d7"
     },
     {
       "id": "enemy-view-mil-boss-delta-y4s11-sniper-0",
@@ -57255,7 +57279,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "12ebfd7a453e09a268e69b54afb8a7eca5d939d1c5c60f706ece98a74ff0578e"
+      "content_sha256": "d5f09fbb264c10e5597152a73abcb1e68a86d13c54103c63cffc79b546f95fcf"
     },
     {
       "id": "enemy-view-mil-boss-delta-y4s11-sniper-1",
@@ -57278,7 +57302,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "323d683fd08f8787aec160e862971cce5cb13a2c1ae39dece7bae8de664a4718"
+      "content_sha256": "8b295aac75343db00565a1435b70f0be322ea05ed31ccfc9853b416d34ae1e8d"
     },
     {
       "id": "enemy-view-mil-boss-delta-y4s11-sniper-2",
@@ -57301,7 +57325,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "07dab45eea1cdbea4be533707720d04632f48475585872f87267cd6343eeda75"
+      "content_sha256": "4cc5c8e6191ac476f6a3ddc8b31dcac664832b2463b4d142dc971f2d93308d56"
     },
     {
       "id": "enemy-view-mil-boss-delta-y4s11-sniper-3",
@@ -57324,7 +57348,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "56d55ef64566f30c6d72f8ed2a38f169fba08389a7927c1ece945e7daec60f1f"
+      "content_sha256": "d920bd072fe53e55db6c80ce1e8b65426e1ff9c3677ce6723579812198147763"
     },
     {
       "id": "enemy-view-mil-boss-delta-y4s11-sniper-4",
@@ -57347,7 +57371,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "32d47bdf824a1415f5894b73ba2139f68d8708379a94092b62649802df6b66a6"
+      "content_sha256": "8a41026915dca73a8f48cd0fdfcd6aabf49330dd8d2915ce5cdf6ea14687f1f4"
     },
     {
       "id": "enemy-view-mil-boss-delta-y4s11-sniper-5",
@@ -57370,7 +57394,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "68355fd2b1cec7be81ad0c02c19802e28f10b08ee388f8f8d2dd86c694b54cdf"
+      "content_sha256": "2af02502d079bd0b0e0ce1449f0ad76e601b64cf9a96c57708636b6f9d1a35c5"
     },
     {
       "id": "enemy-view-mil-boss-delta-y4s11-sniper-6",
@@ -57393,7 +57417,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "d7fff66893e5708ab8f2bc809d13e3b6c63453387de5647c2f5e8712548a8639"
+      "content_sha256": "69a5c32238f9dc783ab402cc4a72b2bc81d6f266151128be52bab0555e245daf"
     },
     {
       "id": "enemy-view-mil-boss-delta-y4s11-sniper-7",
@@ -57416,7 +57440,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "02702a7ac8982b6d3aa2549115777d9da1f6f9d598f937198552ca5ec4c6838e"
+      "content_sha256": "016f24261e51f94a2b82d5fc3d563cc22e5dd26840543b54f8c218e9b970b00e"
     },
     {
       "id": "enemy-view-mil-engineer-0",
@@ -58474,7 +58498,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "539f051aa0cf9e008763f7925b92feeea9217e14163fc646a6f8e42e01cd38db"
+      "content_sha256": "8897c34eaf8adb144872c0134c15a8b217450b129a180bc8cb6eae14ba42ef9f"
     },
     {
       "id": "enemy-view-mil-rusher-1",
@@ -58497,7 +58521,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "9afd0cc40d8c0c4bba0f1b4e67d00fba14b97e32893f736217ce40f0965e4fd9"
+      "content_sha256": "06233bd12d25508e76713f3c6c03c1d8e8fb51cd304be1032bb7fc8c1ca0ce47"
     },
     {
       "id": "enemy-view-mil-rusher-2",
@@ -58520,7 +58544,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "1fb9aad9e826a3dfccc93feee414189897974083fa069e0495deff2ec44de8e5"
+      "content_sha256": "4b761769c896bd53481171c69119a59e5da400938c0a70714b80ef4e10713134"
     },
     {
       "id": "enemy-view-mil-rusher-3",
@@ -58543,7 +58567,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "ef02c9d869e972a4f2ee8f65104419d46eaec69fe76014a68b8865eb96e0bebf"
+      "content_sha256": "c952773f161c773a734b1930c5c107a3e7e146b8813042170627f9bfe9082a47"
     },
     {
       "id": "enemy-view-mil-rusher-4",
@@ -58566,7 +58590,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "1470f754f1103cef8bd100ce2547921f255eb367e7411d720bd45ab71a6ae700"
+      "content_sha256": "d7787fc9c2640f33588309138b62f8e53d1fb88f941a7966451464f9345f0fa8"
     },
     {
       "id": "enemy-view-mil-rusher-5",
@@ -58589,7 +58613,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "d807afff357153ed9bc11eaed89a0510011ebf670cd71954ba0e7509b04313f7"
+      "content_sha256": "146d04eddb8086bf77daf7402dce207904449cd64bbebea664fff3a3cb968e88"
     },
     {
       "id": "enemy-view-mil-rusher-6",
@@ -58612,7 +58636,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "7d059f450920d69bda85e096f8e8b65b2960f25544a146ab030dcea291132e09"
+      "content_sha256": "9f64109656972afab0c65c5ef9752acab0aff75a43d2659cffb1b4544393c3bc"
     },
     {
       "id": "enemy-view-mil-rusher-7",
@@ -58635,7 +58659,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "5d3a3a3b13518067058d40fe4df191fa7f38953cd8e7b41bd992103062eb5040"
+      "content_sha256": "db5d417539db372746f4c40f6440e48d19feac28878d6f4ea673b2365996225e"
     },
     {
       "id": "enemy-view-mil-sniper-0",
@@ -59831,7 +59855,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "3c595b0eaa04c6a9a3b326d4a573f99bf15c897c8490e78fc55eacd8226ae3d9"
+      "content_sha256": "19cc0ba1ce93bf16bedf25e98d5ce71415ceb533bfc65f386522485f507aef90"
     },
     {
       "id": "enemy-view-rik-assault-1",
@@ -59854,7 +59878,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "9836d2b6d73af1eb6724744e26eb9b40cd6115597e5f27f2940353645d56aa70"
+      "content_sha256": "b67b92db7d6ee1dda43ecc4ecf448f791f7be263b8de3f60976c58f3ed38418d"
     },
     {
       "id": "enemy-view-rik-assault-2",
@@ -59877,7 +59901,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "01ae30dfb0a94c7597a72ab33c11ae1d4cb8287fe9e8e1c82bf0b3d5b8ae8333"
+      "content_sha256": "2447596a3f68b865ef4d69d11f2b97919b5bb9c1b5a181d6d03f161507e0c8c2"
     },
     {
       "id": "enemy-view-rik-assault-3",
@@ -59900,7 +59924,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "21dfcb4f2d3cef868884b61ceb8bda5dd87b85bbc4e591e8efe0ca269d904f1e"
+      "content_sha256": "37e32e0d8414955ff4b0984c7aa1ec41b43ca12e06eed6c9e2fa5dff8a90fdd8"
     },
     {
       "id": "enemy-view-rik-assault-4",
@@ -59923,7 +59947,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "f9a2ba7c30b99a72691492ae42e45431f0b35b7c5444cf4700e3474be0b1061b"
+      "content_sha256": "c3d30c15cacb3cbbc1506e3cede99d4f60dc94b6e26f23a983c8f0c27d7b5b89"
     },
     {
       "id": "enemy-view-rik-assault-5",
@@ -59946,7 +59970,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "14a1cd3a324d4b51732122f2ef6cd3eb16ce7534b20652eb7e8c0548c5d170a2"
+      "content_sha256": "864a818776877f2a7291375f42405421ced1d2e88aa2b611bab79a61718b0704"
     },
     {
       "id": "enemy-view-rik-assault-6",
@@ -59969,7 +59993,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "a9319eddc41e32de4bba5d8bd3672cdab0f3b7655dfc1604b1abaa78211d838e"
+      "content_sha256": "f1a451ef4d493d1623f08c911315af4e55a5e093ceea1387a75c24cd115677a8"
     },
     {
       "id": "enemy-view-rik-assault-7",
@@ -59992,7 +60016,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "f7b97a4054fa40d8e050ecbfef550dda77a6c506d83aee6ecc0ebbd870778f67"
+      "content_sha256": "81f8d93710c15d4a5ad78e08ff1e1e3235c5d2a1e4f845aa2667f2bdb61f38b0"
     },
     {
       "id": "enemy-view-rik-decoy-distraction-assault-0",
@@ -60038,7 +60062,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "4f56358c4ad7b7afd3d845e58ece779b338e4fc99139eae5b918c06a208d2a08"
+      "content_sha256": "13808e8c375944e673b3f6a9984b88c35e6db5beda03c9f99a026897b879297d"
     },
     {
       "id": "enemy-view-rik-heavyweapons-1",
@@ -60061,7 +60085,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "21d84f8f4f277cdaac9b93b8a00f7798199e6fb94b3682e7771301376ae5e659"
+      "content_sha256": "74cf96c60d0a080d3633548397182493bfe6d03ac6bf7bc0e4d9398bc99023d8"
     },
     {
       "id": "enemy-view-rik-heavyweapons-2",
@@ -60084,7 +60108,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "320f3f236825df5b6a0c30700b9c6cb18a34ae12aac9384b404a9ac1316eed56"
+      "content_sha256": "d9a50dc4a40b86419c3cba11836e76ee74ed49832413a099dc00491824fc42a4"
     },
     {
       "id": "enemy-view-rik-heavyweapons-3",
@@ -60107,7 +60131,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "7c657c8c67edff646d77b7d0b76e028cf1aea30a69c013877fe4cf52da47d601"
+      "content_sha256": "c79482fc78911a23eda5affe9040c798839aabac95984ae00087ac8f3dc15d13"
     },
     {
       "id": "enemy-view-rik-heavyweapons-4",
@@ -60130,7 +60154,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "b6cd920f4c2ea29b346b47dc1e069328f7532620e1be5dc312b2143bb3d747b9"
+      "content_sha256": "a559e7e04abcef9d285746637f6ffbd1bca3b82321537c6bc339df90a5d5f604"
     },
     {
       "id": "enemy-view-rik-heavyweapons-5",
@@ -60153,7 +60177,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "73e5a53832bc08f1926324caf29ad6b3b90ffa269554528741a4ce0f97334358"
+      "content_sha256": "cd4b03cf965453bae5f0497763b740dc6d95c4d5e38a11dc55bc8abf17075dea"
     },
     {
       "id": "enemy-view-rik-heavyweapons-6",
@@ -60176,7 +60200,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "8bbc053abe2684329e15404b76b1b7f1c8819884debb29c361e0fd5cccbe5812"
+      "content_sha256": "a1ff8b4e897c8156535f14c5d892b004de78869f4e2f20f81f1e9be0dc3a65d1"
     },
     {
       "id": "enemy-view-rik-heavyweapons-7",
@@ -60199,7 +60223,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "6c5cfde145b97b7f6a2ac1f34f9b26a080c8b57ddf63bee30070f8adb380929c"
+      "content_sha256": "c8bbb1714b262222937cef7926c354fa6b7245e60d2dc7acd8b58de88d7e3ab5"
     },
     {
       "id": "enemy-parts-rik-heavyweapons",
@@ -60222,7 +60246,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "31fb3799717eaa45427cb3bf5d3acd0259bde7db9f6db9afad9a2de55f51e93b"
+      "content_sha256": "5214c57a23e5f236bece28bd2864ac39335ccef63d3b9d233330e43e1587d630"
     },
     {
       "id": "enemy-view-rik-leader-male-0",
@@ -60245,7 +60269,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "8b19ad3f8225b4e2ba93f553a9fba4c1a26a411e30ae2511825fc850cd28901e"
+      "content_sha256": "ff68e1cf7f21e1ff8d1a18e7eb9be2afbe253bd5278967c5a1c0154153add22b"
     },
     {
       "id": "enemy-view-rik-leader-male-1",
@@ -60268,7 +60292,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "be123c78834370130fe63ebe25d7eda7cfddc710a38a015995e093258eaac389"
+      "content_sha256": "5b4735589aa8d3aab9d2818c7b88d23b6bdf48f367610912dde45130beffce86"
     },
     {
       "id": "enemy-view-rik-leader-male-2",
@@ -60291,7 +60315,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "f7ea329ff5d29aca3f9dd5250234b5c88e09fa003548b6de8a165a23f9448be0"
+      "content_sha256": "9a0ff303706fd8ba909f3914168e24be747e59279875aceee8b9e79df489f7ba"
     },
     {
       "id": "enemy-view-rik-leader-male-3",
@@ -60314,7 +60338,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "e9c907f548d9326b46bc64b10129c1257a08e3feff0015b0deb6756854ef1da3"
+      "content_sha256": "e3ab127a32707c2b881a2abee90745e68f8c29b09c43362a660beb2736fccb5e"
     },
     {
       "id": "enemy-view-rik-leader-male-4",
@@ -60337,7 +60361,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "2b3580cf8a17ef711602532d95122d18b3fb2f07e0bb1f46527ff443cd9265f3"
+      "content_sha256": "7443258678c5aab8c1efcb6784d8a095689c1723f2e486a4049b22c9e1b59b84"
     },
     {
       "id": "enemy-view-rik-leader-male-5",
@@ -60360,7 +60384,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "896680a3a1bb7a940b5b027c432d03b6af06961d6577f4720e5131c8e8b174db"
+      "content_sha256": "3626d3c4c966ee2f985ace7f78be0e26e270d30fe10b1b407649f49e226f51f2"
     },
     {
       "id": "enemy-view-rik-leader-male-6",
@@ -60383,7 +60407,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "4da854d04d0f5e61df98307b32a66c43f4d7a82dfcd4c7b2a71c4b1d779a7959"
+      "content_sha256": "cf31e57c1b96170a704116525229f498081ffc0ff52de6bff8630476fa5f34d1"
     },
     {
       "id": "enemy-view-rik-leader-male-7",
@@ -60406,7 +60430,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "3d7a6dd07cc089b79599696a406d6d432dd7cf4e89ab39680a033a671b748ad2"
+      "content_sha256": "824cb85d583b731d5646250079221736fcd939de1186ecf3bc0db15806ca8c41"
     },
     {
       "id": "enemy-view-rik-rusher-0",
@@ -60429,7 +60453,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "523b12950f0c803589df80dea66226579a1ed2904590f48c96bc4716e740f88e"
+      "content_sha256": "57ac9f4a674493171eaac9d3af752720e4b4ce9658b5775d1c7ea77dc5d6731d"
     },
     {
       "id": "enemy-view-rik-rusher-1",
@@ -60452,7 +60476,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "1842ed3a134cc1856a769313bc09b3be4d4cc826f4cdbe2d77b54909d8453fb2"
+      "content_sha256": "00e0cfab86387cb62b46a32b90cdc933991d6538b3b947018ae5905000585545"
     },
     {
       "id": "enemy-view-rik-rusher-2",
@@ -60475,7 +60499,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "ebadc63c273abf99b38a4aa1957079a6b1219f4def022b7fe6df2aa295ad7d80"
+      "content_sha256": "747a9ac27d46fb6f0250e8a5e952644d3eae11cda0bc44e82b23dc58f66845c9"
     },
     {
       "id": "enemy-view-rik-rusher-3",
@@ -60498,7 +60522,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "cb1a919c5a6ee48ab22cb1339fff6d348f2647f840db6195f12cd6b5f68e32e3"
+      "content_sha256": "cb288d4b4ab31f0f69cbd0462dce6d3d026a6135f249dfaf9918fcad8d4c72e3"
     },
     {
       "id": "enemy-view-rik-rusher-4",
@@ -60521,7 +60545,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "e76d769af4de413606b24702e30461a971da8f74a062fa5fd8a2371545b7f4c4"
+      "content_sha256": "8ed2df1689de759298294e5ec76767da1e4a68c6e6965b36cd3b4e88a3f49504"
     },
     {
       "id": "enemy-view-rik-rusher-5",
@@ -60544,7 +60568,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "813a4a94f4e7023026255630b5fb3eb1e762fe59dae8c45aa219107682d50ec5"
+      "content_sha256": "3da77f4a0b860bd05fbff3f99a3542da87ab4894cdc27c71b29fdd7eeaa8a6eb"
     },
     {
       "id": "enemy-view-rik-rusher-6",
@@ -60567,7 +60591,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "0c46d6ebf904c992d9fcfad8ce947a998c052fe235829220fe42177a96fb60be"
+      "content_sha256": "8b73b13f9404db4d5cb970d138f64967a063cc92d23e6532f9acfda4571015d2"
     },
     {
       "id": "enemy-view-rik-rusher-7",
@@ -60590,7 +60614,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "9efb85cd29170ea051d40428656591164927d1ae75f4a8ca4130cde85a6427a0"
+      "content_sha256": "236b8b8ee4a8cb4e50738d390b13db1001f5bf2eca1b36c01819b71f2c0c2684"
     },
     {
       "id": "enemy-view-rik-sniper-0",
@@ -60613,7 +60637,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "de92ae2128095041fd2bf770bf48b9aaca10e5612a263da4a97ac9952100fa5a"
+      "content_sha256": "91cc779b65af3b6bd692c4eafd5a7e16dc874f59df5c2f2b299266efcb73689e"
     },
     {
       "id": "enemy-view-rik-sniper-1",
@@ -60636,7 +60660,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "a241ecadb7cf1e8af3dbc2343d2ea1a94cc0722b0cff26185a50596a3c43c6c9"
+      "content_sha256": "e3b4b2300837e6414ca0fe05ce010670182babe33a5f3de712f0481b7e2c473a"
     },
     {
       "id": "enemy-view-rik-sniper-2",
@@ -60659,7 +60683,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "22f8484ab7e148260a8dbddffbfd86462e7e2174e2ac9c2185f7f02ff6d59830"
+      "content_sha256": "cf6f5cd048448cb472bb7ba3f62485d951372ffea657c25b59e6abb00996a430"
     },
     {
       "id": "enemy-view-rik-sniper-3",
@@ -60682,7 +60706,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "b5679e2f87ed7d52dc8bcaf12526c49795fd1a53876247de07789ac4ae3b4f71"
+      "content_sha256": "9ddd931c570c1abcff409b0764d1c5036f2c31a505aedaade114f59c16f52be7"
     },
     {
       "id": "enemy-view-rik-sniper-4",
@@ -60705,7 +60729,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "dc899eb4a1bf6779093e9b19261bcb5d7a14f64bd6816fed6ff1bac738d85870"
+      "content_sha256": "ddc083f47f6a96e51ae1039bccc9f642cf4a1826502df20b5192781d969d97db"
     },
     {
       "id": "enemy-view-rik-sniper-5",
@@ -60728,7 +60752,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "68e345be23c9665fff53c3526f500ab235193bcfc3ea35b6421343a4656d6b6f"
+      "content_sha256": "1e67b381c9afa18fa69f2d7057de56e1c95a7b6c3e7b201c0e59630a699a0802"
     },
     {
       "id": "enemy-view-rik-sniper-6",
@@ -60751,7 +60775,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "40b00e7a5594700500ba17ee9535665f76089150f6b976a88fbeb49d32010aee"
+      "content_sha256": "7551a3616fa905a857f51b470c92bd2a2857c2b29b299fbed973eb84f810d83b"
     },
     {
       "id": "enemy-view-rik-sniper-7",
@@ -60774,7 +60798,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "2580b272219722ab60902a46793c82fb0061c262bae2b5b9a2c1a6246b330049"
+      "content_sha256": "767269e8e7b95789e6c4914b3895f3944653554cb41537ca2db2d345effab07b"
     },
     {
       "id": "enemy-parts-rik-sniper",
@@ -60797,7 +60821,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "417f7e0abcd64f0c705003a932946d66e7deb9807c63e9f00c59b12f78ab73d8"
+      "content_sha256": "68ce93c7a82351e614e786a6a6d1ae0b3dc7e23b12c1a1ec71d0740cb0c228ae"
     },
     {
       "id": "enemy-view-rik-stationarymg-0",
@@ -61073,7 +61097,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "e11ff51dd09bf96313cbdca1e8bf4b139401ad4641fde832ee3d37f0d515f42b"
+      "content_sha256": "e48b165a22f48e37f110db1be40a780d28420e941161eb871b7dc0b3990074fe"
     },
     {
       "id": "enemy-view-rik-thrower-1",
@@ -61096,7 +61120,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "a8cf05579c55cdbe027a17ece023390cd90145f62adde43424007beaa1ef84cc"
+      "content_sha256": "ef057969a71f4d383243abe5125fc601fce7788c5b6c6d7199ff2d6fdf40ea15"
     },
     {
       "id": "enemy-view-rik-thrower-2",
@@ -61119,7 +61143,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "6e02aae1ed99af0c4efac85c096fcf5c2b0a6a303ef6e88fb1a18856d0bc5538"
+      "content_sha256": "ee2b5820af376b2af3c0d1e00fb3d7f1a8b44ddbbd232f601133cb38838b1db9"
     },
     {
       "id": "enemy-view-rik-thrower-3",
@@ -61142,7 +61166,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "76c48c24d3495476114ad1f8df366c14b0013fa08f76463e6c66cd280c76bb6e"
+      "content_sha256": "e527a18e36ae704a9f116c7a411ec1930d680c2b37103d26a398cb394c7c4d72"
     },
     {
       "id": "enemy-view-rik-thrower-4",
@@ -61165,7 +61189,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "07f8d697498e854a1605e078e2ffacdea81f8c2706ce2ce0c445d8b65292c092"
+      "content_sha256": "f476c6afaa8e7324827704443f9c9bc535fcd7e73244892518b8c9ca2ced0496"
     },
     {
       "id": "enemy-view-rik-thrower-5",
@@ -61188,7 +61212,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "b39fc171a2719cc4b2271994865bebde1faeb8224d638011b5ca06af9710eea7"
+      "content_sha256": "193d613704ad326bb5efbbf63b35b924ced132d0c25533420e2739ecb18f5fbc"
     },
     {
       "id": "enemy-view-rik-thrower-6",
@@ -61211,7 +61235,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "5c2a80814358e777fadacef5d95242e50b3768cb4d97e376fbc144dee4145fee"
+      "content_sha256": "519f78affa2417ff45a9aa3787d4b6193558cf5a0731ef7a689eb94cf681bf69"
     },
     {
       "id": "enemy-view-rik-thrower-7",
@@ -61234,7 +61258,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "937de716fb9a693160e0ff48067de77b612f41d52451736cfd54c2021d87dde6"
+      "content_sha256": "47d618732eec2761dbe1c1e6611cbd991e5d57973d1ce200ea4cfd0663b1595a"
     },
     {
       "id": "enemy-parts-rik-thrower",
@@ -61257,7 +61281,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "c7a0ec597dc651eca5a45def18a3211c2171671922cead7fb2cd3cf0b64094c0"
+      "content_sha256": "edfa9434dc1487962a51d7636fded4566715d5e6938f1963fafedb0f99a62d68"
     },
     {
       "id": "enemy-view-rog-boss-alpha-y2s1-rogueagent-0",
@@ -61280,7 +61304,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "06c676a627682b5a23ea017b7ba67c52fdbb6ef715cf525ad76a3a6d438ecbb0"
+      "content_sha256": "ab579023d70210a58a27645a322f40d10e45c9a31fba654e4fc4c5c27c0a3acb"
     },
     {
       "id": "enemy-view-rog-boss-alpha-y2s1-rogueagent-1",
@@ -61303,7 +61327,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "6b8bd68be93e1df50e3b0ab30c62370b0d774894bfa03c3464ec534563724478"
+      "content_sha256": "c212c536902ada987e9ec9be5c92d4cad499a76095baa6ec681d29c032c4033b"
     },
     {
       "id": "enemy-view-rog-boss-alpha-y2s1-rogueagent-2",
@@ -61326,7 +61350,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "6aa3261114e59c9f754f7d76afeceb36bddba2d42900f24189aa92b59f35d373"
+      "content_sha256": "d8c5a6b208bd7ebc085d3180ff1d1f984a9203995b7408382aeaca651f683e1b"
     },
     {
       "id": "enemy-view-rog-boss-alpha-y2s1-rogueagent-3",
@@ -61349,7 +61373,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "6fa7158071f04750316f6b196e752ea29c0bc4b7582f0be8d16c029973d7964f"
+      "content_sha256": "b0b6c487359feaa83eecc68d97ec045a6073c8d36ac0ddd7ca7c5e8ee9aaf509"
     },
     {
       "id": "enemy-view-rog-boss-alpha-y2s1-rogueagent-4",
@@ -61372,7 +61396,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "ba3a3c9beddcfeb81910d614443eceb64a078500fac768b597fa3d76a5246494"
+      "content_sha256": "19b6afbd337f17c090fac9c6ad8e44bab11a79debc60d9ccfdb5bd6b69be1839"
     },
     {
       "id": "enemy-view-rog-boss-alpha-y2s1-rogueagent-5",
@@ -61395,7 +61419,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "757f3078abc86c83dafea8e45225b4473b6fce826b6c988f979754f7f399294b"
+      "content_sha256": "52463cbab1b5acd9cfd465282a52aba003ef9cc974e50046661dfdd0af1cd1b0"
     },
     {
       "id": "enemy-view-rog-boss-alpha-y2s1-rogueagent-6",
@@ -61418,7 +61442,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "33213e54f3b236990ddbfaa1f10cbf4dd709dac3f5a511bf8483e854ff04c83b"
+      "content_sha256": "2f4183bbfc96f793cf3d6d8271c7d4a51ce0d88226497b88e9bccfa18a151c84"
     },
     {
       "id": "enemy-view-rog-boss-alpha-y2s1-rogueagent-7",
@@ -61441,7 +61465,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "9f3dc9af0f6d07df5200afe7c3e0a4f54e841e79a59fa1aff823905691f80c45"
+      "content_sha256": "6344456f19a39baa377d07a0d92b9b13290de6ea16d254b53ea55465a4f7cb39"
     },
     {
       "id": "enemy-view-rog-boss-alpha-y2s2-rogueagent-0",
@@ -61464,7 +61488,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "96767cc2a092c125a2ed6f825a84cd691a977465c60ccbd145672e3385249aa4"
+      "content_sha256": "d2d003ffb422b0aa6e07a8eb95e82c0da225083453f32e60060122b892cbe674"
     },
     {
       "id": "enemy-view-rog-boss-alpha-y2s2-rogueagent-1",
@@ -61487,7 +61511,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "f4bd524737be3a8f2141396f6439f630e9452bbcfb2161870eca7e2a268c64b0"
+      "content_sha256": "e612129457653d1b47e79726b0cb780446683a19fd6245b732e1f2bfc96ee96c"
     },
     {
       "id": "enemy-view-rog-boss-alpha-y2s2-rogueagent-2",
@@ -61510,7 +61534,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "ed5d2b1f8fd2615df149be7402d4080c20a55936c770879695dd171383a692f0"
+      "content_sha256": "fb4c1404d9fe9621f8f7f272531e780119a2b8e9ab64b58778de250448e3b87f"
     },
     {
       "id": "enemy-view-rog-boss-alpha-y2s2-rogueagent-3",
@@ -61533,7 +61557,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "3d3d53065621532d0c8d11691d415f551f95ed3d94ad48134f206f2252d31d30"
+      "content_sha256": "41fdb08e0dc4ec0b32837345b794ced6214607241d5d0268e0bbb3ee83331d67"
     },
     {
       "id": "enemy-view-rog-boss-alpha-y2s2-rogueagent-4",
@@ -61556,7 +61580,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "715cfaa400fdfab5cea9bbedb9c421434d16dbdb391f7e1d0ffc0cec084161ed"
+      "content_sha256": "c542371ae9b2bebba62b72e6f5144479a4e41a897d80e382b4797e5d23d08d2e"
     },
     {
       "id": "enemy-view-rog-boss-alpha-y2s2-rogueagent-5",
@@ -61579,7 +61603,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "0fedbf102585987513ae80c2630416eb91d0aaa1ed660662f661ddb21ae593ff"
+      "content_sha256": "e088958443571bd07ec7bd90ebab3607b09761f865e8e0d93287642c9af300be"
     },
     {
       "id": "enemy-view-rog-boss-alpha-y2s2-rogueagent-6",
@@ -61602,7 +61626,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "d1e590fa5856c3982d972aed1bb1671df921912ce50b804d3aa040a3f8cc28c8"
+      "content_sha256": "ad2c8b7e27a089260bcae5f19e05d56c625d6abecabf3f74889eca9b1231b2cf"
     },
     {
       "id": "enemy-view-rog-boss-alpha-y2s2-rogueagent-7",
@@ -61625,7 +61649,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "0c4c3af7e6cf42a75e8eed13ba15ac6647f3085e8151db1097a54f442279fdb3"
+      "content_sha256": "76189f4f85728a07123e9f10cf06663858f8cf4c3d42e76dfbe16a0df89898dd"
     },
     {
       "id": "enemy-view-rog-boss-alpha-y2s3-rogueagent-0",
@@ -61648,7 +61672,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "a7487cb9be0cbab3bfb69d4c68c48bf4a45364f8c33d48afe78b460c7bde36b7"
+      "content_sha256": "1e2bb999598e0b2590a41cbb2be62a4b7a8549dfb718346e268e62398e4af7ae"
     },
     {
       "id": "enemy-view-rog-boss-alpha-y2s3-rogueagent-1",
@@ -61671,7 +61695,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "b5962bf8bf0bc3e3f1cd512028bfe7ee625639c4228beefcb4d80a26da2d2b44"
+      "content_sha256": "24cdbf0dc2c271c80e05703bf2d9dfe4616faac43070f289260784759db41cf9"
     },
     {
       "id": "enemy-view-rog-boss-alpha-y2s3-rogueagent-2",
@@ -61694,7 +61718,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "1726a119dbbd6dc603a20c84d84b4c2c0840a3691ce4f63bf3a23d3dbc43c921"
+      "content_sha256": "51a5e5c94eede9f9d4ffa2c80fc7cb740dea2b63e3ecb7bc19935b6eb898aed6"
     },
     {
       "id": "enemy-view-rog-boss-alpha-y2s3-rogueagent-3",
@@ -61717,7 +61741,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "ca30d278fde8be1743b153c0a9bdbc39d6b61c3c6901bbc596812611db2a8b10"
+      "content_sha256": "dd4b7a6728f0873399dfffcda4f4a1eb186460443829c103707ab29b7cd3eb16"
     },
     {
       "id": "enemy-view-rog-boss-alpha-y2s3-rogueagent-4",
@@ -61740,7 +61764,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "c0c43addbc48216dac2350c3b9b23959a47ff66390a0caa0cd20f901437add4b"
+      "content_sha256": "7a94385faa8bae27a37ac7020d0c23e9de3fea17705fa63abcb6ac19b253d6b4"
     },
     {
       "id": "enemy-view-rog-boss-alpha-y2s3-rogueagent-5",
@@ -61763,7 +61787,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "23170f22c44a2532a2c3d8e098071ad85ab6faf16cf5a2c710ada96f37acf350"
+      "content_sha256": "443ea530258a4ee90e4d04db482b72d4fc55cee2e51e607fb007b9ed9ed3c170"
     },
     {
       "id": "enemy-view-rog-boss-alpha-y2s3-rogueagent-6",
@@ -61786,7 +61810,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "a0b716d41fb9cbec8ce7fedfec7e747070bb43bf4eccc3e75a07824060956e75"
+      "content_sha256": "c1ed8a5e4beaf015b87f9584e4bc438e0295184324e927dd9dfa5e467b5f97c2"
     },
     {
       "id": "enemy-view-rog-boss-alpha-y2s3-rogueagent-7",
@@ -61809,7 +61833,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "cb3f055d952faaa07a2bcad2fd5c8b5558055e4c228253f6d4a8f6a730295da8"
+      "content_sha256": "3e5eea8cbdc708849295c56aa23edde1b4edd75dedbcf10c3bcfb4b22241fc14"
     },
     {
       "id": "enemy-view-rog-boss-alpha-y2s4-rogueagent-0",
@@ -62016,7 +62040,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "cfc277b1dd6b0c18c8de1e2d82a067fb5c8fe31a9484ff602c01184506242c3a"
+      "content_sha256": "dfd6678b83520c28bb7b7ead003ddce94cde2eb23980f31cb8c5234ebeb7c47b"
     },
     {
       "id": "enemy-view-rog-boss-alpha-y8s3-rogueagent-1",
@@ -62039,7 +62063,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "21f3eb1760e086ca7afa48ea5e3172f9755385a1f17de957f103dc61d33f151f"
+      "content_sha256": "908c851c43a26e08ec98d7be652de9cd513a9b20aca5dded868d42a35b7eaf4f"
     },
     {
       "id": "enemy-view-rog-boss-alpha-y8s3-rogueagent-2",
@@ -62062,7 +62086,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "3baa11a7131ccdd787cac824dc438783d8424c08aae912b0511028cc9887c7ba"
+      "content_sha256": "64bd011a75c592083345d861683be9404e07a95fb9aaec4b579cf19c75322c61"
     },
     {
       "id": "enemy-view-rog-boss-alpha-y8s3-rogueagent-3",
@@ -62085,7 +62109,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "69a829b53019e65b1f62b3eaf83ef133a5555d6135483a5b86722345cc2eb0cb"
+      "content_sha256": "e25bd0280da7bf76205ef08665851392e0df0819efb9936a9ec422d4f25ea255"
     },
     {
       "id": "enemy-view-rog-boss-alpha-y8s3-rogueagent-4",
@@ -62108,7 +62132,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "15096bca70004d3cb7bbf01ecfefc68fd0a6e208ab2e83936aa67a69a628b1b2"
+      "content_sha256": "eca7e1b53227d9b6461fe5703fe804050e8d5828fc87166cd8a49d2cb9edb30c"
     },
     {
       "id": "enemy-view-rog-boss-alpha-y8s3-rogueagent-5",
@@ -62131,7 +62155,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "21f9908de7035c370643e0511e73d438dc1194abcfc756deac721b567a700e6d"
+      "content_sha256": "88eee7e65dc620fea332fc938b28e482fe9898bf21580921a95417d4c8e3a410"
     },
     {
       "id": "enemy-view-rog-boss-alpha-y8s3-rogueagent-6",
@@ -62154,7 +62178,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "d32051fc42b3a5d87f1a6590a5983c90aba58832dd7a9e33250fcb572fcd9e69"
+      "content_sha256": "6ce7d53927569ea4e6e6ac745be2718d8e2c80bad31f0dc2137e879dab4871d6"
     },
     {
       "id": "enemy-view-rog-boss-alpha-y8s3-rogueagent-7",
@@ -62177,7 +62201,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "9769d49afd185690dc33f2d8b3a4ca0f4ce505771ef54cd88bb47495ade66c85"
+      "content_sha256": "e91983e89effd8b7134cc2e0ca7b2447c8b59366e5b274b82f8925c56cdf814c"
     },
     {
       "id": "enemy-view-rog-boss-bravo-y2s1-rogueagent-0",
@@ -62200,7 +62224,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "62948fd01efd0e066ac5c621efe22f9ec421f8c910d4aa72fa61a89d533d4824"
+      "content_sha256": "b3748bf41418adf516a7ca79d867fabb7e507a7ee01c50186ba7ffe1b74de706"
     },
     {
       "id": "enemy-view-rog-boss-bravo-y2s1-rogueagent-1",
@@ -62223,7 +62247,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "5fa292205a5d946bb66949b4d1b62c978b12241e01a4d9a9cf157c7c4c7ffab6"
+      "content_sha256": "b39edb59769fc1962148c2245c7aa2e2f13a7e80f3168b0caee6d71c9b4ecc13"
     },
     {
       "id": "enemy-view-rog-boss-bravo-y2s1-rogueagent-2",
@@ -62246,7 +62270,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "7ada0ba8154457a5ad5baf3a04f5201e299f279e1edde81dc3b709bb5d91bcb9"
+      "content_sha256": "144f5a5f6d4b04513fdf15f33a69c538a82ba8f0138849781dbb80ad65246a3c"
     },
     {
       "id": "enemy-view-rog-boss-bravo-y2s1-rogueagent-3",
@@ -62269,7 +62293,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "abbfcf0e3e73d796197d5dd5fda142b22e0de7248ca9417ec75d2a413cd48bf3"
+      "content_sha256": "a0ff68cafaae9ab66cebe2894993bbf142e56bbdd6cf91ee6889d5a86a5db413"
     },
     {
       "id": "enemy-view-rog-boss-bravo-y2s1-rogueagent-4",
@@ -62292,7 +62316,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "7592c0bce65998a282989c9606dd007acc1131ad53bc62f1569b8e75beb329e0"
+      "content_sha256": "19c64a10c4ecf7b7fca16274d96e0c9c9fef8435f092f15939ae527cc0f0c668"
     },
     {
       "id": "enemy-view-rog-boss-bravo-y2s1-rogueagent-5",
@@ -62315,7 +62339,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "0b1339811f3d68dff60c6d045b906b8639775d4e54aad9945a0ede77c7b32ad2"
+      "content_sha256": "994b98ae752ade0090238ee9c989cf327535aa3e1218d609f4dcd6546b9be2e7"
     },
     {
       "id": "enemy-view-rog-boss-bravo-y2s1-rogueagent-6",
@@ -62338,7 +62362,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "bc9179c71c5af4d22253610abe29ffd8457835c841f6791b54851eaf3a7588da"
+      "content_sha256": "4fbbdea39551979705d807338f54db8c75bc56c290d64a2a36e00c9ace8d4a75"
     },
     {
       "id": "enemy-view-rog-boss-bravo-y2s1-rogueagent-7",
@@ -62361,7 +62385,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "07ecc64aa812a26be366512aa4a4a0e98f2b482853b624cd4ef5047006732ae9"
+      "content_sha256": "b0b21895e9f4c3ae358ee3e36f783f9e3e155afba1c023a64844d5c93cfdd847"
     },
     {
       "id": "enemy-view-rog-boss-bravo-y2s2-rogueagent-0",
@@ -62384,7 +62408,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "d64039d18ac926edbbd908d223512237f1d3addb8490af28737a430f3ef5f8a0"
+      "content_sha256": "546d103acfa24ab99ee13cbaf703be6394822959fd4edd31793c37b08951b897"
     },
     {
       "id": "enemy-view-rog-boss-bravo-y2s2-rogueagent-1",
@@ -62407,7 +62431,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "a732d792b3bd87efd65c483c46816c730176d1a39307355d3a1e8af4ec3c3fa7"
+      "content_sha256": "87b8430770e6c007ca4db71015119e67145c89e56b278dcff7edc0a296b5c26a"
     },
     {
       "id": "enemy-view-rog-boss-bravo-y2s2-rogueagent-2",
@@ -62430,7 +62454,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "2977574f8d78a4297fd0b3c0c8c5a4b22dc24625a8bb0176c11ad483fb4be911"
+      "content_sha256": "79720a49cb783b36c401e116582c9c7289ea5b5aa4b2512e7280946cba911c25"
     },
     {
       "id": "enemy-view-rog-boss-bravo-y2s2-rogueagent-3",
@@ -62453,7 +62477,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "a736db59e77aea8d3252d7b20bb12d71bf6c345e4e97bb5953a9b03df2dff582"
+      "content_sha256": "d93573e978ff8a441be2fdbce0f95b1f041c71a5fdbe75b53d2ef8c00335941b"
     },
     {
       "id": "enemy-view-rog-boss-bravo-y2s2-rogueagent-4",
@@ -62476,7 +62500,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "d407056d02866613ae2a76e859354c4ce9fc10189df05aaa5954d6f992a9dfb5"
+      "content_sha256": "b743d3a52b4c9d0e518cdca78836b347b8eec76af4e2f461117f1061622b1a77"
     },
     {
       "id": "enemy-view-rog-boss-bravo-y2s2-rogueagent-5",
@@ -62499,7 +62523,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "2e89ecee0f01dcdeb25cb65472efdba63bd46bfc1869a8be547c0664dfedde9d"
+      "content_sha256": "801230ec0a587f262c32cd9461b366d98e6e93f4d642e78e901b7307b8ab1c55"
     },
     {
       "id": "enemy-view-rog-boss-bravo-y2s2-rogueagent-6",
@@ -62522,7 +62546,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "75fc1a7166d7bc95df7e2808feaf2f3d2e5c75df1f7b5f69a3dce0b8224e4700"
+      "content_sha256": "733361725b3c3b876c2c3fd759a8c9bceccc4c1a0f1d9cb9429d233f3ec86f43"
     },
     {
       "id": "enemy-view-rog-boss-bravo-y2s2-rogueagent-7",
@@ -62545,7 +62569,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "e024af4876e1de03c909079e0cfd7bf15d016c026348eee55bfcd101a5b5b7cb"
+      "content_sha256": "9bff604c6aab71fa4b1ff37b2e5ea7d3896fbc38c718817b6f2c59626e949d67"
     },
     {
       "id": "enemy-view-rog-boss-bravo-y2s3-rogueagent-0",
@@ -62568,7 +62592,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "a23fab100d7a2b033971a30fdf9e76c677ce4767530487376662abcfffc1ff38"
+      "content_sha256": "d4e2133fa65773784d0b0c2d49a061eec48c73c34f4fe799a769fdba092ded78"
     },
     {
       "id": "enemy-view-rog-boss-bravo-y2s3-rogueagent-1",
@@ -62591,7 +62615,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "bdf880bc886558e10387fa90d12532fea888bfee30756b8913ad15ed2a4bd1f9"
+      "content_sha256": "1c2d224913f92531c7b1a5e0ea17d6c895a486753c89ae0fbcd1f0af6c491490"
     },
     {
       "id": "enemy-view-rog-boss-bravo-y2s3-rogueagent-2",
@@ -62614,7 +62638,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "f85e0bb71e5c5b311ef1352df260efc512f77440c2d7e80f4811dbe696c5d4c8"
+      "content_sha256": "ce9b17b9907aac82d2b7604a476e6f624843f258b12974848eb067bfe8a45a61"
     },
     {
       "id": "enemy-view-rog-boss-bravo-y2s3-rogueagent-3",
@@ -62637,7 +62661,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "ac4177bb6db9f876769487ef6baaecdfd72dff1897e069dd3f79246f475e67f2"
+      "content_sha256": "e6608a3ca010d461a3a218fc725792cfda9103d47478b0983063325a758077c8"
     },
     {
       "id": "enemy-view-rog-boss-bravo-y2s3-rogueagent-4",
@@ -62660,7 +62684,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "0aa8a336e558cf530e3b4fab4858dc09cbc388817043957188bad46d8a38578d"
+      "content_sha256": "2870ade9caa92ac733b3488590afb3983d175d07c0360ae6655118eee2c319ca"
     },
     {
       "id": "enemy-view-rog-boss-bravo-y2s3-rogueagent-5",
@@ -62683,7 +62707,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "627f95ff14ee15518391cebc6f5ea5ced87c2fc5b63bbb10de7d891094b04041"
+      "content_sha256": "de5b84add8d2777c5ce245aa63febe9587e4bc49410467609d71012b35b2aca3"
     },
     {
       "id": "enemy-view-rog-boss-bravo-y2s3-rogueagent-6",
@@ -62706,7 +62730,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "d50ddb00bce8255fbe3d03650d1d7dcaf8c9b7246d5cd1724a71636b5c4f7d2b"
+      "content_sha256": "92c12b6ddd0d1ab0b8d14c0f8086a9f32642454df7e30de8fd964557aea7012d"
     },
     {
       "id": "enemy-view-rog-boss-bravo-y2s3-rogueagent-7",
@@ -62729,7 +62753,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "f0aa7957cbcbb5b859799ad7a0b31a345e822961c499b3389e38b3f901370e17"
+      "content_sha256": "3c75070083238636bf6a7db04b9c4008e5d3484786b295f0b504eb96583f5951"
     },
     {
       "id": "enemy-view-rog-boss-bravo-y2s4-rogueagent-0",
@@ -62752,7 +62776,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "60e9769a28fa6fa3086a8cc9a68862bb313f7cd0b3134c98052c4cc35de89d67"
+      "content_sha256": "d7454c98d770441c4a1d3b2a104ce6b20866390511c81f1d47804f6804228201"
     },
     {
       "id": "enemy-view-rog-boss-bravo-y2s4-rogueagent-1",
@@ -62775,7 +62799,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "e320aff52cd27857f1fa0cfd3c29e76daf6218bff42690c02d6bb6df0f842c77"
+      "content_sha256": "0d6c140b31a7ec4462a09108ddf9d7a5bccb886f97031a63ff3a9d71c9b4fb86"
     },
     {
       "id": "enemy-view-rog-boss-bravo-y2s4-rogueagent-2",
@@ -62798,7 +62822,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "d8ee1cbd9e8d1efd449e0f37372efac6ec236d1d72b5f2511e07e4757cf19296"
+      "content_sha256": "b8fb3e4273f9cfdee4d7538d401c59ad59ec6e648efddc8f38986692b990ad22"
     },
     {
       "id": "enemy-view-rog-boss-bravo-y2s4-rogueagent-3",
@@ -62821,7 +62845,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "160841754f03a390659750362bc2951f30b5c6d4429e38a136f3b076295c5895"
+      "content_sha256": "6a74c57bac285295ecaa53b98e299ea4deb99aa2032b575582a5c2fd4a22696a"
     },
     {
       "id": "enemy-view-rog-boss-bravo-y2s4-rogueagent-4",
@@ -62844,7 +62868,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "9ca28f8607b81a1f185933c0eaf705dc07704ee7a0ba753359cdff53e4160010"
+      "content_sha256": "01a77a6209c2718821d82be4e2a43d0a214931f000b5a938ca0704c9aa210a85"
     },
     {
       "id": "enemy-view-rog-boss-bravo-y2s4-rogueagent-5",
@@ -62867,7 +62891,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "779d85d9ba437fa4608ffd6b9e72c8976c25ea395b1198fc6a5ce2f5d317e333"
+      "content_sha256": "2457aa05d32f3943f33f2cec15dab3121f8278ea5518cb3537d71d630dfc12a0"
     },
     {
       "id": "enemy-view-rog-boss-bravo-y2s4-rogueagent-6",
@@ -62890,7 +62914,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "da9b61cf38de57a2b02d96ce671eb8639d004a140723b4fb28fa568dd2cebad6"
+      "content_sha256": "fb2e9e8c2c1cceb49ca74e3fab2534ca4ff7b5064895015afeb5933e137d62af"
     },
     {
       "id": "enemy-view-rog-boss-bravo-y2s4-rogueagent-7",
@@ -62913,7 +62937,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "0de989fc117c2a774dca383cb7f4a70dcae5cc6bbf3bd5a65baf158bb94c4365"
+      "content_sha256": "0ae70c5a6518e5e1094e657e9004c58ee67d7e16b40da77b37ed0574d947be35"
     },
     {
       "id": "enemy-view-rog-boss-bravo-y8s3-rogueagent-0",
@@ -62936,7 +62960,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "5d5b70f0bc75b37d386ece0c5182dd83a890d326e61fa688b2ee8c9214f56038"
+      "content_sha256": "747f0d548d63ad39eca41451633edd0e6181383d90badb55733083f03007269a"
     },
     {
       "id": "enemy-view-rog-boss-bravo-y8s3-rogueagent-1",
@@ -62959,7 +62983,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "4ea4c3b1c3ea1f0a498f5dbc254cd9deb26bb0c4abfa15db1e7e5ae92dd24307"
+      "content_sha256": "a35fb3a7148fe014c7fb5d5b9cc8d8db54a1c4f6cf6f23b630b4f6b0da117e79"
     },
     {
       "id": "enemy-view-rog-boss-bravo-y8s3-rogueagent-2",
@@ -62982,7 +63006,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "fcf01a4b16545383981818f531746e3fa0837e6804dfc970fbc5988b672f1f1b"
+      "content_sha256": "fe98320ddeafc3ce85eecf8f7de422d5deb7898be57525ce49f92e7bdf226e46"
     },
     {
       "id": "enemy-view-rog-boss-bravo-y8s3-rogueagent-3",
@@ -63005,7 +63029,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "c4384fc930f89f98179967debfa7d7251627d0f116e4446a529c7ec3acb58f89"
+      "content_sha256": "9dd16c58bbb30c466085051e9a30ea041a8d2c0dfb321a7ef0da5cb9bfcbc43f"
     },
     {
       "id": "enemy-view-rog-boss-bravo-y8s3-rogueagent-4",
@@ -63028,7 +63052,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "9893cc72a16d67660f960e8574f546e17ecba4417b6a2e4bc180c8f22494429e"
+      "content_sha256": "6049265c7f09e9ca2755d7a99665863b654e419fc0c874f3e7c2ef9e174ea51b"
     },
     {
       "id": "enemy-view-rog-boss-bravo-y8s3-rogueagent-5",
@@ -63051,7 +63075,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "9ecde5c096036c78a69943bf9d9fa7257002f73ff4c3b42a48a9998b8f2db342"
+      "content_sha256": "6f5916e7c6c230e1fc59cb0727f6f362f09c2008e936c7352326b0e6e921a886"
     },
     {
       "id": "enemy-view-rog-boss-bravo-y8s3-rogueagent-6",
@@ -63074,7 +63098,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "67663307129235dfa4b2db0a5f658a6699d6cc30b485fff9d2d095a77209ba67"
+      "content_sha256": "e2040796cc4a144a2620809bff38179556fa27fd4d63840992a44071f3c9ac20"
     },
     {
       "id": "enemy-view-rog-boss-bravo-y8s3-rogueagent-7",
@@ -63097,7 +63121,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "be586964b4a6d85da2ea7b6827ecceed381811f76b21be3a44b93ccb8b01cc3b"
+      "content_sha256": "eeb170ccd8bc2945e105e14b72fcbeb5f0f75e54cc6952a337409599ffc00913"
     },
     {
       "id": "enemy-view-rog-boss-charlie-y2s1-rogueagent-0",
@@ -63120,7 +63144,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "81896ffca9c283a3533e1bd1a064a7e83b535fae85f33c2a52e37b4c596827c3"
+      "content_sha256": "e5406858448c50785cd299db629662ae48528b8fbc097c6b07e0465fb7473da4"
     },
     {
       "id": "enemy-view-rog-boss-charlie-y2s1-rogueagent-1",
@@ -63143,7 +63167,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "57952208c2352e3ecf08c847ec1eb7813d8e1260712036a5f5bef4a3eec72e02"
+      "content_sha256": "1f9891fc4df497c6b89705a084dc897776e8b3a06a59b2514723945b48d19dc3"
     },
     {
       "id": "enemy-view-rog-boss-charlie-y2s1-rogueagent-2",
@@ -63166,7 +63190,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "81f586069e690b2ffefa1e3c9c987f3b71171ac97cd22438f2dafbdbb80e001e"
+      "content_sha256": "c150f7031dfb2a6db47a3188dff4d40858d042dfa7325ed8f740fdc6778c1762"
     },
     {
       "id": "enemy-view-rog-boss-charlie-y2s1-rogueagent-3",
@@ -63189,7 +63213,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "be30d62ec0ce5b0678fdad4d0fbe526c6c8411b48e57fe5594970e4032bfd7a8"
+      "content_sha256": "818fb94659e90e4384316d72dcdf05d6ea71313ed59472e2c4c3d0b63cb82272"
     },
     {
       "id": "enemy-view-rog-boss-charlie-y2s1-rogueagent-4",
@@ -63212,7 +63236,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "700bbf727cd4d688edc4bf5c18b037f4fee7347076d5b32a7b7ca85620c9d555"
+      "content_sha256": "4c08ef9a82e7cff75b1c3920ebc914933c30f607ea68ad450cefbfe8e2f983be"
     },
     {
       "id": "enemy-view-rog-boss-charlie-y2s1-rogueagent-5",
@@ -63235,7 +63259,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "958448bb42f3c41bbbe130bf068296677e98e6298ed19d4b8afb9ee217a28a32"
+      "content_sha256": "fd239a56c804d2edea90b9ccac0b1aeb7d058179f6e7fe45b87c74afe3023cfb"
     },
     {
       "id": "enemy-view-rog-boss-charlie-y2s1-rogueagent-6",
@@ -63258,7 +63282,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "cf13b47f21b92bc59e406551c5f53ce8720d7bba438f0bcc1c970dbd566aeb15"
+      "content_sha256": "775b70dfa650090114b05b0c9c60be9981614997b359df9590d0b4a2c72275c4"
     },
     {
       "id": "enemy-view-rog-boss-charlie-y2s1-rogueagent-7",
@@ -63281,7 +63305,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "2574510f0b592684f50a9fca92aeff84db4b1c1405c82408f6ad3c860c907978"
+      "content_sha256": "50c4588aa5d7fcd71f609a4071d56f915aa18232a5445c89d5ba7f37f1d1172c"
     },
     {
       "id": "enemy-view-rog-boss-charlie-y2s2-rogueagent-0",
@@ -63304,7 +63328,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "b628b9a4510509554e2492523e08dc4cd1014ae57a97d018a33ec8275435079a"
+      "content_sha256": "0c11eb56647bfd437e4dff3f8008910fae42adc56920b4989743a3220af99706"
     },
     {
       "id": "enemy-view-rog-boss-charlie-y2s2-rogueagent-1",
@@ -63327,7 +63351,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "5acd11318682e9940f84c4a22a2357a4449c0d460fb21cb15671e4653b72b384"
+      "content_sha256": "c6228ca7f7424d769af4cdba201b7d4fe6a353e9b96a150a9031fac1e886fa61"
     },
     {
       "id": "enemy-view-rog-boss-charlie-y2s2-rogueagent-2",
@@ -63350,7 +63374,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "cb9248fa2d91b41b32f2d0d20824c93900c7b4ba923a98983f50ff08e9c7eb62"
+      "content_sha256": "ae6da4255bf74bbb9a2867f54be011c7531b23aa843bc442a68d5063c3ba18c9"
     },
     {
       "id": "enemy-view-rog-boss-charlie-y2s2-rogueagent-3",
@@ -63373,7 +63397,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "2aca3c8118460580aa796aedcb4fb67cd76d4011fd464b8f4e55e420afd378c1"
+      "content_sha256": "8cfb1d2797ce4155c1af1948c4572737d8adc604bf34097627f11a0c1900043e"
     },
     {
       "id": "enemy-view-rog-boss-charlie-y2s2-rogueagent-4",
@@ -63396,7 +63420,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "a324e7a873a2545c305faa0e095529afb3cd988fe25c18cd0536bd61c3cdb659"
+      "content_sha256": "03e6769a5c9d4506342bee1e51b2bd9230cd3d1a34cd46e5f3b69bff1ba86bf5"
     },
     {
       "id": "enemy-view-rog-boss-charlie-y2s2-rogueagent-5",
@@ -63419,7 +63443,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "239e6aac812b5ad36440f99bc5458ac66fdba649e7b6aa88d1f19b4d02a978d7"
+      "content_sha256": "48fe4572b886b3ae1c10b1a9d918db930a1990774a918d47776766fdc83c7ac6"
     },
     {
       "id": "enemy-view-rog-boss-charlie-y2s2-rogueagent-6",
@@ -63442,7 +63466,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "fe9f32d3e4d869f419e4adbcdfdd93c859805eb89f706b6704214a53f5444ffe"
+      "content_sha256": "ea15b8892b200b5d7e0a6bdeb2cc728ea60abdc901a184906c06253860a2630d"
     },
     {
       "id": "enemy-view-rog-boss-charlie-y2s2-rogueagent-7",
@@ -63465,7 +63489,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "ba0f61c5258e7d388f9e66c14b82f7b3147ee1788afad77cf75435c69a540726"
+      "content_sha256": "883c093f55431c08850a90a25e9712ccbf5255e861052b4f487df223df220990"
     },
     {
       "id": "enemy-view-rog-boss-charlie-y2s3-rogueagent-0",
@@ -63488,7 +63512,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "372142e886b062842e38b4cbc922f807c560766ca5db2f859baaa7d8b8995387"
+      "content_sha256": "14730e152dc5cea6417ca8be68c24cd1e3b1bed1d1c43c9fc8f8798f434924c4"
     },
     {
       "id": "enemy-view-rog-boss-charlie-y2s3-rogueagent-1",
@@ -63511,7 +63535,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "ad904a3a7bed9ae82d1b5d2eae8fdf45fa1f6e5320585e2719850ebf5a9c055a"
+      "content_sha256": "54294f3d4483ec728cb14a1a26d8b39657763647921509012dd9d591b10bbb8f"
     },
     {
       "id": "enemy-view-rog-boss-charlie-y2s3-rogueagent-2",
@@ -63534,7 +63558,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "a02a874ae42488c3ff1d158bb4c02abdc60e475265d6123e771f9177b1b4726e"
+      "content_sha256": "94f34369eb80c40e6ea091d123abf25184d5bcaba3e3544aaf35669b8b5739f8"
     },
     {
       "id": "enemy-view-rog-boss-charlie-y2s3-rogueagent-3",
@@ -63557,7 +63581,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "3c790ab723b69a5c43ddae3a0232aa7a95d978e461182be12f4b61a2c75f0738"
+      "content_sha256": "d4f55587c11af4bca10a27349a870364816eb80f97f241cc52636baea2414f23"
     },
     {
       "id": "enemy-view-rog-boss-charlie-y2s3-rogueagent-4",
@@ -63580,7 +63604,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "616edef55456eabb8607ec4a2394b149c490fb703547854608829803c7a9cefd"
+      "content_sha256": "6fc1d3659fc9e69250a200857eca2d542f262739fc5f567bbf5e9acf304840b7"
     },
     {
       "id": "enemy-view-rog-boss-charlie-y2s3-rogueagent-5",
@@ -63603,7 +63627,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "975a5f51870b90c27df8ffa2f00f312277784c2669cb0916b16d8d35f39314d6"
+      "content_sha256": "3ae812bf7a1a91f8695ba1310d04a4c3ac55935499b2a30d89b2c30337670a3c"
     },
     {
       "id": "enemy-view-rog-boss-charlie-y2s3-rogueagent-6",
@@ -63626,7 +63650,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "ebf7251b8609dcff963ddf61e201a2ee165c73b1626032dd6966adeada61b48c"
+      "content_sha256": "d285a6173f1e78197895fa0700c6076e4f6431b8dc3ef1efc5d9e11c97cb9644"
     },
     {
       "id": "enemy-view-rog-boss-charlie-y2s3-rogueagent-7",
@@ -63649,7 +63673,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "ea187e7615929b9e326acc00a877b5cc1b29d456c2927e7979b4d37ea0ffffb5"
+      "content_sha256": "70435786bf3a1f632fccf1e2cfca3ca94f66205dbdad5c6b61578f3d93487b70"
     },
     {
       "id": "enemy-view-rog-boss-charlie-y2s4-rogueagent-0",
@@ -63672,7 +63696,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "705d5b41324ad201776abc4f8f54074a5383e8e92a6091e95e6c1cbfd6f6f864"
+      "content_sha256": "6d270e6b42c42b0d5d83862b0b7cc6ba4d6b5c0b4c588862af22583c46e3a0a8"
     },
     {
       "id": "enemy-view-rog-boss-charlie-y2s4-rogueagent-1",
@@ -63695,7 +63719,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "53599e1cf2d47d880c0cf2d5825573ac64da8d3ba047e8587afa1ae9402d9caa"
+      "content_sha256": "3ce7dbe5930267c1a96f8b0ae431f19f501ba15991ecc329428ffe0ec5b1e3fb"
     },
     {
       "id": "enemy-view-rog-boss-charlie-y2s4-rogueagent-2",
@@ -63718,7 +63742,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "be06cbf7e9ca656f347768452610b1295340aa634a712713161c3935edca595f"
+      "content_sha256": "c02241081b6b5addc65f3169cd70a5cc8c9bb8362f5f33c30bd5804ccb478ad1"
     },
     {
       "id": "enemy-view-rog-boss-charlie-y2s4-rogueagent-3",
@@ -63741,7 +63765,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "ce8f9aebef7363488eb9eb47d6a253544a6cb112e74a2a45a3f8180fecb2bac2"
+      "content_sha256": "70c8fa8c7bb4ad57722e3f5ec9a4e4f446da127c98d69cd592a4735856c2db4d"
     },
     {
       "id": "enemy-view-rog-boss-charlie-y2s4-rogueagent-4",
@@ -63764,7 +63788,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "1468467dc87fd587daae310cb30f8a994172bc99103309187f4f44dd42f7bb0c"
+      "content_sha256": "578da780b051c8c618fdcf9d2b00f5d7b46b518fc210937e55e90fbb5a5c38ad"
     },
     {
       "id": "enemy-view-rog-boss-charlie-y2s4-rogueagent-5",
@@ -63787,7 +63811,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "1a6adcbc05be07ad1a435d64b00a7f6beec4d26683a011743764926e1a7b2337"
+      "content_sha256": "56143fa9b2720ba524595ce590fdab64d671bd40046e3c7d15d8ae32f73ca884"
     },
     {
       "id": "enemy-view-rog-boss-charlie-y2s4-rogueagent-6",
@@ -63810,7 +63834,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "ab5ccd30c775cd61b29eda71dcbcb99a3518460c674336a45387c5b664169ede"
+      "content_sha256": "3acb5da3fada97e2a5a98f192705e188a7e2cf298ce74ce763f3acae7b44e426"
     },
     {
       "id": "enemy-view-rog-boss-charlie-y2s4-rogueagent-7",
@@ -63833,7 +63857,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "a8cf4b1d9f970dec1a5d4ea5f532d7b372cde8b530afc91ababce70f6c20f111"
+      "content_sha256": "a10643d595b887a040700fb145b2b717d01b13fa3542090713326590dd4f622f"
     },
     {
       "id": "enemy-view-rog-boss-charlie-y8s3-rogueagent-0",
@@ -63856,7 +63880,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "abfeea538a395e3e1fb996a034cbc07092a807371457414354517c4cc93382bc"
+      "content_sha256": "28e7475ef0413694cc99e74f5645bb8f4da6e32176c41025509943dedc52304c"
     },
     {
       "id": "enemy-view-rog-boss-charlie-y8s3-rogueagent-1",
@@ -63879,7 +63903,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "bd583cde1e3a512ef5ca2bf7d28a37c7f2b8e3e2b2cfe2c7949bc56ebd53b841"
+      "content_sha256": "217a148b22a7c0e3f09fe43ce33b8d84612f1688f28e266a7e064fedfca150e7"
     },
     {
       "id": "enemy-view-rog-boss-charlie-y8s3-rogueagent-2",
@@ -63902,7 +63926,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "349eed9182fe5425405867067c12d275f2eb5d51933719bbfee368a88c036c8e"
+      "content_sha256": "4214066f1d4af73ecc45af3bdfee6c267ef36f4db005517915a4e649f5bd3843"
     },
     {
       "id": "enemy-view-rog-boss-charlie-y8s3-rogueagent-3",
@@ -63925,7 +63949,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "a23f175aee41c8fbe4b539df36dcd4ef7a9806ac7ccfef6d7d7feccc66637187"
+      "content_sha256": "6472ba550b3f8419c61cbc2694d1a0a0e808fb376afd384c1f31ecddc986ddc4"
     },
     {
       "id": "enemy-view-rog-boss-charlie-y8s3-rogueagent-4",
@@ -63948,7 +63972,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "52040231ea9c5b4ff11bad64c8447abddfdfed511a11d06ebdfd22e5bf569b10"
+      "content_sha256": "ba977f37580f11c4041fa92e968c849190a3c9e24d441fdf579403c5b2d0d1aa"
     },
     {
       "id": "enemy-view-rog-boss-charlie-y8s3-rogueagent-5",
@@ -63971,7 +63995,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "d5de4b7224bf08eef58c707b34e4065991f8ea71afd0dfdc1c3a233ca95ba637"
+      "content_sha256": "7df9a2e8668a7f17f46c046ab01d35d857b23843473675ecd507af56833d2ba7"
     },
     {
       "id": "enemy-view-rog-boss-charlie-y8s3-rogueagent-6",
@@ -63994,7 +64018,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "2129335f8676c4546c068b78768c242e9c75f47c6e820e8ed79825ac084f030d"
+      "content_sha256": "05b97d4daf5b166edc2585db342209b524481be3e17f4a0d0671b79600a3fef1"
     },
     {
       "id": "enemy-view-rog-boss-charlie-y8s3-rogueagent-7",
@@ -64017,7 +64041,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "9ee1b9552d1432a955ce35e7820fe482b6449e3092be9ce669eb21af1e311d23"
+      "content_sha256": "0d0d419fb5c683593f547b4f797e64d53740dc65513ea7292485f61258ef8110"
     },
     {
       "id": "enemy-view-rog-boss-delta-y2s1-rogueagent-0",
@@ -64040,7 +64064,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "0ac75e02087eccbc4f4043535a83d08b0a8f6415b6da20a192b0f3b52624446c"
+      "content_sha256": "cb1e70ecc7f2eacb228cd174ceda9a3d22602155e77a3e989af7b9856dde3c43"
     },
     {
       "id": "enemy-view-rog-boss-delta-y2s1-rogueagent-1",
@@ -64063,7 +64087,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "fa94dba291317c8ca2c14537e2184127c7ca1396c0240e27aee0d6a8c811a0d2"
+      "content_sha256": "16ad67771b6b4744207c71da3dd6d585519cac8942cae54b49e4106c59b18889"
     },
     {
       "id": "enemy-view-rog-boss-delta-y2s1-rogueagent-2",
@@ -64086,7 +64110,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "77be28c9b33a9467d2c12784f20a82b9653788b2188fbaae9f20889535c71a5f"
+      "content_sha256": "a4f4df9ede8044a078708237bc33fd2449e11bac3bc1fd5170d9cb7a2ff1b311"
     },
     {
       "id": "enemy-view-rog-boss-delta-y2s1-rogueagent-3",
@@ -64109,7 +64133,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "7137ede4f723eca0a7bce093cef1594eba41c2c1116f556d3c7d7693354a9783"
+      "content_sha256": "002d294eef2b2c18a7200b6ca948f709f3133bc5dc293772b7859ef1c202e3da"
     },
     {
       "id": "enemy-view-rog-boss-delta-y2s1-rogueagent-4",
@@ -64132,7 +64156,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "ee4a8b330855bd97e9f4758a2d3d5b62169f7d9b7e6374c006324d739ce819c5"
+      "content_sha256": "846341ef17214910582047af16ff67eb92a9204eafe1a44079e77df9f38fc271"
     },
     {
       "id": "enemy-view-rog-boss-delta-y2s1-rogueagent-5",
@@ -64155,7 +64179,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "7cea70ffffab38e6736e58fe785d6cc7343853a2bd2ab45bd073b7169fdef096"
+      "content_sha256": "c08fdf99abed1e7c21764d2bb7c4c88725b84c75b1941f782da358fca1e5ec7f"
     },
     {
       "id": "enemy-view-rog-boss-delta-y2s1-rogueagent-6",
@@ -64178,7 +64202,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "3b98421bf1648ca16d3bd6c6d47fbe592baa6cdd8a89211235d882940cf9b778"
+      "content_sha256": "c5bef51c66c3dc195659cc12df792f7236197bbfdc856eada40c0b880a124754"
     },
     {
       "id": "enemy-view-rog-boss-delta-y2s1-rogueagent-7",
@@ -64201,7 +64225,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "9c9ca943b854881f9c717ac633b0c3a36ea84fb3d8fa827867da45c7e8c2d54a"
+      "content_sha256": "6df92dc14933ca5f58d98959e432fe1a7cefd05f689f95d79595028964015c1b"
     },
     {
       "id": "enemy-view-rog-boss-delta-y2s2-rogueagent-0",
@@ -64224,7 +64248,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "07f81173ad2de6f947762821036096e57897fc0344d11d2fc0b4a76b733fa2ef"
+      "content_sha256": "8ca3e315efa74eb348af306d6872daec667995945b7aef86cdfb87b12265ba5a"
     },
     {
       "id": "enemy-view-rog-boss-delta-y2s2-rogueagent-1",
@@ -64247,7 +64271,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "d3e2c0ee8a40a7ca98d0d3176d9a3bc0236df49c87d239ade7921b0cf80c2649"
+      "content_sha256": "e804f3cd9b033486cbc6a45e7e3c8cfd5caa1e5f92a646f0b0dd950309698650"
     },
     {
       "id": "enemy-view-rog-boss-delta-y2s2-rogueagent-2",
@@ -64270,7 +64294,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "f281448d24878d4f5e6b578259a210f84e3a9acf92489cda1e279ece2c34fd18"
+      "content_sha256": "3f0a8e05db2d6a4a23de18800d782dbec6bc22e370265e7255fb7b740fbcef07"
     },
     {
       "id": "enemy-view-rog-boss-delta-y2s2-rogueagent-3",
@@ -64293,7 +64317,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "c895908815c352c3cb207f23c051593d226439a24f667c36de92e9bcba2383bd"
+      "content_sha256": "60d6589f14fbecba84e9b726b31455074c8203c5cf135776e2ec6af0e4aace46"
     },
     {
       "id": "enemy-view-rog-boss-delta-y2s2-rogueagent-4",
@@ -64316,7 +64340,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "5b318ea34d989bf51aaa0eef09976a2479f9637cc65715868cf49ebef1bd8784"
+      "content_sha256": "c9c8ee92dc3c697cf584435690e49d7943904027e472905281e80824d06357d3"
     },
     {
       "id": "enemy-view-rog-boss-delta-y2s2-rogueagent-5",
@@ -64339,7 +64363,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "3fe46c41b33dbf79135533010c9b0cabf3b7aeb4a9665d41d7d20ff4fa418eb6"
+      "content_sha256": "06275c62b7f816d890a6eb894361e04826228c61ea40786e86b94e03b6f195ec"
     },
     {
       "id": "enemy-view-rog-boss-delta-y2s2-rogueagent-6",
@@ -64362,7 +64386,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "b4af49dcff0ea8b085242411cd2dcbc2a9a62c2085ac686008434b2169a145e8"
+      "content_sha256": "61afba4153e97849452c9a5798ae7d3e8ee2c3dc5757d3f501f9bb9e72435c08"
     },
     {
       "id": "enemy-view-rog-boss-delta-y2s2-rogueagent-7",
@@ -64385,7 +64409,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "83575633b720ab6ac2ca783cc812f36f5c06539da60ae048b1dc54327da1c73e"
+      "content_sha256": "aae107f4b67f1d2521a65bbbd3ef4498ca9cbda207cfc93647882e5ec6ddd8df"
     },
     {
       "id": "enemy-view-rog-boss-delta-y2s3-rogueagent-0",
@@ -64408,7 +64432,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "f3dab8728062c8a24adf512c160401d7dae70219f78dfb25b820d15150c1facf"
+      "content_sha256": "ed5f5aa4c69b1f89e81bbfd7b00dcc7ed087d90d9669647e0706219d747398d9"
     },
     {
       "id": "enemy-view-rog-boss-delta-y2s3-rogueagent-1",
@@ -64431,7 +64455,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "83cfa793c34595cec5032072537494b5561a65922339822537cbad7284f9ed5c"
+      "content_sha256": "6ce662598096b8ea4aeed6db170568cdd71a43b76e36b1c817b8f9dfb4e86968"
     },
     {
       "id": "enemy-view-rog-boss-delta-y2s3-rogueagent-2",
@@ -64454,7 +64478,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "ca4345a0d54616880e5d7506bedde6bc718bb64bd4dd52c21d2d6744a9d67f2a"
+      "content_sha256": "6ed148d537ca2041b324c2c5f974a00046b8a6021724fdaed88f5589610e8e87"
     },
     {
       "id": "enemy-view-rog-boss-delta-y2s3-rogueagent-3",
@@ -64477,7 +64501,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "c41f88ed4330e4f3f1c7ea17d9e6ab2d5b3f22a74f5e65fa29ed3d43f03d4bab"
+      "content_sha256": "d19525a35010d79c7f4f3382bc00e93131dd079aa5ef7019fd99d4646cffb986"
     },
     {
       "id": "enemy-view-rog-boss-delta-y2s3-rogueagent-4",
@@ -64500,7 +64524,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "ab4286712f921efe9917f673e6b020f85480a915d95f72a83bb074d392980562"
+      "content_sha256": "326b79c685ff39ca35585933c791267d466b33839b8591c5688f36746a99a243"
     },
     {
       "id": "enemy-view-rog-boss-delta-y2s3-rogueagent-5",
@@ -64523,7 +64547,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "b521ab0fc0462f6881109aa104cf23debda4ff91ce6ed8141e97213b390e1422"
+      "content_sha256": "16a3166b6d5c8e5dd3facedbf0ac0fc45766d6be5e2a9a5ab014759c4756eec2"
     },
     {
       "id": "enemy-view-rog-boss-delta-y2s3-rogueagent-6",
@@ -64546,7 +64570,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "7b86129b48b07d6a27f92cecf0f5db460d66637b2d4e0cae4e7bff3ed1de94cd"
+      "content_sha256": "6531a68a49f92cbc63d93c1d499e87cf9a70884ad83dc70a62b683db0527e385"
     },
     {
       "id": "enemy-view-rog-boss-delta-y2s3-rogueagent-7",
@@ -64569,7 +64593,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "88ef001b377be4a4e18cb85f4a4d1d91a125b533006f42666733144153cf69d5"
+      "content_sha256": "ef06e0cce5d1083e1910cad4cb82d36290204f375feda9aa263d58e2df4b1dae"
     },
     {
       "id": "enemy-view-rog-boss-delta-y2s4-rogueagent-0",
@@ -64592,7 +64616,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "acbcb3ae99444f9723184428f19af2d8c0caa6c0680b57de688628a10e66dd6e"
+      "content_sha256": "9b1f0c492f1f7d66a15ac65a7aeb0510466c0ac9bfa64e5dafe9522969e3658a"
     },
     {
       "id": "enemy-view-rog-boss-delta-y2s4-rogueagent-1",
@@ -64615,7 +64639,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "128dc8b3aad1fa735370aa13df63e4fb2b7039153c4327c0405739a0cbc5f0d5"
+      "content_sha256": "f4bdad5bed4182c088023d0ec304f8ebcc76407b37b16d70e655a7eb5d49cdb3"
     },
     {
       "id": "enemy-view-rog-boss-delta-y2s4-rogueagent-2",
@@ -64638,7 +64662,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "252561859eb155f97ad1f980a2a91de7807d5cb97ebc8c2bf68cfe7ffbfd163a"
+      "content_sha256": "2bb48a5d43262002783bac85cef29ff3c454b444b554e8697f44c32dae6a613d"
     },
     {
       "id": "enemy-view-rog-boss-delta-y2s4-rogueagent-3",
@@ -64661,7 +64685,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "ff6d18d3659a9f7fa6b7a9d94084e3b58c7c2f7cc78eaa1fbd8aed8a0876e129"
+      "content_sha256": "c10d8797c5fe730ac37c79bc0fe46902cc45bf7444eed145a0aeb71767452be6"
     },
     {
       "id": "enemy-view-rog-boss-delta-y2s4-rogueagent-4",
@@ -64684,7 +64708,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "57ab2ab7c5a72837271ddcaa37217ff1d925748225283f0a8a64f46601df70d2"
+      "content_sha256": "113d5c77ff3bd384982d8e5a9b1bfdba83ab4eee680b3c7897373b685105af8a"
     },
     {
       "id": "enemy-view-rog-boss-delta-y2s4-rogueagent-5",
@@ -64707,7 +64731,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "cc2d2090eab9177fd8620d69f046bb5882e5a343fbdcc7a8dcc5794bc2181ad6"
+      "content_sha256": "da6b5c704cece756c3530b6a97930b12c585de2dc486e013521d01e706f45f63"
     },
     {
       "id": "enemy-view-rog-boss-delta-y2s4-rogueagent-6",
@@ -64730,7 +64754,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "8015222d6e4c49c6ada7a221202a5696b1252e2fbf8aea2497c67432bfa9a7be"
+      "content_sha256": "34846b97f10f6661fe4698c9cf0b61dc1eb3790da4f9e9a8848d8df84269234f"
     },
     {
       "id": "enemy-view-rog-boss-delta-y2s4-rogueagent-7",
@@ -64753,7 +64777,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "a704d3fcff6b89f95e18758947f4b3452a9bb4aaf8348ca3816198af966a879e"
+      "content_sha256": "b8ec77bd092362c8dcc2ffd57375cb0569c5d835dafb32e475b4dcbfe9811477"
     },
     {
       "id": "enemy-view-rog-boss-delta-y8s3-rogueagent-0",
@@ -64776,7 +64800,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "aa3fe943e6ae262162ce0898e57ebef6b44584e1c3fb370c4e4c8b52a579adbf"
+      "content_sha256": "d6e3be2a4a7b7a8da0ce1216633d7e0f2aa9af44d0a9bb4abf3c06a2835e1678"
     },
     {
       "id": "enemy-view-rog-boss-delta-y8s3-rogueagent-1",
@@ -64799,7 +64823,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "39020888d66d195f1de8e2ed275da4c44647e372679b21bdc58c06ce85c986a8"
+      "content_sha256": "c8bbc6a072ebadcf896491b98475308539896db357e2c193ecd86289fce4f7ed"
     },
     {
       "id": "enemy-view-rog-boss-delta-y8s3-rogueagent-2",
@@ -64822,7 +64846,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "a639b082f55ce55f812be93309ff65b7394e566b80428f093792546d8bda939d"
+      "content_sha256": "a546d4914cc3070c859fe69f7aede9008c46f1e1d84487b2bcc17ab63b255837"
     },
     {
       "id": "enemy-view-rog-boss-delta-y8s3-rogueagent-3",
@@ -64845,7 +64869,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "76907b8dbce8898a98062a86b7af23aca9121aecbc92153fa7bc85e0b269c9f2"
+      "content_sha256": "da05a926937369bd030a2804dbc562a372cd9b9770c7ab542d6022597e43cdd2"
     },
     {
       "id": "enemy-view-rog-boss-delta-y8s3-rogueagent-4",
@@ -64868,7 +64892,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "088a2833a1c74f72790ca647e0825fbe7953f80760ce9722c0b5f82593ec1b3f"
+      "content_sha256": "45d2f1981d5d4752ca221641ecda284d7f5ab9cb7c820fb41caac4af4d2bdf75"
     },
     {
       "id": "enemy-view-rog-boss-delta-y8s3-rogueagent-5",
@@ -64891,7 +64915,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "73db0e17f450d988cb273d0f1771d2f8915bbed4e9530b3a02bc6d09976b72e4"
+      "content_sha256": "3c454601b572cd4c5fbf0789090f93fe8c822a229c9e985404f5f6c6f0e371b2"
     },
     {
       "id": "enemy-view-rog-boss-delta-y8s3-rogueagent-6",
@@ -64914,7 +64938,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "5a976a15dfac3939ae524b9cbebab59f3b72807da7f5f029d8c6c413914aad7e"
+      "content_sha256": "43c04c8bb184b46ad849560a2463111ec2c45d32797bd62e16a2e13910c2bfe4"
     },
     {
       "id": "enemy-view-rog-boss-delta-y8s3-rogueagent-7",
@@ -64937,7 +64961,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "1991b0d4acd6fec4e9bc38e799acdb44c5b7db12e559e09a518331f23f3e0f19"
+      "content_sha256": "9cae1b861d471997d65c50e6bf73266cfa6513d7f2972d084b493eecab21990d"
     },
     {
       "id": "enemy-view-rog-boss-echo-y8s3-rogueagent-0",
@@ -65144,7 +65168,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "3601a9ab8521bc7353fc6c4a2999721b325af81038c7249aa03408597279efdd"
+      "content_sha256": "807566b0f512766345af96e52c9c3ebbfd869dbeb42b39943bee8860f0153328"
     },
     {
       "id": "enemy-view-rog-boss-foxthrot-y8s3-rogueagent-1",
@@ -65167,7 +65191,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "417e07aa2d9ff975c464709bbbba29a1254868404337018e1312e0957bcb8315"
+      "content_sha256": "f9ef49803a5c784ff76aafed944087e2fd6abcef9329cb2e3d23b22e67ef7b25"
     },
     {
       "id": "enemy-view-rog-boss-foxthrot-y8s3-rogueagent-2",
@@ -65190,7 +65214,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "a98b9cd9720f17a7293fc26ae880e9ef3181b064f131724225ee09c2d8545b48"
+      "content_sha256": "826329a97a68f470dad3797666fc434d98363b9902b7e8428c52afe5cdd57977"
     },
     {
       "id": "enemy-view-rog-boss-foxthrot-y8s3-rogueagent-3",
@@ -65213,7 +65237,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "2f9ed4be777ba3cd258f425bc8aeab2702f45c16a5bd8a82fe5e62be9f9140d2"
+      "content_sha256": "169876954d9d78705535ce37c94d3f624e5b9c254e4c9cf6550c58f3cf0ea022"
     },
     {
       "id": "enemy-view-rog-boss-foxthrot-y8s3-rogueagent-4",
@@ -65236,7 +65260,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "14ba34eb00476efeac42c2a9a3e09e49e8d075764134151a491c746146e84fed"
+      "content_sha256": "7663dc180a4aeb19c6b804f29121229d0b81f3112ba3091bfa1bd48f91e213df"
     },
     {
       "id": "enemy-view-rog-boss-foxthrot-y8s3-rogueagent-5",
@@ -65259,7 +65283,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "52d96345fc339ed8220941283c9c335bd73fb52b4de6327898ab666bb102c6c6"
+      "content_sha256": "3d128b5bcabd4b9c7de37446ed387a975b6808aa26bf1f492f82f152537c24d4"
     },
     {
       "id": "enemy-view-rog-boss-foxthrot-y8s3-rogueagent-6",
@@ -65282,7 +65306,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "c4e8ea562f1daffcf25a79568b40413edfee7c779e97be68c7da19ad568bee80"
+      "content_sha256": "e62ee601866622aa6ccd5d7c86d15c19e5fca530427934b4ce77eea54d06b74f"
     },
     {
       "id": "enemy-view-rog-boss-foxthrot-y8s3-rogueagent-7",
@@ -65305,7 +65329,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "736565987e1b440a2b2b7a2e910e9af096b16ad346e219b8f88fb8d17eed9bf7"
+      "content_sha256": "685755a9ec602b50b51a62dd7f4afe051b6c83b080de979c6441d5d2d3777a6b"
     },
     {
       "id": "enemy-view-und-assault-0",
@@ -66297,6 +66321,972 @@
       "content_sha256": "d9f8de2d5fd6881c1ce66726f3f9e6a57a0b8ca469f287c9a2100f9d6c7020f5"
     },
     {
+      "id": "enemy-view-amb-lootgoblin-0",
+      "kind": "assets",
+      "title": "File:TD2-Enemy-AmbLootgoblin-Angle000-View.webp",
+      "namespace": 6,
+      "source": "assets/enemies/TD2-Enemy-AmbLootgoblin-Angle000-View.webp",
+      "ownership": "generated",
+      "generator": "tools.enemy_reader.artwork@v1",
+      "related_entity": null,
+      "asset_relationships": [],
+      "change_reason": "敌人图鉴",
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Enemy",
+        "subtype": null,
+        "english_label": "amb_lootgoblin",
+        "evidence": [
+          "data/enemies/appearances.json#models/amb_lootgoblin"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "68ea379260fa1bb590bea87196d8b5bafd34b4226b9ec5f714df27c935799b0b"
+    },
+    {
+      "id": "enemy-view-amb-lootgoblin-1",
+      "kind": "assets",
+      "title": "File:TD2-Enemy-AmbLootgoblin-Angle045-View.webp",
+      "namespace": 6,
+      "source": "assets/enemies/TD2-Enemy-AmbLootgoblin-Angle045-View.webp",
+      "ownership": "generated",
+      "generator": "tools.enemy_reader.artwork@v1",
+      "related_entity": null,
+      "asset_relationships": [],
+      "change_reason": "敌人图鉴",
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Enemy",
+        "subtype": null,
+        "english_label": "amb_lootgoblin",
+        "evidence": [
+          "data/enemies/appearances.json#models/amb_lootgoblin"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "3dd7378d64daa3e244c2d8dec11dbbb24430f60e8c09d04fb73d0551941f055e"
+    },
+    {
+      "id": "enemy-view-amb-lootgoblin-2",
+      "kind": "assets",
+      "title": "File:TD2-Enemy-AmbLootgoblin-Angle090-View.webp",
+      "namespace": 6,
+      "source": "assets/enemies/TD2-Enemy-AmbLootgoblin-Angle090-View.webp",
+      "ownership": "generated",
+      "generator": "tools.enemy_reader.artwork@v1",
+      "related_entity": null,
+      "asset_relationships": [],
+      "change_reason": "敌人图鉴",
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Enemy",
+        "subtype": null,
+        "english_label": "amb_lootgoblin",
+        "evidence": [
+          "data/enemies/appearances.json#models/amb_lootgoblin"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "5e3a09b25597cf03cf32bae9c03174d5d5f654f4c73845f8488a4da0490b4e19"
+    },
+    {
+      "id": "enemy-view-amb-lootgoblin-3",
+      "kind": "assets",
+      "title": "File:TD2-Enemy-AmbLootgoblin-Angle135-View.webp",
+      "namespace": 6,
+      "source": "assets/enemies/TD2-Enemy-AmbLootgoblin-Angle135-View.webp",
+      "ownership": "generated",
+      "generator": "tools.enemy_reader.artwork@v1",
+      "related_entity": null,
+      "asset_relationships": [],
+      "change_reason": "敌人图鉴",
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Enemy",
+        "subtype": null,
+        "english_label": "amb_lootgoblin",
+        "evidence": [
+          "data/enemies/appearances.json#models/amb_lootgoblin"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "104b23bc9f8786ac3efc240fb6b43023380720ce506b989ef6ba24c72d5aed7f"
+    },
+    {
+      "id": "enemy-view-amb-lootgoblin-4",
+      "kind": "assets",
+      "title": "File:TD2-Enemy-AmbLootgoblin-Angle180-View.webp",
+      "namespace": 6,
+      "source": "assets/enemies/TD2-Enemy-AmbLootgoblin-Angle180-View.webp",
+      "ownership": "generated",
+      "generator": "tools.enemy_reader.artwork@v1",
+      "related_entity": null,
+      "asset_relationships": [],
+      "change_reason": "敌人图鉴",
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Enemy",
+        "subtype": null,
+        "english_label": "amb_lootgoblin",
+        "evidence": [
+          "data/enemies/appearances.json#models/amb_lootgoblin"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "3333921be0a49fab0f0588189f438e917ad64482c3573600e6e553120c4bbdf1"
+    },
+    {
+      "id": "enemy-view-amb-lootgoblin-5",
+      "kind": "assets",
+      "title": "File:TD2-Enemy-AmbLootgoblin-Angle225-View.webp",
+      "namespace": 6,
+      "source": "assets/enemies/TD2-Enemy-AmbLootgoblin-Angle225-View.webp",
+      "ownership": "generated",
+      "generator": "tools.enemy_reader.artwork@v1",
+      "related_entity": null,
+      "asset_relationships": [],
+      "change_reason": "敌人图鉴",
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Enemy",
+        "subtype": null,
+        "english_label": "amb_lootgoblin",
+        "evidence": [
+          "data/enemies/appearances.json#models/amb_lootgoblin"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "9c31cde39dd2944ec51a161f2a7c5069e8626afb8bb338b09726b347b960df06"
+    },
+    {
+      "id": "enemy-view-amb-lootgoblin-6",
+      "kind": "assets",
+      "title": "File:TD2-Enemy-AmbLootgoblin-Angle270-View.webp",
+      "namespace": 6,
+      "source": "assets/enemies/TD2-Enemy-AmbLootgoblin-Angle270-View.webp",
+      "ownership": "generated",
+      "generator": "tools.enemy_reader.artwork@v1",
+      "related_entity": null,
+      "asset_relationships": [],
+      "change_reason": "敌人图鉴",
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Enemy",
+        "subtype": null,
+        "english_label": "amb_lootgoblin",
+        "evidence": [
+          "data/enemies/appearances.json#models/amb_lootgoblin"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "b78df33c932b87c7217a872db2e5a444396ae2a289bbca229bffaf4ca887af32"
+    },
+    {
+      "id": "enemy-view-amb-lootgoblin-7",
+      "kind": "assets",
+      "title": "File:TD2-Enemy-AmbLootgoblin-Angle315-View.webp",
+      "namespace": 6,
+      "source": "assets/enemies/TD2-Enemy-AmbLootgoblin-Angle315-View.webp",
+      "ownership": "generated",
+      "generator": "tools.enemy_reader.artwork@v1",
+      "related_entity": null,
+      "asset_relationships": [],
+      "change_reason": "敌人图鉴",
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Enemy",
+        "subtype": null,
+        "english_label": "amb_lootgoblin",
+        "evidence": [
+          "data/enemies/appearances.json#models/amb_lootgoblin"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "567588e786c43f64dd7bb502a939195fa43a3737262f643550a897518beedd90"
+    },
+    {
+      "id": "enemy-parts-amb-lootgoblin",
+      "kind": "assets",
+      "title": "File:TD2-Enemy-AmbLootgoblin-PartsAtlas.webp",
+      "namespace": 6,
+      "source": "assets/enemies/TD2-Enemy-AmbLootgoblin-PartsAtlas.webp",
+      "ownership": "generated",
+      "generator": "tools.enemy_reader.artwork@v1",
+      "related_entity": null,
+      "asset_relationships": [],
+      "change_reason": "敌人图鉴",
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Enemy",
+        "subtype": null,
+        "english_label": "amb_lootgoblin",
+        "evidence": [
+          "data/enemies/appearances.json#models/amb_lootgoblin"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "f7f5842ffc3b89d6a0df30353667ae201d392337dea283cb29b496c9bc4f3f8e"
+    },
+    {
+      "id": "enemy-view-rai-assault-0",
+      "kind": "assets",
+      "title": "File:TD2-Enemy-RaiAssault-Angle000-View.webp",
+      "namespace": 6,
+      "source": "assets/enemies/TD2-Enemy-RaiAssault-Angle000-View.webp",
+      "ownership": "generated",
+      "generator": "tools.enemy_reader.artwork@v1",
+      "related_entity": null,
+      "asset_relationships": [],
+      "change_reason": "敌人图鉴",
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Enemy",
+        "subtype": null,
+        "english_label": "rai_assault",
+        "evidence": [
+          "data/enemies/appearances.json#models/rai_assault"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "7ca1541d2f7e6b07653de6b64df9d22d2b4a05c4b0b15b949ef656fd1319179e"
+    },
+    {
+      "id": "enemy-view-rai-assault-1",
+      "kind": "assets",
+      "title": "File:TD2-Enemy-RaiAssault-Angle045-View.webp",
+      "namespace": 6,
+      "source": "assets/enemies/TD2-Enemy-RaiAssault-Angle045-View.webp",
+      "ownership": "generated",
+      "generator": "tools.enemy_reader.artwork@v1",
+      "related_entity": null,
+      "asset_relationships": [],
+      "change_reason": "敌人图鉴",
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Enemy",
+        "subtype": null,
+        "english_label": "rai_assault",
+        "evidence": [
+          "data/enemies/appearances.json#models/rai_assault"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "d711da4839d7c942d7aa56408c6fc1bc68864bb076d0885fe0210a9e04c4919f"
+    },
+    {
+      "id": "enemy-view-rai-assault-2",
+      "kind": "assets",
+      "title": "File:TD2-Enemy-RaiAssault-Angle090-View.webp",
+      "namespace": 6,
+      "source": "assets/enemies/TD2-Enemy-RaiAssault-Angle090-View.webp",
+      "ownership": "generated",
+      "generator": "tools.enemy_reader.artwork@v1",
+      "related_entity": null,
+      "asset_relationships": [],
+      "change_reason": "敌人图鉴",
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Enemy",
+        "subtype": null,
+        "english_label": "rai_assault",
+        "evidence": [
+          "data/enemies/appearances.json#models/rai_assault"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "3786f0408e71f7f4358f316ed6ce2a23c9b225388bff5f8e6260387f839c5cd5"
+    },
+    {
+      "id": "enemy-view-rai-assault-3",
+      "kind": "assets",
+      "title": "File:TD2-Enemy-RaiAssault-Angle135-View.webp",
+      "namespace": 6,
+      "source": "assets/enemies/TD2-Enemy-RaiAssault-Angle135-View.webp",
+      "ownership": "generated",
+      "generator": "tools.enemy_reader.artwork@v1",
+      "related_entity": null,
+      "asset_relationships": [],
+      "change_reason": "敌人图鉴",
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Enemy",
+        "subtype": null,
+        "english_label": "rai_assault",
+        "evidence": [
+          "data/enemies/appearances.json#models/rai_assault"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "c3bee74b79bc53d966180347f05f5c0b4cfbb5fca9f6055ccb14feee2de1bc3c"
+    },
+    {
+      "id": "enemy-view-rai-assault-4",
+      "kind": "assets",
+      "title": "File:TD2-Enemy-RaiAssault-Angle180-View.webp",
+      "namespace": 6,
+      "source": "assets/enemies/TD2-Enemy-RaiAssault-Angle180-View.webp",
+      "ownership": "generated",
+      "generator": "tools.enemy_reader.artwork@v1",
+      "related_entity": null,
+      "asset_relationships": [],
+      "change_reason": "敌人图鉴",
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Enemy",
+        "subtype": null,
+        "english_label": "rai_assault",
+        "evidence": [
+          "data/enemies/appearances.json#models/rai_assault"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "2225bbfc08d4edfb9c7d816cd1e9fee266a4e8c5cc5c87c336a2803062fd74a6"
+    },
+    {
+      "id": "enemy-view-rai-assault-5",
+      "kind": "assets",
+      "title": "File:TD2-Enemy-RaiAssault-Angle225-View.webp",
+      "namespace": 6,
+      "source": "assets/enemies/TD2-Enemy-RaiAssault-Angle225-View.webp",
+      "ownership": "generated",
+      "generator": "tools.enemy_reader.artwork@v1",
+      "related_entity": null,
+      "asset_relationships": [],
+      "change_reason": "敌人图鉴",
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Enemy",
+        "subtype": null,
+        "english_label": "rai_assault",
+        "evidence": [
+          "data/enemies/appearances.json#models/rai_assault"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "b2e33e279c8fea1bc25c51c12792b0ca9ec504694653a943fb3766692ab10405"
+    },
+    {
+      "id": "enemy-view-rai-assault-6",
+      "kind": "assets",
+      "title": "File:TD2-Enemy-RaiAssault-Angle270-View.webp",
+      "namespace": 6,
+      "source": "assets/enemies/TD2-Enemy-RaiAssault-Angle270-View.webp",
+      "ownership": "generated",
+      "generator": "tools.enemy_reader.artwork@v1",
+      "related_entity": null,
+      "asset_relationships": [],
+      "change_reason": "敌人图鉴",
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Enemy",
+        "subtype": null,
+        "english_label": "rai_assault",
+        "evidence": [
+          "data/enemies/appearances.json#models/rai_assault"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "9cf48439f131532ddb717ff86f0d840d75218458e5de6043bac1aa62faeb1516"
+    },
+    {
+      "id": "enemy-view-rai-assault-7",
+      "kind": "assets",
+      "title": "File:TD2-Enemy-RaiAssault-Angle315-View.webp",
+      "namespace": 6,
+      "source": "assets/enemies/TD2-Enemy-RaiAssault-Angle315-View.webp",
+      "ownership": "generated",
+      "generator": "tools.enemy_reader.artwork@v1",
+      "related_entity": null,
+      "asset_relationships": [],
+      "change_reason": "敌人图鉴",
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Enemy",
+        "subtype": null,
+        "english_label": "rai_assault",
+        "evidence": [
+          "data/enemies/appearances.json#models/rai_assault"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "f9b56a63ff844761a48e457a413a30b4c3418e28959ee0631fd7b45e5aeabfc2"
+    },
+    {
+      "id": "enemy-view-rai-rusher-0",
+      "kind": "assets",
+      "title": "File:TD2-Enemy-RaiRusher-Angle000-View.webp",
+      "namespace": 6,
+      "source": "assets/enemies/TD2-Enemy-RaiRusher-Angle000-View.webp",
+      "ownership": "generated",
+      "generator": "tools.enemy_reader.artwork@v1",
+      "related_entity": null,
+      "asset_relationships": [],
+      "change_reason": "敌人图鉴",
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Enemy",
+        "subtype": null,
+        "english_label": "rai_rusher",
+        "evidence": [
+          "data/enemies/appearances.json#models/rai_rusher"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "5885e1527a15b45f27a3763bb1846da0f738598e292ee4b171ac85232ae3732b"
+    },
+    {
+      "id": "enemy-view-rai-rusher-1",
+      "kind": "assets",
+      "title": "File:TD2-Enemy-RaiRusher-Angle045-View.webp",
+      "namespace": 6,
+      "source": "assets/enemies/TD2-Enemy-RaiRusher-Angle045-View.webp",
+      "ownership": "generated",
+      "generator": "tools.enemy_reader.artwork@v1",
+      "related_entity": null,
+      "asset_relationships": [],
+      "change_reason": "敌人图鉴",
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Enemy",
+        "subtype": null,
+        "english_label": "rai_rusher",
+        "evidence": [
+          "data/enemies/appearances.json#models/rai_rusher"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "7e658f125e18896a7793b3874e7b5245e9e83f2528d5fc9814cd02c3ec7f80c4"
+    },
+    {
+      "id": "enemy-view-rai-rusher-2",
+      "kind": "assets",
+      "title": "File:TD2-Enemy-RaiRusher-Angle090-View.webp",
+      "namespace": 6,
+      "source": "assets/enemies/TD2-Enemy-RaiRusher-Angle090-View.webp",
+      "ownership": "generated",
+      "generator": "tools.enemy_reader.artwork@v1",
+      "related_entity": null,
+      "asset_relationships": [],
+      "change_reason": "敌人图鉴",
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Enemy",
+        "subtype": null,
+        "english_label": "rai_rusher",
+        "evidence": [
+          "data/enemies/appearances.json#models/rai_rusher"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "4637778e321e3d2f9c9e677c177d8d6c54bd6f320d1aa8e63231243733287253"
+    },
+    {
+      "id": "enemy-view-rai-rusher-3",
+      "kind": "assets",
+      "title": "File:TD2-Enemy-RaiRusher-Angle135-View.webp",
+      "namespace": 6,
+      "source": "assets/enemies/TD2-Enemy-RaiRusher-Angle135-View.webp",
+      "ownership": "generated",
+      "generator": "tools.enemy_reader.artwork@v1",
+      "related_entity": null,
+      "asset_relationships": [],
+      "change_reason": "敌人图鉴",
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Enemy",
+        "subtype": null,
+        "english_label": "rai_rusher",
+        "evidence": [
+          "data/enemies/appearances.json#models/rai_rusher"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "cefaf889eafbea532ea611b493ec6907fdaaff95c04973fdab15057688b73a3e"
+    },
+    {
+      "id": "enemy-view-rai-rusher-4",
+      "kind": "assets",
+      "title": "File:TD2-Enemy-RaiRusher-Angle180-View.webp",
+      "namespace": 6,
+      "source": "assets/enemies/TD2-Enemy-RaiRusher-Angle180-View.webp",
+      "ownership": "generated",
+      "generator": "tools.enemy_reader.artwork@v1",
+      "related_entity": null,
+      "asset_relationships": [],
+      "change_reason": "敌人图鉴",
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Enemy",
+        "subtype": null,
+        "english_label": "rai_rusher",
+        "evidence": [
+          "data/enemies/appearances.json#models/rai_rusher"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "58e85d5ab6ae46572c9aa84568fa329d635abf535ccccb5ecd64cb26998f8cb1"
+    },
+    {
+      "id": "enemy-view-rai-rusher-5",
+      "kind": "assets",
+      "title": "File:TD2-Enemy-RaiRusher-Angle225-View.webp",
+      "namespace": 6,
+      "source": "assets/enemies/TD2-Enemy-RaiRusher-Angle225-View.webp",
+      "ownership": "generated",
+      "generator": "tools.enemy_reader.artwork@v1",
+      "related_entity": null,
+      "asset_relationships": [],
+      "change_reason": "敌人图鉴",
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Enemy",
+        "subtype": null,
+        "english_label": "rai_rusher",
+        "evidence": [
+          "data/enemies/appearances.json#models/rai_rusher"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "1da129f12ac66ec530c12680357143375aaeed747811e0352af86a92e959d5b4"
+    },
+    {
+      "id": "enemy-view-rai-rusher-6",
+      "kind": "assets",
+      "title": "File:TD2-Enemy-RaiRusher-Angle270-View.webp",
+      "namespace": 6,
+      "source": "assets/enemies/TD2-Enemy-RaiRusher-Angle270-View.webp",
+      "ownership": "generated",
+      "generator": "tools.enemy_reader.artwork@v1",
+      "related_entity": null,
+      "asset_relationships": [],
+      "change_reason": "敌人图鉴",
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Enemy",
+        "subtype": null,
+        "english_label": "rai_rusher",
+        "evidence": [
+          "data/enemies/appearances.json#models/rai_rusher"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "581213c8a12f5717c30ad7683fcfe829cc57bc4a92ae113fb57fa81280103594"
+    },
+    {
+      "id": "enemy-view-rai-rusher-7",
+      "kind": "assets",
+      "title": "File:TD2-Enemy-RaiRusher-Angle315-View.webp",
+      "namespace": 6,
+      "source": "assets/enemies/TD2-Enemy-RaiRusher-Angle315-View.webp",
+      "ownership": "generated",
+      "generator": "tools.enemy_reader.artwork@v1",
+      "related_entity": null,
+      "asset_relationships": [],
+      "change_reason": "敌人图鉴",
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Enemy",
+        "subtype": null,
+        "english_label": "rai_rusher",
+        "evidence": [
+          "data/enemies/appearances.json#models/rai_rusher"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "5d3f32f439a93712ef84f17b513d7084c6ce8e46b8e97d8f6c428a0ae9b87fca"
+    },
+    {
+      "id": "enemy-view-rai-sniper-0",
+      "kind": "assets",
+      "title": "File:TD2-Enemy-RaiSniper-Angle000-View.webp",
+      "namespace": 6,
+      "source": "assets/enemies/TD2-Enemy-RaiSniper-Angle000-View.webp",
+      "ownership": "generated",
+      "generator": "tools.enemy_reader.artwork@v1",
+      "related_entity": null,
+      "asset_relationships": [],
+      "change_reason": "敌人图鉴",
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Enemy",
+        "subtype": null,
+        "english_label": "rai_sniper",
+        "evidence": [
+          "data/enemies/appearances.json#models/rai_sniper"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "2d052b4e6632fe2741904307c458a50acda5f9ca9e5f3d1d46df3623e7b28750"
+    },
+    {
+      "id": "enemy-view-rai-sniper-1",
+      "kind": "assets",
+      "title": "File:TD2-Enemy-RaiSniper-Angle045-View.webp",
+      "namespace": 6,
+      "source": "assets/enemies/TD2-Enemy-RaiSniper-Angle045-View.webp",
+      "ownership": "generated",
+      "generator": "tools.enemy_reader.artwork@v1",
+      "related_entity": null,
+      "asset_relationships": [],
+      "change_reason": "敌人图鉴",
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Enemy",
+        "subtype": null,
+        "english_label": "rai_sniper",
+        "evidence": [
+          "data/enemies/appearances.json#models/rai_sniper"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "586de852c983fb68c1e430ce203396f9fb72a65390155746de9409885705e288"
+    },
+    {
+      "id": "enemy-view-rai-sniper-2",
+      "kind": "assets",
+      "title": "File:TD2-Enemy-RaiSniper-Angle090-View.webp",
+      "namespace": 6,
+      "source": "assets/enemies/TD2-Enemy-RaiSniper-Angle090-View.webp",
+      "ownership": "generated",
+      "generator": "tools.enemy_reader.artwork@v1",
+      "related_entity": null,
+      "asset_relationships": [],
+      "change_reason": "敌人图鉴",
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Enemy",
+        "subtype": null,
+        "english_label": "rai_sniper",
+        "evidence": [
+          "data/enemies/appearances.json#models/rai_sniper"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "51e9545d229c116944e7cc5178e5626787bdb87f5a7b3e088bd7ffd15e256c2f"
+    },
+    {
+      "id": "enemy-view-rai-sniper-3",
+      "kind": "assets",
+      "title": "File:TD2-Enemy-RaiSniper-Angle135-View.webp",
+      "namespace": 6,
+      "source": "assets/enemies/TD2-Enemy-RaiSniper-Angle135-View.webp",
+      "ownership": "generated",
+      "generator": "tools.enemy_reader.artwork@v1",
+      "related_entity": null,
+      "asset_relationships": [],
+      "change_reason": "敌人图鉴",
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Enemy",
+        "subtype": null,
+        "english_label": "rai_sniper",
+        "evidence": [
+          "data/enemies/appearances.json#models/rai_sniper"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "cf442276dc81a5f832f805911bfff7aef965143618af2cdffdda5cdb9d49e06a"
+    },
+    {
+      "id": "enemy-view-rai-sniper-4",
+      "kind": "assets",
+      "title": "File:TD2-Enemy-RaiSniper-Angle180-View.webp",
+      "namespace": 6,
+      "source": "assets/enemies/TD2-Enemy-RaiSniper-Angle180-View.webp",
+      "ownership": "generated",
+      "generator": "tools.enemy_reader.artwork@v1",
+      "related_entity": null,
+      "asset_relationships": [],
+      "change_reason": "敌人图鉴",
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Enemy",
+        "subtype": null,
+        "english_label": "rai_sniper",
+        "evidence": [
+          "data/enemies/appearances.json#models/rai_sniper"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "370c3c28a8c6175f94f94df0384b186a66c3b93ce2328eb46f2149e12b95c64a"
+    },
+    {
+      "id": "enemy-view-rai-sniper-5",
+      "kind": "assets",
+      "title": "File:TD2-Enemy-RaiSniper-Angle225-View.webp",
+      "namespace": 6,
+      "source": "assets/enemies/TD2-Enemy-RaiSniper-Angle225-View.webp",
+      "ownership": "generated",
+      "generator": "tools.enemy_reader.artwork@v1",
+      "related_entity": null,
+      "asset_relationships": [],
+      "change_reason": "敌人图鉴",
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Enemy",
+        "subtype": null,
+        "english_label": "rai_sniper",
+        "evidence": [
+          "data/enemies/appearances.json#models/rai_sniper"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "38c2816081af250494099dee6af81e7fd53f7d990775678a053d60c91ad66cc3"
+    },
+    {
+      "id": "enemy-view-rai-sniper-6",
+      "kind": "assets",
+      "title": "File:TD2-Enemy-RaiSniper-Angle270-View.webp",
+      "namespace": 6,
+      "source": "assets/enemies/TD2-Enemy-RaiSniper-Angle270-View.webp",
+      "ownership": "generated",
+      "generator": "tools.enemy_reader.artwork@v1",
+      "related_entity": null,
+      "asset_relationships": [],
+      "change_reason": "敌人图鉴",
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Enemy",
+        "subtype": null,
+        "english_label": "rai_sniper",
+        "evidence": [
+          "data/enemies/appearances.json#models/rai_sniper"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "bac442a34a5b4e3202a76ff654250a9250452dacc5e5d606ca821e55a74e8425"
+    },
+    {
+      "id": "enemy-view-rai-sniper-7",
+      "kind": "assets",
+      "title": "File:TD2-Enemy-RaiSniper-Angle315-View.webp",
+      "namespace": 6,
+      "source": "assets/enemies/TD2-Enemy-RaiSniper-Angle315-View.webp",
+      "ownership": "generated",
+      "generator": "tools.enemy_reader.artwork@v1",
+      "related_entity": null,
+      "asset_relationships": [],
+      "change_reason": "敌人图鉴",
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Enemy",
+        "subtype": null,
+        "english_label": "rai_sniper",
+        "evidence": [
+          "data/enemies/appearances.json#models/rai_sniper"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "efffa64e92f4f52bfceeaafe9a23b2f92e7fba0aa080cba6af83dfbc4394f57c"
+    },
+    {
+      "id": "enemy-view-rai-thrower-0",
+      "kind": "assets",
+      "title": "File:TD2-Enemy-RaiThrower-Angle000-View.webp",
+      "namespace": 6,
+      "source": "assets/enemies/TD2-Enemy-RaiThrower-Angle000-View.webp",
+      "ownership": "generated",
+      "generator": "tools.enemy_reader.artwork@v1",
+      "related_entity": null,
+      "asset_relationships": [],
+      "change_reason": "敌人图鉴",
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Enemy",
+        "subtype": null,
+        "english_label": "rai_thrower",
+        "evidence": [
+          "data/enemies/appearances.json#models/rai_thrower"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "b631ff3cd71358b0e0c205c4c64180ada04b6480c3cc5cfbcfbe2698d923175a"
+    },
+    {
+      "id": "enemy-view-rai-thrower-1",
+      "kind": "assets",
+      "title": "File:TD2-Enemy-RaiThrower-Angle045-View.webp",
+      "namespace": 6,
+      "source": "assets/enemies/TD2-Enemy-RaiThrower-Angle045-View.webp",
+      "ownership": "generated",
+      "generator": "tools.enemy_reader.artwork@v1",
+      "related_entity": null,
+      "asset_relationships": [],
+      "change_reason": "敌人图鉴",
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Enemy",
+        "subtype": null,
+        "english_label": "rai_thrower",
+        "evidence": [
+          "data/enemies/appearances.json#models/rai_thrower"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "35ccf8691347d4772697d49f8e8e438e500a72c7ade7ec8796d6ba29df6b01d6"
+    },
+    {
+      "id": "enemy-view-rai-thrower-2",
+      "kind": "assets",
+      "title": "File:TD2-Enemy-RaiThrower-Angle090-View.webp",
+      "namespace": 6,
+      "source": "assets/enemies/TD2-Enemy-RaiThrower-Angle090-View.webp",
+      "ownership": "generated",
+      "generator": "tools.enemy_reader.artwork@v1",
+      "related_entity": null,
+      "asset_relationships": [],
+      "change_reason": "敌人图鉴",
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Enemy",
+        "subtype": null,
+        "english_label": "rai_thrower",
+        "evidence": [
+          "data/enemies/appearances.json#models/rai_thrower"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "5541e813e13453e01442d6b606f9f482dd219e5852738c73be52f87fe99a2e93"
+    },
+    {
+      "id": "enemy-view-rai-thrower-3",
+      "kind": "assets",
+      "title": "File:TD2-Enemy-RaiThrower-Angle135-View.webp",
+      "namespace": 6,
+      "source": "assets/enemies/TD2-Enemy-RaiThrower-Angle135-View.webp",
+      "ownership": "generated",
+      "generator": "tools.enemy_reader.artwork@v1",
+      "related_entity": null,
+      "asset_relationships": [],
+      "change_reason": "敌人图鉴",
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Enemy",
+        "subtype": null,
+        "english_label": "rai_thrower",
+        "evidence": [
+          "data/enemies/appearances.json#models/rai_thrower"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "f45640bbb8a1e40aeb0af6d0b52ea4342e6a795e0f5707346a2ebfb897c65b6b"
+    },
+    {
+      "id": "enemy-view-rai-thrower-4",
+      "kind": "assets",
+      "title": "File:TD2-Enemy-RaiThrower-Angle180-View.webp",
+      "namespace": 6,
+      "source": "assets/enemies/TD2-Enemy-RaiThrower-Angle180-View.webp",
+      "ownership": "generated",
+      "generator": "tools.enemy_reader.artwork@v1",
+      "related_entity": null,
+      "asset_relationships": [],
+      "change_reason": "敌人图鉴",
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Enemy",
+        "subtype": null,
+        "english_label": "rai_thrower",
+        "evidence": [
+          "data/enemies/appearances.json#models/rai_thrower"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "124c931b19ff6227846fe7337f9e720aad289145ab6cb8272a03c888010893d0"
+    },
+    {
+      "id": "enemy-view-rai-thrower-5",
+      "kind": "assets",
+      "title": "File:TD2-Enemy-RaiThrower-Angle225-View.webp",
+      "namespace": 6,
+      "source": "assets/enemies/TD2-Enemy-RaiThrower-Angle225-View.webp",
+      "ownership": "generated",
+      "generator": "tools.enemy_reader.artwork@v1",
+      "related_entity": null,
+      "asset_relationships": [],
+      "change_reason": "敌人图鉴",
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Enemy",
+        "subtype": null,
+        "english_label": "rai_thrower",
+        "evidence": [
+          "data/enemies/appearances.json#models/rai_thrower"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "b55c7dd0f4bfab577ce621e3df190d97dae502b8f9ae02f30f2c38b1dfbdb560"
+    },
+    {
+      "id": "enemy-view-rai-thrower-6",
+      "kind": "assets",
+      "title": "File:TD2-Enemy-RaiThrower-Angle270-View.webp",
+      "namespace": 6,
+      "source": "assets/enemies/TD2-Enemy-RaiThrower-Angle270-View.webp",
+      "ownership": "generated",
+      "generator": "tools.enemy_reader.artwork@v1",
+      "related_entity": null,
+      "asset_relationships": [],
+      "change_reason": "敌人图鉴",
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Enemy",
+        "subtype": null,
+        "english_label": "rai_thrower",
+        "evidence": [
+          "data/enemies/appearances.json#models/rai_thrower"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "4ba47c7c9536fff902e04253c6ab45cca97ab0675db593ab2ac9ccf4e035df7d"
+    },
+    {
+      "id": "enemy-view-rai-thrower-7",
+      "kind": "assets",
+      "title": "File:TD2-Enemy-RaiThrower-Angle315-View.webp",
+      "namespace": 6,
+      "source": "assets/enemies/TD2-Enemy-RaiThrower-Angle315-View.webp",
+      "ownership": "generated",
+      "generator": "tools.enemy_reader.artwork@v1",
+      "related_entity": null,
+      "asset_relationships": [],
+      "change_reason": "敌人图鉴",
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Enemy",
+        "subtype": null,
+        "english_label": "rai_thrower",
+        "evidence": [
+          "data/enemies/appearances.json#models/rai_thrower"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "1010da84a047b851722011c65b49505b70ee05afdfb6fecc2a1959f3d9a3f491"
+    },
+    {
+      "id": "enemy-parts-rai-thrower",
+      "kind": "assets",
+      "title": "File:TD2-Enemy-RaiThrower-PartsAtlas.webp",
+      "namespace": 6,
+      "source": "assets/enemies/TD2-Enemy-RaiThrower-PartsAtlas.webp",
+      "ownership": "generated",
+      "generator": "tools.enemy_reader.artwork@v1",
+      "related_entity": null,
+      "asset_relationships": [],
+      "change_reason": "敌人图鉴",
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Enemy",
+        "subtype": null,
+        "english_label": "rai_thrower",
+        "evidence": [
+          "data/enemies/appearances.json#models/rai_thrower"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "26b16a0aec71c35622fae5f01487238c8418ddfbe074d7921d3c9c0869ea6970"
+    },
+    {
       "id": "enemy-atlas-reader",
       "kind": "modules",
       "title": "Module:TD2敌人图鉴",
@@ -66320,6 +67310,7 @@
       "generator": "tools.enemy_reader.artwork@v1",
       "related_entity": null,
       "asset_relationships": [
+        "enemy-parts-amb-lootgoblin",
         "enemy-parts-amb-rusher",
         "enemy-parts-bla-controller",
         "enemy-parts-bla-engineer",
@@ -66368,6 +67359,7 @@
         "enemy-parts-mil-rpg",
         "enemy-parts-mil-tank",
         "enemy-parts-mil-thrower",
+        "enemy-parts-rai-thrower",
         "enemy-parts-rik-heavyweapons",
         "enemy-parts-rik-sniper",
         "enemy-parts-rik-stationarymg",
@@ -66384,6 +67376,14 @@
         "enemy-view-amb-assault-5",
         "enemy-view-amb-assault-6",
         "enemy-view-amb-assault-7",
+        "enemy-view-amb-lootgoblin-0",
+        "enemy-view-amb-lootgoblin-1",
+        "enemy-view-amb-lootgoblin-2",
+        "enemy-view-amb-lootgoblin-3",
+        "enemy-view-amb-lootgoblin-4",
+        "enemy-view-amb-lootgoblin-5",
+        "enemy-view-amb-lootgoblin-6",
+        "enemy-view-amb-lootgoblin-7",
         "enemy-view-amb-rusher-0",
         "enemy-view-amb-rusher-1",
         "enemy-view-amb-rusher-2",
@@ -66998,6 +67998,38 @@
         "enemy-view-npc-turret-mortar-0",
         "enemy-view-npc-turret-sniper-0",
         "enemy-view-player-decoy-distraction-male-0",
+        "enemy-view-rai-assault-0",
+        "enemy-view-rai-assault-1",
+        "enemy-view-rai-assault-2",
+        "enemy-view-rai-assault-3",
+        "enemy-view-rai-assault-4",
+        "enemy-view-rai-assault-5",
+        "enemy-view-rai-assault-6",
+        "enemy-view-rai-assault-7",
+        "enemy-view-rai-rusher-0",
+        "enemy-view-rai-rusher-1",
+        "enemy-view-rai-rusher-2",
+        "enemy-view-rai-rusher-3",
+        "enemy-view-rai-rusher-4",
+        "enemy-view-rai-rusher-5",
+        "enemy-view-rai-rusher-6",
+        "enemy-view-rai-rusher-7",
+        "enemy-view-rai-sniper-0",
+        "enemy-view-rai-sniper-1",
+        "enemy-view-rai-sniper-2",
+        "enemy-view-rai-sniper-3",
+        "enemy-view-rai-sniper-4",
+        "enemy-view-rai-sniper-5",
+        "enemy-view-rai-sniper-6",
+        "enemy-view-rai-sniper-7",
+        "enemy-view-rai-thrower-0",
+        "enemy-view-rai-thrower-1",
+        "enemy-view-rai-thrower-2",
+        "enemy-view-rai-thrower-3",
+        "enemy-view-rai-thrower-4",
+        "enemy-view-rai-thrower-5",
+        "enemy-view-rai-thrower-6",
+        "enemy-view-rai-thrower-7",
         "enemy-view-rik-assault-0",
         "enemy-view-rik-assault-1",
         "enemy-view-rik-assault-2",
@@ -67274,6 +68306,7 @@
         "enemy-view-und-thrower-7",
         "ui-enemy-classes",
         "ui-enemy-devices",
+        "ui-enemy-looter",
         "ui-enemy-navigation"
       ],
       "change_reason": "敌人图鉴"

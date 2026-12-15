@@ -38,8 +38,8 @@ assert.equal(reader.mw.td2EditorEntryPolicy.forms[0].runtime.exportName,'td2Edit
         config = json.loads((ROOT / 'publishing/reader-editor-production.json').read_text(encoding='utf8'))
         resources = [r for r in plan if not r['source'].startswith('wiki/')]
         atlas = [r for r in resources if r['title'].startswith('Gadget:TD2EnemyAtlas')]
-        self.assertEqual(len(atlas),76)
-        self.assertEqual(sum('AtlasData-' in r['title'] for r in atlas),74)
+        self.assertEqual(len(atlas),78)
+        self.assertEqual(sum('AtlasData-' in r['title'] for r in atlas),76)
         for r in atlas:
             self.assertIn('-'+r['sha256'][:20]+'.', r['title'])
         self.assertEqual(len(resources)-len(atlas), 5 + len(config['resource_naming']['gadgets']) * 2)

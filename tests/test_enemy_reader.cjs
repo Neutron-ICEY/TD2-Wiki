@@ -92,13 +92,40 @@ test('pending data is shared and recently read groups survive eviction',async()=
   assert.notEqual(b,load('b'));
 });
 
+test('switching cards starts all known resources and discards a late selection',async()=>{
+  const pending=new Map(),starts=[];
+  const load=key=>{starts.push(key);return new Promise(resolve=>pending.set(key,resolve));};
+  const env={requestId:0,root:{dataset:{}},q:()=>({}),active:null,I:{roles:['普通','精英']},
+    asset:'',step:0,load,request:load,portrait:async path=>{starts.push(path);}};
+  const show=reader('show',env);
+  const first=show({id:'one',a:'old',shard:'d-1',r:'精英',route:['first',true,3,6]});
+  assert.deepEqual(starts,['art/first/0.webp','d-1','m-6','art/first/0.json']);
+  const second=show({id:'two',a:'new',shard:'d-2',r:'普通',route:['second',false,0,null]});
+  assert.deepEqual(starts.slice(4),['art/second/0.webp','d-2','m-0']);
+  pending.get('d-1')({});
+  pending.get('m-6')({});
+  pending.get('art/first/0.json')({});
+  await first;
+  assert.equal(env.active,null);
+  assert.equal(env.root.dataset.current,undefined);
+  // A detached mount invalidates the remaining request before its completion.
+  env.requestId++;
+  pending.get('d-2')({});
+  pending.get('m-0')({});
+  await second;
+  assert.equal(env.root.dataset.current,undefined);
+});
+
 test('an unregistered image releases the loading state and shows the fallback',async()=>{
   const stage={dataset:{}},ghost={hidden:true},picture={hidden:false};
   const nodes={'#ea-stage':stage,'.ea-portrait':picture,'.ea-ghost':ghost,
     '.ea-overlay':{replaceChildren(){}},'#ea-comment':{},'#ea-markers':{replaceChildren(){}}};
-  const env={asset:'unknown',frameId:0,patchId:0,media(){throw Error('missing');},
+  let missing;
+  const env={asset:'unknown',frameId:0,patchId:0,portrait:null,pins:[],media(path){missing=path;throw Error('missing');},
     Image:class {},q:s=>nodes[s],details(){},loaded:true};
+  env.localPortrait=reader('localPortrait',env);
   await reader('rotate',env)(0);
+  assert.equal(missing,'art/unknown/0.webp');
   assert.equal(stage.dataset.state,'fallback');
   assert.equal(ghost.hidden,false);
   assert.equal(picture.hidden,true);

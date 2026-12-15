@@ -9,13 +9,16 @@ from tools.brand_sets.equipment import asset_image_name
 from tools.identity import ROOT, raw_json
 from tools.publish.bundle import require, title_key
 from tools.publish.distribution import asset_reasons, load
+from . import DEFAULT_WORK
 
-WORK = ROOT/'dist/enemy-reader-26862566-01'
+FRAME = (1080,768)
+WORK = ROOT/DEFAULT_WORK
 SOURCE = 'data/enemies/appearances.json'
 GEN = 'tools.enemy_reader.artwork@v1'
 SHEETS = {'initial.png':'ui-enemy-navigation', 'classes.png':'ui-enemy-classes',
-          'devices.png':'ui-enemy-devices'}
+          'devices.png':'ui-enemy-devices','looter.png':'ui-enemy-looter'}
 DEVICE = 'TD2-UI-EnemyDevices-Icon.png'
+LOOTER = 'TD2-UI-EnemyLooter-Icon.png'
 MODULE = 'wiki/modules/TD2敌人图鉴.lua'
 ARTICLE = 'wiki/pages/enemies/敌人图鉴.wiki'
 
@@ -45,6 +48,7 @@ def references(plan):
 def render(root, work):
     plan = raw_json(root/SOURCE)
     hd = raw_json(work/'hd/manifest.json')
+    require(tuple(hd['size'])==FRAME,'Review atlas frame dimensions')
     require(plan['build']==hd['build'] and set(hd['models'])==set(plan['models']), 'Stale atlas artwork')
     registry = raw_json(root/'publishing/registry.json')
     retained = [e for e in registry['entries'] if e.get('generator')!=GEN]
@@ -66,9 +70,10 @@ def render(root, work):
             naming=dict(scheme='td2-en-v1',category=category,subtype=None,english_label=label,
                         evidence=evidence,status='ready'),content_sha256=sha256(body).hexdigest())
 
-    device = (root/'assets/enemies'/DEVICE).read_bytes()
-    require(sha256(device).hexdigest()==plan['sprites']['devices.png'], 'Changed device sprite')
-    image(SHEETS['devices.png'],DEVICE,'UI','Enemy Devices',device,[SOURCE+'#sprites','tools/enemy_reader/sprites.py'])
+    for key,filename,label in [('devices.png',DEVICE,'Enemy Devices'),('looter.png',LOOTER,'Enemy Looter')]:
+        sprite = (root/'assets/enemies'/filename).read_bytes()
+        require(sha256(sprite).hexdigest()==plan['sprites'][key], 'Changed sprite '+key)
+        image(SHEETS[key],filename,'UI',label,sprite,[SOURCE+'#sprites','tools/enemy_reader/sprites.py'])
     for name in ('initial.png','classes.png'):
         entry = registered[SHEETS[name]]
         require(sha256((root/entry['source']).read_bytes()).hexdigest()==entry['content_sha256']==plan['sprites'][name],

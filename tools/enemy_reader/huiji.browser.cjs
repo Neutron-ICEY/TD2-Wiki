@@ -35,16 +35,16 @@ for(const row of plan.filter(r=>r.title.startsWith('Gadget:TD2EnemyAtlas')||/^Ga
     assert(files.has(name) && row.dependencies.includes('File:'+name));
   }
 }
-assert.equal(raw.size,78);
+assert.equal(raw.size,80);
 {
   const reader = raw.get('Gadget:TD2Reader.js').toString();
-  assert.match(reader,/var atlasRelease = \{"script":"Gadget:TD2EnemyAtlasRuntime-[a-f0-9]{20}\.js","style":"Gadget:TD2EnemyAtlasStyle-[a-f0-9]{20}\.css"\};/);
+  assert.match(reader,/var atlasRelease = \{"first":"Gadget:TD2EnemyAtlasData-[a-f0-9]{20}\.js","script":"Gadget:TD2EnemyAtlasRuntime-[a-f0-9]{20}\.js","style":"Gadget:TD2EnemyAtlasStyle-[a-f0-9]{20}\.css"\};/);
   assert.equal(reader.replace(/var atlasRelease = \{[^}]+\};/, 'var atlasRelease = null;'),
     fs.readFileSync(path.join(root,'ui/brand-sets/brand-sets.js'),'utf8'), 'Use the assembled candidate Reader');
   for(const target of Object.values(JSON.parse(reader.match(/var atlasRelease = (\{[^}]+\});/)[1])))assert(raw.has(target));
 }
-assert.equal(images.size,959);
-assert.equal(new Set(images.values()).size,952);
+assert.equal(images.size,1001);
+assert.equal(new Set(images.values()).size,994);
 const expected={};
 for(const [key,value] of Object.entries(original)){
   if(key.startsWith('pins-'))value.forEach((frame,i)=>{
@@ -55,10 +55,10 @@ for(const [key,value] of Object.entries(original)){
 assert.equal(expanded.index.poster,images.get('art/cle_tank/0.webp'));
 delete expanded.index.poster;
 assert.deepEqual(expanded,expected);
-assert.equal(Object.keys(expanded).filter(k=>k.startsWith('art/')).length,470);
+assert.equal(Object.keys(expanded).filter(k=>k.startsWith('art/')).length,486);
 const html=execFileSync(process.env.TD2_PYTHON,['-B','-c',
   'from tools.enemy_reader.package import runtime,escape;from pathlib import Path; l=runtime();l.globals().mw=l.table(text=l.table(nowiki=escape));print(l.execute(Path("wiki/modules/TD2敌人图鉴.lua").read_bytes()).render())'
-],{encoding:'utf8'}).replace(/\[\[File:([^|]+)\|[^\]]+\]\]/,'<img src="/wiki/Special:FilePath/$1" width="600" style="max-width:100%">');
+],{encoding:'utf8'}).replace(/\[\[File:([^|]+)\|[^\]]+\]\]/,'<img src="/td2/uploads/f/ff/$1?revision=1" width="1080" height="768" style="max-width:100%">');
 assert(html.includes('净化者 · 肉盾') && html.includes('ea-static') && !html.includes('[[File:'));
 const origin='http://127.0.0.1:8767';
 function mediawiki(){
@@ -82,7 +82,24 @@ function documentPage(article){
     '<script src="/index.php?title=Gadget:TD2Reader.js&action=raw&ctype=text/javascript"></script></body></html>';
 }
 const requests=[],errors=[];
-let fault='';
+let fault='',barrier;
+function concurrent(n,accept){
+  const seen=new Set();
+  let release;
+  const pending=new Promise(resolve=>{release=resolve;});
+  const timer=setTimeout(()=>{errors.push('serial requests: '+[...seen]);release();},4000);
+  barrier=name=>{
+    if(!accept(name))return;
+    seen.add(name);
+    if(seen.size===n){
+      clearTimeout(timer);
+      barrier=null;
+      release();
+    }
+    return pending;
+  };
+  return seen;
+}
 async function serve(r){
   const u=new URL(r.request().url());
   if(u.origin!==origin)return r.abort();
@@ -93,15 +110,20 @@ async function serve(r){
     assert.equal(u.searchParams.get('ctype'),type);
     const body=raw.get(title);
     if(title.includes('EnemyAtlas'))requests.push([title,body.length]);
+    await barrier?.(title);
     if(fault==='corrupt'&&title.includes('AtlasData-')){
       fault='';
       return r.fulfill({body:JSON.stringify(require('node:zlib').gzipSync('{}').toString('base64')),contentType:type});
     }
     return r.fulfill({body,contentType:type});
   }
-  if(u.pathname.startsWith('/wiki/Special:FilePath/')){
+  if(u.pathname.startsWith('/wiki/Special:FilePath/')||u.pathname.startsWith('/td2/uploads/')){
     const name=decodeURIComponent(u.pathname.split('/').at(-1)), row=files.get(name);
     assert(row,name);
+    await barrier?.(name);
+    if(fault==='poster'&&u.pathname.startsWith('/td2/uploads/')){
+      return r.fulfill({status:404,body:''});
+    }
     const body=fs.readFileSync(row.source);
     assert.equal(sha(body),row.content_sha256);
     if(row.id.startsWith('enemy-')||row.id.startsWith('ui-enemy-'))requests.push([name,body.length]);
@@ -128,8 +150,12 @@ async function main(){
     for(const width of [1920,1440,1280,390,320]){
       await page.setViewportSize({width,height:width<500?844:1080});
       await page.emulateMedia({reducedMotion:width===320?'reduce':'no-preference'});
+      const boot=concurrent(3,t=>t.includes('TD2EnemyAtlas'));
       await go('/atlas');
       await ready();
+      assert.equal(boot.size,3);
+      assert.equal(requests.filter(([p])=>p.endsWith('.webp')).length,1);
+      assert.equal(await page.getAttribute('.ea-portrait','src'),origin+'/td2/uploads/f/ff/'+images.get('art/cle_tank/0.webp')+'?revision=1');
       await page.locator('.ea-numbers[data-case]').waitFor();
       await page.evaluate(()=>document.fonts.ready);
       const measure=await page.evaluate(()=>{
@@ -191,11 +217,72 @@ async function main(){
       remounts.push({width,restored});
       assert.equal(requests.filter(([p])=>p.includes('AtlasRuntime-')).length,1);
     }
+    await go('/atlas');
+    await ready();
+    const turn=concurrent(4,t=>t.includes('AtlasData-')||t.endsWith('.webp'));
+    requests.length=0;
+    await page.getByRole('button',{name:/^控制员 · 净化者/}).click();
+    await page.locator('#ea-stage[data-state=ready][data-frame="cle_controller/0"]').waitFor();
+    await page.locator('.ea-numbers[data-case]').waitFor();
+    assert.equal(turn.size,4);
+    assert.equal(requests.filter(([p])=>p.includes('AtlasData-')).length,3);
+    assert.deepEqual(requests.map(([p])=>p).filter(p=>p.endsWith('.webp')),[images.get('art/cle_controller/0.webp')]);
     const uid='6B33C8FE5A2E54AD000381EC61DDEE03';
     await go('/atlas#'+uid);
     await ready();
     const deepLink=await page.getAttribute('.td2-atlas','data-current');
     assert.equal(deepLink,uid);
+    const checked=[];
+    for(const width of [1440,390]){
+      await page.setViewportSize({width,height:width===390?844:1080});
+      await go('/atlas');
+      await ready();
+      await page.selectOption('#ea-side','96C6A7A35BE7139B0003CBC0904583C5');
+      assert.equal(await page.locator('#ea-total b').innerText(),'4');
+      if(await page.locator('[data-expand]').isVisible())await page.locator('[data-expand]').click();
+      await page.waitForFunction(()=>document.querySelectorAll('.ea-cards button').length===4);
+      const cards=await page.locator('.ea-cards button').allTextContents();
+      assert.deepEqual(cards.sort(),['突击兵','猛击兵','狙击手','掷弹兵'].map(n=>n+'掠夺者').sort());
+      assert.equal(await page.locator('.ea-cards small .ea-icon').count(),0);
+      await page.selectOption('#ea-side','');
+      for(const [model,name] of Object.entries({rai_assault:'突击兵',rai_rusher:'猛击兵',rai_sniper:'狙击手',rai_thrower:'掷弹兵',amb_lootgoblin:'拾荒者'})){
+        const goblin=model==='amb_lootgoblin';
+        const id=Object.entries(original).filter(([k])=>k.startsWith('d-')).flatMap(([,r])=>Object.entries(r)).find(([,card])=>card?.model===model)[0];
+        await page.evaluate(id=>{location.hash=id;},id);
+        await page.locator('#ea-stage[data-state=ready][data-frame="'+model+'/0"]').waitFor();
+        assert.equal(await page.locator('#ea-name h2').innerText(),name);
+        assert.equal(await page.locator('#ea-name .ea-faction').innerText(),goblin?'伏击者':'掠夺者');
+        assert.equal(await page.locator('#ea-name .ea-emblem').count(),goblin?1:0);
+        await page.locator('.ea-numbers[data-case]').waitFor();
+        assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0);
+        await page.screenshot({path:path.join(out,model+'-'+width+'.png'),fullPage:true});
+        for(let n=1;n<=8;n++){
+          await page.locator('.ea-track input').press('ArrowRight');
+          await page.locator('#ea-stage[data-state=ready][data-frame="'+model+'/'+(n%8)+'"]').waitFor();
+          if(n===4 && (goblin||model==='rai_thrower')){
+            await page.locator('[data-damage=all]').click();
+            await page.waitForFunction(()=>+document.querySelector('.ea-patches')?.dataset.mask>0);
+            await page.screenshot({path:path.join(out,model+'-parts-'+width+'.png'),fullPage:true});
+            await page.locator('[data-damage=reset]').click();
+          }
+        }
+        checked.push({id,model,name,width});
+      }
+      for(const [query,count] of [['Raiders',4],['掠夺者',5],['Loot Goblin',1],['拾荒者',1]]){
+        await page.locator('#ea-query').fill(query);
+        await page.waitForFunction(n=>document.querySelectorAll('.ea-cards button').length===n,count);
+        const found=await page.locator('.ea-cards button').allTextContents();
+        if(count===1)assert.deepEqual(found,['拾荒者']);
+        else assert.deepEqual(found.filter(x=>cards.includes(x)).sort(),cards);
+      }
+    }
+    await go('/atlas#FD03612365E84A940003CD60A4D3643B');
+    await page.locator('#ea-stage[data-state=ready][data-frame="amb_lootgoblin/0"]').waitFor();
+    assert.equal(await page.getAttribute('.td2-atlas','data-current'),'BF7470CE5B73D66800030A1DC3720BF1');
+    fault='poster';
+    await go('/atlas');
+    await ready();
+    assert.equal(await page.getAttribute('.ea-portrait','src'),'/wiki/Special:FilePath/'+images.get('art/cle_tank/0.webp'));
     fault='corrupt';
     await go('/atlas');
     await page.getByText('重新加载图鉴').waitFor();
@@ -231,7 +318,7 @@ async function main(){
     assert.deepEqual(errors,[]);
     fs.writeFileSync(path.join(out,'report.json'),JSON.stringify({widths,errors,plain,images:images.size,
       pins:Object.keys(expanded).filter(k=>k.startsWith('art/')).length,
-      data:[...raw.keys()].filter(k=>k.includes('AtlasData-')).length,corruptionRetry,remounts,deepLink,staticCover,fallback},null,2));
+      checked,concurrent:[...turn],data:[...raw.keys()].filter(k=>k.includes('AtlasData-')).length,corruptionRetry,remounts,deepLink,staticCover,fallback},null,2));
   }finally{await browser.close();}
 }
 main().catch(e=>{console.error(e);process.exitCode=1;});

@@ -20,7 +20,7 @@ export function cached(limit,signal,read){
   };
 }
 
-export async function mount(root,signal,request,media) {
+export async function mount(root,signal,request,media,portrait) {
 const listen=(type,callback)=>root.addEventListener(type,callback,{signal});
 const q=(s,p=root)=>p.querySelector(s), all=(s,p=root)=>Array.from(p.querySelectorAll(s));
 const html=s=>String(s==null?'—':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -72,7 +72,7 @@ function init(data) {
     const glyph=classes[cls][1].unitIcons?.[id]??classes[cls][1].icon;
     const [native,side]=factions[fac];
     const profile=side.parent?side.hint:classes[cls][1].profiles?.[id];
-    return {id,n,en,glyph,profile,f:side.parent||native,a:classes[cls][0],r:roles[bits&3],tier:(bits>>10)&3,
+    return {id,n,en,glyph,profile,route:I.routes?.[i],f:side.parent||native,a:classes[cls][0],r:roles[bits&3],tier:(bits>>10)&3,
       tags:tags.filter((t,j)=>bits&(16<<j)),shard:'d-'+Math.ceil(pos/size)};
   });
   I={difficulties:I.difficulties,links:I.links,start,roles,metricsPerFile,factions:Object.fromEntries(factions),classes:Object.fromEntries(classes)};
@@ -280,9 +280,19 @@ async function show(u){
   const token=++requestId;
   q('#ea-live').textContent='';q('#ea-main').hidden=false;delete root.dataset.ready;
   try {
-    const group=await load(u.shard);
+    const same=active?.a===u.a&&category(active)===category(u);
+    const [model,marked,...ranks]=u.route||[];
+    const metric=(same?ranks[I.roles.indexOf(chosenRank)]:null)??ranks[I.roles.indexOf(u.r)]??ranks.find(n=>n!=null);
+    const angle=model===asset?step:0;
+    if(model && !angle && portrait)portrait('art/'+model+'/0.webp').catch(()=>{});
+    // Optional shards share the mount cache. Preserve the normal retry and fallback paths.
+    const [group]=await Promise.all([
+      load(u.shard),
+      metric!=null && load('m-'+metric).catch(()=>null),
+      marked && request('art/'+model+'/'+angle+'.json').catch(()=>null)
+    ]);
     if(token!==requestId)return;
-    if(active?.a!==u.a||category(active)!==category(u))chosenRank='';
+    if(!same)chosenRank='';
     active=u;card=group[u.id];root.dataset.current=u.id;
     role=card.ranks?.[chosenRank]?chosenRank:card.ranks?.[u.r]?u.r:Object.keys(card.ranks||{})[0]||'';results();
     switcher(u);
@@ -579,6 +589,12 @@ function yaw(value){
   if(view<0)rotate(next);
   else paint=requestAnimationFrame(()=>rotate(next));
 }
+async function localPortrait(path){
+  const img=new Image();
+  img.src=media(path);
+  await img.decode();
+  return img;
+}
 async function rotate(i){
   if(!asset)return;
   view=i;preview=null;
@@ -586,15 +602,17 @@ async function rotate(i){
   const stage=q('#ea-stage'),key=asset+'/'+view;
   stage.dataset.state='loading';stage.dataset.frame=key;
   try{
-    const img=new Image();img.src=media('art/'+key+'.webp');img.className='ea-portrait';img.alt=title(active);
+    const path='art/'+key+'.webp';
+    const picture=portrait?portrait(path):localPortrait(path);
     const metadata=async()=>{
       if(!pins.length)return {};
       const path='art/'+key+'.json';
       try{return await request(path);}
       catch(e){return token===frameId?request(path).catch(()=>null):null;}
     };
-    const [,overlay]=await Promise.all([img.decode(),metadata()]);
+    const [img,overlay]=await Promise.all([picture,metadata()]);
     if(token!==frameId)return;
+    img.hidden=false;img.className='ea-portrait';img.alt=title(active);
     shape=overlay||{};q('.ea-portrait').replaceWith(img);q('.ea-ghost').hidden=true;
     q('#ea-comment').textContent='';
     loaded=true;
