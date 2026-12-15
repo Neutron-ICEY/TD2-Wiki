@@ -1351,6 +1351,29 @@
       "asset_relationships": []
     },
     {
+      "id": "site-tier-range",
+      "kind": "pages",
+      "source": "wiki/pages/site/品阶靶场.wiki",
+      "title": "娱乐/品阶靶场",
+      "namespace": 0,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "练习制胜和裹尸布的品阶击杀顺序。",
+      "asset_relationships": []
+    },
+    {
+      "id": "site-tier-range-style",
+      "kind": "pages",
+      "source": "wiki/pages/site/TD2品阶靶场样式.wiki",
+      "title": "Html:TD2品阶靶场样式",
+      "namespace": 274,
+      "related_entity": null,
+      "ownership": "generated",
+      "generator": "tools.tier_range",
+      "change_reason": "品阶靶场按需加载的界面样式。",
+      "asset_relationships": []
+    },
+    {
       "id": "td2-home-style",
       "kind": "pages",
       "source": "wiki/pages/site/TD2首页样式.wiki",
@@ -2749,7 +2772,18 @@
       "namespace": 8,
       "related_entity": null,
       "ownership": "manual",
-      "change_reason": "通过灰机站点自定义页脚汇总 Wiki 授权、工具致谢、协作和站内入口。",
+      "change_reason": "通过灰机站点自定义页脚汇总 Wiki 授权、工具致谢和协作反馈。",
+      "asset_relationships": []
+    },
+    {
+      "id": "site-subnav",
+      "kind": "pages",
+      "source": "wiki/pages/system/Subnav.wiki",
+      "title": "MediaWiki:Subnav",
+      "namespace": 8,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "维护灰机站点顶栏的游戏资料、游戏机制、实用工具和娱乐菜单。",
       "asset_relationships": []
     },
     {
@@ -35532,7 +35566,7 @@
       "id": "site-threat-calculator",
       "kind": "pages",
       "source": "wiki/pages/site/配装仇恨模拟器.wiki",
-      "title": "配装仇恨模拟器",
+      "title": "实用工具/配装仇恨模拟器",
       "namespace": 0,
       "related_entity": null,
       "ownership": "manual",
@@ -35543,7 +35577,7 @@
       "id": "site-threat-calculator-guide",
       "kind": "pages",
       "source": "wiki/pages/site/配装仇恨模拟器使用指南.wiki",
-      "title": "计算器/配装仇恨模拟器/使用指南",
+      "title": "实用工具/配装仇恨模拟器/使用指南",
       "namespace": 0,
       "related_entity": null,
       "ownership": "manual",
@@ -35554,7 +35588,7 @@
       "id": "site-damage-simulator",
       "kind": "pages",
       "source": "wiki/pages/site/配装伤害模拟器.wiki",
-      "title": "配装伤害模拟器",
+      "title": "实用工具/配装伤害模拟器",
       "namespace": 0,
       "related_entity": null,
       "ownership": "manual",
@@ -35565,11 +35599,11 @@
       "id": "site-damage-simulator-guide",
       "kind": "pages",
       "source": "wiki/pages/site/配装伤害模拟器使用指南.wiki",
-      "title": "计算器/配装伤害模拟器/使用指南",
+      "title": "实用工具/配装伤害模拟器/使用指南",
       "namespace": 0,
       "related_entity": null,
       "ownership": "manual",
-      "change_reason": "配装伤害模拟器玩家指南：按斜杠信息架构归入计算器/配装伤害模拟器；图解改用仿真界面与引线标注，不再使用整页截图。",
+      "change_reason": "配装伤害模拟器玩家指南，使用仿真界面与引线标注说明操作。",
       "asset_relationships": []
     },
     {
@@ -35669,12 +35703,12 @@
       "id": "hub-calculators",
       "kind": "pages",
       "source": "wiki/pages/site/hub-calculators.wiki",
-      "title": "计算器",
+      "title": "实用工具",
       "namespace": 0,
       "related_entity": null,
       "ownership": "manual",
       "asset_relationships": [],
-      "change_reason": "现有计算器与指南"
+      "change_reason": "实用工具汇总页，列出两台配装模拟器与各自的使用指南。"
     },
     {
       "id": "hub-versions",

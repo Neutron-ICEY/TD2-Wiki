@@ -33,6 +33,11 @@
       "file": "TD2TierList.js",
       "source": "ui/tier-list/app.js"
     },
+    "tier_range": {
+      "title": "Gadget:TD2TierRange.js",
+      "file": "TD2TierRange.js",
+      "source": "ui/tier-range/app.js"
+    },
     "gadgets": [
       {
         "name": "TD2P16SandboxStyle",
@@ -126,6 +131,8 @@
   "content_ids": [
     "site-tier-list-style",
     "site-tier-list",
+    "site-tier-range-style",
+    "site-tier-range",
     "reader-material-page-01",
     "reader-material-page-02",
     "reader-material-page-03",

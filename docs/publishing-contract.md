@@ -82,11 +82,11 @@ baseline 和图片回执继续保存最后确认的线上旧地址，不能用�
 
 正式源、资源名和 Gadget 定义由 `reader-editor-production.json` 登记。站点深色公共样式为 `MediaWiki:Common.css`，namespace 8、content_model 为 css。
 
-`resource_naming.tier_list` 登记按需加载的 `Gadget:TD2TierList.js`，默认 Reader 脚本列表只包含公共入口。`resource-plan.json` 在排名脚本下列出图片依赖，在「娱乐/从夯到拉」页面下列出排名脚本、Reader 资源、局部样式和边框模板。
+`resource_naming.tier_list` 和 `resource_naming.tier_range` 分别登记按需加载的 `Gadget:TD2TierList.js` 和 `Gadget:TD2TierRange.js`，默认 Reader 脚本列表只包含公共入口。`resource-plan.json` 在各脚本下列出图片依赖，在「娱乐/从夯到拉」和「娱乐/品阶靶场」页面下列出各自的脚本、局部样式与 Reader 资源。排名页另依赖边框模板。
 
 敌人图鉴的正文只调用 `Module:TD2敌人图鉴` 输出静态封面。Reader 仅在有图鉴根节点且支持作用域样式、解压和摘要校验时并行读取独立脚本、样式和首屏数据。`resource_naming.enemy_atlas` 登记三类不可变资源，标题取构建正文 SHA-256 的前 20 位。灰机保存时可能移除一个末尾换行，回执分别记录候选与实存正文的摘要。Runtime 固定引用同一批次的索引、明细、搜索和标注数据。每个数据页的正文是 gzip 压缩后经 Base64 编码的 JSON 字符串，客户端解压后核对完整摘要、结构版本和游戏版本。切换配置时并行请求明细、所选阶级成长、模型标注与当前正面图。首屏复用 Lua 封面的原尺寸地址，文件名或解码尺寸不符时回退到登记的 `Special:FilePath`。其他视角、检索和透明部件图集仅按需加载。同名异文停止发布，保留旧代资源供缓存中的入口使用。
 
-切换入口前，逐页核实所有新发布或复用的 `Gadget:*.js`，包括 Reader、Editor、计算器入口、Shell、Runtime、Worker、数据分片和按需加载的 `TD2TierList.js`。文件名含内容哈希、固定修订或正文未变均须核验。
+切换入口前，逐页核实所有新发布或复用的 `Gadget:*.js`，包括 Reader、Editor、计算器入口、Shell、Runtime、Worker、数据分片和按需加载的娱乐页脚本。文件名含内容哈希、固定修订或正文未变均须核验。
 
 - **编辑权限**。结合命名空间限制、用户组实际授权和单页保护，确认普通用户（含认证用户）无法编辑。灰机 Gadget 默认要求 `gadgets-edit`，满足要求即可沿用。缺少单页 `edit=sysop` 本身不阻断发布。
 - **实际加载**。核对来源、登记、标题、修订和正文摘要。按实际通道验证 ResourceLoader 模块及其依赖，或回读实际 raw 地址的响应类型和完整正文。若平台对 JavaScript 响应另有保护要求，须满足后再接入。编辑限制与脚本可加载性分别核验。

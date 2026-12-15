@@ -3,4 +3,7 @@
 * [[{{TD2页面地址|weapon-index}}|武器]] · 武器型号、具名、奇特与特有武器
 * [[{{TD2页面地址|skill-index}}|技能]] · 技能家族及变体
 * [[{{TD2页面地址|prototype-index}}|原型]] · 原型装备的升级、强化与原型方案
+* [[{{TD2页面地址|enemy-atlas}}|敌人图鉴]] · 势力、兵种与品阶
+* [[{{TD2页面地址|crafting-acquisition-guide}}|制作与获取]] · 装备获取、制作与图纸
+* [[{{TD2页面地址|resource-index}}|资源]] · 制作与优化材料、容量与升级
 </div>

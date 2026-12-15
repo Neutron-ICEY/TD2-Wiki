@@ -389,7 +389,8 @@ async function compareSimulator(browser, report) {
 
 // The frozen report records only link counts, so pin the expected preview hrefs to the current hub pages.
 const hubLinks = {
-  'hub-reference': ['equipment-index.html', 'weapon-index.html', 'skill-index.html', 'prototype.html'],
+  'hub-reference': ['equipment-index.html', 'weapon-index.html', 'skill-index.html', 'prototype.html',
+    'https://td2.huijiwiki.com/wiki/' + encodeURIComponent('敌人图鉴'), 'crafting-acquisition.html', 'resources.html'],
   'hub-mechanics': ['threat.html', 'paradox.html'],
   'hub-calculators': ['../../sim/', 'guide.html', '../../threat/', 'threat-guide.html'],
   'hub-versions': ['https://www.ubisoft.com/en-us/game/the-division/the-division-2/news-updates/3PTrbamgqs4rzoxSJ3bKQd/the-division-2-spearfall']

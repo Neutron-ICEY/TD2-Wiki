@@ -1,0 +1,112 @@
+'use strict';
+// node tests/site-navigation.browser.cjs <tools.frontend_review --sim-build output> <screenshots>
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const {chromium} = require('playwright');
+
+const dist = path.resolve(__dirname, '../dist') + path.sep;
+const root = fs.realpathSync(process.argv[2]);
+const shots = path.resolve(process.argv[3]);
+assert(root.startsWith(dist) && shots.startsWith(dist));
+const base = 'http://127.0.0.1';
+const articles = base + '/pages/a/';
+
+async function check() {
+  const browser = await chromium.launch({channel:'msedge', chromiumSandbox:true});
+  try {
+    const context = await browser.newContext({viewport:{width:1440,height:960}});
+    const errors = [];
+    await context.route('**/*', route => {
+      const url = new URL(route.request().url());
+      if (url.origin !== base) return route.abort();
+      const file = path.resolve(root, '.' + decodeURIComponent(url.pathname) +
+        (url.pathname.endsWith('/') ? 'index.html' : ''));
+      if (!file.startsWith(root + path.sep) || !fs.existsSync(file) || fs.realpathSync(file) !== file) {
+        if (url.pathname !== '/favicon.ico') errors.push(url.pathname);
+        return route.abort();
+      }
+      return route.fulfill({path:file, ...(file.endsWith('.mjs') ? {contentType:'text/javascript'} : {})});
+    });
+    const page = await context.newPage();
+    page.setDefaultTimeout(12000);
+    page.on('pageerror', err => errors.push(err.message));
+    await page.goto(articles + 'site.html');
+    const footer = page.locator('.td2-site-footer');
+    assert.equal(await footer.locator(':scope > div').count(), 2);
+    assert.equal(await footer.locator('a[href^="https://"]').count(), 7);
+    const hrefs = selector => page.locator(selector).evaluateAll(links => links.map(a => a.getAttribute('href')));
+    const nav = page.locator('.preview-subnav');
+    assert.deepEqual(await nav.locator('button').allTextContents(), ['游戏资料', '游戏机制', '实用工具', '娱乐']);
+    const wiki = 'https://td2.huijiwiki.com/wiki/';
+    const groups = [
+      ['equipment-index.html','weapon-index.html','skill-index.html','prototype.html',wiki+'敌人图鉴',
+        'crafting-acquisition.html','hub-reference.html'],
+      ['threat.html','paradox.html','hub-mechanics.html'],
+      ['../../sim/','../../threat/'],
+      [wiki+'娱乐/从夯到拉',wiki+'娱乐/品阶靶场'],
+    ];
+    const registry = require('../publishing/registry.json').entries;
+    for (const [i, links] of groups.entries()) {
+      const group = nav.locator('div').nth(i);
+      await group.locator('button').hover();
+      assert(await group.locator('ul').isVisible());
+      const targets = await group.locator('a').evaluateAll(nodes => nodes.map(a => decodeURI(a.getAttribute('href'))));
+      assert.deepEqual(targets, links);
+      for (const href of targets) {
+        const url = new URL(href, articles);
+        if (url.origin === base) {
+          const file = path.join(root, url.pathname, url.pathname.endsWith('/') ? 'index.html' : '');
+          assert(fs.statSync(file).size > 0, href);
+        } else {
+          const row = registry.find(r => r.title === href.slice(wiki.length) && r.namespace === 0);
+          assert(row && fs.statSync(path.join(__dirname, '..', row.source)).size > 0, href);
+        }
+      }
+      await page.screenshot({path:path.join(shots, 'menu-' + i + '.png'),clip:{x:0,y:0,width:1000,height:430}});
+    }
+    await page.mouse.move(10,550);
+    for (const width of [1440, 1024, 928, 820, 660, 480, 390]) {
+      await page.setViewportSize({width,height:960});
+      assert.equal(await footer.evaluate(el => getComputedStyle(el).gridTemplateColumns.split(' ').length),
+        width > 767 ? 2 : 1);
+      assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      await page.screenshot({path:path.join(shots, 'site-' + width + '.png'), fullPage:true});
+      // Frame corner nodes extend past the border. Check the actual label for clipping.
+      const clipped = await page.locator('.td2-home-guide-title').evaluateAll(labels => labels
+        .filter(el => !el.clientWidth || el.scrollWidth > el.clientWidth || el.scrollHeight > el.clientHeight)
+        .map(el => el.textContent));
+      assert.deepEqual(clipped, [], 'Clipped titles at ' + width);
+    }
+    await page.setViewportSize({width:1440,height:960});
+    assert.deepEqual(await hrefs('#实用工具 + ul a'), ['../../sim/', '../../threat/']);
+    assert.deepEqual(await page.locator('.td2-home-guides-head').allTextContents(), ['游戏机制', '实用工具']);
+    await page.goto(articles + 'hub-reference.html');
+    assert.deepEqual((await hrefs('.td2-hub-list a')).map(decodeURI), [...groups[0].slice(0,6), 'resources.html']);
+    await page.goto(articles + 'hub-mechanics.html');
+    assert.deepEqual(await hrefs('.td2-hub-list a'), groups[1].slice(0,2));
+    await page.goto(articles + 'hub-calculators.html');
+    assert.equal(await page.title(), '实用工具');
+    assert.deepEqual(await hrefs('.td2-hub-list a'), ['../../sim/', 'guide.html', '../../threat/', 'threat-guide.html']);
+    for (const [index, title, guide] of [[0, '实用工具/配装伤害模拟器', 'guide.html'], [1, '实用工具/配装仇恨模拟器', 'threat-guide.html']]) {
+      await page.goto(articles + 'site.html');
+      await page.locator('#实用工具 + ul a').nth(index).click();
+      await page.waitForURL(base + (index ? '/threat/' : '/sim/'));
+      assert.equal(await page.title(), title);
+      const tool = page.url();
+      const help = page.locator('[data-sim="lnkGuide"][href]');
+      await help.waitFor();
+      assert.equal(await help.evaluate(a => a.href), articles + guide);
+      await page.goto(articles + guide);
+      assert.equal(await page.title(), title + '/使用指南');
+      assert.equal(await page.locator('#firstHeading h1').innerText(), title.split('/')[1] + ' · 使用指南');
+      const back = page.locator('.mw-parser-output').getByRole('link', {name:title.split('/')[1],exact:true}).first();
+      assert.equal(await back.evaluate(a => a.href), tool);
+    }
+    assert.deepEqual(errors, []);
+    console.log('4 menus, 14 links, home and footer at 7 widths, 3 hubs, both simulators, guides and return links passed.');
+  } finally {
+    await browser.close();
+  }
+}
+check().catch(error => { console.error(error); process.exitCode = 1; });

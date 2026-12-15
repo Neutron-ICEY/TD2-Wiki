@@ -42,7 +42,7 @@ assert.equal(reader.mw.td2EditorEntryPolicy.forms[0].runtime.exportName,'td2Edit
         self.assertEqual(sum('AtlasData-' in r['title'] for r in atlas),76)
         for r in atlas:
             self.assertIn('-'+r['sha256'][:20]+'.', r['title'])
-        self.assertEqual(len(resources)-len(atlas), 5 + len(config['resource_naming']['gadgets']) * 2)
+        self.assertEqual(len(resources)-len(atlas), 6 + len(config['resource_naming']['gadgets']) * 2)
         self.assertEqual(len(plan)-len(resources), len(config['content_ids']))
         sources={row['source'] for row in plan}
         for name in ('TD2效果映射','TD2装备属性数据','TD2奇特装备'):
@@ -60,6 +60,7 @@ assert.equal(reader.mw.td2EditorEntryPolicy.forms[0].runtime.exportName,'td2Edit
         self.assertEqual(styles, ['TD2Reader.css'])
         self.assertNotIn('TD2EditorRuntime.js', scripts)
         self.assertNotIn('TD2TierList.js', scripts)
+        self.assertNotIn('TD2TierRange.js', scripts)
 
     def test_binding_requires_exact_title_bytes_and_positive_revision(self):
         resources = candidate() / 'resources'

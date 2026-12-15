@@ -53,6 +53,7 @@
 !/ui/**/*.md
 !/ui/brand-sets/equipment-navbox.json
 !/ui/tier-list/layout.html
+!/ui/tier-range/layout.html
 !/ui/tier-list/short-names.json
 !/ui/editor/tooling/package.json
 !/ui/editor/tooling/package-lock.json

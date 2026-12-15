@@ -160,6 +160,7 @@ async function check(candidate, baseline) {
     assert.deepEqual(await numbers(),['7.54M','18.60M']);
     const columnCount = () => page.locator('.workbench').evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length);
     const checkHeader = async () => {
+      assert.equal(await page.title(),'实用工具/配装伤害模拟器');
       assert.equal(await page.locator('.hud-title-group h2').innerText(),'配装伤害模拟器');
       // The displayed identifier must match this candidate's verified Runtime bytes.
       assert.equal(await page.locator('.hud-accent-bar').isHidden(),true);
@@ -187,7 +188,7 @@ async function check(candidate, baseline) {
       const guide = page.locator('.hud-actions a.hud-btn');
       assert.equal(await guide.innerText(),'使用指南');
       assert.equal(decodeURI(new URL(await guide.getAttribute('href'),origin).pathname),'/index.php');
-      assert.equal(new URL(await guide.getAttribute('href'),origin).searchParams.get('title'),'计算器/配装伤害模拟器/使用指南');
+      assert.equal(new URL(await guide.getAttribute('href'),origin).searchParams.get('title'),'实用工具/配装伤害模拟器/使用指南');
       const centers = await page.locator('.hud-title-group h2,.hud-version').evaluateAll(nodes=>nodes.map(e=>{
         const box = e.getBoundingClientRect();
         return box.y + box.height / 2;

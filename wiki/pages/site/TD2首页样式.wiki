@@ -364,10 +364,11 @@
 
 .td2-home :is(.td2-home-recent, .td2-home-dual) { margin-top: .4rem; }
 .td2-home :is(.td2-home-recent, .td2-home-col-section) > .a-hr { margin-block-end: .8rem; }
-/* 列距与资料矩阵一致，两栏边缘对齐上方四列中的第二、三列。 */
+/* 样式与首页分批更新时，按实际栏目数等分宽度。 */
 .td2-home .td2-home-dual-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
   gap: clamp(.4rem, 1cqi, .75rem);
   align-items: start;
 }
@@ -425,8 +426,11 @@
 .td2-home .td2-home-guide-title a:focus-visible::after {
   outline: 2px solid var(--home-orange); outline-offset: 2px;
 }
-@container td2-home (max-width: 38rem) {
-  .td2-home .td2-home-dual-grid { grid-template-columns: minmax(0, 1fr); gap: .85rem; }
+@container td2-home (max-width: 54rem) {
+  .td2-home .td2-home-dual-grid { grid-auto-flow: row; grid-template-columns: minmax(0, 1fr); gap: .85rem; }
+}
+@container td2-home (38rem < width <= 54rem) {
+  #wiki-body .td2-home .td2-home-guide-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 /* 首页：方案 A 对齐（只改表现；版式、断点、赛季 / 活动 / 统计组件与脚本行为不变）。

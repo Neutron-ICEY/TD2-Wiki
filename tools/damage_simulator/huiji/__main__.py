@@ -35,7 +35,8 @@ def page_payloads(pages, registrations, baseline):
     for title,body in pages.items():
         wiki_text(body, title)
         ext = '.json' if title.startswith('Gadget definition:') else '' if title.startswith('Gadget:') else '.wiki'
-        path = 'pages/'+title.split(':')[-1]+ext
+        # A Wiki subpage is a single payload in the flat pages directory.
+        path = 'pages/' + title.split(':')[-1].replace('/', '%2F') + ext
         key = target_key(title, aliases)
         if key in targets or path.casefold() in {p.casefold() for p in payloads}:
             raise ValueError('Duplicate simulator target or payload: ' + title)
@@ -153,8 +154,11 @@ def build(out, stage_art=False):
     pages['Gadget definition:TD2DamageSimulator'] = js(definition)
     pages['MediaWiki:Gadget-TD2DamageSimulator'] = '配装伤害模拟器与配装仇恨模拟器'.encode()
     # Both guides are ordinary Reader pages in the general publishing batch.
-    for title in ('模板:TD2计算器','配装伤害模拟器','配装仇恨模拟器'):
-        pages[title] = (ROOT/registry[title]['source']).read_bytes()
+    articles = {}
+    for key in ('template-td2-calculator', 'site-damage-simulator', 'site-threat-calculator'):
+        entry = next(row for row in entries if row['id'] == key)
+        articles[key] = entry['title']
+        pages[entry['title']] = (ROOT / entry['source']).read_bytes()
     for row in entries:
         if row['source'].startswith('assets/site/calculators/') or row['id'] == 'damage-simulator-background':
             files[row['title'][5:]] = row
@@ -172,7 +176,7 @@ def build(out, stage_art=False):
             payloads[path] = body
         rows.append(dict(title=title,id=row['id'],source=row['source'],path=path,sha256=digest(body),
                          bytes=len(body),baseline_revision=old.get('revision_id'),baseline_matches=current))
-    payloads['manifest.json'] = js(dict(mode='MANUAL',entry='Gadget:TD2DamageSimulator.js',runtime=runtime,
+    payloads['manifest.json'] = js(dict(mode='MANUAL',entry='Gadget:TD2DamageSimulator.js',runtime=runtime,articles=articles,
         shell=shell,common_style=common_style,calculators=calculators,bundle_inputs=bundle_inputs,
         worker=worker,style=style,data=data,targets=rows,
         threat=dict(worker=threat_worker, data=threat_data)))

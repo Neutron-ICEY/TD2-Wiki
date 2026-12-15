@@ -75,16 +75,34 @@ Node 使用 `equipment-inputs.cjs` 直接读取本地目录；浏览器只加载
 - 装备与武器跟随各自 Navbox 的分组、次序和图标。武器裁切沿用装备记录中的 `art_fit`。仅在 [简称表](../ui/tier-list/short-names.json) 维护简称，缺省显示原名，搜索同时匹配两者。
 - 势力与兵种读取 [敌人导航数据](../data/enemies/navigation.json) 和已登记图集。图鉴更新时，先核对 Registry 中的两张图集与审核产物一致，再运行 `python -B -m tools.enemy_reader.navigation <图鉴产物目录> --write`。省略 `--write` 可核验原生图标、图集和导航数据。日常组装直接读取正式源。
 - 未选中卡片时点击档名可改名，回车或失焦确认，Esc 取消。清空后按回车恢复该档默认名称，清空后直接失焦保留原名。预览和复制图片使用当前档名，刷新页面恢复全部默认档名。选中卡片时点击档名仍会放置或移动卡片。
-- 排名页沿用 Reader 的计算器渐变背景。[页面样式](../ui/tier-list/style.css) 与计算器的 `loader.js` 原生图形、`loader.css` 由 `python -B -m tools.tier_list --write` 组装为 `Html:TD2排名样式`。初次加载超过 200 毫秒才显示动画，交互就绪或失败时停止。切换分类不加载计算器脚本。
+- 分类、五个档位和待排区从上到下排列。排名栏提供撤销、重置、预览和复制图片。导出时 Canvas 单独绘制标志、标题、分类及当前档名。
+- 运行 `python -B -m tools.tier_list --write` 将[页面样式](../ui/tier-list/style.css)和公共加载组件组装为 `Html:TD2排名样式`。切换分类不加载计算器脚本。
 - 对 [离线构建](deployment.md#内容与前端) 生成的完整目录运行 `node tests/tier-list.browser.cjs dist/<验证目录>`。该检查使用 Playwright 和 Edge，在本地读取内容包与前端包，模拟剪贴板接收和拒绝写入两种情况。线上 PNG 导出需要图片重定向后的地址允许匿名跨域读取。
+
+## 品阶靶场
+
+[娱乐/品阶靶场](../wiki/pages/site/品阶靶场.wiki) 引用 [局部样式](../wiki/pages/site/TD2品阶靶场样式.wiki)。Reader 仅在页面含 `#td2-tier-range` 时加载 `Gadget:TD2TierRange.js`。[构建模块](../tools/tier_range.py) 按固定外观键核对图鉴的单位 ID、品阶和[兵种图标](../data/enemies/navigation.json)，排除无阶名和同图异阶的配置，将题库直接写入脚本。完整工程还会通过该模块的 `check_native` 对照「制胜」和「裹尸布」的原生权重，逐一复核兵种品阶。
+
+[靶场](../ui/tier-range/) 在加载时将登记的正面图去底，与兵种图标一起上传到一张 WebGL 2 纹理。灰机图片重定向的目标需要允许匿名跨域读取。天赋按钮和结算页使用[奇特装备](../data/exotic-gear/talents.json)与[武器](../data/brand-sets/talents.json)登记的天赋图标。独立预览和 Wiki 页面共用 Reader 的控件与分隔线样式。
+
+桌面端点击靶场锁定鼠标，Esc 暂停。主指针为粗指针或浏览器不支持 Pointer Lock 时直接点击目标。锁鼠请求失败时保持暂停，稍后再点继续。「重开」退出锁定并回到准备状态，倒计时保持在 01:00。结算页的「再来一局」直接开始。
+
+每局 60 秒，制胜按 3 阶 → 2 阶 → 1 阶，裹尸布按 1 阶 → 2 阶 → 3 阶，同阶不限先后。正确加 10 分，错阶扣 5 分并按兵种计入错题，空枪扣 1 分。准确率为正确次数除以总射击次数。浏览器保存灵敏度，并按天赋和图标是否隐藏分别保存最高分。暂停时切换天赋或图标会重置本局。
+
+- 修改 [样式源](../ui/tier-range/style.css) 后运行 `python -B -m tools.tier_range --write`。省略 `--write` 可检查样式与原生品阶。
+- 在完整工程中运行 `python -B -m tools.tier_range serve`，按终端输出访问本机地址。用 `build` 可只生成独立预览、题库 JSON 和所需图片。
 
 ## 公共页面操作
 
-默认加载的 `Gadget:TD2Reader.js` / `TD2Reader.css` 在主命名空间阅读页面的 `#firstHeading` 挂载唯一 `#td2-page-actions`，包括无装备容器的人工词条。「从夯到拉」隐藏原生标题时，在排名页顶栏复用公共“复制链接”按钮，分享页面短链，不包含浏览器中的个人排名。特殊页面、讨论、模板、编辑操作不挂载；历史/差异视图只提供当前词条的复制链接。
+默认加载的 `Gadget:TD2Reader.js` / `TD2Reader.css` 在主命名空间阅读页面的 `#firstHeading` 挂载唯一 `#td2-page-actions`，包括无装备容器的人工词条。特殊页面、讨论、模板、编辑操作不挂载。历史和差异视图只提供当前词条的复制链接。
+
+两张娱乐页保留标准标题，标题下只显示 Reader 自动生成的页面操作。「从夯到拉」的分享链接不包含个人排名。「品阶靶场」的灵敏度、静音和重开位于计分栏右侧。Reader 按正文起点更新 `--td2-calculator-top`，用于计算桌面可用高度。
+
+两页的[样式生成器](../tools/brand_sets/page_tools.py)复用计算器的 `loader.js` 原生圆环和 `loader.css`。加载超过 200 毫秒才显示动画。排名页在交互就绪后显示，靶场等待图集与天赋图标就绪、场景和立牌首帧绘制完成后显示。加载失败可原地重试。
 
 背景由 `ui/brand-sets/brand-sets.css` 统一管理，以灰机页面的 `body.ns-0.action-view` 覆盖所有主命名空间阅读页，沿用装备页的背景图、灰度处理和渐隐效果；`body`、`#wiki-outer-body`、`#wiki-body` 设为透明，避免皮肤的灰色正文底板遮住背景。装备 Reader 与表单编辑器仍匹配同一组规则，本地 Reader 预览也可复用，无需修改各词条。
 
-游客和普通用户只有“复制链接”。管理员入口要求当前有效组包含 `sysop`，并通过 `action=query&meta=userinfo&uiprop=groups|rights&prop=info&intestactions=edit` 核实账号、页面 ID、完整标题、`edit` 权限和该页 `actions.edit`。权限未知或请求失败时不展示编辑操作。复用皮肤的源码编辑链接，无此链接的皮肤由同一框架生成。
+游客和普通用户可以复制链接和使用页面自带的操作。管理员入口要求当前有效组包含 `sysop`，并通过 `action=query&meta=userinfo&uiprop=groups|rights&prop=info&intestactions=edit` 核实账号、页面 ID、完整标题、`edit` 权限和该页 `actions.edit`。权限未知或请求失败时不展示编辑操作。复用皮肤的源码编辑链接，无此链接的皮肤由同一框架生成。
 
 “编辑表单”仅接纳现有 `site-entry.js` 核实顶层模板、页面合同和权限后生成的入口，不按名称、装备容器或单纯模板转入推断。`mediawiki-adapter.js` 仍在保存前重新核实管理员身份、实际编辑权、账号及最新修订；公共按钮不改变保存合同。
 

@@ -232,8 +232,7 @@
 #td2-tier *, #td2-tier *::before, #td2-tier *::after { box-sizing:border-box; }
 #td2-tier [hidden] { display:none !important; }
 
-#wiki-body #td2-tier :is(h1, h2) { margin:0; padding-block:0; border-block:0; line-height:1.25; color:#fff; }
-#td2-tier h1 { font-size:clamp(28px,2.45vw,36px); font-weight:700; letter-spacing:.04em; }
+#wiki-body #td2-tier h2 { margin:0; padding-block:0; border-block:0; line-height:1.25; color:#fff; }
 #td2-tier h2 { font-size:16px; font-weight:700; white-space:nowrap; }
 #td2-tier input { font:inherit; color:inherit; border:0; border-radius:0; }
 #td2-tier button { font-family:inherit; border-radius:0; cursor:pointer; white-space:nowrap; user-select:none; touch-action:manipulation; }
@@ -242,27 +241,16 @@
 #td2-tier .td2-inspector svg { width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linejoin:round; stroke-linecap:round; flex:none; }
 #td2-tier img, #td2-tier svg { display:block; pointer-events:none; user-select:none; }
 
-#td2-tier .td2-tier-loading { visibility:hidden; animation:td2-tier-ready 0s .2s forwards; }
-#td2-tier .td2-tier-loading .td2-loader { grid-row:2; --td2-loader-size:clamp(56px,10cqi,76px); }
-@keyframes td2-tier-ready { to { visibility:visible; } }
-
-#td2-tier .mast, #td2-tier .identity, #td2-tier .tl-actions, #td2-tier .tl-bar, #td2-tier .tl-search { display:flex; align-items:center; }
-#td2-tier .mast { position:relative; flex-wrap:wrap; gap:8px; justify-content:space-between; padding-bottom:14px; }
-#td2-tier .mast .tl-actions { margin-left:auto; }
-#td2-tier .mast::after { content:""; position:absolute; bottom:var(--td2-node-edge); inset-inline:var(--td2-node-edge); height:var(--td2-frame-node-size); background:var(--a-line); }
-#td2-tier .identity { gap:18px; }
-#td2-tier .tl-logo { width:clamp(136px,12vw,174px); height:44px; object-fit:cover; }
-#td2-tier h1 { padding-left:18px; border-left:1px solid #666; }
+#td2-tier .tl-actions, #td2-tier .tl-bar, #td2-tier .tl-search { display:flex; align-items:center; }
 #td2-tier .tl-actions { gap:8px; }
 #td2-tier .g-tile.command {
     display:inline-flex; align-items:center; justify-content:center; width:auto; min-width:80px;
     height:32px; padding:0 12px; font-weight:700; font-size:14px;
 }
-#td2-tier .mast .command { height:38px; padding:0 16px; font-size:15px; }
-#td2-tier .g-tile.command.primary, #td2-tier .tl-copy-link.td2-copy-success { color:#000; background:var(--a-orange); border-color:var(--a-orange); }
+#td2-tier .g-tile.command.primary { color:#000; background:var(--a-orange); border-color:var(--a-orange); }
 #td2-tier .g-tile:disabled::after { background:transparent; }
 
-#td2-tier .tl-tabs { display:grid; gap:var(--gap); margin:17px 0 14px; }
+#td2-tier .tl-tabs { display:grid; gap:var(--gap); margin-bottom:14px; }
 #td2-tier .family { display:grid; align-items:center; gap:var(--gap); padding-left:var(--heading-inset);
     font-size:16px; grid-template-columns:calc(2em + 14px - var(--gap)) repeat(4,minmax(0,156px)); }
 #td2-tier .family b { text-align:left; }
@@ -284,7 +272,7 @@
 #td2-tier .board { display:grid; gap:8px; }
 #td2-tier .lane .tier::before { content:none; }
 #td2-tier .lane .tier { width:100%; min-width:0; height:var(--rank-side); align-self:center; background:var(--tone); color:#151515;
-    font-size:min(var(--label-size,22px),calc(var(--rank-side) / var(--label-columns,5))); font-weight:700; line-height:1.2;
+    font-size:min(var(--label-size,22px),calc((var(--rank-side) - 8px) / max(3,var(--label-columns,5)))); font-weight:700; line-height:1.2;
     white-space:normal; overflow-wrap:anywhere; text-wrap:balance; text-align:center; border:0; padding:0 3px; cursor:text; }
 #td2-tier .lane .tier-edit { resize:none; font-family:inherit; padding-block:6px; outline:2px solid white; outline-offset:-3px; }
 #td2-tier .slots { position:relative; align-self:stretch; min-width:0; display:flex; flex-wrap:wrap; align-content:center; align-items:center;
@@ -337,10 +325,7 @@
 #td2-tier .sr { clip-path:inset(50%); position:absolute; width:1px; height:1px; overflow:hidden; }
 @media (prefers-reduced-motion:reduce) { #td2-tier button { transition:none !important; } }
 @media (max-height:940px), (max-width:850px) {
-  #td2-tier .mast { padding-bottom:9px; }
-  #td2-tier .tl-logo { width:124px; height:35px; }
-  #td2-tier .mast button { height:34px; }
-  #td2-tier .tl-tabs { margin:12px 0; }
+  #td2-tier .tl-tabs { margin-bottom:12px; }
   #td2-tier .category.g-tile { height:31px; font-size:14px; }
   #td2-tier .tl-bar.a-sh { min-height:38px; margin-bottom:9px; padding-block:3px; }
   #td2-tier .board { gap:6px; }
@@ -366,9 +351,8 @@
   #td2-tier .tl-search { flex:1; font-size:13px; }
 }
 @media (max-width:620px) {
-  #td2-tier h1 { padding-left:0; border:none; font-size:23px; }
-  #td2-tier .tl-logo { display:none; }
   #td2-tier .family { font-size:14px; }
+  #td2-tier .ranking .tl-actions { flex-wrap:wrap; justify-content:flex-end; }
   #td2-tier .g-tile.category { font-size:13px; padding:0; height:34px; }
   #td2-tier .g-tile.command { height:34px; padding:0 7px; font-size:13px; gap:4px; }
   #td2-tier .tl-bar .command svg { display:none; }
@@ -385,7 +369,6 @@
   #td2-tier .tile.weapon.long .art { height:26px; }
 }
 @media (max-width:380px) {
-  #td2-tier .mast .preview svg { display:none; }
   #td2-tier .g-tile.category { font-size:12px; }
   #td2-tier .tl-bar.a-sh:has(.return:not([hidden])) .undo, #td2-tier .tl-bar.a-sh:has(.return:not([hidden])) .reset { display:none; }
 }
@@ -394,6 +377,18 @@
 }
 @media (max-width:620px) {
   #td2-tier { --card-size:76px; --gap:5px; }
+}
+/* 低矮视口为分类、排名工具栏和行间距留位。只收紧五档，待排卡片仍按原尺寸排列。 */
+@media (min-width:960px) and (max-height:940px) {
+  #td2-tier .board {
+    --rank-side:clamp(52px,calc((100svh - var(--td2-calculator-top, 20svh) - 232px) / 5),96px);
+    --card-size:calc(var(--rank-side) - 2 * var(--slot-inset));
+  }
+  #td2-tier .board .tier-edit { --label-columns:3; }
+  #td2-tier .board .g-tile.tile { gap:3px; padding:1px; }
+  #td2-tier .board .tile .art { height:min(32px,calc(var(--card-size) - 31px)); }
+  #td2-tier .board .tile:not(.weapon) .art { width:min(32px,calc(var(--card-size) - 31px)); }
+  #td2-tier .board .tile > span { font-size:clamp(11px,calc(var(--card-size) / 6),13px); line-height:1.1; }
 }
 </style>
 <div class="td2-tier-loading td2-calculator-status" role="status">

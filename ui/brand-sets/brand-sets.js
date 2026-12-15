@@ -568,14 +568,6 @@
     });
   }
 
-  function pageLinkButton(scope) {
-    var copy = scope.createElement('button');
-    copy.type = 'button';
-    copy.textContent = '复制链接';
-    bindCopyButton(copy, function () { return pageShareURL(scope); });
-    return copy;
-  }
-
   function mountPageActions(scope) {
     var heading = scope.getElementById('firstHeading');
     var context = pageActionContext();
@@ -592,7 +584,10 @@
       row._td2PageKey = context.key;
       row.setAttribute('role', 'group');
       row.setAttribute('aria-label', '页面操作');
-      row.appendChild(pageLinkButton(scope));
+      var copy = readerElement('button', '', '复制链接');
+      copy.type = 'button';
+      bindCopyButton(copy, function () { return pageShareURL(scope); });
+      row.appendChild(copy);
       heading.appendChild(row);
       if (!heading.querySelector('.td2-page-heading-rule')) {
         var divider = readerRule(false);
@@ -1454,7 +1449,7 @@
       select(Math.max(0,panels.indexOf(target && target.closest('[data-panel]'))),false);
     });
   }
-  var tierListScript;
+  var pageScripts = {};
   // Production binds the matching runtime, style and first data group.
   var atlasRelease = null;
   var atlasScript, atlasStyle, atlasRoot, atlasController;
@@ -1510,24 +1505,93 @@
     }).catch(retry);
   }
 
-  function loadTierList(scope) {
-    var root = scope.querySelector('#td2-tier');
-    if (!root || root.hasAttribute('data-mounted')) return;
+  function sizePageTool(scope, root) {
+    function measure() {
+      var top = root.getBoundingClientRect().top + window.scrollY;
+      var height = Math.max(0, Math.ceil(top)) + 'px';
+      if (root.style.getPropertyValue('--td2-calculator-top') !== height) {
+        root.style.setProperty('--td2-calculator-top', height);
+      }
+    }
+    measure();
+    var heading = scope.getElementById('firstHeading');
+    if (heading && root._td2Heading !== heading && typeof ResizeObserver !== 'undefined') {
+      if (root._td2HeadingObserver) root._td2HeadingObserver.disconnect();
+      root._td2Heading = heading;
+      // 皮肤顶栏也会改变正文起点。下一帧再调整高度，避免在同一轮观察中改写被观察的布局。
+      root._td2HeadingObserver = new ResizeObserver(function () {
+        if (root.isConnected) return requestAnimationFrame(measure);
+        root._td2HeadingObserver.disconnect();
+      });
+      root._td2HeadingObserver.observe(heading);
+      root._td2HeadingObserver.observe(root);
+      root._td2HeadingObserver.observe(scope.body);
+    }
+  }
+
+  function pageToolFailure(label, retry) {
+    var status = readerElement('div', 'td2-calculator-status');
+    status.setAttribute('role', 'alert');
+    var box = readerElement('div', 'td2-calculator-alert');
+    var head = readerElement('div', 'td2-calculator-alert-head');
+    var icon = readerElement('i', 'td2-calculator-alert-icon');
+    icon.setAttribute('aria-hidden', 'true');
+    head.append(readerElement('span', '', '注意：'), icon);
+    var body = readerElement('div', 'td2-calculator-alert-body');
+    body.appendChild(readerElement('span', '', label));
+    box.append(head, body);
+    var button = readerElement('button');
+    button.type = 'button';
+    var key = readerElement('i', 'td2-calculator-key');
+    key.setAttribute('aria-hidden', 'true');
+    button.append(key, readerElement('span', '', '重试'));
+    button.addEventListener('click', retry, {once: true});
+    status.append(box, button);
+    return status;
+  }
+
+  function loadPageTool(scope, selector, title, mount, label) {
+    var root = scope.querySelector(selector);
+    if (!root) return;
+    sizePageTool(scope, root);
+    if (root.hasAttribute('data-mounted')) return;
     root.setAttribute('data-mounted', '');
-    root.style.setProperty('--td2-calculator-top', Math.max(0, Math.round(root.getBoundingClientRect().top)) + 'px');
-    if (!tierListScript) {
-      tierListScript = Promise.resolve(mw.loader.using('mediawiki.util')).then(function () {
-        return mw.loader.getScript(mw.util.getUrl('Gadget:TD2TierList.js', {action: 'raw', ctype: 'text/javascript'}));
+    var loading = root.querySelector('.td2-calculator-status');
+    var initial = Array.from(root.childNodes);
+    function fail(reason) {
+      root.removeEventListener('td2-tool-error', fail);
+      if (!root.isConnected) return;
+      root.removeAttribute('data-state');
+      root.replaceChildren.apply(root, initial);
+      var message = label + '加载失败，请稍后再试一次。';
+      if (reason && reason.type === 'td2-tool-error') message = reason.detail;
+      if (reason && reason.name === 'NotSupportedError') message = reason.message;
+      var error = pageToolFailure(message, function () {
+        error.replaceWith(loading);
+        root.removeAttribute('data-mounted');
+        loadPageTool(scope, selector, title, mount, label);
+      });
+      loading.replaceWith(error);
+      if (scope.activeElement === scope.body) error.querySelector('button').focus({preventScroll: true});
+    }
+    root.addEventListener('td2-tool-error', fail);
+    if (!pageScripts[title]) {
+      pageScripts[title] = Promise.resolve(mw.loader.using('mediawiki.util')).then(function () {
+        return mw.loader.getScript(mw.util.getUrl(title, {action: 'raw', ctype: 'text/javascript'}));
+      }).then(function () {
+        if (!document._td2BrandSetsRuntime[mount]) throw new Error(label + '入口加载失败');
+        return document._td2BrandSetsRuntime[mount];
+      }).catch(function (error) {
+        pageScripts[title] = null;
+        throw error;
       });
     }
-    tierListScript.then(function () {
+    pageScripts[title].then(function (start) {
+      if (root.isConnected) return start(root);
+    }).then(function () {
       if (!root.isConnected) return;
-      var link = !scope.getElementById('firstHeading') && pageActionContext() ? pageLinkButton(scope) : null;
-      document._td2BrandSetsRuntime.mountTierList(root, link);
-    }).catch(function () {
-      tierListScript = null;
-      root.textContent = '排名加载失败，请刷新页面重试。';
-    });
+      loading.remove();
+    }).catch(fail);
   }
 
   function initBrandSets(root) {
@@ -1535,7 +1599,6 @@
     var scope = node && node.ownerDocument ? node.ownerDocument : document;
     updateHomeSeasons(scope);
     mountHomeServerStatus(scope);
-    loadTierList(scope);
     loadEnemyAtlas(scope);
     var article = scope.querySelector('#mw-content-text');
     if (article) unwrapSkinSections(article);
@@ -1545,6 +1608,8 @@
     mountEquipmentNavigation(scope);
     if (document._td2NavboxMotion) document._td2NavboxMotion();
     mountPageActions(scope);
+    loadPageTool(scope, '#td2-tier', 'Gadget:TD2TierList.js', 'mountTierList', '排名');
+    loadPageTool(scope, '#td2-tier-range', 'Gadget:TD2TierRange.js', 'mountTierRange', '靶场');
     if (document._td2BrandSetsRuntime.initThreatVision) document._td2BrandSetsRuntime.initThreatVision(scope);
     if (document._td2BrandSetsRuntime.initWeaponCharts) document._td2BrandSetsRuntime.initWeaponCharts(scope);
     if (document._td2BrandSetsRuntime.initArticleKit) document._td2BrandSetsRuntime.initArticleKit(scope);

@@ -129,7 +129,7 @@ async function check() {
     for (const role of ['guest', 'user', 'blocked', 'admin']) await checkRole(page, role);
     await page.goto(base + 'guide.html');
     report.guide = {heading: await page.locator('#firstHeading h1').textContent(), title: await page.title()};
-    assert.deepEqual(report.guide, {heading: '配装伤害模拟器 · 使用指南', title: '计算器/配装伤害模拟器/使用指南'});
+    assert.deepEqual(report.guide, {heading: '配装伤害模拟器 · 使用指南', title: '实用工具/配装伤害模拟器/使用指南'});
     await checkListMotion(page);
     await checkFixture(page, 'sections', 'reader_sections.browser.js', 'results');
     for (const name of ['equipment-index', 'weapon-index']) await checkFixture(page, name, 'navbox-highlight.browser.js', 'highlight-results');
