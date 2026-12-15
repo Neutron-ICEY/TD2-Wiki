@@ -1,27 +1,27 @@
 import {el} from './ui-helpers.mjs';
 import {explain} from '../threat/replay.mjs';
 import {END, SEC, atTime} from '../threat/scene.mjs';
-import {button, clock, code, eventLabel, fmt, head, markerColor, markers, muted, percent, svg, tag} from './threat-ui.mjs';
+import {button, clock, code, eventLabel, fmt, head, markerColor, markers, muted, percent, svg, tag, timeAxis} from './threat-ui.mjs';
 
-const axis = () => el('div', {className: 'tc-axis'}, ...[0,10,20,30,40,50,60].map(n => el('span', {}, n + (n === 60 ? ' s' : ''))));
 const totalFormat = new Intl.NumberFormat('zh-CN', {minimumFractionDigits: 1, maximumFractionDigits: 1});
 const duration = t => (t / SEC).toFixed(1) + ' s';
 
 function overview(ui) {
   const {entries, result} = ui, cursors = [];
-  const cards = el('div', {className: 'tc-kpis'});
+  const cards = el('div', {className: 'tc-kpis'},
+    el('div', {className: 'tc-columns'}, ...['对象','累计锁定','占比','转火','净锁定'].map(text => el('span', {}, text))));
   for (const {id, held, share, focused, switches} of result.stats) {
     const entry = entries[id];
     cards.append(el('article', {style: {'--entity': entry.color}, dataset: {kpi: id}},
       tag(entry), el('div', {className: 'tc-measure'},
         el('b', {title: '累计锁定时长，按每个敌人分别计时，可超过 60 秒。'}, duration(held)),
+        el('div', {className: 'tc-meter'}, el('i', {style: {width: share * 100 + '%'}})),
         el('span', {title: '累计锁定时长 ÷ 所有敌人的存活总时长（' + duration(result.live) + '）'}, fmt(share * 100) + '%')),
-      el('div', {className: 'tc-meter'}, el('i', {style: {width: share * 100 + '%'}})),
       el('div', {className: 'hud-sub'},
-        el('span', {title: '转火到该目标的次数，不含首次锁定和复活后首次锁定。'}, '转火 ' + switches + ' 次'), ' · ',
-        el('span', {title: '同时被多个敌人锁定的时间只计一次。'}, '净锁定 ' + duration(focused)))));
+        el('span', {title: '转火到该目标的次数，不含首次锁定和复活后首次锁定。'}, String(switches)),
+        el('span', {title: '同时被多个敌人锁定的时间只计一次。'}, duration(focused)))));
   }
-  const gantt = el('div', {className: 'tc-gantt'}, el('span', {}), axis());
+  const gantt = el('div', {className: 'tc-gantt'});
   for (const track of result.tracks) {
     const id = track.id;
     const bar = el('div', {className: 'tc-bar', dataset: {gantt: id}});
@@ -29,7 +29,7 @@ function overview(ui) {
       const entry = entries[result.order[seg.target]];
       const title = code(id) + ' · ' + clock(seg.t) + ' – ' + clock(seg.end) + ' · ' +
         (seg.dead ? '阵亡' : entry ? code(entry.node.id) + ' ' + entry.label : '无目标');
-      bar.append(button('', () => ui.jump(seg.t, id), {title, 'aria-label': title, tabIndex: index ? -1 : 0,
+      bar.append(button(entry ? code(entry.node.id) : '', () => ui.jump(seg.t, id), {title, 'aria-label': title, tabIndex: index ? -1 : 0,
         className: 'tc-period' + (seg.dead ? ' dead' : ''), dataset: {start: seg.t, end: seg.end,
           target: entry?.node.id ?? (seg.dead ? 'dead' : 'none')},
         style: {left: percent(seg.t), width: percent(seg.end - seg.t), backgroundColor: entry?.color}}));
@@ -49,11 +49,12 @@ function overview(ui) {
     cursors.push(cursor);
     bar.append(cursor);
     gantt.append(button(code(id), () => ui.choose(id), {'aria-pressed': String(ui.observer === id),
-      title: entries[id].label, dataset: {observer: id}}), bar);
+      className: 'tc-track', title: code(id) + ' · ' + entries[id].label, dataset: {observer: id}}), bar);
   }
-  const node = el('section', {className: 'hud-section'}, head('全场仇恨统计', muted('实验性模拟 · 60 s')), cards,
-    el('div', {className: 'tc-subhead'}, el('b', {}, '仇恨归属'), muted('斜纹表示阵亡')),
-    gantt);
+  gantt.append(el('span', {}), timeAxis());
+  const node = el('section', {className: 'hud-section'}, head('全场仇恨统计', muted('实验性模拟 · 60 s')),
+    el('div', {className: 'tc-subhead'}, el('b', {}, '仇恨归属'), muted('点色段跳到该段起点 · 斜纹表示阵亡')),
+    gantt, cards);
   return {node, paint(t) { for (const cursor of cursors) cursor.style.left = percent(t); }};
 }
 
@@ -68,28 +69,30 @@ function curve(ui, track) {
   const plot = svg('svg', {class: 'tc-chart', role: 'img', 'aria-label': '仇恨总分阶梯图，虚线为当前目标保护门槛'});
   const events = markers(ui, track.id).filter(e => e.type !== 'decay' && !e.type.startsWith('reload.'));
   const cursor = svg('path', {class: 'tc-now'});
-  const pad = 5;
+  const cross = svg('path'), dots = result.order.map(id => svg('circle', {r: 3.5, fill: entries[id].color}));
+  const hover = svg('g', {class: 'tc-hover', visibility: 'hidden'}, cross, ...dots);
+  const tip = el('div', {className: 'tc-chart-tip', hidden: true});
   let width, height;
-  const x = t => +(pad + t * (width - 2 * pad) / END).toFixed(3);
+  const x = t => +(t * width / END).toFixed(3);
   const y = n => +(height - 16 - n / top * (height - 34)).toFixed(2);
   function stairs(index) {
     let line = '', prev;
     for (const frame of frames) {
       const level = y(index == null ? frame.threshold : frame.totals[index]);
-      if (prev !== level) line += prev == null ? 'M' + pad + ' ' + level : 'H' + x(frame.t) + 'V' + level;
+      if (prev !== level) line += prev == null ? 'M0 ' + level : 'H' + x(frame.t) + 'V' + level;
       prev = level;
     }
     return line + 'H' + x(END);
   }
   // Use CSS pixels for both axes. Changing the plot width must not change marker radii.
   function resize(w, h) {
-    if (w <= pad * 2 || h <= 34 || (width === w && height === h)) return;
+    if (w <= 0 || h <= 34 || (width === w && height === h)) return;
     width = w; height = h;
     plot.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
     const layer = svg('g');
     for (const seg of track.segments) if (seg.dead) layer.append(svg('rect',
       {class: 'tc-gap', x: x(seg.t), y: 14, width: x(seg.end) - x(seg.t), height: h - 30}));
-    for (let i = 0; i <= 4; i++) layer.append(svg('path', {class: 'tc-rule', d: 'M' + pad + ' ' + y(i * top / 4) + 'H' + x(END)}));
+    for (let i = 0; i <= 4; i++) layer.append(svg('path', {class: i ? 'tc-rule' : 'tc-rule baseline', d: 'M0 ' + y(i * top / 4) + 'H' + x(END)}));
     for (let i = 0; i <= 6; i++) layer.append(svg('path', {class: 'tc-rule', d: 'M' + x(i * END / 6) + ' 14V' + y(0)}));
     result.order.forEach((id, i) => layer.append(svg('path', {class: 'tc-series', 'data-series': id, stroke: entries[id].color, d: stairs(i)})));
     layer.append(svg('path', {class: 'tc-series tc-threshold', d: stairs(null)}));
@@ -102,17 +105,39 @@ function curve(ui, track) {
     }
     cursor.setAttribute('d', 'M0 0V' + h);
     cursor.setAttribute('transform', 'translate(' + x(ui.time) + ' 0)');
-    plot.replaceChildren(layer, cursor);
+    hover.setAttribute('visibility', 'hidden');
+    tip.hidden = true;
+    plot.replaceChildren(layer, cursor, hover);
   }
-  plot.addEventListener('click', event => {
+  const timeAt = event => {
     const rect = plot.getBoundingClientRect();
-    const time = event.target.dataset.at == null ? (event.clientX - rect.left - pad) / (rect.width - 2 * pad) * END : Number(event.target.dataset.at);
-    ui.jump(time);
+    return event.target.dataset.at == null ? Math.max(0, Math.min(END, Math.round((event.clientX - rect.left) / rect.width * END))) :
+      Number(event.target.dataset.at);
+  };
+  plot.addEventListener('click', event => ui.jump(timeAt(event)));
+  plot.addEventListener('pointermove', event => {
+    if (!width) return;
+    const t = timeAt(event), frame = atTime(frames, t), cx = x(t);
+    const cy = Math.max(y(top), Math.min(y(0), event.clientY - plot.getBoundingClientRect().top));
+    cross.setAttribute('d', 'M' + cx + ' ' + y(top) + 'V' + y(0) + 'M0 ' + cy + 'H' + width);
+    dots.forEach((dot, i) => {
+      dot.setAttribute('cx', cx);
+      dot.setAttribute('cy', y(frame.totals[i]));
+    });
+    hover.setAttribute('visibility', 'visible');
+    tip.replaceChildren(clock(t), ...result.order.map((id, i) =>
+      el('span', {style: {color: entries[id].color}}, code(id) + ' ' + fmt(frame.totals[i]))));
+    tip.hidden = false;
+    tip.style.left = Math.max(0, Math.min(width - tip.offsetWidth, cx > width / 2 ? cx - tip.offsetWidth - 10 : cx + 10)) + 'px';
+  });
+  plot.addEventListener('pointerleave', () => {
+    hover.setAttribute('visibility', 'hidden');
+    tip.hidden = true;
   });
   const axisY = el('div', {className: 'tc-y'}, ...[4,3,2,1,0].map(i => el('span', {}, fmt(i * top / 4))));
   const now = el('div', {className: 'tc-latest'});
   const node = el('div', {className: 'tc-plot'},
-    el('div', {className: 'tc-chart-wrap'}, axisY, plot, el('span', {}), axis()),
+    el('div', {className: 'tc-chart-wrap'}, axisY, el('div', {className:'tc-graph'}, plot, tip), el('span', {}), timeAxis()),
     now);
   return {node, mount() {
     const rect = plot.getBoundingClientRect();
@@ -221,10 +246,12 @@ export function renderModel(ui, host) {
   const world = overview(ui);
   const track = ui.result.tracks.find(v => v.id === ui.observer);
   const chart = curve(ui, track), parts = breakdown(ui, track);
-  const entity = ui.entries[ui.observer];
+  const picker = el('div', {className: 'tc-switches tc-pick-curve', role: 'group', 'aria-label': '曲线观察对象'},
+    ...ui.scene.enemies.map(({id}) => button(code(id) + ' ' + ui.entries[id].label, () => ui.choose(id),
+      {'aria-pressed': String(ui.observer === id), dataset: {curve: id}})));
   const status = el('b', {dataset: {tc: 'watching'}}), limit = el('span', {className: 'tc-limit', title: '虚线表示当前目标的转火门槛'}), cursor = el('span', {className: 'tc-clock'});
   const detail = el('section', {className: 'hud-section tc-observer', dataset: {observing: ui.observer}},
-    head('当前敌人仇恨曲线', tag(entity)),
+    head('敌人仇恨曲线', picker),
     el('div', {className: 'tc-lock'}, cursor, status, limit), chart.node, parts.node);
   host.replaceChildren(world.node, detail);
   chart.mount();
@@ -236,10 +263,10 @@ export function renderModel(ui, host) {
     if (last === frame) return;
     last = frame;
     parts.node.hidden = limit.hidden = !!frame.deadUntil;
-    if (frame.deadUntil) { status.style.color = ''; return; }
+    if (frame.deadUntil) return;
     const target = ui.result.order[frame.target];
-    status.textContent = target ? '当前锁定 ' + code(target) : '无目标';
-    status.style.color = target ? ui.entries[target].color : '';
+    if (target) status.replaceChildren('当前锁定 ', tag(ui.entries[target]));
+    else status.textContent = '无目标';
     limit.textContent = '保护门槛 ×' + fmt(track.multiplier, 2) + ' · ' + fmt(frame.threshold);
     parts.paint(frame);
   };

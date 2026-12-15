@@ -151,7 +151,23 @@ async function main() {
       await tc('time').evaluate((el, v) => { el.value = v; el.dispatchEvent(new Event('input', {bubbles:true})); }, t);
       assert.equal(Number(await tc('clock').getAttribute('data-time')), Math.round(t * second));
     };
-    const choose = async (name, option) => { await field(name).selectOption(option); await idle(); };
+    const selectedChoice = name => field(name).locator('[aria-pressed=true]').getAttribute('data-choice');
+    const checkTargets = async () => {
+      const targets = field('攻击目标');
+      const enemies = await at('.tc-chip.enemy .tc-pick').evaluateAll(ns => ns.map(n => [n.dataset.pick, n.title]));
+      assert.ok(enemies.length && enemies.every(([, name]) => /^E\d+ · .+/.test(name)));
+      assert.deepEqual(await targets.locator('option').evaluateAll(ns => ns.map(n => [n.value, n.textContent])), enemies);
+      return targets.inputValue();
+    };
+    const choose = async (name, option) => {
+      const input = field(name);
+      const rules = await input.evaluate(n => !!n.closest('dialog:not([open])'));
+      if (rules) await tc('rules').click();
+      if (await input.evaluate(n => n.matches('[role=group]'))) await input.locator('[data-choice="' + option + '"]').click();
+      else await input.selectOption(option);
+      await idle();
+      if (rules) await page.keyboard.press('Escape');
+    };
     const dimensions = async (width, type) => {
       await page.setViewportSize({width, height: width > 800 ? 1000 : 850});
       await page.evaluate(() => document.fonts.ready);
@@ -166,7 +182,7 @@ async function main() {
             return b.width && (b.left < r.left - 1 || b.right > r.right + 1);
           });
         };
-        const overflow = [...root.querySelectorAll('.workbench,.hud-section,.pane-analysis,.build-tab,.build-tab-attrs,.tc-inspector,.tc-device-info,.tc-deployments,.tc-faction,.tc-picks,.tc-fields,.tc-identity,.tc-pair,.tc-transport,.tc-speed,.tc-life,.tc-event-row,.tc-kpis,.tc-bar,.tc-timeline,.tc-values,.tc-board,.tc-source,.tc-break,.tc-raw,.tc-lock,.tc-ledger,.tc-components,.tc-explanation,.tc-jumps,.team-buff-row,.team-buff-grid,.attr-summary')]
+        const overflow = [...root.querySelectorAll('.workbench,.hud-section,.pane-analysis,.build-tab,.build-tab-attrs,.tc-inspector,.tc-device-info,.tc-deployments,.tc-faction,.tc-picks,.tc-fields,.tc-setup,.tc-timing,.tc-group,.tc-identity,.tc-pair,.tc-transport,.tc-speed,.tc-life,.tc-event-row,.tc-kpis,.tc-bar,.tc-timeline,.tc-values,.tc-board,.tc-source,.tc-break,.tc-raw,.tc-lock,.tc-ledger,.tc-components,.tc-explanation,.tc-jumps,.team-buff-row,.team-buff-grid,.attr-summary')]
           .filter(n => n.clientWidth > 0 && exceeds(n)).map(n => [n.className, n.clientWidth, n.scrollWidth]);
         return {excess: document.documentElement.scrollWidth - innerWidth, overflow, two: panes[0].right <= panes[1].left,
           width: root.querySelector('.simulator-layout').clientWidth};
@@ -187,8 +203,12 @@ async function main() {
       const sample = await page.evaluate(() => {
         const bounds = selector => document.querySelector(selector).getBoundingClientRect();
         const left = bounds('.pane-loadout'), right = bounds('.pane-analysis');
-        const plot = bounds('.tc-chart'), map = bounds('.tc-map'), inspector = bounds('.tc-inspector');
+        const plot = bounds('.tc-chart'), map = bounds('.tc-mapbox'), inspector = bounds('.tc-inspector');
         const board = bounds('.tc-board');
+        const scales = ['.tc-slider','.tc-bar','.tc-chart'].map(selector => {
+          const {left,right,width} = bounds(selector);
+          return [left, left + width / 2, right];
+        });
         const time = bounds('.tc-timeline'), article = bounds('.simulator-layout');
         const dots = [...document.querySelectorAll('.tc-event')].map(dot => {
           const r = dot.getBoundingClientRect();
@@ -198,12 +218,14 @@ async function main() {
         return {article: article.width, centered: Math.abs(article.left - (innerWidth - article.right)) <= 1,
           panes: [left.width,right.width], map: [map.width,map.height], inspector: inspector.height,
           board: board.width, centeredMap: Math.abs((map.left + map.right) - (board.left + board.right)) < 2,
-          stacked: map.bottom <= inspector.top && inspector.bottom <= time.top, bottom: time.bottom,
+          scales, stacked: inspector.height ? map.bottom <= inspector.top && inspector.bottom <= time.top : map.bottom <= time.top, bottom: time.bottom,
           plot: [plot.width,plot.height], dots, excess: document.documentElement.scrollWidth-innerWidth,
           components: components.map(n => [n.textContent, n.title])};
       });
       const info = JSON.stringify({kind,width,height,sample});
       layouts.push({kind,width,height,...sample});
+      assert.equal(sample.plot[1],240,info);
+      assert.ok(sample.scales.every(row => row.every((x,i) => Math.abs(x - sample.scales[0][i]) < .1)),info);
       assert.equal(sample.excess,0,info);
       assert.ok(sample.dots.length && sample.dots.every(([type,w,h]) =>
         !/^(reload|decay)/.test(type) && Math.abs(w-h) < .02 && Math.abs(w-8) < .02), info);
@@ -364,7 +386,7 @@ async function main() {
         await choose('添加部署物',kind);
         assert.equal(await field('技能分阶').inputValue(),'6');
         assert.equal(await field('技能分阶').locator('option').count(),8);
-        assert.equal(await field('攻击目标').inputValue(),'e1');
+        assert.equal(await checkTargets(),'e1');
         for (const removed of ['部署者','开火模式','每轮开火 / s','每轮停火 / s']) assert.equal(await field(removed).count(),0);
         assert.doesNotMatch(await chip(id).getAttribute('title'),/P\d.*部署/);
         assert.match(await tc('device-stats').innerText(),kind === 'turret' ? /瞄准 0\.2 s · 射击 2\.5 s/ : /瞄准 0\.3 s · 射击 2\.5 s/);
@@ -419,7 +441,7 @@ async function main() {
       await dimensions(1440,'device retargeting');
       await ledgers(false);
       await at('[data-remove=e4]').click(); await idle();
-      assert.equal(await field('攻击目标').inputValue(),'e1');
+      assert.equal(await checkTargets(),'e1');
       await ledgers(true);
       assert.match(await at('[data-device=u1]').innerText(),/E1 · 192 发/);
       await pick('e1');
@@ -427,14 +449,14 @@ async function main() {
       assert.match(await at('[data-native=enemy]').innerText(),/近战肉盾.*\+6,000.*MeleeThreatProfile/s);
       await ledgers(false);
       await pick('d1');
-      assert.equal(await field('部署者').inputValue(),'p1');
+      assert.equal(await selectedChoice('部署者'),'p1');
       await choose('部署者','p2');
       await at('.build-tab-del').last().click(); await idle();
       assert.equal(await at('[data-node=p2],[data-node=d1]').count(),0);
       assert.equal(await at('[data-node=t1],[data-node=u1]').count(),2);
       await pick('u1');
       assert.equal(await field('部署 / s').inputValue(),'2.5');
-      assert.equal(await field('攻击目标').inputValue(),'e1');
+      assert.equal(await checkTargets(),'e1');
       for (let i=0; i<3; i++) {
         await choose('添加部署物','turret');
         await choose('添加部署物','drone');
@@ -444,7 +466,7 @@ async function main() {
       await quotas(false,true);
       await choose('添加部署物','decoy');
       await quotas(true,true);
-      assert.equal(await field('部署者').inputValue(),'p1');
+      assert.equal(await selectedChoice('部署者'),'p1');
       for (let i=1;i<4;i++) {
         await at('[data-sim=btnNewBuild]').click(); await idle();
         await quotas(false,true);
@@ -543,12 +565,21 @@ async function main() {
       assert.equal(await at('[data-node]').count(), 7);
       assert.equal(await at('.tc-inspector [data-tc^=remove],.tc-distances,.tc-directions,.tc-distance').count(), 0);
       assert.equal(await at('[data-mode]').count(), 0);
-      assert.ok(await at('.tc-inspector.tc-empty').isVisible());
+      assert.ok(await at('.tc-inspector').isHidden());
+      assert.equal(await at('.tc-bracket').count(), 2);
+      assert.equal(await at('.tc-links .tc-lock-tip:visible').count(),4);
+      assert.ok(await at('.tc-map linearGradient').evaluateAll(gs => gs.length === 4 && gs.every(g =>
+        Number(getComputedStyle(g.firstChild).stopOpacity) > Number(getComputedStyle(g.lastChild).stopOpacity))));
+      assert.equal(await at('.tc-rings circle').count(), 0);
+      await page.getByRole('button', {name:'图例', exact:true}).click();
+      assert.equal(await at('.tc-legend footer').innerText(),'Esc 或点空白返回全局 · 空格 播放 / 暂停');
+      await page.keyboard.press('Escape');
+      assert.ok(await at('.tc-legend').isHidden());
       assert.equal(await at('.tc-native details[data-native][open]').count(), 0);
       assert.deepEqual(await at('.tc-native [data-native] > summary > span:first-child').allTextContents(),
         ['配装、部署物与脚本输入','敌人原生档案参数表','每秒底层事件流水']);
       assert.ok(await at('.tc-observer + .tc-native').count());
-      assert.match(await at('[data-sim=resultsPanel]').innerText(), /全场仇恨统计[\s\S]*当前敌人仇恨曲线/);
+      assert.match(await at('[data-sim=resultsPanel]').innerText(), /全场仇恨统计[\s\S]*敌人仇恨曲线/);
       assert.doesNotMatch(await at('.pane-analysis').innerText(), /盯防|单怪透视|动态仇恨推演/);
       const team = at('[data-sim=teamPanel] details'), teamHeading = team.locator('summary');
       const detailsHeading = at('[data-sim=statsPanel] summary').filter({hasText:'属性分类明细'});
@@ -626,9 +657,11 @@ async function main() {
       assert.equal(await at('[data-series]').count(), 3);
       assert.equal(await at('.tc-period.dead').count(), 0);
       assert.equal(await at('[data-sim=buildTabs] .build-tab').count(), 2);
-      assert.equal(await at('.tc-assumptions summary').innerText(), '模拟规则与说明');
-      assert.equal(await at('.tc-kpis').evaluate(n => n.previousElementSibling.querySelector('.hud-sub').textContent), '实验性模拟 · 60 s');
-      assert.match(await at('[data-kpi=p1]').innerText(), /净锁定 \d+\.\d s/);
+      assert.equal(await tc('rules').innerText(), '模拟规则与说明');
+      assert.equal(await at('.tc-kpis').evaluate(n => n.closest('section').querySelector('.hud-sub').textContent), '实验性模拟 · 60 s');
+      assert.equal(await at('.tc-columns span:last-child').innerText(),'净锁定');
+      assert.match(await at('[data-kpi=p1] .hud-sub span:last-child').innerText(), /^\d+\.\d s$/);
+      assert.equal(await field('派生传伤').inputValue(), 'damage-only');
       for (const [label, options] of Object.entries({
         '距离计算':['线性过渡','按档位取值'], '子弹计数':['每次开火','按弹丸数','不计子弹'],
         '受伤折算':['生命百分比','生命比例','不计伤害'], '仇恨衰减':['随视线自动衰减','关闭衰减'],
@@ -649,9 +682,17 @@ async function main() {
       await capture('desktop');
       await at('.tc-native').screenshot({path:path.join(out,'native-folds.png')});
       await at('[data-sim=resultsPanel]').screenshot({path:path.join(out,'overview.png')});
-      await at('.tc-assumptions summary').click();
+      await tc('rules').click();
       await at('.tc-assumptions').screenshot({path:path.join(out,'assumptions.png')});
-      await at('.tc-assumptions summary').click();
+      await page.keyboard.press('Escape');
+      await at('.tc-chart').hover();
+      assert.equal(await at('.tc-hover circle:visible').count(), 3);
+      assert.ok(await at('.tc-chart-tip').isVisible());
+      await at('.tc-map').focus();
+      await page.keyboard.press('Space');
+      assert.equal(await tc('play').innerText(),'暂停');
+      await page.keyboard.press('Space');
+      await tc('zero').click();
       ok('dedicated worker and tool assets');
       await layout(1440,900,'wiki');
       await layout(1920,1080,'wiki');
@@ -677,11 +718,11 @@ async function main() {
           const origin = new DOMPoint(0,0).matrixTransform(n.querySelector('.tc-world').getScreenCTM());
           return {ratio:grid.width/n.getBoundingClientRect().width,x:ticks('x'),y:ticks('y'),dx:origin.x-grid.left,dy:origin.y-grid.bottom};
         });
-        assert.ok(axes.ratio > .9 && axes.ratio < 1, JSON.stringify(axes));
+        assert.ok(Math.abs(axes.ratio - 1) < .001, JSON.stringify(axes));
         assert.ok([...axes.x, ...axes.y].every(([, , inside]) => inside), JSON.stringify(axes));
         assert.ok(Math.abs(axes.dx)<1 && Math.abs(axes.dy)<1);
         for (const [axis,sign] of [['x',1],['y',-1]]) {
-          assert.deepEqual(axes[axis].map(([v])=>v),[0,size/4,size/2,3*size/4,size]);
+          assert.deepEqual(axes[axis].map(([v])=>v),Array.from({length:9}, (_,i) => i * size/8));
           assert.ok(axes[axis].every(([,v],i) => !i || (v-axes[axis][i-1][1])*sign > 0));
         }
       };
@@ -691,12 +732,12 @@ async function main() {
       const scale = await map.evaluate(n => n.getScreenCTM().a);
       await zoom(80);
       await checkAxes(80);
-      assert.match(await map.getAttribute('aria-label'), /80 米沙盘.*步长 1 米/);
+      assert.match(await map.getAttribute('aria-label'), /80 米沙盘.*方向键移动 1 米.*Shift 移动 5 米/);
       assert.deepEqual(await coords('p1'),before);
       assert.ok(Math.abs(scale / await map.evaluate(n => n.getScreenCTM().a) - 2) < .001);
       await zoom(40);
       const checkGlobal = async () => {
-        assert.ok(await at('.tc-inspector.tc-empty').isVisible());
+        assert.ok(await at('.tc-inspector').isHidden());
         assert.equal(await at('.tc-pick[aria-pressed=true],.tc-node[aria-pressed=true]').count(),0);
         assert.equal(await at('.tc-aim:visible,.tc-aim-arrow:visible').count(),0);
         assert.equal(await enemyOpacity(),normalOpacity);
@@ -738,7 +779,7 @@ async function main() {
         await map.screenshot({path:path.join(out,'selection-'+id+'.png')});
       }
       assert.ok(await at('.tc-aim-arrow').isVisible());
-      assert.ok(await enemyOpacity() < normalOpacity);
+      assert.ok(await at('.tc-links .dim').count());
       await map.click({position:{x:12,y:12}});
       await checkGlobal();
       await at('.tc-sandbox').screenshot({path:path.join(out,'global.png')});
@@ -787,7 +828,8 @@ async function main() {
       await checkGlobal();
       await pick('e1'); await time(0);
       ok('inset grid, matching node outlines and global view on blank, second click or Esc with observer and time preserved');
-      await field('距离圈').check();
+      assert.equal(await field('距离圈').count(),0);
+      assert.equal(await at('.tc-band').count(),1);
       const radii = () => at('.tc-rings circle').evaluateAll(nodes => nodes.map(n => +n.getAttribute('r')));
       assert.deepEqual(await radii(),[3,8,25,50,80]);
       await at('[data-node=e2] .tc-symbol').click();
@@ -798,7 +840,7 @@ async function main() {
       assert.equal(await field('侧翼').count(), 0);
       const aim = at('.tc-aim');
       assert.ok(await aim.isVisible());
-      assert.ok(await enemyOpacity() <= normalOpacity / 3);
+      assert.ok(await at('.tc-links .dim').first().evaluate(n => Number(getComputedStyle(n).opacity) <= 1/3));
       assert.equal(await at('.tc-aim-arrow:visible').count(),1);
       assert.match(await at('.tc-aim-line').getAttribute('d'), /^M[-.\d]+ [-.\d]+L[-.\d]+ [-.\d]+$/);
       assert.equal(await aim.getAttribute('data-actor'),'p1');
@@ -812,11 +854,16 @@ async function main() {
         const style = key => getComputedStyle(n.closest('svg').querySelector('.tc-aim-' + key));
         const player = getComputedStyle(document.querySelector('[data-node=p1] .tc-symbol circle'));
         const center = el => new DOMPoint().matrixTransform(el.getScreenCTM());
-        const t = center(document.querySelector('[data-node=e1]')), r = center(n.querySelector('.tc-reticle'));
+        const t = center(document.querySelector('[data-node=e1]'));
+        const ray = document.querySelector('[data-ray=e1][data-target=p1]');
+        const from = path => path.getPointAtLength(0).matrixTransform(path.getScreenCTM());
         const arrow = center(n.closest('svg').querySelector('.tc-aim-arrow')), a = center(document.querySelector('[data-node=p1]'));
         const dist = (p,q) => Math.hypot(p.x-q.x,p.y-q.y);
-        return dist(t,r) < .1 && dist(t,arrow) < dist(a,arrow) &&
-          Math.abs(dist(a,arrow) + dist(arrow,t) - dist(a,t)) < .01 &&
+        const offset = p => ((p.x-a.x)*(t.y-a.y) - (p.y-a.y)*(t.x-a.x)) / dist(t,a);
+        const aimOffset = offset(from(n.querySelector('.tc-aim-line'))), lockOffset = offset(from(ray));
+        return dist(t,arrow) < dist(a,arrow) && Math.abs(offset(arrow)-aimOffset) < .02 &&
+          Math.abs(Math.abs(aimOffset)-5) < .02 && Math.abs(aimOffset+lockOffset) < .02 &&
+          getComputedStyle(ray).strokeDasharray !== 'none' && style('line').strokeDasharray === 'none' &&
           style('line').stroke === player.fill && style('arrow').fill === player.fill &&
           style('edge').stroke !== player.fill && parseFloat(style('edge').strokeWidth) > parseFloat(style('line').strokeWidth);
       }));
@@ -864,7 +911,7 @@ async function main() {
       await at('.tc-sandbox').screenshot({path:path.join(out,'corner.png')});
       assert.equal(await at('[data-axis="x y"]').evaluate(t => getComputedStyle(t).visibility), 'hidden');
       const tickGaps = await map.evaluate(n => {
-        const ring = n.querySelector('.tc-reticle').getBoundingClientRect(), view = n.getBoundingClientRect();
+        const ring = n.querySelector('.tc-bracket[data-shooter=p1]').getBoundingClientRect(), view = n.getBoundingClientRect();
         return [...n.querySelectorAll('[data-axis]')].filter(t => getComputedStyle(t).visibility !== 'hidden').map(t => {
           const box = t.getBoundingClientRect();
           const onAxis = t.dataset.axis === 'x' ? +t.getAttribute('y') === 78.4 : +t.getAttribute('x') === 2.3;
@@ -880,8 +927,8 @@ async function main() {
       await at('[data-node=p2]').press('ArrowUp'); await idle();
       assert.ok(await at('[data-node=p2]').evaluate(n => n.getScreenCTM().f) < oldY);
       await at('[data-node=p2]').press('Shift+ArrowLeft'); await idle();
-      assert.deepEqual(await coords('p2'),[33,7]);
-      assert.match(await at('[data-node=p2]').getAttribute('aria-label'), /\(33, 7\) m/);
+      assert.deepEqual(await coords('p2'),[29,7]);
+      assert.match(await at('[data-node=p2]').getAttribute('aria-label'), /\(29, 7\) m/);
       await stable();
       await sameBoard.dispose();
       await at('[data-sim=btnResetDefault]').click(); await idle();
@@ -903,7 +950,8 @@ async function main() {
       ok('Gantt row and segment keyboard focus, arrow navigation and negative script shading');
       await at('[data-gantt=e3] [data-target=d1]').click();
       assert.equal(await tc('clock').getAttribute('data-time'), String(8*second));
-      assert.equal(await tc('watching').innerText(), '当前锁定 D1');
+      assert.equal(await tc('watching').locator('b').innerText(), 'D1');
+      assert.match(await tc('watching').innerText(),/^当前锁定/);
       assert.equal(await at('[data-ray=e3]').getAttribute('data-target'), 'd1');
       const watching = await at('[data-ray][data-target=d1]').count();
       assert.ok(watching > 0);
@@ -1017,7 +1065,7 @@ async function main() {
       for (const [key, name] of archetypes) {
         await choose('兵种', key);
         assert.equal(await chip('e2').innerText(),'E2 ' + name);
-        assert.deepEqual(await at('.tc-observer .hud-sec-head .tc-tag > *').allTextContents(),['E2',name]);
+        assert.equal(await at('.tc-pick-curve [aria-pressed=true]').innerText(),'E2 ' + name);
         assert.equal(await at('[data-node=e2] .tc-symbol text').textContent(),'E2');
       }
       await choose('难度','5');
@@ -1039,6 +1087,9 @@ async function main() {
         await at('.tc-inspector').screenshot({path:path.join(out,'selector-'+width+'.png')});
       }
       ok('all representative types and difficulties, rank limits, level 40 party health and synchronized labels');
+      await at('[data-curve=e1]').click();
+      assert.equal(await at('.tc-observer').getAttribute('data-observing'), 'e1');
+      await at('[data-curve=e2]').click();
       await at('[data-node=e1] .tc-symbol').click();
       assert.equal(await at('.tc-observer').getAttribute('data-observing'), 'e1');
       assert.match(await at('.tc-limit').innerText(), /×1\.15/);
@@ -1048,12 +1099,22 @@ async function main() {
       const mutedShield = await shieldFill();
       assert.ok(await shield.locator('.tc-slash').isVisible());
       assert.ok(await shield.locator('.tc-blocked').isHidden());
+      assert.deepEqual(await field('掩体状态').locator('button').allTextContents(),['平地暴露','半身掩体','掩体暴露','全身掩体']);
       await choose('掩体状态', 'exposed');
+      assert.match(await at('.tc-inspector .hud-sub').innerText(),/持续露身/);
       assert.ok(await shield.locator('.tc-slash').isHidden());
       assert.notEqual(await shieldFill(),mutedShield);
       await choose('攻击目标', 'e2');
+      const boxes = await at('.tc-bracket[data-enemy=e2]').evaluateAll(paths => paths.map(p => {
+        const {x, y, width, height} = p.getBoundingClientRect();
+        return [x + width/2, y + height/2, width, height];
+      }));
+      assert.equal(boxes.length,2);
+      assert.ok(boxes[1][2] > boxes[0][2] && boxes[1][3] > boxes[0][3]);
+      assert.ok(Math.abs(boxes[0][0] - boxes[1][0]) < .1 && Math.abs(boxes[0][1] - boxes[1][1]) < .1);
       await choose('开火模式', 'none');
-      assert.equal(await aim.getAttribute('data-target'), 'e2');
+      assert.equal(await checkTargets(), 'e2');
+      assert.equal(await at('.tc-bracket[data-shooter=p1],.tc-aim:visible').count(),0);
       assert.equal(await at('[data-node=p1] .tc-state').count(),0);
       assert.equal(await at('[data-node=p1] .tc-fire title').textContent(),'禁止开火');
       assert.ok(await at('[data-node=p1] .tc-fire .tc-slash').isVisible());
@@ -1063,11 +1124,13 @@ async function main() {
       assert.ok(await shield.locator('.tc-blocked').isVisible());
       await field('倒地').check(); await idle();
       assert.equal(await field('掩体状态').count(),0);
-      assert.equal(await field('倒地视线').inputValue(),'hidden');
-      assert.deepEqual(await field('倒地视线').locator('option').allTextContents(), ['可见','被遮挡']);
-      assert.deepEqual(await field('倒地视线').locator('option').evaluateAll(os => os.map(o=>o.value)),['visible','hidden']);
-      assert.ok(await field('开火模式').isDisabled() && await field('攻击目标').isDisabled());
-      assert.equal(await field('开火模式').inputValue(),'none');
+      assert.equal(await selectedChoice('倒地视线'),'hidden');
+      assert.deepEqual(await field('倒地视线').locator('button').allTextContents(), ['可见','被遮挡']);
+      assert.deepEqual(await field('倒地视线').locator('button').evaluateAll(os => os.map(o=>o.dataset.choice)),['visible','hidden']);
+      assert.ok(await field('开火模式').locator('button').evaluateAll(bs => bs.length && bs.every(b => b.disabled)));
+      assert.ok(await field('攻击目标').isDisabled());
+      assert.equal(await selectedChoice('开火模式'),'none');
+      assert.equal(await at('.tc-bracket[data-shooter=p1]').count(),0);
       assert.equal(await field('开始 / s').count(),0);
       assert.ok(await shield.isHidden() && await aim.isHidden());
       assert.equal(await at('[data-node=p1]').getAttribute('data-cover'), null);
@@ -1079,12 +1142,13 @@ async function main() {
       assert.match(await at('[data-node=p1] .tc-down title').textContent(), /倒地.*可见/);
       assert.doesNotMatch(await at('[data-node=p1]').getAttribute('class'),/no-los|exposed/);
       await at('.tc-map').screenshot({path:path.join(out,'down.png')});
-      await at('.tc-assumptions summary').click();
+      await tc('rules').click();
       await choose('距离计算', 'step');
       await choose('子弹计数', 'pellet');
       await choose('受伤折算', 'fraction');
       await choose('仇恨衰减', 'none');
       await field('应用当前目标保护倍率').uncheck(); await idle();
+      await page.keyboard.press('Escape');
       assert.match(await at('.tc-limit').innerText(), /×1 /);
       await capture('policies');
       ok('drag players, decoys and enemies, retargeting, downed badges, profiles and model switches');
@@ -1124,8 +1188,8 @@ async function main() {
       await at('[data-sim=btnResetDefault]').click(); await idle();
       await pick('p1');
       const player = at('[data-node=p1]');
-      assert.equal(await field('开火模式').inputValue(), 'continuous');
-      assert.equal(await field('掩体状态').inputValue(), 'out');
+      assert.equal(await selectedChoice('开火模式'), 'continuous');
+      assert.equal(await selectedChoice('掩体状态'), 'out');
       assert.equal(await field('开始 / s').inputValue(), '0');
       assert.equal(await field('结束 / s').inputValue(), '60');
       await choose('开火模式','burst');
@@ -1141,13 +1205,13 @@ async function main() {
       assert.ok(await player.locator('.tc-cover .tc-shield').isVisible());
       assert.ok(await shield.locator('.tc-slash').isHidden());
       await field('倒地').check(); await idle();
-      assert.equal(await field('倒地视线').inputValue(),'visible');
-      assert.equal(await field('开火模式').inputValue(),'none');
+      assert.equal(await selectedChoice('倒地视线'),'visible');
+      assert.equal(await selectedChoice('开火模式'),'none');
       assert.equal(await field('每轮开火 / s').count(),0);
       assert.ok(await shield.isHidden());
       await field('倒地').uncheck(); await idle();
-      assert.equal(await field('掩体状态').inputValue(),'peek');
-      assert.equal(await field('开火模式').inputValue(),'burst');
+      assert.equal(await selectedChoice('掩体状态'),'peek');
+      assert.equal(await selectedChoice('开火模式'),'burst');
       const fireBadge = player.locator('.tc-fire');
       const flash = fireBadge.locator('path.tc-flash');
       assert.equal(await flash.count(),1);
@@ -1166,7 +1230,7 @@ async function main() {
       assert.notEqual(await flashColor(),liveColor);
       assert.equal(await flash.getAttribute('d'), outline);
       assert.ok(await fireBadge.locator('.tc-slash').isVisible());
-      assert.match(await player.locator('.tc-cover title').textContent(),/隐藏/);
+      assert.match(await player.locator('.tc-cover title').textContent(),/缩回.*有视线/);
       await at('.tc-map').screenshot({path:path.join(out,'fire-pause.png')});
       await choose('掩体状态','full_cover');
       assert.match(await player.locator('.tc-cover title').textContent(),/无视线/);
@@ -1182,7 +1246,17 @@ async function main() {
       assert.match(await at('[data-sim=resultsPanel] .tc-source').first().innerText(), /无视线/);
       await time(1);
       assert.match(await at('[data-sim=resultsPanel] .tc-source').first().innerText(), /暴露/);
-      for (const width of [1440,1280,1100,768,390,360,320]) await dimensions(width,'burst');
+      for (const width of [1920,1440,1280,1100,768,390,360,320]) {
+        await dimensions(width,'burst');
+        const controls = await at('.tc-fields select,.tc-fields .tc-switches button').evaluateAll(ns =>
+          ns.map(n => {
+            const {top, height} = n.getBoundingClientRect();
+            return {top, height, clipped: n.scrollWidth > n.clientWidth};
+          }));
+        assert.equal(controls.length, 8);
+        assert.ok(controls.every(n => !n.clipped && n.height === controls[0].height), JSON.stringify({width, controls}));
+        if (width >= 768) assert.ok(controls.every(n => n.top === controls[0].top), JSON.stringify({width, controls}));
+      }
       await at('.tc-sandbox').screenshot({path:path.join(out,'burst-320.png')});
       await dimensions(1440,'burst desktop');
       await choose('开火模式','none');
@@ -1209,7 +1283,8 @@ async function main() {
       assert.equal((await exportBuild(page)).gear.kneepads.uid, doc.gear.kneepads.uid);
       const transfer = '派生传伤';
       await pick('e3');
-      await at('.tc-assumptions summary').click();
+      assert.equal(await field(transfer).inputValue(),'damage-only');
+      await choose(transfer, 'off');
       assert.equal(await field(transfer).inputValue(),'off');
       const inspectDamage = async pattern => {
         await ledgers(true);
@@ -1252,8 +1327,10 @@ async function main() {
       ok('native gear JSON, talent toggles, mark cap and secondary damage with no duplicate shots');
 
       await at('[data-sim=btnResetDefault]').click(); await idle();
+      await tc('rules').click();
       await choose('目标血量', 'health');
       assert.equal(await at('.tc-life + .hud-sub').innerText(), '仅按投影生命值结算');
+      await page.keyboard.press('Escape');
       await pick('e1');
       await choose('难度','5');
       await choose('兵种','thrower');
@@ -1272,7 +1349,9 @@ async function main() {
       assert.ok(+await at('[data-gantt=e1] .dead').first().getAttribute('data-start') < namedDeath);
       await choose('兵种','assault');
       await choose('难度','4');
+      await tc('rules').click();
       await set('复活延迟 / s', 3.5);
+      await page.keyboard.press('Escape');
       for (const type of ['target.death','target.spawn']) assert.ok(await at('.tc-chart [data-event="' + type + '"]').count());
       const dead = at('[data-gantt=e1] .dead').first();
       const start = Number(await dead.getAttribute('data-start'));
@@ -1299,7 +1378,7 @@ async function main() {
       await pick('p1');
       await choose('攻击目标','e4');
       await at('[data-remove=e4]').click(); await idle();
-      assert.equal(await field('攻击目标').inputValue(), 'e1');
+      assert.equal(await checkTargets(), 'e1');
       assert.ok(await tc('add-enemy').isEnabled());
       await tc('add-enemy').click(); await idle();
       assert.equal(await at('.tc-inspector').getAttribute('data-selected'), 'e4');
@@ -1361,14 +1440,14 @@ async function main() {
       assert.equal(await at('.tc-bar').count(), 1);
       assert.equal(await tc('remove-enemy').count(),0);
       await pick('p2');
-      assert.equal(await field('攻击目标').inputValue(), 'e1');
+      assert.equal(await checkTargets(), 'e1');
       await pick('d2');
-      assert.equal(await field('部署者').inputValue(), 'p2');
+      assert.equal(await selectedChoice('部署者'), 'p2');
       await tc('remove-decoy').click(); await idle();
       assert.equal(await at('.tc-kpis article').count(), 1);
       assert.equal(await at('[data-node]').count(), 2);
       assert.equal(await at('.tc-gantt .tc-period').count(), 1);
-      assert.ok(await at('.tc-empty').isVisible());
+      assert.ok(await at('.tc-inspector').isHidden());
       await pick('p2');
       await choose('开火模式', 'none');
       await choose('掩体状态', 'full_cover');

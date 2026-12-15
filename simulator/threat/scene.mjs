@@ -78,7 +78,7 @@ export function deviceTiming(cadence) {
 
 export function makeScene() {
   const scene = {life: 'infinite', respawn: 4, players: [], enemies: [], decoys: [], devices: [],
-    model: {distance: 'linear', bullets: 'round', damage: 'percent', decay: 'auto', transfer: 'off', protection: true}};
+    model: {distance: 'linear', bullets: 'round', damage: 'percent', decay: 'auto', transfer: 'damage-only', protection: true}};
   for (let i = 0; i < 4; i++) scene.enemies.push(newEnemy(scene));
   for (let i = 0; i < 2; i++) scene.players.push(newPlayer(scene));
   scene.decoys.push(newDecoy(scene, scene.players[0]));
