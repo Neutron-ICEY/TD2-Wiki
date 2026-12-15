@@ -1,3 +1,5 @@
+{{机制页头|赛季=Y8S4 锋矛覆灭|范围=PvE}}
+
 <div class="td2-threat">
 <div id="td2-threat-content">
 
