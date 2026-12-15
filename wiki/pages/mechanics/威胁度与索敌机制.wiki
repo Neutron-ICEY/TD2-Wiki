@@ -42,7 +42,7 @@
 
 === 检测值 ===
 
-<p class="td2-threat-text">NPC 通过视野和声音发现目标，并用检测值判断警戒状态。默认设置中，个体将玩家加入威胁列表的检测门槛为 50，进入准备和战斗状态的门槛均为 100，检测值衰减前会停顿 2 秒；从进入交战状态起，向火力小组共享目标信息。</p>
+<p class="td2-threat-text">NPC 通过视野和声音发现目标，并用检测值判断警戒状态。默认设置中，个体将玩家加入威胁列表的检测门槛为 50，进入准备和战斗状态的门槛均为 100，检测值衰减前会停顿 2 秒；敌人至少进入开始交战状态后，才可能向火力小组共享目标信息。</p>
 
 <p class="td2-threat-text">视觉刺激速率按敌人绑定的检测档案而定：默认档为 20，狙击手档为 15，传奇档为 40（部分传奇敌人如传奇投掷兵仍沿用默认档的 20）。“可疑”与“威胁性”声音的检测刺激值分别为 1000 和 100000；战斗中更新目标最后已知位置的视觉与声音刺激阈值默认均为 1，狙击手档为 0.5。</p>
 
@@ -288,7 +288,7 @@
 <li class="td2-threat-list-row">友军受伤：系数为 0.35。</li>
 </ul>
 
-<p class="td2-threat-text">敌人的友军被击杀时，行为威胁为 +300；威胁共享延迟为 1.5 秒。</p>
+<p class="td2-threat-text">默认配置中，友军被击杀的行为威胁参数为 300（猛击兵共用配置为 0），威胁共享延迟为 1.5 秒。</p>
 
 <p class="td2-threat-text">爆炸另有独立的威胁设置：威胁量 100、半径 15 米、高度 3 米。</p>
 
@@ -317,7 +317,7 @@
 | 冲锋枪
 | class="td2-threat-num" | 4
 |-
-| 霰弹枪<ref>单颗弹丸基础值；每枪默认 8 颗弹丸。</ref>
+| 霰弹枪<ref>常规霰弹枪每枪发射 8 颗弹丸，表中的 8 是单颗弹丸的子弹威胁基础值。若 8 颗弹丸各触发一次威胁判定，基础值合计为 64。</ref>
 | class="td2-threat-num" | 8
 |-
 | 手枪
@@ -380,9 +380,17 @@
 | 特战 Mk20 SSR
 | class="td2-threat-num" | 90
 |-
-| 机枪塔枪械
-| 技能机枪塔与敌方机枪塔共用
+| 突击机枪塔
+| 玩家突击机枪塔枪械（750 RPM，行为树单轮射击 2.5 秒）
 | class="td2-threat-num" | 80
+|-
+| 狙击机枪塔
+| 身体射击／头部射击使用两把独立枪械（均 300 RPM，基础装填 3 秒）
+| class="td2-threat-num" | 100／20
+|-
+| 前锋无人机
+| 玩家前锋无人机枪械（950 RPM，行为树单轮射击随机 1–4 秒）
+| class="td2-threat-num" | 100
 |-
 | M3CG 无后座力炮
 | 八人突袭[铁驹行动]可拾取的一次性火箭筒
@@ -392,7 +400,7 @@
 
 === 属性计算公式 ===
 
-<p class="td2-threat-text">影响玩家威胁度的属性公式共三条，分别计算'''子弹威胁''' <var>B</var>、'''子弹伤害威胁修正''' <var>D</var> 和'''总生成威胁修正''' <var>G</var>。所有百分比修正均以小数代入，例如 +100% 记作 1，−50% 记作 0.5；同类修正先相加，无加成时取 0，max(a, b) 表示取两者中的较大值。</p>
+<p class="td2-threat-text">影响玩家威胁度的属性公式共三条，分别计算'''单发子弹威胁''' <var>B</var>、'''子弹伤害威胁修正''' <var>D</var> 和'''总生成威胁修正''' <var>G</var>。所有百分比修正均以小数代入，例如 +100% 记作 1，−50% 记作 0.5；同类修正先相加，无加成时取 0，max(a, b) 表示取两者中的较大值。</p>
 
 <p class="td2-threat-formula-label">'''子弹威胁 <var>B</var>'''</p>
 
@@ -409,7 +417,8 @@
 <ul class="td2-threat-list td2-threat-list-compact">
 <li class="td2-threat-list-row td2-threat-list-row-detail">十字弓 <var>W</var> = 20，搭配 <var>N</var> = 0.5 时，<var>B</var> = 10。</li>
 <li class="td2-threat-list-row td2-threat-list-row-detail">轻机枪 <var>W</var> = 2，同时有 <var>P</var> = 1 与 <var>N</var> = 0.5 时，正负修正先合并，得 <var>B</var> = 3。</li>
-<li class="td2-threat-list-row td2-threat-list-row-detail">轻机枪 <var>W</var> = 2，且 <var>F</var> = 3、<var>P</var> = 0.5、<var>N</var> = 0.2、<var>D</var><sub>p</sub> = 0.1 时，<var>B</var> = (2 + 3) × (1 + 0.5 + 2 × 0.1 − 0.2) = 7.5。</li>
+<li class="td2-threat-list-row td2-threat-list-row-detail">同时穿戴[[#mod-cloak|斗篷]]并收起[[#mod-pandora|煽动者]]时，两项各使 <var>N</var> 增加 0.5（合计 <var>N</var> = 1），无正修正时括号内归零，<var>B</var> = 0；但 <var>D</var> 与 <var>G</var> 仍为 1，距离、受伤与感知等其他威胁来源仍然存在。</li>
+<li class="td2-threat-list-row td2-threat-list-row-detail">假设输入示例：轻机枪 <var>W</var> = 2，且 <var>F</var> = 3、<var>P</var> = 0.5、<var>N</var> = 0.2、<var>D</var><sub>p</sub> = 0.1 时，<var>B</var> = (2 + 3) × (1 + 0.5 + 2 × 0.1 − 0.2) = 7.5（常规 PvE 配装下 <var>F</var>、<var>D</var><sub>p</sub>、<var>D</var><sub>n</sub> 默认均为 0）。</li>
 </ul>
 
 <p class="td2-threat-formula-label">'''子弹伤害威胁修正 <var>D</var>'''</p>
@@ -466,7 +475,7 @@
 
 === 有效目标范围与记录清理 ===
 
-<p class="td2-threat-text">NPC 的有效敌对目标范围为 150 米。敌人暂时看不见目标时仍会保留记录，与记录移除有关的隐藏时间和距离参数如下：</p>
+<p class="td2-threat-text">NPC 的有效敌对目标范围为 150 米。敌人暂时看不见目标时仍可能保留记录，与记录移除有关的隐藏时间和距离参数如下：</p>
 
 <div class="td2-threat-table-wrap td2-threat-table-standard" role="region" aria-label="目标记录对照表" tabindex="0">
 {| class="td2-threat-data"
@@ -545,7 +554,7 @@
 
 === 保持目标、转火与调查 ===
 
-<p class="td2-threat-text">敌人根据威胁值选择目标，当前目标倍率有助于保持原目标。选择行动时，还会考虑能否看见目标、任务区域、目标最后出现的位置，以及是谁触发了当前事件。</p>
+<p class="td2-threat-text">敌人选敌时会参考威胁值，当前目标倍率有助于保持原目标；部分行为会比较当前目标的威胁，或直接指定事件来源为敌对目标。选择行动时，还会考虑能否看见目标、任务区域与目标最后出现的位置。</p>
 
 <p class="td2-threat-text">以下列出几种特定行为中的目标选择条件：</p>
 
@@ -627,6 +636,12 @@
 | class="td2-threat-nowrap" | 主动调整
 | class="td2-threat-num" | +T / +1.5T / −0.25T
 | 70 米范围；分阶 0–6 为 1200–2280，超载 4200
+|-
+| class="td2-threat-nowrap" | [[#mod-sticky|爆破粘弹]]
+| class="td2-threat-nowrap" | 技能
+| class="td2-threat-nowrap" | 主动调整
+| class="td2-threat-num" | +1500
+| 粘弹附着时，受击敌人对施放者的威胁调整值
 |-
 | class="td2-threat-nowrap" | [[#mod-gear-sets|5.11 / 贝尔斯通]]
 | class="td2-threat-nowrap" | 装备
@@ -782,7 +797,7 @@
 {| class="td2-threat-data"
 |-
 ! scope="col" | 谁对谁的威胁
-! scope="col" class="td2-threat-num td2-threat-column-adjustment" | 威胁调整量
+! scope="col" class="td2-threat-num td2-threat-column-adjustment" | 传入威胁节点的数值
 |-
 | 敌方 NPC 对全息干扰设备诱饵
 | class="td2-threat-num" | +<var>T</var>
@@ -798,7 +813,16 @@
 |}
 </div>
 
-<p class="td2-threat-text td2-threat-text-flush">以技能分阶 6 为例（<var>T</var> = 2280）：具有所属者的机械单位对诱饵的威胁调整量为 1.5 × 2280 = 3420，敌方 NPC 对部署者的威胁调整量为 −0.25 × 2280 = −570。</p>
+<p class="td2-threat-text td2-threat-text-flush">以技能分阶 6 为例（<var>T</var> = 2280）：具有所属者的机械单位对诱饵传入 1.5 × 2280 = 3420，敌方 NPC 对部署者传入 −0.25 × 2280 = −570（该负值基于诱饵基数 <var>T</var> 计算，并非按部署者现有威胁值扣减 25%）。</p>
+
+</div>
+</div>
+
+<div class="td2-threat-entry" id="mod-sticky">
+<div class="td2-threat-entry-head"><strong class="td2-threat-entry-title">爆破粘弹</strong></div>
+<div class="td2-threat-entry-body">
+
+<p class="td2-threat-text td2-threat-text-flush">爆破粘弹附着在敌人身上时，该敌人对施放者的威胁调整值为 +1500。引爆时另行计算爆炸威胁、声音刺激和弱点伤害。</p>
 
 </div>
 </div>
@@ -847,7 +871,7 @@
 <div class="td2-threat-entry-head"><strong class="td2-threat-entry-title"><span class="td2-threat-title-accent">[[{{TD2页面地址|brand-page-e03ce5ea67f4d4ad000370239ab06c0d}}#named-gear_e03ce5ea67f4d3750003701c794aeede|斗篷]]</span></strong></div>
 <div class="td2-threat-entry-body">
 
-<p class="td2-threat-text td2-threat-text-flush">灾祸装备的顶级具名护膝[<span class="td2-threat-title-accent">[[{{TD2页面地址|brand-page-e03ce5ea67f4d4ad000370239ab06c0d}}#named-gear_e03ce5ea67f4d3750003701c794aeede|斗篷]]</span>]自带固定次属性 −50% 降低威胁度，使子弹威胁负修正 <var>N</var> 增加 0.5。以手枪（<var>W</var> = 10）、无其他修正为例，代入公式得 <var>B</var> = 5。</p>
+<p class="td2-threat-text td2-threat-text-flush">灾祸装备的顶级具名护膝[<span class="td2-threat-title-accent">[[{{TD2页面地址|brand-page-e03ce5ea67f4d4ad000370239ab06c0d}}#named-gear_e03ce5ea67f4d3750003701c794aeede|斗篷]]</span>]自带固定次属性 −50% 降低威胁度，使子弹威胁负修正 <var>N</var> 增加 0.5。以手枪（<var>W</var> = 10）、无其他修正为例，代入公式得 <var>B</var> = 5；与收起的[[#mod-pandora|煽动者]]同时生效时，两项同通道相加使 <var>N</var> = 1，可将单发子弹威胁 <var>B</var> 降至 0。</p>
 
 </div>
 </div>
@@ -884,6 +908,17 @@
 <div class="td2-threat-entry-body">
 
 <p class="td2-threat-text td2-threat-text-flush">奇特手套[<span class="td2-threat-title-accent">[[{{TD2页面地址|exotic-page-b0050135678534e6000383b43df25d3c}}|异境手套]]</span>]的[<span class="td2-threat-title-accent">[[{{TD2页面地址|exotic-page-b0050135678534e6000383b43df25d3c}}#td2-exotic-exotic_talent_9e75f5ef6751740c0003b91b22abdb0d-pve|烟幕掩护]]</span>]在 PvE 中于护甲耗尽时触发烟幕，使玩家从敌人眼前匿踪 3 秒，冷却时间 40 秒。</p>
+
+</div>
+</div>
+
+<div class="td2-threat-entry" id="mod-derived-damage">
+<div class="td2-threat-entry-head"><strong class="td2-threat-entry-title">派生伤害与传伤类天赋（敌对谈判、动荡等）</strong></div>
+<div class="td2-threat-entry-body">
+
+<p class="td2-threat-text">[敌对谈判]的标记传伤、具名护膝[动荡]的伤害转移，以及原型强化[回声]和[繁花收割]的额外伤害均单独结算，不重复计算子弹威胁。<ref>客户端数据无法确定这些伤害是否另计受伤威胁，以及这部分威胁的归属。</ref></p>
+
+<p class="td2-threat-text td2-threat-text-flush">以[动荡]的[迷惑]为例，PvE 中会将 50% 的武器伤害转移给原目标 30 米内随机一名其他存活的敌人。肉盾、战争猎犬、可破坏物和装甲板不参与选择。附近没有符合条件的敌人时，伤害可转回原目标。PvP 中转移比例为 0。</p>
 
 </div>
 </div>
