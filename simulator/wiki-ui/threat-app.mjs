@@ -122,11 +122,15 @@ async function createThreat({state, simulator, $, signal, fetchFile, selectBuild
     ui.chartObserver = null;
     const host = $('resultsPanel');
     const focus = document.activeElement;
-    const control = host.contains(focus) && focus.closest('.tc-gantt button');
+    const control = host.contains(focus) && focus.closest('.tc-gantt button, [data-curve]');
     const model = renderModel(ui, host), inputs = renderNative(ui, host);
     paintResults = t => { model(t); inputs(t); };
     if (control) {
-      const {observer, start} = control.dataset;
+      const {observer, start, curve} = control.dataset;
+      if (curve) {
+        host.querySelector('[data-curve="' + curve + '"]')?.focus({preventScroll: true});
+        return;
+      }
       const row = observer ?? control.parentElement.dataset.gantt;
       const period = start && host.querySelector('[data-gantt="' + row + '"] [data-start="' + start + '"]');
       (period || host.querySelector('[data-observer="' + row + '"]'))?.focus({preventScroll: true});
@@ -169,6 +173,7 @@ async function createThreat({state, simulator, $, signal, fetchFile, selectBuild
     const previous = simulator.contains(active) ? active : null;
     ui.entries = describeEntities(ui);
     if (sceneView?.scene !== ui.scene) {
+      ui.field?.destroy();
       ui.field = ui.editor = null;
       sceneView = createSceneView(ui);
     }
@@ -188,20 +193,26 @@ async function createThreat({state, simulator, $, signal, fetchFile, selectBuild
     updateResults();
     seek(ui.time);
     if (previous && !previous.isConnected) {
-      const key = ['aria-label','data-pick','data-node','data-tc','data-npc-role','data-observer'].find(k => previous.hasAttribute(k));
+      const key = ['aria-label','data-pick','data-node','data-tc','data-npc-role','data-observer','data-choice'].find(k => previous.hasAttribute(k));
       if (key) simulator.querySelector('[' + key + '="' + CSS.escape(previous.getAttribute(key)) + '"]')?.focus({preventScroll: true});
     }
   }
 
   simulator.addEventListener('keydown', event => {
-    if (event.key !== 'Escape' || event.defaultPrevented || !ui.selected ||
-        !$('modalBackdrop').hidden || !$('slotDrawerBackdrop').hidden) return;
+    if (event.defaultPrevented || !$('modalBackdrop').hidden || !$('slotDrawerBackdrop').hidden ||
+        simulator.querySelector('dialog[open]')) return;
+    if (event.key === ' ' && !event.repeat && !event.target.closest('input,textarea,button,summary,select,[contenteditable=true]')) {
+      event.preventDefault();
+      play();
+    }
+    if (event.key !== 'Escape' || !ui.selected) return;
     ui.field?.cancelDrag();
     choose(null);
   }, {signal});
   signal.addEventListener('abort', () => {
     pause();
     ui.chartObserver?.disconnect();
+    ui.field?.destroy();
   }, {once: true});
   return {
     ...jobs, policy, presets: loadoutPresets, workerData: {threat},
@@ -214,11 +225,9 @@ async function createThreat({state, simulator, $, signal, fetchFile, selectBuild
       ui.time = 0;
       ui.speed = 1;
       ui.viewSize = 40;
-      ui.ranges = false;
       ui.selected = null;
       ui.observer = ui.scene.enemies[0].id;
       ui.folds.clear();
-      ui.optionsOpen = false;
       ui.filter = 'all';
       ui.details.clear();
     },

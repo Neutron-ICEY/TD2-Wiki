@@ -14,6 +14,8 @@ function referenceNode(ui, entry) {
   return ui.entries[entry.node.target ?? ui.observer].node;
 }
 
+const shoots = node => !!node?.target && !node.down && node.fire !== 'none';
+let mapId = 0;
 // The frame and labels stay upright. Only the world layer maps (0, 0) to the lower left.
 function grid(size) {
   const lines = [], ticks = [], step = size === 40 ? 1 : 5, major = size / 8;
@@ -24,7 +26,7 @@ function grid(size) {
   for (let n = 0; n <= size; n += step) {
     const m = n * 80 / size;
     lines.push(svg('path', {d: 'M' + m + ' 0V80M0 ' + (80 - m) + 'H80', class: n % major ? 'fine' : 'major'}));
-    if (n % (2 * major)) continue;
+    if (n % major) continue;
     // One zero serves both axes. All numerals sit inside the playable square.
     if (!n) mark('x y', 0, 2.3, 78.4);
     else {
@@ -62,30 +64,28 @@ function playerBadges(shape) {
 }
 
 export function createMap(ui) {
-  const map = svg('svg', {class: 'tc-map', role: 'group'});
+  const prefix = 'tc-lock-' + ++mapId + '-';
+  const map = svg('svg', {class: 'tc-map', role: 'group', tabindex: '0'});
   const floor = svg('g'), world = svg('g', {class: 'tc-world'});
   const rings = svg('g', {class: 'tc-rings'}), links = svg('g', {class: 'tc-links'});
   const clip = svg('svg', {overflow: 'hidden'}, rings, links);
-  const actors = svg('g'), nodes = new Map();
+  const actors = svg('g'), nodes = new Map(), orders = svg('g', {class: 'tc-orders'}), defs = svg('defs');
   const aimLine = svg('path', {class: 'tc-aim-line'}), edge = svg('path', {class: 'tc-aim-edge'});
-  const arrow = svg('path', {class: 'tc-aim-arrow', d: 'M-2.9-1.6L.2 0L-2.9 1.6L-2.25 0Z'});
-  const reticle = svg('g', {class: 'tc-reticle'}, svg('circle', {r: 5.45}),
-    svg('path', {d: 'M-6.4 0H-4.75M4.75 0H6.4M0-6.4V-4.75M0 4.75V6.4'}));
-  const aim = svg('g', {class: 'tc-aim'}, edge, aimLine, reticle);
+  const arrow = svg('path', {class: 'tc-aim-arrow', d: 'M-3.1-1.5L0 0L-3.1 1.5Z'});
+  const aim = svg('g', {class: 'tc-aim'}, edge, aimLine, arrow);
   const guide = svg('path', {class: 'tc-distance-line'});
   const readout = svg('text', {y: .88}), box = svg('rect', {y: -2.35, height: 4.7, rx: .4});
   const ruler = svg('g', {class: 'tc-ruler'}, box, readout);
   clip.append(guide);
   // The shaft passes under nodes. Keep the tip visible even at short distances.
-  world.append(clip, aim, actors, arrow, ruler);
-  map.append(floor, world);
-  let size, unit, drag, ticks;
-
-  // Allow the full ring and badges to fit at an edge without reserving a wide border everywhere.
-  function symbolSize(p) {
-    const clearance = Math.min(p.x, p.y, size - p.x, size - p.y);
-    const extent = p.kind ? 7.7 : 6.8;
-    return Math.min(.9 * unit, (4 * unit + Math.max(0, clearance)) / extent);
+  world.append(clip, aim, orders, actors, ruler);
+  map.append(defs, floor, world);
+  let size, unit, drag, ticks, px, width, layoutChanged;
+  const symbolSize = () => Math.min(unit * .9, px * 3.6);
+  // Keep the true anchor for dragging. Only the glyph moves inward at the map boundary.
+  function visual(p) {
+    const edge = (p.kind ? 8 : 6.5) * symbolSize();
+    return {x: clamp(p.x, edge, size - edge), y: clamp(p.y, edge, size - edge)};
   }
 
   function alignTicks() {
@@ -105,30 +105,34 @@ export function createMap(ui) {
     const content = icon
       ? svg('image', {href: icon, x: -2.8, y: -2.8, width: 5.6, height: 5.6, preserveAspectRatio: 'xMidYMid meet'})
       : svg('text', {y: .78}, code(id));
-    shape.append(title, ring, svg('g', {class: 'tc-symbol'}, nodeSymbol(type), content));
-    const item = {shape, title};
+    const glyph = svg('g', {}, ring, svg('g', {class: 'tc-symbol'}, nodeSymbol(type), content));
+    shape.append(title, glyph);
+    const item = {shape, title, glyph};
     if (icon) {
       item.status = svg('tspan', {dx: .75});
-      shape.append(svg('text', {class: 'tc-device-label', y: 6.55},
+      glyph.append(svg('text', {class: 'tc-device-label', y: 6.55},
         svg('tspan', {class: 'tc-device-code'}, code(id)), item.status));
     }
     if (type === 'enemy') {
       item.status = svg('text', {class: 'tc-state'});
-      shape.append(item.status);
-      item.ray = svg('path', {'data-ray': id});
-      item.arrow = svg('path', {d: 'M-1.4 -1.1L.75 0L-1.4 1.1Z'});
+      glyph.append(item.status);
+      item.gradient = svg('linearGradient', {id: prefix + id, gradientUnits: 'userSpaceOnUse'},
+        svg('stop', {offset: 0}), svg('stop', {offset: 1, 'stop-opacity': .38}));
+      defs.append(item.gradient);
+      item.ray = svg('path', {'data-ray': id, stroke: 'url(#' + prefix + id + ')'});
+      item.arrow = svg('path', {class: 'tc-lock-tip', d: 'M-2.2-1.1L0 0L-2.2 1.1Z'});
       item.link = svg('g', {}, item.ray, item.arrow);
       links.append(item.link);
     } else {
       item.caption = svg('text', {class: 'tc-counter'});
       item.badge = svg('g', {class: 'tc-watch'}, svg('circle', {r: 1.75}), item.caption);
-      shape.append(item.badge);
-      if (type === 'player') item.icons = playerBadges(shape);
+      glyph.append(item.badge);
+      if (type === 'player') item.icons = playerBadges(glyph);
     }
     nodes.set(id, item);
     actors.append(shape);
     shape.addEventListener('keydown', event => {
-      if (event.key === 'Enter' || event.key === ' ') {
+      if (event.key === 'Enter') {
         event.preventDefault(); ui.toggleNode(id);
         return;
       }
@@ -137,8 +141,9 @@ export function createMap(ui) {
       event.preventDefault();
       const node = ui.entries[id].node;
       if (ui.selected !== id) ui.choose(id);
-      node.x = snapMeter(node.x + delta[0]);
-      node.y = snapMeter(node.y + delta[1]);
+      const step = event.shiftKey ? 5 : 1;
+      node.x = snapMeter(node.x + step * delta[0]);
+      node.y = snapMeter(node.y + step * delta[1]);
       ui.commit();
     });
   }
@@ -150,6 +155,7 @@ export function createMap(ui) {
     const target = event.target.closest('[data-node]');
     if (drag || event.button !== 0 || !ui.editable) return;
     if (!target) {
+      map.focus({preventScroll: true});
       if (ui.selected) ui.choose(null);
       return;
     }
@@ -208,36 +214,104 @@ export function createMap(ui) {
     }
   });
 
-  function attack(entry, b, angle, length) {
-    const a = entry.node;
+  // Reversing the direction reverses the normal, so a mutual pair is exactly 10 CSS pixels apart.
+  function direction(from, to, mutual, reach) {
+    const dx = to.x - from.x, dy = to.y - from.y;
+    const length = Math.hypot(dx, dy) || 1, ux = dx / length, uy = dy / length;
+    const offset = mutual ? 5 * px : 0;
+    const x0 = from.x - uy * offset, y0 = from.y + ux * offset;
+    const start = Math.min(length * .28, 3 * symbolSize());
+    const end = length - Math.min(length * .38, reach);
+    const x = x0 + ux * end, y = y0 + uy * end;
+    const scale = Math.min(symbolSize(), length / 10);
+    const a = x0 + ux * start, b = y0 + uy * start;
+    return {x1:a, y1:b, x2:x, y2:y,
+      d: 'M' + a + ' ' + b + 'L' + x + ' ' + y,
+      tip: translate(x, y) + ' rotate(' + Math.atan2(dy, dx) * 180 / Math.PI + ') scale(' + scale + ')'};
+  }
+
+  function attack(entry, b, fraction) {
+    const a = entry.node, target = nodes.get(b.id);
     aim.dataset.actor = a.id;
     aim.dataset.target = b.id;
     world.style.setProperty('--entity', entry.color);
-    const inView = inside(size, b);
-    reticle.style.display = inView ? '' : 'none';
-    reticle.setAttribute('transform', translate(b.x, b.y) + ' scale(' + symbolSize(b) + ')');
-    const reach = length - Math.min(inView ? 5.95 * symbolSize(b) : .45 * unit, .38 * length);
-    const x = a.x + reach * Math.cos(angle), y = a.y + reach * Math.sin(angle);
-    const path = 'M' + a.x + ' ' + a.y + 'L' + x + ' ' + y;
-    edge.setAttribute('d', path);
-    aimLine.setAttribute('d', path);
-    const scale = Math.min(unit, length / 12);
-    arrow.setAttribute('transform', translate(x, y) + ' rotate(' + angle * 180 / Math.PI + ') scale(' + scale + ')');
+    const dest = inside(size, b) ? visual(b) :
+      {x: a.x + (b.x - a.x) * fraction, y: a.y + (b.y - a.y) * fraction};
+    const line = direction(visual(a), dest, target.ray.dataset.target === a.id, 5.7 * symbolSize());
+    edge.setAttribute('d', line.d);
+    aimLine.setAttribute('d', line.d);
+    arrow.setAttribute('transform', line.tip);
+  }
+
+  function layoutOrders() {
+    const depth = new Map();
+    orders.replaceChildren();
+    for (const {node, color} of Object.values(ui.entries)) {
+      if (!shoots(node)) continue;
+      const enemy = ui.entries[node.target].node;
+      if (!inside(size, enemy)) continue;
+      const k = depth.get(enemy.id) ?? 0, radius = 21 + 5 * k;
+      depth.set(enemy.id, k + 1);
+      let d = '';
+      for (const x of [-1,1]) for (const y of [-1,1]) {
+        d += 'M' + x * (radius - 6) + ' ' + y * radius + 'h' + x * 6 + 'v' + -y * 6;
+      }
+      const pos = visual(enemy), u = symbolSize() / 3.6;
+      const corners = svg('path', {class: 'tc-bracket', d, stroke: color,
+        'data-shooter': node.id, 'data-enemy': enemy.id,
+        transform: translate(pos.x, pos.y - 3.5 * u) + ' scale(' + u + ')'});
+      corners.classList.toggle('active', ui.selected === node.id);
+      orders.append(corners);
+    }
+  }
+
+  function layoutRings() {
+    rings.replaceChildren();
+    delete rings.dataset.center;
+    const entry = ui.entries[ui.selected];
+    if (!entry) return;
+    const center = entry.type === 'enemy' ? entry : ui.entries[entry.node.target ?? ui.observer];
+    const c = center.node;
+    rings.dataset.center = c.id;
+    rings.setAttribute('transform', translate(c.x, c.y));
+    const anchors = rangeAnchors(center.profile.fields);
+    const point = entry === center ? referenceNode(ui, entry) : entry.node;
+    const range = distance(c, point);
+    const lower = anchors.filter(a => a.meters < range).at(-1)?.meters ?? 0;
+    const upper = anchors.find(a => a.meters >= range)?.meters ?? size * Math.SQRT2;
+    const arc = r => 'M' + -r + ' 0a' + r + ' ' + r + ' 0 1 0 ' + 2*r + ' 0a' + r + ' ' + r + ' 0 1 0 ' + -2*r + ' 0';
+    if (upper > lower) rings.append(svg('path', {class: 'tc-band', 'fill-rule': 'evenodd', d: arc(upper) + (lower ? arc(lower) : '')}));
+    for (const {meters: r, label} of anchors) {
+      rings.append(svg('circle', {r, 'data-meters': r}));
+      for (const angle of [-.8,.8,-2.34,2.34,-.32,.32,1.35,-1.35]) {
+        const x = Math.cos(angle) * r, y = Math.sin(angle) * r;
+        if (Math.min(c.x+x, size-c.x-x) < 30*px || Math.min(c.y+y, size-c.y-y) < 10*px) continue;
+        if (Object.values(ui.entries).some(({node}) =>
+          Math.abs(c.x+x-node.x) < 42*px && Math.abs(c.y+y-node.y) < 22*px)) continue;
+        rings.append(svg('text', {transform: translate(x, y) + ' scale(' + px + ' ' + -px + ')'}, meters(r) + ' · ' + label));
+        break;
+      }
+    }
   }
 
   function measure() {
     const entry = ui.entries[drag?.id ?? ui.selected];
-    const aiming = !!entry?.node.target && !entry.node.down && entry.node.id === ui.selected && inside(size, entry.node);
+    const aiming = shoots(entry?.node) && entry.node.id === ui.selected && inside(size, entry.node);
     const show = aiming || !!drag;
     map.classList.toggle('aiming', aiming);
     ruler.style.display = show ? '' : 'none';
     guide.style.display = show && !aiming ? '' : 'none';
-    if (!show) return;
+    if (!show) {
+      delete aim.dataset.actor;
+      delete aim.dataset.target;
+      return;
+    }
     const a = entry.node, b = referenceNode(ui, entry);
     const m = distance(a, b);
     readout.textContent = meters(m);
     readout.dataset.reference = b.id;
     ruler.style.setProperty('--entity', aiming ? entry.color : 'var(--td2-orange)');
+    const scale = px * 4.2;
     const half = 1.55 + readout.textContent.length * .8;
     box.setAttribute('x', -half);
     box.setAttribute('width', 2 * half);
@@ -248,26 +322,27 @@ export function createMap(ui) {
     const angle = Math.atan2(b.y - a.y, b.x - a.x);
     const dx = Math.sin(angle), dy = -Math.cos(angle);
     const sign = (midX - size / 2) * dx + (midY - size / 2) * dy > 0 ? -1 : 1;
-    if (aiming) attack(entry, b, angle, m * fraction);
+    if (aiming) attack(entry, b, fraction);
     else guide.setAttribute('d', 'M' + a.x + ' ' + a.y + 'L' + b.x + ' ' + b.y);
     // Keep the value next to the order and out of the symbols and their badges.
-    const gap = unit * sign * (Math.abs(dx) * half + Math.abs(dy) * 2.35 + (m < 14 * unit ? 7 : 1.5));
+    const gap = scale * sign * (Math.abs(dx) * half + Math.abs(dy) * 2.35 + (m < 14 * scale ? 7 : 2.5));
     let x, y;
     for (const offset of [gap, -gap, 1.65 * gap, -1.65 * gap, 2.4 * gap, -2.4 * gap]) {
-      x = clamp(midX + offset * dx, half * unit, size - half * unit);
-      y = clamp(midY + offset * dy, 3 * unit, size - 3 * unit);
+      x = clamp(midX + offset * dx, half * scale, size - half * scale);
+      y = clamp(midY + offset * dy, 3 * scale, size - 3 * scale);
       if (!Object.values(ui.entries).some(e =>
-        Math.abs(e.node.x - x) < (half + 5) * unit && Math.abs(e.node.y - y) < 7.8 * unit)) break;
+        Math.abs(e.node.x - x) < (half + 5) * scale && Math.abs(e.node.y - y) < 7.8 * scale)) break;
     }
-    ruler.setAttribute('transform', translate(x, y) + ' scale(' + unit + ' ' + -unit + ')');
+    ruler.setAttribute('transform', translate(x, y) + ' scale(' + scale + ' ' + -scale + ')');
   }
 
   function position() {
     for (const [id, {shape, title, badge, icons, status}] of nodes) {
       const {node, label} = ui.entries[id];
       shape.style.display = inside(size, node) ? '' : 'none';
-      const scale = symbolSize(node);
+      const scale = symbolSize(), pos = visual(node);
       shape.setAttribute('transform', translate(node.x, node.y) + ' scale(' + scale + ' ' + -scale + ')');
+      nodes.get(id).glyph.setAttribute('transform', translate((pos.x-node.x)/scale, (node.y-pos.y)/scale));
       title.textContent = code(id) + ' · ' + label + ' · (' + node.x + ', ' + node.y + ') m' +
         (node.kind ? ' · ' + node.start + ' s 部署' : '') +
         (node.kind && node.target ? ' · 目标 ' + code(node.target) : '') +
@@ -284,11 +359,11 @@ export function createMap(ui) {
       }
       if (status && !node.kind) status.setAttribute('y', node.y < 9 * unit ? -5 : 9);
     }
-    const center = ui.entries[rings.dataset.center]?.node;
-    if (center) rings.setAttribute('transform', translate(center.x, center.y));
+    layoutOrders();
+    layoutRings();
     alignTicks();
     ui.editor?.sync?.();
-    measure();
+    layoutChanged = true;
   }
 
   function sync(zoom) {
@@ -300,8 +375,9 @@ export function createMap(ui) {
     if (size !== ui.viewSize) {
       size = ui.viewSize;
       unit = size / 80;
-      map.setAttribute('viewBox', [-4 * unit, -4 * unit, 88 * unit, 88 * unit].join(' '));
-      map.setAttribute('aria-label', size + ' 米沙盘。左下角为原点，向右和向上递增。拖动节点或用方向键移动，步长 1 米。');
+      px = size / (width || 640);
+      map.setAttribute('viewBox', '0 0 ' + size + ' ' + size);
+      map.setAttribute('aria-label', size + ' 米沙盘。左下角为原点，向右和向上递增。方向键移动 1 米，按住 Shift 移动 5 米。');
       map.dataset.size = size;
       floor.setAttribute('transform', 'scale(' + unit + ')');
       const next = grid(size);
@@ -321,16 +397,14 @@ export function createMap(ui) {
         } else item.shape.dataset.cover = entry.node.cover;
       }
     }
-    const center = ui.entries[focus?.node.target ?? ui.observer];
-    rings.dataset.center = center.node.id;
-    rings.replaceChildren(...(ui.ranges ? rangeAnchors(center.profile.fields).map(({meters}) =>
-      svg('circle', {r: meters, 'data-meters': meters})) : []));
     position();
     paint(ui.time);
   }
 
   function paint(t) {
     const watched = new Map();
+    const selected = ui.entries[ui.selected]?.node;
+    let updateAim = layoutChanged;
     for (const enemy of ui.scene.enemies) {
       const {shape, status, link, ray, arrow} = nodes.get(enemy.id);
       const track = ui.result?.tracks.find(r => r.id === enemy.id);
@@ -339,18 +413,26 @@ export function createMap(ui) {
       shape.classList.toggle('dead', dead);
       status.textContent = dead ? fmt((frame.deadUntil - t) / 1e6, 1) + 's' : '';
       const target = frame?.target >= 0 ? ui.result.order[frame.target] : null;
-      link.style.display = target ? '' : 'none';
+      if (target) watched.set(target, (watched.get(target) ?? 0) + 1);
+      if (!layoutChanged && ray.getAttribute('data-target') === target) continue;
+      if (selected?.target === enemy.id) updateAim = true;
+      link.style.display = target && inside(size, enemy) ? '' : 'none';
       if (!target) { ray.removeAttribute('data-target'); continue; }
-      watched.set(target, (watched.get(target) ?? 0) + 1);
       const {node, color} = ui.entries[target];
-      const a = Math.atan2(node.y - enemy.y, node.x - enemy.x);
-      const gap = Math.min(4.8 * symbolSize(node), distance(enemy, node));
-      const x = node.x - gap * Math.cos(a), y = node.y - gap * Math.sin(a);
+      const mutual = target === ui.selected && shoots(selected) && selected.target === enemy.id;
+      const dest = inside(size, node) ? visual(node) : node;
+      const line = direction(visual(enemy), dest, mutual, 4.8 * symbolSize());
+      link.classList.toggle('dim', !!selected && target !== ui.selected && enemy.id !== ui.selected);
       link.style.setProperty('--entity', color);
-      ray.setAttribute('d', 'M' + enemy.x + ' ' + enemy.y + 'L' + x + ' ' + y);
+      const {gradient} = nodes.get(enemy.id);
+      for (const key of ['x1','y1','x2','y2']) gradient.setAttribute(key, line[key]);
+      for (const stop of gradient.children) stop.style.stopColor = color;
+      ray.setAttribute('d', line.d);
       ray.setAttribute('data-target', target);
-      arrow.setAttribute('transform', translate(x, y) + ' rotate(' + a * 180 / Math.PI + ') scale(' + unit + ')');
+      arrow.setAttribute('transform', line.tip);
     }
+    if (updateAim) measure();
+    layoutChanged = false;
     for (const [id, {shape, status, caption, badge, icons}] of nodes) {
       if (!badge) continue;
       const entry = ui.entries[id];
@@ -360,7 +442,8 @@ export function createMap(ui) {
       if (p.kind) {
         const inactive = t < us(p.start) || t >= us(p.end);
         shape.classList.toggle('inactive', inactive);
-        status.textContent = t < us(p.start) ? fmt((us(p.start) - t) / 1e6) + 's' : inactive ? '结束' : '';
+        status.textContent = t < us(p.start) ? fmt((us(p.start) - t) / 1e6) + 's' :
+          inactive ? '结束' : fmt((us(p.end) - t) / 1e6) + 's';
         continue;
       }
       const actor = ui.result?.inputs.actors.find(a => a.id === id);
@@ -373,10 +456,17 @@ export function createMap(ui) {
       if (p.down) continue;
       const fireLabel = p.fire === 'none' ? '禁止开火' : firing ? '开火中' : '停火中';
       if (icons.fireTitle.textContent !== fireLabel) icons.fireTitle.textContent = fireLabel;
-      const info = p.cover === 'full_cover' && exposed ? '全身掩体 · 开火探头 · 有视线' :
-        p.cover === 'peek' ? coverModes.peek + (exposed ? ' · 暴露' : ' · 隐藏') : coverModes[p.cover];
+      const info = coverModes[p.cover] + (noLos ? ' · 无视线' : exposed ? ' · 暴露 · 有视线' : p.cover === 'peek' ? ' · 缩回 · 有视线' : ' · 有视线');
       if (icons.coverTitle.textContent !== info) icons.coverTitle.textContent = info;
     }
   }
-  return {map, paint, position, sync, cancelDrag, visible: id => inside(size, ui.entries[id].node)};
+  const observer = new ResizeObserver(([entry]) => {
+    if (!entry.contentRect.width || entry.contentRect.width === width) return;
+    width = entry.contentRect.width;
+    px = size / width;
+    position();
+    paint(ui.time);
+  });
+  observer.observe(map);
+  return {map, paint, sync, cancelDrag, destroy: () => observer.disconnect(), visible: id => inside(size, ui.entries[id].node)};
 }

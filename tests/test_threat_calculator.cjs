@@ -907,12 +907,21 @@ function turmoilBuild() {
   return doc;
 }
 
+test('the default battle counts secondary damage without changing unrelated loadouts', () => {
+  const {scene, run} = fixture();
+  assert.equal(scene.model.transfer, 'damage-only');
+  const baseline = run();
+  scene.model.transfer = 'off';
+  assert.deepEqual(run(), baseline);
+});
+
 test('Negotiator uses the core transfer on critical hits and the nearest live marks, without extra bullet inputs', () => {
   const {scene, roster, run, replay} = fieldFixture();
   const doc = negotiationBuild();
   roster[0] = jobs.prepareBuild(doc);
   const {controls} = loadout.resolveFighter(catalog, roster[0]);
   const {def} = controls.find(c => c.def.adapter === 'negotiator');
+  scene.model.transfer = 'off';
   const off = run();
   assert.ok(!off.events.some(e => e.source === 'negotiator'));
   scene.model.transfer = 'damage-only';

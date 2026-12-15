@@ -10,8 +10,16 @@ export const signed = n => (n > 0 ? '+' : '') + fmt(n, 3);
 export const clock = t => (t / 1e6).toFixed(2) + ' s';
 export const code = id => id.toUpperCase();
 export const coverModes = {
-  out: '平地 / 脱掩体', peek: '掩体内 · 开火探头',
-  exposed: '掩体内持续暴露', full_cover: '全身掩体 / 无视线',
+  out: '平地暴露',
+  peek: '半身掩体',
+  exposed: '掩体暴露',
+  full_cover: '全身掩体',
+};
+export const coverHints = {
+  out: '离开掩体，始终可见。敌人会随时间累加脱离掩体的仇恨。',
+  peek: '开火时探头，停火或换弹时缩回。缩回后敌人仍能看见你。',
+  exposed: '在掩体内持续露身。即使停火或换弹，仍按暴露计分。',
+  full_cover: '开火时探头并恢复视线，停火或换弹时缩回。缩回后敌人看不见你。',
 };
 export const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 export const percent = t => (t / 600000) + '%';
@@ -57,6 +65,11 @@ export function select(label, value, choices, change, props = {}) {
 export function toggle(label, value, change) {
   const box = el('input', {type: 'checkbox', checked: value, onChange: () => change(box.checked)});
   return el('label', {className: 'tc-toggle'}, box, label);
+}
+
+export function timeAxis() {
+  return el('div', {className: 'tc-axis'}, ...[0,10,20,30,40,50,60].map(n =>
+    el('span', {style: {left: n / 60 * 100 + '%'}}, n + (n === 60 ? ' s' : ''))));
 }
 
 export function head(title, ...extras) {
