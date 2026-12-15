@@ -4,7 +4,7 @@ import unittest
 
 from formal_candidate import ROOT, candidate
 from tools.identity import registry
-from tools.tier_list import Navbox
+from tools.tier_list import Navbox, style_page
 
 
 class TierListTests(unittest.TestCase):
@@ -17,6 +17,10 @@ class TierListTests(unittest.TestCase):
 
     def test_dependencies_are_registered_and_on_demand(self):
         self.assertNotIn('从夯到拉', self.plan)
+        article = ROOT/self.plan['娱乐/从夯到拉']['source']
+        self.assertNotIn('__NOTITLE__', article.read_text('utf8'))
+        self.assertNotIn('<h1', self.script)
+        self.assertEqual((ROOT/'wiki/pages/site/TD2排名样式.wiki').read_text('utf8'), style_page(ROOT))
         deps = self.plan['娱乐/从夯到拉']['dependencies']
         self.assertTrue({'Gadget:TD2TierList.js', 'Gadget:TD2Reader.js', 'Gadget:TD2Reader.css',
                          'Html:TD2排名样式', '模板:TD2边框角节点'} <= set(deps))

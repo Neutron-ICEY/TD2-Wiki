@@ -22,8 +22,10 @@ const skin = fs.readFileSync(path.join(__dirname, '../tools/equipment/preview-sk
 const origin = 'http://127.0.0.1';
 const pageHtml = show => `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <style>${skin}\n${source('MediaWiki:Common.css')}\n${resources.get('Gadget:TD2Reader.css')}
-  body{background:#191919;margin:0;color:white}main{margin:auto;width:94%}</style>
-  <body class="ns-0 ns-subject action-view"><main id="wiki-body"><div id="mw-content-text"><div class="mw-parser-output">
+  body{background:#191919;margin:0;color:white}main{margin:auto;width:94%;padding-top:24px}</style>
+  <body class="ns-0 ns-subject action-view"><main id="wiki-body">
+  <header id="firstHeading" class="page-header"><h1>${show ? title : '普通页面'}</h1></header>
+  <div id="mw-content-text"><div class="mw-parser-output">
   ${show ? body : ''}</div></div></main><script>
   window.mw={config:{get:k=>({wgPageName:${JSON.stringify(show ? title : '普通页面')},wgArticleId:2579,wgAction:'view',wgNamespaceNumber:0,wgUserGroups:[]})[k]},
     util:{getUrl:(name,args)=>'/wiki/'+name+(args?'?'+new URLSearchParams(args):'')},
@@ -42,14 +44,18 @@ async function checkLayout(page, wrapped=false) {
     const middle = el => {const r = el.getBoundingClientRect(); return r.top + r.height/2;};
     const heads = [...root.querySelectorAll('.ranking .tl-bar h2, .pool .tl-bar h2')];
     const x = heads[0].getBoundingClientRect().left;
-    const mast = root.querySelector('.mast'), shelf = root.querySelector('.shelf');
+    const board = root.querySelector('.board'), shelf = root.querySelector('.shelf');
     const edge = el => {
       const line = getComputedStyle(el, '::after'), box = getComputedStyle(el);
       return [parseFloat(line.left)+parseFloat(box.borderLeftWidth), parseFloat(line.right)+parseFloat(box.borderRightWidth)];
     };
     return {
-      top: mast.getBoundingClientRect().top-root.getBoundingClientRect().top+parseFloat(getComputedStyle(mast).paddingTop),
-      ends: [mast, ...heads.map(h=>h.closest('.tl-bar'))].map(edge),
+      top: root.querySelector('.tl-tabs').getBoundingClientRect().top-root.getBoundingClientRect().top,
+      ends: heads.map(h=>edge(h.closest('.tl-bar'))),
+      bottom: board.getBoundingClientRect().bottom+scrollY-innerHeight,
+      poolGap: root.querySelector('.pool').getBoundingClientRect().top-board.getBoundingClientRect().bottom,
+      poolWidth: root.querySelector('.pool').clientWidth-board.clientWidth,
+      desktop: innerWidth>=960, boardOverflow: board.lastElementChild.getBoundingClientRect().bottom-board.getBoundingClientRect().bottom,
       buffer: [getComputedStyle(shelf).paddingLeft,getComputedStyle(shelf).marginLeft],
       pageOverflow: document.documentElement.scrollWidth-innerWidth,
       offsets: heads.map(h => h.getBoundingClientRect().left-x),
@@ -69,7 +75,12 @@ async function checkLayout(page, wrapped=false) {
     };
   });
   assert.deepEqual(geometry.padding,['0px','0px']);
-  assert.ok(Math.abs(geometry.amountOffset)<1 && geometry.offsets.every(x=>Math.abs(x)<1));
+  assert.ok(geometry.poolGap>0 && geometry.poolWidth===0, '待排区应在五档下方且与排名区等宽');
+  assert.ok(Math.abs(geometry.amountOffset)<1 && Math.abs(geometry.offsets[0]-geometry.offsets[1])<1);
+  if (geometry.desktop) {
+    assert.ok(geometry.bottom<=0, JSON.stringify(geometry));
+    assert.ok(geometry.boardOverflow<=1, JSON.stringify(geometry));
+  }
   assert.equal(geometry.groups.length,3);
   for (const [x,gap,left,w] of geometry.groups) {
     assert.ok(Math.abs(x)<1 && gap>=12 && gap<=16, JSON.stringify(geometry.groups));
@@ -159,15 +170,15 @@ async function run() {
     const loading = page.locator('.td2-tier-loading');
     const url = origin+'/wiki/'+title;
     await page.goto(url);
-    await page.getByText('排名加载失败，请刷新页面重试。').waitFor();
+    await page.getByRole('alert').getByText('排名加载失败，请稍后再试一次。').waitFor();
     assert.equal(await loading.count(),0);
     delivery='slow';
-    await page.reload({waitUntil:'domcontentloaded'});
+    await page.getByRole('button',{name:'重试'}).click();
     const sweep = loading.locator('.td2-nl-sweep');
     await sweep.waitFor({state:'attached'});
     assert.equal(await loading.evaluate(e=>getComputedStyle(e).animationDelay),'0.2s');
     await sweep.waitFor({state:'visible'});
-    await page.waitForFunction(()=>window.loadingEvents.length===1);
+    await page.waitForFunction(()=>window.loadingEvents.length>=1);
     assert.ok((await sweep.evaluate(e=>getComputedStyle(e).animationName)).includes('td2-sweep-360'));
     assert.ok(await page.evaluate(()=>getComputedStyle(document.body,'::before').backgroundImage.includes('radial-gradient')));
     await shot('loading');
@@ -180,21 +191,31 @@ async function run() {
     const tile = page.locator('.shelf .tile').first();
     await tile.waitFor();
     assert.deepEqual(await page.evaluate(()=>window.loadingEvents),[]);
-    assert.equal(await page.locator('#td2-tier h1').textContent(), '从夯到拉');
+    assert.deepEqual(await page.locator('h1').allTextContents(), ['从夯到拉']);
     await page.evaluate(() => document._td2BrandSetsRuntime.init(document));
+    assert.deepEqual(await page.locator('#firstHeading > #td2-page-actions button').allTextContents(), ['复制链接']);
+    assert.deepEqual(await page.locator('.ranking .tl-actions button:visible').allTextContents(), ['撤销','重置','预览','复制图片']);
+    assert.equal(await page.locator('#firstHeading > .td2-page-heading-rule').count(),1);
     assert.equal(loads, 1);
     assert.equal(await loading.count(),0);
     assert.equal(await page.locator('.tl-progress').count(),0);
     const link = page.getByRole('button',{name:'复制链接',exact:true});
     assert.equal(await link.count(),1);
-    await link.click();
-    assert.equal(await page.evaluate(()=>window.copiedLink),origin+'/p/2579');
     await checkLayout(page);
     await page.setViewportSize({width:1280,height:720});
     await checkLayout(page);
+    await shot('compact');
+    await page.setViewportSize({width:970,height:720});
+    await page.locator('main').evaluate(el=>{el.style.paddingTop='80px';});
+    await page.waitForFunction(()=>parseInt(document.querySelector('#td2-tier').style.getPropertyValue('--td2-calculator-top'))>=200);
+    await checkLayout(page);
+    await page.locator('main').evaluate(el=>{el.style.paddingTop='';});
     await page.setViewportSize({width:1440,height:1080});
+    await page.waitForFunction(()=>parseInt(document.querySelector('#td2-tier').style.getPropertyValue('--td2-calculator-top'))<200);
     await link.waitFor();
     await shot('overview');
+    await link.click();
+    assert.equal(await page.evaluate(()=>window.copiedLink),origin+'/p/2579');
     const categories = page.locator('#td2-tier .category');
     assert.equal(await categories.count(), 9);
     const counts = [];
@@ -214,6 +235,8 @@ async function run() {
     const first = page.locator('button.tier').first(), editor = page.locator('textarea.tier-edit');
     const rename = async (name,key,index=0) => {
       await page.locator('button.tier').nth(index).click();
+      assert.match(await page.locator('.guide').innerText(), /留空后按回车恢复默认名称/);
+      if (name==='超强') await shot('rename');
       await editor.fill(name);
       if (key) await editor.press(key);
       else await page.locator('.ranking h2').click();
@@ -243,6 +266,7 @@ async function run() {
     await page.locator('.undo').click();
     await page.locator('.preview').click();
     await checkPng(page);
+    assert.ok(await page.evaluate(()=>window.printed.includes('从夯到拉')));
     assert.ok(await page.evaluate(()=>window.printed.includes('我的排名')));
     assert.ok(await page.evaluate(()=>!window.printed.some(s=>s.startsWith('已排 '))));
     const preview = page.locator('dialog[open]');
@@ -316,7 +340,7 @@ async function run() {
     await rename('分享档','Enter');
     await tile.click();
     await page.locator('.tier').first().click();
-    await page.locator('.mast .copy').click();
+    await page.locator('.ranking .copy').click();
     await page.waitForFunction(() => window.copied);
     const [mime, bytes] = await page.evaluate(() => window.copied);
     assert.ok(await page.evaluate(()=>window.printed.includes('分享档')));
@@ -325,7 +349,7 @@ async function run() {
     assert.ok(bytes > 0);
     await page.locator('.tl-toast').waitFor({state:'hidden'});
     await page.evaluate(() => {window.deny=true;});
-    await page.locator('.mast .copy').click();
+    await page.locator('.ranking .copy').click();
     await page.locator('dialog .fallback').waitFor();
     await page.locator('dialog img').evaluate(img => img.decode());
     await shot('copy-fallback');

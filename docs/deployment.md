@@ -24,7 +24,7 @@ node ui/editor/production/build.cjs dist/frontend-review
 
 在同一批次交付的包须一起预检。单独审核内容包可省略 `--frontend`。同时交付模拟器时，在上述 `prepare` 或完整 `tools.verify` 命令中追加 `--simulator dist/模拟器审核包目录`。只传本批实际使用的包。预检重读正文并核验摘要，按命名空间和规范化标题查重。同一目标的字节必须一致，冲突时从同一份维护源重建相关包。通过预检仍须按实际回读绑定 Entry 并按站点权限审核。
 
-站点页脚内容在 [Footer.wiki](../wiki/pages/system/Footer.wiki) 维护，对应灰机的 `MediaWiki:Footer` 原生插槽，位于通用页脚之前。页脚样式由 [Common.css](../wiki/pages/site/Common.css) 中的 `.td2-site-footer` 规则维护，GitHub 图标复用皮肤的 Font Awesome。批准发布后，先交付公共样式，再更新站点页脚消息。
+站点页脚的授权与致谢、协作与反馈两栏由 [Footer.wiki](../wiki/pages/system/Footer.wiki) 维护，对应灰机的 `MediaWiki:Footer` 原生插槽，位于通用页脚之前。页脚样式由 [Common.css](../wiki/pages/site/Common.css) 中的 `.td2-site-footer` 规则维护，GitHub 图标复用皮肤的 Font Awesome。批准发布后，先交付公共样式，再更新站点页脚消息。
 
 按 `publish-report.md` 的“资产依赖顺序”核对本批文件与消费者。每个消费者的完整前置资产 ID 在 `manifest.json` 的 `asset_relationships` 中。Reader / Editor 完整组装的 `resource-plan.json` 也列出对应 File 标题。导航新增链接时，先就绪目标页面及具名装备等章节锚点，再更新导航模板。
 
@@ -47,6 +47,8 @@ Runtime 和 Entry 分别位于 `Gadget:TD2EditorRuntime.js`、`Gadget:TD2EditorE
 ## 地址迁移
 
 原生移动保留历史。正文默认保留旧标题重定向。主命名空间页面的迁移项显式登记 `suppress_page_redirect: true` 时，核对所有入口已指向新标题，并在移动时取消“保留重定向”。图片移动一律取消“保留重定向”。逐项按发布包 `address_moves.move_options` 操作。已有图片不能通过复制上传改名，旧 File 地址不作为运行时别名或回退。
+
+共享「TD2页面地址」的页面分批移动时，先保留线上旧版模板和旧入口。逐页移动并验证原地址直接重定向到目标，不连带移动另行登记的子页。核实新版模板中所有变更的目标均可读后，再一次切换模板、引用新标题的脚本入口和导航。若中途暂停，已移动的页面由重定向承接旧链接，其余旧标题仍直接提供正文。旧模板缓存及旧版模拟器的指南链接仍依赖这些重定向。
 
 先对完整内容和前端候选检查旧图片地址引用，并在移动前核对两端最新修订、权限、保护、共享文件解析、引用及移动选项，能力或状态未确认即停止。保留原始地址、文件历史、实际远端文本及逐项回执。将共享消费者关联的文件安排在同一维护窗口，移动并核实文件后立即切换相应消费者，全部图片依赖就绪后切换全局 Helper / Reader / Editor。无 File 重定向时短暂引用失效无法完全消除；版本漂移、占用、身份或历史核验失败即停止扩大批次。回退 File 时先重新核实原地址空闲（不假设旧地址仍可访问），再按成功回执逆向无重定向移动（`noredirect: true`）并恢复消费者备份；正文回退前按回执核实原地址。保留过重定向的页面须核对其历史与实际目标，取消过重定向的页面须确认原地址仍空闲，再逆向移动。不能凭计划更新 baseline，不能自动删除新旧地址解决失败。
 

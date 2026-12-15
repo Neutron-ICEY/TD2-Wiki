@@ -1225,7 +1225,7 @@ body:has([data-td2-js-editor]) #td2-page-actions :is(a#td2-js-edit-entry, #td2-j
 
 /* ---------- 计算器 / 模拟器页面背景：不用原背景图，改用方案 A 的渐变灰。
  * 正式规则带 :not(.simulator-preview) 等高特异性，这里用 !important 覆盖背景、滤镜与遮罩。 */
-html body:has(#td2-damage-simulator, .td2-calculator, #td2-threat-content, #td2-tier)::before {
+html body:has(#td2-damage-simulator, .td2-calculator, #td2-threat-content, #td2-tier, #td2-tier-range)::before {
   background: radial-gradient(120% 70% at 100% 0%, #3a3d42 0%, #222428 45%, #161616 100%) fixed !important;
   filter: none !important; -webkit-mask-image: none !important; mask-image: none !important;
 }
@@ -1242,12 +1242,15 @@ html body:has(#td2-damage-simulator, .td2-calculator, #td2-threat-content, #td2-
   color: rgb(255 255 255 / .8); font-size: 14px; line-height: 1.5; text-align: center; overflow-wrap: anywhere;
 }
 .td2-calculator[data-calculator="damage"] > .td2-calculator-status,
-#td2-tier > .td2-calculator-status {
+:is(#td2-tier, #td2-tier-range) > .td2-calculator-status {
   min-height: max(min(16rem, 60svh), calc(100svh - 2 * var(--td2-calculator-top, 20svh)));
 }
 /* 旧缓存页面里只有裸文字的占位 */
 .td2-calculator-status:not(:has(> *)) { display: flex; align-items: center; justify-content: center; }
 .td2-calculator-status > td2-loading { grid-row: 2; }
+.td2-tier-loading { visibility: hidden; animation: td2-tier-ready 0s .2s forwards; }
+.td2-tier-loading > .td2-loader { grid-row: 2; --td2-loader-size: clamp(56px, 10cqi, 76px); }
+@keyframes td2-tier-ready { to { visibility: visible; } }
 .td2-calculator-status > :only-child { grid-row: 2; align-self: center; }
 .td2-calculator-status-label { grid-row: 3; align-self: start; margin-block-start: 12px; letter-spacing: .2em; padding-inline-start: .2em; }
 /* 失败：游戏前端弹窗 frontend_popup_box（「注意：」类型）。标题条 Division Orange 底 + 黑字 + 原生警示图标，

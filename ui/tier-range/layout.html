@@ -1,0 +1,68 @@
+<section class="tr-game td2-inspector" aria-label="品阶靶场" hidden>
+  <div class="tr-hud">
+    <div class="tr-metrics">
+      <div>得分<b class="tr-score">0</b></div>
+      <div>正确<b class="tr-hits">0</b></div>
+      <div>错误<b class="tr-errors">0</b></div>
+      <div class="tr-clock">倒计时<b class="tr-time">01:00</b></div>
+      <div title="正确次数 ÷ 总射击次数">准确率<b class="tr-accuracy">—</b></div>
+      <div>最高分<b class="tr-best">0</b></div>
+    </div>
+    <div class="tr-tools">
+      <label class="tr-gain">灵敏度<input type="number" min="0.1" max="5" step="0.1" value="1" aria-label="灵敏度"></label>
+      <button type="button" class="tr-mute g-tile" aria-pressed="false"><span>静音</span></button>
+      <button type="button" class="tr-restart g-tile"><span>重开</span></button>
+    </div>
+  </div>
+  <div class="a-hr" aria-hidden="true"></div>
+  <div class="tr-stage">
+    <canvas aria-label="品阶靶场"></canvas>
+    <div class="tr-shade" hidden></div>
+    <div class="tr-top">
+      <div class="tr-objective">
+        <div class="tr-talents" role="group" aria-label="天赋">
+          <button class="g-tile" type="button" data-talent="overdogs" aria-pressed="true" title="薄弱环节"><img alt=""><span>制胜</span></button>
+          <button class="g-tile" type="button" data-talent="shroud" aria-pressed="false" title="头号威胁"><img alt=""><span>裹尸布</span></button>
+        </div>
+        <div class="tr-order"><span class="a-hr v" aria-hidden="true"></span><b></b><i>→</i><b></b><i>→</i><b></b></div>
+      </div>
+      <label class="tr-hide"><input type="checkbox">隐藏图标</label>
+      <button type="button" class="tr-guide g-tile" aria-expanded="false">1/2/3 阶速查<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg></button>
+    </div>
+    <div class="tr-sheet" hidden><div class="a-sh">品阶速查</div><div class="tr-classes"></div></div>
+    <div class="tr-reticle" hidden></div>
+    <div class="tr-feedback" role="status" hidden></div>
+    <div class="tr-prompt">
+      <strong class="tr-banner" hidden>已暂停</strong>
+      <button type="button" class="tr-start tr-action g-tile"><span>点击靶场开始</span></button>
+      <span class="tr-hint"></span>
+    </div>
+    <div class="tr-foot">
+      <div class="tr-scoring" role="group" aria-label="计分规则">
+        <span>正确 <b>+10</b></span>
+        <span>错阶 <b>−5</b></span>
+        <span>空枪 <b>−1</b></span>
+      </div>
+      <button type="button" class="tr-pause g-tile" hidden>暂停</button>
+      <span class="tr-help" hidden>Esc 暂停</span>
+    </div>
+    <section class="tr-result" aria-label="本局结算" hidden>
+      <div class="tr-banner">本局结算</div>
+      <div class="tr-summary">
+        <div class="tr-total"><span>最终得分</span><b></b><strong hidden>新纪录</strong></div>
+        <div class="tr-mode"></div>
+        <div class="tr-rate"><span>准确率</span><b class="tr-final-accuracy"></b></div>
+        <div class="tr-counts">
+          <div>正确<b class="tr-final-hits"></b></div>
+          <div>错误<b class="tr-final-errors"></b></div>
+          <div>空枪<b class="tr-final-misses"></b></div>
+        </div>
+      </div>
+      <div class="tr-review">
+        <div class="a-sh">错题清单</div>
+        <div class="tr-list"></div>
+      </div>
+      <button type="button" class="tr-again tr-action g-tile">再来一局</button>
+    </section>
+  </div>
+</section>

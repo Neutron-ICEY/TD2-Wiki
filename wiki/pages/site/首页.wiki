@@ -29,7 +29,7 @@ __NOTITLE____NOTOC____NOEDITSECTION____NOCOMMENT____NOREC__
 </ul>
 </div>
 <div class="td2-home-col-section">{{TD2分割线}}
-<h2 class="td2-home-guides-head" id="计算器">计算器</h2>
+<h2 class="td2-home-guides-head" id="实用工具">实用工具</h2>
 <ul class="td2-home-guide-list">
 <li class="td2-home-guide-item td2-frame">{{TD2边框角节点}}<span class="td2-home-guide-icon" aria-hidden="true">[[File:TD2-UI-CoreAttributeWeapon-Icon.png|22px|link=|alt=]]</span><span class="td2-home-guide-title">[[{{TD2页面地址|site-damage-simulator}}|配装伤害模拟器]]</span></li>
 <li class="td2-home-guide-item td2-frame">{{TD2边框角节点}}<span class="td2-home-guide-icon" aria-hidden="true">[[File:TD2-Skill-Symbol-Decoy-Icon.png|22px|link=|alt=]]</span><span class="td2-home-guide-title">[[{{TD2页面地址|site-threat-calculator}}|配装仇恨模拟器]]</span></li>

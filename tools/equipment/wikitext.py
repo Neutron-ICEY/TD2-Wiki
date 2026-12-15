@@ -106,6 +106,18 @@ class WikiSubset:
 
     def template(self, name, params):
         name = re.sub(r'^(?:模板|Template):', '', name)
+        if self.namespace == 8 and self.page_title == 'MediaWiki:Subnav':
+            # 仅模拟灰机托管的站点导航表单，每个下拉提供八对字段。
+            if name == '#default_form:站点导航' and not params:
+                return ''
+            if name == '下拉菜单':
+                size = (len(params) - 1) // 2
+                fields = {f'{key}{i}' for i in range(1, size + 1) for key in ('按钮文字', '页面名称')}
+                if not 1 <= size <= 8 or set(params) != fields | {'菜单标题'} or not all(params.values()):
+                    raise ValueError('Invalid Huiji Subnav dropdown')
+                items = ''.join('<li>[[{}|{}]]</li>'.format(params[f'页面名称{i}'], escape(params[f'按钮文字{i}']))
+                                for i in range(1, size + 1))
+                return '<div><button>' + escape(params['菜单标题']) + '</button><ul>' + items + '</ul></div>'
         if name == 'Infobox':
             # 站点基础是外部边界：断言分支参数即可，实际空行/表格由站点重测。
             self.infobox_calls.append(dict(params))

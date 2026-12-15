@@ -41,7 +41,7 @@ class MockUiTests(unittest.TestCase):
         damage = GUIDE.read_text('utf8')
         threat = self.entries['site-threat-calculator-guide']
         self.assertEqual((threat['title'], threat['namespace'], threat['ownership']),
-                         ('计算器/配装仇恨模拟器/使用指南', 0, 'manual'))
+                         ('实用工具/配装仇恨模拟器/使用指南', 0, 'manual'))
         source = (ROOT / threat['source']).read_text('utf8')
         presets = ROOT / 'simulator/wiki-ui/presets'
         for filename in ('striker-ar', 'striker-prototype', 'striker-cloak', 'striker-cloak-prototype',
@@ -150,7 +150,7 @@ class MockUiTests(unittest.TestCase):
             row = self.entries[key]
             self.assertEqual((row['title'], row['namespace'], row['kind'], row['ownership']), (title, 828, 'modules', 'manual'))
         guide = self.entries['site-damage-simulator-guide']
-        self.assertEqual(guide['title'], '计算器/配装伤害模拟器/使用指南')
+        self.assertEqual(guide['title'], '实用工具/配装伤害模拟器/使用指南')
         self.assertNotIn('File:', GUIDE.read_text('utf8'))
 
 

@@ -399,7 +399,7 @@ def information_icon(entries):
     return next(row for row in entries if row['id'] == 'td2-ui-damage-simulator-information-icon')
 
 
-def assets():
+def assets(pages):
     files = {p.name: p for p in (ROOT / 'simulator').glob('*.mjs')}
     files.update({'threat/' + p.name: p for p in (ROOT / 'simulator/threat').glob('*.mjs')})
     if UI_DIR.is_dir():
@@ -414,14 +414,14 @@ def assets():
     for name in ('artwork-ready.mjs', 'header.js', 'host.js', 'loader.js', 'picker-art.mjs', 'shell.css', 'loader.css'):
         files['ui/calculators/' + name] = ROOT / 'ui/calculators' / name
     files.update({
-        'assets/ui/information.png': ROOT / information_icon(json.loads(REGISTRY.read_bytes())['entries'])['source'],
+        'assets/ui/information.png': ROOT / information_icon(pages.values())['source'],
         'sim/reader.css': ROOT / 'ui/brand-sets/brand-sets.css',
         'sim/reader.js': ROOT / 'ui/brand-sets/brand-sets.js',
         'sim/wiki-background.png': ROOT / 'assets/site/damage-simulator/TD2-UI-DamageSimulator-Background.png',
-        'sim/embed.wiki': ROOT / 'wiki/pages/site/配装伤害模拟器.wiki',
+        'sim/embed.wiki': ROOT / pages['site-damage-simulator']['source'],
         'data/game-updates.json': ROOT / 'data/game-updates.json',
         'data/projection.json': OUTPUT,
-        'threat/embed.wiki': ROOT / 'wiki/pages/site/配装仇恨模拟器.wiki',
+        'threat/embed.wiki': ROOT / pages['site-threat-calculator']['source'],
         'data/threat.json': THREAT,
         'data/combat.json': COMBAT,
         'data/prototypes.json': VIEW,
@@ -432,7 +432,8 @@ def assets():
 
 def build():
     validate_projection()
-    files = assets()
+    registered = {row['id']: row for row in json.loads(REGISTRY.read_bytes())['entries']}
+    files = assets(registered)
     if DEST.resolve() != ROOT.resolve() / 'dist' / DEST.name:
         raise ValueError('Build destination leaves the expected project directory')
     if DEST.exists():
@@ -463,9 +464,10 @@ def build():
         'data/picker-search.json': json.dumps(search, ensure_ascii=False, separators=(',', ':')).encode(),
         'data/talent-display.json': json.dumps(talent_display_parameters(), separators=(',', ':')).encode(),
     }
-    for tool, path, entry, title, style in (
-            ('damage', 'sim', 'app', '配装伤害模拟器', 'sim'),
-            ('threat', 'threat', 'threat-app', '配装仇恨模拟器', 'threat')):
+    for tool, path, entry, article_id, style in (
+            ('damage', 'sim', 'app', 'site-damage-simulator', 'sim'),
+            ('threat', 'threat', 'threat-app', 'site-threat-calculator', 'threat')):
+        title = registered[article_id]['title']
         article = files[path + '/embed.wiki'].read_text('utf8').replace('__NOTOC__', '')
         tag = '{{TD2计算器|' + tool + '}}'
         if article.count(tag) != 1:

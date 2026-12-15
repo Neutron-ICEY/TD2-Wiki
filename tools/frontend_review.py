@@ -192,6 +192,31 @@ html:has(body.ns-0.action-view) body.ns-0:not(:has(#td2-threat-content,.td2-calc
 <script src="reader.js"></script><script src="preview-collapsible.js"></script></body></html>"""
 
 
+def site_preview(home, entries, output, urls):
+    """Render the two editable Huiji slots outside the article, without changing Reader samples."""
+    def slot(key):
+        row = entries[key]
+        return render((ROOT / row['source']).read_text('utf8'), output, urls,
+                      namespace=row['namespace'], page_title=row['title'])
+
+    nav = ('<nav class="preview-subnav"><a href="site.html">'
+           '<img src="../images/TD2-UI-TheDivision2-Logo.png" alt="">全境封锁2国际服</a>'
+           + slot('site-subnav') + '</nav>')
+    css = """<style>
+.preview-subnav {display:flex;align-items:center;flex-wrap:wrap;background:#242424;padding:0 4%;position:relative;z-index:10}
+.preview-subnav a,.preview-subnav button {display:flex;align-items:center;gap:.6rem;padding:.7rem .9rem;color:#eee;white-space:nowrap}
+.preview-subnav img {width:54px}
+.preview-subnav button {background:none;border:none;cursor:pointer}
+.preview-subnav button::after {content:"▾"}
+.preview-subnav div {position:relative}
+.preview-subnav ul {display:none;position:absolute;list-style:none;min-width:100%;background:#282828;margin:0;padding:0}
+.preview-subnav div:is(:hover,:focus-within) ul {display:block}
+.preview-subnav :is(button,a):is(:hover,:focus-visible) {background:#393939;color:#ffaf10}
+</style>"""
+    return (home.replace('</head>', css + '</head>').replace('<main id="wiki-body">', nav + '<main id="wiki-body">')
+            .replace('</main>', slot('site-footer') + '</main>'))
+
+
 def build(output):
     if output.exists():
         raise ValueError('Use a fresh output directory')
@@ -235,7 +260,10 @@ def build(output):
             body = convert_paragraphs(convert_lists(body))
         body = review_images(body)
         css = (ROOT / styles[STYLE_PAGES[key]]['source']).read_text(encoding='utf-8') if key in STYLE_PAGES else ''
-        (pages / (slug + '.html')).write_text(document(row['title'],body,styles=css,home=home), encoding='utf-8')
+        rendered = document(row['title'], body, styles=css, home=home)
+        (pages / (slug + '.html')).write_text(rendered, encoding='utf-8')
+        if home:
+            (pages / 'site.html').write_text(site_preview(rendered, entries, output, urls), encoding='utf8')
         print(slug,flush=True)
     source = "{{机制页头|赛季=Y8S4 锋矛覆灭|范围=PvE}}\n\n{{TD2提示框|类型=失效|标题=示例：旧规则已改版|说明=下文保留旧版说明。}}\n\n{{机制导航}}"
     body = review_images(render(source,output,urls,page_title='机制组件'))

@@ -9,7 +9,7 @@ from tools.publish.bundle import json_bytes, read_json, require, safe_path, load
 from tools.publish.batch import namespace_aliases, target_key
 from tools.publish.asset_dependencies import AssetDependencies
 from tools.publish import distribution
-from tools import tier_list
+from tools import tier_range, tier_list
 from .dependencies import dependencies
 
 
@@ -71,10 +71,14 @@ def assemble(root, output, resources_only=False):
             titles.append(files[name]['title'])
         return titles
 
-    # A raw Gadget loaded on demand, kept out of the default Reader scripts and simulator.
-    ranking = migration['tier_list']
-    script, images = tier_list.bundle(root, registry['entries'], safe_path(root, ranking['source']))
-    add(ranking['title'], ranking['file'], script, ranking['source'], image_titles(images))
+    # Raw Gadgets loaded only on the matching page, outside the default Reader scripts.
+    games = {'site-tier-list': (tier_list, migration['tier_list']),
+             'site-tier-range': (tier_range, migration['tier_range'])}
+    styles = {}
+    for page, (module, item) in games.items():
+        script, images = module.bundle(root, registry['entries'], safe_path(root, item['source']))
+        add(item['title'], item['file'], script, item['source'], image_titles(images))
+        styles[page+'-style'] = module
     atlas_entry = None
     if 'enemy_atlas' in migration:
         from tools.enemy_reader import production as atlas
@@ -131,15 +135,16 @@ def assemble(root, output, resources_only=False):
                 continue
             row = registered[entry_id]
             text = source_text(row)
-            if entry_id == 'site-tier-list-style':
-                require(text == tier_list.style_page(root), 'Run tools.tier_list --write')
+            if entry_id in styles:
+                module = styles[entry_id]
+                require(text == module.style_page(root), f'Run {module.__name__} --write')
             calls = dependencies(text, source_id=entry_id)
             deps = [('Module:' if k == 'module' else '模板:') + n for k, n in sorted(calls)]
             for dep in deps:
                 require(target_key(dep, prefixes) in known, f'Unregistered dependency: {entry_id} -> {dep}')
             deps.extend(registered[asset_id]['title'] for asset_id in assets.resolve(row))
-            if entry_id == 'site-tier-list':
-                deps.extend([registered['site-tier-list-style']['title'], ranking['title']])
+            if entry_id in games:
+                deps.extend([registered[entry_id+'-style']['title'], games[entry_id][1]['title']])
                 deps.extend(item['title'] for item in migration['reader'])
             add(row['title'], entry_id + '.wiki', text.encode('utf8'), row['source'], deps)
     limits_hash = next(i['sha256'] for i in manifest['inputs'] if i['source'] == 'tools/publish/wiki-text-limits.json')

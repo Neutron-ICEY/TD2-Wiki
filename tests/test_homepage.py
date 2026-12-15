@@ -72,7 +72,7 @@ class HomepageIndexTests(unittest.TestCase):
             guides, = nodes(page, "td2-home-dual-grid")
             columns = [child for child in guides.children if not isinstance(child, str)]
             self.assertEqual([column.tag for column in columns], ["div", "div"])
-            for column, title in zip(columns, ("游戏机制", "计算器")):
+            for column, title in zip(columns, ("游戏机制", "实用工具"), strict=True):
                 divider, heading, cards = [child for child in column.children if not isinstance(child, str)]
                 self.assertIn("a-hr", divider.attrs["class"].split())
                 self.assertEqual((heading.tag, heading.text), ("h2", title))
@@ -232,20 +232,20 @@ class HomepageIndexTests(unittest.TestCase):
         self.assertEqual([wiki.expand(n.text, {}) for n in nodes(home_source, "td2-home-guide-title")],
                          ["[[游戏机制/威胁度与索敌机制|威胁度与索敌机制]]",
                           "[[游戏机制/悖论机制与特例|悖论机制与特例]]",
-                          "[[配装伤害模拟器|配装伤害模拟器]]", "[[配装仇恨模拟器|配装仇恨模拟器]]"])
+                          "[[实用工具/配装伤害模拟器|配装伤害模拟器]]", "[[实用工具/配装仇恨模拟器|配装仇恨模拟器]]"])
         calculators = (("site-damage-simulator", "TD2-UI-CoreAttributeWeapon-Icon.png"),
                        ("site-threat-calculator", "TD2-Skill-Symbol-Decoy-Icon.png"))
         hub = (ROOT / rows["hub-calculators"]["source"]).read_text("utf8")
-        tools = nodes(home_source, "td2-home-guide-item")[-2:]
+        tools = nodes(home_source, "td2-home-guide-item")[2:]
         for tool, (key, image) in zip(tools, calculators, strict=True):
-            link = "[[{{TD2页面地址|" + key + "}}|" + rows[key]["title"] + "]]"
+            link = "[[{{TD2页面地址|" + key + "}}|" + rows[key]["title"].rsplit("/", 1)[-1] + "]]"
             self.assertEqual(home_source.count(link), 1)
             self.assertEqual(hub.count(link), 1)
             self.assertNotIn("td2-home-guide-muted", tool.attrs["class"].split())
             icon, = tool.find_all("td2-home-guide-icon")
             self.assertEqual(icon.children, ["[[File:" + image + "|22px|link=|alt=]]"])
         self.assertNotIn("分类:游戏机制", home_source)
-        for heading in ("游戏资料", "游戏机制", "计算器"):
+        for heading in ("游戏资料", "游戏机制", "实用工具"):
             self.assertIn(f'id="{heading}"', home_source)
         self.assertNotIn("版本资料", home_source)
         self.assertNotRegex(home_source, r"\{\{TD2页面地址\|hub-")

@@ -70,6 +70,10 @@ class TextLimitTests(unittest.TestCase):
             rows, payloads = page_payloads(pages, registry, {})
         self.assertEqual(rows[-1]['bytes'], 2097151)
         self.assertEqual(payloads['pages/Last.wiki'], pages['Last'])
+        title = '实用工具/配装伤害模拟器'
+        rows, payloads = page_payloads({title: b'content'}, registry, {})
+        self.assertEqual(rows[0]['title'], title)
+        self.assertEqual(payloads, {'pages/实用工具%2F配装伤害模拟器.wiki': b'content'})
         for suffix in (b'\n', b'xx'):
             with self.assertRaisesRegex(ValueError, '正文超限: Last'):
                 page_payloads(dict(pages, Last=pages['Last'] + suffix), registry, {})

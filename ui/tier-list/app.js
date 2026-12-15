@@ -1,5 +1,5 @@
 let listeners;
-document._td2BrandSetsRuntime.mountTierList = function (root, pageLink) {
+document._td2BrandSetsRuntime.mountTierList = function (root) {
   if (listeners) listeners.abort();
   listeners = new AbortController();
   const {signal} = listeners;
@@ -7,10 +7,6 @@ document._td2BrandSetsRuntime.mountTierList = function (root, pageLink) {
   const imageUrl = name => mw.util.getUrl('Special:FilePath/' + name);
   root.insertAdjacentHTML('beforeend', layout);
   const $ = selector => root.querySelector(selector);
-  if (pageLink) {
-    pageLink.className = 'g-tile command tl-copy-link';
-    $('.mast .tl-actions').prepend(pageLink);
-  }
   const tones = ['#ff7973', '#ffac60', '#f6d76e', '#9ed489', '#78b5ec'];
   const defaultLabels = ['夯', '顶级', '人上人', 'NPC', '拉完了'];
   const labels = defaultLabels.slice();
@@ -20,7 +16,6 @@ document._td2BrandSetsRuntime.mountTierList = function (root, pageLink) {
   const corners = $('.frame-source .td2-frame-corners');
   const drafts = new Map();
   let tab, draft, items, selected, drag, toastTimer, copying = false;
-  $('.tl-logo').src = imageUrl(logo);
 
   function el(tag, cls, text) {
     const node = document.createElement(tag);
@@ -182,7 +177,7 @@ document._td2BrandSetsRuntime.mountTierList = function (root, pageLink) {
     button.replaceWith(input);
     input.focus({preventScroll:true});
     input.select();
-    guide('编辑档位名称', '回车确认，Esc 取消。');
+    guide('编辑档位名称', '回车确认，留空后按回车恢复默认名称，Esc 取消。');
   }
 
   function render() {
@@ -557,5 +552,4 @@ document._td2BrandSetsRuntime.mountTierList = function (root, pageLink) {
   }
   copies.forEach(btn => { btn.onclick = copy; });
   openTab(tabs[0]);
-  $('.td2-tier-loading').remove();
 };

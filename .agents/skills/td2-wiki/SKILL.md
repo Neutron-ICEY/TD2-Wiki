@@ -15,8 +15,9 @@ description: 为 TD2 Wiki 工程任务定位维护源、发现已有工具、梳
 | Reader 样式与交互 | `ui/brand-sets/brand-sets.css`、`brand-sets.js`；主命名空间阅读页的深色背景由 Reader CSS 维护，站点公共字体为 `wiki/pages/site/Common.css`；桌面端设计基线见 [组件关系](../../../docs/td2-reader-component-architecture.md) |
 | JS Editor、共享数据与构建 | [组件关系](../../../docs/td2-reader-component-architecture.md)、[Editor 构建](../../../ui/editor/production/README.md)；`ui/editor/src/`、`ui/editor/production/build.cjs`；`tools/equipment/catalog.cjs` |
 | 稳定身份、页面与图片地址 | `publishing/registry.json`；`tools.identity` / `tools/identity.cjs`；[装备维护](../../../docs/equipment-maintenance.md)、[图片命名](../../../docs/IMAGE-NAMING-STANDARD.md)；当前地址从稳定 ID 解析 |
-| Wiki 首页与资料索引 | [首页维护](../../../docs/homepage.md)；`wiki/pages/site/首页.wiki`、`wiki/templates/TD2首页导航.wiki`；本地预览 `tools.homepage_preview` |
+| Wiki 首页、顶栏与页脚 | [首页维护](../../../docs/homepage.md)；`wiki/pages/site/首页.wiki`、`wiki/templates/TD2首页导航.wiki`、`wiki/pages/system/Subnav.wiki`、`wiki/pages/system/Footer.wiki`；单页预览 `tools.homepage_preview`，组合预览 `tools.frontend_review` |
 | 从夯到拉 | [排名数据与交互](../../../docs/td2-reader-component-architecture.md#从夯到拉) · `tools/tier_list.py`、`ui/tier-list/`，共享装备与武器 Navbox、敌人导航数据和拼音搜索 |
+| 品阶靶场 | [题库与预览](../../../docs/td2-reader-component-architecture.md#品阶靶场) · `tools/tier_range.py`、`ui/tier-range/`，复用敌人图鉴品阶、正面图和兵种图集 |
 | Wiki 计算器模板、公共外壳与动效 | [计算器接入](../../../docs/damage-simulator/前端接入.md#公共计算器)；`wiki/templates/TD2计算器.wiki`、`ui/calculators/`，灰机构建由 `tools.damage_simulator.huiji` 组装 |
 | 伤害计算、NPC 属性投影与共享战斗事件 | [计算维护与验收](../../../docs/damage-simulator/README.md) · `tools.damage_simulator`、`simulator/index.mjs`；数据由正式装备、技能记录和当前原生资源生成 |
 | 共用配装工作台与配装仇恨模拟器 | [工作台接入](../../../docs/damage-simulator/前端接入.md#共用配装工作台) · [威胁度投影与验证](../../../docs/damage-simulator/配装仇恨模拟器.md) · `simulator/wiki-ui/workbench.mjs`、`simulator/threat/`、`tools.damage_simulator.threat_catalog`，复用装备与战斗投影 |

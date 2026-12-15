@@ -47,6 +47,7 @@
 | `simulator/` | [配装伤害模拟器](https://td2.huijiwiki.com/p/2346) · [伤害指南](https://td2.huijiwiki.com/p/2344) · [维护说明](docs/damage-simulator/README.md) |
 | `simulator/threat/` | [配装仇恨模拟器](https://td2.huijiwiki.com/p/2591) · [仇恨指南](https://td2.huijiwiki.com/p/2592) · [模型与验收](docs/damage-simulator/配装仇恨模拟器.md) |
 | `ui/tier-list/` | [娱乐/从夯到拉](https://td2.huijiwiki.com/p/2579) · [排名数据与交互](docs/td2-reader-component-architecture.md#从夯到拉) |
+| `ui/tier-range/` | [娱乐/品阶靶场](https://td2.huijiwiki.com/p/3679) · [题库与交互](docs/td2-reader-component-architecture.md#品阶靶场) |
 | `ui/calculators/`、`ui/search/` | [计算器公共外壳、加载动效与搜索接入](docs/damage-simulator/前端接入.md) |
 | `ui/` | Reader 样式脚本、JS Editor 源码与构建锁文件<br>[组件关系](docs/td2-reader-component-architecture.md) · [Editor 构建](ui/editor/production/README.md) |
 | `publishing/` | 稳定 ID、Wiki 标题、本地路径与发布基准<br>[发布契约](docs/publishing-contract.md) · [图片命名](docs/IMAGE-NAMING-STANDARD.md) |

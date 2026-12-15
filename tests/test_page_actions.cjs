@@ -76,6 +76,19 @@ function setup(options = {}) {
     row:()=>doc.getElementById('td2-page-actions'),labels:()=>doc.getElementById('td2-page-actions')?.children.filter(n=>!n.hidden).map(n=>n.textContent||n.querySelector('a')?.textContent)};
 }
 
+test('entertainment articles use the same heading and page link as skill articles', async()=>{
+  for (const title of ['技能/护盾', '娱乐/从夯到拉', '娱乐/品阶靶场']) {
+    const h=setup({title});
+    h.init();
+    assert.equal(h.text.nodeValue, title.split('/')[1]);
+    assert.equal(h.row().parentElement, h.doc.getElementById('firstHeading'));
+    assert.deepEqual(h.labels(), ['复制链接']);
+    h.row().children[0].events.click();
+    await flush();
+    assert.deepEqual(h.copied,['https://td2.huijiwiki.com/p/903']);
+  }
+});
+
 test('guest and verified non-admin readers get copy only, even if edit is allowed', async()=>{
   for(const role of ['guest','user']) for(const form of [false,true]) {
     const h=setup({role,form}); await flush(); assert.deepEqual(h.labels(),['复制链接']); assert(h.native.hidden); assert.equal(h.calls.length,0);
@@ -113,8 +126,9 @@ test('late permissions and Editor entry both precede the inspector mode switch i
 test('only the visible article label is shortened; the title, URL and clipboard stay canonical',async()=>{
   for(const [title,expected,identity] of [
     ['常规装备/5.11 Tactical','5.11 Tactical'], ['游戏资料/装备','装备'],
-    ['技能/无人机/前锋','无人机 · 前锋'], ['计算器/配装伤害模拟器/使用指南','配装伤害模拟器 · 使用指南'],
-    ['计算器/配装仇恨模拟器/使用指南','配装仇恨模拟器 · 使用指南'],
+    ['技能/无人机/前锋','无人机 · 前锋'], ['实用工具/配装伤害模拟器','配装伤害模拟器'],
+    ['实用工具/配装仇恨模拟器','配装仇恨模拟器'], ['实用工具/配装伤害模拟器/使用指南','配装伤害模拟器 · 使用指南'],
+    ['实用工具/配装仇恨模拟器/使用指南','配装仇恨模拟器 · 使用指南'],
     ['常规装备/名称A/B','名称A/B','名称A/B'], ['名称A/B','名称A/B','名称A/B'], ['首页','首页']
   ])for(const role of ['guest','user']) {
     const h=setup({title,role,identity,wrap:role==='user',query:'?debug=1#section',config:{wgPageName:title.replace(/ /g,'_')}});

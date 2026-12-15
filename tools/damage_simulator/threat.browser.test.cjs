@@ -537,7 +537,7 @@ async function main() {
         assert.ok(workers.includes('/threat/worker.mjs'));
         assert.ok(!requests.has('/worker.mjs'));
       }
-      assert.equal(await page.title(),'配装仇恨模拟器');
+      assert.equal(await page.title(),'实用工具/配装仇恨模拟器');
       const guide = at('.hud-actions a[data-sim=lnkGuide]');
       assert.deepEqual(await at('.hud-actions > *').allInnerTexts(),
         ['预设方案', '导入配装', '导出配装', '重置战场', '使用指南']);
@@ -545,7 +545,7 @@ async function main() {
       assert.equal(await guide.getAttribute('target'), '_blank');
       assert.equal(await guide.getAttribute('rel'), 'noopener');
       const guideURL = new URL(await guide.getAttribute('href'), url);
-      const title = '计算器/配装仇恨模拟器/使用指南';
+      const title = '实用工具/配装仇恨模拟器/使用指南';
       if (packed) {
         assert.equal(guideURL.origin + guideURL.pathname, url.origin + '/index.php');
         assert.equal(guideURL.searchParams.get('title'), title);
