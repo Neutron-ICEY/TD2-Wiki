@@ -101,6 +101,11 @@ def augments(db, files):
             shown = p['displayValues']
             values.append(shown[0] if len(set(shown)) == 1 else shown[0] + '–' + shown[-1])
         text = rich(augment['description']['zh'])
+        if '<img' in text:
+            text = text.replace('<img src=hunter/baked/ui/loose_images/ui_player_defense.dds>',
+                                '[[File:' + files['td2-state-blue'] + '|24x24px|link=|alt=防御核心]]')
+            if '<img' in text:
+                raise ValueError('Unmapped native augment icon: ' + uid)
         text = re.sub(r'\{(\d+)\}', lambda m: values[int(m[1])], text)
         if re.search(r'\{\d+\}', text):
             raise ValueError('Unfilled placeholder in ' + uid)

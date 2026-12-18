@@ -21,6 +21,21 @@ EMBEDDED_NAMES = {
 DISABLED_DESCRIPTION = '- THIS STRING IS NOT LOCALIZED YET, PLEASE EDIT AND SAVE THIS FILE!'
 
 
+# Only protect the two broken menu bindings while the reviewed mismatch persists.
+REVIEWED_MENU_ERRORS = {
+    '66DB060453BEAA5B0000190BCD3296F4': ('46B416455593970800014F7A0FE64373','Black Market T821','Police T821','警用 T821'),
+    '66DB0604533940DD0000032A68790D01': ('46B416455593966500014F72F975CC37',None,'Tactical AUG A3P','战术 AUG A3P'),
+}
+
+
+def reviewed_weapon_names(uid, guid, english, chinese):
+    if uid in REVIEWED_MENU_ERRORS:
+        expected, broken, en, zh = REVIEWED_MENU_ERRORS[uid]
+        if guid == expected and english == broken and not chinese:
+            return {'en': en, 'zh': zh}
+    return None
+
+
 class WeaponNative(Native):
     def item_description(self, item):
         owner = self.member(item, 'myDescription')
@@ -45,6 +60,14 @@ class WeaponNative(Native):
             raise
 
     def item_name(self, item, language):
+        uid = item['resource_uid']
+        if uid in REVIEWED_MENU_ERRORS:
+            for field in item['fields']:
+                if field['field'] == 'myUIName' and (guid := field.get('guid')):
+                    names = reviewed_weapon_names(uid, guid, self.localization('en').get(guid),
+                                                 self.localization('zh').get(guid))
+                    if names:
+                        return names[language]
         try:
             name = self.text(item, 'myUIName', language)
         except KeyError as error:

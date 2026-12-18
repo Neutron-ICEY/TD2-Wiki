@@ -9,7 +9,7 @@ from unittest.mock import patch
 from reader_test_html import nodes
 from tools.equipment.wikitext import WikiSubset
 from tools.equipment.admission import Admission
-from tools.skills.catalog import changes
+from tools.skills.catalog import changes, expertise_input
 from tools.skills.maintenance import enroll
 from tools.skills.preview import build as build_preview
 from tools.skills.projection import check_catalog, family_page_id, generated, mod_bonuses, mode_table, projection
@@ -18,6 +18,15 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class SkillPagesTests(unittest.TestCase):
+    def test_expertise_input_tracks_the_single_native_path(self):
+        for prefix in ('Runtime', 'Update'):
+            path = prefix + '/Max Upgrade Level'
+            self.assertEqual(expertise_input(f'  path = "{path}",'), path)
+        for text in ('path = "Update/Current Upgrade Level",',
+                     'path = "Runtime/Max Upgrade Level",\npath = "Update/Max Upgrade Level",'):
+            with self.assertRaises(ValueError):
+                expertise_input(text)
+
     @classmethod
     def setUpClass(cls):
         cls.data = json.loads((ROOT/'data/skills/records.json').read_bytes())
@@ -156,7 +165,7 @@ class SkillPagesTests(unittest.TestCase):
         hive=bonuses(items['5B17B22F5BD2B22C0002FBBFDABE7B88'])
         self.assertEqual(hive[0],'+4 刺针蜂窝使用次数')
         for count,color in enumerate(['绿色','蓝色','紫色'],1):
-            self.assertIn(f'{color}品质 · +{count} 刺针蜂窝使用次数、+{count} 修复蜂窝使用次数、+{count} 兴奋蜂窝使用次数',hive)
+            self.assertIn(f'{color}品质 · +{count} 刺针蜂窝使用次数、+{count} 修复蜂窝使用次数、+{count} 兴奋蜂窝使用次数、+{count} 水蛭蜂窝使用次数',hive)
         self.assertEqual(bonuses(items['5B17B22F5BD80DFE0002FF75F46C65A6']),['+1 最大目标数'])
         self.assertEqual(bonuses(items['346395BC5C4598D8000538394057674E']),['+1 额外迫击弹药'])
 

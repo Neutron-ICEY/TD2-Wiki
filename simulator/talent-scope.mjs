@@ -25,7 +25,8 @@ const groups = [
     'warlock_talent_exotic_mask_mk3','talent_exotic_rifle_transfusion',
     'talent_gearset_systemcorruption','talent_gearset_tipofthespear',
   ]],
-  [outside, '天命之眼使用普通全自动子弹。专属标记要求先摧毁敌方技能产物，普通武器场景未提供这类目标。', ['talent_exotic_smg_tool_breaker']],
+  [outside, '当前射击场景没有守护者技能部署事件，未计入伤害放大。', ['talent_exotic_subjugate']],
+  [outside, '单目标射击未计入额外标记与多目标伤害平摊。', ['talent_weapon_on_my_mark']],
   [outside, '该效果操作特有弹药、备弹、工具或控制状态，不直接写入普通子弹伤害。', [
     'talent_signature_','talent_specialization_flamethrower_signatureweapon','talent_specialization_gunner_weaponbonusarmor',
     'talent_holster_kill_status_effected_random_chance_grant_special_ammo','talent_weapon_watergun','talent_snowmaker_flurry',

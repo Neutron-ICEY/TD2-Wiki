@@ -99,7 +99,10 @@ class HomepageIndexTests(unittest.TestCase):
         self.assertNotIn("images/borda-medium.otf", release)
         self.assertEqual(re.sub(r'<style>@font-face\{font-family:"Borda Medium";[^<]*</style>', "", example), release)
         self.assertEqual({node.text for node in nodes(example, "td2-home-news-title")},
-                         {"中央公园活动", "“牧羊人”活动", "突击", "肯利学院远征", "优化涌动", "倒计时涌动", "精通等阶经验值活动", "红线过载", "腐蚀躯壳", "敬请关注！"})
+                         {"中央公园活动", "突击", "肯利学院远征", "优化涌动", "倒计时涌动", "精通等阶经验值活动",
+                          "红线过载", "腐蚀躯壳", "极光", "圣诞计划", "伏击", "科技过载", "原型涌动", "专精涌动",
+                          "守护者", "51 号政令联动活动", "x3 赛季经验值活动", "先锋过载", "黄金子弹",
+                          "x3 经验值活动", "敬请关注！"})
         self.assertNotIn("版本信息", example)
         self.assertNotIn("Y8S3.3", example)
         self.assertFalse(nodes(empty, "td2-home-season-card"))
@@ -126,14 +129,18 @@ class HomepageIndexTests(unittest.TestCase):
                     if "td2-home-event-off" not in c.attrs["class"].split()}
         central = "中央公园活动"
         before = {"黄金子弹", "x5 赛季经验值活动", central}
-        after = {"“牧羊人”活动", "肯利学院远征", "突击"}
+        after = {"肯利学院远征", "突击"}
         self.assertEqual(set(active("2026-11-17T07:59:59")), before)
         current = active("2026-11-17T08:00:00")
         self.assertEqual(set(current), after | {central})
         self.assertEqual(current[central].find_all("td2-home-event-time")[0].text, "7天 0小时")
         self.assertEqual(current[central].find_all("td2-home-event-type")[0].text, "公告")
         self.assertEqual(current["突击"].find_all("td2-home-event-type")[0].text, "全域事件")
-        self.assertEqual(current["“牧羊人”活动"].find_all("td2-home-event-type")[0].text, "计划")
+        self.assertNotIn("圣诞计划", active("2026-12-24T07:59:59"))
+        winter = active("2026-12-24T08:00:00")
+        self.assertEqual(winter["圣诞计划"].find_all("td2-home-event-type")[0].text, "计划")
+        self.assertIn("极光", winter)
+        self.assertNotIn("圣诞计划", active("2027-01-07T08:00:00"))
         self.assertEqual(current["肯利学院远征"].find_all("td2-home-event-type")[0].text, "赛季活动")
         self.assertEqual(active("2026-11-24T07:59:59")[central].find_all("td2-home-event-time")[0].text, "不足1分钟")
         self.assertEqual(set(active("2026-11-24T07:59:59")), after | {central})

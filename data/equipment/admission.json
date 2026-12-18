@@ -2284,6 +2284,1130 @@
       "name_guid": "4CDCE5B25C405137000321F4CB16B9BA",
       "english": "5.11 Tactical",
       "name_evidence": "hunter/game system data/juice/item/gear_brand_set_511.mgearset: myUIName; hunter/localization/packages/{simplifiedchinese,english}/menus.locpack: both explicitly say 5.11 Tactical"
+    },
+    "A7101D1D6B0988200005875A65A75375": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_backpacktrophy_drifa，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6B114DF9000383CB4CF8BE16": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_backpacktrophy_drifa_unleashed，仅有原生定义，待核实正式服实装。"
+    },
+    "C0F451FB6B098B7C000387767A3DEFDF": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_backpacktrophy_magma，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6B0853A60003832A30B1FF94": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_backpacktrophy_mtx_survive_fest_2026_stephen，仅有原生定义，待核实正式服实装。"
+    },
+    "C0F451FB6B095AA6000387445C47EE36": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_cage_hunter_boots，仅有原生定义，待核实正式服实装。"
+    },
+    "C0F451FB6B0959F30003873B5138FD3B": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_cage_hunter_gloves，仅有原生定义，待核实正式服实装。"
+    },
+    "C0F451FB6B09564400038734F4B72C9C": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_cage_hunter_mask，仅有原生定义，待核实正式服实装。"
+    },
+    "C0F451FB6B095A25000387405A355F1D": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_cage_hunter_pants，仅有原生定义，待核实正式服实装。"
+    },
+    "C0F451FB6B0959A90003873763730E80": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_cage_hunter_shirt，仅有原生定义，待核实正式服实装。"
+    },
+    "C0F451FB6B0989000003875A9DB13004": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_magma_backpack，仅有原生定义，待核实正式服实装。"
+    },
+    "C0F451FB6B09895D00038760A1F103F0": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_magma_boots，仅有原生定义，待核实正式服实装。"
+    },
+    "C0F451FB6B0989BA000387643CF38386": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_magma_gloves，仅有原生定义，待核实正式服实装。"
+    },
+    "C0F451FB6B09862400038757C7BF8B23": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_magma_headgear，仅有原生定义，待核实正式服实装。"
+    },
+    "C0F451FB6B098AA10003876926E8E79A": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_magma_pants，仅有原生定义，待核实正式服实装。"
+    },
+    "C0F451FB6B098B0F0003876D8ED0BF7B": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_magma_shirt，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6B0867D80003832E828C5B3E": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_survive_fest_2026_gloves，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6B0869490003D8A0C0117BF8": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_survive_fest_2026_hat，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6B0867EE000383330831B0E4": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_survive_fest_2026_pants，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6B0867FA00038337C298D7F8": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_survive_fest_2026_shirt，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6B0867CB0003832A0B63530D": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_survive_fest_2026_shoes，仅有原生定义，待核实正式服实装。"
+    },
+    "A7101D1D6B0687A1000386E342468B2B": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_y8s4_cecilia_glasses，仅有原生定义，待核实正式服实装。"
+    },
+    "A7101D1D6B0686F9000386DFA85EB28E": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_y8s4_cecilia_hat，仅有原生定义，待核实正式服实装。"
+    },
+    "A7101D1D6B068B47000386EAD753ABB1": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_y8s4_cecilia_pants，仅有原生定义，待核实正式服实装。"
+    },
+    "A7101D1D6B068802000386E602973552": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_y8s4_cecilia_shirt，仅有原生定义，待核实正式服实装。"
+    },
+    "A7101D1D6B068BB7000386F16B6A6E68": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_y8s4_cecilia_sneakers，仅有原生定义，待核实正式服实装。"
+    },
+    "A7101D1D6B0855A20003876FFDFCC1DC": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_y8s4_coldblooded_hunter_boots，仅有原生定义，待核实正式服实装。"
+    },
+    "A7101D1D6B083C61000387056F7F1873": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_y8s4_coldblooded_hunter_boss_drop_mask，仅有原生定义，待核实正式服实装。"
+    },
+    "A7101D1D6B08534B0003875EF2188A71": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_y8s4_coldblooded_hunter_gloves，仅有原生定义，待核实正式服实装。"
+    },
+    "A7101D1D6B0854110003876234F72B4C": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_y8s4_coldblooded_hunter_jacket，仅有原生定义，待核实正式服实装。"
+    },
+    "A7101D1D6B0854EE000387691F3E9796": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_y8s4_coldblooded_hunter_kneepads，仅有原生定义，待核实正式服实装。"
+    },
+    "A7101D1D6B083C180003870225E1D8E6": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_y8s4_coldblooded_hunter_mask，仅有原生定义，待核实正式服实装。"
+    },
+    "A7101D1D6B08548400038765C94C77A0": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_y8s4_coldblooded_hunter_pants，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6B09C9C10003DD6AD81AF79C": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_y8s4_div1_fnc_backpack，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6B09CA440003DD70EDA105CD": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_y8s4_div1_fnc_chroma_backpack，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6B08A701000383DB6103ACBE": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_y8s4_div1_fnc_chroma_gloves，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6B08A6F7000383D79F0608F5": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_y8s4_div1_fnc_chroma_hat，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6B08A6EE000383D1CB2EB24E": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_y8s4_div1_fnc_chroma_holster，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6B08A6E5000383CB49FC850A": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_y8s4_div1_fnc_chroma_kneepads，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6B08A6DD000383C72179228F": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_y8s4_div1_fnc_chroma_pants，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6B08A6C9000383C01D9C2D1A": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_y8s4_div1_fnc_chroma_shirt，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6B08A6B9000383BCE2B6DF19": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_y8s4_div1_fnc_chroma_shoes，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6B06D7350003E3CE98BD1B10": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_y8s4_div1_fnc_gloves，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6B06D7AF0003E3E1A1593AC8": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_y8s4_div1_fnc_hat，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6B06D5EC0003E3C515155CF0": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_y8s4_div1_fnc_holster，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6B06D7580003E3D3DC5AA156": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_y8s4_div1_fnc_kneepads，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6B06D7940003E3DD40A0FE67": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_y8s4_div1_fnc_pants，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6B06D7CE0003E3E52A5FB46E": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_y8s4_div1_fnc_shirt，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6B06D7760003E3D9800342FF": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_y8s4_div1_fnc_shoes，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6B09E6D80003D7674A9AFF1F": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_y8s4_div1_outbreak_backpack，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6B09E6C80003D7617DEB589C": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_y8s4_div1_outbreak_chroma_backpack，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6B08A7E2000383E096F881E2": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_y8s4_div1_outbreak_chroma_gloves，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6B08A7EB000383E50D240D5C": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_y8s4_div1_outbreak_chroma_hat，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6B08A7F5000383E9595340A5": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_y8s4_div1_outbreak_chroma_holster，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6B08A7FF000383EF57CB3F98": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_y8s4_div1_outbreak_chroma_kneepads，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6B08A809000383F55998CC55": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_y8s4_div1_outbreak_chroma_pants，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6B08A81D000383FC4CC597CA": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_y8s4_div1_outbreak_chroma_shirt，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6B08A8270003840064DBD2FD": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_y8s4_div1_outbreak_chroma_shoes，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6B06D9740003E3FEC00D5500": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_y8s4_div1_outbreak_gloves，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6B06D98A0003E4033305A11B": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_y8s4_div1_outbreak_hat，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6B06D9B10003E40767AFC32D": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_y8s4_div1_outbreak_holster，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6B06D95E0003E3F8D6DDC670": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_y8s4_div1_outbreak_kneepads，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6B06D9210003E3F09FB07B68": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_y8s4_div1_outbreak_pants，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6B06D8AF0003E3E97149D09A": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_y8s4_div1_outbreak_shirt，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6B06D9460003E3F4BC786474": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_y8s4_div1_outbreak_shoes，仅有原生定义，待核实正式服实装。"
+    },
+    "A7101D1D6B0954040005871C0597AF48": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_y8s4_drifa_backpack，仅有原生定义，待核实正式服实装。"
+    },
+    "A7101D1D6B0955EA0005872BA22C60F0": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_y8s4_drifa_boots，仅有原生定义，待核实正式服实装。"
+    },
+    "A7101D1D6B09808200058757CA038C27": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_y8s4_drifa_boss_drop_headgear，仅有原生定义，待核实正式服实装。"
+    },
+    "A7101D1D6B09548A0005872268E07D4E": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_y8s4_drifa_gloves，仅有原生定义，待核实正式服实装。"
+    },
+    "A7101D1D6B0947560003873D61AEF4EB": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_y8s4_drifa_headgear，仅有原生定义，待核实正式服实装。"
+    },
+    "A7101D1D6B0951CF00058714A88310B4": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_y8s4_drifa_jacket，仅有原生定义，待核实正式服实装。"
+    },
+    "A7101D1D6B09554D00058727DE4B4FED": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_y8s4_drifa_pants，仅有原生定义，待核实正式服实装。"
+    },
+    "A7101D1D6B06DD570009588B0EA0A62A": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_y8s4_fadden_gloves，仅有原生定义，待核实正式服实装。"
+    },
+    "A7101D1D6B06DCDC00095887FB3DFED3": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_y8s4_fadden_jacket，仅有原生定义，待核实正式服实装。"
+    },
+    "A7101D1D6B06DE4000095890317C1E5D": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_y8s4_fadden_pants，仅有原生定义，待核实正式服实装。"
+    },
+    "A7101D1D6B06DE930009589443781F45": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_y8s4_fadden_shoes，仅有原生定义，待核实正式服实装。"
+    },
+    "A7101D1D6B06A9440006B42076A20CB7": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_y8s4_jaxx_boots，仅有原生定义，待核实正式服实装。"
+    },
+    "A7101D1D6B06A5E20006B4115C3D9F91": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_y8s4_jaxx_gloves，仅有原生定义，待核实正式服实装。"
+    },
+    "A7101D1D6B06A8590006B41AA1B7E22B": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_y8s4_jaxx_holster，仅有原生定义，待核实正式服实装。"
+    },
+    "A7101D1D6B06A5810006B40D22463093": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_y8s4_jaxx_jacket，仅有原生定义，待核实正式服实装。"
+    },
+    "A7101D1D6B06A7800006B416BCABBDE4": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_y8s4_jaxx_pants，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6B09840C0003DABA1D4ED4FB": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_y8s4_jokull_chroma_headgear，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6B09842E0003DAC1C0BC03FF": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_y8s4_jokull_gloves，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6B0983FB0003DAB7CAB30A54": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_y8s4_jokull_headgear，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6B0984410003DAC68C1F96E1": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_y8s4_jokull_pants，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6B09841F0003DABD7C0154FD": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_y8s4_jokull_shirt，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6B09844F0003DACA0902AB0C": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_y8s4_jokull_shoes，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6B0983DD0003DAB244E523BD": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_y8s4_jokull_vest，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6B04533F0003834F99371D61": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_y8s4_krampus_chroma_mask，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6B003CF40003DE5A0F3A51E5": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_y8s4_poncho_boots，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6B003D120003DE5EE00178DC": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_y8s4_poncho_chroma_boots，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6B0018710003DB0E0A43FEDA": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_y8s4_poncho_chroma_gloves，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6B0015E20003DB023069DD41": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_y8s4_poncho_chroma_headgear，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6B0015F90003DB05AF8157A3": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_y8s4_poncho_chroma_jacket，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6B00189B0003DB132DD65E0C": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_y8s4_poncho_chroma_pants，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6B00160F0003DB091859B765": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_y8s4_poncho_chroma_vest，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6B003B5B0003DE3EFEAD2930": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_y8s4_poncho_gloves，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6B003B680003DE43A11D9792": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_y8s4_poncho_headgear，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6B003B770003DE46AF8B77ED": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_y8s4_poncho_jacket，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6B003B990003DE4AC33B588F": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_y8s4_poncho_pants，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6B003BB70003DE52ED3D527E": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_y8s4_poncho_vest，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6AFDA04E000731707B3768EE": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_y8s4_snow_festival_b1_backpack，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6AFDA1C9000731862B18F29F": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_y8s4_snow_festival_b1_boots，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6AFECB1D0003D6514D24D30B": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_y8s4_snow_festival_b1_glasses，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6AFECA9E000382B6E01A4749": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_y8s4_snow_festival_b1_hat，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6AFDA1AD0007317E8137AE11": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_y8s4_snow_festival_b1_headgear，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6AFDA18D00073176FCA7F4FC": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_y8s4_snow_festival_b1_pants，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6AFDD5030007344EB7B908B4": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_y8s4_snow_festival_b1_shirt，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6B0950C10003834969AF9CF0": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_y8s4_tactical_headgear_massgrant_mask，仅有原生定义，待核实正式服实装。"
+    },
+    "A7101D1D6B04380E000386BA581D7062": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_y8s4_winter_futuristic_boots，仅有原生定义，待核实正式服实装。"
+    },
+    "A7101D1D6B0435B7000386BC1E841C57": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_y8s4_winter_futuristic_gloves，仅有原生定义，待核实正式服实装。"
+    },
+    "A7101D1D6B0434A3000386B5D5B11DB4": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_y8s4_winter_futuristic_headgear，仅有原生定义，待核实正式服实装。"
+    },
+    "A7101D1D6B0434E1000386B8691FDB87": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_y8s4_winter_futuristic_jacket，仅有原生定义，待核实正式服实装。"
+    },
+    "A7101D1D6B043743000386B6A2625990": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_gear_mtx_y8s4_winter_futuristic_pants，仅有原生定义，待核实正式服实装。"
+    },
+    "C0F451FB6B083E28000387033CFF9729": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_mask_huntermask_DRU_D，仅有原生定义，待核实正式服实装。"
+    },
+    "F46C7DF26B1298800003876E752CD807": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · blueprint_craft_player_gear_chest_exotic_06，仅有原生定义，待核实正式服实装。"
+    },
+    "F46C7DF26B129A4200038774893F6B04": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · blueprint_craft_player_gear_gloves_exotic_07，仅有原生定义，待核实正式服实装。"
+    },
+    "F46C7DF26B12976C000387688F822475": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · blueprint_craft_player_weapon_shotgun_870_t3_v1_exotic，仅有原生定义，待核实正式服实装。"
+    },
+    "1EAD79866B082D74000A8D9134C80C36": {
+      "status": "live",
+      "version": "Y8S4.1",
+      "release_evidence": "https://www.ubisoft.com/en-us/game/the-division/the-division-2/news-updates/3uzDeXIWYA8ppeSIcmr0md/tuy8s41-the-polar-light-event · Core Attribute Schematics · Brand Core: Armor",
+      "name_status": "official",
+      "name_guid": "1EAD79866B082D74000A8D90D0CEBA0B",
+      "english": "Brand Core: Armor",
+      "name_evidence": "raw_files/hunter/game system data/juice/item/prototype_layout_brandset_a_4.mitem · myUIName · english / simplifiedchinese menus.locpack",
+      "chinese": "品牌核心：装甲"
+    },
+    "1EAD79866B082F36000D2CB2E6C3AA92": {
+      "status": "live",
+      "version": "Y8S4.1",
+      "release_evidence": "https://www.ubisoft.com/en-us/game/the-division/the-division-2/news-updates/3uzDeXIWYA8ppeSIcmr0md/tuy8s41-the-polar-light-event · Core Attribute Schematics · Brand Core: Skill Tier",
+      "name_status": "official",
+      "name_guid": "1EAD79866B082F36000D2CB1FD96B4AC",
+      "english": "Brand Core: Skill Tier",
+      "name_evidence": "raw_files/hunter/game system data/juice/item/prototype_layout_brandset_a_5.mitem · myUIName · english / simplifiedchinese menus.locpack",
+      "chinese": "品牌核心：技能分阶"
+    },
+    "1EAD79866B0834F0001796ADD6AF4BA8": {
+      "status": "live",
+      "version": "Y8S4.1",
+      "release_evidence": "https://www.ubisoft.com/en-us/game/the-division/the-division-2/news-updates/3uzDeXIWYA8ppeSIcmr0md/tuy8s41-the-polar-light-event · Core Attribute Schematics · Brand Core: Weapon Damage",
+      "name_status": "official",
+      "name_guid": "1EAD79866B0834F0001796ACC68B5758",
+      "english": "Brand Core: Weapon Damage",
+      "name_evidence": "raw_files/hunter/game system data/juice/item/prototype_layout_brandset_a_6.mitem · myUIName · english / simplifiedchinese menus.locpack",
+      "chinese": "品牌核心：武器伤害"
+    },
+    "1EAD79866B08260F000772E2104192BE": {
+      "status": "live",
+      "version": "Y8S4.1",
+      "release_evidence": "https://www.ubisoft.com/en-us/game/the-division/the-division-2/news-updates/3uzDeXIWYA8ppeSIcmr0md/tuy8s41-the-polar-light-event · Core Attribute Schematics · Gear Core: Armor",
+      "name_status": "official",
+      "name_guid": "1EAD79866B08260F000772E1F98F83A8",
+      "english": "Gear Core: Armor",
+      "name_evidence": "raw_files/hunter/game system data/juice/item/prototype_layout_gearset_a_11.mitem · myUIName · english / simplifiedchinese menus.locpack",
+      "chinese": "装备核心：装甲"
+    },
+    "1EAD79866B0830B800103BFD07AB2BE1": {
+      "status": "live",
+      "version": "Y8S4.1",
+      "release_evidence": "https://www.ubisoft.com/en-us/game/the-division/the-division-2/news-updates/3uzDeXIWYA8ppeSIcmr0md/tuy8s41-the-polar-light-event · Core Attribute Schematics · Gear Core: Skill Tier",
+      "name_status": "official",
+      "name_guid": "1EAD79866B0830B800103BFC4E285130",
+      "english": "Gear Core: Skill Tier",
+      "name_evidence": "raw_files/hunter/game system data/juice/item/prototype_layout_gearset_a_12.mitem · myUIName · english / simplifiedchinese menus.locpack",
+      "chinese": "装备核心：技能分阶"
+    },
+    "1EAD79866B08344E0015D6CDA27A7ED5": {
+      "status": "live",
+      "version": "Y8S4.1",
+      "release_evidence": "https://www.ubisoft.com/en-us/game/the-division/the-division-2/news-updates/3uzDeXIWYA8ppeSIcmr0md/tuy8s41-the-polar-light-event · Core Attribute Schematics · Gear Core: Weapon Damage",
+      "name_status": "official",
+      "name_guid": "1EAD79866B08344E0015D6CCBB33FE52",
+      "english": "Gear Core: Weapon Damage",
+      "name_evidence": "raw_files/hunter/game system data/juice/item/prototype_layout_gearset_a_13.mitem · myUIName · english / simplifiedchinese menus.locpack",
+      "chinese": "装备核心：武器伤害"
+    },
+    "C0F451FB6B0593D7000386EBDFE5FC14": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · s_mod_attachment_fx_decoy_winter_y8s4，仅有原生定义，待核实正式服实装。"
+    },
+    "C0F451FB6B054AFB000386DCE472F7BE": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · s_mod_attachment_fx_drone_winter_y8s4，仅有原生定义，待核实正式服实装。"
+    },
+    "C0F451FB6B058E77000386E15128919F": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · s_mod_attachment_fx_pulse_winter_y8s4，仅有原生定义，待核实正式服实装。"
+    },
+    "C0F451FB6B059359000386E6B4602CA7": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · s_mod_attachment_fx_turret_winter_y8s4，仅有原生定义，待核实正式服实装。"
+    },
+    "B00501356B0F5F460003878690B0B4EF": {
+      "status": "live",
+      "version": "Y8S4.1",
+      "release_evidence": "https://www.ubisoft.com/en-us/game/the-division/the-division-2/news-updates/3uzDeXIWYA8ppeSIcmr0md/tuy8s41-the-polar-light-event · Echoes of Central Park Update · Subjugate",
+      "name_status": "untranslated",
+      "name_guid": "B00501356B0F5F4600038784602D0295",
+      "english": "Subjugate",
+      "name_evidence": "raw_files/hunter/game system data/juice/talent/talent_exotic_subjugate.mtalent · myUIName · english / simplifiedchinese menus.locpack"
+    },
+    "205305C86AFC6573002C472BA4D06F01": {
+      "status": "live",
+      "version": "Y8S4.1",
+      "release_evidence": "https://www.ubisoft.com/en-us/game/the-division/the-division-2/news-updates/3uzDeXIWYA8ppeSIcmr0md/tuy8s41-the-polar-light-event · Gear Cache · On My Mark",
+      "name_status": "official",
+      "name_guid": "205305C86AFC6573002C4729756CA862",
+      "english": "On My Mark",
+      "name_evidence": "raw_files/hunter/game system data/juice/talent/talent_weapon_on_my_mark.mtalent · myUIName · english / simplifiedchinese menus.locpack",
+      "chinese": "听我指令"
+    },
+    "B00501356B0F59D70003876B1BAD019A": {
+      "status": "live",
+      "version": "Y8S4.1",
+      "release_evidence": "https://www.ubisoft.com/en-us/game/the-division/the-division-2/news-updates/3uzDeXIWYA8ppeSIcmr0md/tuy8s41-the-polar-light-event · Echoes of Central Park Update · Sentinel",
+      "name_status": "untranslated",
+      "name_guid": "B00501356B0F59D70003876A856E848E",
+      "english": "Sentinel",
+      "name_evidence": "raw_files/hunter/game system data/juice/item/player_weapon_rifle_adm_uic_ar15_t1_v1_exotic.mitem · myUIName · english / simplifiedchinese menus.locpack"
+    },
+    "373FA64D6B117B2F0003DF1009E17E2F": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · sealed_cache_prototype_schematics_advanced_gear_dz，仅有原生定义，待核实正式服实装。"
+    },
+    "373FA64D6B117B420003DFFE64C6DAA7": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · sealed_cache_prototype_schematics_advanced_weapons_dz，仅有原生定义，待核实正式服实装。"
+    },
+    "373FA64D6B117B500003E0EC270FE19F": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · sealed_cache_prototype_schematics_experimental_A_dz，仅有原生定义，待核实正式服实装。"
+    },
+    "373FA64D6B117B5D0003E1DAE68ED0C5": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · sealed_cache_prototype_schematics_experimental_B_dz，仅有原生定义，待核实正式服实装。"
+    },
+    "373FA64D6B117B690003E2C8ED29D099": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · sealed_cache_prototype_schematics_starter_gear_dz，仅有原生定义，待核实正式服实装。"
+    },
+    "373FA64D6B117B770003E3B6E6291FB2": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · sealed_cache_prototype_schematics_starter_weapons_dz，仅有原生定义，待核实正式服实装。"
+    },
+    "373FA64D6B117B820003E4A4B9B3D19F": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · sealed_cache_prototype_schematics_talents_gear_backpack_dz，仅有原生定义，待核实正式服实装。"
+    },
+    "373FA64D6B1186690003E592CA110D99": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · sealed_cache_prototype_schematics_talents_gear_chest_dz，仅有原生定义，待核实正式服实装。"
+    },
+    "373FA64D6B11867D0003E6809CAFAD76": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · sealed_cache_prototype_schematics_talents_weapons_agnostic_dz，仅有原生定义，待核实正式服实装。"
+    },
+    "373FA64D6B1188C80003E76E86AD1E18": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · sealed_cache_prototype_schematics_talents_weapons_assault_rifle_dz，仅有原生定义，待核实正式服实装。"
+    },
+    "373FA64D6B1189FF0003E85C60697F24": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · sealed_cache_prototype_schematics_talents_weapons_light_machinegun_dz，仅有原生定义，待核实正式服实装。"
+    },
+    "373FA64D6B118A770003E94AFF200CD1": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · sealed_cache_prototype_schematics_talents_weapons_marksman_rifle_dz，仅有原生定义，待核实正式服实装。"
+    },
+    "373FA64D6B118A920003EA38C0774E1A": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · sealed_cache_prototype_schematics_talents_weapons_pistol_dz，仅有原生定义，待核实正式服实装。"
+    },
+    "373FA64D6B118ECD0003EB26E26D3541": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · sealed_cache_prototype_schematics_talents_weapons_rifle_dz，仅有原生定义，待核实正式服实装。"
+    },
+    "373FA64D6B118EDB0003EC14D50B20F2": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · sealed_cache_prototype_schematics_talents_weapons_shotgun_dz，仅有原生定义，待核实正式服实装。"
+    },
+    "373FA64D6B118EED0003ED023B6379B8": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · sealed_cache_prototype_schematics_talents_weapons_submachine_gun_dz，仅有原生定义，待核实正式服实装。"
+    },
+    "843210E16B12924900038785A406B586": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · sealed_cache_winter_event_y8s4_5x，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6B1687890003838928DFCCD4": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · dye_camo_mtx_y8s3_utactical，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6B1687B10003838C1D661C27": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · dye_camo_mtx_y8s4_jokull，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6B16870A000383800958F57F": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · dye_camo_mtx_y8s4_poncho，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6B16874300038383BED516AD": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · dye_camo_mtx_y8s4_poncho_chroma，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6B16876C00038386DCBC1C7A": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · dye_camo_mtx_y8s4_utactical_chroma，仅有原生定义，待核实正式服实装。"
+    },
+    "C54B7AE26B0582F7001979A14F1161C9": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · hun_hunter_y8s4_b，仅有原生定义，待核实正式服实装。"
+    },
+    "C54B7AE26B167966001D6578E70D966D": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · inc01_hive_y8s4，仅有原生定义，待核实正式服实装。"
+    },
+    "F966A4EA6B16787F0003879F99B619D7": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · leg_boss_y8s4_dronehelicopter，仅有原生定义，待核实正式服实装。"
+    },
+    "C54B7AE26B05BC8D00040A8EBD5181BC": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · rog_boss_charlie_y8s4_rogueagent，仅有原生定义，待核实正式服实装。"
+    },
+    "C54B7AE26B0576CF000D5C2B97421774": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · wil_deer_f_w，仅有原生定义，待核实正式服实装。"
+    },
+    "C54B7AE26B0576A8000D5C24B16B20AB": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · wil_deer_m_w，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6B084CB0000383418EA22785": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_patchitem_mtx_survive_fest_2026_expedition，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6B084CD700038345975192D3": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_patchitem_mtx_survive_fest_2026_extraction，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6AFD7F4300071535A828CC00": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_patchitem_mtx_y8s4_ETF_arm_patch，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6B0038EE0003DE2A0B3BB4F7": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_patchitem_mtx_y8s4_boss_drop_01，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6B00390E0003DE2EFD39EFFB": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_patchitem_mtx_y8s4_boss_drop_02，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6B0039210003DE32829BE422": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_patchitem_mtx_y8s4_boss_drop_03，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6B0039340003DE36E88D565A": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_patchitem_mtx_y8s4_boss_drop_04，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6B0039460003DE3A207C2509": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · player_patchitem_mtx_y8s4_boss_drop_05，仅有原生定义，待核实正式服实装。"
+    },
+    "D2B682776B098DC10038A6CC282FD26D": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · CA07_Bridge_Control_Key，仅有原生定义，待核实正式服实装。"
+    },
+    "8DF722F86B169F4E002F8DF378EE1C2B": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · ca_07_bridge_tower_door_key，仅有原生定义，待核实正式服实装。"
+    },
+    "4F7DD4CF6B1144C800038790391B70D1": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · RI_Currency_Premium_Credits，仅有原生定义，待核实正式服实装。"
+    },
+    "1EAD79866B0964480003873791D985E0": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · ri_prototype_core_3_cores，仅有原生定义，待核实正式服实装。"
+    },
+    "1EAD79866B0964550003873BBB1D5FCA": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · ri_prototype_core_5_cores，仅有原生定义，待核实正式服实装。"
+    },
+    "1EAD79866B09A65E00038740858E0ED2": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · ri_schematic_credits_refund_advanced，仅有原生定义，待核实正式服实装。"
+    },
+    "373FA64D6B17C86F0003879BAE807E89": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · ri_schematic_credits_refund_advanced_dz，仅有原生定义，待核实正式服实装。"
+    },
+    "1EAD79866B09A6810003874722DBDECC": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · ri_schematic_credits_refund_experimental，仅有原生定义，待核实正式服实装。"
+    },
+    "373FA64D6B17C87C0003879F5CFE6189": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · ri_schematic_credits_refund_experimental_dz，仅有原生定义，待核实正式服实装。"
+    },
+    "1EAD79866B09A20D00038737AE08B68C": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · ri_schematic_credits_refund_talent_starter，仅有原生定义，待核实正式服实装。"
+    },
+    "373FA64D6B17C895000387A38F54E883": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · ri_schematic_credits_refund_talent_starter_dz，仅有原生定义，待核实正式服实装。"
+    },
+    "373FA64D6B198F8C002423201716718E": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · rwitem_bnt_h_y8_s4_boss_01_teaser，仅有原生定义，待核实正式服实装。"
+    },
+    "3F2504D86B0C2A6200038772B9021401": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · rwitem_bnt_h_y8_s4_boss_02，仅有原生定义，待核实正式服实装。"
+    },
+    "3F2504D86B0C3BCD000387732A27B28C": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · rwitem_bnt_h_y8_s4_boss_03，仅有原生定义，待核实正式服实装。"
+    },
+    "843210E16B1929950011C2C1EB764C9A": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · rwitem_bnt_h_y8_s4_boss_03_keys_teaser，仅有原生定义，待核实正式服实装。"
+    },
+    "B00501356B111AB2000E31523FB7DAA7": {
+      "status": "live",
+      "version": "Y8S4.1",
+      "release_evidence": "https://www.ubisoft.com/en-us/game/the-division/the-division-2/news-updates/3uzDeXIWYA8ppeSIcmr0md/tuy8s41-the-polar-light-event · Echoes of Central Park Update · Sentinel Magazine",
+      "name_status": "untranslated",
+      "name_guid": "B00501356B0F617F0007A6BA33E3EAEC",
+      "english": "Sentinel Magazine",
+      "name_evidence": "raw_files/hunter/game system data/juice/item/w_mod_exo_magazine_sentinel.mitem · myUIName · english / simplifiedchinese menus.locpack"
+    },
+    "B00501356B0F61B600081F8AF3EC61E5": {
+      "status": "live",
+      "version": "Y8S4.1",
+      "release_evidence": "https://www.ubisoft.com/en-us/game/the-division/the-division-2/news-updates/3uzDeXIWYA8ppeSIcmr0md/tuy8s41-the-polar-light-event · Echoes of Central Park Update · Sentinel Muzzle",
+      "name_status": "untranslated",
+      "name_guid": "B00501356B0F61B600081F899CAECA1B",
+      "english": "Sentinel Muzzle",
+      "name_evidence": "raw_files/hunter/game system data/juice/item/w_mod_exo_muzzle_sentinel.mitem · myUIName · english / simplifiedchinese menus.locpack"
+    },
+    "B00501356B0F61E20008826AA2DDD323": {
+      "status": "live",
+      "version": "Y8S4.1",
+      "release_evidence": "https://www.ubisoft.com/en-us/game/the-division/the-division-2/news-updates/3uzDeXIWYA8ppeSIcmr0md/tuy8s41-the-polar-light-event · Echoes of Central Park Update · Sentinel Optics",
+      "name_status": "untranslated",
+      "name_guid": "B00501356B0F61E20008826912640FD2",
+      "english": "Sentinel Optics",
+      "name_evidence": "raw_files/hunter/game system data/juice/item/w_mod_exo_optic_sentinel.mitem · myUIName · english / simplifiedchinese menus.locpack"
+    },
+    "B00501356B0F615800074D8E39C6DE11": {
+      "status": "live",
+      "version": "Y8S4.1",
+      "release_evidence": "https://www.ubisoft.com/en-us/game/the-division/the-division-2/news-updates/3uzDeXIWYA8ppeSIcmr0md/tuy8s41-the-polar-light-event · Echoes of Central Park Update · Sentinel Underbarrel",
+      "name_status": "untranslated",
+      "name_guid": "B00501356B0F615700074D8DDECB7BFC",
+      "english": "Sentinel Underbarrel",
+      "name_evidence": "raw_files/hunter/game system data/juice/item/w_mod_exo_underbarrel_sentinel.mitem · myUIName · english / simplifiedchinese menus.locpack"
+    },
+    "C0F451FB6B095F540003875338FD850F": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · skin_camo_mtx_cage_hunter，仅有原生定义，待核实正式服实装。"
+    },
+    "C0F451FB6B098B3E000387726AD9355A": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · skin_camo_mtx_magma，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6B04387C000382F98490E2EE": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · skin_camo_mtx_prima_donna_skin_bundle_01，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6B0435FE000382EE83C9F82C": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · skin_camo_mtx_ravenous_skin_bundle_01，仅有原生定义，待核实正式服实装。"
+    },
+    "A7101D1D6B09321B0003873DE40AA6E7": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · skin_camo_mtx_y8s4_coldblooded_hunter，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6B04552D00038353EDB82C8C": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · skin_camo_mtx_y8s4_div1_event_01，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6B0455430003835798A79EB3": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · skin_camo_mtx_y8s4_div1_event_02，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6B04554B0003835B4C824DA1": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · skin_camo_mtx_y8s4_div1_event_03，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6B0455530003835F02D2B2E8": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · skin_camo_mtx_y8s4_div1_event_04，仅有原生定义，待核实正式服实装。"
+    },
+    "A7101D1D6B09562E000587303462E4E3": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · skin_camo_mtx_y8s4_drifa，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6B09853C0003DACF1C4F4E13": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · skin_camo_mtx_y8s4_jokull，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6B00432D0003DEA24DC881E3": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · skin_camo_mtx_y8s4_poncho，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6B0019010003DB1C8FAFE4A3": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · skin_camo_mtx_y8s4_poncho_chroma，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6B04340E000382DF63CF9751": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · skin_camo_mtx_y8s4_utactical_chroma，仅有原生定义，待核实正式服实装。"
+    },
+    "A7101D1D6B04388A000386BF882C9C8A": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · skin_camo_mtx_y8s4_winter_futuristic，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6AFD6B02000382A4A1DDCD5A": {
+      "status": "live",
+      "version": "Y8S4.1",
+      "release_evidence": "https://www.ubisoft.com/en-us/game/the-division/the-division-2/news-updates/3uzDeXIWYA8ppeSIcmr0md/tuy8s41-the-polar-light-event · Community Cache and Challenges · Ice Pack",
+      "name_status": "official",
+      "name_guid": "E03CE5EA6AFD6B02000382A26E55C3CC",
+      "english": "Ice Pack",
+      "name_evidence": "raw_files/hunter/game system data/juice/item/skin_uniq_y8s4_aa12_shotgun_winter_event.mitem · myUIName · english / simplifiedchinese menus.locpack",
+      "chinese": "冰冻"
+    },
+    "E03CE5EA6B1289D90003D86A73998362": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · spec_camo_mtx_white_tusk_demolitionist_grenade，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6B1289E60003D86D69E538C9": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · spec_camo_mtx_white_tusk_flamethrower，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6B1289F40003D870C78703AB": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · spec_camo_mtx_white_tusk_marksman，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6B128A000003D8732F6EC861": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · spec_camo_mtx_white_tusk_minigun，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6B128A100003D876B8EB9C2C": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · spec_camo_mtx_white_tusk_survivalist_crossbow，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6B128A1D0003D8797306450E": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · spec_camo_mtx_white_tusk_technician_missile，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6AFD79D70006BA5B011A23B2": {
+      "status": "live",
+      "version": "Y8S4.1",
+      "release_evidence": "https://www.ubisoft.com/en-us/game/the-division/the-division-2/news-updates/3uzDeXIWYA8ppeSIcmr0md/tuy8s41-the-polar-light-event · Community Cache and Challenges · Polaris",
+      "name_status": "official",
+      "name_guid": "E03CE5EA6AFD79D70006BA5AAA8AF38E",
+      "english": "Polaris",
+      "name_evidence": "raw_files/hunter/game system data/juice/item/skin_exotic_mtx_shroud_smart_net_02.mitem · myUIName · english / simplifiedchinese menus.locpack",
+      "chinese": "北极星"
+    },
+    "E03CE5EA6B043387000382DB90F8E1DC": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · skin_exotic_player_weapon_marksmanrifle_scar_t3_v1_exotic，仅有原生定义，待核实正式服实装。"
+    },
+    "E03CE5EA6B043450000382E37334C41D": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Steam 27309401 · skin_exotic_player_weapon_rifle_gilboaDBR_exotic_01，仅有原生定义，待核实正式服实装。"
+    },
+    "40EFA9D56AD5D682000385E68E6263A0": {
+      "status": "pending",
+      "version": "Y8S4.1",
+      "release_evidence": "Eye of Providence · Tool Breaker 移除 WIP 标记，尚未确认正式服实装。"
     }
   }
 }

@@ -12,6 +12,7 @@ from tempfile import NamedTemporaryFile
 from tools.equipment import native_tree as tree
 from tools.equipment.weapons_native import WeaponNative
 from tools.skills.catalog import provenance
+from tools.game_resources import consumed_build
 from tools.skills.formulas import expression
 from tools.skills.native import Skills
 from .__main__ import OUTPUT, ROOT, read, serialize
@@ -497,7 +498,7 @@ def project(native_root=ROOT):
     derived = derived_scripts(raw, paths)
     proof = provenance(native_root, {'raw_files/' + path for path in paths.union(game.cache)})
     if (set(proof['batches']) != {data['sourceId']} or
-            proof['batches'][data['sourceId']]['build'] != 'Steam build ' + data['build']):
+            consumed_build(proof['batches']) != data['build']):
         raise ValueError('Unexpected threat input version')
     return dict(schema=4, skillsRevision=hashlib.sha256(SKILL_RECORDS.read_bytes()).hexdigest(),
                 devices=devices, derived=derived, melee=melee_preset(db),

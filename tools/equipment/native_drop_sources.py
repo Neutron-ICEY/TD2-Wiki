@@ -73,7 +73,10 @@ def permits(node, context):
             result={'Equal':current==required,'NotEqual':current!=required,'LessThan':current<required,'GreaterThan':current>required,
                     'LessThanOrEqual':current<=required,'GreaterThanOrEqual':current>=required}[props.pop('myOperator','Equal')]
         elif kind=='LootConditionIsInMissionType':result=context['mission']==props.pop('myMissionType')
-        elif kind=='LootConditionIsInCertainMission':result=context['mission_uid']==tree.reference(props.pop('mySelectedMission'))['uid']
+        elif kind=='LootConditionIsInCertainMission':
+            mission=tree.reference(props.pop('mySelectedMission'))['uid']
+            if props.pop('myMission',mission)!=mission:raise ValueError('Conflicting mission references')
+            result=context['mission_uid']==mission
         elif kind=='LootConditionOpenWorldProgressionTier':
             tiers=context['world_tiers']
             if props.pop('myOperator','Equal')!='GreaterThanOrEqual':raise ValueError('Unresolved world tier operator')

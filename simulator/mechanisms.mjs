@@ -227,7 +227,7 @@ const nonWeaponEffects = new Set([
 ]);
 // Unquantifiable weapon talents (e.g. ally healing loop, AoE kill explosion, main-hand swap loop) -> baseline weapon DPS only.
 const baselineOnlyEffects = new Set([
-  'talent_exotic_smg_tool_breaker',
+  'talent_exotic_subjugate', 'talent_weapon_on_my_mark',
   'talent_exotic_rifle_transfusion',
   'warlock_talent_exotic_pistol_mk2',
   'talent_exotic_pistol_faster_than_reloading',

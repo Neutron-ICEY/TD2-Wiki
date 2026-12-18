@@ -14,6 +14,25 @@ class Interrupted(BaseException):
     pass
 
 
+class SourceBuildTests(unittest.TestCase):
+    def test_numeric_and_historical_sources_share_one_build(self):
+        batches = {'daily': {'build': '27309401'}}
+        self.assertEqual(resources.consumed_build(batches), '27309401')
+        batches['historical'] = {'build': 'Steam build 27309401'}
+        self.assertEqual(resources.consumed_build(batches), '27309401')
+        self.assertEqual(batches['historical']['build'], 'Steam build 27309401')
+
+    def test_unknown_or_mixed_inputs_cannot_confirm_a_build(self):
+        for value in (None, 27309401, '', '27309401 ', 'Steam build Steam build 27309401',
+                      'Steam build ', 'build 27309401', '２７３０９４０１'):
+            with self.subTest(value=value):
+                self.assertIsNone(resources.steam_build(value))
+        for batches in ({}, {'missing': {}}, {'one': {'build': '27309401'}, 'two': {'build': None}},
+                        {'one': {'build': '27309401'}, 'two': {'build': 'Steam build 26862566'}}):
+            with self.subTest(batches=batches), self.assertRaises(ValueError):
+                resources.consumed_build(batches)
+
+
 class GameResourceTests(unittest.TestCase):
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory(dir=os.environ.get('TD2_GAME_RESOURCES_TEST_TMP'))

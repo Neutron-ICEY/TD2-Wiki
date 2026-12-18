@@ -9,7 +9,7 @@ from .generation import QUALITIES
 from .source import read_json
 
 
-EVIDENCE = 'evidence/equipment/prototype-client-26862566.json'
+EVIDENCE = 'evidence/equipment/prototype-client-27309401.json'
 
 
 def verify_client(root, client):
@@ -89,4 +89,8 @@ def apply_values(root, build, version, pools, settings, augments, attributes, pr
                 else:
                     p['levelValues'] = [f32(p['value'])]*len(levels)
                 p['displayValues'] = [display(v,attributes[uid]) for v in p['levelValues']]
+                # The hidden roll timer has zero tooltip decimals. Keep sub-second cooldowns in the panel.
+                if attributes[uid]['unit']=='Seconds':
+                    p['displayValues'] = [format(v,'.7g') if v and shown=='0' else shown
+                                          for v,shown in zip(p['levelValues'],p['displayValues'],strict=True)]
     return dict(status='verified-client',source=EVIDENCE,sha256=sha256((root/EVIDENCE).read_bytes()).hexdigest())

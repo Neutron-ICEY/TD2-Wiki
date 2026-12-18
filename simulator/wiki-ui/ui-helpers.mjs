@@ -356,6 +356,9 @@ export function formatEquipmentAttribute(db, uid, raw) {
   const style = bonus === 'Percentage' ? 'percent' : 'decimal';
   const value = rounding[mode] ? roundedValue(roundedValue(raw, style, ...rounding[mode]), 'decimal', decimals, 1, 'halfEven')
     : roundedValue(raw, style, decimals, 1, 'halfEven');
+  if (unit === 'Seconds' && value === 0 && raw !== 0) {
+    return raw.toLocaleString('zh-CN', {maximumSignificantDigits: 7}) + unitSuffix.Seconds;
+  }
   return value.toLocaleString('zh-CN', {minimumFractionDigits: key === 'SkillPowerFlatBonus' ? decimals : 0, maximumFractionDigits: decimals}) + (bonus === 'Percentage' ? '%' : unitSuffix[unit] ?? '');
 }
 

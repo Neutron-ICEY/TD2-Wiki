@@ -33,7 +33,11 @@ def rebuild(root):
         observations = json.loads(archive.read("models.json"))
         traces = json.loads(archive.read("traces.json"))
     unreleased = {uid.lower() for uid in mapping.get("unreleased_items", {})}
+    # The frozen sample predates Sentinel and contains an SMG now awaiting live confirmation.
+    unreleased.add("40efa9d56ad5d682000385e68e6263a0")
     groups = {uid: row["group"] for uid, row in registered.items()}
+    if groups.pop("b00501356b0f59d70003876b1bad019a", None) != "Rifle":
+        raise ValueError("Unexpected Sentinel registration")
     if groups != {uid: item["group"] for uid, item in observations.items() if uid not in unreleased}:
         raise ValueError("Registry and observed model groups differ")
     models = {}

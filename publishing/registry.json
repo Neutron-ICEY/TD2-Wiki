@@ -1267,7 +1267,17 @@
         "ui-eventpass",
         "ui-shepherd-status",
         "ui-home-event-stay-tuned",
-        "ui-home-event-question-mark"
+        "ui-home-event-question-mark",
+        "ui-home-event-polar-light",
+        "ui-home-event-x-mas-project",
+        "ui-home-event-ambush",
+        "ui-home-event-tech-overdrive",
+        "ui-home-event-prototype-surge",
+        "ui-home-event-guardians",
+        "ui-home-event-directive-51-event",
+        "ui-home-event-x3-season-xp-event",
+        "ui-home-event-winter-event",
+        "ui-home-event-global-event-guardian"
       ]
     },
     {
@@ -20271,7 +20281,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "ba1a006a1b9a6bcaad1dbe77f478ec499332aa8c8ebe61c917754779f740ba63",
+      "content_sha256": "24b9ad45f93f756d03c1594b7b1015c7d92787fc170682affad9d97f1a9e3c3f",
       "change_reason": "登记武器涂装图片，供对应型号的涂装资料引用。"
     },
     {
@@ -29055,24 +29065,10 @@
       "change_reason": "登记锋矛覆灭赛季新增图片。"
     },
     {
-      "id": "weapon-page-40efa9d56ad5d682000385e68e6263a0",
-      "kind": "pages",
-      "source": "wiki/pages/weapons/40efa9d56ad5d682000385e68e6263a0.wiki",
-      "title": "奇特武器/天命之眼",
-      "namespace": 0,
-      "related_entity": "weapon:40efa9d56ad5d682000385e68e6263a0",
-      "ownership": "generated",
-      "generator": "tools/equipment/import.cjs@v1",
-      "asset_relationships": [
-        "weapon-art-5d4179f156977894000103e777803821"
-      ],
-      "change_reason": "登记锋矛覆灭赛季新增装备及武器页面。"
-    },
-    {
       "id": "weapon-named-843210e16afec3d9001980dac089a816",
       "kind": "redirects",
       "source": "wiki/redirects/weapons/843210e16afec3d9001980dac089a816.wiki",
-      "title": "Blizzard",
+      "title": "暴风雪",
       "namespace": 0,
       "related_entity": "weapon:66db060453393b12000002a9fc1dd50f",
       "ownership": "generated",
@@ -29350,6 +29346,260 @@
         "name": "y8s4_seasonicon"
       },
       "change_reason": "登记锋矛覆灭赛季新增图片。"
+    },
+    {
+      "id": "ui-home-event-polar-light",
+      "kind": "assets",
+      "source": "assets/site/TD2-UI-PolarLight-Background.jpg",
+      "title": "File:TD2-UI-PolarLight-Background.jpg",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "首页活动配图，来源见原生绑定。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "UI",
+        "subtype": null,
+        "english_label": "Polar Light",
+        "evidence": [
+          "hunter/baked/ui/loose_images/seasonswrapper/announcement_y8s4_winter_event_timeline_image.dds — Polar Light"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "7619d6811ae6cd2fec66d78a594e65b648133967523c809efed25cadd45c836b",
+      "native_event": {
+        "texture": "hunter/baked/ui/loose_images/seasonswrapper/announcement_y8s4_winter_event_timeline_image.dds"
+      }
+    },
+    {
+      "id": "ui-home-event-x-mas-project",
+      "kind": "assets",
+      "source": "assets/site/TD2-UI-XMASProject-Background.jpg",
+      "title": "File:TD2-UI-XMASProject-Background.jpg",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "首页活动配图，来源见原生绑定。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "UI",
+        "subtype": null,
+        "english_label": "X-MAS Project",
+        "evidence": [
+          "hunter/baked/ui/loose_images/projects/Projects_UI_NZ08.dds — X-MAS Project"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "bc02ad980f24b7da32cd7eaf6c7b5105b4396487957a72aee34635e74ee49ebd",
+      "native_event": {
+        "texture": "hunter/baked/ui/loose_images/projects/Projects_UI_NZ08.dds"
+      }
+    },
+    {
+      "id": "ui-home-event-ambush",
+      "kind": "assets",
+      "source": "assets/site/TD2-UI-Ambush-Background.jpg",
+      "title": "File:TD2-UI-Ambush-Background.jpg",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "首页活动配图，来源见原生绑定。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "UI",
+        "subtype": null,
+        "english_label": "Ambush",
+        "evidence": [
+          "hunter/baked/ui/loose_images/seasonswrapper/global_events/season_event_ge_anniversary_ambush.dds — Ambush"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "3f0da1885dad74011a0cfccb63e07a1659f6987437323adf962a51e7a3609f0e",
+      "native_event": {
+        "texture": "hunter/baked/ui/loose_images/seasonswrapper/global_events/season_event_ge_anniversary_ambush.dds"
+      }
+    },
+    {
+      "id": "ui-home-event-tech-overdrive",
+      "kind": "assets",
+      "source": "assets/site/TD2-UI-TechOverdrive-Background.jpg",
+      "title": "File:TD2-UI-TechOverdrive-Background.jpg",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "首页活动配图，来源见原生绑定。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "UI",
+        "subtype": null,
+        "english_label": "Tech Overdrive",
+        "evidence": [
+          "hunter/baked/ui/loose_images/seasonswrapper/overdrive_events/season_event_overdrive_tech.dds — Tech Overdrive"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "fdc7d2ebd4bfed321b863b6bbf9b0124a56a4819cc4c552b22390765e6881754",
+      "native_event": {
+        "texture": "hunter/baked/ui/loose_images/seasonswrapper/overdrive_events/season_event_overdrive_tech.dds"
+      }
+    },
+    {
+      "id": "ui-home-event-prototype-surge",
+      "kind": "assets",
+      "source": "assets/site/TD2-UI-PrototypeSurge-Background.jpg",
+      "title": "File:TD2-UI-PrototypeSurge-Background.jpg",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "首页活动配图，来源见原生绑定。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "UI",
+        "subtype": null,
+        "english_label": "Prototype Surge",
+        "evidence": [
+          "hunter/baked/ui/loose_images/seasonswrapper/surge_events/season_event_surge_escalation.dds — Prototype Surge"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "d62c7d94a65e55d07222118b3d36164264400e4200c75dc61570fc8a4307eabe",
+      "native_event": {
+        "texture": "hunter/baked/ui/loose_images/seasonswrapper/surge_events/season_event_surge_escalation.dds"
+      }
+    },
+    {
+      "id": "ui-home-event-guardians",
+      "kind": "assets",
+      "source": "assets/site/TD2-UI-Guardians-Background.jpg",
+      "title": "File:TD2-UI-Guardians-Background.jpg",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "首页活动配图，来源见原生绑定。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "UI",
+        "subtype": null,
+        "english_label": "Guardians",
+        "evidence": [
+          "hunter/baked/ui/loose_images/seasonswrapper/global_events/season_event_ge_guardian.dds — Guardians"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "ae0ba3746ab8240bbd4ccc2ed685979b5fd8f82247822228f6f819cff59b21a3",
+      "native_event": {
+        "texture": "hunter/baked/ui/loose_images/seasonswrapper/global_events/season_event_ge_guardian.dds"
+      }
+    },
+    {
+      "id": "ui-home-event-directive-51-event",
+      "kind": "assets",
+      "source": "assets/site/TD2-UI-Directive51Event-Background.jpg",
+      "title": "File:TD2-UI-Directive51Event-Background.jpg",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "首页活动配图，来源见原生绑定。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "UI",
+        "subtype": null,
+        "english_label": "Directive 51 Event",
+        "evidence": [
+          "hunter/baked/ui/loose_images/seasonswrapper/announcement_y8s4_div1_event_pass_timeline_image.dds — Directive 51 Event"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "81d5694fb00d26e73d8d55731f66b1dfcd1660260eed4524f01df051fb8d1501",
+      "native_event": {
+        "texture": "hunter/baked/ui/loose_images/seasonswrapper/announcement_y8s4_div1_event_pass_timeline_image.dds"
+      }
+    },
+    {
+      "id": "ui-home-event-x3-season-xp-event",
+      "kind": "assets",
+      "source": "assets/site/TD2-UI-X3SeasonXPEvent-Background.jpg",
+      "title": "File:TD2-UI-X3SeasonXPEvent-Background.jpg",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "首页活动配图，来源见原生绑定。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "UI",
+        "subtype": null,
+        "english_label": "X3 Season XP Event",
+        "evidence": [
+          "hunter/baked/ui/loose_images/seasonswrapper/xp_events/season_event_xp_bpx3.dds — X3 Season XP Event"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "dcd7d2d4b9251e551ae1289f56ced92e63a2d9227bd855d78424158351903f7f",
+      "native_event": {
+        "texture": "hunter/baked/ui/loose_images/seasonswrapper/xp_events/season_event_xp_bpx3.dds"
+      }
+    },
+    {
+      "id": "ui-home-event-winter-event",
+      "kind": "assets",
+      "source": "assets/site/TD2-UI-WinterEvent-Icon.png",
+      "title": "File:TD2-UI-WinterEvent-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "首页活动配图，来源见原生绑定。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "UI",
+        "subtype": null,
+        "english_label": "Winter Event",
+        "evidence": [
+          "hunter/ui/spritesheets/ui_seasons_spritesheet_2.spritesheet.decompiled — winter_event, crop (0, 128, 128, 256)"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "001a381ad863d45cc13264a2fe1f0f4bd79a6d2ead7ecf3e19d480950a3d60fd",
+      "native_sprite": {
+        "sheet": "ui_seasons_spritesheet_2",
+        "id": -660184442,
+        "name": "winter_event"
+      }
+    },
+    {
+      "id": "ui-home-event-global-event-guardian",
+      "kind": "assets",
+      "source": "assets/site/TD2-UI-GlobalEventGuardian-Icon.png",
+      "title": "File:TD2-UI-GlobalEventGuardian-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "首页活动配图，来源见原生绑定。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "UI",
+        "subtype": null,
+        "english_label": "Global Event Guardian",
+        "evidence": [
+          "hunter/ui/spritesheets/ui_boo_spritesheet.spritesheet.decompiled — global_event_guardian, crop (128, 512, 256, 640)"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "7665c846c67a02510826650c0449d9827cffd1ae00ea6f2338d0f7efc18dcf4d",
+      "native_sprite": {
+        "sheet": "ui_boo_spritesheet",
+        "id": 1009990937,
+        "name": "global_event_guardian"
+      }
     },
     {
       "id": "ui-home-event-stay-tuned",
@@ -35094,7 +35344,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "960d1df1b535f4e84322f70d16176279d7469e7bd53f99fabb3fc8abc1fb19b9"
+      "content_sha256": "e114dbc77c24308a1e808a4fbb23411fe766be93b6953b285350bee98e65b183"
     },
     {
       "id": "td2-ui-damage-simulator-equipped-primary-icon",
@@ -35324,7 +35574,7 @@
         ],
         "status": "ready"
       },
-      "content_sha256": "c36db30ebfd6729326f0a50226f1b7fa92102fd845ad45638e11ab70631ba0a2"
+      "content_sha256": "d14839530ef933a2daf81fe02916589cbc32aa933f9c3166f67c072838fbe931"
     },
     {
       "id": "td2-ui-damage-simulator-ui-generic-menu-spritesheet3675806809-icon",
@@ -35946,7 +36196,8 @@
         "reader-image-f8439778b274ef19",
         "reader-image-f8452a65c4e8b9d7",
         "reader-image-ff093728f6a2a280",
-        "reader-image-ff7d6096bb8962b2"
+        "reader-image-ff7d6096bb8962b2",
+        "td2-state-blue"
       ],
       "change_reason": "原型系统数值、强化说明与方案列表，从原型目录投影。"
     },
@@ -41583,23 +41834,6 @@
       ]
     },
     {
-      "id": "search-alias-015",
-      "kind": "redirects",
-      "source": "wiki/redirects/search/search-alias-015.wiki",
-      "title": "天命之眼",
-      "namespace": 0,
-      "related_entity": null,
-      "ownership": "generated",
-      "asset_relationships": [],
-      "change_reason": "搜索短名直达已登记的正文或分节。",
-      "generator": "tools/search_pages.py@v1",
-      "search_targets": [
-        {
-          "page": "weapon-page-40efa9d56ad5d682000385e68e6263a0"
-        }
-      ]
-    },
-    {
       "id": "search-alias-016",
       "kind": "redirects",
       "source": "wiki/redirects/search/search-alias-016.wiki",
@@ -43011,6 +43245,24 @@
         {
           "page": "brand-page-e03ce5ea68fa0501000371eebd094bf3",
           "fragment": "named-gear_e03ce5ea68fa19dc00037267410869ce"
+        }
+      ]
+    },
+    {
+      "id": "search-alias-095",
+      "kind": "redirects",
+      "source": "wiki/redirects/search/search-alias-095.wiki",
+      "title": "Blizzard",
+      "namespace": 0,
+      "related_entity": null,
+      "ownership": "generated",
+      "asset_relationships": [],
+      "change_reason": "搜索短名直达已登记的正文或分节。",
+      "generator": "tools/search_pages.py@v1",
+      "search_targets": [
+        {
+          "page": "weapon-page-66db060453393b12000002a9fc1dd50f",
+          "fragment": "暴风雪"
         }
       ]
     },
@@ -68344,6 +68596,91 @@
         "ui-enemy-navigation"
       ],
       "change_reason": "敌人图鉴"
+    },
+    {
+      "id": "weapon-art-b00501356b0f59d70003876b1bad019a",
+      "kind": "assets",
+      "source": "assets/weapons/TD2-Weapon-Sentinel-Icon.png",
+      "title": "File:TD2-Weapon-Sentinel-Icon.png",
+      "namespace": 6,
+      "related_entity": "weapon:b00501356b0f59d70003876b1bad019a",
+      "ownership": "manual",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Weapon",
+        "subtype": "",
+        "english_label": "Sentinel",
+        "evidence": [
+          "hunter/game system data/juice/item/player_weapon_rifle_adm_uic_ar15_t1_v1_exotic.mitem#B00501356B0F59D70003876B1BAD019A myUIName/en and myIcon",
+          "resources/game/current/images/hunter/baked/ui/loose_images/generated icons/mainweapon/player_weapon_rifle_adm_uic_ar15_t1_v1_exotic_icon.png"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "27f324734c2bfb758e663c7d6ffce0c8142799738ceb944233ca5a091f7042c4",
+      "change_reason": "登记武器型号图片，供资料卡与导航按稳定资产 ID 引用。"
+    },
+    {
+      "id": "weapon-skin-e03ce5ea6afd6b02000382a4a1ddcd5a",
+      "kind": "assets",
+      "source": "assets/TD2-Weapon-Skin-StackBroker-IcePack-Icon.png",
+      "title": "File:TD2-Weapon-Skin-StackBroker-IcePack-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Weapon",
+        "subtype": "Skin",
+        "owner_english_label": "Stack Broker",
+        "english_label": "Ice Pack",
+        "evidence": [
+          "hunter/game system data/juice/item/skin_uniq_y8s4_aa12_shotgun_winter_event.mitem#E03CE5EA6AFD6B02000382A4A1DDCD5A myUIName/en and myIcon",
+          "resources/game/current/images/hunter/baked/ui/loose_images/generated icons/vanityskins/skin_uniq_y8s4_aa12_shotgun_winter_event_icon.png"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "8e878a8c853d30f0960091e73d81439020fe43cdca424f312a245f4f1f694e9e",
+      "change_reason": "登记武器涂装图片，供对应型号的涂装资料引用。"
+    },
+    {
+      "id": "weapon-skin-e03ce5ea6afd79d70006ba5b011a23b2",
+      "kind": "assets",
+      "source": "assets/TD2-Weapon-Skin-Shroud-Polaris-Icon.png",
+      "title": "File:TD2-Weapon-Skin-Shroud-Polaris-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Weapon",
+        "subtype": "Skin",
+        "owner_english_label": "Shroud",
+        "english_label": "Polaris",
+        "evidence": [
+          "hunter/game system data/juice/item/skin_exotic_mtx_shroud_smart_net_02.mitem#E03CE5EA6AFD79D70006BA5B011A23B2 myUIName/en and myIcon",
+          "resources/game/current/images/hunter/baked/ui/loose_images/generated icons/vanityexoticskins/skin_exotic_mtx_shroud_smart_net_02_icon.png"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "0177835813748049af5a41c6beb1e040fdce539778b8fb6f077ba66d36f7f3e1",
+      "change_reason": "登记武器涂装图片，供对应型号的涂装资料引用。"
+    },
+    {
+      "id": "weapon-page-b00501356b0f59d70003876b1bad019a",
+      "kind": "pages",
+      "source": "wiki/pages/weapons/b00501356b0f59d70003876b1bad019a.wiki",
+      "title": "奇特武器/Sentinel",
+      "namespace": 0,
+      "related_entity": "weapon:b00501356b0f59d70003876b1bad019a",
+      "ownership": "generated",
+      "generator": "tools/equipment/import.cjs@v1",
+      "asset_relationships": [
+        "weapon-art-b00501356b0f59d70003876b1bad019a"
+      ],
+      "change_reason": "登记中央公园奇特步枪 Sentinel。"
     }
   ]
 }

@@ -144,7 +144,7 @@ class Crafting:
                             if uid in unreleased:continue
                             if uid in records:raise RuntimeError('Duplicate native item UID: '+uid)
                             records[uid]=row
-                        elif row['resource_type']=='CraftingBlueprintItem':
+                        elif row['resource_type']=='CraftingBlueprintItem' and uid not in unreleased:
                             if uid in blueprint_uids:raise RuntimeError('Duplicate native blueprint UID: '+uid)
                             blueprint_uids.add(uid);blueprints.append(row)
                 except (OSError,ValueError) as error:self.missing(source,error)

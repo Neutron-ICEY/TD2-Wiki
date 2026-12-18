@@ -5,7 +5,7 @@ const path = require('node:path');
 
 const root = path.resolve(__dirname,'..');
 const read = name => fs.readFile(path.join(root,name),'utf8');
-const base = {schema:1,build:'26862566'};
+const base = {schema:1,build:'27309401'};
 const target = {id:'body',pool:'health',capacity:'unbounded'};
 const raw = {volley:100,rpm:60,magazine:4,reloadMs:1000,criticalChance:0,criticalDamage:1,headshotDamage:0.5};
 const panel = (changes={},id='panel') => ({...base,id,kind:'panel',panel:{...raw,...changes}});
@@ -42,7 +42,7 @@ test('all 301 native items join to the 188 formal entities and 49 skill identiti
   assert.equal(dataset.weapons.length,ids.size);
   for (const w of dataset.weapons) assert.deepEqual(ids.get(w.uid),[w.wikiId,w.source]);
   assert.equal(new Set(dataset.weapons.map(w=>w.wikiId)).size,188);
-  assert.equal(dataset.talents.length,545);
+  assert.equal(dataset.talents.length,546);
   assert.equal(dataset.skills.length,49);
   assert.equal(dataset.talents.every(t=>t.execution==='unimplemented'),true);
   assert.ok(dataset.talents.some(t=>t.layers.some(l=>l.parameters.some(p=>p.scope==='myTalentOverrides'))));

@@ -11,8 +11,7 @@ from tools.process_metrics import snapshot, difference
 MEASURE_PROCESS = {
     'inventory', 'apply_files', 'dependency_check', 'dependency_recheck', 'manifest_current',
     'manifest_next', 'manifest_merge', 'plan_validation', 'layer_validation', 'native_index',
-    'discover_identities', 'projection', 'import_preview', 'hunter_pass', 'commit_output',
-    'count_exported_files', 'check_source_metadata', 'verify_complete_source',
+    'discover_identities', 'projection', 'import_preview',
 }
 
 

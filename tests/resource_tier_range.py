@@ -36,10 +36,13 @@ class RangeResourceTests(unittest.TestCase):
 
     def test_unlabelled_weights_are_rejected(self):
         proof = weakest.evidence()
-        for value in (0, 99):
-            arc = next(k for k, row in proof['archetypes'].items() if row['value'] == value)
-            with self.assertRaises(ValueError):
-                game.check_native({arc: dict(tier=None)})
+        self.assertEqual(len(proof['archetypes']),81)
+        for key in ('Guardian','BigDogSmall'):
+            for graph in (proof,proof['shroud']):
+                self.assertEqual((graph['archetypes'][key]['value'],graph['archetypes'][key]['tier']),(3,1))
+        arc = next(k for k, row in proof['archetypes'].items() if row['value'] == 99)
+        with self.assertRaises(ValueError):
+            game.check_native({arc: dict(tier=None)})
 
     def test_preview_contains_only_the_selected_assets_and_entry_files(self):
         site = game.preview_files(ROOT, self.entries, self.groups, self.files, self.icons)

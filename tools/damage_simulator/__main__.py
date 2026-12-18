@@ -11,6 +11,7 @@ from tools.equipment.rules import EquipmentRules
 from tools.equipment.weapons_native import WeaponNative, ROOT
 from tools.enemies.mechanics import dictionaries
 from tools.skills.catalog import provenance
+from tools.game_resources import consumed_build
 from .weapons import project_weapon, weapon_defaults, SCHEMA
 from .targets import project_targets
 
@@ -128,7 +129,7 @@ def collect():
     paths.update([SCHEMA,native_tree.GENERATION_VERSIONS,weapon_damage.SETTINGS,
                   weapon_damage.CURVES.format(native_tree.item_generation_version(native))])
     proof = provenance(ROOT,{'raw_files/'+p for p in paths})
-    if set(proof['batches']) != {basis['sourceId']} or proof['batches'][basis['sourceId']]['build'] != 'Steam build '+basis['build']:
+    if set(proof['batches']) != {basis['sourceId']} or consumed_build(proof['batches']) != basis['build']:
         raise ValueError('Mixed or unreviewed resource batches: '+str(proof['batches']))
     data = dict(schema=1,build=basis['build'],generation=generation,sourceId=basis['sourceId'],generator='tools.damage_simulator',
                 scope='level40-ordinary-player-PvE',unavailable=['pvp','cross-pool','skill-dps','runtime-talents'],

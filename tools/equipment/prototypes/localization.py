@@ -11,7 +11,8 @@ SUPPLEMENTS = 'data/equipment/prototype-translations.json'
 
 
 def embedded_english(raw):
-    match = re.search(r'\btext\s*=\s*(.*?)(?:,\s*type\s*=|$)', raw[1:-1])
+    # Some item varmaps close with a brace after the last quoted text field.
+    match = re.search(r'\btext\s*=\s*(.*?)(?:,\s*type\s*=|\}?$)', raw[1:-1])
     return metadata_literal_value(match[1]) if match else None
 
 

@@ -42,6 +42,22 @@ def read_json(path):
     return json.loads(Path(path).read_text('utf-8'))
 
 
+def steam_build(value):
+    """Read a numeric game_build, allowing the prefix in historical source records."""
+    if isinstance(value, str):
+        build = value.removeprefix('Steam build ')
+        if re.fullmatch(r'[0-9]+', build):
+            return build
+    return None
+
+
+def consumed_build(batches):
+    builds = {steam_build(row.get('build')) for row in batches.values()}
+    if len(builds) != 1 or None in builds:
+        raise ValueError('Expected one confirmed Steam build for consumed resources: ' + str(batches))
+    return builds.pop()
+
+
 def write_json(path, value):
     with Path(path).open('xb') as stream:
         stream.write(encoded(value))

@@ -1,34 +1,41 @@
 # 原始游戏资源与版本更新
 
-正式原始资源只有 `resources/game/current/`，保留 Hunter 导出的原目录和文件名，包括 `raw_files/`、`images/`、`materials/` 及其他实际导出类型。`assets/` 是正式 Wiki 图片，`data/` 是人工维护或已审核资料；资源更新命令不会写入这两个目录，也不会生成或发布 Wiki 页面。
+正式原始资源只有 `resources/game/current/`，保留导出的原目录和文件名，包括 `raw_files/`、`images/`、`materials/` 及其他实际导出类型。`assets/` 是正式 Wiki 图片，`data/` 是人工维护或已审核资料。资源更新命令不会写入这两个目录，也不会生成或发布 Wiki 页面。
 
-当前原件只放在 `resources/game/current/`。更新前核对 Git 工作区及人工资料。工具只写资源库和本次审核产物。
+更新前核对 Git 工作区及人工资料。预演只生成审核产物，确认应用后才安装原件。
 
 查询使用的正式图片直接绑定 `assets/`；`evidence/asset-import/records/` 保存必要索引和来源回执，`inputs/` 保存查询所需的派生片段。固定输入不代表当前库版本。
 
-`resources/game/manifest.jsonl` 逐文件记录相对路径、字节数、SHA-256 和 `source_id`，按路径 `casefold()` 严格递增；`source.json` 保存各来源的游戏 build、容器摘要、来源证据和文件数量。未知 build 必须写 `null`。一次部分导入可能保留多个来源，不能把全库误标成同一新版本。完整性校验只证明已提供文件集的内容，不证明 Hunter 已导出整个游戏。
+`resources/game/manifest.jsonl` 逐文件记录相对路径、字节数、SHA-256 和 `source_id`，按路径 `casefold()` 严格递增；`source.json` 保存各来源的游戏 build、容器摘要、来源证据和文件数量。未知 build 必须写 `null`。一次部分导入可能保留多个来源，不能把全库误标成同一新版本。完整性校验只证明已提供文件集的内容，不证明已导出整个游戏。
 
 ## 日常版本更新
 
-图片登记按 Hunter 的实际输出类型解析。图集的原生名称和定义中的 DDS 纹理引用对应 `images/…/*.png`，图集定义与反编译件在 `raw_files/` 下。来源批次的 `historical_observations` 标记可查询和校验的历史观察。独立的现行引用仍会把同一路径纳入 daily。若当前登记或发现目录选中了该索引上已核实的同名图片冲突，版本更新会在生成资源计划前列出冲突路径。
+**先审查新增条目。** 每次解包新发现的装备、武器、天赋、材料、原型、敌人、技能等一律先视为 `pending`。按原生 UID 核对 [admission.json](../data/equipment/admission.json) 的 `reviews`，记录版本和可复查的正式服实装证据（`release_evidence`）。仅在正式服可见或可获得等证据足以确认 `live` 后，才允许进入正式图鉴或计算器。只在客户端包内出现、仅有预告或证据冲突时保持 `pending`。已确认的 WIP、未实装占位、内部测试或 PTS 专用内容记为 `excluded`。两者均不得直接发布到正式 Wiki。不得把新增 UID 补进 `legacy_uids` 绕过审查。详见[新收录物品与名称](equipment-maintenance.md#新收录物品与名称)和[版本对照](versioning.md#官方更新对照)。
 
-```powershell
-& $py -B -m tools.hunter_cli bulk --index $index --session incoming/game-update/wiki-001 --profile daily
-& $py -B -m tools.version_update run --export-session incoming/game-update/wiki-001 --apply-resources --output dist/update-001
-```
+1. 用当前 [daily 规则](../data/asset-import/resource-daily.json) 和现行登记生成选择清单。导出到全新独立会话，保留同级的 `export/`、`export.json`、`source.json`。核对 build、来源摘要和实际覆盖，确认会话已完成、无失败或缺失登记，并通过导出完整性校验。
+2. 在仓库根目录运行下列预演。`$py` 见 [README](../README.md)，`$session` 指向会话根目录。可直接传入外部会话的绝对路径。
 
-`$py` 和 `$index` 见 [Hunter 导出](hunter-cli.md)。省略 `--apply-resources` 时，若检测到变化，命令在生成冻结计划后返回 2。按原计划 apply 可恢复，后续可独立运行 review、prepare 并各用全新的 dist 子目录。维护源接入已审核的资料后，使用 `prepare --generate --full`。工具输出资源事务、候选索引、装备投影、图片映射、页面字段差异和离线发布准备结果。传入上次 review 的 `identities.json`（`--previous-identities`）可比较稳定身份，`--previous-review` 会区分新增、延续和已解决的未知项。
+   ```powershell
+   & $py -B -m tools.version_update resources --export-session $session --output dist/update-001
+   ```
 
-daily 按 `data/asset-import/resource-daily.json` 的目录与现行登记输入取并集，在目录遍历时剪枝。Hunter 可把同类原件一起解出，资源计划按实际导出的类型和原生筛选逐项验证覆盖，再对上述并集计算摘要。调整批次后，覆盖仍满足要求的旧会话和完整三类 bulk 导出都可作输入。日常目录涵盖两个命名空间的物品、配方、属性、天赋与脚本、UI 图、英简本地化。未登记的新物品也能进入身份发现。图纸与制作材料来自 Raw Files。特殊活动、地图、声音或目录外全新素材按证据定向补导，长期需要的来源登记后自动纳入。研究范围沿用下节 wiki 配置，全面审查可用无筛选全量导出。部分导入保留未出现的原件及其原来源。
+3. 先审阅 `resources.json` 的 `plan.changes`、`plan.wiki_review` 和 `provenance_changed`，再查 `resource-plan/operations.jsonl` 的逐项差异。保留会话和冻结计划。确认后可用 `tools.game_resources apply --plan dist/update-001/resource-plan` 安装。仅更新来源也需要审核。
+4. 安装后用 `tools.version_update review` 生成候选索引、投影和差异。传入上次的 `identities.json`（`--previous-identities`）可比较稳定身份，`--previous-review` 用于区分新增、延续和已解决的未知项。维护源接入已审核资料后，运行 `tools.equipment.admission --default-inputs` 检查正式输入，再用 `tools.version_update prepare --generate --full` 生成并离线验证。各阶段使用全新的 `--output dist/...`。
+
+组合入口 `tools.version_update run` 省略 `--apply-resources` 时，若检测到内容或来源变化，在生成计划后返回 2。只需预演时选用上面的 `resources`，不进入后续审查与构建。
+
+daily 取发现目录和现行登记输入的并集。资源计划按回执中的实际类型和筛选条件核对覆盖，只对并集内的文件计算摘要。日常目录涵盖两个命名空间的物品、配方、属性、天赋与脚本、UI 图、英简本地化。图纸与制作材料来自 `raw_files/`。特殊活动、地图、声音或目录外全新素材按证据定向补导，长期需要的来源登记后自动纳入。部分导入保留未出现的原件及其原来源，不推断删除。
+
+图片登记按实际输出类型解析。图集的原生名称和定义中的 DDS 纹理引用对应 `images/…/*.png`，图集定义与反编译件在 `raw_files/` 下。来源批次的 `historical_observations` 标记可查询和校验的历史观察。独立的现行引用仍会把同一路径纳入 daily。若登记或发现目录命中已核实的同名图片冲突，版本更新会拒绝计划并指出冲突路径。
 
 原型装备的日常输入包括已登记的生成配置、词条、强化脚本、方案与图集。版本审查在 `prototypes/` 生成候选资料与字段差异。[原型资料更新](equipment-prototypes.md)
 
 ## 更新原始库
 
-1. 将新导出放入独立临时目录，例如 `incoming/game-update/update-001/`，其中保留 `raw_files/hunter/...`、`images/hunter/...` 等结构。Hunter 操作按 [Hunter CLI](hunter-cli.md) 的能力与权限执行；不需要可靠的增量解包能力，也不直接导出覆盖 `current/`。
+1. 将新导出放入独立临时目录，例如 `incoming/game-update/update-001/`，其中保留 `raw_files/hunter/...`、`images/hunter/...` 等结构。禁止直接导出覆盖 `current/`。
 2. 在导出目录之外创建 `incoming/game-update/update-001.source.json`。`source_id` 必须唯一；已经登记的 ID 不允许重写来源。
 
-Hunter CLI 定向 Raw 导出的成功任务可将 `jobs/<uuid>/hunter/raw/` 作为 `--source`，显式使用 `--unfiltered`，并在来源记录中引用相邻的导出回执。这属于部分导入，不能据此声明整个 `raw_files` 已完整导出；全量使用 bulk 的默认范围。
+定向补导时将原件根目录作为 `--source`，将来源记录放在目录外，并引用导出回执。非标准目录按[未筛选导入](#明确需要未筛选导入时)处理。定向结果不能作为整个 `raw_files` 完整导出的依据。
 
 ```json
 {
@@ -56,11 +63,11 @@ Hunter CLI 定向 Raw 导出的成功任务可将 `jobs/<uuid>/hunter/raw/` 作�
 
 ### wiki 研究范围
 
-Hunter Export All 仍保留完整原始导出。Wiki 标准配置适用于具有 `raw_files/`、`images/`、`materials/` 根目录的导出；规则集中在 `data/asset-import/resource-scope.json`，仅跳过：
+筛选不改动导出内容。Wiki 标准配置适用于具有 `raw_files/`、`images/`、`materials/` 根目录的导出；规则集中在 `data/asset-import/resource-scope.json`，仅跳过：
 
 - `raw_files/hunter/shadercache/`
 - `raw_files/hunter/shaderbytecode/`
-- `materials/`：Hunter 的 Materials 纹理输出，**不包括** `raw_files/` 中的制作材料、图纸或分解定义。
+- `materials/`：材质纹理输出，**不包括** `raw_files/` 中的制作材料、图纸或分解定义。
 - `raw_files/hunter/baked/art/`：动画、物理、骨架、几何及视频等原始烘焙美术数据。
 - `images/hunter/maps/`、`images/hunter/baked_maps/`：地图地形与场景贴图。
 - 配置中明确列出的 16 个 `raw_files/hunter/maps/<地图UID>/settings/<层UID>/`：8 个 `globalillumination` 光照层、8 个 `navmesh` 导航层。`layer_types` 为每个路径绑定已核实的类型，不使用通配符。
@@ -71,7 +78,7 @@ Hunter Export All 仍保留完整原始导出。Wiki 标准配置适用于具有
 
 筛选模式只能部分导入，**不能与任何 `--complete-scope` 混用**，apply 也会复核这一限制。旧库中未纳入的文件及其 `source_id` 保留，不生成删除操作、不自动退出纳管。只有显式 `--unfiltered` 才关闭命令行 plan 的筛选；它与 `--profile wiki` 互斥。规则或依赖校验失败时不会自动退回未筛选模式。旧的未筛选计划仍兼容，apply 始终沿用计划的范围。
 
-直接调用 Python `make_plan()` 的 Wiki 维护脚本须显式传入 `profile='wiki'`；该函数的通用未筛选默认保持兼容。Hunter CLI 定向导出的根结构不同，使用下文的未筛选入口。
+直接调用 Python `make_plan()` 的 Wiki 维护脚本须显式传入 `profile='wiki'`；该函数的通用未筛选默认保持兼容。定向导出的根结构不同时，使用下文的未筛选入口。
 
 plan 冻结规则版本、规则文件 SHA-256、展开后的排除目录、依赖登记快照及地图层描述证据。依赖检查复用 `native-map.json`、`text-sources.json` 及其原生定义/引用索引、图片 Library 的活跃观察与父图证据，并使用现有 SourceLocations 路径映射；不读取原始资源来建立另一套索引。图片容器的 entry/resource_name 等来源标识不推导为 raw_files 路径，实际图片路径、父图、sprite 定义及原生 include/schema 仍受保护。必要输入落入排除目录时拒绝计划；登记缺失、索引摘要不符也会阻止筛选。检查覆盖现有登记与已解析证据，不声称发现尚未登记的新版本全部游戏引擎依赖。
 
@@ -107,7 +114,7 @@ plan 读取选中输入的完整内容，冻结本次文件集和摘要；apply 
 
 ## 更新后审查 Wiki 输入
 
-原始库更新后，已有资料仍保持原样。
+原始库更新后，已有资料仍保持原样。新增 UID 继续按[日常版本更新的收录规则](#日常版本更新)逐项审核，导入成功或候选索引通过校验均不足以证明正式服实装。
 
 旧查询记录固定了来源 SHA；对应原件改变后可能明确报告不匹配。这表示该输入需要审查，不要直接改旧 SHA 消除提示。正式 Wiki 图片和人工资料不会随原始库替换。
 
