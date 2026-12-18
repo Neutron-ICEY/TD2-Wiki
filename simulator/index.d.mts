@@ -1,5 +1,5 @@
 /** The base dataset uses schema 1. The Functional Lab configuration, trace and export use schema 2. */
-export type BuildNumber = '26862566';
+export type BuildNumber = '27309401';
 export interface Versioned {schema:1; build:BuildNumber; id:string}
 export type Scope = 'weapon' | 'target';
 export interface AttributeModifier {

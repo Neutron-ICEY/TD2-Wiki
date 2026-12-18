@@ -52,6 +52,13 @@ def provenance(root, paths):
     return dict(batches=batches, selected_manifest_sha256=digest(encode(dict(sorted(checked.items())))))
 
 
+def expertise_input(text):
+    paths = re.findall(r'^\s*path = "((?:Runtime|Update)/Max Upgrade Level)",?\s*$', text, re.M)
+    if len(paths) != 1:
+        raise ValueError('Skill expertise UI input requires review')
+    return paths[0]
+
+
 def collect(root, only=()):
     source = Skills(root)
     families = source.families(only)
@@ -114,9 +121,7 @@ def collect(root, only=()):
                   'hunter/shaders/radial alpha mask.mshadergraph.decompiled'])
     contracts = {p:digest(source.native.file(p).read_bytes()) for p in extra}
     cap_source = 'hunter/nodes/compounds/itemdetail_shdresearchbonus.mcompoundnode.decompiled'
-    cap_input = 'Runtime/Max Upgrade Level'
-    if 'path = "'+cap_input+'"' not in source.native.file(cap_source).read_text('utf8'):
-        raise ValueError('Skill expertise UI input requires review')
+    cap_input = expertise_input(source.native.file(cap_source).read_text('utf8'))
     paths = {'raw_files/'+p for p in set(source.trees) | set(extra)}
     paths.add(texture)
     paths.update('raw_files/hunter/localization/packages/'+lang+'/menus.locpack' for lang in ('english','simplifiedchinese'))

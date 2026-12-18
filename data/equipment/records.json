@@ -12485,7 +12485,7 @@
           "模式": "PvE",
           "名称": "自燃",
           "图标": "gear_effect:b1_eacd811d6a6078e90003d606f22b0aa5",
-          "描述": "每次施加状态效果都有{{TD2文字|色=orange|文= 40% }}概率也同时对敌人施加{{TD2文字|色=orange|文=燃烧}}效果。\n\n\n\n如果最初施加的状态效果本身就是燃烧，则敌人会在燃烧持续时间内，受到{{TD2文字|色=orange|文= +25% 燃烧伤害}}。",
+          "描述": "每次施加状态效果或脉冲都有{{TD2文字|色=orange|文= 40% }}概率也同时对敌人施加{{TD2文字|色=orange|文=燃烧}}效果。\n\n如果最初施加的状态效果本身就是燃烧，则敌人会在燃烧持续时间内，受到{{TD2文字|色=orange|文= +25% 燃烧伤害}}。",
           "件数": "4"
         },
         {
@@ -12493,7 +12493,7 @@
           "模式": "PvP",
           "名称": "自燃",
           "图标": "gear_effect:b1_eacd811d6a6078e90003d606f22b0aa5",
-          "描述": "每次施加状态效果都有{{TD2文字|色=orange|文= 6% }}概率也同时对敌人施加{{TD2文字|色=orange|文=燃烧}}效果。\n\n\n\n如果最初施加的状态效果本身就是燃烧，则敌人会在燃烧持续时间内，受到{{TD2文字|色=orange|文= +10% 燃烧伤害}}。",
+          "描述": "每次施加状态效果或脉冲都有{{TD2文字|色=orange|文= 6% }}概率也同时对敌人施加{{TD2文字|色=orange|文=燃烧}}效果。\n\n如果最初施加的状态效果本身就是燃烧，则敌人会在燃烧持续时间内，受到{{TD2文字|色=orange|文= +10% 燃烧伤害}}。",
           "件数": "4"
         },
         {
@@ -19058,14 +19058,14 @@
           "模式": "PvE",
           "名称": "薄弱环节",
           "图标": "exotic_talent_a2264a166852b2020003c1328e549c87",
-          "描述": "在当前战斗中，将品阶体系内{{TD2文字|色=orange|文=最低级}}敌人的武器伤害提升 {{TD2文字|色=orange|文=30%}}。\n\n{{TD2文字|色=orange|文=1 阶}}：猎人、叛变者、领袖、肉盾兵、护盾兵、重装兵、火箭筒兵、军医、控制员、战争猎犬、掠夺者\n\n{{TD2文字|色=orange|文=2 阶}}：支援兵、工程师、保镖、制动兵、轰炸机、迷你战车、无人机操作员\n\n{{TD2文字|色=orange|文=3 阶}}：所有其他敌人或技能产物"
+          "描述": "在当前战斗中，将品阶体系内{{TD2文字|色=orange|文=最低级}}敌人的武器伤害提升 {{TD2文字|色=orange|文=30%}}。\n\n{{TD2文字|色=orange|文=1 阶}}：猎人、叛变者、守护者、领袖、肉盾兵、护盾兵、重装兵、火箭筒兵、军医、控制员、战争猎犬、掠夺者\n\n{{TD2文字|色=orange|文=2 阶}}：支援兵、工程师、保镖、制动兵、轰炸机、迷你战车、无人机操作员\n\n{{TD2文字|色=orange|文=3 阶}}：所有其他敌人或技能产物"
         },
         {
           "效果ID": "exotic_talent_a2264a166852b2020003c1328e549c87",
           "模式": "PvP",
           "名称": "薄弱环节",
           "图标": "exotic_talent_a2264a166852b2020003c1328e549c87",
-          "描述": "在当前战斗中，将品阶体系内{{TD2文字|色=orange|文=最低级}}敌人的武器伤害提升 {{TD2文字|色=orange|文=18%}}。\n\n{{TD2文字|色=orange|文=1 阶}}：猎人、叛变者、领袖、肉盾兵、护盾兵、重装兵、火箭筒兵、军医、控制员、战争猎犬、掠夺者\n\n{{TD2文字|色=orange|文=2 阶}}：支援兵、工程师、保镖、制动兵、轰炸机、迷你战车、无人机操作员\n\n{{TD2文字|色=orange|文=3 阶}}：所有其他敌人或技能产物"
+          "描述": "在当前战斗中，将品阶体系内{{TD2文字|色=orange|文=最低级}}敌人的武器伤害提升 {{TD2文字|色=orange|文=18%}}。\n\n{{TD2文字|色=orange|文=1 阶}}：猎人、叛变者、守护者、领袖、肉盾兵、护盾兵、重装兵、火箭筒兵、军医、控制员、战争猎犬、掠夺者\n\n{{TD2文字|色=orange|文=2 阶}}：支援兵、工程师、保镖、制动兵、轰炸机、迷你战车、无人机操作员\n\n{{TD2文字|色=orange|文=3 阶}}：所有其他敌人或技能产物"
         }
       ],
       "slots": [
@@ -25043,7 +25043,7 @@
           "模式": "PvE",
           "所属装备": "weapon_b00501356a58c862000391683f87671f",
           "名称": "贪得无厌",
-          "描述": "该武器造成的伤害按敌人总计{{TD2文字|色=orange|文=损失}}装甲和生命值的一定{{TD2文字|色=orange|文=比例}}增加。\n基础最大增伤为 {{TD2文字|色=orange|文=0%}}。\n\n武器命中 {{TD2文字|色=orange|文=100}} 次后获得一层效果。最大层数为 {{TD2文字|色=orange|文=4}}。\n每层提供 {{TD2文字|色=orange|文=20%}} 最大增伤，并获得 {{TD2文字|色=orange|文=+15% 换弹速度}}。\n\n如果 {{TD2文字|色=orange|文=5 秒}}内未开火或换弹，则每{{TD2文字|色=orange|文= 5 秒}}衰减 1 层。",
+          "描述": "该武器造成的伤害按敌人总计{{TD2文字|色=orange|文=损失}}装甲和生命值的一定{{TD2文字|色=orange|文=比例}}增加。\n基础最大增伤为 {{TD2文字|色=orange|文=0%}}。对于没有基础装甲的敌人，最小增伤默认为当前最大增伤的一半。\n\n武器命中 {{TD2文字|色=orange|文=100}} 次后获得一层效果。最大层数为 {{TD2文字|色=orange|文=4}}。\n每层提供 {{TD2文字|色=orange|文=20%}} 最大增伤，并获得 {{TD2文字|色=orange|文=+15% 换弹速度}}。\n\n如果 {{TD2文字|色=orange|文=5 秒}}内未开火或换弹，则每{{TD2文字|色=orange|文= 5 秒}}衰减 1 层。",
           "图标": "weapon_talent_ca8a359b6a325e160003dcae4e136588",
           "属性ID": "",
           "属性": "",
@@ -25055,7 +25055,7 @@
           "模式": "PvP",
           "所属装备": "weapon_b00501356a58c862000391683f87671f",
           "名称": "贪得无厌",
-          "描述": "该武器造成的伤害按敌人总计{{TD2文字|色=orange|文=损失}}装甲和生命值的一定{{TD2文字|色=orange|文=比例}}增加。\n基础最大增伤为 {{TD2文字|色=orange|文=0%}}。\n\n武器命中 {{TD2文字|色=orange|文=100}} 次后获得一层效果。最大层数为 {{TD2文字|色=orange|文=2}}。\n每层提供 {{TD2文字|色=orange|文=18%}} 最大增伤，并获得 {{TD2文字|色=orange|文=+20% 换弹速度}}。\n\n如果 {{TD2文字|色=orange|文=3 秒}}内未开火或换弹，则每{{TD2文字|色=orange|文= 4 秒}}衰减 1 层。",
+          "描述": "该武器造成的伤害按敌人总计{{TD2文字|色=orange|文=损失}}装甲和生命值的一定{{TD2文字|色=orange|文=比例}}增加。\n基础最大增伤为 {{TD2文字|色=orange|文=0%}}。对于没有基础装甲的敌人，最小增伤默认为当前最大增伤的一半。\n\n武器命中 {{TD2文字|色=orange|文=100}} 次后获得一层效果。最大层数为 {{TD2文字|色=orange|文=2}}。\n每层提供 {{TD2文字|色=orange|文=18%}} 最大增伤，并获得 {{TD2文字|色=orange|文=+20% 换弹速度}}。\n\n如果 {{TD2文字|色=orange|文=3 秒}}内未开火或换弹，则每{{TD2文字|色=orange|文= 4 秒}}衰减 1 层。",
           "图标": "weapon_talent_ca8a359b6a325e160003dcae4e136588",
           "属性ID": "",
           "属性": "",
@@ -31601,7 +31601,7 @@
           "模式": "PvE",
           "所属装备": "weapon_b0050135685387a20005b6d2f20cfff0",
           "名称": "头号威胁",
-          "描述": "在当前战斗中，将品阶体系内{{TD2文字|色=orange|文=最高级}}敌人的武器伤害提升 {{TD2文字|色=orange|文=125%}}。\n\n{{TD2文字|色=orange|文=1 阶}}：猎人、叛变者、领袖、肉盾兵、护盾兵、重装兵、火箭筒兵、军医、控制员、战争猎犬、掠夺者\n\n{{TD2文字|色=orange|文=2 阶}}：支援兵、工程师、保镖、制动兵、轰炸机、迷你战车、无人机操作员\n\n{{TD2文字|色=orange|文=3 阶}}：所有其他敌人或技能产物",
+          "描述": "在当前战斗中，将品阶体系内{{TD2文字|色=orange|文=最高级}}敌人的武器伤害提升 {{TD2文字|色=orange|文=125%}}。\n\n{{TD2文字|色=orange|文=1 阶}}：猎人、叛变者、守护者、领袖、肉盾兵、护盾兵、重装兵、火箭筒兵、军医、控制员、战争猎犬、掠夺者\n\n{{TD2文字|色=orange|文=2 阶}}：支援兵、工程师、保镖、制动兵、轰炸机、迷你战车、无人机操作员\n\n{{TD2文字|色=orange|文=3 阶}}：所有其他敌人或技能产物",
           "图标": "weapon_talent_a2264a16685d5dd0000af692ed0cdcb5",
           "属性ID": "",
           "属性": "",
@@ -31613,7 +31613,7 @@
           "模式": "PvP",
           "所属装备": "weapon_b0050135685387a20005b6d2f20cfff0",
           "名称": "头号威胁",
-          "描述": "在当前战斗中，将品阶体系内{{TD2文字|色=orange|文=最高级}}敌人的武器伤害提升 {{TD2文字|色=orange|文=62%}}。\n\n{{TD2文字|色=orange|文=1 阶}}：猎人、叛变者、领袖、肉盾兵、护盾兵、重装兵、火箭筒兵、军医、控制员、战争猎犬、掠夺者\n\n{{TD2文字|色=orange|文=2 阶}}：支援兵、工程师、保镖、制动兵、轰炸机、迷你战车、无人机操作员\n\n{{TD2文字|色=orange|文=3 阶}}：所有其他敌人或技能产物",
+          "描述": "在当前战斗中，将品阶体系内{{TD2文字|色=orange|文=最高级}}敌人的武器伤害提升 {{TD2文字|色=orange|文=62%}}。\n\n{{TD2文字|色=orange|文=1 阶}}：猎人、叛变者、守护者、领袖、肉盾兵、护盾兵、重装兵、火箭筒兵、军医、控制员、战争猎犬、掠夺者\n\n{{TD2文字|色=orange|文=2 阶}}：支援兵、工程师、保镖、制动兵、轰炸机、迷你战车、无人机操作员\n\n{{TD2文字|色=orange|文=3 阶}}：所有其他敌人或技能产物",
           "图标": "weapon_talent_a2264a16685d5dd0000af692ed0cdcb5",
           "属性ID": "",
           "属性": "",
@@ -31875,7 +31875,8 @@
                     "slot": "WeaponSkin",
                     "name": null,
                     "tags": [
-                      "Exotic_Skin_Shroud_01"
+                      "Exotic_Skin_Shroud_01",
+                      "Exotic_Skin_Shroud_02"
                     ],
                     "mods": [],
                     "preattached": []
@@ -31908,6 +31909,17 @@
                     "icon": "\"hunter/baked/ui/loose_images/generated icons/vanityexoticskins/skin_exotic_mtx_shroud_smart_net_w_mr_m24_exotic_t2_icon.dds\"",
                     "graph": "\"hunter/graph objects/weapon/w_mr_m24_exotic_t2.mgraphobject\"",
                     "asset_ref": "weapon-skin-c0f451fb688cbd8c000386dbc7a286de"
+                  },
+                  {
+                    "uid": "E03CE5EA6AFD79D70006BA5B011A23B2",
+                    "name": "北极星",
+                    "tags": [
+                      "Exotic_Skin_Shroud_02"
+                    ],
+                    "source": "hunter/game system data/juice/item/skin_exotic_mtx_shroud_smart_net_02.mitem",
+                    "icon": "\"hunter/baked/ui/loose_images/generated icons/vanityexoticskins/skin_exotic_mtx_shroud_smart_net_02_icon.dds\"",
+                    "graph": "\"hunter/graph objects/weapon/w_mr_m24_gimmick_t2.mgraphobject\"",
+                    "asset_ref": "weapon-skin-e03ce5ea6afd79d70006ba5b011a23b2"
                   }
                 ]
               }
@@ -32221,6 +32233,15 @@
                       "B00501356A477B5400037908D3BA3D0E"
                     ],
                     "fixed": true
+                  },
+                  {
+                    "slot": "WeaponSkin",
+                    "name": null,
+                    "tags": [
+                      "Exotic_Skin_Prima_Donna_01"
+                    ],
+                    "mods": [],
+                    "preattached": []
                   }
                 ],
                 "skins": [],
@@ -36971,6 +36992,15 @@
                       "346395BC5E203AF000039E30757338EF"
                     ],
                     "fixed": true
+                  },
+                  {
+                    "slot": "WeaponSkin",
+                    "name": null,
+                    "tags": [
+                      "Exotic_Skin_Ravenous_01"
+                    ],
+                    "mods": [],
+                    "preattached": []
                   }
                 ],
                 "fixed_talent_bonuses": {
@@ -50860,7 +50890,8 @@
                     "slot": "WeaponSkin",
                     "name": null,
                     "tags": [
-                      "Exotic_Skin_Caduceus_01"
+                      "Exotic_Skin_Caduceus_01",
+                      "Exotic_Skin_Caduceus_02"
                     ],
                     "mods": [],
                     "preattached": []
@@ -63321,24 +63352,24 @@
           "单位": ""
         },
         {
-          "效果ID": "weapon_843210e16afec3d9001980dac089a816_0b88a6bc5e20786b00069bbe3d55f78d",
+          "效果ID": "weapon_843210e16afec3d9001980dac089a816_205305c86afc6573002c472ba4d06f01",
           "模式": "PvE",
           "所属装备": "weapon_843210e16afec3d9001980dac089a816",
-          "名称": "{{TD2文字|色=gold|文=完美幸运一击}}",
-          "描述": "提升 {{TD2文字|色=gold|文=30%}} 的{{TD2文字|色=orange|文=弹匣容量}}。 从掩体后射击未命中的子弹有 {{TD2文字|色=orange|文=100%}} 机率会回到弹匣。",
-          "图标": "weapon_talent_0b88a6bc5e20786b00069bbe3d55f78d",
+          "名称": "{{TD2文字|色=gold|文=听我指令}}",
+          "描述": "瞄准敌人即可将其标记，之后可以在 {{TD2文字|色=orange|文=20}} 秒内继续标记其他敌人。\n每{{TD2文字|色=orange|文=额外标记一名敌人}}，对被标记目标造成的伤害就提高 {{TD2文字|色=orange|文=10%}}，但伤害会{{TD2文字|色=orange|文=平摊}}给所有被标记的目标，随后标记清除。",
+          "图标": "",
           "属性ID": "",
           "属性": "",
           "数值": "",
           "单位": ""
         },
         {
-          "效果ID": "weapon_843210e16afec3d9001980dac089a816_0b88a6bc5e20786b00069bbe3d55f78d",
+          "效果ID": "weapon_843210e16afec3d9001980dac089a816_205305c86afc6573002c472ba4d06f01",
           "模式": "PvP",
           "所属装备": "weapon_843210e16afec3d9001980dac089a816",
-          "名称": "{{TD2文字|色=gold|文=完美幸运一击}}",
-          "描述": "提升 {{TD2文字|色=gold|文=30%}} 的{{TD2文字|色=orange|文=弹匣容量}}。 从掩体后射击未命中的子弹有 {{TD2文字|色=orange|文=100%}} 机率会回到弹匣。",
-          "图标": "weapon_talent_0b88a6bc5e20786b00069bbe3d55f78d",
+          "名称": "{{TD2文字|色=gold|文=听我指令}}",
+          "描述": "瞄准敌人即可将其标记，之后可以在 {{TD2文字|色=orange|文=8}} 秒内继续标记其他敌人。\n每{{TD2文字|色=orange|文=额外标记一名敌人}}，对被标记目标造成的伤害就提高 {{TD2文字|色=orange|文=25%}}，但伤害会{{TD2文字|色=orange|文=平摊}}给所有被标记的目标，随后标记清除。",
+          "图标": "",
           "属性ID": "",
           "属性": "",
           "数值": "",
@@ -63793,10 +63824,10 @@
                 "kind": "named",
                 "group": "SniperRifle",
                 "base_uid": "66DB060453393B12000002A9FC1DD50F",
-                "description": "\"Hits like an ice-storm\"",
+                "description": "“一击如冰暴袭来”",
                 "asset_ref": "weapon-art-66db060453393b12000002a9fc1dd50f",
                 "variants": [],
-                "装备名称": "Blizzard",
+                "装备名称": "暴风雪",
                 "英文原名": "Blizzard",
                 "art_fit": {
                   "width": 256,
@@ -63835,7 +63866,7 @@
                     }
                   ],
                   "dps": 409357,
-                  "magazine_with_mods": 9,
+                  "magazine_with_mods": 7,
                   "reload_with_mods": 3690,
                   "reload_empty_with_mods": 4290,
                   "reload_ui": 4290,
@@ -63983,9 +64014,9 @@
                 ],
                 "skins": [],
                 "fixed_talent_bonuses": {
-                  "43A2C97052209A23000004DA32591EE2": 0.3,
-                  "30EB6A0F5C1BAC020003261681DCA027": 1,
-                  "30EB6A0F5C1BAC020003261501EE9E12": 1
+                  "205305C86AFC65E4002C49ED614E12D7": 20,
+                  "205305C86AFC65E4002C49EE8E78F64C": 0.1,
+                  "205305C86B05AB8F00038F09FC1C19E9": 0.025
                 },
                 "expertise": [
                   {
@@ -77952,7 +77983,8 @@
                     "tags": [
                       "Skin",
                       "Skin_Weapon_Specific_23",
-                      "Y6S2_Weapon_Skin_10"
+                      "Y6S2_Weapon_Skin_10",
+                      "Y8S4_Skin_Weapon_Specific_aa12_shotgun"
                     ],
                     "mods": [],
                     "preattached": []
@@ -78002,6 +78034,17 @@
                     "icon": "\"hunter/baked/ui/loose_images/generated icons/vanityskins/skin_uniq_mtx_y6s2_10_zodiac_icon.dds\"",
                     "graph": null,
                     "asset_ref": "weapon-skin-e03ce5ea66dab7450003b8b9613d2e0a"
+                  },
+                  {
+                    "uid": "E03CE5EA6AFD6B02000382A4A1DDCD5A",
+                    "name": "冰冻",
+                    "tags": [
+                      "Y8S4_Skin_Weapon_Specific_aa12_shotgun"
+                    ],
+                    "source": "hunter/game system data/juice/item/skin_uniq_y8s4_aa12_shotgun_winter_event.mitem",
+                    "icon": "\"hunter/baked/ui/loose_images/generated icons/vanityskins/skin_uniq_y8s4_aa12_shotgun_winter_event_icon.dds\"",
+                    "graph": null,
+                    "asset_ref": "weapon-skin-e03ce5ea6afd6b02000382a4a1ddcd5a"
                   }
                 ],
                 "fixed_talent_bonuses": {},
@@ -78403,7 +78446,8 @@
                       "Skin",
                       "Skin_Named_Exclusive_07",
                       "Skin_Weapon_Specific_23",
-                      "Y6S2_Weapon_Skin_10"
+                      "Y6S2_Weapon_Skin_10",
+                      "Y8S4_Skin_Weapon_Specific_aa12_shotgun"
                     ],
                     "mods": [
                       {
@@ -78478,6 +78522,17 @@
                     "icon": "\"hunter/baked/ui/loose_images/generated icons/vanityskins/skin_uniq_mtx_y6s2_10_zodiac_icon.dds\"",
                     "graph": null,
                     "asset_ref": "weapon-skin-e03ce5ea66dab7450003b8b9613d2e0a"
+                  },
+                  {
+                    "uid": "E03CE5EA6AFD6B02000382A4A1DDCD5A",
+                    "name": "冰冻",
+                    "tags": [
+                      "Y8S4_Skin_Weapon_Specific_aa12_shotgun"
+                    ],
+                    "source": "hunter/game system data/juice/item/skin_uniq_y8s4_aa12_shotgun_winter_event.mitem",
+                    "icon": "\"hunter/baked/ui/loose_images/generated icons/vanityskins/skin_uniq_y8s4_aa12_shotgun_winter_event_icon.dds\"",
+                    "graph": null,
+                    "asset_ref": "weapon-skin-e03ce5ea6afd6b02000382a4a1ddcd5a"
                   }
                 ],
                 "fixed_talent_bonuses": {
@@ -78666,7 +78721,8 @@
                       "Y6S2_Weapon_Skin_10",
                       "Y7S2_Veteran_Reward_Bronze",
                       "Y7S2_Veteran_Reward_Silver",
-                      "Y7S2_Veteran_Reward_Gold"
+                      "Y7S2_Veteran_Reward_Gold",
+                      "Y8S4_Skin_Weapon_Specific_aa12_shotgun"
                     ],
                     "mods": [],
                     "preattached": []
@@ -78760,6 +78816,17 @@
                     "icon": "\"hunter/baked/ui/loose_images/generated icons/vanityskins/skin_uniq_y7s2_veteran_reward_silver_icon.dds\"",
                     "graph": null,
                     "asset_ref": "weapon-skin-e03ce5ea68ef8607000371d3ff6b62ca"
+                  },
+                  {
+                    "uid": "E03CE5EA6AFD6B02000382A4A1DDCD5A",
+                    "name": "冰冻",
+                    "tags": [
+                      "Y8S4_Skin_Weapon_Specific_aa12_shotgun"
+                    ],
+                    "source": "hunter/game system data/juice/item/skin_uniq_y8s4_aa12_shotgun_winter_event.mitem",
+                    "icon": "\"hunter/baked/ui/loose_images/generated icons/vanityskins/skin_uniq_y8s4_aa12_shotgun_winter_event_icon.dds\"",
+                    "graph": null,
+                    "asset_ref": "weapon-skin-e03ce5ea6afd6b02000382a4a1ddcd5a"
                   }
                 ],
                 "fixed_talent_bonuses": {},
@@ -92655,325 +92722,6 @@
         }
       }
     },
-    "weapon:40efa9d56ad5d682000385e68e6263a0": {
-      "template": "武器信息",
-      "fields": {
-        "装备名称": "天命之眼",
-        "英文原名": "Eye of Providence"
-      },
-      "effects": [
-        {
-          "效果ID": "weapon_40efa9d56ad5d682000385e68e6263a0_40efa9d56ad88e96000385ee26d3d998",
-          "模式": "PvE",
-          "所属装备": "weapon_40efa9d56ad5d682000385e68e6263a0",
-          "名称": "Tool Breaker - WIP!",
-          "描述": "摧毁敌方{{TD2文字|色=orange|文=技能产物}}时，其所在处会引发 {{TD2文字|色=orange|文=15 米}}范围的电磁脉冲爆炸。\n\n爆炸范围内的敌人会受到{{TD2文字|色=orange|文=干扰}}和{{TD2文字|色=orange|文=标记}}效果影响，持续 {{TD2文字|色=orange|文=10 秒}}。\n\n你的射击对带有{{TD2文字|色=orange|文=标记}}的敌人造成 {{TD2文字|色=orange|文=+25% 增强武器伤害}}。",
-          "图标": "weapon_talent_40efa9d56ad88e96000385ee26d3d998",
-          "属性ID": "",
-          "属性": "",
-          "数值": "",
-          "单位": ""
-        },
-        {
-          "效果ID": "weapon_40efa9d56ad5d682000385e68e6263a0_40efa9d56ad88e96000385ee26d3d998",
-          "模式": "PvP",
-          "所属装备": "weapon_40efa9d56ad5d682000385e68e6263a0",
-          "名称": "Tool Breaker - WIP!",
-          "描述": "摧毁敌方{{TD2文字|色=orange|文=技能产物}}时，其所在处会引发 {{TD2文字|色=orange|文=4 米}}范围的电磁脉冲爆炸。\n\n爆炸范围内的敌人会受到{{TD2文字|色=orange|文=干扰}}和{{TD2文字|色=orange|文=标记}}效果影响，持续 {{TD2文字|色=orange|文=2 秒}}。\n\n你的射击对带有{{TD2文字|色=orange|文=标记}}的敌人造成 {{TD2文字|色=orange|文=+80% 增强武器伤害}}。",
-          "图标": "weapon_talent_40efa9d56ad88e96000385ee26d3d998",
-          "属性ID": "",
-          "属性": "",
-          "数值": "",
-          "单位": ""
-        }
-      ],
-      "slots": [],
-      "collections": {
-        "武器型号资料": {
-          "template": "武器型号",
-          "rows": [
-            {
-              "stable_id": "weapon_40efa9d56ad5d682000385e68e6263a0",
-              "data": {
-                "stable_id": "weapon_40efa9d56ad5d682000385e68e6263a0",
-                "装备UID": "40EFA9D56AD5D682000385E68E6263A0",
-                "kind": "exotic",
-                "group": "SubMachinegun",
-                "base_uid": "5D4179F156977894000103E777803821",
-                "description": "螳螂捕蝉，黄雀在后。",
-                "asset_ref": "weapon-art-5d4179f156977894000103e777803821",
-                "variants": [],
-                "装备名称": "天命之眼",
-                "英文原名": "Eye of Providence",
-                "art_fit": {
-                  "width": 256,
-                  "height": 128,
-                  "x": 58,
-                  "y": 10,
-                  "w": 140,
-                  "h": 112
-                },
-                "stats": {
-                  "rpm": 650,
-                  "magazine": 25,
-                  "optimal": 16,
-                  "long": 30,
-                  "range": 100,
-                  "damage_max": 135.479996,
-                  "damage_min": 98,
-                  "stability": 71.300003,
-                  "reload": 1370,
-                  "reload_empty": 1670,
-                  "fire_events": [
-                    "FullAutoFireEvent"
-                  ],
-                  "pellets": 1,
-                  "base_damage": 63691.859375,
-                  "rpm_with_mods": 715,
-                  "damage_ui": 63692,
-                  "distance_damage": [
-                    {
-                      "mode": "FullAutoFireEvent",
-                      "optimal": 16,
-                      "long": 30,
-                      "limit": 100,
-                      "near": 63691,
-                      "far": 46071,
-                      "retention": 0.7233518079477477
-                    }
-                  ],
-                  "fixed_secondary": {
-                    "crit_chance": [
-                      0,
-                      15
-                    ],
-                    "switch_factor": [
-                      1,
-                      1.1
-                    ]
-                  },
-                  "dps": 758994.6575520834,
-                  "headshot": 50,
-                  "magazine_with_mods": 45,
-                  "reload_with_mods": 1245.4545454545453,
-                  "reload_empty_with_mods": 1518.181818181818,
-                  "reload_ui": 1518.181818181818,
-                  "accuracy_compare": 39.68523430592397,
-                  "stability_compare": 78.43000330000001
-                },
-                "recoil": [
-                  {
-                    "name": "镜头后坐力",
-                    "uid": "346395BC5C3F4B9100064DCDFC8F6564",
-                    "values": {
-                      "climb": 200,
-                      "reset": 500,
-                      "vertical_delay": 250,
-                      "vertical_return": 85,
-                      "horizontal_delay": 100,
-                      "horizontal_return": 65,
-                      "horizontal_time": 100,
-                      "vertical_border": 90,
-                      "left_strength": 0,
-                      "right_strength": 0.006,
-                      "hip_modifier": 2
-                    }
-                  }
-                ],
-                "attributes": [
-                  {
-                    "id": "5D31260057DBA943000093FC69C82CC8",
-                    "name": "冲锋枪伤害",
-                    "core": true,
-                    "named": false,
-                    "percentile": "-1",
-                    "maximum": 15,
-                    "unit": "%",
-                    "native_roll": {
-                      "generation": "code1_data24",
-                      "pools": [
-                        "B00501356AD0DA6C000F7362724D73B6"
-                      ],
-                      "quality": "Exotic"
-                    }
-                  },
-                  {
-                    "id": "10E5BD55552D1AA200004882E759F8E6",
-                    "name": "暴击机率",
-                    "core": true,
-                    "named": false,
-                    "percentile": "-1",
-                    "maximum": 21,
-                    "unit": "%",
-                    "native_roll": {
-                      "generation": "code1_data24",
-                      "pools": [
-                        "B00501356AD0DA6C000F7362724D73B6"
-                      ],
-                      "quality": "Exotic"
-                    }
-                  },
-                  {
-                    "name": "随机属性",
-                    "core": false,
-                    "pools": [
-                      "B00501356AD0DA6C000F73631D5A3FBC"
-                    ]
-                  }
-                ],
-                "random_talent": false,
-                "sockets": [
-                  {
-                    "slot": "OpticsSocket",
-                    "name": null,
-                    "tags": [
-                      "EyeofProvidence_Optics"
-                    ],
-                    "mods": [
-                      {
-                        "uid": "40EFA9D56AD72B7C00088D2BD8FCB2C8",
-                        "definition_uid": "40EFA9D56AD62B3C00088D101DA43747",
-                        "name": "",
-                        "bonuses": [
-                          {
-                            "uid": "10E5BD55552D1AA200004882E759F8E6",
-                            "name": "暴击机率",
-                            "value": 15,
-                            "unit": "%"
-                          }
-                        ],
-                        "source": "hunter/game system data/juice/item/w_mod_exo_optic_ump45_t2_v1_exotic.mitem",
-                        "graph": "\"\"",
-                        "skin": null
-                      }
-                    ],
-                    "preattached": [
-                      "40EFA9D56AD62B3C00088D101DA43747"
-                    ],
-                    "fixed": true
-                  },
-                  {
-                    "slot": "MagazineSocket",
-                    "name": null,
-                    "tags": [
-                      "EyeofProvidence_Magazine"
-                    ],
-                    "mods": [
-                      {
-                        "uid": "40EFA9D56AD72C6200088D36EB8421DE",
-                        "definition_uid": "40EFA9D56AD62B3C00088D115883136D",
-                        "name": "",
-                        "bonuses": [
-                          {
-                            "uid": "43A2C97052209A23000004DD71A770C1",
-                            "name": "子弹",
-                            "value": 20,
-                            "unit": ""
-                          }
-                        ],
-                        "source": "hunter/game system data/juice/item/w_mod_exo_magazine_ump45_t2_v1_exotic.mitem",
-                        "graph": "\"\"",
-                        "skin": null
-                      }
-                    ],
-                    "preattached": [
-                      "40EFA9D56AD62B3C00088D115883136D"
-                    ],
-                    "fixed": true
-                  },
-                  {
-                    "slot": "UnderbarrelSocket",
-                    "name": null,
-                    "tags": [
-                      "EyeofProvidence_Underbarrel"
-                    ],
-                    "mods": [
-                      {
-                        "uid": "40EFA9D56AD72D9A00088D46683B9D6B",
-                        "definition_uid": "40EFA9D56AD62B3C00088D1218608F9C",
-                        "name": "",
-                        "bonuses": [
-                          {
-                            "uid": "3797E3755BAE97C30002BED1E9D83E8B",
-                            "name": "武器控制力",
-                            "value": 10,
-                            "unit": "%"
-                          }
-                        ],
-                        "source": "hunter/game system data/juice/item/w_mod_exo_underbarrel_ump45_t2_v1_exotic.mitem",
-                        "graph": "\"\"",
-                        "skin": null
-                      }
-                    ],
-                    "preattached": [
-                      "40EFA9D56AD62B3C00088D1218608F9C"
-                    ],
-                    "fixed": true
-                  },
-                  {
-                    "slot": "MuzzleSocket",
-                    "name": null,
-                    "tags": [
-                      "EyeofProvidence_Muzzle"
-                    ],
-                    "mods": [
-                      {
-                        "uid": "40EFA9D56AD72E8700088D56916C6327",
-                        "definition_uid": "40EFA9D56AD62B3C00088D13B886AC7E",
-                        "name": "",
-                        "bonuses": [
-                          {
-                            "uid": "43A2C97052209A23000004DC3D85D0C7",
-                            "name": "射速",
-                            "value": 10,
-                            "unit": "%"
-                          }
-                        ],
-                        "source": "hunter/game system data/juice/item/w_mod_exo_muzzle_ump45_t2_v1_exotic.mitem",
-                        "graph": "\"\"",
-                        "skin": null
-                      }
-                    ],
-                    "preattached": [
-                      "40EFA9D56AD62B3C00088D13B886AC7E"
-                    ],
-                    "fixed": true
-                  },
-                  {
-                    "slot": "WeaponSkin",
-                    "name": "皮肤槽位",
-                    "tags": [
-                      "Skin"
-                    ],
-                    "mods": [],
-                    "preattached": []
-                  }
-                ],
-                "skins": [],
-                "fixed_talent_bonuses": {
-                  "205305C86AF1BE83004ED105955424BB": 15,
-                  "205305C86AF1BE83004ED106372E815F": 10,
-                  "205305C86AF314790021441D876D4196": 0.25
-                },
-                "expertise": [
-                  {
-                    "attribute": "43A2C97052209A23000004CDD0FB54EC",
-                    "name": "武器伤害",
-                    "type": "UpgradeBonusType_Percentage",
-                    "formula": {
-                      "A": 0,
-                      "B": 0.01,
-                      "C": 0
-                    },
-                    "source": "hunter/game system data/juice/shdresearch/shdresearch.juice"
-                  }
-                ]
-              }
-            }
-          ]
-        }
-      }
-    },
     "weapon:b00501356ae87c95001d2fb67e23b83d": {
       "template": "武器信息",
       "fields": {
@@ -92986,7 +92734,7 @@
           "模式": "PvE",
           "所属装备": "weapon_b00501356ae87c95001d2fb67e23b83d",
           "名称": "聚合",
-          "描述": " 使用该武器每命中{{TD2文字|色=orange|文= 2 发子弹}}获得一层叠层。\n\n叠至 {{TD2文字|色=orange|文=25 层}}后，会在下次换弹时，消耗所有层数，获得 {{TD2文字|色=orange|文=+100% 准确度}}以及 {{TD2文字|色=orange|文=+150% 爆头伤害}}，该效果持续 {{TD2文字|色=orange|文=10 秒}}。\n\n加成生效期间，每命中{{TD2文字|色=orange|文= 4 发子弹}}获得一层叠层。",
+          "描述": "使用该武器每命中{{TD2文字|色=orange|文= 2 发子弹}}获得一层叠层。\n\n叠至 {{TD2文字|色=orange|文=25 层}}后，会在下次换弹时，消耗所有层数，获得 {{TD2文字|色=orange|文=+100% 准确度}}以及 {{TD2文字|色=orange|文=+150% 爆头伤害}}，该效果持续 {{TD2文字|色=orange|文=10 秒}}。\n\n加成生效期间，每命中{{TD2文字|色=orange|文= 4 发子弹}}获得一层叠层。",
           "图标": "weapon_talent_04b83df56acdf1ce001c96dc9cb8eda3",
           "属性ID": "",
           "属性": "",
@@ -92998,7 +92746,7 @@
           "模式": "PvP",
           "所属装备": "weapon_b00501356ae87c95001d2fb67e23b83d",
           "名称": "聚合",
-          "描述": " 使用该武器每命中{{TD2文字|色=orange|文= 2 发子弹}}获得一层叠层。\n\n叠至 {{TD2文字|色=orange|文=10 层}}后，会在下次换弹时，消耗所有层数，获得 {{TD2文字|色=orange|文=+100% 准确度}}以及 {{TD2文字|色=orange|文=+25% 爆头伤害}}，该效果持续 {{TD2文字|色=orange|文=8 秒}}。\n\n加成生效期间，每命中{{TD2文字|色=orange|文= 4 发子弹}}获得一层叠层。",
+          "描述": "使用该武器每命中{{TD2文字|色=orange|文= 2 发子弹}}获得一层叠层。\n\n叠至 {{TD2文字|色=orange|文=10 层}}后，会在下次换弹时，消耗所有层数，获得 {{TD2文字|色=orange|文=+100% 准确度}}以及 {{TD2文字|色=orange|文=+25% 爆头伤害}}，该效果持续 {{TD2文字|色=orange|文=8 秒}}。\n\n加成生效期间，每命中{{TD2文字|色=orange|文= 4 发子弹}}获得一层叠层。",
           "图标": "weapon_talent_04b83df56acdf1ce001c96dc9cb8eda3",
           "属性ID": "",
           "属性": "",
@@ -93302,6 +93050,327 @@
                   "04B83DF56ADF3F270033325458B8F8AA": 4,
                   "04B83DF56ADF3F27003332569C331591": 1.5,
                   "04B83DF56ADF3F2700333257C30F7A1F": 25
+                },
+                "expertise": [
+                  {
+                    "attribute": "43A2C97052209A23000004CDD0FB54EC",
+                    "name": "武器伤害",
+                    "type": "UpgradeBonusType_Percentage",
+                    "formula": {
+                      "A": 0,
+                      "B": 0.01,
+                      "C": 0
+                    },
+                    "source": "hunter/game system data/juice/shdresearch/shdresearch.juice"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "weapon:b00501356b0f59d70003876b1bad019a": {
+      "template": "武器信息",
+      "fields": {
+        "装备名称": "Sentinel",
+        "英文原名": "Sentinel"
+      },
+      "effects": [
+        {
+          "效果ID": "weapon_b00501356b0f59d70003876b1bad019a_b00501356b0f5f460003878690b0b4ef",
+          "模式": "PvE",
+          "所属装备": "weapon_b00501356b0f59d70003876b1bad019a",
+          "名称": "Subjugate",
+          "描述": "{{TD2文字|色=orange|文=Deploying a Guardian Skill}} grants and refreshes a stack of {{TD2文字|色=orange|文=+15% Amplified Damage}} for {{TD2文字|色=orange|文=20s}} and removes {{TD2文字|色=orange|文=12s}} from the cooldown of any other Guardian Skill.\nMaximum active stacks is {{TD2文字|色=orange|文=2}}.",
+          "图标": "",
+          "属性ID": "",
+          "属性": "",
+          "数值": "",
+          "单位": ""
+        },
+        {
+          "效果ID": "weapon_b00501356b0f59d70003876b1bad019a_b00501356b0f5f460003878690b0b4ef",
+          "模式": "PvP",
+          "所属装备": "weapon_b00501356b0f59d70003876b1bad019a",
+          "名称": "Subjugate",
+          "描述": "{{TD2文字|色=orange|文=Deploying a Guardian Skill}} grants and refreshes a stack of {{TD2文字|色=orange|文=+15% Amplified Damage}} for {{TD2文字|色=orange|文=20s}} and removes {{TD2文字|色=orange|文=12s}} from the cooldown of any other Guardian Skill.\nMaximum active stacks is {{TD2文字|色=orange|文=2}}.",
+          "图标": "",
+          "属性ID": "",
+          "属性": "",
+          "数值": "",
+          "单位": ""
+        }
+      ],
+      "slots": [],
+      "collections": {
+        "武器型号资料": {
+          "template": "武器型号",
+          "rows": [
+            {
+              "stable_id": "weapon_b00501356b0f59d70003876b1bad019a",
+              "data": {
+                "stable_id": "weapon_b00501356b0f59d70003876b1bad019a",
+                "装备UID": "B00501356B0F59D70003876B1BAD019A",
+                "kind": "exotic",
+                "group": "Rifle",
+                "base_uid": "346395BC5D9D99E900108227A85B0F54",
+                "description": "Nobody comes in. Nobody gets out.",
+                "asset_ref": "weapon-art-b00501356b0f59d70003876b1bad019a",
+                "variants": [],
+                "装备名称": "Sentinel",
+                "英文原名": "Sentinel",
+                "art_fit": {
+                  "width": 256,
+                  "height": 128,
+                  "x": 38,
+                  "y": 6,
+                  "w": 192,
+                  "h": 122
+                },
+                "stats": {
+                  "rpm": 240,
+                  "magazine": 30,
+                  "optimal": 60,
+                  "long": 80,
+                  "range": 100,
+                  "damage_max": 319.73999,
+                  "damage_min": 105,
+                  "stability": 79,
+                  "reload": 1430,
+                  "reload_empty": 1730,
+                  "fire_events": [
+                    "FullAutoFireEvent"
+                  ],
+                  "pellets": 1,
+                  "base_damage": 150316.171875,
+                  "damage_ui": 150316,
+                  "distance_damage": [
+                    {
+                      "mode": "FullAutoFireEvent",
+                      "optimal": 60,
+                      "long": 80,
+                      "limit": 100,
+                      "near": 150316,
+                      "far": 49362,
+                      "retention": 0.32838819553474013
+                    }
+                  ],
+                  "fixed_secondary": {
+                    "crit_chance": [
+                      0,
+                      15
+                    ],
+                    "crit_damage": [
+                      25,
+                      35
+                    ]
+                  },
+                  "dps": 601264.6875,
+                  "headshot": 100,
+                  "magazine_with_mods": 50,
+                  "reload_with_mods": 1430,
+                  "reload_empty_with_mods": 1730,
+                  "reload_ui": 1730,
+                  "accuracy_compare": 73.33333333333334,
+                  "stability_compare": 79
+                },
+                "recoil": [
+                  {
+                    "name": "镜头后坐力",
+                    "uid": "5D4179F15C474029000346E03E436BA4",
+                    "values": {
+                      "climb": 150,
+                      "reset": 250,
+                      "vertical_delay": 110,
+                      "vertical_return": 100,
+                      "horizontal_delay": 100,
+                      "horizontal_return": 65,
+                      "horizontal_time": 100,
+                      "vertical_min": 0,
+                      "vertical_border": 90,
+                      "left_strength": 0.001,
+                      "right_strength": 0.001,
+                      "hip_modifier": 2
+                    }
+                  }
+                ],
+                "attributes": [
+                  {
+                    "id": "5D4179F15BBCABF80002CFCC158C2A27",
+                    "name": "步枪伤害",
+                    "core": true,
+                    "named": false,
+                    "percentile": "-1",
+                    "maximum": 15,
+                    "unit": "%",
+                    "native_roll": {
+                      "generation": "code1_data24",
+                      "pools": [
+                        "B00501356AD0DA6C000F7362724D73B6"
+                      ],
+                      "quality": "Exotic"
+                    }
+                  },
+                  {
+                    "id": "5D31260057343B77000096E0363DA2FF",
+                    "name": "暴击伤害",
+                    "core": true,
+                    "named": false,
+                    "percentile": "-1",
+                    "maximum": 34,
+                    "unit": "%",
+                    "native_roll": {
+                      "generation": "code1_data24",
+                      "pools": [
+                        "B00501356AD0DA6C000F7362724D73B6"
+                      ],
+                      "quality": "Exotic"
+                    }
+                  },
+                  {
+                    "name": "随机属性",
+                    "core": false,
+                    "pools": [
+                      "B00501356AD0DA6C000F73631D5A3FBC"
+                    ]
+                  }
+                ],
+                "random_talent": false,
+                "sockets": [
+                  {
+                    "slot": "OpticsSocket",
+                    "name": null,
+                    "tags": [
+                      "Sentinel_Optic"
+                    ],
+                    "mods": [
+                      {
+                        "uid": "B00501356B0F61E20008826AA2DDD323",
+                        "definition_uid": "B00501356B111BB00010A8FBBC689EBC",
+                        "name": "Sentinel Optics",
+                        "bonuses": [
+                          {
+                            "uid": "10E5BD55558185C100000891ED2BA4F1",
+                            "name": "爆头伤害",
+                            "value": 20,
+                            "unit": "%"
+                          }
+                        ],
+                        "source": "hunter/game system data/juice/item/w_mod_exo_optic_sentinel.mitem",
+                        "graph": null,
+                        "skin": null
+                      }
+                    ],
+                    "preattached": [
+                      "B00501356B111BB00010A8FBBC689EBC"
+                    ],
+                    "fixed": true
+                  },
+                  {
+                    "slot": "MagazineSocket",
+                    "name": null,
+                    "tags": [
+                      "Sentinel_Magazine"
+                    ],
+                    "mods": [
+                      {
+                        "uid": "B00501356B111AB2000E31523FB7DAA7",
+                        "definition_uid": "B00501356B111BB00010A8F9755C72DF",
+                        "name": "Sentinel Magazine",
+                        "bonuses": [
+                          {
+                            "uid": "43A2C97052209A23000004DD71A770C1",
+                            "name": "子弹",
+                            "value": 20,
+                            "unit": ""
+                          }
+                        ],
+                        "source": "hunter/game system data/juice/item/w_mod_exo_magazine_sentinel.mitem",
+                        "graph": null,
+                        "skin": null
+                      }
+                    ],
+                    "preattached": [
+                      "B00501356B111BB00010A8F9755C72DF"
+                    ],
+                    "fixed": true
+                  },
+                  {
+                    "slot": "UnderbarrelSocket",
+                    "name": null,
+                    "tags": [
+                      "Sentinel_Underbarrel"
+                    ],
+                    "mods": [
+                      {
+                        "uid": "B00501356B0F615800074D8E39C6DE11",
+                        "definition_uid": "B00501356B111BB00010A8FC57F8C09E",
+                        "name": "Sentinel Underbarrel",
+                        "bonuses": [
+                          {
+                            "uid": "4F5DDEA253EB6DD100001F292673DC62",
+                            "name": "暴击伤害",
+                            "value": 10,
+                            "unit": "%"
+                          }
+                        ],
+                        "source": "hunter/game system data/juice/item/w_mod_exo_underbarrel_sentinel.mitem",
+                        "graph": null,
+                        "skin": null
+                      }
+                    ],
+                    "preattached": [
+                      "B00501356B111BB00010A8FC57F8C09E"
+                    ],
+                    "fixed": true
+                  },
+                  {
+                    "slot": "MuzzleSocket",
+                    "name": null,
+                    "tags": [
+                      "Sentinel_Muzzle"
+                    ],
+                    "mods": [
+                      {
+                        "uid": "B00501356B0F61B600081F8AF3EC61E5",
+                        "definition_uid": "B00501356B111BB00010A8FA405C32F5",
+                        "name": "Sentinel Muzzle",
+                        "bonuses": [
+                          {
+                            "uid": "4F5DDEA253EB6DD100001F28FCDEFA52",
+                            "name": "暴击机率",
+                            "value": 15,
+                            "unit": "%"
+                          }
+                        ],
+                        "source": "hunter/game system data/juice/item/w_mod_exo_muzzle_sentinel.mitem",
+                        "graph": null,
+                        "skin": null
+                      }
+                    ],
+                    "preattached": [
+                      "B00501356B111BB00010A8FA405C32F5"
+                    ],
+                    "fixed": true
+                  },
+                  {
+                    "slot": "WeaponSkin",
+                    "name": null,
+                    "tags": [
+                      "Exotic_Skin_Sentinel_01",
+                      "Exotic_Skin_Sentinel_02"
+                    ],
+                    "mods": [],
+                    "preattached": []
+                  }
+                ],
+                "skins": [],
+                "fixed_talent_bonuses": {
+                  "C541AEEB6B0FE82A0003E92A8BBE432F": 0.15,
+                  "C541AEEB6B0FE82A0003E92BC49B73A1": 20,
+                  "C541AEEB6B0FE82A0003E92C4EFADB3A": 12,
+                  "C541AEEB6B0FE82A0003E9293A138F4D": 2
                 },
                 "expertise": [
                   {

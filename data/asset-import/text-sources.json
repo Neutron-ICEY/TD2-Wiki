@@ -6,8 +6,8 @@
       "id": "game-simplifiedchinese-menus",
       "format": "menus_csv",
       "file": "resources/game/current/raw_files/hunter/localization/packages/simplifiedchinese/menus.locpack",
-      "sha256": "aeb18f1ec3fb35fa3972ce6ceb7bb70b262625c1168e97fbc00a9db093d7402c",
-      "batch_ref": "evidence/asset-import/native/skills-26862566/provenance.json",
+      "sha256": "7c8686f3dea94f1c31bc1d61e53919971c3853ef9e62651d5dac5028e3c6ab04",
+      "batch_ref": "evidence/asset-import/native/y8s41-27309401/provenance.json",
       "locale": {
         "namespace": "hunter/localization/packages/simplifiedchinese/menus.locpack",
         "culture": "simplifiedchinese",
@@ -15,14 +15,14 @@
         "language_evidence": "Current manual export native package path: hunter/localization/packages/simplifiedchinese/menus.locpack"
       },
       "manual_provenance": {
-        "origin": "HUNTER_GUI_EXPORT_ALL",
-        "current_manual_dataset_id": "hunter-export-all-steam-26862566-20261126-001",
-        "game_build": "Steam build 26862566"
+        "origin": "TD2_HEADLESS_LOCAL",
+        "current_manual_dataset_id": "td2-local-steam-27309401-wiki-daily-27309401",
+        "game_build": "27309401"
       },
       "evidence": {
         "provenance": {
-          "file": "evidence/asset-import/native/skills-26862566/provenance.json",
-          "sha256": "88b47da409d63d12a3f3c627ef0e07e951ef78f36599fe4d9bf42db9098f3d65"
+          "file": "evidence/asset-import/native/y8s41-27309401/provenance.json",
+          "sha256": "8877ea9f836fbcd399795dffef2dcf5ff56ccdf5d93048a24beb384775142740"
         }
       }
     },
@@ -30,8 +30,8 @@
       "id": "game-english-menus",
       "format": "menus_csv",
       "file": "resources/game/current/raw_files/hunter/localization/packages/english/menus.locpack",
-      "sha256": "284215da052e7207bb6b37d330df9af40a36b3424cd5f76d5a472e93293ade8f",
-      "batch_ref": "evidence/asset-import/native/skills-26862566/provenance.json",
+      "sha256": "d57029275995f4a00e83fee9d5ab7f7cfdc55fb81649141132a62e19eec33905",
+      "batch_ref": "evidence/asset-import/native/y8s41-27309401/provenance.json",
       "locale": {
         "namespace": "hunter/localization/packages/english/menus.locpack",
         "culture": "english",
@@ -39,14 +39,14 @@
         "language_evidence": "Current manual export native package path: hunter/localization/packages/english/menus.locpack"
       },
       "manual_provenance": {
-        "origin": "HUNTER_GUI_EXPORT_ALL",
-        "current_manual_dataset_id": "hunter-export-all-steam-26862566-20261126-001",
-        "game_build": "Steam build 26862566"
+        "origin": "TD2_HEADLESS_LOCAL",
+        "current_manual_dataset_id": "td2-local-steam-27309401-wiki-daily-27309401",
+        "game_build": "27309401"
       },
       "evidence": {
         "provenance": {
-          "file": "evidence/asset-import/native/skills-26862566/provenance.json",
-          "sha256": "88b47da409d63d12a3f3c627ef0e07e951ef78f36599fe4d9bf42db9098f3d65"
+          "file": "evidence/asset-import/native/y8s41-27309401/provenance.json",
+          "sha256": "8877ea9f836fbcd399795dffef2dcf5ff56ccdf5d93048a24beb384775142740"
         }
       }
     },
@@ -68,8 +68,8 @@
       "id": "game-chinesegav-menus",
       "format": "menus_csv",
       "file": "resources/game/current/raw_files/hunter/localization/packages/chinesegav/menus.locpack",
-      "sha256": "85acabec6a310491fc5859038d6e6503424657ba1743f3f32e201b7eaac97d80",
-      "batch_ref": "evidence/asset-import/native/skills-26862566/provenance.json",
+      "sha256": "d16b69fb514099354da942e81aaa8b465c6e1189aef51be8ce79c5355afb75a9",
+      "batch_ref": "evidence/asset-import/native/y8s41-27309401/provenance.json",
       "locale": {
         "namespace": "hunter/localization/packages/chinesegav/menus.locpack",
         "culture": "chinesegav",
@@ -78,24 +78,24 @@
       },
       "evidence": {
         "provenance": {
-          "file": "evidence/asset-import/native/skills-26862566/provenance.json",
-          "sha256": "88b47da409d63d12a3f3c627ef0e07e951ef78f36599fe4d9bf42db9098f3d65"
+          "file": "evidence/asset-import/native/y8s41-27309401/provenance.json",
+          "sha256": "8877ea9f836fbcd399795dffef2dcf5ff56ccdf5d93048a24beb384775142740"
         }
       },
       "manual_provenance": {
-        "origin": "HUNTER_GUI_EXPORT_ALL",
-        "current_manual_dataset_id": "hunter-export-all-steam-26862566-20261126-001",
-        "game_build": "Steam build 26862566"
+        "origin": "TD2_HEADLESS_LOCAL",
+        "current_manual_dataset_id": "td2-local-steam-27309401-wiki-daily-27309401",
+        "game_build": "27309401"
       }
     }
   ],
   "native_definitions": {
-    "file": "evidence/asset-import/native/skills-26862566/native-definitions.json",
-    "sha256": "01eb76ef13956dcf7e2509fe1f9be5c5d0dfe616336ad6d7c281f3d74ce1aae0"
+    "file": "evidence/asset-import/native/y8s41-27309401/native-definitions.json",
+    "sha256": "79f9d23a2787daca4104d4c764564252fbdd7135fdb927474c1d23bab3a2e6cd"
   },
   "native_references": {
-    "file": "evidence/asset-import/native/skills-26862566/native-references.json",
-    "sha256": "446e40303853db267f701351737e3ddffa68bb8edf43f1590c6dbed3a91644e3",
+    "file": "evidence/asset-import/native/y8s41-27309401/native-references.json",
+    "sha256": "3ec8d303f20b284ddfb229f90102f57f153d854bd259f438abb49e5757595089",
     "target_sources": [
       "game-english-menus",
       "game-simplifiedchinese-menus"

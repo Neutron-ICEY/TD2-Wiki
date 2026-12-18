@@ -429,6 +429,8 @@ def dark_zone_drops(crafting,items):
 
 
 def bundle_catalog(crafting):
+    from .admission import Admission
+    blocked=Admission.load(crafting.root).blocked()
     caches={}
     for namespace in ('hunter','rogue'):
         folder=crafting.native.file(namespace+'/game system data/juice/item')
@@ -439,6 +441,7 @@ def bundle_catalog(crafting):
                 if not cache['header'].startswith('BundleItem '):continue
                 try:
                     identity=uid(cache)
+                    if identity in blocked:continue
                     native=crafting.native.record(source,identity)
                     caches[identity]={'source':source,'tags':item_tags(crafting.native,native),
                         'obtainable':scalar(crafting.native,native,'myIsObtainable','TRUE')=='TRUE',

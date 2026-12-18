@@ -25,8 +25,8 @@ description: 为 TD2 Wiki 工程任务定位维护源、发现已有工具、梳
 | 武器页面与导航 | [装备维护的武器资料](../../../docs/equipment-maintenance.md#武器资料)；`tools/equipment/weapon_projection.py`、`weapons.py`、`weapons_preview.py`；`TD2武器.lua` 消费共享装备记录。武器地址按顶级、具名、奇特、特有加前缀，具名入口重定向至原版页锚点，详见装备维护的「稳定身份与地址」 |
 | 图片、Sprite 和图集查询 | [资源工具](../../../tools/asset_import/README.md)；`tools.asset_import.library` 及 `data/asset-import/batches.json` |
 | 文本、UID/GUID、原生定义 | 同一资源工具文档；`tools.asset_import.text_library`、`text_evidence.py`、`data/asset-import/text-sources.json`。简体来源为 `game-simplifiedchinese-menus`，英文为 `game-english-menus` |
-| 原始资源更新 | [资源更新](../../../docs/game-resources.md)；日常 `tools.hunter_cli bulk --profile daily` → `tools.version_update run`，持久原生索引 `tools.version_update activate-index`，底层事务入口 `tools.game_resources` |
-| Hunter 全量和定向导出 | [Hunter](../../../docs/hunter-cli.md)；`tools/hunter_cli/` |
+| 原始资源更新 | [资源更新](../../../docs/game-resources.md)；`tools.version_update resources` 预演完整导出会话，`tools.game_resources` 管理底层事务，`tools.version_update review` 审查变更，`tools.version_update activate-index` 激活持久原生索引 |
+| 新条目收录审核 | [收录规则](../../../docs/equipment-maintenance.md#新收录物品与名称)；`data/equipment/admission.json`、`tools.equipment.admission --default-inputs`，覆盖正式图鉴与计算器输入 |
 | 本地预览与验证 | 装备维护文档的预览命令，源码副本可用 `--without-assets`。公开验证 `tools.verify --public`，完整维护工程的离线构建预检 `tools.verify --preflight`，全量回归 `tools.verify` |
 | 离线发布准备 | [部署](../../../docs/deployment.md)、[发布契约](../../../docs/publishing-contract.md)；`tools.publish`、`tools.brand_sets.production` |
 | GitHub 协作 | [协作范围](../../../docs/github-sync.md)；外部材料的来源和许可见 [RIGHTS.md](../../../RIGHTS.md) |

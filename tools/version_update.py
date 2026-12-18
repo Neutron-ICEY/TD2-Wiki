@@ -8,26 +8,38 @@ import subprocess
 import sys
 import time
 from urllib.parse import quote
+import uuid
 
 from tools import game_resources, version_review
+from tools.game_resources.export_receipt import KINDS, covers_daily, known_image_collisions, recorded_passes
 from tools.game_resources.timing import Timings
-from tools.hunter_cli.core import write_json
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def write_json(path, value):
+    """Atomically replace reports, including the run state written at each stage."""
+    path = Path(path)
+    temp = path.with_name(path.name + '.' + uuid.uuid4().hex + '.tmp')
+    try:
+        temp.write_text(json.dumps(value, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+        temp.replace(path)
+    finally:
+        temp.unlink(missing_ok=True)
 
 
 def resources(root, session, output, apply=False):
     session = game_resources.no_links(session).resolve()
     receipt = json.loads((session/'export.json').read_bytes())
     source = session/'export'
-    if (receipt.get('status') != 'completed' or Path(receipt['source_directory']) != source
+    if (receipt.get('status') != 'completed' or receipt.get('failed') or receipt.get('missing_registrations')
+            or Path(receipt['source_directory']) != source
             or Path(receipt['source_metadata']) != session/'source.json'):
-        raise ValueError('A committed Hunter export is required')
+        raise ValueError('A complete export with no failed or missing registrations is required')
     metadata = json.loads((session/'source.json').read_bytes())
     if (metadata['source_container_sha256'] != receipt['source']['index']['sha256']
             or metadata['game_build'] != receipt['source']['game_build'] or metadata['coverage'] != receipt['options']):
         raise ValueError('Export metadata and receipt disagree')
-    from tools.hunter_cli.bulk import KINDS, covers_daily, known_image_collisions, recorded_passes
     options = receipt['options']
     queries = options.get('queries', [options.get('query', '')])
     if set(options['types']) != set(KINDS):

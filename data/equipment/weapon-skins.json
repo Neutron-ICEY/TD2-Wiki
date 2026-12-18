@@ -192,7 +192,7 @@
       "source": "hunter/game system data/juice/item/skin_exotic_mtx_player_weapon_assaultrifle_scar_exotic.mitem",
       "native_icon": "hunter/baked/ui/loose_images/generated icons/vanityexoticskins/skin_exotic_mtx_player_weapon_assaultrifle_scar_exotic_icon.dds",
       "image_source": "resources/game/current/images/hunter/baked/ui/loose_images/generated icons/vanityexoticskins/skin_exotic_mtx_player_weapon_assaultrifle_scar_exotic_icon.png",
-      "image_sha256": "ba1a006a1b9a6bcaad1dbe77f478ec499332aa8c8ebe61c917754779f740ba63"
+      "image_sha256": "24b9ad45f93f756d03c1594b7b1015c7d92787fc170682affad9d97f1a9e3c3f"
     },
     {
       "uid": "E03CE5EA686FABA300037095291E6598",
@@ -2866,6 +2866,26 @@
       "native_icon": "hunter/baked/ui/loose_images/generated icons/custom_weapon_skins/skin_uniq_y8s4_veteran_reward_china_icon.dds",
       "image_source": "resources/game/current/images/hunter/baked/ui/loose_images/generated icons/custom_weapon_skins/skin_uniq_y8s4_veteran_reward_china_icon.png",
       "image_sha256": "f930cb11bede97f6232949e850788a6fe66d723d8e0dbc8822716b3a9189ad5b"
+    },
+    {
+      "uid": "E03CE5EA6AFD6B02000382A4A1DDCD5A",
+      "name": "冰冻",
+      "english_name": "Ice Pack",
+      "asset_ref": "weapon-skin-e03ce5ea6afd6b02000382a4a1ddcd5a",
+      "source": "hunter/game system data/juice/item/skin_uniq_y8s4_aa12_shotgun_winter_event.mitem",
+      "native_icon": "hunter/baked/ui/loose_images/generated icons/vanityskins/skin_uniq_y8s4_aa12_shotgun_winter_event_icon.dds",
+      "image_source": "resources/game/current/images/hunter/baked/ui/loose_images/generated icons/vanityskins/skin_uniq_y8s4_aa12_shotgun_winter_event_icon.png",
+      "image_sha256": "8e878a8c853d30f0960091e73d81439020fe43cdca424f312a245f4f1f694e9e"
+    },
+    {
+      "uid": "E03CE5EA6AFD79D70006BA5B011A23B2",
+      "name": "北极星",
+      "english_name": "Polaris",
+      "asset_ref": "weapon-skin-e03ce5ea6afd79d70006ba5b011a23b2",
+      "source": "hunter/game system data/juice/item/skin_exotic_mtx_shroud_smart_net_02.mitem",
+      "native_icon": "hunter/baked/ui/loose_images/generated icons/vanityexoticskins/skin_exotic_mtx_shroud_smart_net_02_icon.dds",
+      "image_source": "resources/game/current/images/hunter/baked/ui/loose_images/generated icons/vanityexoticskins/skin_exotic_mtx_shroud_smart_net_02_icon.png",
+      "image_sha256": "0177835813748049af5a41c6beb1e040fdce539778b8fb6f077ba66d36f7f3e1"
     }
   ]
 }

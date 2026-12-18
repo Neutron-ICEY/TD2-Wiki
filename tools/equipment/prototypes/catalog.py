@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 from tools import version_review
+from tools.game_resources import consumed_build
 from tools.equipment import native_tree as tree
 from tools.skills.catalog import changes, provenance
 from .acquisition import acquisition, members
@@ -21,7 +22,11 @@ RECORDS = Path('data/equipment/prototypes.json')
 
 def collect(root, identities=None):
     raw = root/'resources/game/current/raw_files'
-    game = Source(root, identities if identities is not None else version_review.identities(raw))
+    from tools.equipment.admission import Admission
+    blocked = Admission.load(root).blocked()
+    discovered = identities if identities is not None else version_review.identities(raw)
+    game = Source(root, {uid: rows for uid,rows in discovered.items() if uid not in blocked})
+    game.blocked = blocked
     version = tree.item_generation_version(game.native)
     game.paths.add('raw_files/'+tree.GENERATION_VERSIONS)
     inputs = ['data/equipment/crafting.json','data/equipment/native-map.json','data/equipment/attributes.json']
@@ -58,11 +63,7 @@ def collect(root, identities=None):
     settings.update(rollSettings=members(rules),rollSettingsSource=GEN+'settings/settings_'+version+'.juice',
                     qualityOrder=quality_order.split('{')[1].split())
     proof = provenance(root,game.paths)
-    sources = read_json(root/'resources/game/source.json')['sources']
-    builds = {sources[b].get('observed_installation',{}).get('steam_build_id') for b in proof['batches']}
-    if len(builds)!=1 or None in builds or any(proof['batches'][b]['build']!='Steam build '+next(iter(builds)) for b in proof['batches']):
-        raise ValueError('Consumed Prototype resources do not share a confirmed Steam build: '+str(proof['batches']))
-    build = builds.pop()
+    build = consumed_build(proof['batches'])
     client = apply_values(root,build,version,ap,settings,talents,stats,primary,power[0])
     unresolved = resolve_presets(slot_groups,ap,client['status']=='verified-client',stats)
     trace_preset_lineages(game,version,configs,slot_groups,unresolved)

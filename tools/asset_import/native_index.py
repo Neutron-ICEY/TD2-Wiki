@@ -40,17 +40,17 @@ def source_name(spec):
     return spec.get('derived_source', {}).get('original_resource_name', spec['resource_name'])
 
 
-def build(root, output, index=DEFAULT_INDEX):
+def build(root, output, index=DEFAULT_INDEX, *, review=None):
     """Write a fresh candidate only; a blocked run writes its issue report alone."""
     root = Path(root).resolve()
     store = store_at(root)
     with locked(store):
         require(not (store / '.transaction').exists(), 'PENDING_TRANSACTION_USE_RECOVER')
         require(not (store / '.initializing.json').exists(), 'PENDING_INITIALIZATION_USE_RECOVER')
-        return _build(root, output, index)
+        return _build(root, output, index, review)
 
 
-def _build(root, output, index):
+def _build(root, output, index, review=None):
     out = Path(output)
     out = (out if out.is_absolute() else root / out).resolve()
     review_roots = (root / 'dist', root / 'evidence/asset-import/native')
@@ -86,6 +86,24 @@ def _build(root, output, index):
             'NATIVE_INDEX_SCOPE_CONFLICT')
     require(len({s['file'] for s in old_defs['files']}) == len(old_defs['files']), 'DUPLICATE_NATIVE_DEFINITION_FILE')
     scope = list(old_defs['files'])
+    if review:
+        approved = json_document(read(review))
+        require(approved['previous'] == old_defs_spec['sha256'], 'REVIEW_INDEX_MISMATCH')
+        replacements = approved['fragments']
+        for entry in scope:
+            if entry['file'] in replacements:
+                patch = replacements.pop(entry['file'])
+                parent = entry['derived_source']
+                require(parent['sha256'] == patch['before'], 'REVIEW_PARENT_MISMATCH')
+                parent.update(sha256=patch['after'], slices=patch['slices'])
+                entry['sha256'] = patch['fragment']
+        require(not replacements, 'UNMATCHED_FRAGMENT_REVIEW')
+        known = {source_name(s) for s in scope}
+        for path in approved['add']:
+            if path not in known:
+                scope.append(dict(resource_name=path, file='resources/game/current/raw_files/'+path,
+                                  sha256=None, parser_rule=RULES[-1]))
+                known.add(path)
     skill_catalog = 'data/skills/records.json'
     if (root/skill_catalog).is_file():
         skills = json_document(read(skill_catalog))['families']
@@ -276,9 +294,10 @@ def main(argv=None):
     parser.add_argument('--root', type=Path, default=ROOT)
     parser.add_argument('--output', required=True, help='Fresh directory inside evidence/asset-import/native/ or dist/')
     parser.add_argument('--index', default=DEFAULT_INDEX)
+    parser.add_argument('--review', help='Reviewed fragment hashes, source ranges and additional files')
     args = parser.parse_args(argv)
     try:
-        report = build(args.root, args.output, args.index)
+        report = build(args.root, args.output, args.index, review=args.review)
         print(json.dumps({k: report[k] for k in ('status', 'selected_definition_files', 'parsed_definition_files', 'issues')},
                          ensure_ascii=False))
         return 2 if report['issues'] else 0

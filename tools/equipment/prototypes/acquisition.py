@@ -38,6 +38,8 @@ def acquisition(game, layouts, core, crafting):
             continue
         src = p.relative_to(game.raw).as_posix()
         for node in game.read(src)['children']:
+            if node['header'].startswith(('ResourceItem ','BundleItem ')) and identity(node) in game.blocked:
+                continue
             if node['header'].startswith('ResourceItem '):
                 if target(tree.prop(node,'myCurrencyResource'))==core:
                     uid = identity(node)

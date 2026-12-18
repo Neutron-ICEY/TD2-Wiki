@@ -7,10 +7,12 @@ from types import SimpleNamespace
 import struct
 
 from tools.equipment.prototypes.catalog import RECORDS
-from tools.equipment.prototypes.localization import bindings, display_text, localized_texts, SUPPLEMENTS
+from tools.equipment.prototypes.localization import bindings, display_text, embedded_english, localized_texts, SUPPLEMENTS
 from tools.equipment.prototypes.generation import config_index, resolved_pool
 from tools.equipment.prototypes.source import GEN, Source, target
 from tools.equipment import native_tree as tree
+from tools.game_resources import consumed_build
+from tools.skills.catalog import provenance
 from tools.skills.native import block,identity
 
 
@@ -18,6 +20,11 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class PrototypeRelations(unittest.TestCase):
+    def test_embedded_name_ends_before_metadata_closing_brace(self):
+        self.assertEqual(embedded_english(r'"text = \"Tactical AUG A3P\"}"'), 'Tactical AUG A3P')
+        self.assertEqual(embedded_english(r'"text = \"{0}\""'), '{0}')
+        self.assertEqual(embedded_english(r'"text = \"Name\", type = 0"'), 'Name')
+
     @classmethod
     def setUpClass(cls):
         cls.db = json.loads((ROOT/RECORDS).read_bytes())
@@ -60,11 +67,10 @@ class PrototypeRelations(unittest.TestCase):
 
     def test_reviewed_roll_and_acquisition_scopes(self):
         db = self.db
-        if db['build']!='26862566':
-            self.skipTest('Pinned numerical examples are specific to Steam 26862566')
+        self.assertEqual(db['build'],'27309401')
         self.assertEqual(Counter(v['layoutType'] for v in db['items'].values()),{'BrandSet':392,'GearSet':180,'Weapon':288})
         self.assertEqual(len(db['augments']),9)
-        self.assertEqual(len(db['layouts']),171)
+        self.assertEqual(len(db['layouts']),177)
         jackpot, = [v for v in db['layouts'].values() if v['name']['en']=='Jackpot']
         self.assertEqual([(v['pve'],v['pvp']) for v in jackpot['replace']],[(0.135,0.12),(0.068,0.06)])
         critical = [p['rolls']['4F5DDEA253EB6DD100001F292673DC62'] for p in db['attributePools'].values()
@@ -116,8 +122,7 @@ class PrototypeRelations(unittest.TestCase):
 
     def test_outside_pool_identity_and_quality_inheritance(self):
         db = self.db
-        if db['build']!='26862566':
-            self.skipTest('Pinned source declarations are from Steam 26862566')
+        self.assertEqual(db['build'],'27309401')
         uid = '3797E3755B885C61000239B175F90E8D'
         attr = db['attributes'][uid]
         self.assertEqual((attr['bonus'],attr['formula']),('Percentage','0'))
@@ -147,10 +152,10 @@ class PrototypeRelations(unittest.TestCase):
         self.assertEqual(values(sources['5D4179F15D7A31EC00074137A9D7AC19']),{'default':.10,'PvP':.06})
 
     def test_compare_native_nonzero_presets_across_current_qualities(self):
-        version = self.db['generation']
         game = Source(ROOT,{})
         if not (game.raw/GEN/'configs').is_dir():
             self.skipTest('Local game definitions required for a native quality comparison')
+        version = tree.item_generation_version(game.native)
         _,configs = config_index(game,version)
         pools = {}
         for path in game.raw.glob(GEN+'attributelists/*'+version+'.mitemgenerationattributelists'):
@@ -174,7 +179,11 @@ class PrototypeRelations(unittest.TestCase):
                     declared = [target(line) for line,_ in block(slot,'myPossibleAttributeLists')['properties']]
                     if not any(preset in resolved_pool(pools,uid)['uids'] for uid in declared):
                         misses.append((tree.prop(q,'myQuality'),slot['line'],preset))
-        if self.db['build']=='26862566':
-            self.assertEqual(checked,2322)
-            self.assertEqual(sorted(misses),[(q,line,'3797E3755B885C61000239B175F90E8D')
-                                             for q,line in [('Orange',5177),('Prototype',5222)]])
+        # The installed library may be ahead of the approved catalog.
+        proof = provenance(ROOT, game.paths | {'raw_files/' + tree.GENERATION_VERSIONS})
+        build = consumed_build(proof['batches'])
+        counts = {'26862566': 2322, '27309401': 2324}
+        self.assertIn(build, counts, 'Review native preset coverage for this build')
+        self.assertEqual(checked, counts[build])
+        self.assertEqual(sorted(misses),[(q,line,'3797E3755B885C61000239B175F90E8D')
+                                         for q,line in [('Orange',5177),('Prototype',5222)]])

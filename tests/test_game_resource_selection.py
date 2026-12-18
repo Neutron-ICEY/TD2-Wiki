@@ -7,8 +7,9 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from tools import game_resources as resources
+from tools import game_resources as resources, version_update
 from tools.game_resources import selection
+from tools.game_resources.export_receipt import KINDS
 from tools.game_resources.layers import header_identity
 from tools.asset_import.text_evidence import native_definitions
 from tools.equipment.native import Native
@@ -55,6 +56,32 @@ class ResourceSelectionTests(unittest.TestCase):
         self.json('data/asset-import/batches.json', dict(schema_version=1, batches=[]))
         self.native_files = {'files': [{'path': 'hunter/game/item', 'includes': ['hunter/game/schema']}]}
         self.native_index()
+
+    def test_daily_session_plans_changes_without_installing_them(self):
+        self.json('data/asset-import/resource-daily.json', dict(schema_version=1, id='daily',
+                  discovery_directories=list(selection.DISCOVERY_ROOTS), excluded_directories=[],
+                  export_terms=['game system data']))
+        self.json('data/equipment/crafting.json', {})
+        self.json('data/equipment/weapon-skins.json', {'skins': []})
+        self.put(self.source, 'raw_files/' + CHILD, b'candidate')
+        queries = ['game system data', 'hunter/game/']
+        options = dict(profile='daily', types=list(KINDS), queries=queries)
+        metadata = self.json('incoming/source.json', dict(self.new, coverage=options, game_build='2',
+                                                         source_container_sha256='a' * 64))
+        self.json('incoming/export.json', dict(
+            status='completed', failed=0, missing_registrations=0, source_directory=str(self.source),
+            source_metadata=str(metadata), source=dict(game_build='2', index=dict(sha256='a' * 64)),
+            options=options, passes=[dict(types=['raw_files'], query=q, status='committed') for q in queries]))
+        before = self.current_bytes()
+        manifest = resources.digest(self.store/'manifest.jsonl')
+        result = version_update.resources(self.root, self.source.parent, self.plan)
+        self.assertEqual(result['status'], 'review_required')
+        self.assertNotIn('apply', result)
+        changes = result['plan']['changes']
+        self.assertEqual((changes['added'], changes['modified'], changes['deleted']), (1, 1, 0))
+        self.assertTrue((self.plan/'resource-plan/plan.json').is_file())
+        self.assertEqual(before, self.current_bytes())
+        self.assertEqual(manifest, resources.digest(self.store/'manifest.jsonl'))
 
     def test_daily_includes_map_reward_and_skin_provenance_without_visiting_adjacent_tiles(self):
         self.json('data/asset-import/resource-daily.json', dict(schema_version=1,id='daily',

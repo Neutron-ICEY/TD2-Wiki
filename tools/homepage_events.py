@@ -80,7 +80,19 @@ def project_events(native, slot, windows):
         first = tree.child(pool, "myEntries")["children"][0]
         project = tree.reference(tree.prop(first, "myProject"))
         record = native.record(JUICE + "projects/projects.juice", project["uid"])
-        yield (start, end, native.text(record, "myProjectSourceNameOverride"), project_background(native, record, slot_type),
+        title = native.member(record, "myProjectSourceNameOverride")
+        binding, = (f for f in title["fields"] if f["field"] == "myProjectSourceNameOverride")
+        if binding["guid"] == "373FA64D6B06C62E000386E6E1D6B3D3" and not native.localization("zh").get(binding["guid"]):
+            # The winter chain disables its override. Only use a shared title confirmed on every day.
+            names = [native.text(native.record(JUICE + "projects/projects.juice",
+                     tree.reference(tree.prop(e, "myProject"))["uid"]), "myName")
+                     for e in tree.child(pool, "myEntries")["children"]]
+            name = names[0].partition(" - 第 ")[0]
+            if names != [f"{name} - 第 {i} 天" for i in range(1, len(names)+1)]:
+                raise ValueError("Unexpected winter project day titles")
+        else:
+            name = native.text(record, "myProjectSourceNameOverride")
+        yield (start, end, name, project_background(native, record, slot_type),
                native.localization("zh")["F3127A025BF3E918001A7602B334A83E"], sprite_ref(scalar(native, record, "myProjectIconOverride")))
 
 

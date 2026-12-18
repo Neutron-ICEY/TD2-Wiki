@@ -54696,7 +54696,7 @@
         {
           "uid": "843210E16AFEC3D9001980DAC089A816",
           "source": "hunter/game system data/juice/item/player_weapon_marksmanrifle_srs_t2_v1_named_02.mitem",
-          "name": "Blizzard",
+          "name": "暴风雪",
           "en": "Blizzard",
           "kind": "named",
           "group": "SniperRifle",
@@ -56838,23 +56838,6 @@
       ]
     },
     {
-      "id": "weapon:40efa9d56ad5d682000385e68e6263a0",
-      "items": [
-        {
-          "uid": "40EFA9D56AD5D682000385E68E6263A0",
-          "source": "hunter/game system data/juice/item/player_weapon_submachinegun_ump45_t2_v1_exotic.mitem",
-          "name": "天命之眼",
-          "en": "Eye of Providence",
-          "kind": "exotic",
-          "group": "SubMachinegun",
-          "base_uid": "5D4179F156977894000103E777803821",
-          "base_evidence": "myWeapon inheritance UID 5D4179F15697785A000101E0180B033A",
-          "asset_ref": "weapon-art-5d4179f156977894000103e777803821",
-          "variants": []
-        }
-      ]
-    },
-    {
       "id": "weapon:b00501356ae87c95001d2fb67e23b83d",
       "items": [
         {
@@ -56867,6 +56850,23 @@
           "base_uid": "5D4179F156976C0E00022C7DD6ADFEA2",
           "base_evidence": "myWeapon inheritance UID 5D4179F156976C2500022EF887E828B4",
           "asset_ref": "weapon-art-b00501356ae87c95001d2fb67e23b83d",
+          "variants": []
+        }
+      ]
+    },
+    {
+      "id": "weapon:b00501356b0f59d70003876b1bad019a",
+      "items": [
+        {
+          "uid": "B00501356B0F59D70003876B1BAD019A",
+          "source": "hunter/game system data/juice/item/player_weapon_rifle_adm_uic_ar15_t1_v1_exotic.mitem",
+          "name": "Sentinel",
+          "en": "Sentinel",
+          "kind": "exotic",
+          "group": "Rifle",
+          "base_uid": "346395BC5D9D99E900108227A85B0F54",
+          "base_evidence": "myWeapon inheritance UID 346395BC5D9D99FC0010832633D0ACAA",
+          "asset_ref": "weapon-art-b00501356b0f59d70003876b1bad019a",
           "variants": []
         }
       ]

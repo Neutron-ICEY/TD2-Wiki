@@ -190,6 +190,13 @@ class Native:
             if review.get('name_status')=='untranslated' and review.get('name_guid')==guid:
                 english=re.sub(r'</?color\b[^>]*>','',self.text(record,field,'en')).strip()
                 return self.name_admission.name(uid,None,english)
+        if field in ('myToolTipText','myOverrideToolTipText','myDescription') and language=='zh' and not self.texts[language].get(guid):
+            from .admission import Admission
+            if not hasattr(self,'name_admission'):
+                self.name_admission=Admission.load(ROOT)
+            review=self.name_admission.reviews.get(record['resource_uid'].upper(),{})
+            if review.get('status')=='live' and review.get('name_status')=='untranslated':
+                return self.text(record,field,'en',mode)
         return self.texts[language][guid]
 
     def attribute(self,uid):

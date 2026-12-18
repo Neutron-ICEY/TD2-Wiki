@@ -112,7 +112,7 @@ Wiki 业务图片由灰机文件系统及维护者本地资源库管理，本仓
 ### 需要本地完整维护环境
 
 - **完整配图预览与图片校验**：按 `registry.json` 的 `source` 放置登记图片；首页完整预览另需本地活动快照与头像。
-- **游戏版本解包更新与全量回归**：依赖游戏原件、Hunter、本地来源索引与私有夹具。日常导出使用 `tools.hunter_cli bulk --profile daily`，版本更新入口为 `tools.version_update run`（[资源更新](docs/game-resources.md)）。
+- **游戏版本解包更新与全量回归**：依赖游戏原件、已校验的导出会话、本地来源索引与私有夹具。使用 `tools.version_update resources` 预演[资源更新](docs/game-resources.md)。
 - **线上发布包准备与回退**：结合登记图片、发布回执与远端修订核对（[部署流程](docs/deployment.md)）。
 
 ## <img src="docs/readme-assets/icons/sync.png" width="20" height="20" align="absmiddle" alt=""> 参与协作

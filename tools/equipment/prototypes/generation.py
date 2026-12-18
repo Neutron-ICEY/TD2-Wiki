@@ -2,7 +2,7 @@ from pathlib import PurePosixPath
 
 from tools.equipment import native_tree as tree, weapon_damage
 from tools.equipment.native_attributes import AttributeRolls
-from tools.equipment.weapons_native import EMBEDDED_NAMES
+from tools.equipment.weapons_native import EMBEDDED_NAMES, reviewed_weapon_names
 from tools.skills.native import block, identity, image_path, tags
 from .source import GEN, ITEM_SCHEMA, fields, target, unique_row
 
@@ -221,6 +221,10 @@ def equipment(game, version, crafting, weapons):
             layout = 'Weapon' if kind=='WeaponItem' else ('GearSet' if 'GearSet' in allowed else 'BrandSet')
             name_node = game.owner(row,'myUIName')
             label = game.localized(name_node,'myUIName',optional=True) if name_node else None
+            if kind=='WeaponItem' and label:
+                corrected = reviewed_weapon_names(uid,label['guid'],label['en'],label['zh'])
+                if corrected:
+                    label.update(**corrected, nameSource='reviewed-menu-error')
             if kind=='WeaponItem' and label and not label['en'] and label['guid'] in EMBEDDED_NAMES:
                 if english := game.bound_texts[label['guid']].get('embeddedEn'):
                     label.update(en=english,enSource='embedded-item-name')

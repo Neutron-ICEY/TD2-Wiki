@@ -1258,7 +1258,7 @@ test('representative level-40 NPCs resolve every supported role, difficulty and 
         assert.equal(v.part,plate?v.health*(role==='Named'?4:2):0);
         assert.equal(v.armorRatioForBurst,v.ordinaryArmor/(v.ordinaryArmor+v.health));
         assert.equal(Boolean(v.plateNote),plate);
-        for(const [escalationTier,mul] of [1,2,3.5,5.5,8].entries()){
+        for(const [escalationTier,mul] of [1,2,3.5,5,7].entries()){
           const up=api.representativeNpc(catalog,{...choice,escalationTier});
           for(const key of ['health','ordinaryArmor','part'])near(up[key],v[key]*(difficulty===4?mul:1));
           near(up.armorRatioForBurst,v.armorRatioForBurst);
@@ -1614,15 +1614,31 @@ test('solo marked kill grants one Camaraderie stack and Apex charges only after 
   assert.ok(!events(run(apex),'effect.state').some(e=>e.reason==='hit-threshold'));
 });
 
-test('Tool Breaker fires its stock automatic weapon without inventing enemy skill objects or granting a mark',()=>{
-  const b=singleWeaponBuild('天命之眼'), w=catalog.weapons.find(w=>w.name==='天命之眼');
-  const check=api.weaponSupport(catalog,w);
-  assert.deepEqual(check.reasons,[]);
-  const uid=check.fixed[0];
-  const s={...p('ordinary').scenario,durationUs:3e6};
-  const run=api.simulateCombat(catalog,b,s);
-  assert.ok(run.stats.shots>0 && run.totals.effective>0);
-  assert.equal(api.describeTalent(catalog,uid).scope,'outside');
-  b.talents=[{uid,mode:'off'}];
-  assert.deepEqual(api.simulateCombat(catalog,b,s).totals,run.totals);
+test('unconfirmed weapons stay out of the picker and live graph talents keep baseline support',()=>{
+  assert.ok(!catalog.weapons.some(w=>w.uid==='40EFA9D56AD5D682000385E68E6263A0'));
+  for(const name of ['Sentinel','暴风雪']){
+    const w=catalog.weapons.find(w=>w.name===name);
+    const check=api.weaponSupport(catalog,w);
+    assert.deepEqual(check.reasons,[]);
+    assert.equal(api.describeTalent(catalog,check.fixed[0]).scope,'outside');
+    const b=singleWeaponBuild(name), s={...p('ordinary').scenario,durationUs:3e6};
+    const run=api.simulateCombat(catalog,b,s);
+    assert.ok(run.stats.shots>0 && run.totals.effective>0);
+    b.talents=[{uid:check.fixed[0],mode:'off'}];
+    assert.deepEqual(api.simulateCombat(catalog,b,s).totals,run.totals);
+  }
+});
+
+test('Voracious halves the remaining fraction only for NPCs without base armor',async()=>{
+  const {WeaponEffects}=await import('../simulator/weapon-effects.mjs');
+  const rules=new WeaponEffects({ctx:{queue:{now:0}}});
+  const p=catalog.combat.talents.CA8A359B6A325E160003DCAE4E136588.params.map(row=>row.value);
+  const result=(health,armor,baseArmor,n=1)=>rules.modifier({t:'voracious',p,n},{},{
+    health,ordinaryArmor:armor,initial:{health:100,ordinaryArmor:baseArmor}
+  });
+  assert.equal(result(100,0,0),1.1);
+  assert.equal(result(50,0,0),1.15);
+  assert.equal(result(100,100,100),1);
+  assert.equal(result(50,0,100),1.15);
+  assert.equal(result(100,0,0,4),1.4);
 });

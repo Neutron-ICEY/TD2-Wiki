@@ -291,8 +291,10 @@ export class WeaponEffects {
       if(n>0){
         const initial=target.initial;
         const finite=[initial.health,initial.ordinaryArmor].every(Number.isFinite);
-        const missing=finite&&!target.part?1-(target.health+target.ordinaryArmor)/(initial.health+initial.ordinaryArmor):0.5;
-        return 1+n*p[2]*Math.max(0,Math.min(1,missing));
+        const remaining=finite&&!target.part?(target.health+target.ordinaryArmor)/(initial.health+initial.ordinaryArmor):0.5;
+        // Voracious nodes 597–607 halve the remaining fraction before the damage lerp (426).
+        const scale=(target.nativeArmor??initial.ordinaryArmor)<=0 ? 0.5 : 1;
+        return 1+n*p[2]*Math.max(0,Math.min(1,1-remaining*scale));
       }
       break;
     }

@@ -31,7 +31,7 @@
 
 `text_evidence.py` 解析已登记定义，`native_index.py` 在原始库更新后重建显式审核候选。它需要现有 `text-sources.json` 登记索引及已初始化的资源 `manifest.jsonl` / `source.json`，按现有登记范围重建，不自动发现或映射新增定义。候选保留来源 SHA、覆盖范围、引用关系和未纳入资源统计，不自动替换 `data/asset-import/text-sources.json`。完整命令和接入方法见 [资源更新流程](../../docs/game-resources.md#更新后审查-wiki-输入)。父文件变化时，旧派生片段返回 `DERIVED_INPUT_REQUIRES_REVIEW`，不能沿用旧偏移去解释新字节。
 
-Hunter 定向导出使用 [现有 GUI 桥接](../../docs/hunter-cli.md)；本目录 `hunter.py` 只处理离线来源和映射门禁，不启动 Hunter。图片冻结名称及正式素材维护按 [图片命名规范](../../docs/IMAGE-NAMING-STANDARD.md)。
+定向导出的目录和来源记录见[资源更新](../../docs/game-resources.md#明确需要未筛选导入时)。本目录 `hunter.py` 只校验离线清单、来源和映射，不启动外部程序。图片冻结名称及正式素材维护按[图片命名规范](../../docs/IMAGE-NAMING-STANDARD.md)。
 
 正式图档优先用游戏原生素材独立提取、生成或组合。第三方图像和识别结果用于内部对照。确需直接使用第三方素材时，按[来源使用规则](../../AGENTS.md)确认具体用途与许可。
 

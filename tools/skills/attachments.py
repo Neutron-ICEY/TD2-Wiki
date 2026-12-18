@@ -149,6 +149,8 @@ def roll_values(slots, quality, settings):
 
 
 def attach(source, families):
+    from tools.equipment.admission import Admission
+    blocked = Admission.load(source.raw.parents[3]).blocked()
     specs = specializations(source)
     def tree_reward(uid):
         matches = specs.get(uid,[])
@@ -201,6 +203,8 @@ def attach(source, families):
                 continue
             (family,slot), = matches
             uid = identity(node)
+            if uid in blocked:
+                continue
             item = dict(uid=uid, name=source.localized(node,'myUIName',optional=True), source=rel)
             if item['name'] and not item['name']['zh']:
                 literal = re.search(r'\btext = (.*?), type =', scalar(node,'myUIName'))

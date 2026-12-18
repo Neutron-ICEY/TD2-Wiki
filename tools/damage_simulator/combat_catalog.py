@@ -17,7 +17,6 @@ from tools.equipment.prototypes.generation import resolved_pool
 from .__main__ import BASIS, OUTPUT, RAW, ROOT, encode, read, serialize
 from .prototype_view import VIEW, project
 
-ENEMIES = ROOT / 'dist/enemies-lab/catalog'
 COMBAT = OUTPUT.with_name('combat.json')
 PROTOTYPES = ROOT/'data/equipment/prototypes.json'
 SLOTS = ('mask', 'chest', 'holster', 'backpack', 'gloves', 'kneepads')
@@ -43,36 +42,36 @@ def default_parameters(talent):
     return result
 
 
-def talent_catalog(base, objects, census, grants):
-    kinds = defaultdict(set)
-    owners = defaultdict(lambda: defaultdict(set))
-    for g in grants:
-        kinds[g['uid']].add(g['kind'])
-        if g['kind'] in ('item_quality_preset','reviewed_weapon_quality_preset','item_quality_roll','reviewed_weapon_quality_roll'):
-            if g['condition'] in ('Orange', 'Exotic', 'GearSet'):
-                for owner in g['owners']:
-                    owners[owner][g['condition'] + ('Fixed' if g['kind'].endswith('preset') else 'Choice')].add(g['uid'])
-        elif g['kind'] == 'specialization_grid':
-            for owner in g['owners']:
-                owners[owner]['specialization'].add(g['uid'])
+def talent_catalog(base, bindings):
+    # Keep reviewed grant ownership and graph classification separate from native parameters.
+    if bindings['build'] != base['build'] or set(bindings['talents']) != {t['uid'] for t in base['talents']}:
+        raise ValueError('Talent binding scope changed')
+    native = WeaponNative(RAW)
     result = {}
-    for t in base['talents']:
-        uid = t['uid']
-        obj = objects['talent:'+uid]
-        case = census[uid]
-        params = default_parameters(t)
-        declarations = {p['uid']:p['native_declarations'] for p in obj['parameter_bindings']}
-        for p in params:
-            rows=declarations.get(p['uid'],[])
-            if len(rows)==1:
-                p['attribute']=rows[0]['name']
-        tooltip=obj.get('tooltip') or {}
-        result[uid] = dict(name=obj['name'], native=t['name'], params=params,tooltip=tooltip.get('text'),
-                           source=t['source'], line=t['layers'][0]['line'], form=case['default_form'],
-                           grants=sorted(kinds[uid]), features=sorted(obj['signals']),
-                           graphs=case['graphs'], rules=case['rules'],missingGraphs=case['missing_graphs'],
-                           lineageIssue=case['lineage_issue'],conditionalGrant=case['conditional_only'])
-    return result, {u:{k:sorted(v) for k,v in groups.items()} for u,groups in owners.items()}
+    for talent in base['talents']:
+        uid = talent['uid']
+        row = native.record(talent['source'], uid)
+        def label(field):
+            for language in ('zh','en'):
+                try:
+                    text = native.text(row,field,language)
+                except (ValueError,KeyError):
+                    continue
+                if text:
+                    return text
+        params = default_parameters(talent)
+        for param in params:
+            try:
+                param['attribute'] = native.attribute_record(param['uid'])['internal_name']
+            except KeyError:
+                continue
+        result[uid] = dict(bindings['talents'][uid], name=re.sub(r'</?color\b[^>]*>', '', label('myUIName') or talent['name']).strip(),
+                           native=talent['name'], params=params, tooltip=label('myToolTipText'),
+                           source=talent['source'], line=talent['layers'][0]['line'])
+    grants = bindings['grants']
+    if any(uid not in result for group in grants.values() for choices in group.values() for uid in choices):
+        raise ValueError('Unreviewed talent in grants')
+    return result, grants
 
 
 def complete_armor_grants(items, grants, prototypes, talents):
@@ -198,23 +197,30 @@ def attachments():
     return result
 
 
-def weapon_catalog(base, records, shots):
+def weapon_catalog(base, records):
+    from .weapons import weapon_defaults
+    from tools.equipment.weapon_projection import primary_event_parameters
+    native = WeaponNative(RAW)
+    defaults = weapon_defaults(native)
     formal = {r['data']['装备UID']:r['data'] for e in records.values()
               for r in e['collections'].get('武器型号资料',{}).get('rows',[])}
     result = {}
     for weapon in base['weapons']:
         uid=weapon['uid']
         row=formal[uid]
-        shot=shots[uid]
-        explicit=shot['first_event_explicit']
+        item = native.record(weapon['source'],uid)
+        gun = native.linked(item,'myWeapon')
+        _,fire,_ = native.collection(gun,'myFireEvents')
+        explicit = primary_event_parameters(fire,weapon['mode']) if weapon['mode'] else {}
+        rounds = native.scalar(gun,'myRoundsAddedPerReload', defaults.get('myRoundsAddedPerReload'))
         result[uid]=dict(rolls=row.get('attributes',[]), sockets=[s for s in row.get('sockets',[]) if s['slot']!='WeaponSkin'],
                          expertise=row.get('expertise',[]),nativeFlags=weapon['unsupported'],
                          burstSize=int(explicit.get('myRoundsPerBurst',3)),
                          burstRpm=int(explicit.get('myBurstRPMOverride',0)) or weapon['rpm'],
                          burstsPerMinute=int(explicit.get('mySequenceBurstsPerMin',60)),
-                         reloadRounds=int(shot['values']['myRoundsAddedPerReload']['raw']),
+                         reloadRounds=int(rounds),
                          chargeLimitSeconds=float(explicit.get('myMaxDuration',5)) if weapon['mode']=='ChargedFireEvent' else None,
-                         wind={p['field']:p['raw'] for p in shot['event_properties'] if any('myWindUpConfig' in s for s in p['scope'])})
+                         wind={p['field']:p['raw_value'] for p in fire if any(c['resource_type']=='myWindUpConfig' for c in p['context'])})
     return result
 
 
@@ -254,8 +260,16 @@ def roll_options(weapons):
     return options,gear_pools
 
 
-def npc_catalog(basis):
-    inventory={r['path']:r for r in lines(ENEMIES/'inventory.jsonl.gz') if r['path'].endswith('.mnpc')}
+def enemy_batch():
+    return ROOT / 'dist' / read(ROOT/'data/enemies/atlas.json')['catalog_batch']
+
+
+def npc_catalog(basis, enemies=None):
+    from tools.equipment.admission import Admission
+    if enemies is None:
+        enemies = enemy_batch()
+    blocked = Admission.load(ROOT).blocked()
+    inventory={r['path']:r for r in lines(enemies/'inventory.jsonl.gz') if r['path'].endswith('.mnpc')}
     dictionary=dictionaries()
     progs=definitions("*/game system data/juice/attribute/progression/*.mattrib","AttributeProgression")
     profiles={}
@@ -289,8 +303,8 @@ def npc_catalog(basis):
     presets={}
     legendary_named={}
     legendary_base={}
-    for r in lines(ENEMIES/'npcs.jsonl.gz'):
-        if inventory['raw_files/'+r['source']]['source_id']!=basis['sourceId']:
+    for r in lines(enemies/'npcs.jsonl.gz'):
+        if r['uid'].upper() in blocked or inventory['raw_files/'+r['source']]['source_id']!=basis['sourceId']:
             continue
         f=r['fields']
         faction=(f.get('myDefaultFaction') or {})
@@ -384,6 +398,11 @@ def target_scaling(files, npcs, presets):
     tiers=block('juice/infinitedifficulty/infinitedifficulty.juice','myScaleFactors')
     escalation=[1.0]
     for row in tiers['children']:
+        # The ordinary Heroic selector only accepts the four permanent tiers.
+        if native_tree.prop(row,'myIsSeasonal') == 'TRUE':
+            if native_tree.prop(row,'myDifficultyTier') != '10':
+                raise ValueError('Unreviewed seasonal tier')
+            continue
         hp=float(native_tree.prop(row,'myHpScale'))
         if int(native_tree.prop(row,'myDifficultyTier'))!=len(escalation) or hp!=float(native_tree.prop(row,'myArmorScale')):
             raise ValueError('Unreviewed escalation tier')
@@ -405,26 +424,19 @@ def target_scaling(files, npcs, presets):
 
 def collect_combat(prototypes=None, view_bytes=None):
     basis=read(BASIS)
+    enemies = enemy_batch()
     envelope=read(OUTPUT)
     base=envelope['data']
-    def evidence_file(name):
-        matches = [ROOT/'dist'/batch/'data'/name for batch in basis['research']]
-        found = [p for p in matches if p.is_file()]
-        if len(found) != 1:
-            raise ValueError(f'Expected one reviewed evidence file for {name}, found {len(found)}')
-        return found[0]
-
-    objects_file = evidence_file('game-objects.jsonl.gz')
-    if base['build']!=basis['build'] or read(objects_file.with_name('source-index.json'))['build']!=basis['build']:
-        raise ValueError('Combat sources belong to different builds')
-    files=[ROOT/'data/equipment/records.json',ROOT/'data/equipment/attributes.json',objects_file,
-           evidence_file('player-talent-census.json'),evidence_file('player-grants.json'),evidence_file('weapons.jsonl.gz'),
-           ENEMIES/'npcs.jsonl.gz',ENEMIES/'inventory.jsonl.gz']
+    binding = ROOT / 'evidence/damage-simulator' / ('talent-bindings-'+basis['build']+'.json')
+    key = binding.relative_to(ROOT).as_posix()
+    if (base['build'] != basis['build'] or hashlib.sha256(binding.read_bytes()).hexdigest()!=basis['research'][key]
+            or read(enemies/'coverage.json')['manifest_sha256']!=read(ROOT/'resources/game/source.json')['manifest_sha256']):
+        raise ValueError('Combat sources differ from the reviewed build')
+    files=[ROOT/'data/equipment/records.json',ROOT/'data/equipment/attributes.json',binding,
+           enemies/'npcs.jsonl.gz',enemies/'inventory.jsonl.gz']
     records=read(files[0])['entities']
     attrs=read(files[1])
-    objects={r['key']:r for r in lines(files[2]) if r['kind'] in ('talent','weapon')}
-    census={r['uid']:r for r in read(files[3])['talents']}
-    talents,grants=talent_catalog(base,objects,census,read(files[4])['grants'])
+    talents,grants=talent_catalog(base,read(binding))
     # This rule's evaluation period is in the rule body, outside the talent bonus list.
     for talent in talents.values():
         if talent['native'].removesuffix('_perfect') == 'warlock_talent_bonus_armor_grants_damage':
@@ -445,9 +457,9 @@ def collect_combat(prototypes=None, view_bytes=None):
                                  maximum=float(preset['value']),minimum=float(preset['value']),constant=True,
                                  unit=identity.get('unit_type'),core=None)
     files.append(fixed_file)
-    weapons=weapon_catalog(base,records,{r['uid']:r for r in lines(files[5])})
+    weapons=weapon_catalog(base,records)
     options,gear_pools=roll_options(weapons)
-    npcs,profiles,presets=npc_catalog(basis)
+    npcs,profiles,presets=npc_catalog(basis,enemies)
     scaling=target_scaling(files,npcs,presets)
     complete_armor_grants(items, grants, prototypes, talents)
     if view_bytes is None:

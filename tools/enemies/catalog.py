@@ -17,7 +17,7 @@ GAME = ROOT / "resources/game"
 RAW = GAME / "current/raw_files"
 DOC = ROOT / "docs/research/enemies"
 LAB = ROOT / "dist/enemies-lab"
-BUILD = os.getenv("TD2_ENEMIES_BUILD", "26862566")
+BUILD = os.getenv("TD2_ENEMIES_BUILD", "27309401")
 if not re.fullmatch(r"[0-9]+", BUILD):
     raise ValueError("TD2_ENEMIES_BUILD must be a numeric Steam build ID")
 AI = "hunter/game system data/juice/ai/"
