@@ -13,8 +13,28 @@ export function encodeNativeLoadout(build) {
   check(build.kind === 'loadout', '请选择一套装备配装');
   const doc = structuredClone(Object.fromEntries(fields.filter(k => build[k] !== undefined).map(k => [k, build[k]])));
   if (build._specWeaponDmg !== undefined) doc.specWeaponDamage = build._specWeaponDmg;
-  if (build._team !== undefined) doc.team = build._team.map(({startUs, endUs, ...effect}) => structuredClone(effect));
-  return applyPrototypeEditors(doc, build._prototype);
+  if (build._team !== undefined) {
+    doc.team = build._team.map(({startUs, endUs, ...effect}) => structuredClone(effect));
+    checkTeam(doc.team);
+  }
+  applyPrototypeEditors(doc, build._prototype);
+  for (const entry of [...Object.values(doc.weapons), ...Object.values(doc.gear)]) {
+    if (entry?.prototype) checkPrototype(entry.prototype);
+  }
+  return doc;
+}
+
+function checkTeam(team) {
+  check(Array.isArray(team) && team.length <= 32, '队友效果列表无效');
+  for (const effect of team) {
+    keys(effect, ['source','uid','recipient','chest','backpack','hitDistanceM'], '配装队友效果');
+    check(typeof effect.uid === 'string' && typeof effect.source === 'string' && effect.source.length > 0 &&
+      ['player','target'].includes(effect.recipient) &&
+      (effect.chest === undefined || typeof effect.chest === 'boolean') &&
+      (effect.backpack === undefined || typeof effect.backpack === 'boolean') &&
+      (effect.hitDistanceM === undefined || Number.isFinite(effect.hitDistanceM) && effect.hitDistanceM >= 0),
+      '配装队友效果无效');
+  }
 }
 
 function checkPrototype(config) {
@@ -23,7 +43,8 @@ function checkPrototype(config) {
   for (const pick of Object.values(config.attributes)) {
     keys(pick, ['attribute', 'pool', 'percentile'], '原型词条');
     check(typeof pick.attribute === 'string' && typeof pick.pool === 'string' &&
-      (pick.percentile === undefined || Number.isFinite(pick.percentile)), '原型词条格式无效');
+      (pick.percentile === undefined || Number.isFinite(pick.percentile) && pick.percentile >= 0 && pick.percentile <= 1),
+      '原型词条格式无效');
   }
   if (config.augment != null) {
     const a = config.augment;
@@ -35,9 +56,18 @@ function checkPrototype(config) {
   if (config.layout != null) {
     const l = config.layout;
     keys(l, ['uid', 'mode', 'targets', 'skipTalent'], '原型示意图');
-    check(typeof l.uid === 'string' && (l.skipTalent === undefined || typeof l.skipTalent === 'boolean'),
+    check(typeof l.uid === 'string' && l.uid.length > 0 && (l.mode === undefined || ['PvE','PvP'].includes(l.mode)) &&
+      (l.skipTalent === undefined || typeof l.skipTalent === 'boolean'),
       '原型示意图格式无效');
-    if (l.targets !== undefined) object(l.targets, '替换目标');
+    if (l.targets !== undefined) {
+      const occupied = new Set();
+      for (const [key,index] of Object.entries(object(l.targets, '替换目标'))) {
+        check(/^(?:replace|replaceValues):(0|[1-9]\d*)$/.test(key), '示意图步骤无效');
+        if (index === 'skip') continue;
+        check(Number.isSafeInteger(index) && index >= 0 && !occupied.has(index), '示意图槽位无效或重复');
+        occupied.add(index);
+      }
+    }
   }
 }
 
@@ -81,17 +111,7 @@ export function readNativeLoadout(doc, validate) {
       }
     }
   }
-  if (doc.team !== undefined) {
-    check(Array.isArray(doc.team) && doc.team.length <= 32, '队友效果列表无效');
-    for (const effect of doc.team) {
-      keys(effect, ['source','uid','recipient','chest','hitDistanceM'], '配装队友效果');
-      check(typeof effect.uid === 'string' && typeof effect.source === 'string' && effect.source.length > 0 &&
-        ['player','target'].includes(effect.recipient) &&
-        (effect.chest === undefined || typeof effect.chest === 'boolean') &&
-        (effect.hitDistanceM === undefined || Number.isFinite(effect.hitDistanceM) && effect.hitDistanceM >= 0),
-        '配装队友效果无效');
-    }
-  }
+  if (doc.team !== undefined) checkTeam(doc.team);
   const build = restorePrototypeEditors(structuredClone(doc));
   if (build.team !== undefined) {
     build._team = build.team;

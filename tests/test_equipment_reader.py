@@ -49,6 +49,56 @@ class EquipmentReaderTests(unittest.TestCase):
         self.assertFalse(any('常规获取' in s or '暗区掉落' in s for s in sources))
         self.assertIn('掉落',self.render('exotic-gear','阿科斯塔护膝'))
 
+    def test_collections_keep_native_qualities_and_merge_only_replicas(self):
+        brand = self.render(None, '5.11 Tactical')
+        self.assertNotIn('[[#named-', brand)
+        self.assertNotIn('装备型号', brand)
+        self.assertIn('id="named-gear_511_keeper"', brand)
+        self.assertEqual(len(nodes(brand,'td2-looks-heading')), 9)
+        bag = next(n for n in nodes(brand,'td2-equipment-card') if n.attrs.get('id')=='gear-backpack')
+        self.assertEqual([(n.find_all('td2-look-name')[0].text, n.attrs['data-quality'])
+                          for n in bag.find_all('td2-look')], [
+            ('RUSH24 背包','Green'), ('All Hazards Nitro 背包','Blue'),
+            ('All Hazards Prime 背包','Blue'), ('RUSH12 背包','Purple'), ('RUSH72 背包','Purple'),
+            ('All Hazards Nitro 背包','Orange'), ('RUSH72 背包','Orange'), ('AMP24','Orange')])
+        self.assertEqual(bag.find_all('td2-look')[-1].text, 'AMP24')
+        self.assertFalse(nodes(brand, 'td2-brand-name-en'))
+        self.assertIn('RUSH24 背包复制品', nodes(brand, 'td2-ordinary-blueprints')[-1].text)
+        for uid, name in [('keeper','RUSH24 背包'), ('deathgrips','Station Grip 手套')]:
+            named = next(n for n in nodes(brand,'td2-equipment') if n.attrs['id']=='named-gear_511_'+uid)
+            self.assertEqual([n.text for n in named.find_all('td2-look-name')], [name])
+            self.assertEqual(named.find_all('td2-look')[0].attrs['data-quality'], 'Green')
+        gear = self.render(None, '政令进行式')
+        self.assertEqual([n.attrs['data-quality'] for n in nodes(gear,'td2-look')], ['GearSet']*6)
+
+    def test_impetus_has_a_dedicated_wearable_image(self):
+        rendered = self.render(None, '飞龙纺织')
+        card = next(n for n in nodes(rendered, 'td2-equipment')
+                    if n.attrs['id'] == 'named-gear_b00501356982e761000373aee32f2668')
+        look, = card.find_all('td2-look')
+        self.assertEqual((look.text, look.attrs['data-quality']), ('动量Impetus','Named'))
+        self.assertEqual(len(look.find_all('td2-look-visual')), 1)
+
+    def test_independent_and_shared_named_appearances_use_their_own_blueprints(self):
+        rendered = self.render(None, '影子军团股份有限公司')
+        chest = next(n for n in nodes(rendered,'td2-equipment-card') if n.attrs.get('id')=='gear-chest')
+        self.assertEqual([n.attrs['data-quality'] for n in chest.find_all('td2-look')], ['Green','Orange'])
+        self.assertNotIn('破门提醒',chest.text)
+        festive, door = nodes(rendered,'td2-equipment')
+        self.assertEqual([n.text for n in festive.find_all('td2-look')], ['节日快递Festive Delivery'])
+        self.assertEqual(festive.find_all('td2-look')[0].attrs['data-quality'], 'Named')
+        self.assertEqual([n.text for n in festive.find_all('td2-ordinary-blueprints')], ['背包图纸无制作图纸'])
+        self.assertEqual([n.text for n in festive.find_all('td2-acquisition-result')], ['—','暂无获取资料'])
+        self.assertEqual([n.text for n in door.find_all('td2-look')], ['“本影”战术背心Umbra Plate Carrier'])
+        self.assertEqual(door.find_all('td2-look')[0].attrs['data-quality'], 'Green')
+        self.assertEqual([n.text for n in door.find_all('td2-ordinary-blueprints')], ['胸甲图纸破门提醒'])
+        self.assertEqual(door.find_all('td2-acquisition-result')[0].text,'重建贮藏箱')
+        self.assertEqual(len(door.find_all('td2-source-heading')), 3)
+        pictures = re.findall(r'\[\[File:(TD2-Gear-Chest-\S+?-Icon\.png)\|',rendered)
+        self.assertEqual(len(pictures),3)
+        self.assertNotEqual(pictures[0],pictures[1])
+        self.assertEqual(pictures[0],pictures[2])
+
     def test_brand_numeric_format_and_continuous_layout(self):
         text=self.render('brands','5.11 Tactical')
         region=text.split('<div class="td2-brand-bonuses">')[1].split('<span id="品牌主属性">')[0]
@@ -172,7 +222,12 @@ class EquipmentReaderTests(unittest.TestCase):
         import html
         data=json.loads(html.unescape(re.search('data-td2-editor-catalog="([^"]+)"',text)[1]))
         self.assertIsInstance(data['catalog'],list)
-        self.assertEqual(set(next(iter(data['options']['equipmentCatalog'].values()))),{'template','title'})
+        brands=[row for row in data['options']['equipmentCatalog'].values() if row['template']=='品牌套装信息']
+        self.assertTrue(any(not row['talents'] for row in brands))
+        self.assertTrue(any(row['talents'] for row in brands))
+        for row in brands:
+            self.assertEqual(set(row),{'template','title','talents'})
+            self.assertIsInstance(row['talents'],list)
         self.assertNotIn('exoticSnapshot',data)
 
     def test_unbranded_keeps_six_models_without_brand_effects(self):

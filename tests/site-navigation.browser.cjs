@@ -3,7 +3,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const {chromium} = require('playwright');
+const {launchChrome} = require('../tools/chrome.cjs');
 
 const dist = path.resolve(__dirname, '../dist') + path.sep;
 const root = fs.realpathSync(process.argv[2]);
@@ -13,7 +13,7 @@ const base = 'http://127.0.0.1';
 const articles = base + '/pages/a/';
 
 async function check() {
-  const browser = await chromium.launch({channel:'msedge', chromiumSandbox:true});
+  const browser = await launchChrome({chromiumSandbox: true});
   try {
     const context = await browser.newContext({viewport:{width:1440,height:960}});
     const errors = [];
@@ -42,7 +42,7 @@ async function check() {
     const groups = [
       ['equipment-index.html','weapon-index.html','skill-index.html','prototype.html',wiki+'敌人图鉴',
         'crafting-acquisition.html','hub-reference.html'],
-      ['threat.html','paradox.html','hub-mechanics.html'],
+      ['threat.html','paradox.html','suppression.html','hub-mechanics.html'],
       ['../../sim/','../../threat/'],
       [wiki+'娱乐/从夯到拉',wiki+'娱乐/品阶靶场'],
     ];
@@ -65,7 +65,19 @@ async function check() {
       }
       await page.screenshot({path:path.join(shots, 'menu-' + i + '.png'),clip:{x:0,y:0,width:1000,height:430}});
     }
+    const topics = ['威胁度与索敌机制','悖论机制与特例','火力压制机制'];
+    const menu = nav.locator('div').nth(1);
+    assert.deepEqual(await menu.locator('a').allTextContents(), [...topics, '全部机制 →']);
+    await menu.locator('button').focus();
+    await menu.getByRole('link',{name:'火力压制机制'}).click();
+    assert.equal(page.url(),articles+'suppression.html');
+    await page.goto(articles + 'site.html');
     await page.mouse.move(10,550);
+    assert.deepEqual(await hrefs('#游戏机制 + ul a'),groups[1].slice(0,-1));
+    assert.deepEqual(await page.locator('#游戏机制 + ul a').allTextContents(),topics);
+    const card = page.locator('#游戏机制 + ul li').last();
+    assert.match(await card.locator('img').getAttribute('src'),/TD2-UI-LMGAmmo-Icon\.png/);
+    assert(await card.locator('img').evaluate(img=>img.complete && img.naturalWidth>0));
     for (const width of [1440, 1024, 928, 820, 660, 480, 390]) {
       await page.setViewportSize({width,height:960});
       assert.equal(await footer.evaluate(el => getComputedStyle(el).gridTemplateColumns.split(' ').length),
@@ -81,10 +93,16 @@ async function check() {
     await page.setViewportSize({width:1440,height:960});
     assert.deepEqual(await hrefs('#实用工具 + ul a'), ['../../sim/', '../../threat/']);
     assert.deepEqual(await page.locator('.td2-home-guides-head').allTextContents(), ['游戏机制', '实用工具']);
+    await card.locator('a').click();
+    assert.equal(page.url(),articles+'suppression.html');
     await page.goto(articles + 'hub-reference.html');
     assert.deepEqual((await hrefs('.td2-hub-list a')).map(decodeURI), [...groups[0].slice(0,6), 'resources.html']);
     await page.goto(articles + 'hub-mechanics.html');
-    assert.deepEqual(await hrefs('.td2-hub-list a'), groups[1].slice(0,2));
+    assert.deepEqual(await hrefs('.td2-hub-list a'), groups[1].slice(0,-1));
+    assert.deepEqual(await page.locator('.td2-hub-list a').allTextContents(),topics);
+    await page.screenshot({path:path.join(shots,'hub-mechanics.png'),fullPage:true});
+    await page.locator('.td2-hub-list a').last().click();
+    assert.equal(page.url(),articles+'suppression.html');
     await page.goto(articles + 'hub-calculators.html');
     assert.equal(await page.title(), '实用工具');
     assert.deepEqual(await hrefs('.td2-hub-list a'), ['../../sim/', 'guide.html', '../../threat/', 'threat-guide.html']);
@@ -104,7 +122,7 @@ async function check() {
       assert.equal(await back.evaluate(a => a.href), tool);
     }
     assert.deepEqual(errors, []);
-    console.log('4 menus, 14 links, home and footer at 7 widths, 3 hubs, both simulators, guides and return links passed.');
+    console.log('4 menus, 15 links, home and footer at 7 widths, 3 hubs, both simulators, guides and return links passed.');
   } finally {
     await browser.close();
   }

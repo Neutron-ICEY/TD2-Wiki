@@ -11,6 +11,20 @@ test('all registered talents expose independent stable keys without descriptions
     for(const t of e.talents||[]){assert(s.rules[fields.talentKey(t.id,t.mode)].label.endsWith(' · '+t.mode));assert(!s.rules[fields.talentKey(t.id,t.mode)].label.includes('{{'));assert(!Object.hasOwn(t,'description'));}
   }
 });
+test('named armor notes roundtrip independently of the other mode and ordinary brand bonuses',()=>{
+  const [id,brand]=Object.entries(catalog).find(([,e])=>e.title==='5.11 Tactical');
+  const session=domain.create(raw(id));
+  const keys=brand.talents.map(t=>fields.talentKey(t.id,t.mode));
+  assert.deepEqual(keys,['天赋脚注:perfect_protector:PvE','天赋脚注:perfect_protector:PvP']);
+  session.edit(keys[0],'第一条注释');
+  session.edit(keys[1],'第二条注释');
+  const copy=domain.create(session.serialize().raw);
+  assert.deepEqual(copy.blockers,[]);
+  assert.deepEqual(keys.map(k=>copy.state.fields[k].value),['第一条注释','第二条注释']);
+  assert.throws(()=>copy.edit('天赋脚注:brand_bonus_1:PvE','不可用'),/READ_ONLY/);
+  copy.edit(keys[0],'');
+  assert.equal(domain.create(copy.serialize().raw).state.fields[keys[1]].value,'第二条注释');
+});
 test('existing note remains PvE only with unchanged manual text',()=>{
   const text=fs.readFileSync(require('../tools/identity.cjs').page('set:f58bdd56638db2e1000381f5e2a7136c').source,'utf8'),s=domain.create(text);
   assert.deepEqual(s.blockers,[]);assert.equal(s.serialize().raw,text);

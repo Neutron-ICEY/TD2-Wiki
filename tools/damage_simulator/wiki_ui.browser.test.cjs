@@ -1,7 +1,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
 const path = require('node:path');
-const {chromium} = require('playwright');
+const {launchChrome} = require('../chrome.cjs');
 const {auditStorage, assertNoStorage} = require('./wiki_session.browser.cjs');
 
 function prototypeEntry(db, uid, options, layout, targets) {
@@ -17,7 +17,7 @@ function prototypeEntry(db, uid, options, layout, targets) {
 async function main() {
   const url = new URL(process.argv[2]), output = process.argv[3];
   assert.equal(url.hostname, '127.0.0.1');
-  const browser = await chromium.launch({channel: 'msedge', headless: true, chromiumSandbox: true});
+  const browser = await launchChrome({chromiumSandbox: true});
   try {
     const context = await browser.newContext({viewport: {width: 1440, height: 960}, acceptDownloads: true});
     await auditStorage(context, url.origin);
@@ -263,7 +263,7 @@ async function main() {
     assert.equal(touchPage.url(), touchUrl);
     await touchPage.close();
     assert.equal(await page.locator('.pane-loadout [data-sim=statsPanel] h2').innerText(), '属性汇总');
-    assert.equal(await page.locator('.pane-loadout .team-buff-row').count(), 5);
+    assert.equal(await page.locator('.pane-loadout .team-buff-row').count(), 16);
     assert.equal(await page.locator('.kpi-card').count(), 2);
     assert.equal(await page.locator('.chart-box svg').count(), 2);
     assert.equal(await page.locator('.kpi-ttk b').getByText('N/A', {exact: true}).count(), 2);
@@ -277,7 +277,7 @@ async function main() {
     const measureLabels = card => card.locator('.metric-label').evaluateAll(nodes =>
       nodes.map(node => node.getBoundingClientRect().top));
     assert.deepEqual(await measureLabels(kpiCards.first()),await measureLabels(kpiCards.nth(1)));
-    assert.equal(await page.locator('.team-buff-row').count(), 5);
+    assert.equal(await page.locator('.team-buff-row').count(), 16);
     assert.deepEqual(await page.locator('.chart-title').allTextContents(), ['累计伤害', '瞬时DPS']);
     for (const selector of ['.chart-box','.chart-stage svg']) {
       const sizes = await page.locator(selector).evaluateAll(nodes => nodes.map(node => {
@@ -516,8 +516,10 @@ async function main() {
       .locator('select').first().selectOption(layout(name));
     await chooseLayout('Knightfall');
     const numericTargets = drawer.locator('.proto-step-card').first().locator('.proto-slot-choice:not(.is-skip-btn)');
-    assert.equal(await numericTargets.count(),1);
-    assert.match(await numericTargets.innerText(),/槽 3/);
+    assert.equal(await numericTargets.count(),3);
+    assert.match(await numericTargets.first().innerText(),/主属性 1/);
+    assert.match(await numericTargets.last().innerText(),/次属性 3/);
+    assert.match(await drawer.locator('.proto-step-head').first().innerText(),/原型范围的 80%/);
     await drawer.locator('.is-skip-btn').click();
     await page.locator('[data-sim=btnCloseDrawer]').click();
     assert.ok(await weapon.locator('.card-schematic-mark').count() > 0);
@@ -845,6 +847,20 @@ async function main() {
     assert.equal(await teamModes.getByRole('button',{name:'关闭'}).getAttribute('aria-pressed'),'true');
     const nearBand=teamPanel.getByRole('checkbox').first();
     await nearBand.check(); await nearBand.uncheck();
+    const teamControl=key=>teamPanel.locator('[data-team-control="'+key+'"]');
+    const outOfCover=async()=>parseFloat(await page.locator('.stat-cell').filter({hasText:'对离开掩体目标的伤害'}).locator('.stat-val').innerText());
+    const baseOoc=await outOfCover();
+    for (const [key,delta] of [['fieldGeneral-base',30],['fieldGeneral-chest',45],['startling-on',75],['demolitionist-on',80]]){
+      await teamControl(key).click();
+      assert.equal(await teamControl(key).getAttribute('aria-pressed'),'true');
+      assert.ok(Math.abs(await outOfCover()-baseOoc-delta)<.01,key);
+    }
+    for (const key of ['fieldGeneral','startling','demolitionist']) await teamControl(key+'-off').click();
+    assert.equal(await outOfCover(),baseOoc);
+    await teamControl('patriot-backpack').click();
+    assert.equal(await teamControl('patriot-base').getAttribute('aria-pressed'),'false');
+    await teamControl('patriot-off').click();
+    await idle();
     assert.ok(await teamPanel.evaluate(el=>el.open));
     await teamPanel.locator('summary').click();
     const ratio=page.getByRole('slider',{name:'装甲占比'});

@@ -40,26 +40,51 @@ function named(entity){
   });
 }
 function reader(database,options={}){
-  const entities={},names={};
+  const root=options.workspace||require('node:path').resolve(__dirname,'../..');
+  const identity=require('../identity.cjs');
+  const art=identity.read(root,'data/equipment/gear-art.json');
+  const appearances=identity.read(root,'data/equipment/gear-appearances.json');
+  const weapons=require('./weapons.cjs'),skins=weapons.skinCatalog(root);
+  const entities={},names={},models={};
+  const equipment=new Map();
+  for(const entity of Object.values(database.entities)){
+    if(entity.kind!=='brand_set'&&entity.kind!=='gear_set')continue;
+    for(const group of Object.values(entity.collections))for(const row of group.rows){
+      equipment.set(row.装备UID.toUpperCase(),row);
+    }
+  }
+  for(const uid of equipment.keys()){
+    if(appearances.merged.includes(uid)){models[uid]=[];continue;}
+    const original=appearances.reused[uid];
+    const source=original?.uid||uid;
+    const base=equipment.get(source);
+    const variants=appearances.variants[source];
+    const shown=original?variants.filter(v=>v.quality===original.quality):variants;
+    if(!shown.length||original&&shown.length!==1)throw new Error('Invalid appearance mapping: '+uid);
+    models[uid]=shown.map(v=>({
+      image:v.wiki_file||art[source].wiki_file,
+      quality:appearances.independent.includes(uid)||appearances.distinct_visuals.includes(uid)?'Named':appearances.unresolved.includes(uid)?'Unknown':v.quality,
+      ...(original||v.zh||v.en?{zh:v.zh||base.中文名称||base.装备名称,en:v.en||base.英文名称||base.英文原名}:{})
+    }));
+  }
   const acquisition=require('./acquisition.cjs'),shared=options.acquisition||acquisition.rules(options.workspace);
   const native=options.crafting||crafting.load(options.workspace);
   const blueprints=crafting.playerBlueprints(native,shared.unavailable_blueprints);
   for(const [id,entity] of Object.entries(database.entities)){
     const rows=named(entity);
     entities[id]={template:entity.template,fields:parameters(entity,id),named:rows.map(r=>r.stable_id),rules:Object.fromEntries((entity.rules||[]).map(r=>[r.id,r]))};
-    if(entity.template==='武器信息')entities[id].weapons=require('./weapons.cjs').rows(entity,options.workspace,blueprints);
+    if(entity.template==='武器信息')entities[id].weapons=weapons.rows(entity,root,blueprints,skins);
     for(const row of rows){if(names[row.stable_id])throw new Error('Duplicate named identity');names[row.stable_id]={...row,资料ID:id};}
   }
-  const root=options.workspace||require('node:path').resolve(__dirname,'../..');
   const notices={};
-  for(const [uid,review] of Object.entries(require('../identity.cjs').raw(root,'data/equipment/admission.json').reviews)){
+  for(const [uid,review] of Object.entries(identity.raw(root,'data/equipment/admission.json').reviews)){
     if(review.status==='live'&&(review.name_status==='untranslated'||review.legacy_anchors?.length))
       notices[uid.toUpperCase()]={untranslated:review.name_status==='untranslated',anchors:review.legacy_anchors||[]};
   }
-  return {entities,named:names,acquisition:acquisition.build(native,database,shared),nameNotices:notices};
+  return {entities,named:names,models,acquisition:acquisition.build(native,database,shared),nameNotices:notices};
 }
 function editor(database){
   return Object.fromEntries(Object.entries(database.entities).map(([id,e])=>[id,{template:e.template,title:e.fields.套装全称||e.fields.装备组名称||e.fields.装备名称,
-    ...(['装备组信息','奇特装备信息','武器信息'].includes(e.template)?{talents:e.effects.filter(r=>r.名称).map(r=>({id:r.效果ID,mode:r.模式,name:r.名称}))}:{})}]));
+    talents:e.effects.filter(r=>r.名称).map(r=>({id:r.效果ID,mode:r.模式,name:r.名称}))}]));
 }
 module.exports={parameters,named,reader,editor};

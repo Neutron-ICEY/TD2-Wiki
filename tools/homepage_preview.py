@@ -8,12 +8,14 @@ import re
 import shutil
 
 from tools.equipment.preview import relative_images, render, write_reader_css
+from tools.frontend_review import article_markup
 from tools.identity import ROOT, registry
 from tools.publish.asset_dependencies import AssetDependencies
 
 
 PAGES = {"td2-home": "index.html", "equipment-index": "equipment.html", "weapon-index": "weapons.html",
          "skill-index": "skills.html", "mechanic-threat": "threat.html",
+         "mechanic-paradox-detail": "paradox.html", "mechanic-suppression": "suppression.html",
          "resource-index": "resources.html",
          "crafting-acquisition-guide": "crafting-acquisition.html"}
 HUD_NUMERALS = ROOT / "resources/game/current/raw_files/rogue/baked/fonts/preset fonts/borda/borda-medium.otf"
@@ -60,7 +62,8 @@ def build(output, skin_snapshot=None, as_of=None, *, without_assets=False):
     deps = AssetDependencies(entries, source)
     icons = set()
     for key in ("td2-home", "td2-home-season-data", "td2-home-event-data", "td2-home-statistics",
-                "td2-home-navigation", "equipment-navbox", "weapon-navigation", "mechanic-threat", "resource-index"):
+                "td2-home-navigation", "equipment-navbox", "weapon-navigation", "mechanics-navigation", "callout-template",
+                "mechanic-threat", "mechanic-paradox-detail", "mechanic-suppression", "resource-index"):
         icons.update(deps.resolve(by_id[key]))
 
     styles = source(by_id["td2-home-style"]).strip()
@@ -113,6 +116,9 @@ def build(output, skin_snapshot=None, as_of=None, *, without_assets=False):
                 epoch = int(preview_date.timestamp() * 1000)
                 script = f'<script>Date.now = () => {epoch} + Math.floor(performance.now());</script>' + script
         else:
+            if key == "mechanic-paradox-detail":
+                raw = raw.replace("{{#html:TD2原型样式|{} }}", "")
+                style_link = source(by_id["prototype-style"])
             if key == "resource-index":
                 raw = re.sub(r"\{\{#html:TD2资源样式\|\{\}\s*\}\}", "", raw)
                 style_link = source(by_id["resource-style"])
@@ -120,6 +126,9 @@ def build(output, skin_snapshot=None, as_of=None, *, without_assets=False):
             script = '<script src="reader.js"></script>'
         body = relative_images(render(raw, output, page_urls, today=preview_date, page_title=row["title"],
                                       namespace=row["namespace"]))
+
+        if key.startswith("mechanic-"):
+            body = article_markup(body)
 
         def bullet_list(match):
             return "<ul>" + "".join("<li>" + line[2:] + "</li>" for line in match[0].splitlines()) + "</ul>\n"

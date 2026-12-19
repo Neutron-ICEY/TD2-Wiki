@@ -118,7 +118,7 @@ function p.render(frame)
     local out = {'<div class="td2-brand td2-exotic-gear td2-inspector" data-td2-inspector="exotic" data-equipment-version="' .. data.version .. '">'}
     out[#out+1] = require('Module:TD2资料映射').nameNotice(frame,id)
     out[#out+1] = '<div class="td2-brand-top">'
-    if trim(a['英文原名']) ~= '' then out[#out+1] = '<div class="td2-brand-name-en" lang="en">' .. escape(a['英文原名']) .. '</div>' end
+    if require('Module:TD2资料映射').english(a['装备名称'],a['英文原名']) then out[#out+1] = '<div class="td2-brand-name-en" lang="en">' .. escape(a['英文原名']) .. '</div>' end
     local identity = {['套装全称']=escape(a['装备名称']),['品质']='exotic',['品质图标']=slot}
     if equipment.inventory_asset then
         local file = call(frame,'TD2资产',{equipment.inventory_asset})

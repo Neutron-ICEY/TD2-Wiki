@@ -10,7 +10,6 @@ import re
 import shutil
 
 from tools.equipment.preview import render, relative_images, write_reader_css
-from tools.homepage_preview import huiji_snapshot
 from tools.identity import registry
 from tools.skills.preview import render_citations
 
@@ -20,7 +19,7 @@ ARTICLES = {
     'td2-home': 'home', 'weapon-index': 'weapon-index', 'equipment-index': 'equipment-index',
     'hub-reference': 'hub-reference', 'hub-mechanics': 'hub-mechanics',
     'hub-calculators': 'hub-calculators', 'hub-versions': 'hub-versions',
-    'skill-index': 'skill-index', 'mechanic-threat': 'threat',
+    'skill-index': 'skill-index', 'mechanic-threat': 'threat', 'mechanic-suppression': 'suppression',
     'site-damage-simulator-guide': 'guide', 'site-threat-calculator-guide': 'threat-guide',
     'crafting-acquisition-guide': 'crafting-acquisition',
     'prototype-index': 'prototype', 'mechanic-paradox-detail': 'paradox', 'resource-index': 'resources',
@@ -30,7 +29,12 @@ STYLE_PAGES = {
     'td2-home': 'TD2首页样式', 'prototype-index': 'TD2原型样式',
     'mechanic-paradox-detail': 'TD2原型样式', 'resource-index': 'TD2资源样式',
 }
-INSPECTOR_SAMPLES = {'brand-page-4cdce5b25aaa433f0004b8cee95d08ec': 'brand-providence', 'exotic-page-coyote': 'exotic-coyote', 'exotic-page-investor': 'exotic-investor', 'exotic-page-f58bdd56639c3065000c8c94b6c52400': 'exotic-ninjabike', 'gear-set-a1': 'gearset-ortiz', 'gear-set-z': 'gearset-hardwired', 'gear-set-j': 'gearset-striker', 'skill-family-fe84e8db5db2bf060003daf36b70060b': 'skill-decoy', 'skill-family-d165bd135b75584e0001cecf0bbf2002': 'skill-drone', 'skill-family-d165bd135b7558b60001ced9956cb876': 'skill-shield', 'weapon-page-5d4179f1569771580000db08f5a8cf47': 'weapon-acs12', 'weapon-page-b00501356785344d000383ab4f58da24': 'weapon-oxpecker', 'weapon-page-5d4179f15ad5f40900006e66c5e6ec16': 'weapon-tac50'}
+INSPECTOR_SAMPLES = {'brand-page-4cdce5b25aabebbd00006a514df570bd': 'brand-wyvern',
+                     'exotic-page-b005013568ff53c70003883405545ff8': 'exotic-beacon',
+                     'weapon-page-346395bc5e68b0350003a5187759c9d8': 'weapon-scorpio',
+                     'brand-page-4cdce5b25aabbc1600068ab00551e451': 'brand-china',
+                     'brand-page-4cdce5b25aabec8a00006a6a9626da64': 'brand-hana',
+                     'brand-page-4cdce5b25aabeb2300006a49ceb05462': 'brand-grupo', 'brand-511-tactical': 'brand-511-tactical', 'brand-page-4cdce5b25aaa433f0004b8cee95d08ec': 'brand-providence', 'exotic-page-coyote': 'exotic-coyote', 'exotic-page-investor': 'exotic-investor', 'exotic-page-f58bdd56639c3065000c8c94b6c52400': 'exotic-ninjabike', 'gear-set-a1': 'gearset-ortiz', 'gear-set-z': 'gearset-hardwired', 'gear-set-j': 'gearset-striker', 'skill-family-fe84e8db5db2bf060003daf36b70060b': 'skill-decoy', 'skill-family-d165bd135b75584e0001cecf0bbf2002': 'skill-drone', 'skill-family-d165bd135b7558b60001ced9956cb876': 'skill-shield', 'weapon-page-5d4179f1569771580000db08f5a8cf47': 'weapon-acs12', 'weapon-page-b00501356785344d000383ab4f58da24': 'weapon-oxpecker', 'weapon-page-5d4179f15ad5f40900006e66c5e6ec16': 'weapon-tac50'}
 
 MAGIC_WORDS = re.compile(r'__(?:NOTITLE|NOTOC|NOEDITSECTION|NOCOMMENT|NOREC|FORCETOC)__')
 
@@ -139,6 +143,14 @@ def convert_paragraphs(text):
     return '\n'.join(out)
 
 
+def article_markup(body):
+    body = convert_tables(body)
+    body = re.sub(r"\x27{3}(.+?)\x27{3}", r'<b>\1</b>', body)
+    body = re.sub(r"''(.+?)''", r'<i>\1</i>', body)
+    body = convert_paragraphs(convert_lists(body))
+    return body
+
+
 def thumbs(raw):
     # [[File:X|thumb|center|780px|caption]] -> MediaWiki's thumbnail markup (rendered link inside)
     def repl(m):
@@ -218,6 +230,8 @@ def site_preview(home, entries, output, urls):
 
 
 def build(output):
+    from tools.homepage_preview import huiji_snapshot
+
     if output.exists():
         raise ValueError('Use a fresh output directory')
     output.mkdir(parents=True)
@@ -254,10 +268,7 @@ def build(output):
         # References expand to a block before MediaWiki's paragraph pass.
         body = footnotes(MAGIC_WORDS.sub('', render(thumbs(source), output, urls, today=PREVIEW_DATE, page_title=row['title'])))
         if key in ARTICLES and slug not in {'home','weapon-index','skill-index','equipment-index'}:
-            body = convert_tables(body)
-            body = re.sub(r"\x27{3}(.+?)\x27{3}", r'<b>\1</b>', body)
-            body = re.sub(r"''(.+?)''", r'<i>\1</i>', body)
-            body = convert_paragraphs(convert_lists(body))
+            body = article_markup(body)
         body = review_images(body)
         css = (ROOT / styles[STYLE_PAGES[key]]['source']).read_text(encoding='utf-8') if key in STYLE_PAGES else ''
         rendered = document(row['title'], body, styles=css, home=home)

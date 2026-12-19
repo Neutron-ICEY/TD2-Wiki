@@ -261,7 +261,6 @@ export class WeaponEffects {
     case 'restrained':if(n)return 1+p[0];break;
     case 'precisionStrike':if(r.forced)return 1+n*p[2];if(r.buffEnd>now && distance<=p[1])return 1+r.spent*p[2];break;
     case 'strega':if(r.forced)return 1+n*p[1];if(target.strega?.until>now)return 1+target.strega.stacks*p[1];break;
-    case 'startling':add(changes,'outOfCoverDamage',p[1]);break;
     case 'mantis':add(changes,'headFlat',p[0]);break;
     case 'shroud':add(changes,'weaponDamage',p[0]);break;
     case 'vindicator':add(changes,'weaponDamage',p[0]);break;

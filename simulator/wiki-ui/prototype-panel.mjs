@@ -504,6 +504,7 @@ export function renderPrototypeItemEditor(parent, {catalog, protoDb, manifest, b
     const subZh = LAYOUT_SUBTYPE_ZH[lay.subType] ?? lay.subType;
     const metaBadges = [
       badge(subZh === '不限' ? typeZh : `${typeZh} · ${subZh}`, 'proto'),
+      badge(params.mode, 'proto'),
     ];
 
     laySec.append(el('div', {className: 'proto-talent-preview'},
@@ -519,20 +520,22 @@ export function renderPrototypeItemEditor(parent, {catalog, protoDb, manifest, b
       const replacing = op === 'replace';
       const nameOf = row => prototypeText(protoDb, row.attribute).text ?? row.attribute;
       const display = row => formatProtoAttrValue(protoDb, row.attribute, row.value);
-      const heading = replacing ? (param.coreOnly ? '替换主属性' : '替换属性') : '相对数值替换';
-      const detail = replacing ? nameOf(param) + ' ' + display(param) : '×' + Number((param.value * 100).toFixed(1)) + '%';
+      const heading = replacing ? (param.coreOnly ? '替换主属性' : '替换次属性') : '校准属性';
+      const detail = replacing ? nameOf(param) + ' ' + display(param) : '设为原型范围的 ' + Number((param.value * 100).toFixed(1)) + '%';
       const icon = replacing ? iconReplace : iconScale;
       const buttons = choices.map(({index, before, after}) => el('button', {
         type: 'button', className: 'proto-slot-choice' + (selected === index ? ' active' : ''),
         onClick: () => updateTargets({[key]: index}),
       },
-        el('span', {className: 'muted'}, '槽 ' + (index + 1)),
+        el('span', {className: 'muted'}, (before.core ? '主属性 ' : '次属性 ') + (index + 1)),
         el('span', {}, nameOf(before) + ' ' + display(before)),
         el('span', {className: 'proto-diff-arrow'}, '→'),
         el('b', {}, (replacing ? nameOf(after) + ' ' : '') + display(after)),
       ));
       const skipped = selected === 'skip';
-      buttons.push(el('button', {
+      if (!choices.length) {
+        buttons.push(el('span', {className: 'muted'}, replacing ? '无可替换属性' : '无可校准属性'));
+      } else buttons.push(el('button', {
         type: 'button', className: 'proto-slot-choice is-skip-btn' + (skipped ? ' active' : ''),
         onClick: () => updateTargets({[key]: 'skip'}),
       }, replacing ? '跳过（不替换此属性）' : '跳过（保留原数值）'));

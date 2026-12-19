@@ -44,25 +44,28 @@ export function resolvePrototypeSlots(db, uid, config, {reselectInvalid = false}
   const rows = [...baseRows], steps = [];
   const layout = config.layout;
   const talent = prototypeTalent(options, config, db);
-  if (!layout?.uid) return {options, baseRows, rows, steps, talent, parameters: null};
+  if (layout == null) return {options, baseRows, rows, steps, talent, parameters: null};
   check(options.layouts.includes(layout.uid), 'Schematic does not fit the Prototype item');
   const parameters = prototypeSchematicParameters(db, layout.uid, layout.mode ?? 'PvE');
   const targets = object(layout.targets ?? {}, 'Prototype layout targets');
+  const candidates = prototypeLayoutTargets(db, uid, layout.uid, baseRows.map(r => r?.attribute ?? null));
+  // Both laboratory pick lists write the same occupied-slot array. A skip reserves nothing.
+  const used = new Set();
   for (const op of ['replace', 'replaceValues']) {
-    const used = new Set();
     for (const [i, param] of parameters[op].entries()) {
       const key = op + ':' + i;
-      const indices = prototypeLayoutTargets(db, uid, layout.uid, rows.map(r => r?.attribute ?? null))[op][i];
+      const indices = candidates[op][i].filter(index => !used.has(index));
       const choices = indices.map(index => {
         const before = rows[index];
         const after = op === 'replace'
           ? {...before, attribute: param.attribute, value: param.value, schematicMark: 'replace'}
-          : {...before, value: before.value * param.value, schematicMark: 'scale'};
+          : {...before, value: prototypeAttributeRoll(db, uid, index, before.attribute, attributes[index].pool,
+              param.value, db.system.quality, {recalibration:true}), schematicMark: 'scale'};
         return {index, before, after};
       });
       let selected = targets[key];
       if (!Object.hasOwn(targets, key) || (reselectInvalid && selected !== 'skip' && !indices.includes(selected))) {
-        selected = indices.find(index => !used.has(index)) ?? indices[0] ?? 'skip';
+        selected = indices[0] ?? 'skip';
       }
       if (selected !== 'skip') {
         const choice = choices.find(c => c.index === selected);
@@ -89,7 +92,7 @@ export function resolvePrototype(catalog,entry,category) {
   const rules=Object.values(catalog.combat.rollRules);
   const contributions=rows.filter(Boolean).map(({attribute,value,core})=>{
     const def=db.attributes[attribute], name=prototypeText(db,attribute).text??def.key;
-    const rule=rules.find(r=>r.uid===attribute && def.wikiAttributeIds.includes(r.id));
+    const rule=rules.find(r=>r.uid===attribute && !!r.core===!!core && def.wikiAttributeIds.includes(r.id));
     const stat=def.key==='Augment_Efficiency_Final'?'augmentEfficiency':
       passiveStat(def.key,category)??statistic(def.label?.zh??rule?.name??name,category);
     const color=core && rule?.core;

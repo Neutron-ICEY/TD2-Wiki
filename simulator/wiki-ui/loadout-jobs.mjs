@@ -1,6 +1,7 @@
 import {activeGearSetEffects} from '../loadout.mjs';
 import {readConfiguration} from '../configuration.mjs';
 import {describeTalent} from '../mechanisms.mjs';
+import {validateTeamEffect} from '../team-effects.mjs';
 import {makeDefaultScene} from './presets-loadout.mjs';
 import {equippedTalentUids, applyPrototypeEditors, linkedWhiplash, slotGearItem, slotWeaponModel} from './prototype-state.mjs';
 import {syncSpecWeaponNode, TALENT_INLINE_PARAMS} from './ui-helpers.mjs';
@@ -17,6 +18,8 @@ export function normalizeTeam(rawTeam, durationUs) {
 }
 
 export function standardTalentModes(def) {
+  if (def.adapter === 'bond') return [['off', '禁用'], ['auto', '技能物品 +' + Math.round(100 * def.params[2]) + '%'], ['max', '盟友 +' + Math.round(100 * def.params[1]) + '%']];
+  if (def.adapter === 'startling') return [['off', '禁用'], ['auto', '按压制触发'], ['max', '持续生效']];
   if (def.adapter === 'bighorn') return [['off', '禁用'], ['auto', '关镜'], ['max', '开镜']];
   if (def.hasDynamicState && def.adapter !== 'coyote') return [['off', '禁用'], ['auto', '实战'], ['max', '满层']];
   return binaryModes;
@@ -90,7 +93,7 @@ export function createLoadoutJobs(catalog, talentStatus, policy) {
       const existing = byUid.get(uid);
       // Respect explicitly disabled talents in BOTH Combat and Theoretical Burst / 4-grid (highest priority)
       if (existing?.mode === 'off') continue;
-      if (burstMax && def.controls.includes('max')) {
+      if (burstMax && def.adapter !== 'bond' && def.controls.includes('max')) {
         const extra = def.adapter === 'negotiator' && existing?.marks > 1 ? {marks: existing.marks} : {};
         byUid.set(uid, {uid, mode: 'max', ...extra});
       }
@@ -104,22 +107,27 @@ export function createLoadoutJobs(catalog, talentStatus, policy) {
       if (!Object.hasOwn(catalog.combat.talents, control.uid)) throw new TypeError('未知天赋策略 · ' + control.uid);
     }
     for (const e of build._team ?? []) {
-      const adapter = talentStatus.get(e.uid)?.adapter;
-      if (!['coyote','future','opportunistic','vindictive','overwatch'].includes(adapter) ||
-          e.recipient !== (adapter === 'opportunistic' ? 'target' : 'player') ||
-          e.chest !== undefined && adapter !== 'future' || e.hitDistanceM !== undefined && adapter !== 'coyote')
+      const def = talentStatus.get(e.uid);
+      validateTeamEffect(def, e);
+      if (e.hitDistanceM !== undefined && def.adapter !== 'coyote')
         throw new TypeError('无效队友效果 · ' + e.uid);
     }
     readConfiguration(catalog, {schema: 2, build: catalog.build,
       builds: [prepareBuild(build)], scenario: makeDefaultScene()});
   }
 
-  function inlineConditions(build, parameters = {}, forAdapter) {
+  function inlineConditions(build, parameters = {}, forAdapter, team = []) {
     const off = new Set((build.talents ?? []).filter(t => t.mode === 'off').map(t => t.uid));
     const conditions = {};
+    for (const e of team) {
+      const key = talentStatus.get(e.uid)?.teamAdapter;
+      if (key === 'survivalist') conditions.status = true;
+      if (key === 'weakness') conditions.pulse = true;
+    }
     for (const uid of collectGrantedTalents(build)) {
       const def = talentStatus.get(uid);
       if (!def || off.has(uid) || policy.exclude(def)) continue;
+      if (def.adapter === 'bond') conditions.skillObjectDistanceM = 2;
       forAdapter?.(def.adapter);
       const param = TALENT_INLINE_PARAMS[def.adapter];
       if (param) conditions[param.condKey] = parameters?.[def.adapter] ?? param.defaultVal;

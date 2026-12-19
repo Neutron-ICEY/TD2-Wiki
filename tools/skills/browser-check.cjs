@@ -2,7 +2,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const {chromium} = require('playwright');
+const {launchChrome} = require('../chrome.cjs');
 
 async function main() {
   const [url, output, weaponPage] = process.argv.slice(2);
@@ -46,7 +46,7 @@ async function main() {
     v.specialization ? [v.symbol_ref,v.specialization.asset_ref] : [v.symbol_ref]));
   const assets = new Map(entries.filter(r=>r.kind==='assets').map(r=>[r.id,r]));
   const assetNames = Object.fromEntries(Object.keys(records.media).map(id=>[id,path.basename(assets.get(id).source)]));
-  const browser = await chromium.launch({channel:'msedge'});
+  const browser = await launchChrome();
   const faults = [], pictures = new Set();
   const results = {families:0, variants:0, tierSelections:0, statReadings:0, tierCells:0, unresolved:0, models:0, treeRewards:0, skins:0, phoenixes:0, notes:0, maxSegmentOffsetPx:0};
   try {
@@ -557,10 +557,10 @@ async function main() {
     const links=images.map(f=>'<figure><a href="'+encodeURIComponent(f)+'"><img loading="lazy" src="'+
       encodeURIComponent(f)+'" alt="'+f.slice(0,-4)+'"><figcaption>'+f.slice(0,-4)+'</figcaption></a></figure>').join('');
     fs.writeFileSync(path.join(dir,'index.html'),'<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" '+
-      'content="width=device-width, initial-scale=1"><title>技能页面 · Edge 验收截图</title><style>body{background:#191919;color:#eee;'+
+      'content="width=device-width, initial-scale=1"><title>技能页面 · Chrome 验收截图</title><style>body{background:#191919;color:#eee;'+
       'font:16px/1.5 system-ui,sans-serif;margin:2rem}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1.2rem}'+
       'figure{margin:0}img{width:100%;height:12rem;object-fit:contain;background:#121212}a{color:#ffab51}</style>'+
-      '<h1>技能页面 · Edge 验收截图</h1><p><a href="result.json">查看核对统计</a></p><main>'+links+'</main></html>');
+      '<h1>技能页面 · Chrome 验收截图</h1><p><a href="result.json">查看核对统计</a></p><main>'+links+'</main></html>');
     console.log(JSON.stringify(results));
   } finally {
     await browser.close();

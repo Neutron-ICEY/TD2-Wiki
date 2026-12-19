@@ -162,6 +162,11 @@
     var selectedInspector = inspector && inspector._td2InspectorSelect && inspector._td2InspectorSelect(target);
     if (!target || !target.closest('.td2-brand')) return false;
     var changed = false;
+    var gallery = target.closest('.td2-looks, .td2-skin-gallery');
+    if (gallery && gallery.hidden) {
+      gallery.previousElementSibling.querySelector('.td2-looks-toggle').click();
+      changed = true;
+    }
     var skill = target.closest('.td2-skill-variant');
     var skills = skill && skill.closest('.td2-skills');
     if (skills && skills._td2SkillSelect && skill.hasAttribute('hidden')) {
@@ -1066,7 +1071,7 @@
     menu.setAttribute('role', 'tablist');
     menu.setAttribute('aria-label', weapon ? '型号' : '部位');
     var details = readerElement('div', 'a-detail');
-    var placement = weapon ? root.querySelector('.td2-brand-top') : cards[0].parentElement;
+    var placement = weapon ? labels[labels.length - 1].top : cards[0].parentElement;
     if (weapon) placement.after(menu, details);
     else placement.before(menu, details);
     cards.forEach(function (panel, index) {
@@ -1106,11 +1111,15 @@
       selected = index;
       cards.forEach(function (panel, i) {
         panel.hidden = i !== index;
+        if (weapon) labels[i].top.hidden = panel.hidden;
         if (controls[i]) {
           controls[i].setAttribute('aria-selected', String(i === index));
           controls[i].tabIndex = i === index ? 0 : -1;
         }
       });
+      if (labels[index].sources) {
+        labels.forEach(function (label) { label.sources.hidden = label.sources !== labels[index].sources; });
+      }
       updateInspectorMode(root);
       if (writeHash && controls[index] && controls[index].hash !== location.hash) {
         history.pushState(null, '', controls[index].hash);
@@ -1146,11 +1155,41 @@
     root._td2InspectorSelect = function (target) {
       if (!target) return select(0, false, false);
       var index = cards.indexOf(target.closest('[data-td2-inspector-detail]'));
+      if (index < 0 && weapon) index = labels.findIndex(function (label) { return label.top.contains(target); });
       return index >= 0 && select(index, false, false);
     };
     var canonical = document.querySelector('link[rel="canonical"]');
     var target = sectionTarget(location.hash || (canonical && new URL(canonical.href).hash));
     if (!root._td2InspectorSelect(target)) select(0, false, false);
+  }
+
+  function mountAppearances(root) {
+    var logo = root.querySelector('.a-hero .td2-brand-logo img');
+    var galleries = Array.from(root.querySelectorAll('.td2-looks, .td2-skin-gallery'));
+    function expand(open) {
+      galleries.forEach(function (gallery) {
+        gallery.hidden = !open;
+        gallery.previousElementSibling.firstElementChild.setAttribute('aria-expanded', String(open));
+      });
+    }
+    galleries.forEach(function (gallery) {
+      var heading = gallery.previousElementSibling;
+      var toggle = readerElement('button', 'a-sh td2-looks-toggle', heading.textContent);
+      gallery.id = gallery.closest('[data-td2-inspector-detail]').id + '-looks';
+      toggle.type = 'button';
+      toggle.setAttribute('aria-controls', gallery.id);
+      toggle.addEventListener('click', function () { expand(gallery.hidden); });
+      heading.classList.remove('a-sh');
+      heading.replaceChildren(toggle);
+      if (logo) gallery.querySelectorAll('.td2-look-visual').forEach(function (visual) {
+        var mark = logo.cloneNode(false);
+        mark.className = 'td2-look-mark';
+        mark.alt = '';
+        visual.prepend(mark);
+      });
+    });
+    var target = sectionTarget(location.hash);
+    expand(!!target && galleries.some(function (gallery) { return gallery.contains(target); }));
   }
 
   function mountInspectorFamily(root) {
@@ -1195,7 +1234,21 @@
       var attrs = card.querySelector('.td2-equipment-attributes');
       if (attrs) attrs.before(inspectorHeading('装备属性'));
     });
+    // Reuse the original Lua source columns so anchors and links stay intact.
+    var ordinarySources = root.querySelector(':scope > .td2-inspector-sources');
+    if (ordinarySources && named.length) {
+      labels.forEach(function (label, i) {
+        var own = label.named && named[i - slots.length].querySelector(':scope > .td2-inspector-sources');
+        label.sources = own || ordinarySources;
+        if (!own) return;
+        var divider = own.previousElementSibling;
+        if (divider && divider.matches('.td2-divider-soft')) divider.remove();
+        own.setAttribute('aria-label', label.heading.textContent.trim() + '制作与获取');
+        ordinarySources.after(own);
+      });
+    }
     inspectorChoices(root, slots.concat(named), labels, false);
+    mountAppearances(root);
     var acquisition = Array.from(root.children).find(function (child) {
       return child.matches('h2, .mw-heading2') && child.textContent.trim() === '制作与获取';
     });
@@ -1207,18 +1260,20 @@
   function mountInspectorWeapon(root) {
     var cards = Array.from(root.querySelectorAll('.td2-weapon-unit'));
     if (!cards.length) return;
-    var top = cards[0].querySelector('.td2-brand-top');
-    if (!top) return;
     var labels = cards.map(function (card) {
-      return {heading: card.querySelector('.td2-brand-name-zh'),
+      return {top: card.querySelector('.td2-brand-top'), heading: card.querySelector('.td2-brand-name-zh'),
         icon: card.querySelector('.td2-brand-logo img'), named: card.classList.contains('td2-weapon-named')};
     });
-    if (labels.some(function (label) { return !label.heading; })) return;
+    if (labels.some(function (label) { return !label.top || !label.heading; })) return;
     var list = root.querySelector('.td2-weapon-named-list');
     if (list && list.previousElementSibling) list.previousElementSibling.classList.add('td2-inspector-anchor');
-    cards[0].before(top);
-    inspectorIdentity(top);
+    labels.forEach(function (label) {
+      cards[0].before(label.top);
+      inspectorIdentity(label.top);
+      if (label.named) label.top.setAttribute('data-td2-inspector-named', '');
+    });
     inspectorChoices(root, cards, labels, true);
+    mountAppearances(root);
     if (list) list.remove();
     cards.forEach(function (card) {
       var control = card.querySelector('.td2-weapon-control');
@@ -1230,7 +1285,6 @@
         });
       }
       var first = card.firstElementChild;
-      if (first && first.matches('.td2-brand-top')) first.classList.add('td2-inspector-anchor');
       if (first && first.matches('h2, .mw-heading2') && first.textContent.trim() === '武器属性') {
         first.classList.add('td2-inspector-anchor');
       }
@@ -1308,13 +1362,14 @@
     scope.querySelectorAll('[data-td2-inspector]:not([data-td2-inspector-ready])').forEach(function (root) {
       root.setAttribute('data-td2-inspector-ready', '');
       var kind = root.getAttribute('data-td2-inspector');
+      if (kind === 'family') inspectorSources(root);
       if (kind === 'weapon') mountInspectorWeapon(root);
       else {
         inspectorIdentity(root.querySelector('.td2-brand-top'));
         if (kind === 'family') mountInspectorFamily(root);
         inspectorGearRows(root);
       }
-      inspectorSources(root);
+      if (kind !== 'family') inspectorSources(root);
     });
     pruneNamedToc(scope);
   }
@@ -1595,6 +1650,8 @@
   }
 
   function initBrandSets(root) {
+    // 内容钩子、观察器和重复加载都可能早于解析结束。等 DOMContentLoaded 再采集整页的面板与表格行。
+    if (document.readyState === "loading") return;
     var node = root && root[0] ? root[0] : root;
     var scope = node && node.ownerDocument ? node.ownerDocument : document;
     updateHomeSeasons(scope);

@@ -1,6 +1,7 @@
 // Run from the repository root with the project's Playwright browser environment.
 const assert = require('node:assert/strict');
-const {chromium, firefox, webkit} = require('playwright');
+const {firefox, webkit} = require('playwright');
+const {launchChrome} = require('../tools/chrome.cjs');
 
 const controls = `<select><optgroup label="分组"><option>当前</option><option>正常</option>
   <option disabled>禁用</option></optgroup><optgroup disabled label="不可用"><option>禁用组</option></optgroup></select>
@@ -104,7 +105,7 @@ async function check(engine, browser, width) {
     assert.equal(states.length,4);
     assert(states.every(s=>s.appearance==='none'&&s.borderRadius==='0px'&&s.backgroundColor==='rgb(255, 106, 19)'));
     assert.deepEqual(await styles(platform),original);
-    if(engine==='edge'){
+    if(engine==='chrome'){
       await page.emulateMedia({forcedColors:'active'});
       assert((await styles(owned)).every(s=>s.appearance==='auto'));
       assert(await owned.evaluateAll(xs=>xs.every(x=>x.checked&&getComputedStyle(x,'::before').content==='none')));
@@ -121,8 +122,9 @@ async function check(engine, browser, width) {
 
 (async () => {
   const engines = process.argv.slice(2);
-  for (const engine of engines.length ? engines : ['edge']) {
-    const browser = engine === 'edge' ? await chromium.launch({channel:'msedge'}) : await ({firefox,webkit}[engine]).launch();
+  for (const engine of engines.length ? engines : ['chrome']) {
+    assert(['chrome','firefox','webkit'].includes(engine), 'Expected chrome, firefox or webkit');
+    const browser = engine === 'chrome' ? await launchChrome() : await ({firefox,webkit}[engine]).launch();
     try { for (const width of [1440,390]) console.log(JSON.stringify(await check(engine,browser,width))); }
     finally { await browser.close(); }
   }

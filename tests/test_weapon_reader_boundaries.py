@@ -48,16 +48,30 @@ class WeaponReaderBoundaryTests(unittest.TestCase):
         page = WeaponPage()
         def skins(name):
             return [n.text for n in nodes(page.article(name), 'td2-weapon-skin-name')]
-        self.assertEqual(skins('左边'), ['左撇子'])
+        base = ['霜降','卷须','梅瑞特','十二宫','冰冻']
+        self.assertEqual(skins('ACS-12'), base)
+        self.assertEqual(skins('左边'), ['左撇子'] + base[:3])
+        self.assertEqual(skins('摇滚'), ['“摇滚”专用河岸皮肤'] + base)
+        self.assertEqual(skins('印花代理人'), ['印花代理人 - 青铜','印花代理人 - 白银','印花代理人 - 黄金'] + base)
+        self.assertEqual(skins('莱克星顿')[-3:], ['老练青铜','老练白银','老练黄金'])
+        self.assertFalse(nodes(page.article('ACS-12'), 'td2-brand-name-en'))
+        self.assertFalse(nodes(page.article('Sentinel'), 'td2-brand-name-en'))
+        shark, = [n for n in nodes(page.article('警用 Mk17'),'td2-skin-copy') if 'Shark Bait' in n.text]
+        self.assertEqual(shark.text, 'Shark Bait')
+        self.assertFalse(shark.find_all('td2-weapon-skin-en'))
+        self.assertEqual(nodes(page.article('左边'),'td2-brand-name-en')[0].text, 'Lefty')
+        self.assertEqual(nodes(page.article('左边'),'td2-brand-quality')[0].text, '具名')
+        self.assertEqual(len(nodes(page.article('摇滚'), 'td2-skin-swatch')), 1)
+        self.assertEqual(nodes(page.article('摇滚'), 'td2-weapon-skin-en')[0].text, "Riverbank for Rock n' Roll")
         self.assertEqual(skins('ACS-12').count('霜降'), 1)
         self.assertEqual(skins('ACS-12').count('十二宫'), 1)
         self.assertNotIn('左撇子', skins('ACS-12'))
-        self.assertEqual(skins('指定打击'), ['“指定打击”专用工业皮肤'])
+        self.assertEqual(skins('指定打击'), ['“指定打击”专用工业皮肤','危害区域'])
         self.assertIn('危害区域', skins('SR-1'))
         self.assertEqual(page.model('指定打击').image, page.model('SR-1').image)
         self.assertNotEqual(page.model('左边').image, page.model('ACS-12').image)
         self.assertEqual(skins('蜜獾').count('狼人'), 1)
-        self.assertNotIn('狼人', skins('狂野狼人'))
+        self.assertIn('狼人', skins('狂野狼人'))
         self.assertIn('赃车兜风', skins('M249 B'))
         self.assertNotIn('“摇滚”专用河岸皮肤', skins('印花代理人'))
         self.assertIn('“摇滚”专用河岸皮肤', skins('摇滚'))
@@ -230,8 +244,13 @@ class WeaponReaderBoundaryTests(unittest.TestCase):
             page.mapping.acquisition[entity_id] = page.lua.table_from({'equipment': [], 'blueprint': [], 'hasBlueprint': False}, recursive=True)
             model.blueprints = page.lua.table()
             empty = acquisition(page.article(name))
-            self.assertEqual([node.text for node in nodes(empty, 'td2-acquisition-result')], ['无制作图纸','暂无获取资料'])
+            self.assertEqual([node.text for node in nodes(empty, 'td2-acquisition-result')], ['—','暂无获取资料'])
+            self.assertEqual([n.text for n in nodes(empty,'td2-blueprint-none')], ['无制作图纸'])
             self.assertFalse(nodes(empty, 'td2-blueprint-sources'))
+            page.mapping.acquisition[entity_id] = None
+            unknown = acquisition(page.article(name))
+            self.assertNotIn('无制作图纸', unknown)
+            self.assertEqual(unknown.count('暂无获取资料'), 3)
         for name, (_, _, model) in proxy.models.items():
             if model.kind == 'signature':
                 with self.subTest(weapon=name):

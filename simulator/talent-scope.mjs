@@ -2,6 +2,9 @@
 // and the native UID in the audit so similarly named grants remain distinguishable.
 const outside = 'outside', pending = 'pending', unknown = 'unknown';
 const groups = [
+  [outside, '队友辅助击杀后可在队友增益中启用掩体外伤害。自身标记与辅助击杀时序未模拟。', ['talent_gearset_field_general_4pc','talent_gearset_field_general_chest']],
+  [outside, '超载脉冲可在队友增益中启用，作用于受脉冲影响的目标。', ['warlock_skill_talent_pulse_tier_7_group_buff']],
+  [outside, '对其他队员生效，使用队友增益中的战术链接。', ['specialization_tac_link_1','specialization_tac_link_2','specialization_tac_link_3','talent_specialization_flamethrower_taclink']],
   [outside, '回复、抗性或加成装甲。普通射击的命中、伤害、弹量和射速不取该值。', [
     'warlock_talent_cover_to_cover_grants_group_bonus_armor','warlock_talent_shield_grants_invulnerable_and_group_bonus_armor',
     'warlock_talent_exotic_chest_mk1','talent_gloves_damage_done_crits_restore_health_and_armor',
@@ -32,7 +35,7 @@ const groups = [
     'talent_holster_kill_status_effected_random_chance_grant_special_ammo','talent_weapon_watergun','talent_snowmaker_flurry',
   ]],
   [unknown, '需确认爆头击杀后的爆炸基数、可受击实体及爆炸诱发出血的结算。', ['warlock_talent_exotic_pistol_mk2']],
-  [unknown, '脉冲来自持续瞄准同一目标。当前没有逐目标瞄准、离开视线与重新获取计时证据。', ['talent_exotic_mask_aiming_pulses_and_increases_damage']],
+  [unknown, '队友已标记的敌人可启用易伤。自身逐目标瞄准、离开视线与重新获取计时未确认。', ['talent_exotic_mask_aiming_pulses_and_increases_damage']],
   [unknown, '步枪命中和爆头翻牌。手牌概率、洗牌与剩余强化弹的交接未核实，胸甲和背包依赖同一手牌结算。', ['talent_gearset_acesandeights']],
   [unknown, '需核实被传播状态的归属、继承的剩余时长和冷却内的重复传播。', ['talent_mask_status_effects_spread','talent_backpack_status_effects_spread']],
   [unknown, '持续伤害取震荡手雷的有效伤害基数，再受状态效果属性修正。正式武器投影未提供已核验的该基数与逐跳端点。', ['warlock_talent_exotic_mask_mk2']],

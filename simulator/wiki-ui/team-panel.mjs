@@ -1,9 +1,13 @@
 import {el} from './ui-helpers.mjs';
+import {teamBonuses} from '../team-effects.mjs';
+
+const family = def => def?.teamAdapter ?? def?.adapter;
 
 // Both calculators use the same per-loadout controls and native talent variants.
-function buildTeamBuffCatalog(talentStatus) {
+export function buildTeamBuffCatalog(talentStatus) {
   const all = [...talentStatus.values()];
-  const byAdapter = adapter => all.filter(t => t.adapter === adapter);
+  const byAdapter = adapter => all.filter(t => family(t) === adapter);
+  const support = key => byAdapter(key)[0].params;
 
   const groups = [];
   const coyote = byAdapter('coyote')[0];
@@ -78,6 +82,31 @@ function buildTeamBuffCatalog(talentStatus) {
       })),
     });
   }
+  const add = (key, label, stat, unit, options) => {
+    const def = byAdapter(key)[0];
+    if (!def) return;
+    const variants = options.map(([id, caption, flags = {}]) => {
+      const value = teamBonuses(def, flags, support)[stat];
+      return {id, label: caption + '（+' + Math.round(value * 100) + '% ' + unit + '）', uid: def.uid, ...flags};
+    });
+    groups.push({key, label, recipient: def.teamRecipient, variants});
+  };
+  add('patriot', '红、白及蓝（真实爱国者）', 'amp', '易伤',
+    [['base', '红旗'], ['backpack', '含爱国强化', {backpack: true}]]);
+  const bond = byAdapter('bond')[0];
+  if (bond) add('bond', '羁绊（信标）', 'criticalDamage', '暴伤', [['on', bond.params[0] + 'm 内']]);
+  add('fieldGeneral', '举手之劳（战地将军）', 'outOfCoverDamage', '掩体外',
+    [['base', '基础 4 件'], ['chest', '含闪电战', {chest: true}]]);
+  const scorpio = byAdapter('scorpio')[0];
+  if (scorpio) add('scorpio', '败血休克（天蝎座）', 'amp', '易伤', [['on', scorpio.params[4] + ' 层']]);
+  add('weakness', '弱点利用（超载脉冲）', 'amp', '易伤', [['on', '脉冲目标']]);
+  add('attackOrder', '攻击指令', 'amp', '易伤', [['on', '标记目标']]);
+  add('startling', '惊愕', 'outOfCoverDamage', '掩体外', [['on', '压制后']]);
+  add('demolitionist', '爆破专家战术链接', 'outOfCoverDamage', '掩体外', [['on', '启用']]);
+  add('sharpshooter', '精准射手战术链接', 'headFlat', '爆头伤害', [['on', '比队友更近']]);
+  add('survivalist', '生存专家战术链接', 'amp', '增伤', [['on', '状态异常目标']]);
+  const firewall = byAdapter('firewall')[0];
+  if (firewall) add('firewall', '烈焰之墙战术链接', 'amp', '增伤', [['on', '敌人在队友 ' + firewall.params[1] + 'm 内']]);
   return groups;
 }
 
@@ -86,11 +115,12 @@ function coyoteBand(entry, [near, mid]) {
   return distance < near ? 'near' : distance <= mid ? 'mid' : 'far';
 }
 
-function teamEntry(group, variant) {
+export function teamEntry(group, variant) {
   const source = group.key === 'coyote' ? '队友土狼(' + variant.id + ')' : '队友 · ' + group.label;
   const entry = {source, uid: variant.uid, recipient: group.recipient};
   if (variant.hitDistanceM != null) entry.hitDistanceM = variant.hitDistanceM;
   if (variant.chest) entry.chest = true;
+  if (variant.backpack) entry.backpack = true;
   return entry;
 }
 
@@ -141,10 +171,10 @@ export function renderTeamPanel({teamPanel, talentStatus, build, onMutate}) {
       row.append(labelWrap, bandWrap);
     } else {
       // Single-select segmented control: 关闭 | variant 1 | variant 2 ... (guarantees zero duplicates)
-      const activeEntry = team.find(e => talentStatus.get(e.uid)?.adapter === group.key);
+      const activeEntry = team.find(e => family(talentStatus.get(e.uid)) === group.key);
       const activeVarId = activeEntry && group.variants.find(v =>
-        v.uid === activeEntry.uid && !!v.chest === !!activeEntry.chest)?.id;
-      const others = team.filter(e => talentStatus.get(e.uid)?.adapter !== group.key);
+        v.uid === activeEntry.uid && !!v.chest === !!activeEntry.chest && !!v.backpack === !!activeEntry.backpack)?.id;
+      const others = team.filter(e => family(talentStatus.get(e.uid)) !== group.key);
 
       const seg = el('div', {className: 'segmented segmented-sm', role: 'group', 'aria-label': group.label},
         el('button', {
@@ -174,12 +204,25 @@ export function renderTeamPanel({teamPanel, talentStatus, build, onMutate}) {
   details.lastElementChild.replaceChildren(list);
 }
 
-export function collectTeamContributions(build, talentStatus) {
-  const out = [];
-  const team = build._team;
-  if (!team?.length) return out;
-  const futureChestDef = [...talentStatus.values()].find(t => t.adapter === 'futureChest');
-  for (const entry of team) {
+export function collectTeamContributions(build, talentStatus, controls = []) {
+  const rows = new Map();
+  const put = (key, stat, value, source, kind = 'team') => {
+    const id = key + '/' + stat;
+    if (!rows.has(id) || value > rows.get(id).value)
+      rows.set(id, {stat, value, source, _sourceKind: kind});
+  };
+  for (const {def, control} of controls) {
+    if (control.mode === 'off') continue;
+    if (def.adapter === 'bond') put('bond', 'criticalDamage', def.params[control.mode === 'max' ? 1 : 2], def.name, 'base');
+    if (def.adapter === 'startling' && control.mode === 'max') put('startling', 'outOfCoverDamage', def.params[1], def.name, 'base');
+    if (control.mode === 'max' && def.adapter === 'patriot') {
+      const pack = controls.find(c => c.def.adapter === 'patriotPack' && c.control.mode !== 'off');
+      put('patriot', 'amplifiedDamage', def.params[1] + (pack?.def.params[6] ?? 0), def.name, 'base');
+    }
+    if (control.mode === 'max' && def.adapter === 'scorpio') put('scorpio', 'amplifiedDamage', def.params[5], def.name, 'base');
+  }
+  const support = key => [...talentStatus.values()].find(t => family(t) === key).params;
+  for (const entry of build._team ?? []) {
     const def = talentStatus.get(entry.uid);
     if (!def) continue;
     const p = def.params;
@@ -187,24 +230,18 @@ export function collectTeamContributions(build, talentStatus) {
       const [near, mid] = p;
       const band = coyoteBand(entry, p);
       if (band === 'near') {
-        out.push({stat: 'criticalDamage', value: p[2], source: `队友增益 · 群体本能 (0–${near}m)`, _sourceKind: 'team'});
+        put(band, 'criticalDamage', p[2], `队友增益 · 群体本能 (0–${near}m)`);
       } else if (band === 'mid') {
-        out.push({stat: 'criticalChance', value: p[3], source: `队友增益 · 群体本能 (${near}–${mid}m)`, _sourceKind: 'team'});
-        out.push({stat: 'criticalDamage', value: p[4], source: `队友增益 · 群体本能 (${near}–${mid}m)`, _sourceKind: 'team'});
+        put(band, 'criticalChance', p[3], `队友增益 · 群体本能 (${near}–${mid}m)`);
+        put(band, 'criticalDamage', p[4], `队友增益 · 群体本能 (${near}–${mid}m)`);
       } else {
-        out.push({stat: 'criticalChance', value: p[5], source: `队友增益 · 群体本能 (${mid}m+)`, _sourceKind: 'team'});
+        put(band, 'criticalChance', p[5], `队友增益 · 群体本能 (${mid}m+)`);
       }
-    } else if (def.adapter === 'future') {
-      const val = p[0] + (entry.chest ? futureChestDef.params[2] : 0);
-      out.push({stat: 'gearTalentDamage', value: val, source: `队友增益 · 地面控制${entry.chest ? '（含胸甲）' : ''}`, _sourceKind: 'team'});
-    } else if (def.adapter === 'opportunistic') {
-      out.push({stat: 'amplifiedDamage', value: p[0], source: `队友增益 · ${def.name}`, _sourceKind: 'team'});
-    } else if (def.adapter === 'overwatch') {
-      out.push({stat: 'gearTalentDamage', value: p[1], source: `队友增益 · ${def.name}`, _sourceKind: 'team'});
-    } else if (def.adapter === 'vindictive') {
-      out.push({stat: 'criticalChance', value: p[1], source: `队友增益 · ${def.name}`, _sourceKind: 'team'});
-      out.push({stat: 'criticalDamage', value: p[2], source: `队友增益 · ${def.name}`, _sourceKind: 'team'});
+    } else {
+      const suffix = entry.chest ? '（含胸甲）' : entry.backpack ? '（含背包）' : '';
+      for (const [stat, value] of Object.entries(teamBonuses(def, entry, support)))
+        put(family(def), stat === 'amp' ? 'amplifiedDamage' : stat, value, '队友增益 · ' + def.name + suffix);
     }
   }
-  return out;
+  return [...rows.values()];
 }

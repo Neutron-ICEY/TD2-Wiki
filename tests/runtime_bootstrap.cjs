@@ -24,7 +24,9 @@ const DOMParser=class{parseFromString(){return {querySelector:()=>({getAttribute
   if(title==='5.11 Tactical'){
     assert(!all(host).some(e=>e.attributes?.['aria-label']==='选择来源'));
     assert(!all(host).some(e=>e.tagName==='BUTTON'&&/来源|公共规则|待确认/.test(e.textContent)));
-    assert.deepEqual(all(host).filter(e=>e.tagName==='H2').map(e=>e.textContent),['编辑表单','其他资料','补充正文']);
+    assert.deepEqual(all(host).filter(e=>e.tagName==='H2').map(e=>e.textContent),['编辑表单','天赋脚注','其他资料','补充正文']);
+    assert.deepEqual(all(host).map(e=>e.dataset?.field).filter(k=>k?.startsWith('天赋脚注:')),
+      ['天赋脚注:perfect_protector:PvE','天赋脚注:perfect_protector:PvP']);
     const input=all(host).find(e=>e.id==='equipment-body');assert(input);
     const before=input.value;input.value='TEST 本地补充';await input.emit('input');
     assert.equal(root.dataset.dirty,'true','Editing prose must enable saving');

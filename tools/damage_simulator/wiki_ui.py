@@ -15,10 +15,9 @@ import webbrowser
 from PIL import Image
 
 from tools.search_index import search_index
-from tools.asset_import.native_icons import native_binding
+from tools.asset_import.native_icons import CATALOG as NATIVE_ICONS
 from tools.equipment.native import parameter
 from tools.equipment.weapons_native import WeaponNative
-from tools.skills.media import Media, mask, png, sprite_id
 from .__main__ import ROOT, OUTPUT, SCOPE
 from .combat_catalog import COMBAT
 from .prototype_view import VIEW
@@ -79,51 +78,49 @@ UI_ICON_FILENAMES = {
     'proto:bg2': 'TD2-UI-PrototypeBG2-Pattern.png',
     'proto:quality': 'TD2-UI-PrototypeQuality-Pattern.png',
 }
-SCHEMATIC_MARKER_SPRITES = (
-    ('schematic:add', 'hunter/ui/spritesheets/ui_generic_menu_spritesheet_3.spritesheet', 923041048, (640, 640, 768, 768)),
-    ('schematic:replace', 'hunter/ui/spritesheets/ui_generic_menu_spritesheet_3.spritesheet', 675806809, (768, 640, 896, 768)),
-    ('schematic:scale', 'hunter/ui/spritesheets/ui_generic_menu_spritesheet_3.spritesheet', 815563604, (896, 640, 1024, 768)),
-)
+UI_ICON_REFS = {
+    'star': 'td2-ui-damage-simulator-star-icon',
+    'equipped:primary': 'td2-ui-damage-simulator-equipped-primary-icon',
+    'equipped:secondary': 'td2-ui-damage-simulator-equipped-secondary-icon',
+    'equipped:sidearm': 'td2-ui-damage-simulator-equipped-sidearm-icon',
+    'schematic:add': 'td2-ui-damage-simulator-ui-generic-menu-spritesheet3923041048-icon',
+    'schematic:replace': 'td2-ui-damage-simulator-ui-generic-menu-spritesheet3675806809-icon',
+    'schematic:scale': 'td2-ui-damage-simulator-ui-generic-menu-spritesheet3815563604-icon',
+}
 
 
-def add_equipment_talent_icons(combat, prototype, manifest, crops):
-    """Bind equipment grants and set effects by native UID, including inherited sprites."""
+def add_equipment_talent_icons(combat, prototype, manifest, by_id, register):
+    """Bind item grants and set effects to their registered talent or shared logo."""
     uids = {uid for grants in combat['grants'].values() for kind, group in grants.items()
             if kind != 'specialization' for uid in group}
     uids.update(effect['id'].rsplit('_', 1)[-1].upper()
                 for item in combat['sets'].values() for effect in item['effects'] if effect['value'] is None)
-    game = WeaponNative(ROOT / 'resources/game/current/raw_files')
     talents = manifest['talents']
-    sheets = defaultdict(lambda: defaultdict(list))
-    for uid in sorted((uids & combat['talents'].keys()) - talents.keys()):
-        talent = combat['talents'][uid]
-        (sheet, sid), _ = native_binding(game, {'source': talent['source'], 'uid': uid})
-        key = sheet + '#' + str(sid)
-        sprite = prototype['sprites'].get(key)
-        if sprite:
-            ref = next(iter(sprite['asset_refs']), key)
-            talents[uid] = manifest['prototypeAssets'][ref]
+    bindings = {}
+    for ref, recipe in json.loads((ROOT / NATIVE_ICONS).read_bytes())['assets'].items():
+        for definition in recipe.get('definitions', []):
+            uid = definition['uid'].upper()
+            if uid in uids and bindings.setdefault(uid, ref) != ref:
+                raise ValueError('Ambiguous equipment talent icon: ' + uid)
+    # The serialized manifest determines the Wiki data page's content hash.
+    granted = sorted(uids & combat['talents'].keys())
+    for uid in granted:
+        if uid in talents:
+            continue
+        ref = bindings.get(uid)
+        if not ref and uid in prototype['replacementTalents']:
+            sprite = prototype['replacementTalents'][uid]['sprite']
+            ref, = prototype['sprites'][sprite]['asset_refs']
+        if ref:
+            register(talents, uid, by_id[ref]['source'])
+        elif uid == 'B00501356A46875E00037922C2B385C7':
+            # This secondary grant references the absent native map glyph -936392079.
+            talents[uid] = None
         else:
-            sheets[sheet][sid].append(uid)
-
-    media = Media(ROOT)
-    for sheet, cells in sheets.items():
-        _, _, atlas = media.atlas(sheet, set(cells))
-        for sid, owners in cells.items():
-            if sid not in atlas:
-                # This equipment talent references a missing map glyph in build 26862566.
-                if owners == ['B00501356A46875E00037922C2B385C7'] and sid == -936392079:
-                    talents[owners[0]] = None
-                    continue
-                raise ValueError(f'Missing talent sprite {sheet}#{sid} for {owners}')
-            url = f'assets/talent-sprites/{Path(sheet).stem}-{sid}.png'
-            if crops is not None:
-                crops.setdefault(sheet, {})[sid] = (url, atlas[sid][1])
-            for uid in owners:
-                talents[uid] = url
+            raise ValueError('Unregistered equipment talent icon: ' + uid)
 
     by_name = defaultdict(set)
-    for uid in uids & combat['talents'].keys():
+    for uid in granted:
         by_name[combat['talents'][uid]['name']].add(talents.get(uid))
     for name, paths in by_name.items():
         if len(paths) == 1 and None not in paths:
@@ -153,7 +150,7 @@ def talent_display_parameters():
     return result
 
 
-def build_asset_manifest(prototype_crops=None):
+def build_asset_manifest():
     reg_data = json.loads(REGISTRY.read_text(encoding='utf-8'))
     rec_data = json.loads(RECORDS.read_text(encoding='utf-8'))
     exotic_talents = {
@@ -185,16 +182,17 @@ def build_asset_manifest(prototype_crops=None):
                 data = row.get('data', row)
                 if uid := data.get('装备UID'):
                     english_names[uid.upper()] = data.get('英文原名') or data.get('英文名称') or english_names.get(uid.upper())
+    sources = {e['source'] for e in by_id.values()}
     referenced = set()
 
     def register(target_dict, key, asset_path):
         if not asset_path:
             return
         full = ROOT / asset_path
-        if full.is_file() and not full.is_symlink() and not full.is_junction():
-            rel = asset_path.replace('\\', '/')
-            target_dict[key] = rel
-            referenced.add(rel)
+        if asset_path not in sources or not full.is_file() or full.is_symlink() or full.is_junction():
+            raise ValueError('Missing registered calculator asset: ' + asset_path)
+        target_dict[key] = asset_path
+        referenced.add(asset_path)
 
     for eid, ent in entities.items():
         kind = ent.get('kind')
@@ -246,21 +244,8 @@ def build_asset_manifest(prototype_crops=None):
         register(ui_icons, key, by_rel.get(rel))
     for key, fname in UI_ICON_FILENAMES.items():
         register(ui_icons, key, by_filename.get(fname))
-    ui_icons['star'] = 'assets/ui/star.png'
-    equipped_sheet = 'hunter/ui/spritesheets/ui_inventory_equipped_spritesheet.spritesheet'
-    for slot, name, origin in [('primary', 'equipped_primary', (64, 0)),
-                               ('secondary', 'equipped_secondARY', (64, 128)),
-                               ('sidearm', 'equipped_sidearm', (192, 0))]:
-        url = f'assets/inventory/equipped-{slot}.png'
-        ui_icons['equipped:' + slot] = url
-        if prototype_crops is not None:
-            x, y = origin
-            prototype_crops.setdefault(equipped_sheet, {})[sprite_id(name)] = (url, (x, y, x + 64, y + 128))
-    for key, sheet, sid, bounds in SCHEMATIC_MARKER_SPRITES:
-        url = f'assets/prototype-sprites/{Path(sheet).stem}-{sid}.png'
-        ui_icons[key] = url
-        if prototype_crops is not None:
-            prototype_crops.setdefault(sheet, {})[sid] = (url, bounds)
+    for key, ref in UI_ICON_REFS.items():
+        register(ui_icons, key, by_id[ref]['source'])
 
     # Real per-talent icons (by uppercase native UID and by Chinese talent name)
     talents_by_uid = {}
@@ -295,48 +280,20 @@ def build_asset_manifest(prototype_crops=None):
 
     prototype_data = json.loads(VIEW.read_bytes())
     prototype_assets = {}
-    for item in prototype_data['items'].values():
-        if ref := item['asset_ref']:
-            register(prototype_assets,ref,by_id[ref]['source'])
-        if image := item['image']:
-            register(prototype_assets,image,'resources/game/current/'+image)
-    for key,sprite in prototype_data['sprites'].items():
-        for ref in sprite['asset_refs']:
-            register(prototype_assets,ref,by_id[ref]['source'])
-        if not sprite['asset_refs']:
-            sheet = sprite['sheet']
-            url = 'assets/prototype-sprites/'+Path(sheet).stem+'-'+str(sprite['id'])+'.png'
-            prototype_assets[key] = url
-            if prototype_crops is not None:
-                prototype_crops.setdefault(sheet,{})[sprite['id']] = (url,tuple(sprite['bounds']))
+    for uid, item in prototype_data['items'].items():
+        ref = item['asset_ref']
+        register(prototype_assets, ref, by_id[ref]['source'])
+        target = weapons if item['layoutType'] == 'Weapon' else gear_art
+        target.setdefault(uid, prototype_assets[ref])
+    for sprite in prototype_data['sprites'].values():
+        ref, = sprite['asset_refs']
+        register(prototype_assets, ref, by_id[ref]['source'])
 
     combat = json.loads(COMBAT.read_bytes())['data']
-    for uid, item in prototype_data['items'].items():
-        sprite = prototype_data['sprites'].get(item['sprite'], {})
-        ref = item['asset_ref'] or item['image'] or next(iter(sprite.get('asset_refs', [])), item['sprite'])
-        if ref in prototype_assets:
-            target = weapons if item['layoutType'] == 'Weapon' else gear_art
-            target.setdefault(uid, prototype_assets[ref])
-
-    # Both Hana-U chest records specify the very same male AND female appearance.
-    # Only the ordinary owner's filename has a baked inventory render for that mesh.
-    wizard = '40EFA9D56A9ECB1E000395BAEE0D0B53'
-    hana = '4CDCE5B25A9FB7290008687A19794C5D'
-    if not prototype_data['items'][wizard]['image']:
-        game = WeaponNative(ROOT / 'resources/game/current/raw_files')
-        item_path = 'hunter/game system data/juice/item/player_gear_chest_q_01'
-        named = game.record(item_path + '_named.mitem', wizard)
-        base = game.record(item_path + '.mitem', hana)
-        for field in ('myMaleVisualGearName', 'myFemaleVisualGearName'):
-            if not game.scalar(named, field) or game.scalar(named, field) != game.scalar(base, field):
-                raise ValueError('Review the inventory render for the named Hana-U chest')
-        gear_art[wizard] = gear_art[hana]
     if missing := combat['items'].keys() - gear_art.keys():
         raise ValueError(f'Missing inventory art for {sorted(missing)}')
 
     for source in sorted((set(gear_art.values()) | set(weapons.values())) - art_fit.keys()):
-        if source not in referenced:
-            continue  # Atlas fallback icons already use their sprite cell.
         with Image.open(ROOT / source) as image:
             box = image.convert('RGBA').getchannel('A').getbbox()
             if not box:
@@ -378,7 +335,7 @@ def build_asset_manifest(prototype_crops=None):
             'threatGuide': next(e['title'] for e in entries if e['id'] == 'site-threat-calculator-guide'),
         },
     }
-    add_equipment_talent_icons(combat, prototype_data, manifest, prototype_crops)
+    add_equipment_talent_icons(combat, prototype_data, manifest, by_id, register)
     return manifest, referenced, search_index(aliases)
 
 
@@ -448,9 +405,7 @@ def build():
         if not original.is_file() or original.read_bytes() != stale.read_bytes():
             raise ValueError('Unexpected dictionary in static output; select a fresh build directory')
         stale.unlink()
-    crops = {}
-    manifest, referenced, search = build_asset_manifest(crops)
-    files['assets/ui/star.png'] = ROOT / 'resources/game/current/images/hunter/baked/ui/loose_icons/locstring_icons/globalevents_starfilled.png'
+    manifest, referenced, search = build_asset_manifest()
     files.update({rel: ROOT / rel for rel in referenced})
     for rel, src in files.items():
         if (not src.is_file() or src.is_symlink() or src.is_junction()
@@ -479,14 +434,6 @@ for (const root of document.querySelectorAll('[data-calculator="{tool}"]')) {{
   mount(root, async () => (await import('../wiki-ui/{entry}.mjs')).start);
 }}
 """.encode()
-    media = Media(ROOT)
-    for sheet, targets in crops.items():
-        atlas, _, cells = media.atlas(sheet, set(targets), {sid: bounds for sid, (_, bounds) in targets.items()})
-        for sid, (url, bounds) in targets.items():
-            if cells[sid][1] != bounds or url in payloads or url in files:
-                raise ValueError('Invalid or duplicate sprite crop: ' + url)
-            cell = atlas.crop(bounds)
-            payloads[url] = png(mask(cell) or cell.convert('RGBA'))
     allowed = files.keys() | payloads.keys()
     for group, entries in manifest.items():
         if group in ('armorPicker', 'pages'):

@@ -11,6 +11,14 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class IconParserBudgetTests(unittest.TestCase):
+    def test_talents_request_native_images_and_preserve_other_icon_sizes(self):
+        for confirmed in (True, False):
+            icon={'wiki_file':'Test.png','confirmed_on_wiki':confirmed}
+            self.assertIn('[[File:Test.png|link=', wikitext_icon('talent/test',icon))
+            self.assertIn('|80x80px|', wikitext_icon('state/proficient',icon))
+            self.assertIn('|24x24px|', wikitext_icon('state/random',icon))
+            self.assertIn('|64x64px|', wikitext_icon('equipment_slot/mask',icon))
+
     def test_confirmed_icons_do_not_spend_existence_checks(self):
         for key in ('equipment_slot/mask', 'state/proficient', 'talent/test'):
             rendered = wikitext_icon(key, {'wiki_file': 'Test.png', 'confirmed_on_wiki': True})

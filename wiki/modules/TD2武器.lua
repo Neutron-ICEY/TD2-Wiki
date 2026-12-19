@@ -1,4 +1,5 @@
 local p = {}
+local mapping = require('Module:TD2资料映射')
 local records = require('Module:TD2资料记录')
 local function esc(v) return tostring(v or ''):gsub('&','&amp;'):gsub('<','&lt;'):gsub('>','&gt;'):gsub('"','&quot;') end
 local function num(v)
@@ -240,10 +241,16 @@ local function weaponGallery(frame,title,items,level,target)
         local name=item.name or item['装备名称']
         -- Only a link to the weapon page needs a name; gallery art is otherwise decorative beside its caption.
         local link=target and '|link='..target..'|alt='..esc(name) or '|link=|alt='
-        local art=item.image and '<div class="td2-weapon-skin-art">[[File:'..item.image..'|256px'..link..']]</div>' or ''
-        cards[#cards+1]='<li class="td2-weapon-skin-card td2-frame td2-surface">'..corners..art..'<div class="td2-weapon-skin-name">'..frame:preprocess(name)..'</div></li>'
+        local artClass=item.swatch and 'td2-weapon-skin-art td2-skin-swatch' or 'td2-weapon-skin-art'
+        local art=item.image and '<div class="'..artClass..'">[[File:'..item.image..'|256px'..link..']]</div>' or ''
+        local english=mapping.english(name,item.en or item['英文原名'])
+        local caption='<div class="td2-weapon-skin-name">'..frame:preprocess(name)..'</div>'
+        if english then caption=caption..'<div class="td2-weapon-skin-en" lang="en">'..esc(english)..'</div>' end
+        cards[#cards+1]='<li class="td2-weapon-skin-card td2-frame td2-surface">'..corners..art..'<div class="td2-skin-copy">'..caption..'</div></li>'
     end
-    return section(title,'<ul class="td2-weapon-skins">'..table.concat(cards)..'</ul>',level)
+    if target then return section(title,'<ul class="td2-weapon-skins">'..table.concat(cards)..'</ul>',level) end
+    return '<div class="td2-skin-block"><div class="a-sh td2-looks-heading" role="heading" aria-level="'..level..'">'..title..'</div>'
+        ..'<ul class="td2-weapon-skins td2-skin-gallery">'..table.concat(cards)..'</ul></div>'
 end
 local function mods(frame,r,level,entities)
     local out={}
@@ -285,7 +292,7 @@ local function sources(frame,r,subject,data)
     end
     local fact=data.acquisition[subject]
     local shared=require('Module:TD2品牌投影')
-    local equipment=fact and heading('武器获取')..shared.acquisition({args={source_subject=subject}}) or ''
+    local equipment=heading('武器获取')..shared.acquisition({args={source_subject=subject}})
     if r.kind=='signature' then return equipment end
     local out={};local blueprintRows={}
     local labels={craft='制作图纸',reconfigure='重新配置图纸',conversion='外观转换图纸'}
@@ -304,11 +311,12 @@ local function sources(frame,r,subject,data)
         local list=table.concat(blueprintRows)
         if r.kind=='exotic' then list='<dl class="td2-ordinary-blueprints">'..list..'</dl>' end
         out[#out+1]=heading('武器图纸')..list
+    else
+        local status=fact and fact.hasBlueprint==false and frame:expandTemplate{title='品牌图纸列表',args={['列表']='无制作图纸'}} or '暂无获取资料'
+        out[#out+1]=heading('武器图纸')..'<p>'..status..'</p>'
     end
-    if fact then
-        out[#out+1]=heading('图纸获取')..'<div class="td2-acquisition-result">'..shared.blueprintSource({args={source_subject=subject},expandTemplate=function(_,spec)return frame:expandTemplate(spec) end})..'</div>'
-        out[#out+1]=equipment
-    end
+    out[#out+1]=heading('图纸获取')..'<div class="td2-acquisition-result">'..shared.blueprintSource({args={source_subject=subject},expandTemplate=function(_,spec)return frame:expandTemplate(spec) end})..'</div>'
+    out[#out+1]=equipment
     return table.concat(out,'<div class="td2-divider-soft"></div>')
 end
 local function expertiseCap(r)
@@ -394,11 +402,13 @@ function p.render(frame)
             end
         end
         local quality=(r.kind=='exotic' or r.kind=='signature') and 'exotic' or 'high_end'
-        local qualityName=r.kind=='signature' and '特有武器' or r.kind=='exotic' and '奇特' or '顶级'
+        local qualityName=r.kind=='signature' and '特有武器' or r.kind=='exotic' and '奇特' or named and '具名' or '顶级'
         local iconKey=r.kind=='signature' and signatureIcons[r.specialization.uid] or groupIcons[r.group]
         local typeIcon=frame:expandTemplate{title='TD2图标',args={['类别']='weapon',['键']=iconKey}}
-        out[#out+1]='<div class="td2-brand-top"><div class="td2-brand-name-en" lang="en">'..esc(r['英文原名'])..'</div><div class="td2-brand-bonus-header">'..frame:expandTemplate{title='品牌套装信息框',args={['套装全称']=r['装备名称'],['品质']=quality,['品质名称']=qualityName,['品质图标内容']=typeIcon,['图标内容']=art,['附加类']='td2-weapon-infobox',['章节标题']=named and '是' or '否'}}..'</div></div>'
-        out[#out+1]=require('Module:TD2资料映射').nameNotice(frame,r['装备UID'],named)
+        local english=mapping.english(r['装备名称'],r['英文原名'])
+        local subtitle=english and '<div class="td2-brand-name-en" lang="en">'..esc(english)..'</div>' or ''
+        out[#out+1]='<div class="td2-brand-top">'..subtitle..'<div class="td2-brand-bonus-header">'..frame:expandTemplate{title='品牌套装信息框',args={['套装全称']=r['装备名称'],['品质']=quality,['品质名称']=qualityName,['品质图标内容']=typeIcon,['图标内容']=art,['附加类']='td2-weapon-infobox',['章节标题']=named and '是' or '否'}}..'</div></div>'
+        out[#out+1]=mapping.nameNotice(frame,r['装备UID'],named)
         if r.description and r.description~='' then out[#out+1]='<p class="td2-equipment-flavor">'..frame:preprocess(r.description):gsub('\n','<br>')..'</p>' end
         local sublevel=named and level or level+1
         local properties=section('核心数值',stats(r,entity.weapons[1])..namedStats(r,entity.weapons[1]),sublevel)..attributes(frame,r,sublevel)..section('天赋',talents(frame,r,effects,args),sublevel)..section('武器控制力',controls(frame,r)..charts(r),sublevel)..section('伤害递减',range(r),sublevel)..mods(frame,r,sublevel,data.entities)

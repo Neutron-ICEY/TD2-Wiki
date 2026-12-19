@@ -3,7 +3,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const {chromium} = require('playwright');
+const {launchChrome} = require('../tools/chrome.cjs');
 const dir = path.resolve(process.argv[2]);
 const shots = process.argv[3];
 const read = name => fs.readFileSync(path.join(dir, name), 'utf8');
@@ -23,7 +23,10 @@ const origin = 'http://127.0.0.1';
 const pageHtml = show => `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <style>${skin}\n${source('MediaWiki:Common.css')}\n${resources.get('Gadget:TD2Reader.css')}
   body{background:#191919;margin:0;color:white}main{margin:auto;width:94%;padding-top:24px}</style>
-  <body class="ns-0 ns-subject action-view"><main id="wiki-body">
+  <body class="ns-0 ns-subject action-view">
+  <header hidden id="skin-root" style="position:fixed;inset:0 0 auto;height:50px;z-index:99"></header>
+  <div hidden class="skin-subnav" style="position:fixed;inset:50px 0 auto;height:50px;z-index:98"></div>
+  <main id="wiki-body">
   <header id="firstHeading" class="page-header"><h1>${show ? title : '普通页面'}</h1></header>
   <div id="mw-content-text"><div class="mw-parser-output">
   ${show ? body : ''}</div></div></main><script>
@@ -122,7 +125,7 @@ async function checkPng(page) {
 
 async function run() {
   if (shots) fs.mkdirSync(shots);
-  const browser = await chromium.launch({channel:'msedge', chromiumSandbox:true});
+  const browser = await launchChrome({chromiumSandbox: true});
   try {
     const page = await browser.newPage({viewport:{width:1440,height:1080}, hasTouch:true, serviceWorkers:'block'});
     page.setDefaultTimeout(6000);
@@ -375,6 +378,21 @@ async function run() {
     await checkPng(page);
     await page.touchscreen.tap(5,5);
     await checkClosed();
+    // 灰机顶栏始终固定，二级导航在滚动时收起，两个高度可独立变化。
+    await page.setViewportSize({width:1280,height:720});
+    await page.evaluate(()=>{
+      document.querySelector('#skin-root').hidden=false;
+      document.querySelector('.skin-subnav').hidden=false;
+      window.scrollTo(0,document.querySelector('.ranking').getBoundingClientRect().top+scrollY+20);
+    });
+    for (const [top,expected] of [[50,100],[0,50]]) {
+      await page.locator('.skin-subnav').evaluate((el,t)=>{el.style.top=t+'px';window.scrollBy(0,12);},top);
+      await page.waitForFunction(y=>Math.abs(document.querySelector('.ranking .tl-bar').getBoundingClientRect().top-y)<1,expected);
+      assert.ok(await page.locator('.ranking .preview').evaluate(button=>{
+        const r=button.getBoundingClientRect();
+        return button.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2));
+      }));
+    }
     assert.deepEqual(errors, []);
     console.log('Tier list passed', browser.version());
   } finally { await browser.close(); }

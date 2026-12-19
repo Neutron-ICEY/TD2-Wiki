@@ -1,6 +1,6 @@
 // Serve the homepage, skill and page-actions previews under /site/, /skills/ and /actions/.
 const assert = require('node:assert/strict');
-const {chromium} = require('playwright');
+const {launchChrome} = require('../tools/chrome.cjs');
 
 async function arrowCenter(button) {
   // The old two-border arrow moved inside a stationary CSS box. Measure its visible pixels.
@@ -52,7 +52,7 @@ async function inspectNames(page, reduced = false) {
 
 async function check(base) {
   assert.equal(new URL(base).hostname, '127.0.0.1');
-  const browser = await chromium.launch({channel:'msedge', chromiumSandbox:true});
+  const browser = await launchChrome({chromiumSandbox: true});
   try {
     for (const width of [1440, 768, 390]) {
       const context = await browser.newContext({viewport:{width, height:900}, hasTouch:width === 390});

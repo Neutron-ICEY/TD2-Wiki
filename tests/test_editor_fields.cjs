@@ -8,12 +8,12 @@ test('all pages offer only human fields and body, while automatic facts stay in 
   const text=fs.readFileSync(e.source,'utf8'),session=local.create(text,[],catalog.options),dom=require('./editor-dom.cjs').create();
   mappedUI({...dom,session,api,onChange(){}});
   const nodes=dom.all(dom.container);
-  const notes=['装备组信息','奇特装备信息','武器信息'].includes(e.template)?e.effects.filter(r=>r.名称).length:0;
+  const notes=e.effects.filter(r=>r.名称).length;
   assert.deepEqual(nodes.filter(n=>n.tagName==='H2').map(n=>n.textContent),[...(notes?['天赋脚注']:[]),'其他资料','补充正文']);
   assert.equal(nodes.filter(n=>n.tagName==='TEXTAREA').length,notes+2);
   assert(!nodes.some(n=>['SELECT','DETAILS','BUTTON'].includes(n.tagName)));
   assert.equal(session.serialize().raw,text,e.source);
-  assert.deepEqual(Object.keys(session.summary),['template','title',...(['装备组信息','奇特装备信息','武器信息'].includes(e.template)?['talents']:[])]);
+  assert.deepEqual(Object.keys(session.summary),['template','title','talents']);
  }
 });
 

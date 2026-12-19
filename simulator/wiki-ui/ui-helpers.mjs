@@ -142,7 +142,7 @@ export const CONDITIONAL_TALENT_ENV = {
   braced:       {condKey: 'cover', onVal: true},
   alejandro:    {condKey: 'cover', onVal: true},
   future:       {condKey: 'armor', onVal: 1},
-  companion:    {condKey: 'allyDistanceM', onVal: 2},
+  companion:    {condKey: 'skillObjectDistanceM', onVal: 2},
   spotter:      {condKey: 'pulse', onVal: true},
   flatline:     {condKey: 'pulse', onVal: true},
   sadist:       {condKey: 'bleed', onVal: true},
@@ -242,10 +242,8 @@ export function isNonDpsTalent(def) {
 }
 
 export function el(tag, props = {}, ...children) {
-  if (tag === 'img' && props.src) {
-    const sprite = atlasImage(props);
-    if (sprite) return sprite;
-    if (props.src.startsWith('/assets/') || props.src.startsWith('/resources/')) props = {...props, src: assetUrl(props.src.slice(1))};
+  if (tag === 'img' && props.src?.startsWith('/assets/')) {
+    props = {...props, src: assetUrl(props.src.slice(1))};
   }
   const node = document.createElement(tag);
   if (typeof props === 'string') {
@@ -488,7 +486,7 @@ export function gearQualityKey(item, set) {
   return 'high_end';
 }
 
-import {assetUrl, atlasImage} from './platform.mjs';
+import {assetUrl} from './platform.mjs';
 export {assetUrl};
 
 export function gearIconUrl(manifest, item) {

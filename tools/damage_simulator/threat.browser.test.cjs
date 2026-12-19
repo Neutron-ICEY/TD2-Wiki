@@ -1,7 +1,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
 const path = require('node:path');
-const {chromium} = require('playwright');
+const {launchChrome} = require('../chrome.cjs');
 const {auditStorage, assertNoStorage} = require('./wiki_session.browser.cjs');
 
 const second = 1_000_000;
@@ -92,8 +92,9 @@ async function main() {
   const preview = packed && await require('./huiji/preview.cjs').preview(path.resolve(process.argv[3]));
   const url = packed ? new URL('/threat', preview.origin) : new URL(process.argv[2]);
   assert.equal(url.hostname, '127.0.0.1');
-  const browser = await chromium.launch({channel: 'msedge', headless: true, chromiumSandbox: true});
+  let browser;
   try {
+    browser = await launchChrome({chromiumSandbox: true});
     const context = await browser.newContext({viewport: {width: 1440, height: 1000}, acceptDownloads: true});
     await auditStorage(context, url.origin);
     const environment = new Set();
@@ -587,7 +588,7 @@ async function main() {
       assert.equal(await team.evaluate(n => n.open),false);
       assert.equal(await detailsHeading.evaluate(n => n.parentElement.open),false);
       await teamHeading.click();
-      assert.equal(await team.locator('.team-buff-row').count(),5);
+      assert.equal(await team.locator('.team-buff-row').count(),16);
       const dps = () => at('[data-sim=threatStats] > .tc-values b').last().innerText().then(v => Number(v.replaceAll(',','')));
       const prior = await dps();
       await team.getByRole('group',{name:/投机取巧/}).getByRole('button').nth(1).click(); await idle();
@@ -1694,7 +1695,7 @@ async function main() {
       throw error;
     }
   } finally {
-    await browser.close();
+    await browser?.close();
     if (preview) await new Promise(resolve => preview.server.close(resolve));
   }
 }

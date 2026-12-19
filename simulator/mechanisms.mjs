@@ -1,5 +1,6 @@
 import {unresolvedScope} from './talent-scope.mjs';
 import {grantOptions,nativeCategory,nativeStat,passiveStat} from './catalog.mjs';
+import {teamRole} from './team-effects.mjs';
 
 const adapters = {
   talent_specialization_technician_dismantling_tier1:'dismantling',talent_specialization_technician_dismantling_tier2:'dismantling',
@@ -103,7 +104,8 @@ const notes = {
   patriotChest:'缩短旗色轮换间隔。',patriotPack:'增加红旗目标的承伤修正。',
   virtuoso:'按击杀距离分别授予限时类别武伤和爆头伤害，交替击杀达到门槛后进入合奏。',virtuosoChest:'提升两组类别武伤。',virtuosoPack:'减少合奏所需层数。',
   camaraderie:'追踪目标标记与本人贡献的武器击杀，每次合格击杀只计一位参与者，并按原生间隔衰减。',camaraderieChest:'提高同时标记上限。',camaraderiePack:'提高每层武伤。',
-  bond:'按场景给定的盟友距离增加暴击伤害。部署物位置与团队回复不在普通输出中。',ridgeway:'近距命中施加出血。仅用已指定的状态时长，不推算出血跳伤或自身修复。',
+  bond:'范围内有盟友或技能物品时增加暴击伤害，取最高一档。',ridgeway:'近距命中施加出血。仅用已指定的状态时长，不推算出血跳伤或自身修复。',
+  startling:'压制后增加对离开掩体目标的伤害，与队友提供的惊愕取最高值。',
   adaptation:'逐次命中、击杀与场景受击累积红蓝层，满层转换武伤。',firmIntent:'单弹丸合格命中消耗强制爆头并进入冷却。多弹丸及特殊部位顺序未确认，保留原命中分布。',
   umbra:'在掩体内按秒积层，出掩体后获得暴伤和射速并按移动状态衰减。装甲恢复不产生武器伤害。',umbraChest:'增加弃暗层数上限和掩体内每秒增量。',
   apexProtocol:'普通武器命中累积基础层，达到门槛后刷新限时武伤与技能分阶。基础衰减按未部署守护者计算。',apexChest:'加成满层期间，技能命中实际目标后限时增强伤害。',
@@ -201,7 +203,7 @@ const notes = {
   flatline:'对脉冲目标增伤。达到击杀次数后下个合格命中施加脉冲，命中后的持续时间由场景指定。',
 };
 const handlingInputs=new Set(['WeaponRecoilKickModBonus','WeaponRecoilModBonus','WeaponSpreadSizeModBonus','WeaponAccuracyModBonus','WeaponSwitchingSpeedModBonus']);
-const actionOnly = new Set(['determined','perfectDetermined','finisher','busyBee','exchange','versatile','strega','scorpio','ironLung','dreadEdict','pakhan','alejandro','blossom','precisionStrike','convergence','mosquito','pandora','boomerang','lucky','headhunter','binary','bulletKing','charge','plague','negotiator','overflow','measured','optimist','ranger','coyote','strikerChest','strikerPack','negotiatorChest','negotiatorPack','futureChest','passive','itemCount','startling','mantis','shroud','vindicator','rabidD50','primaDonna','bighorn','firstBlood','ganglandHit','dragonsBreath','confirmExecute','voracious','diamondback','roamingShot']);
+const actionOnly = new Set(['determined','perfectDetermined','finisher','busyBee','exchange','versatile','strega','scorpio','ironLung','dreadEdict','pakhan','alejandro','blossom','precisionStrike','convergence','mosquito','pandora','boomerang','lucky','headhunter','binary','bulletKing','charge','plague','negotiator','overflow','measured','optimist','ranger','coyote','strikerChest','strikerPack','negotiatorChest','negotiatorPack','futureChest','passive','itemCount','bond','startling','mantis','shroud','vindicator','rabidD50','primaDonna','bighorn','firstBlood','ganglandHit','dragonsBreath','confirmExecute','voracious','diamondback','roamingShot']);
 const itemCounts=new Set(['talent_exotic_backpack_ninjabike','talent_exotic_backpack_ninjabike_messenger']);
 // Reviewed native effects with no weapon output. A missing adapter alone says nothing about damage.
 const nonWeaponEffects = new Set([
@@ -246,11 +248,11 @@ export const setTalentParents = {
   patriotChest:'patriot',patriotPack:'patriot',virtuosoChest:'virtuoso',virtuosoPack:'virtuoso',
   camaraderieChest:'camaraderie',camaraderiePack:'camaraderie',
 };
-const binaryGearEffects = ['afterburn','dismantling','patriotChest','patriotPack','virtuosoChest','virtuosoPack','camaraderieChest','camaraderiePack','ridgeway','firmIntent','bond','throttleChest','throttlePack','directiveChest','hotshotPack','hotshotChest',
+const binaryGearEffects = ['afterburn','dismantling','patriotChest','patriotPack','virtuosoChest','virtuosoPack','camaraderieChest','camaraderiePack','ridgeway','firmIntent','throttleChest','throttlePack','directiveChest','hotshotPack','hotshotChest',
   'breakingChest','breakingPack','hunterChest','hunterPack','eclipseChest','eclipsePack','courtesy','courtesyChest','eclipse','umbraChest','apexChest','invested','headConfuse','trauma'];
 const noCharge=new Set([...binaryGearEffects,'passive','itemCount','glass','strikerChest','strikerPack','heartbreakerChest','heartbreakerPack',
   'negotiatorChest','negotiatorPack','futureChest','ranger','bulletKing','parkour','preservation','caduceus','salvage','lucky',
-  'startling','mantis','shroud','vindicator','rabidD50','primaDonna','firstBlood','ganglandHit','dragonsBreath','confirmExecute','diamondback','roamingShot']);
+  'mantis','shroud','vindicator','rabidD50','primaDonna','firstBlood','ganglandHit','dragonsBreath','confirmExecute','diamondback','roamingShot']);
 export function describeTalent(catalog,uid) {
   const row=catalog.combat.talents[uid];
   if (!row) throw new TypeError('未知天赋 '+uid);
@@ -274,6 +276,7 @@ export function describeTalent(catalog,uid) {
   const pending=row.lineageIssue?'继承链待确认 '+row.lineageIssue:row.missingGraphs?.length?'缺少所引用的原生脚本 '+row.missingGraphs.join('、'):
     row.graphs.length?'技能脚本的监听、条件或写入尚未适配':row.rules.length?'原生规则的触发条件及结算尚未适配':'所授属性的武器输出消费者尚未确认';
   return {uid,name:row.name,native:row.native,adapter,status,outsideWeaponDps,displayTag,hasDynamicState:!!adapter && !noCharge.has(adapter),source:row.source,features:row.features,
+    ...teamRole(key,adapter),
     ...(scope && {scope:scope.category}),
     reason:scope?.reason??(signatureOnly?'可解析特有武器的专精属性。普通武器不享受这项加成，特有武器射击路径尚未开放。':
       handlingOnly?'原生操控属性已计入配装来源。战斗使用场景给定的命中率和切换耗时。':

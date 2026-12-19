@@ -182,6 +182,12 @@ def collect(root, catalog, entries, reuse=None):
                     raise ValueError('Native icon sprite missing: ' + identity)
                 name, coords = cells[uid]
                 region = image.crop(coords)
+                if 'mask_channel' in recipe:
+                    # Some opaque RGBA menu sheets store independent masks in their colour channels.
+                    channel = recipe['mask_channel']
+                    if channel not in ('R', 'G', 'B') or channel not in region.getbands():
+                        raise ValueError('Invalid native mask channel: ' + identity)
+                    region = region.getchannel(channel)
                 if identity in foregrounds:
                     foreground_sheet, foreground_id = foregrounds[identity]
                     atlas, foreground_texture, sprites = atlases[foreground_sheet]
@@ -197,6 +203,8 @@ def collect(root, catalog, entries, reuse=None):
                 else:
                     content = png(canvas(region, recipe))
             sources.update(('raw_files/' + sheet + '.decompiled', texture))
+            if 'mask_channel' in recipe:
+                info['mask_channel'] = recipe['mask_channel']
             info.update(sheet=sheet, sprite_id=uid, sprite=name, bounds=list(coords),
                         inputs={path: checksum(path) for path in sorted(sources)})
         payloads[identity] = content
@@ -263,7 +271,7 @@ def install(root, review):
                      en=entry['naming']['english_label'], conversion=catalog[identity]['format'],
                      provenance={'crop_box':record.get('bounds')},
                      inputs=[{'path':p,'sha256':sha} for p,sha in record['inputs'].items()])
-        for key in ('image_source_kind', 'composition'):
+        for key in ('image_source_kind', 'composition', 'mask_channel'):
             if key in record:
                 proof['provenance'][key] = record[key]
         if source:

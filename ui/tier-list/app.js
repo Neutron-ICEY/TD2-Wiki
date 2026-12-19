@@ -17,6 +17,25 @@ document._td2BrandSetsRuntime.mountTierList = function (root) {
   const drafts = new Map();
   let tab, draft, items, selected, drag, toastTimer, copying = false;
 
+  // 灰机的二级导航在滚动时折叠到主顶栏后面，吸顶位置取两者可见下沿。
+  const headers = [...document.querySelectorAll('#skin-root, .skin-subnav')];
+  if (headers.length) {
+    const toolbar = $('.ranking .tl-bar');
+    function alignToolbar() {
+      let top = 0;
+      for (const header of headers) {
+        if (getComputedStyle(header).position !== 'fixed') continue;
+        top = Math.max(top, header.getBoundingClientRect().bottom);
+      }
+      const offset = Math.ceil(top) + 'px';
+      if (toolbar.style.top !== offset) toolbar.style.top = offset;
+    }
+    alignToolbar();
+    window.addEventListener('scroll', alignToolbar, {passive:true, signal});
+    window.addEventListener('resize', alignToolbar, {signal});
+    for (const header of headers) header.addEventListener('transitionend', alignToolbar, {signal});
+  }
+
   function el(tag, cls, text) {
     const node = document.createElement(tag);
     node.className = cls;

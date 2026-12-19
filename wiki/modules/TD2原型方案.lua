@@ -51,25 +51,20 @@ end
 
 local function effectLines(row)
   local lines = {}
-  local ratios, ratioValue = 0, nil
+  local previous, count
   for _, e in ipairs(row.effects) do
     if e.op == 'add' then
       lines[#lines + 1] = '<span class="td2-proto-op">新增</span>' .. e.attribute .. ' <span class="td2-text-orange">' .. grouped(e.value) .. '</span>'
-    elseif e.op == 'replace' then
-      lines[#lines + 1] = '<span class="td2-proto-op">替换为</span>' .. e.attribute ..
-        (e.value and (' <span class="td2-text-orange">' .. grouped(e.value) .. '</span>') or '')
-    else
-      ratios = ratios + 1
-      if ratioValue and ratioValue ~= e.value then
-        lines[#lines + 1] = '<span class="td2-proto-op">数值比例</span><span class="td2-text-orange">' .. e.value .. '</span>'
-      else
-        ratioValue = e.value
-      end
+    elseif e.op == 'replace' or e.op == 'replaceCore' then
+      local title = e.op == 'replaceCore' and '主属性替换为' or '次属性替换为'
+      lines[#lines + 1] = '<span class="td2-proto-op">' .. title .. '</span>' .. e.attribute ..
+        ' <span class="td2-text-orange">' .. grouped(e.value) .. '</span>'
+    elseif e.op == 'percentile' then
+      count = previous == e.value and count + 1 or 1
+      previous = e.value
+      lines[#lines + (count == 1 and 1 or 0)] = '<span class="td2-proto-op">校准</span>' ..
+        count .. ' 条属性至原型范围的 <span class="td2-text-orange">' .. e.value .. '</span>'
     end
-  end
-  if ratioValue then
-    lines[#lines + 1] = '<span class="td2-proto-op">数值比例</span>' .. (ratios > 1 and (ratios .. ' 条设为 ') or '设为 ') ..
-      '<span class="td2-text-orange">' .. ratioValue .. '</span>'
   end
   if row.talent then
     lines[#lines + 1] = '<span class="td2-proto-op">替换天赋</span>' ..

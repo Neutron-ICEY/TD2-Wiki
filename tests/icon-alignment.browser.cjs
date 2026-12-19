@@ -5,7 +5,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const {pathToFileURL} = require('node:url');
-const {chromium} = require('playwright');
+const {launchChrome} = require('../tools/chrome.cjs');
 const {preview} = require('../tools/damage_simulator/huiji/preview.cjs');
 
 function measure(scope) {
@@ -36,6 +36,7 @@ function measure(scope) {
       ['.td2-callout','.td2-callout-body','.td2-callout-icon'],
       ['.td2-home-news-caption',':scope > div','.td2-home-event-icon'],
       ['.mk-head','.mk-title','.mk-head-ico'],
+      ['.mk-row.mk-roll',':scope > .mk-select','.mk-ico'],
       ['.media','.media-body','.media-left'],
       ['.td2-navbox-card','.td2-navbox-name','.td2-navbox-icon']
     ];
@@ -144,7 +145,7 @@ async function run() {
     assert(slugs.includes(slug+'.html'),slug);
   const rows = [];
   const errors = [];
-  const browser = await chromium.launch({channel:'msedge'});
+  const browser = await launchChrome();
   let server;
   try {
     const control = await browser.newPage();

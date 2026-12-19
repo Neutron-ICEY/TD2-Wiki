@@ -111,6 +111,10 @@ for (const readyState of ["loading", "interactive", "complete"]) {
    mw:{hook(name) { assert.equal(name,"wikipage.content"); return {add(callback) { hooks.push(callback); }}; }}};
  vm.runInNewContext(source,env);
  if(readyState === "loading") {
+   // Earlier content hooks and mutations can arrive before the last table row.
+   hooks[0]([root]);
+   mutations[0]([{addedNodes:[root]}]);
+   vm.runInNewContext(source,env);
    assert.equal(doc.querySelectorAll(".td2-brand-mode-controls").length,0);
    assert.equal(listeners.DOMContentLoaded.length,1);
    doc.readyState="interactive";listeners.DOMContentLoaded.forEach(callback => callback());

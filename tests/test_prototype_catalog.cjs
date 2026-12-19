@@ -228,13 +228,16 @@ test('schematic add, replace and replaceValues use declared targets and native m
     near(added.weapon.panel.rpm,base.weapon.panel.rpm*(1+extra));
     near(added.static.burstDps,added.shot.perShot*1e6/added.clock.spacingUs);
     assert.equal(added.average.effective>base.average.effective,extra>0);
-    layout('Reliant',mode,{'replace:0':2,'replaceValues:0':2});
+    layout('Reliant',mode,{'replace:0':2,'replaceValues:0':0});
     const params=api.prototypeSchematicParameters(db,gun.prototype.layout.uid,mode);
     const replaced=api.simulate(combat,b,s);
-    near(replaced.weapon.sums.typeDamage,base.weapon.sums.typeDamage);
-    near(replaced.weapon.panel.criticalDamage,base.weapon.panel.criticalDamage+params.replace[0].value*params.replaceValues[0].value);
+    const pick=gun.prototype.attributes[0];
+    near(replaced.weapon.sums.typeDamage,api.prototypeAttributeRoll(db,gun.uid,0,pick.attribute,pick.pool,mode==='PvE'?.8:0));
+    near(replaced.weapon.panel.criticalDamage,base.weapon.panel.criticalDamage+params.replace[0].value);
     assert.equal(replaced.weapon.sums.criticalChance,undefined);
     assert.ok(replaced.static.burstDps<base.static.burstDps);
+    gun.prototype.layout.targets['replaceValues:0']=2;
+    assert.throws(()=>api.resolveFighter(combat,b),/Invalid schematic target replaceValues:0/);
   }
   layout('Reliant','PvE',{'replace:0':999});
   assert.throws(()=>api.resolveFighter(combat,b),/schematic target/);
@@ -259,38 +262,43 @@ test('skipping the first Jackpot replacement leaves the first legal slot availab
   }
 });
 
-test('skipping Knightfall scaling preserves the weapon roll and still grants its armor damage',()=>{
+test('skipping Knightfall calibration preserves the weapon roll and still grants its armor damage',()=>{
   const b=buildFor(), gun=b.weapons.primary, base=api.resolveFighter(combat,b);
   const uid=identify(db.layouts,'Knightfall'), params=api.prototypeSchematicParameters(db,uid);
   gun.prototype.layout={uid,targets:{'replaceValues:0':'skip'}};
   const skipped=api.resolveFighter(combat,b);
   assert.equal(skipped.sums.typeDamage,base.sums.typeDamage);
   near(skipped.sums.armorDamage,(base.sums.armorDamage??0)+params.add[0].value);
-  delete gun.prototype.layout.targets;
+  gun.prototype.layout.targets={'replaceValues:0':2};
   const applied=api.resolveFighter(combat,b);
   assert.equal(applied.sums.typeDamage,base.sums.typeDamage);
-  near(applied.sums.criticalChance,base.sums.criticalChance*params.replaceValues[0].value);
+  const pick=gun.prototype.attributes[2];
+  near(applied.sums.criticalChance,api.prototypeAttributeRoll(db,gun.uid,2,pick.attribute,pick.pool,.8));
   assert.equal(applied.sums.armorDamage,skipped.sums.armorDamage);
 });
 
-test('laboratory targets exclude every core and retain explicit skips in the prototype editor',async()=>{
+test('laboratory reserves each slot once, permits both weapon cores for calibration and retains skips',async()=>{
   const {restorePrototypeEditors,buildEquippedPrototype}=await import('../simulator/wiki-ui/prototype-state.mjs');
   const {resolvePrototypeSlots}=await import('../simulator/prototype-equipment.mjs');
   const b=buildFor(), gun=b.weapons.primary, chest=b.gear.chest=prototypeItem(chestUid);
   for (const [piece,name,cores] of [[gun,'Reliant',[0,1]],[chest,'Jackpot',[0]]]) {
     const opts=api.prototypeOptions(db,piece.uid);
     assert.deepEqual(opts.attributes.filter(s=>s.isCoreAttribute).map(s=>s.index),cores);
-    assert.ok(opts.attributes.filter(s=>s.isCoreAttribute).every(s=>!s.schematicReplaceable));
+    assert.ok(opts.attributes.filter(s=>s.isCoreAttribute).every(s=>s.schematicReplaceable));
     piece.prototype.layout={uid:identify(db.layouts,name),targets:{}};
     const resolved=resolvePrototypeSlots(db,piece.uid,piece.prototype);
     for (const step of resolved.steps) {
+      if (step.op==='replaceValues') {
+        assert.deepEqual(step.choices.map(c=>c.index),cores);
+        continue;
+      }
       assert.ok(step.choices.every(c=>!cores.includes(c.index)));
       for (const index of cores) {
         piece.prototype.layout.targets={[step.key]:index};
         assert.throws(()=>api.resolveFighter(combat,b),/Invalid schematic target/);
       }
     }
-    for (const index of cores) assert.deepEqual(resolved.rows[index],resolved.baseRows[index]);
+    assert.equal(new Set(resolved.steps.map(s=>s.selected)).size,resolved.steps.length);
     piece.prototype.layout.targets={};
   }
   gun.prototype.layout.targets={'replace:0':'skip','replaceValues:0':'skip'};
@@ -299,20 +307,139 @@ test('laboratory targets exclude every core and retain explicit skips in the pro
   assert.ok(resolvePrototypeSlots(db,gun.uid,buildEquippedPrototype(editor)).steps.every(s=>s.selected==='skip'));
 });
 
-test('a named weapon with no eligible minor skips scaling and receives the separate schematic addition',async()=>{
+test('a named weapon keeps the named minor, calibrates its cores and receives the independent addition',async()=>{
   const {resolvePrototype,resolvePrototypeSlots}=await import('../simulator/prototype-equipment.mjs');
   const b=buildFor('拖把'), gun=b.weapons.primary, uid=identify(db.layouts,'Knightfall');
   const options=api.prototypeOptions(db,gun.uid);
   assert.ok(options.layouts.includes(uid));
-  assert.ok(options.attributes.every(s=>!s.schematicReplaceable));
+  assert.equal(options.attributes.find(s=>s.isNamedAttribute).schematicReplaceable,false);
   gun.prototype.layout={uid};
   const result=resolvePrototypeSlots(db,gun.uid,gun.prototype);
-  assert.deepEqual(result.steps[0].choices,[]);
-  assert.equal(result.steps[0].selected,'skip');
-  assert.deepEqual(result.rows.slice(0,result.baseRows.length),result.baseRows);
+  assert.deepEqual(result.steps[0].choices.map(c=>c.index),[0,1]);
+  assert.equal(result.steps[0].selected,0);
+  assert.deepEqual(result.rows[2],result.baseRows[2]);
   assert.equal(result.rows.at(-1).schematicMark,'add');
   const equipped=resolvePrototype(combat,gun,'Shotgun'), addition=api.prototypeSchematicParameters(db,uid).add[0];
   assert.ok(equipped.contributions.some(c=>c.attribute===addition.attribute && c.value===addition.value));
+});
+
+test('all six core schematics replace the color, the contribution and the displayed chip in both modes',async()=>{
+  const {summarizeSlotPrototype}=await import('../simulator/wiki-ui/prototype-panel.mjs');
+  const {restorePrototypeEditors}=await import('../simulator/wiki-ui/prototype-state.mjs');
+  const {resolvePrototypeSlots}=await import('../simulator/prototype-equipment.mjs');
+  const maskUid='346395BC5DE1057F000AB842BA100169';
+  for (const [type,slot,uid] of [['Brand','chest',chestUid],['Gear','mask',maskUid]]) {
+    for (const [name,core,pve,pvp] of [['Armor','blue',255001,170000],['Skill Tier','yellow',1.5,1],['Weapon Damage','red',.225,.15]]) {
+      for (const mode of ['PvE','PvP']) {
+        const b=buildFor(), piece=b.gear[slot]=prototypeItem(uid);
+        const layout=identify(db.layouts,type+' Core: '+name);
+        piece.prototype.layout={uid:layout,mode,targets:{'replace:0':0}};
+        const resolved=resolvePrototypeSlots(db,uid,piece.prototype);
+        assert.deepEqual(resolved.steps[0].choices.map(c=>c.index),[0]);
+        const value=mode==='PvE'?pve:pvp;
+        const fighter=api.resolveFighter(combat,b);
+        assert.deepEqual(fighter.cores,{red:0,yellow:0,blue:0,[core]:1});
+        assert.equal(fighter.contributions.find(c=>c.core===core).value,value);
+        if (core==='yellow') assert.equal(fighter.sums.skillTier,value);
+        near(fighter.sums.weaponDamage??0,core==='red'?value:0);
+        const edit=restorePrototypeEditors(structuredClone(b))._prototype.gear[slot];
+        const chip=summarizeSlotPrototype(combat,db,{},edit).chips[0];
+        assert.equal(chip.isCore,true);
+        assert.equal(chip.colorKey,core);
+        assert.equal(chip.schematicMark,'replace');
+        piece.prototype.layout.targets['replace:0']=1;
+        assert.throws(()=>api.resolveFighter(combat,b),/Invalid schematic target/);
+      }
+    }
+  }
+});
+
+test('a calibrated yellow core cannot be rolled, and Capacitor consumes its fractional tier',async()=>{
+  const {resolvePrototypeSlots}=await import('../simulator/prototype-equipment.mjs');
+  const b=buildFor(), piece=b.gear.chest=prototypeItem(chestUid);
+  const options=api.prototypeOptions(db,chestUid,{recalibration:true});
+  const yellow=options.attributes[0].choices.find(c=>c.attribute===combat.combat.rollRules.core_skill_tier.uid);
+  piece.prototype.attributes[0]={...yellow,percentile:1};
+  piece.prototype.layout={uid:identify(db.layouts,'Apogee')};
+  const result=resolvePrototypeSlots(db,chestUid,piece.prototype);
+  assert.deepEqual(result.steps.map(s=>s.selected),[1,2,'skip']);
+  assert.equal(result.rows[0].value,1.5);
+  piece.prototype.layout={uid:identify(db.layouts,'Brand Core: Skill Tier')};
+  b.weapons.primary=loadout.defaultWeapon(combat,catalog.weapons.find(w=>w.name==='电容突击'));
+  const run=()=>api.simulateCombat(combat,b,{...scene,distanceM:0,durationUs:1});
+  const a=run();
+  piece.prototype.layout.mode='PvP';
+  const normal=run();
+  const cap=a.weapon.controls.find(t=>t.def.adapter==='capacitor').def.params[4];
+  const base=1+(a.weapon.sums.typeDamage??0)+(a.weapon.sums.weaponDamage??0);
+  const unbuffed=a.weapon.panel.volley/a.weapon.panel.pellets/base;
+  const shot=tiers=>Math.floor(Math.fround(unbuffed*(base+tiers*cap)));
+  near(a.shot.perShot/normal.shot.perShot,shot(1.5)/shot(1));
+});
+
+test('calibration uses the selected native interval regardless of the previous roll, including explicit and default PvP zeros',async()=>{
+  const {resolvePrototypeSlots}=await import('../simulator/prototype-equipment.mjs');
+  const {encodeNativeLoadout,readNativeLoadout}=await import('../simulator/wiki-ui/loadout-transfer.mjs');
+  const {restorePrototypeEditors,applyPrototypeEditors}=await import('../simulator/wiki-ui/prototype-state.mjs');
+  const b=buildFor(), piece=b.gear.chest=prototypeItem(chestUid,{1:'WeaponCriticalHitDamageFlatBonus'});
+  for (const pick of Object.values(piece.prototype.attributes)) pick.percentile=.25;
+  const resolve=()=>resolvePrototypeSlots(db,chestUid,piece.prototype);
+  for (const [name,mode,fraction] of [['Mechanism','PvE',1],['Apogee','PvE',.8],['Apogee','PvP',0],['Safeguard','PvP',0]]) {
+    piece.prototype.layout={uid:identify(db.layouts,name),mode,targets:{'replaceValues:0':1}};
+    const result=resolve(), pick=piece.prototype.attributes[1];
+    assert.equal(result.rows[1].value,api.prototypeAttributeRoll(db,chestUid,1,pick.attribute,pick.pool,fraction));
+    assert.equal(result.steps[0].param.source,name==='Safeguard'?'schema-default':'native');
+    assert.equal(pick.percentile,.25);
+  }
+  const validate=edit=>api.resolveFighter(combat,applyPrototypeEditors(structuredClone(edit),edit._prototype));
+  const doc=encodeNativeLoadout(restorePrototypeEditors(structuredClone(b)));
+  assert.deepEqual(encodeNativeLoadout(readNativeLoadout(doc,validate).build),doc);
+  const layout=doc.gear.chest.prototype.layout;
+  layout.uid=identify(db.layouts,'Mechanism');
+  layout.targets['replaceValues:1']=1;
+  assert.throws(()=>readNativeLoadout(doc,validate),/槽位/);
+  assert.throws(()=>encodeNativeLoadout(doc),/槽位/);
+  assert.throws(()=>api.resolveFighter(combat,doc),/Invalid schematic target/);
+  layout.targets['replaceValues:1']='skip';
+  layout.mode='default';
+  assert.throws(()=>readNativeLoadout(doc,validate),/示意图/);
+  layout.mode='PvE';
+  doc.weapons.secondary={...structuredClone(doc.weapons.primary),holstered:true};
+  doc.weapons.secondary.prototype.layout={uid:identify(db.layouts,'Reliant'),targets:{'replace:0':0}};
+  assert.throws(()=>readNativeLoadout(doc,validate),/Invalid schematic target/);
+});
+
+test('every schematic resolves in both modes in the full catalog and its compact loadout view',async()=>{
+  const {resolvePrototypeSlots}=await import('../simulator/prototype-equipment.mjs');
+  const view=await api.readPrototypeCatalog(catalog,await read(catalog.combat.prototypeView));
+  const covered=new Set();
+  for (const uid of Object.keys(db.items)) {
+    const options=api.prototypeOptions(db,uid);
+    const missing=options.layouts.filter(k=>!covered.has(k));
+    if (!missing.length) continue;
+    const {prototype}=prototypeItem(uid);
+    for (const id of missing) for (const mode of ['PvE','PvP']) {
+      prototype.layout={uid:id,mode};
+      const full=resolvePrototypeSlots(db,uid,prototype);
+      const compact=resolvePrototypeSlots(view,uid,prototype);
+      assert.deepEqual(compact.rows,full.rows);
+      assert.deepEqual(compact.steps,full.steps);
+      const occupied=new Set();
+      for (const step of full.steps) {
+        for (const {index,before} of step.choices) {
+          assert.ok(!occupied.has(index) && !before.named);
+          if (step.op==='replace') assert.equal(!!before.core,step.param.coreOnly);
+          else {
+            const {attribute,pool}=prototype.attributes[index];
+            assert.ok(api.prototypeAttributeRange(db,uid,index,attribute,pool).requiresInstance);
+          }
+        }
+        if (step.selected!=='skip') occupied.add(step.selected);
+      }
+      covered.add(id);
+    }
+  }
+  assert.equal(covered.size,177);
 });
 
 test('skipping the Glass Cannon talent preserves the ordinary grant and its combat DPS',()=>{
@@ -688,11 +815,16 @@ test('Wiki and browser use the same source-bound text and loadout data', async (
   const currency = view.system.currency;
   const {key} = api.prototypeIcon(view,currency);
   const manifest = {prototypeAssets:{[key]:'assets/core.png'}};
-  assert.deepEqual(api.prototypeIcon(view,currency.uid,manifest),{key,url:'/assets/core.png',bounds:null});
-  const [sprite] = Object.entries(view.sprites).find(([,s]) => !s.asset_refs.length);
-  assert.deepEqual(api.prototypeIcon(view,{sprite},{prototypeAssets:{[sprite]:'assets/crop.png'}}),
-    {key:sprite,url:'/assets/crop.png',bounds:null});
+  assert.deepEqual(api.prototypeIcon(view,currency.uid,manifest),{key,url:'/assets/core.png'});
+  for (const [sprite,entry] of Object.entries(view.sprites)) {
+    assert.equal(entry.asset_refs.length,1);
+    const [ref] = entry.asset_refs;
+    assert.deepEqual(api.prototypeIcon(view,{sprite},{prototypeAssets:{[ref]:'assets/talent.png'}}),
+      {key:ref,url:'/assets/talent.png'});
+  }
   for (const [uid,item] of Object.entries(view.items)) {
+    assert.ok(item.asset_ref && !item.image);
+    assert.deepEqual(api.prototypeIcon(view,uid),api.prototypeIcon(db,uid));
     for (const quality of [...item.baseQualities,'Prototype']) {
       const actual = api.prototypeOptions(view,uid,{quality});
       const expected = api.prototypeOptions(db,uid,{quality});

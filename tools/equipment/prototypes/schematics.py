@@ -147,6 +147,8 @@ def layouts(game, rules):
                 if name != 'replaceValues':
                     value['attribute'] = tree.prop(n,'myAttributeUID')
                     attribute_ids.add(value['attribute'])
+                elif not all(0 <= value[mode] <= 1 for mode in ('pve','pvp')):
+                    raise ValueError(f'Invalid schematic calibration percentile: {source}:{n["line"]}')
                 if name=='replace':
                     value['coreOnly'] = tree.prop(n,'myIsCore',game.default(ITEM_SCHEMA,kind,'myIsCore'))=='TRUE'
                 values.append(value)

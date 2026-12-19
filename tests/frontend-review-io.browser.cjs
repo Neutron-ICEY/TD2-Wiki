@@ -3,10 +3,12 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
-const {chromium} = require('playwright');
+const {launchChrome} = require('../tools/chrome.cjs');
 
 const root = path.resolve(__dirname, '..');
-const [previewArg, outputArg, acceptedArg, acceptedSimArg] = process.argv.slice(2);
+const args = process.argv.slice(2);
+const articlesOnly = args[0] === '--articles-only';
+const [previewArg, outputArg, acceptedArg, acceptedSimArg] = args.slice(articlesOnly ? 1 : 0);
 const preview = new URL(previewArg || 'http://127.0.0.1:8798/');
 const accepted = acceptedArg && new URL(acceptedArg);
 const acceptedSimulator = acceptedSimArg && new URL(acceptedSimArg);
@@ -17,21 +19,39 @@ const reportPath = path.resolve(root, outputArg);
 assert(path.relative(path.join(root,'dist'), reportPath).split(path.sep)[0] !== '..', 'Use a report path in dist');
 const expected = require('../evidence/frontend/accepted-20261210/site/verify/io-report.json');
 const SIZES = {desktop: {width: 1280, height: 900}, mobile: {width: 390, height: 844}};
-// The archived report predates auto-run, artwork preloading and the independent guide link.
-// Keep its scenario inputs, KPIs and unchanged resource digests as the comparison oracle.
-const simulatorDigests = {
-  '/ui/calculators/artwork-ready.mjs': 'f3a5652a1c127b09',
-  '/ui/calculators/header.js': '75c6a4e06784cbb5',
-  '/ui/calculators/host.js': 'e5ff5955ae08ee7a',
-  '/wiki-ui/app.mjs': '67934a22242eb188',
-  '/wiki-ui/loadout-panel.mjs': '60bb6f3423f3175b',
-  '/wiki-ui/platform.mjs': '80b3778f5d84c843',
-  '/wiki-ui/prototype-panel.mjs': '4e8fc0c4dcd4f979',
-  '/wiki-ui/results-panel.mjs': 'b5a87c39cf4608ea',
-  '/wiki-ui/scenario-panel.mjs': '70c2b68fc3d746bc',
-  '/wiki-ui/shell.mjs': '614e9f7db447a979',
-  '/wiki-ui/ui-helpers.mjs': '6a795ff60f79556a'
-};
+// Preserve all archived inputs and numeric results across the two preset renames.
+function currentKpi(text) {
+  return text.replaceAll('常规AR突袭', '常规突袭 · 雷神').replaceAll('原型压力突袭', '原型突袭 · 压力莱克星顿');
+}
+
+// The static preview serves current source files verbatim. Generated inputs have separate checks below.
+function previewSource(resource) {
+  if (resource === '/sim/reader.js') return 'ui/brand-sets/brand-sets.js';
+  if (resource === '/wiki-ui/compatibility.mjs') return 'tools/damage_simulator/huiji/native-only.mjs';
+  if (resource.startsWith('/ui/') || resource === '/data/game-updates.json') return resource.slice(1);
+  if (resource === '/data/assets-manifest.json' || resource === '/data/talent-display.json') return null;
+  if (resource.startsWith('/data/')) return 'data/damage-simulator/' + path.basename(resource);
+  if (resource.startsWith('/wiki-ui/') || /^\/[^/]+\.mjs$/.test(resource)) return 'simulator' + resource;
+  return null;
+}
+
+async function checkArtwork(manifest) {
+  const registry = require('../publishing/registry.json');
+  const files = new Set(registry.entries.filter(e => e.namespace === 6).map(e => e.source));
+  const images = new Set(Object.keys(manifest.artFit));
+  for (const group of manifest.armorPicker) for (const row of group.rows) images.add(row.icon);
+  for (const [group, entries] of Object.entries(manifest)) {
+    if (['armorPicker', 'pages', 'artFit'].includes(group)) continue;
+    for (const src of Object.values(entries)) if (src != null) images.add(src);
+  }
+  for (const src of images) {
+    assert(files.has(src) && src.startsWith('assets/'), 'Unregistered image: ' + src);
+    const response = await fetch(new URL(src, preview));
+    assert(response.ok, src);
+    assert(Buffer.from(await response.arrayBuffer()).equals(fs.readFileSync(path.join(root,src))), src);
+  }
+  return images.size;
+}
 
 const sha = buf => crypto.createHash('sha256').update(buf).digest('hex').slice(0, 16);
 
@@ -317,7 +337,7 @@ async function compareSimulator(browser, report) {
       const actual = await snapshot(page);
       assert.deepEqual(action, expect.action, name + ' input');
       assert.equal(statuses.length > 0, expect.re_run, name + ' rerun');
-      assert.deepEqual(actual.kpi.slice(0,2), expect.kpi, name + ' KPI baseline');
+      assert.deepEqual(actual.kpi.slice(0,2), expect.kpi.map(currentKpi), name + ' KPI baseline');
       if (ref) {
         assert.deepEqual(await runScenario(ref.page, name), {action, statuses}, name + ' approved input');
         if (!RUN_AFTER.has(name)) await ref.page.waitForTimeout(600);
@@ -326,22 +346,30 @@ async function compareSimulator(browser, report) {
       report.scenarios.push({name, action, statuses, kpi: actual.kpi, controls: actual.controls.length, nodes: actual.shape.length});
     }
     report.resources = [];
-    const resources = new Map(expected.sim_resources.filter(r => !r.css && r.path !== '/sim/').map(r => [r.path, r.a]));
+    const resources = new Map(expected.sim_resources.filter(r => !r.css && r.path !== '/sim/' &&
+      !r.path.startsWith('/resources/') && !r.path.startsWith('/assets/')).map(r => [r.path, r.a]));
     assert(loaded.has(new URL('/assets/ui/information.png', preview).href));
-    for (const [resource, digest] of Object.entries(simulatorDigests)) resources.set(resource, digest);
+    resources.set('/assets/ui/information.png', expected.sim_resources.find(r => r.path === '/assets/ui/information.png').a);
+    for (const resource of ['/ui/calculators/artwork-ready.mjs', '/team-effects.mjs', '/wiki-ui/team-panel.mjs']) {
+      resources.set(resource, null);
+    }
     for (const [resource, acceptedDigest] of resources) {
       const request = await fetch(new URL(resource, preview));
       assert(request.ok, 'Missing ' + resource);
       const body = Buffer.from(await request.arrayBuffer());
       const fingerprint = sha(body);
-      if (resource === '/sim/reader.js') {
-        const source = fs.readFileSync(path.join(root,'ui/brand-sets/brand-sets.js'));
-        assert(body.equals(source), 'Local simulator preview must use the exact Reader source');
-        assert.match(body.toString(),/var atlasRelease = null;/);
+      const source = previewSource(resource);
+      if (source) {
+        assert(body.equals(fs.readFileSync(path.join(root,source))), resource);
+        if (resource === '/sim/reader.js') assert.match(body.toString(),/var atlasRelease = null;/);
       } else if (resource === '/data/assets-manifest.json') {
-        const normalized = JSON.stringify(canonical(JSON.parse(body)));
+        const manifest = JSON.parse(body);
+        const normalized = JSON.stringify(canonical(manifest));
         const digest = crypto.createHash('sha256').update(normalized).digest('hex');
-        assert.equal(digest,'e1c2e64dc7ce87bd07550a53613971205c41f74921881ac98478029e8b2f6e0a', 'Equivalent asset manifest');
+        assert.equal(digest,'142149e27af255b33c2ecb7f082d952cf85f418ad368aa4269c0b6002044bb29', 'Equivalent asset manifest');
+        report.registeredImages = await checkArtwork(manifest);
+      } else if (resource === '/data/talent-display.json') {
+        assert.equal(fingerprint, 'edff147ef55503c9', resource);
       } else assert.equal(fingerprint, acceptedDigest, resource);
       report.resources.push({resource, sha256Prefix: fingerprint});
     }
@@ -371,13 +399,15 @@ async function compareSimulator(browser, report) {
       const rows = state === 'main' ? await reachable(page,scope) : initial;
       const ok = rows.filter(r => r[1] === 'ok').length;
       report.reachability.push({kind,state,initialOk,ok,total:rows.length});
-      // The passive 谢幕 badge replaces three mode buttons. The version button is now independently focusable.
-      const controlDelta = state === 'main' ? 1 - 3 : 0;
+      // The 11 new team groups have 24 buttons inside the collapsed section.
+      // Four further presets each expose one add and one replace button in the modal.
+      const initialDelta = state === 'main' ? 1 - 3 : state === 'modal' ? 4 * 2 : 0;
+      const controlDelta = initialDelta + (state === 'main' ? 2 * 3 + 9 * 2 : 0);
       // The former run button is now a retry button, hidden until failure.
       const retry = state === 'main' ? 1 : 0;
       const label = kind + '/' + state;
       assert.equal(initial.length, expect.controls + controlDelta, label + ' controls');
-      assert(initialOk >= expect.ok_a + controlDelta - retry, label + ' initial reachability ' + initialOk);
+      assert(initialOk >= expect.ok_a + initialDelta - retry, label + ' initial reachability ' + initialOk);
       assert.equal(rows.length, initial.length, label + ' controls after expansion');
       assert.deepEqual(rows.filter(([, status]) => status.startsWith('blocked-by:')), [], label + ' blocked controls');
       assert.equal(ok, rows.length - (expect.status_a.hidden || 0) - retry, label + ' expanded reachability');
@@ -391,7 +421,7 @@ async function compareSimulator(browser, report) {
 const hubLinks = {
   'hub-reference': ['equipment-index.html', 'weapon-index.html', 'skill-index.html', 'prototype.html',
     'https://td2.huijiwiki.com/wiki/' + encodeURIComponent('敌人图鉴'), 'crafting-acquisition.html', 'resources.html'],
-  'hub-mechanics': ['threat.html', 'paradox.html'],
+  'hub-mechanics': ['threat.html', 'paradox.html', 'suppression.html'],
   'hub-calculators': ['../../sim/', 'guide.html', '../../threat/', 'threat-guide.html'],
   'hub-versions': ['https://www.ubisoft.com/en-us/game/the-division/the-division-2/news-updates/3PTrbamgqs4rzoxSJ3bKQd/the-division-2-spearfall']
 };
@@ -520,10 +550,10 @@ async function checkArticles(browser, report) {
 }
 
 (async () => {
-  const browser = await chromium.launch({channel: 'msedge'});
+  const browser = await launchChrome();
   const report = {preview: preview.href, accepted: accepted?.href, acceptedSimulator: acceptedSimulator?.href};
   try {
-    await compareSimulator(browser,report);
+    if (!articlesOnly) await compareSimulator(browser,report);
     await checkArticles(browser,report);
   } catch (error) {
     report.failure = String(error.stack || error);
@@ -533,5 +563,6 @@ async function checkArticles(browser, report) {
     fs.mkdirSync(path.dirname(reportPath),{recursive:true});
     fs.writeFileSync(reportPath,JSON.stringify(report,null,2)+'\n');
   }
-  console.log('5 simulator scenarios, 8 control states, threat vision, 23 Navbox sections, both queries and 4 hubs passed.');
+  console.log((articlesOnly ? '' : '5 simulator scenarios, 8 control states, ') +
+    'threat vision, Navbox sections, both queries and 4 hubs passed.');
 })().catch(error => { console.error(error); process.exitCode = 1; });

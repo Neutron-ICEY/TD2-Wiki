@@ -171,6 +171,7 @@ token.json
 !/tests/fixtures/damage-simulator/**/*.json
 !/evidence/damage-simulator/build-26862566.json
 !/evidence/damage-simulator/build-27309401.json
+!/evidence/damage-simulator/build-27507516.json
 /simulator/compat/
 /tools/damage_simulator/wiki_comparison.browser.cjs
 /tests/test_wiki_loadouts.mjs

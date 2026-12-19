@@ -26,6 +26,7 @@ __NOTITLE____NOTOC____NOEDITSECTION____NOCOMMENT____NOREC__
 <ul class="td2-home-guide-list">
 <li class="td2-home-guide-item td2-frame">{{TD2边框角节点}}<span class="td2-home-guide-icon" aria-hidden="true">[[File:TD2-UI-EnemySniper-Icon.png|22px|link=|alt=]]</span><span class="td2-home-guide-title">[[{{TD2页面地址|mechanic-threat}}|威胁度与索敌机制]]</span></li>
 <li class="td2-home-guide-item td2-frame">{{TD2边框角节点}}<span class="td2-home-guide-icon" aria-hidden="true">[[File:TD2-Talent-Prototype-Paradox-Icon.png|22px|link=|alt=]]</span><span class="td2-home-guide-title">[[{{TD2页面地址|mechanic-paradox-detail}}|悖论机制与特例]]</span></li>
+<li class="td2-home-guide-item td2-frame">{{TD2边框角节点}}<span class="td2-home-guide-icon" aria-hidden="true">[[File:{{TD2资产|weapon-ui-ammo-lmg}}|22px|link=|alt=]]</span><span class="td2-home-guide-title">[[{{TD2页面地址|mechanic-suppression}}|火力压制机制]]</span></li>
 </ul>
 </div>
 <div class="td2-home-col-section">{{TD2分割线}}

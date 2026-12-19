@@ -36,6 +36,13 @@ def collect(root, identities=None):
         for v in x.get('variants',[]):
             weapons.setdefault(v['uid'],dict(x,modelUid=x['uid']))
     items, configs, slot_groups, excluded, unbound, sockets, primary_ranges = equipment(game,version,crafting,weapons)
+    inputs.append('data/equipment/gear-art.json')
+    gear_art = read_json(root/inputs[-1])
+    rendered = {uid for uid, item in items.items() if item['image']}
+    if rendered != gear_art.keys():
+        raise ValueError(f'Review gear inventory art for {sorted(rendered ^ gear_art.keys())}')
+    for uid, art in gear_art.items():
+        items[uid]['asset_ref'] = art['asset_ref']
     ap, tp, aug, power = pool_rows(game,version,slot_groups)
     primary = primary_curves(game,version)
     settings = system(game,crafting)

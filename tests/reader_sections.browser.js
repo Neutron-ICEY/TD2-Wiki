@@ -145,12 +145,19 @@
       location.hash = '#' + fragment;
       await tick();
       var target = document.getElementById(fragment);
+      var namedTab = content.querySelector('.g-tile.named');
+      var details = document.getElementById(namedTab.getAttribute('aria-controls'));
+      // The weapon heading follows the hero above the tabs. Its details stay in the tabpanel.
+      var identity = weapon ? target.closest('.td2-brand-top') : target.closest('[data-td2-inspector-detail]');
       assert(section + ' keeps original anchor and selects the right panel', document.getElementById(section) &&
-        !target.closest('[data-td2-inspector-detail]').hidden && content.querySelector('.g-tile.named').getAttribute('aria-selected') === 'true');
+        decodeURIComponent(namedTab.hash) === '#' + fragment && identity && !identity.hidden &&
+        details.contains(document.getElementById('named-child')) && !details.hidden && namedTab.getAttribute('aria-selected') === 'true');
       content.querySelector('.g-tile:not(.named)').click();
+      assert(section + ' hides the named identity and panel together', identity.hidden && details.hidden);
       location.hash = '#named-child';
       await tick();
-      assert(section + ' child anchors still select the named panel', !target.closest('[data-td2-inspector-detail]').hidden);
+      assert(section + ' child anchors still select the named panel', !identity.hidden && !details.hidden &&
+        namedTab.getAttribute('aria-selected') === 'true');
     }
   } catch (error) { results.push({error: error.stack}); }
   document.getElementById('results').textContent = JSON.stringify(results, null, 2);

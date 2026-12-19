@@ -12,7 +12,7 @@ from tools.damage_simulator import wiki_ui
 from tools.publish import distribution
 from tools.publish.batch import namespace_aliases, target_key
 from tools.publish.bundle import load_state, title_key, wiki_text
-from .art import prepare
+from .art import registered_files
 
 ROOT = wiki_ui.ROOT
 HERE = Path(__file__).parent
@@ -48,41 +48,25 @@ def page_payloads(pages, registrations, baseline):
     return rows, payloads
 
 
-def build(out, stage_art=False):
+def build(out):
     out = out.resolve()
     if not out.is_relative_to((ROOT / 'dist').resolve()) or out == ROOT / 'dist' or out.exists():
         raise ValueError('Choose a fresh directory under dist')
     allowed = wiki_ui.build()
     registrations = json.loads(wiki_ui.REGISTRY.read_bytes())
     entries = registrations['entries']
-    registry = {e['title']:e for e in entries}
     _, held, _ = distribution.load(ROOT)
     preview = wiki_ui.DEST
     data = {}
     pages = {}
     manifest = json.loads((preview / 'data/assets-manifest.json').read_bytes())
-    art, additions = prepare(preview, manifest, entries)
-    art_dir = ROOT / 'assets/site/damage-simulator'
-    if stage_art:
-        art_dir.mkdir(exist_ok=True)
-        for name, body in additions.items():
-            wiki_ui.write_bytes_if_changed(body, art_dir / name)
-        return
-    files = {}
-    for name in sorted(set(art['files'].values()) | set(additions)):
-        row = registry['File:' + name]
-        body = additions.get(name)
-        if body is None:
-            body = (ROOT / row['source']).read_bytes()
-        if digest(body) != row['content_sha256'] or digest(body) in held:
-            raise ValueError('Image identity or distribution mismatch: ' + name)
-        files[name] = row
-    manifest['huijiArt'] = art
+    files = registered_files(manifest, entries)
+
     def pack_data(name, owner):
         """Share content addresses for common inputs, keep each tool's own data private to its Runtime."""
         if 'data/' + name not in allowed:
             raise ValueError('Unverified build input: ' + name)
-        body = js(manifest) if name == 'assets-manifest.json' else (preview / 'data' / name).read_bytes()
+        body = (preview / 'data' / name).read_bytes()
         packed = js(base64.b64encode(gzip.compress(body, mtime=0)).decode())
         title = f'Gadget:TD2{owner}Data-' + digest(packed)[:20] + '.js'
         pages[title] = packed
@@ -103,7 +87,6 @@ def build(out, stage_art=False):
     common = ROOT / 'ui/calculators'
     common_css = b'\n'.join((common / name).read_bytes() for name in ('loader.css','shell.css'))
     common_css += b'\n' + (wiki_ui.UI_DIR / 'workbench.css').read_bytes()
-    common_css += b'\n.td2-simulator .td2-weapon-art-image svg.inventory-item-image {display:block;width:100%;height:auto}\n'
     common_style = 'Gadget:TD2CalculatorStyle-' + digest(common_css)[:20] + '.css'
     pages[common_style] = common_css
     with TemporaryDirectory(dir=ROOT / 'dist') as temporary:
@@ -193,6 +176,5 @@ def build(out, stage_art=False):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output',required=True,type=Path)
-    parser.add_argument('--stage-art',action='store_true',help='Generate native PNG atlas sources for registration')
     args = parser.parse_args()
-    build(args.output,args.stage_art)
+    build(args.output)

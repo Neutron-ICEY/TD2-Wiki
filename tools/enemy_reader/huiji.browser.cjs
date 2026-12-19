@@ -3,7 +3,7 @@
 const fs=require('node:fs'),path=require('node:path'),{createHash}=require('node:crypto');
 const {gunzipSync}=require('node:zlib'),{execFileSync}=require('node:child_process');
 const assert=require('node:assert/strict');
-const {chromium}=require('playwright');
+const {launchChrome}=require('../chrome.cjs');
 const [frontend,out]=process.argv.slice(2);
 const root=path.resolve(__dirname,'../..');
 assert(fs.realpathSync(path.dirname(out)).startsWith(path.join(root,'dist')));
@@ -135,7 +135,7 @@ async function serve(r){
   return r.abort();
 }
 async function main(){
-  const browser=await chromium.launch({channel:'msedge'});
+  const browser=await launchChrome();
   try{
     const page=await browser.newPage();
     page.setDefaultTimeout(10000);

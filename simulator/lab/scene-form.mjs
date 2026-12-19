@@ -75,6 +75,8 @@ export function renderScene(parent,ctx) {
   jsonField(targetBox,'完整目标配置',s.target,v=>redraw(()=>s.target=v),fail);
   const kbox=block('外部击杀与条件');parent.append(kbox);
   s.conditions??={};
+  for(const [key,label] of [['allyDistanceM','最近盟友距离（米）'],['skillObjectDistanceM','最近技能物品距离（米）']])
+    input(kbox,label,s.conditions[key],v=>{if(v==null)delete s.conditions[key];else s.conditions[key]=v;change();},{min:0});
   select(kbox,'有技能处于冷却',[['no','否'],['yes','是']],s.conditions.skillsOnCooldown?'yes':'no',v=>set(s.conditions,'skillsOnCooldown',v==='yes'));
   input(kbox,'装填时附近敌人数（留空按实体位置）',s.conditions.nearbyEnemies,v=>{
     if(v==null)delete s.conditions.nearbyEnemies;else s.conditions.nearbyEnemies=v;change();
@@ -117,10 +119,19 @@ export function renderScene(parent,ctx) {
   }));
   jsonField(aBox,'完整操作日程（微秒）',actions,v=>redraw(()=>s.actions=v),fail);
   const team=block('队友增益与敌方减益');parent.append(team);
-  const supported=[...ctx.talentStatus.values()].filter(t=>['future','coyote','opportunistic','vindictive','overwatch'].includes(t.adapter));
+  const supported=[...ctx.talentStatus.values()].filter(t=>t.teamRecipient);
   for(const [i,e] of (s.team??[]).entries()){
     const t=grid();team.append(t);
-    select(t,'队友效果',supported.map(d=>[d.uid,d.name]),e.uid,v=>redraw(()=>{e.uid=v;e.recipient=ctx.talentStatus.get(v).adapter==='opportunistic'?'target':'player';}));
+    const family=ctx.talentStatus.get(e.uid)?.teamAdapter;
+    select(t,'队友效果',supported.map(d=>[d.uid,d.name]),e.uid,v=>redraw(()=>{
+      e.uid=v;e.recipient=ctx.talentStatus.get(v).teamRecipient;
+      for(const key of ['targetId','hitDistanceM','enemyDistanceM','chest','backpack'])delete e[key];
+    }));
+    const upgrade=(key,label)=>select(t,label,[['no','否'],['yes','是']],e[key]?'yes':'no',v=>set(e,key,v==='yes'));
+    if(family==='patriot')upgrade('backpack','含爱国强化');
+    if(family==='future'||family==='fieldGeneral')upgrade('chest',family==='future'?'含战术优势':'含闪电战');
+    if(family==='sharpshooter'||family==='firewall')
+      input(t,'队友距敌人（米，留空为满足条件）',e.enemyDistanceM,v=>{if(v==null)delete e.enemyDistanceM;else e.enemyDistanceM=v;change();},{min:0});
     input(t,'施加者',e.source,v=>set(e,'source',v),{text:true});us(t,'生效',e,'startUs');us(t,'到期',e,'endUs');
     input(t,'队友距离（米）',e.distanceM??0,v=>set(e,'distanceM',v));
     input(t,'手动范围（米，留空为已在范围内）',e.radiusM,v=>{if(v==null)delete e.radiusM;else e.radiusM=v;change();});

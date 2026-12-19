@@ -25,7 +25,7 @@ class AcquisitionReaderTests(unittest.TestCase):
                     if id=='brand-511-tactical':
                         cards=nodes(rendered,'td2-equipment')
                         self.assertEqual(len(cards),3)
-                        sections.extend(('named',card.text,{'图纸获取','装备获取'}) for card in cards)
+                        sections.extend(('named',card.text,{'装备图纸','图纸获取','装备获取'}) for card in cards)
                     for kind,content,expected in sections:
                         links=re.findall(r'\[\[([^\[\]|]+)\|(装备图纸|图纸获取|装备获取)\]\]',content)
                         self.assertTrue(expected <= {label for _,label in links},kind)
@@ -44,12 +44,17 @@ class AcquisitionReaderTests(unittest.TestCase):
         # does not. The shared source must give both environments the same box.
         for group,title in [('brands','沃克与哈里斯企业'),('gear-sets','巅峰协议'),('brands','捷克出产自律组织')]:
             result=WikiSubset(ROOT).expand(source_for(title).read_text('utf8'),{})
-            blocks=[n for n in nodes(result,'td2-acquisition-result') if n.text=='无制作图纸']
+            value = '—' if group == 'brands' else '无制作图纸'
+            if group == 'brands':
+                absent=[n for n in nodes(result,'td2-equipment') if n.find_all('td2-blueprint-none')]
+                self.assertEqual(len(absent),1)
+                self.assertEqual(absent[0].text.count('无制作图纸'),1)
+            blocks=[n for n in nodes(result,'td2-acquisition-result') if n.text==value]
             self.assertTrue(blocks,title)
             for block in blocks:
                 elements=[n for n in block.children if hasattr(n,'tag')]
                 self.assertEqual([n.tag for n in elements],['p'])
-                self.assertEqual(elements[0].text,'无制作图纸')
+                self.assertEqual(elements[0].text,value)
 
     def test_hunter_routes_survive_without_manual_source_records(self):
         reader=WikiSubset(ROOT)

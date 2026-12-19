@@ -9,7 +9,7 @@ from .generation import QUALITIES
 from .source import read_json
 
 
-EVIDENCE = 'evidence/equipment/prototype-client-27309401.json'
+EVIDENCE = 'evidence/equipment/prototype-client-27507516.json'
 
 
 def verify_client(root, client):
@@ -58,14 +58,12 @@ def apply_values(root, build, version, pools, settings, augments, attributes, pr
             quality = f32(roll['qualityModifier'])
             maximum = f32(roll['prototypeMax'])
             if maximum>0:
-                maximum = max(quality,maximum)
-                lo = f32(roll['maxCurveAtMinPower']*quality)
-                hi = f32(high*maximum)
-                range_at_max = [f32(high*quality),hi]
+                # The lab remaps [0,1] to the paired range at the higher Power.
+                # The two-Power random generator is not the item editor's range.
+                lo,hi = f32(high*quality),f32(high*max(quality,maximum))
             else:
                 lo,hi = f32(low*quality),f32(high*quality)
-                range_at_max = [lo,hi]
-            roll.update(rollEndpoints=[lo,hi],rangeQueryEndpoints=range_at_max,
+            roll.update(rollEndpoints=[lo,hi],rangeQueryEndpoints=[lo,hi],
                         displayEndpoints=[display(x,attributes[uid]) for x in (lo,hi)])
             roll['baseDisplayEndpoints'] = {
                 q:[display(f32(x*f32(roll['baseModifiers'].get(q,1))),attributes[uid]) for x in (low,high)]
