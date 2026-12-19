@@ -1,5 +1,7 @@
 import {check} from './contracts.mjs';
 import {combatScenario} from './schedule.mjs';
+import {describeTalent} from './mechanisms.mjs';
+import {validateTeamEffect} from './team-effects.mjs';
 import {fighterSlots,resolveFighter} from './loadout.mjs';
 import {encounter} from './encounter.mjs';
 import {targetProfile} from './target.mjs';
@@ -15,6 +17,7 @@ export function readConfiguration(catalog,input) {
   check(Array.isArray(value.builds) && value.builds.length>0 && value.builds.length<=8,'配装数量无效');
   check(new Set(value.builds.map(b=>b.id)).size===value.builds.length,'多个配装重名');
   const scene=combatScenario(value.scenario);
+  for (const e of scene.team) validateTeamEffect(describeTalent(catalog,e.uid),e);
   if(scene.target.kind==='mixture'){
     const members=scene.target.members;
     check(scene.target.denominator==='successful-hits' && Array.isArray(members) && members.length>0 && members.length<=96,'混合目标或权重分母无效');

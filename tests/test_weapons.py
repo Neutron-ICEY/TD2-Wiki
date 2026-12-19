@@ -50,7 +50,7 @@ class WeaponsTests(unittest.TestCase):
                 self.assertEqual(effect['图标'],key if key in icons else '',(entity['page_title'],effect['模式'],uid))
                 if key in icons and key not in checked:
                     image=self.wiki.template('TD2图标',{'类别':'talent','键':key,'用途':'optional'})
-                    self.assertIn('File:'+icons[key]['wiki_file']+'|80x80px',image)
+                    self.assertIn('File:'+icons[key]['wiki_file']+'|link=',image)
                     checked.add(key)
         self.assertIn('weapon_talent_9e75f5ef67ecfa05000d5f4eef038497',checked)
 

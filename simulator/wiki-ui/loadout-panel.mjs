@@ -10,6 +10,7 @@ import {searchRows} from '../../ui/search/index.mjs';
 import {WHIPLASH} from '../extra-mechanisms.mjs';
 import {loadedMagazineCapacity,fighterParadox,formatExpectedShots} from '../paradox.mjs';
 import {describeTalent, setTalentParents} from '../mechanisms.mjs';
+import {currentPanel} from '../battle.mjs';
 import {binaryModes} from './loadout-jobs.mjs';
 import {collectTeamContributions, renderTeamPanel} from './team-panel.mjs';
 import {
@@ -17,7 +18,7 @@ import {
   QUALITY_NAMES, STAT_LABELS, TALENT_INLINE_PARAMS, WEAPON_SOCKET_NAMES, assetUrl, attributeColor, badge, buildColorValue, editorChoice, editorRow, equipmentRollEditor, el, rollIconKey, socketField, talentSlot, findSpecWeaponTier3,
   fmt, fmtPct, formatEquipmentAttribute, gearIconUrl, gearQualityKey, isNamedItemTalent,
   isSpecWeaponDamageNode, renderTalentTooltip, specDisplayName, syncSpecWeaponNode, talentIconUrl,
-  rangeControl, setRangeValue, uiIconUrl, weaponQualityKey,
+  rangeControl, setRangeValue, stripHtml, uiIconUrl, weaponQualityKey,
 } from './ui-helpers.mjs';
 import {fullWatch} from './presets-loadout.mjs';
 import {
@@ -1008,10 +1009,17 @@ function renderStatSummarySection(container, ctx, fighter) {
     try { fighter = resolveBuildSafe(catalog, build, build.active ?? 'primary', prepareBuild); }
     catch { container.replaceChildren(); return; }
   }
-  const p = fighter.panel;
+  const grants = ctx.teamPanel ? collectTeamContributions(build, ctx.talentStatus, fighter.controls) : [];
+  const changes = {};
+  let amp = 1 + (fighter.sums?.amplifiedDamage ?? 0);
+  for (const {stat, value} of grants) {
+    if (stat === 'amplifiedDamage') amp *= 1 + value;
+    else changes[stat] = (changes[stat] ?? 0) + value;
+  }
+  const p = grants.length ? currentPanel(fighter, changes) : fighter.panel;
   const tb = fighter.targetBonuses ?? {health: 0, ordinaryArmor: 0, outOfCover: 0};
   const overrideChc = fighter.criticalOverride ?? 0;
-  const rawBaseChc = (fighter.native?.criticalChance ?? 0) + (fighter.sums?.criticalChance ?? 0) - overrideChc;
+  const rawBaseChc = (fighter.native?.criticalChance ?? 0) + (fighter.sums?.criticalChance ?? 0) + (changes.criticalChance ?? 0) - overrideChc;
   const baseCap = Math.min(1, 0.6 + (fighter.sums?.capBonus ?? 0));
   const overflowChc = fighter.native ? Math.max(0, rawBaseChc - baseCap) : 0;
   const isOverCap = p.criticalChance > baseCap + 1e-6;
@@ -1021,7 +1029,7 @@ function renderStatSummarySection(container, ctx, fighter) {
   const chcNode = isOverflow
     ? [fmtPct(p.criticalChance), el('span', {className: 'stat-val-note'}, `（溢出 ${fmtPct(overflowChc)}）`)]
     : fmtPct(p.criticalChance);
-  const ampExtra = fighter.sums?.amplifiedDamage ?? 0;
+  const ampExtra = amp - 1;
 
   const sec = el('section', {className: 'hud-section'});
   sec.append(el('div', {className: 'hud-sec-head'},
@@ -1049,7 +1057,7 @@ function renderStatSummarySection(container, ctx, fighter) {
     criticalDamage: ['暴击伤害', fmtPct(p.criticalDamage), ''],
     headshotDamage: ['爆头伤害', fmtPct(p.headshotDamage), ''],
     range: ['有效射程', p.range ? `${fmt(p.range.optimal, 0)}m / ${fmt(p.range.long, 0)}m` : '—', ''],
-    outOfCover: ['对离开掩体目标的伤害', fmtPct(tb.outOfCover), ''],
+    outOfCover: ['对离开掩体目标的伤害', fmtPct(tb.outOfCover + (changes.outOfCoverDamage ?? 0)), ''],
     armor: ['对装甲的伤害', fmtPct(tb.ordinaryArmor), ''],
     health: ['生命值伤害', fmtPct(tb.health), ''],
     amplifier: ['独立增伤补正', `${ampExtra >= 0 ? '+' : ''}${fmtPct(ampExtra)}`, ampExtra !== 0 ? 'accent' : ''],
@@ -1084,10 +1092,10 @@ function renderStatSummarySection(container, ctx, fighter) {
   }
   const formatContributionSource = rawSource => {
     const m = String(rawSource ?? '').match(/^固定配件\s+([0-9A-Fa-f]{16,})$/);
-    if (!m) return rawSource;
+    if (!m) return stripHtml(rawSource);
     const uid = m[1].toUpperCase();
     const realName = fixedModNames.get(uid) ?? catalog.combat.attachments?.[uid]?.name;
-    return realName ? `固定配件 · ${realName}` : '固定配件';
+    return realName ? `固定配件 · ${stripHtml(realName)}` : '固定配件';
   };
 
   const allContributions = [
@@ -1095,7 +1103,7 @@ function renderStatSummarySection(container, ctx, fighter) {
       ...c,
       _sourceKind: String(c.source ?? '').startsWith('补正 · ') ? 'override' : 'base',
     })),
-    ...(ctx.teamPanel ? collectTeamContributions(build, ctx.talentStatus) : []),
+    ...grants,
   ];
 
   const provDet = persistentDetails(ctx.editorState, 'stat-breakdown', false, el('summary', {}, '属性分类明细'));

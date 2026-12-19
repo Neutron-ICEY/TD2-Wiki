@@ -65,12 +65,33 @@ class ThreatProjectionTests(unittest.TestCase):
         return {key: f'assets/skills/TD2-Skill-Symbol-{symbol}-Icon.png' for key, symbol in symbols.items()}
 
     def test_deployment_icons_use_registered_skill_files_in_huiji(self):
-        from tools.damage_simulator.huiji.art import prepare
+        from tools.damage_simulator.huiji.art import registered_files
         expected = self.deployment_icons()
-        art, additions = prepare(ROOT, {'deployments': expected, 'armorPicker': [], 'ui': {}},
-                                 read('publishing/registry.json')['entries'])
-        self.assertEqual(art['files'], {p: Path(p).name for p in expected.values()})
-        self.assertEqual(additions, {})
+        files = registered_files({'deployments': expected, 'armorPicker': []}, read('publishing/registry.json')['entries'])
+        self.assertEqual({name: entry['source'] for name, entry in files.items()}, {Path(p).name: p for p in expected.values()})
+
+    def test_calculators_only_use_registered_artwork(self):
+        from tools.damage_simulator.huiji.art import registered_files
+        entries = read('publishing/registry.json')['entries']
+        sources = {e['id']: e['source'] for e in entries if e['kind'] == 'assets'}
+        catalog = read('data/damage-simulator/prototypes.json')
+        gear = read('data/equipment/gear-art.json')
+        self.assertEqual(len(gear), 572)
+        self.assertEqual({uid: art['asset_ref'] for uid, art in gear.items()},
+                         {uid: item['asset_ref'] for uid, item in catalog['items'].items()
+                          if item['layoutType'] != 'Weapon'})
+        self.assertEqual(len({sources[art['asset_ref']] for art in gear.values()}), 531)
+        refs = {item['asset_ref'] for item in catalog['items'].values()}
+        for sprite in catalog['sprites'].values():
+            ref, = sprite['asset_refs']
+            refs.add(ref)
+        manifest = {'prototypeAssets': {ref: sources[ref] for ref in refs}, 'armorPicker': []}
+        files = registered_files(manifest, entries)
+        self.assertEqual({file['id'] for file in files.values()}, refs)
+        self.assertFalse(any('Atlas' in name for name in files))
+        manifest['ui'] = {'star': 'assets/unknown.png'}
+        with self.assertRaisesRegex(ValueError, 'Unregistered'):
+            registered_files(manifest, entries)
 
     def test_bound_catalogs_require_no_native_files(self):
         from tools.damage_simulator import threat_catalog as threat

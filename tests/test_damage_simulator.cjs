@@ -5,7 +5,7 @@ const path = require('node:path');
 
 const root = path.resolve(__dirname,'..');
 const read = name => fs.readFile(path.join(root,name),'utf8');
-const base = {schema:1,build:'27309401'};
+const base = {schema:1,build:'27507516'};
 const target = {id:'body',pool:'health',capacity:'unbounded'};
 const raw = {volley:100,rpm:60,magazine:4,reloadMs:1000,criticalChance:0,criticalDamage:1,headshotDamage:0.5};
 const panel = (changes={},id='panel') => ({...base,id,kind:'panel',panel:{...raw,...changes}});

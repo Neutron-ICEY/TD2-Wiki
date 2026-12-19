@@ -14,12 +14,15 @@
 | --- | --- |
 | 品牌 | `TD2-Brand-GolanGearLtd-Logo.png` |
 | 装备组 | `TD2-GearSet-OngoingDirective-Logo.png` |
+| 单件防具 | `TD2-Gear-Mask-StrikersMask-Icon.png` |
 | 装备天赋 | `TD2-Talent-Gear-PerfectEnergize-Icon.png` |
 | 装备组天赋 | `TD2-Talent-GearSet-Cavalier-Charging-Icon.png` |
 
 Name 优先采用已核实游戏英文名。来源为当前原生本地化 GUID、原生内部资源名或已核实 Name/Image 绑定。UI 技术用途和 `SharedEffects` 是 Wiki 资源角色词，不冒充游戏名称。无法核实英文或所属身份时保留待审，不自动翻译或覆盖。
 
 候选由 `tools.brand_sets.equipment.asset_image_name` 生成：先提取原生 `<color name="…">…</color>` 文本的可见名称，颜色名支持 `legendary_orange` 和 `legendary orange`，未知标签拒绝；不改写原始本地化文本。Name 与 Owner 中的冒号作为词块分隔（`Ortiz: Exuro` → `OrtizExuro`），最终文件名仍禁止冒号。外层 ASCII 连字符；英文直撇号、弯撇号和修饰字母撇号移除后仍为同一词，不将所有格或缩写后半段另起大写（`Striker’s` → `Strikers`、`Can’t` → `Cant`）；其余词块去空格和标点、首字母大写拼接，保留已有词内大小写；`&` 转 `And`，数字保留；重音经 NFKD 去组合符后必须为 ASCII。类别和用途大小写固定，禁止路径、控制、隐藏方向字符及重复扩展名。不按结果反推名称或实体。
+
+防具单件原图使用 `Gear`，Subtype 按部位取 `Mask`、`Backpack`、`Chest`、`Gloves`、`Holster` 或 `Kneepads`。保留游戏导出的库存图原始尺寸和透明边界，按装备 UID 关联。同一型号随品质切换造型时，额外原图的 Owner 取原生品质名，如 `TD2-Gear-Backpack-Orange-AllHazardsNitroBackpack-Icon.png`。
 
 新文件先核实语义再生成候选。完整 File 名全局查重，不能按逻辑分类分开检查。少量确有冲突者添加经核实的所属者、部位或用途；仍不能区分时才申请短稳定标识。不能使用随机数字掩盖身份疑问。Windows 设备名、尾随点/空格和危险路径拒绝；标题保守碰撞键使用 NFC、下划线/空白归一及 Unicode casefold，Python/Node 规则一致。线上仍需核对站点实际规范标题和目标占用。
 

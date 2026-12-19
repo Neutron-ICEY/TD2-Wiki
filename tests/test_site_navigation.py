@@ -20,7 +20,7 @@ class SiteNavigationTests(unittest.TestCase):
         groups = {
             '游戏资料': ['equipment-index', 'weapon-index', 'skill-index', 'prototype-index', 'enemy-atlas',
                      'crafting-acquisition-guide', 'hub-reference'],
-            '游戏机制': ['mechanic-threat', 'mechanic-paradox-detail', 'hub-mechanics'],
+            '游戏机制': ['mechanic-threat', 'mechanic-paradox-detail', 'mechanic-suppression', 'hub-mechanics'],
             '实用工具': ['site-damage-simulator', 'site-threat-calculator'],
             '娱乐': ['site-tier-list', 'site-tier-range'],
         }
@@ -45,6 +45,24 @@ class SiteNavigationTests(unittest.TestCase):
             for item in groups[title]:
                 if item != key:
                     self.assertIn('{{TD2页面地址|' + item + '}}', self.source(key))
+
+    def test_mechanic_titles_and_lua_address_resolution(self):
+        from tools.equipment.lua import LuaBoundary
+
+        wiki = WikiSubset(ROOT)
+        lua = LuaBoundary(wiki).lua
+        resolve = lua.eval("function(id) return expand_template('TD2页面地址', {id}) end")
+        keys = ['mechanic-threat', 'mechanic-paradox-detail', 'mechanic-suppression']
+        titles = ['威胁度与索敌机制', '悖论机制与特例', '火力压制机制']
+        for key, topic in zip(keys, titles, strict=True):
+            entry = self.rows[key]
+            self.assertEqual(entry['source'], f'wiki/pages/mechanics/{topic}.wiki')
+            self.assertEqual(entry['title'], '游戏机制/' + topic)
+            self.assertEqual(resolve(key), entry['title'])
+        for host in ('td2-home', 'hub-mechanics'):
+            self.assertEqual(re.findall(r'\{\{TD2页面地址\|(mechanic-[^}]+)\}\}', self.source(host)), keys)
+        self.assertIn('[[游戏机制/火力压制机制|火力压制机制]] · 武器与敌人的压制数值，以及相关天赋',
+                      wiki.expand(self.source('hub-mechanics'), {}))
 
     def test_footer_columns(self):
         footer, = nodes(self.source('site-footer'), 'td2-site-footer')

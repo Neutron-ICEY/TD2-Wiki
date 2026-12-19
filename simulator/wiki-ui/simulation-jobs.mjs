@@ -63,7 +63,7 @@ export function createSimulationJobs(catalog, talentStatus) {
       const envCfg = CONDITIONAL_TALENT_ENV[adapter];
       if (envCfg?.condKey) s.conditions[envCfg.condKey] = envCfg.onVal;
       if (envCfg?.targetFlag) s.target[envCfg.targetFlag] = envCfg.onVal;
-    });
+    }, team);
     Object.assign(s.conditions, flags);
     return s;
   }
@@ -95,7 +95,8 @@ export function createSimulationJobs(catalog, talentStatus) {
       team: normalizeTeam(raw._team, burstDurationUs),
       conditions: {armor: 1, bonusArmor: 1, cover: true, pulse: true, status: true,
         bleed: true, burn: true, blind: true, shock: true, confuse: true, ensnare: true,
-        skillsOnCooldown: false, allyDistanceM: 2, chargeSeconds: params.charge ?? 2, nearbyEnemies: params.chatterbox ?? 5},
+        skillsOnCooldown: false, skillObjectDistanceM: scene.conditions.skillObjectDistanceM,
+        chargeSeconds: params.charge ?? 2, nearbyEnemies: params.chatterbox ?? 5},
     };
     return {combat: {builds: validated.builds, scenario: validated.scenario},
       burst: {builds: [prepareBuild(raw, {burstMax: true})], scenario: burstScene}};

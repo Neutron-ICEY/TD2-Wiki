@@ -2,7 +2,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
 const path = require('node:path');
-const {chromium} = require('playwright');
+const {launchChrome} = require('../../chrome.cjs');
 const {preview} = require('./preview.cjs');
 
 async function measure(browser, origin, slot) {
@@ -88,7 +88,7 @@ async function measure(browser, origin, slot) {
   const host=await preview(path.resolve(candidate));
   let browser;
   try {
-    browser=await chromium.launch({channel:'msedge',chromiumSandbox:true,headless:true});
+    browser=await launchChrome({chromiumSandbox: true});
     const samples=[];
     for (let i=0;i<Number(runs);i++) for (const slot of ['primary','mask']) samples.push(...await measure(browser,host.origin,slot));
     await fs.writeFile(out,JSON.stringify(samples,null,2));

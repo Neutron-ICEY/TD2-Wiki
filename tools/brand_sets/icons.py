@@ -139,16 +139,14 @@ def material_row_html(ui, name, quantity, brand_catalog=None, probability='', ma
 
 def wikitext_icon(key, icon):
     filename = icon['wiki_file']
-    # Only explicit heading use gets 64px raster output; ordinary icons stay 24px.
-    size = '80x80px' if key.startswith('talent/') or key == 'state/proficient' else '24x24px'
+    if key == 'state/proficient':
+        return '<span class="td2-icon" data-icon-key="state/proficient">[[File:' + filename + '|80x80px|link=|alt=]]</span>' if filename else ''
+    # Use native talent pixels. The wiki thumbnail service may round an 80px request down to 64px.
+    size = '' if key.startswith('talent/') else '|24x24px'
     fallback = ui_fallback(key)
-    file = '[[File:' + filename + '|' + size + '|link={{{链接|}}}|alt=]]' if filename else ''
+    file = '[[File:' + filename + size + '|link={{{链接|}}}|alt=]]' if filename else ''
     image = file if filename else fallback
     rendered = '<span class="td2-icon" data-icon-key="' + escape(key, quote=True) + '">' + image + '</span>'
-    if key == 'state/proficient':
-        # No configured chapter mark leaves no empty icon box.
-        optional = '<span class="td2-icon" data-icon-key="state/proficient">[[File:' + filename + '|80x80px|link=|alt=]]</span>' if filename else ''
-        return optional
     if key.startswith('equipment_slot/'):
         return '{{#switch:{{{用途|}}}|heading=' + rendered.replace('|24x24px|', '|64x64px|') + '|#default=' + rendered + '}}'
     return annotate_status(key, rendered)

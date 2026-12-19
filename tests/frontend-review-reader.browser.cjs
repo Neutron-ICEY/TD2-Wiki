@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
 const {createHash} = require('node:crypto');
 const path = require('node:path');
-const {chromium} = require('playwright');
+const {launchChrome} = require('../tools/chrome.cjs');
 
 const root = path.resolve(__dirname, '..');
 const [previewArg, outputArg] = process.argv.slice(2);
@@ -29,7 +29,7 @@ const samples = {
   'skill-shield': {kind:'skill', tabs:4, panels:4}
 };
 const articles = ['home','equipment-index','weapon-index','skill-index','threat','crafting-acquisition','guide','threat-guide',
-  'prototype','paradox','resources','mechanic-templates','copyright'];
+  'prototype','paradox','suppression','resources','mechanic-templates','copyright'];
 const viewports = {desktop:{width:1280,height:900},wiki:{width:970,height:900},mobile:{width:390,height:844}};
 const panels = '[data-td2-inspector-detail],[data-td2-inspector] [data-panel]';
 const articleUrl = (slug, fragment = '') => new URL('pages/a/' + slug + '.html' + fragment,preview).href;
@@ -46,6 +46,125 @@ async function previewRoute(route) {
   } finally {
     await response.dispose();
   }
+}
+
+async function checkArticleHeadings(page, slug) {
+  const metrics = await page.evaluate(() => {
+    const roots = ':is(.mw-parser-output,.td2-article,#td2-threat-content)';
+    const headings = [...document.querySelectorAll(roots+' > h2')].filter(h => h.offsetWidth);
+    const line = element => {
+      const css = getComputedStyle(element,'::after');
+      return [css.content,css.width,css.height,css.left,css.right,css.backgroundSize,css.pointerEvents];
+    };
+    return headings.map(h => {
+      const title = h.textContent, legacy = line(h), before = h.getBoundingClientRect();
+      const wrapper = document.createElement('div'), edit = document.createElement('span');
+      wrapper.className = 'mw-heading mw-heading2';
+      wrapper.style.cssText = 'display:flex;align-items:baseline';
+      edit.className = 'mw-editsection';
+      edit.style.cssText = 'margin-left:13px;font-size:13px;line-height:1';
+      edit.innerHTML = '<a href="#test-edit">编辑</a>';
+      h.before(wrapper);
+      wrapper.append(h,edit);
+      const box = wrapper.getBoundingClientRect(), button = edit.getBoundingClientRect(), heading = h.getBoundingClientRect();
+      const bottom = parseFloat(getComputedStyle(wrapper,'::after').bottom);
+      // Reserving space for the edit link may wrap the heading on a narrow screen.
+      const result = {title, legacy, current:line(wrapper), width:box.width,
+        sameWidth:Math.abs(box.width-before.width)<.1,
+        sameY:Math.abs(heading.top-before.top)<.1 && Math.abs(box.bottom-bottom-heading.bottom)<.1 &&
+          Math.abs(bottom-parseFloat(getComputedStyle(h).marginBottom))<.1,
+        inner:getComputedStyle(h,'::after').content,
+        edit:button.width>0 && button.right<=box.right+.1 && button.left>=heading.right && button.bottom<=heading.bottom};
+      wrapper.replaceWith(h);
+      return result;
+    });
+  });
+  assert(metrics.length,slug+' headings');
+  for (const row of metrics) {
+    const name = slug+' '+row.title;
+    assert.deepEqual(row.current,row.legacy,name+' wrapper and legacy divider');
+    assert(row.sameWidth && row.sameY && row.edit,name+' width, spacing or edit link');
+    assert.equal(row.inner,'none',name+' duplicate divider');
+    const [content,width,height,left,right,background,pointer] = row.current;
+    assert.deepEqual([content,height,left,right,pointer],['""','4px','-1.5px','-1.5px','none'],name);
+    assert(Math.abs(parseFloat(width)-row.width-3)<.1 && background.startsWith('4px 4px, 4px 4px'),name+' endpoints');
+  }
+  return metrics.length;
+}
+
+async function checkPartialPrototypeTable(page) {
+  const url = articleUrl('prototype','?early-reader');
+  const response = await page.request.get(articleUrl('prototype'),{maxRedirects:0});
+  assert(response.ok());
+  const html = await response.text();
+  const rows = [...html.matchAll(/<tr\b[^>]*\bdata-query-row\b/g)];
+  const cut = rows[150].index;
+  assert(html.indexOf('精密机关',cut)>cut);
+  // Run Reader and its duplicate-load hook while the parser is still inside tbody.
+  const script = '<script src="reader.js"></script>';
+  await page.route(url,route=>route.fulfill({contentType:'text/html; charset=utf-8',
+    body:html.slice(0,cut)+script+script+html.slice(cut)}),{times:1});
+  await page.goto(url);
+  const query = page.locator('.td2-query');
+  const status = query.locator('.td2-query-status');
+  assert.equal(await status.count(),1);
+  assert.equal(await status.innerText(),'共 '+rows.length+' 个方案');
+  const visible = query.locator('[data-query-row]:visible');
+  await query.locator('input[type=search]').fill('精密机关');
+  await query.getByText('显示 1 / '+rows.length+' 个方案',{exact:true}).waitFor();
+  assert.equal(await visible.count(),1);
+  assert.match(await visible.innerText(),/精密机关/);
+  assert.equal(await query.locator('.td2-query-empty').isVisible(),false);
+  await query.getByRole('button',{name:'清除条件'}).click();
+  assert.equal(await visible.count(),rows.length);
+  return {earlyRows:150,rows:rows.length,matched:1};
+}
+
+async function checkTalentCards(page, viewport) {
+  const results = [];
+  for (const [slug, hash, label] of [
+    ['brand-511-tactical','#named-gear_511_keeper','完美守护者'],
+    ['weapon-acs12','#摇滚','完美加大'], ['weapon-acs12','#左边'],
+    ['exotic-beacon','','羁绊'], ['weapon-scorpio','','败血休克'], ['gearset-striker','','突袭者赌注']
+  ]) {
+    await page.goto(articleUrl(slug,hash));
+    const cards = page.locator('.td2-brand-panel .td2-talent-detail:visible');
+    await cards.first().waitFor();
+    const rows = await cards.evaluateAll(async elements => Promise.all(elements.map(async card => {
+      const title = card.querySelector('.td2-talent-title'), desc = card.querySelector('.td2-talent-description p');
+      const image = card.querySelector('.td2-talent-icon img');
+      image.loading = 'eager';
+      await image.decode();
+      const rect = card.getBoundingClientRect(), icon = image.getBoundingClientRect();
+      const style = getComputedStyle(card);
+      return {name:title.innerText, text:[getComputedStyle(title).fontSize,getComputedStyle(title).fontWeight,
+        getComputedStyle(desc).fontSize,getComputedStyle(desc).whiteSpace],
+        panel:[style.padding,style.backgroundColor,style.backgroundImage,style.alignItems,style.columnGap],
+        size:[icon.width,icon.height], pixels:[image.naturalWidth,image.naturalHeight],
+        centered:Math.abs(rect.top+rect.height/2-icon.top-icon.height/2)<1,
+        fits:icon.right<=rect.right && card.scrollWidth<=card.clientWidth+1};
+    })));
+    if (label) assert(rows.some(row=>row.name.includes(label)), slug+' '+hash);
+    const size = page.viewportSize().width<=700 ? 64 : 96;
+    for (const row of rows) {
+      assert.deepEqual(row.text,['18px','600','16px','pre-wrap'],row.name);
+      assert.deepEqual(row.panel,['12px 14px','rgba(0, 0, 0, 0.196)','none','center','16px'],row.name);
+      assert.deepEqual(row.size,[size,size],row.name);
+      assert(Math.min(...row.pixels)>=96 && row.centered && row.fits,row.name+' '+JSON.stringify(row));
+    }
+    const headings = await page.locator('.td2-inspector-source .td2-source-heading:visible')
+      .evaluateAll(nodes => nodes.map(node=>getComputedStyle(node).fontSize));
+    assert.deepEqual(headings,['20px','20px','20px'],slug+' '+hash+' sources');
+    if (slug==='gearset-striker') {
+      assert.equal(rows.length,3);
+      assert.equal(await page.locator('.td2-gear-effect-group:visible .cnt').count(),3);
+      assert.equal(await page.locator('.td2-gear-slot-talent:visible').count(),2);
+    }
+    if (slug==='exotic-beacon') assert.equal(await cards.first().locator('.td2-talent-description p').count(),3);
+    await cards.first().screenshot({path:path.join(output,slug+hash.slice(1)+'-talent-'+viewport+'.png')});
+    results.push({slug, hash, rows, headings});
+  }
+  return {viewport,talentCards:results};
 }
 
 async function checkSkillFamilies(page) {
@@ -123,13 +242,9 @@ async function layout(page, slug, facts, viewport) {
   }
   if (viewport === 'wiki') assert(Math.abs(measurements.bodyWidth - 912) < 1, slug + ' Wiki width');
   if (['brand-providence','gearset-striker'].includes(slug)) {
-    const list = page.locator('.a-models:visible');
-    assert.equal(await list.count(),1,slug+' current equipment models');
-    assert.equal(await list.evaluate(el=>el.previousElementSibling?.textContent),'装备型号');
-    const gaps = await list.evaluate(el => Array.from(el.children).slice(1).map(row =>
-      row.getBoundingClientRect().top - row.previousElementSibling.getBoundingClientRect().bottom));
-    if (slug==='brand-providence') assert(gaps.length > 0, 'multi-model spacing sample');
-    for (const gap of gaps) assert.equal(gap, 4, slug+' equipment model gap');
+    assert.equal(await page.locator('.td2-looks-toggle:visible').count(),1);
+    assert.equal(await page.locator('.td2-looks:visible').count(),0);
+    assert.equal(await page.locator('.td2-looks a[href^="#named-"]').count(),0);
   }
   if (slug === 'skill-drone') {
     const columns = selector => page.locator(selector).evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length);
@@ -167,9 +282,32 @@ async function layout(page, slug, facts, viewport) {
       const icon=el.querySelector('.td2-icon').getBoundingClientRect(), text=el.querySelector('div').getBoundingClientRect();
       return icon.right<text.left && Math.abs(icon.top+icon.height/2-text.top-text.height/2)<1;
     })), 'attachment cards');
-    assert(await page.locator('.td2-weapon-skin-art:visible img').first().evaluate(img=>
-      getComputedStyle(img).objectFit==='contain' && img.width<=220 && !img.closest('a') && img.alt===''),'compact decorative weapon gallery');
+    assert.equal(await page.locator('.td2-skin-gallery:visible').count(),0);
+    assert.equal(await page.getByRole('button',{name:'武器皮肤'}).getAttribute('aria-expanded'),'false');
     measurements.weaponLayout = await checkWeaponLayout(page);
+  }
+  if (['threat','paradox','suppression'].includes(slug)) {
+    const nav = page.locator('.td2-mech-navbox');
+    assert.equal(await nav.locator('.td2-navbox-current').count(),1);
+    assert.deepEqual(await nav.locator('.td2-navbox-card').evaluateAll(cards=>cards.map(c=>c.dataset.target)),
+      ['游戏机制/威胁度与索敌机制','游戏机制/悖论机制与特例','游戏机制/火力压制机制']);
+    const card = nav.locator('[data-target="游戏机制/火力压制机制"]');
+    assert.match(await card.locator('img').getAttribute('src'),/TD2-UI-LMGAmmo-Icon\.png/);
+    const link = card.locator('a');
+    assert.equal(await link.getAttribute('href'),'suppression.html');
+    assert.equal(await link.innerText(),'火力压制机制');
+    assert.equal(await link.evaluate(a=>!!a.closest('.td2-navbox-current')),slug==='suppression');
+  }
+  if (slug === 'suppression') {
+    assert.equal(await page.title(),'游戏机制/火力压制机制');
+    assert.equal(await page.locator('#firstHeading h1').innerText(),'火力压制机制');
+    const article = page.locator('.td2-article');
+    assert.equal(await article.locator('h2').count(),5);
+    assert.equal(await article.locator('ol li').count(),3);
+    assert.equal(await article.locator('a').count(),8);
+    const tables = article.locator('.td2-article-table-wrap[tabindex="0"] table');
+    assert.deepEqual(await tables.evaluateAll(nodes=>nodes.map(t=>[t.rows.length,t.rows[0].cells.length])),[[9,3],[4,5]]);
+    assert.equal(await tables.last().locator('td[colspan="4"]').innerText(),'免疫');
   }
   if (['threat','prototype','resources'].includes(slug)) {
     const selector = slug === 'threat' ? '.td2-threat-vision' : '.td2-query';
@@ -183,8 +321,8 @@ async function layout(page, slug, facts, viewport) {
     assert(!links.some(href => !href || href === '#' || href.includes('{{')), slug + ' unresolved link');
     measurements.callouts = await checkCallouts(page, slug);
   }
-  if (['brand-providence','guide','resources'].includes(slug)) {
-    const tags = await page.locator('.td2-tag, .td2-resource-tag, .mk-mod .mk-chip').evaluateAll(nodes=>nodes.map(el=>{
+  if (['guide','resources'].includes(slug)) {
+    const tags = await page.locator('.td2-resource-tag, .mk-mod .mk-chip').evaluateAll(nodes=>nodes.map(el=>{
       const css = getComputedStyle(el);
       return {named:el.classList.contains('named'), color:css.color, border:css.borderTopColor,
         size:[css.fontSize,css.lineHeight,css.padding,css.borderRadius], height:el.getBoundingClientRect().height};
@@ -344,6 +482,185 @@ async function checkWeaponLayout(page) {
   return {bodyWidth:body.width,widths,stanceButtons:fit.length,axisOffsets:true};
 }
 
+async function checkAppearances(page, viewport) {
+  const festive='#named-gear_fb6e28d26531427a000368b66a692a4b';
+  await page.goto(articleUrl('brand-grupo',festive));
+  const toggle=page.getByRole('button',{name:'外观收藏品',exact:true});
+  const gallery=page.locator('.td2-looks:visible');
+  const cards=gallery.locator('.td2-look');
+  const sources=page.locator('.td2-inspector-sources:visible');
+  const sourceCount=viewport==='mobile'?1:3;
+  const select=name=>page.getByRole('tab',{name,exact:true}).click();
+  const names=()=>cards.locator('.td2-look-name').allTextContents();
+  const photo=i=>cards.nth(i).locator('.td2-look-visual img:not(.td2-look-mark)').getAttribute('src');
+  const quality=()=>cards.evaluateAll(nodes=>nodes.map(n=>getComputedStyle(n).getPropertyValue('--look-color').trim()));
+  async function columns() {
+    assert.equal(await sources.count(),1);
+    assert.equal(await sources.evaluate(n=>getComputedStyle(n).gridTemplateColumns.split(' ').length),sourceCount);
+    assert.equal(await page.locator('.a-detail .td2-inspector-sources').count(),0);
+    assert.deepEqual(await sources.locator('.td2-source-heading').allTextContents(),['装备图纸','图纸获取','装备获取']);
+    return sources.locator('.td2-inspector-source > :is(.td2-ordinary-blueprints,.td2-acquisition-result)').allInnerTexts();
+  }
+  async function screenshot(slug) {
+    await gallery.locator('img').evaluateAll(ims=>Promise.all(ims.map(i=>i.decode())));
+    await toggle.evaluate(n=>window.scrollBy({top:n.getBoundingClientRect().y-70,behavior:'instant'}));
+    await page.mouse.move(0,0);
+    await page.screenshot({path:path.join(output,slug+'-'+viewport+'.png'),animations:'disabled'});
+  }
+  assert.equal(await toggle.getAttribute('aria-expanded'),'false');
+  assert.equal(await gallery.count(),0);
+  await toggle.press('Enter');
+  assert.equal(await toggle.getAttribute('aria-expanded'),'true');
+  assert.deepEqual(await names(),['节日快递']);
+  assert.deepEqual(await quality(),['#fea900']);
+  assert.equal(await cards.locator('.td2-look-en').innerText(),'Festive Delivery');
+  const none=await columns();
+  assert.match(none[0],/背包图纸\s*无制作图纸/);
+  assert.equal(none[1].trim(),'—');
+  assert.equal(none[2].trim(),'暂无获取资料');
+  assert.equal(await sources.locator('[data-icon-key="state/none"]').count(),1);
+  await screenshot('festive');
+
+  await select('破门提醒');
+  assert.deepEqual(await names(),['“本影”战术背心']);
+  assert.deepEqual(await quality(),['#78c832']);
+  const standard=await photo(0);
+  assert.match(await cards.innerText(),/Umbra Plate Carrier/);
+  assert.doesNotMatch(await cards.innerText(),/具名|标准|破门提醒/);
+  const door=await columns();
+  assert.match(door[0],/胸甲图纸\s*破门提醒/);
+  assert.match(door[1],/重建贮藏箱/);
+  assert.equal(await sources.locator('[data-icon-key="state/craft"]').count(),1);
+  const bounds=await page.locator('.td2-equipment .td2-talent-detail:visible').evaluate(t=>
+    [t.offsetWidth,t.closest('.td2-equipment').querySelector('.td2-talent-section-title').offsetWidth,t.querySelector('img').width]);
+  assert.equal(bounds[0],bounds[1]);
+  if(viewport!=='mobile')assert.equal(bounds[2],96);
+  const single=await cards.boundingBox();
+  await screenshot('door');
+  await select('胸甲');
+  assert.deepEqual(await names(),['“本影”战术背心','“本影”战术背心']);
+  assert.deepEqual(await quality(),['#78c832','#ffaf10']);
+  assert.equal(await photo(0),standard);
+  assert.notEqual(await photo(1),standard);
+  const left=await cards.first().boundingBox(),right=await cards.last().boundingBox();
+  assert.equal(single.width,left.width);
+  assert.equal(single.x,left.x);
+  if(viewport==='mobile')assert(right.y>left.y && left.x===right.x);
+  else assert(right.y===left.y && left.x<right.x);
+  assert.equal(await sources.locator('dt').count(),6);
+  await page.goBack();
+  await page.locator('[id^="named-"]:visible[role=tabpanel]').waitFor();
+  assert.deepEqual(await columns(),door);
+  await page.goForward();
+  await page.locator('#gear-chest:visible').waitFor();
+  assert.equal(await cards.count(),2);
+  await toggle.click();
+  await select('节日快递');
+  assert.equal(await gallery.count(),0);
+  assert.equal(await toggle.getAttribute('aria-expanded'),'false');
+
+  await page.goto(articleUrl('brand-511-tactical','#gear-backpack'));
+  await toggle.click();
+  assert.deepEqual(await quality(),['#78c832','#5080ff','#5080ff','#af4296','#af4296','#ffaf10','#ffaf10','#ffaf10']);
+  assert.deepEqual(await names(),['RUSH24 背包','All Hazards Nitro 背包','All Hazards Prime 背包','RUSH12 背包','RUSH72 背包','All Hazards Nitro 背包','RUSH72 背包','AMP24']);
+  assert.equal(await cards.last().locator('.td2-look-en').count(),0);
+  assert.equal(await page.locator('.a-hero .td2-brand-name-en').count(),0);
+  assert.doesNotMatch(await gallery.innerText(),/复制品|看守人/);
+  assert.match((await columns())[0],/RUSH24 背包复制品/);
+  const rush=await photo(0);
+  await screenshot('backpacks');
+  await select('看守人');
+  assert.deepEqual(await names(),['RUSH24 背包']);
+  assert.equal(await photo(0),rush);
+  await select('死亡之握');
+  assert.deepEqual(await names(),['Station Grip 手套']);
+  assert.match((await columns())[0],/手套图纸\s*死亡之握/);
+  await page.goto(articleUrl('brand-wyvern','#named-gear_b00501356982e761000373aee32f2668'));
+  await toggle.click();
+  assert.deepEqual(await names(),['动量']);
+  assert.deepEqual(await quality(),['#fea900']);
+  assert.equal(await cards.locator('.td2-look-en').innerText(),'Impetus');
+  const impetus=await photo(0);
+  await screenshot('impetus');
+  await select('胸甲');
+  assert.notEqual(await photo(0),impetus);
+  for(const slug of ['brand-china','brand-hana']){
+    await page.goto(articleUrl(slug));
+    assert(await page.locator('.td2-look-copy,.td2-equipment-heading-text').evaluateAll(rows=>
+      rows.length>0 && rows.every(r=>!r.querySelector('[lang=en]') || r.firstElementChild.textContent!==r.querySelector('[lang=en]').textContent)));
+  }
+  await page.goto(articleUrl('gearset-striker'));
+  await toggle.click();
+  assert.deepEqual(await names(),['突袭者的面具']);
+  assert.deepEqual(await quality(),['#01ff90']);
+  assert.equal(await gallery.locator('img.td2-look-mark').count(),1);
+  assert.equal(await gallery.locator('button, a').count(),0);
+  await screenshot('gearset');
+  return {viewport,appearanceCards:true,sourceHistory:true,collapsedByDefault:true};
+}
+
+async function checkWeaponGallery(page, viewport) {
+  await page.goto(articleUrl('weapon-acs12'));
+  const hero=page.locator('.a-hero:visible');
+  const toggle=page.getByRole('button',{name:'武器皮肤',exact:true});
+  const gallery=page.locator('.td2-skin-gallery:visible');
+  const selected=page.locator('.g-tile[aria-selected=true]');
+  const sources=page.locator('.td2-inspector-sources:visible');
+  const base=['霜降','卷须','梅瑞特','十二宫','冰冻'];
+  const cards=[
+    ['ACS-12','',base],
+    ['左边','Lefty',['左撇子',...base.slice(0,3)]],
+    ['摇滚',"Rock n' Roll",['“摇滚”专用河岸皮肤',...base]],
+    ['印花代理人','Stack Broker',['印花代理人 - 青铜','印花代理人 - 白银','印花代理人 - 黄金',...base]]
+  ];
+  const columns=locator=>locator.evaluate(node=>getComputedStyle(node).gridTemplateColumns.split(' ').length);
+  const small=viewport==='mobile';
+  const original=await hero.locator('.td2-brand-logo img').getAttribute('src');
+  if(small)assert.equal(await columns(page.locator('.g-tiles.wpn')),2);
+  await toggle.press('Enter');
+  for(const [i,[name,en,skins]] of cards.entries()){
+    if(i)await selected.press('ArrowRight');
+    assert.equal((await selected.innerText()).trim(),name);
+    assert.equal(await hero.count(),1);
+    assert.equal((await hero.locator('.td2-brand-name-zh').innerText()).trim(),name);
+    assert.deepEqual(await hero.locator('.td2-brand-name-en').allTextContents(),en?[en]:[]);
+    assert.equal((await hero.locator('.td2-brand-quality').innerText()).trim(),i?'具名':'顶级');
+    if(i)assert.equal(await hero.locator('.td2-brand-name-zh').evaluate(n=>getComputedStyle(n).color),'rgb(254, 169, 0)');
+    const art=hero.locator('.td2-brand-logo img');
+    assert.equal(await art.getAttribute('src'),await selected.locator('img').getAttribute('src'));
+    assert.equal((await art.getAttribute('src'))!==original,i===1);
+    assert(await hero.locator('.td2-weapon-art-window').evaluate(n=>n.clientWidth>0&&n.clientHeight>0));
+    assert.equal(await toggle.getAttribute('aria-expanded'),'true');
+    assert.equal(await columns(gallery),small?1:2);
+    assert.deepEqual(await gallery.locator('.td2-weapon-skin-name').allTextContents(),skins);
+    assert(await gallery.locator('img').evaluateAll(async images=>{
+      await Promise.all(images.map(img=>img.decode()));
+      return images.every(img=>!img.closest('a') && img.alt==='' && img.naturalWidth>0 &&
+        getComputedStyle(img).objectFit===(img.closest('.td2-skin-swatch')?'cover':'contain'));
+    }));
+    assert.equal(await gallery.locator('.td2-skin-swatch').count(),i===2?1:0);
+    assert.equal(await columns(sources),small?1:3);
+    assert.deepEqual(await sources.locator('.td2-source-heading').allTextContents(),['武器图纸','图纸获取','武器获取']);
+    const none=!i||i===3;
+    assert.equal(await sources.locator('[data-icon-key="state/none"]').count(),none?1:0);
+    const text=await sources.locator('.td2-inspector-source').allInnerTexts();
+    assert(text[0].endsWith(none?'无制作图纸':name));
+    assert(text[1].endsWith(none?'—':'重建贮藏箱'));
+    if(i>=2){
+      await toggle.evaluate(n=>window.scrollBy({top:n.getBoundingClientRect().y-54,behavior:'instant'}));
+      await page.screenshot({path:path.join(output,'skins-'+i+'-'+viewport+'.png'),animations:'disabled'});
+    }
+  }
+  await toggle.press('Space');
+  await page.goBack();
+  assert.equal((await hero.locator('.td2-brand-name-zh').innerText()).trim(),'摇滚');
+  assert.equal(await gallery.count(),0);
+  await page.goForward();
+  assert.equal((await hero.locator('.td2-brand-name-zh').innerText()).trim(),'印花代理人');
+  assert.equal(await toggle.getAttribute('aria-expanded'),'false');
+  return {viewport,weaponSkins:cards.map(c=>c[2].length),weaponSources:true,heroHistory:true};
+}
+
 async function checkInteraction(page, report) {
   await page.goto(articleUrl('weapon-acs12','#' + encodeURIComponent('印花代理人')));
   // MediaWiki emits a legacy fragment before the visible heading in parsed pages.
@@ -497,9 +814,10 @@ async function checkInteraction(page, report) {
 
 (async () => {
   await fs.mkdir(output,{recursive:true});
-  const browser = await chromium.launch({channel:'msedge'});
+  const testSha256 = sha256(await fs.readFile(__filename));
+  const browser = await launchChrome();
   const report = {startedAt:new Date().toISOString(),browser:browser.version(),
-    testSha256:sha256(await fs.readFile(__filename)),inputs:{},screens:{},checks:[]};
+    testSha256,inputs:{},screens:{},checks:[]};
   try {
     for (const [name,viewport] of Object.entries(viewports)) {
       const page = await browser.newPage({viewport,isMobile:name==='mobile',hasTouch:name==='mobile',reducedMotion:'reduce'});
@@ -521,6 +839,9 @@ async function checkInteraction(page, report) {
         if (report.inputs[slug+'.html']) assert.equal(digest,report.inputs[slug+'.html'],slug+' input changed');
         report.inputs[slug+'.html'] = digest;
         report.screens[name][slug] = await layout(page,slug,samples[slug],name);
+        if (['threat','suppression','paradox','guide','crafting-acquisition'].includes(slug)) {
+          report.screens[name][slug].headingPairs = await checkArticleHeadings(page,slug);
+        }
         assert.deepEqual(errors,[],slug + ' page errors');
         await page.evaluate(async()=>{
           await document.fonts.ready;
@@ -530,7 +851,12 @@ async function checkInteraction(page, report) {
         const png = await page.screenshot({fullPage:true,path:path.join(output,slug+'-'+name+'.png'),animations:'disabled'});
         report.screens[name][slug].screenshotSha256 = sha256(png);
       }
+      report.checks.push(await checkAppearances(page,name));
+      report.checks.push(await checkWeaponGallery(page,name));
+      report.checks.push(await checkTalentCards(page,name));
+      assert.deepEqual(errors,[]);
       if (name === 'wiki') {
+        report.prototypeQuery = await checkPartialPrototypeTable(page);
         report.skills = await checkSkillFamilies(page);
         await checkInteraction(page,report);
         assert.deepEqual(errors,[]);
@@ -552,6 +878,11 @@ async function checkInteraction(page, report) {
         report.screens.narrow = {guide:await layout(page,'guide',undefined,'narrow')};
         assert(report.screens.narrow.guide.callouts.every(block => block.mode === 'legend'));
         await page.screenshot({path:path.join(output,'guide-narrow.png'),fullPage:true,animations:'disabled'});
+        await page.setViewportSize({width:320,height:800});
+        await page.goto(articleUrl('suppression'));
+        report.screens.narrow.suppression = {headingPairs:await checkArticleHeadings(page,'suppression')};
+        report.checks.push(await checkTalentCards(page,'narrow'));
+        assert.deepEqual(errors,[]);
       }
       await page.close();
     }
@@ -568,9 +899,10 @@ async function checkInteraction(page, report) {
         assert.equal(await passive.locator('.td2-equipment-grid').first().locator('.td2-equipment-card:visible').count(),6);
       } else assert.equal(await visibleCount(passive,targets),samples[slug].panels);
       if (['brand-providence','gearset-striker'].includes(slug)) {
-        assert.equal(await passive.locator('.td2-equipment-models:visible').count(),6);
-        assert.equal(await passive.locator('.td2-models,.mw-collapsible .td2-equipment-models').count(),0);
-        assert.equal(await passive.locator('.a-sh + .td2-equipment-models').count(),6);
+        const lists=slug==='brand-providence'?8:6;
+        assert.equal(await passive.locator('.td2-looks-heading + .td2-looks:visible').count(),lists);
+        assert.equal(await passive.locator('.td2-looks-toggle').count(),0);
+        assert(await passive.locator('.td2-look-visual img:visible').count()>=lists);
       }
       if (slug==='skill-drone') {
         assert.equal(await passive.locator('.td2-skill-source:visible').count(),7);

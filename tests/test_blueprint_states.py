@@ -39,7 +39,7 @@ class BlueprintStatesTests(unittest.TestCase):
             card=next(n for n in nodes(rendered,'td2-equipment') if n.attrs.get('id')=='named-'+record['stable_id'])
             self.assertTrue(card.find_all('td2-blueprint-none'))
             self.assertNotIn('重建贮藏箱',card.text)
-            self.assertNotIn('td2-model-craftable',card.text)
+            self.assertFalse(card.find_all('td2-blueprints'))
             self.assertNotIn('备注',card.text)
             sources = [n.text for n in card.find_all('td2-acquisition-result')]
-            self.assertEqual(sources, ['无制作图纸', '活动获取' if name=='动荡' else '暂无获取资料'])
+            self.assertEqual(sources, ['—', '活动获取' if name=='动荡' else '暂无获取资料'])

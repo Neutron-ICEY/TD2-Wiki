@@ -22,7 +22,7 @@
 
 {{#invoke:TD2原型方案|terminalChances}}
 
-* 技能分阶是固定 +1 的核心属性，没有数值区间，不会成为终极属性。
+* 技能分阶的数值固定，没有可校准的区间，不会成为终极属性。
 
 <span id="augment-upgrade"></span>
 === 强化等级 ===

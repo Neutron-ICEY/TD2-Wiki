@@ -9,6 +9,7 @@ import {staticMetrics,stepCurve,windowDps} from './statistics.mjs';
 import {encounter,hitProfile,settle} from './encounter.mjs';
 import {Effects,onKillStatus,statusAffected} from './effects.mjs';
 import {describeTalent} from './mechanisms.mjs';
+import {activeTeamEffect,teamBonuses,validateTeamEffect} from './team-effects.mjs';
 import {combatScenario,killSchedule,Schedule} from './schedule.mjs';
 
 const SECOND=1_000_000;
@@ -28,7 +29,7 @@ function expectedImpact(shot,acc) {
   return {hit,head,critical,part:head?'head':'body',cell:'expected'};
 }
 
-function currentPanel(w,changes) {
+export function currentPanel(w,changes) {
   if (w.native) {
     const sums={...w.sums};
     for (const [key,v] of Object.entries(changes)) if(key!=='forcedCrit')add(sums,key,v);
@@ -51,12 +52,6 @@ function expectedBonus(shot,bonus) {
   return {...shot,grid:Object.fromEntries(Object.entries(shot.grid).map(([cell,n])=>[cell,n*factor])),
     perHit:shot.perHit*factor,perProjectile:shot.perProjectile*factor,perShot:shot.perShot*factor,
     perfectBodyPerShot:shot.perfectBodyPerShot*factor};
-}
-function findFutureChest(catalog) {
-  for (const uid of Object.keys(catalog.combat.talents)) {
-    const def=describeTalent(catalog,uid);
-    if (def.adapter==='futureChest') return def;
-  }
 }
 function weightedTrace(catalog,w,spec,s) {
   if (w.controls.some(r=>r.control.mode!=='off' && !['passive','itemCount'].includes(r.def.adapter)) ||
@@ -185,7 +180,7 @@ function prepareCombat(catalog,spec,input,group,actor) {
     return record;
   };
   const context={scene:s,spec,catalog,queue:q,emit,flags,targets,fighter:()=>w,target:()=>target,distance:()=>distance};
-  const fx=new Effects(context,fighters),expected=[],teamDefs=new Map(),marks=new Map(),infection=new Map();
+  const fx=new Effects(context,fighters),expected=[],teamEffects=[],marks=new Map(),infection=new Map();
   for (const f of fighters.values()) {
     const capacity=loadedMagazineCapacity(f);
     const model=fighterParadox(f,capacity);
@@ -223,28 +218,50 @@ function prepareCombat(catalog,spec,input,group,actor) {
   const first=emit('combat.start');
   const teamLog=[];
   let swapTicket=0;
-  let futureChestDef;
+  let supportDefs;
+  function support(name) {
+    supportDefs??=Object.keys(catalog.combat.talents).map(uid=>describeTalent(catalog,uid));
+    const def=supportDefs.find(d=>(d.teamAdapter??d.adapter)===name);
+    check(def,'缺少队友强化天赋 '+name);
+    return def.params;
+  }
   for (const e of s.team) {
     const def=describeTalent(catalog,e.uid);
-    if (e.chest!==undefined) {
-      check(typeof e.chest==='boolean','队友增益 chest 必须是布尔值');
-      check(def.adapter==='future','仅队友地面控制可指定 chest');
-      if (e.chest) futureChestDef??=findFutureChest(catalog);
-    }
-    check(['coyote','future','opportunistic','vindictive','overwatch'].includes(def.adapter),'该队友增益尚未适配');
-    check(e.recipient===(def.adapter==='opportunistic'?'target':'player'),'队友效果受益者不匹配');
+    validateTeamEffect(def,e);
     if (e.targetId) check(targets.some(t=>t.id===e.targetId),'队友目标不存在');
-    teamDefs.set(e.uid,def);
+    teamEffects.push({entry:e,def,bonuses:teamBonuses(def,e,support)});
     for (const [timeUs,state] of [[e.startUs,'active'],[e.endUs,'expired']]) q.at(timeUs,1,()=>{
       const event=emit(e.recipient==='player'?'external.buff':'external.debuff',first,{sourceId:e.source,talentUid:e.uid,state,
         recipient:e.recipient,actor:e.source,owner:e.source,trajectory:'external-assumption',targetId:e.targetId??null},target,'manual-team-interval');
       teamLog.push(event.id);context.rateChanged?.();
     });
   }
+  const activeTeam=(effect,victim)=>activeTeamEffect(effect,q.now,victim,distance,flags);
+  context.teamPulse=victim=>teamEffects.some(effect=>effect.def.teamAdapter==='attackOrder' && activeTeam(effect,victim));
+  // Pool each target's active grants with our own marks, including marks left by a holstered weapon.
+  function targetFactor(victim,pulsed) {
+    const patriot=fx.find('patriot'),scorpio=fx.find('scorpio');
+    let red=patriot && (victim.redFlag || patriot.forced)?patriot.p[1]+(fx.find('patriotPack')?.p[6]??0):0;
+    let poison=scorpio?.forced?scorpio.p[5]:victim.scorpio?.until>q.now?victim.scorpio.bonus:0;
+    let order=0,weakness=0;
+    for(const effect of teamEffects) {
+      if(effect.entry.recipient!=='target' || !activeTeam(effect,victim))continue;
+      const {amp}=effect.bonuses;
+      switch(effect.def.teamAdapter) {
+      case 'patriot':red=Math.max(red,amp);break;
+      case 'scorpio':poison=Math.max(poison,amp);break;
+      case 'attackOrder':order=Math.max(order,amp);break;
+      case 'weakness':if(pulsed)weakness=Math.max(weakness,amp);break;
+      }
+    }
+    return (1+red)*(1+poison)*(1+order)*(1+weakness);
+  }
+  const isPulsed=victim=>flags.pulse || victim.pulseUntil>q.now || context.teamPulse(victim);
   function modifiers(ammo=clip().ammo) {
-    const state=fx.modifiers(ammo,flags,target,distance,!!group), groups=new Map();
+    const pulsed=isPulsed(target);
+    const state=fx.modifiers(ammo,pulsed?{...flags,pulse:true}:flags,target,distance,!!group), groups=new Map();
     if (w.sums.amplifiedDamage) state.amp*=Math.max(0,1+w.sums.amplifiedDamage);
-    state.amp*=scorpioFactor(target);
+    state.amp*=targetFactor(target,pulsed);
     const mosquito=fx.find('mosquito');
     if(mosquito?.forced || target.tauntUntil>q.now)state.armorAmp*=1+(mosquito?.forced?mosquito.p[4]:target.tauntArmor);
     const put=(family,k,v)=>groups.set(family+'/'+k,Math.max(groups.get(family+'/'+k)??0,v));
@@ -257,23 +274,20 @@ function prepareCombat(catalog,spec,input,group,actor) {
     const selfCoyote=fx.find('coyote'),future=fx.find('future'),opportunity=fx.find('opportunistic');
     const vindictive=fx.find('vindictive');
     const overwatch=fx.find('overwatch');
+    const bond=fx.find('bond'),startling=fx.find('startling');
+    if(bond?.n)put('bond','criticalDamage',bond.p[bond.n===2?1:2]);
+    if(startling?.n)put('startling','outOfCoverDamage',startling.p[1]);
     if(overwatch?.n)put('overwatch','gearTalentDamage',overwatch.p[1]);
     if(vindictive?.n){put('vindictive','criticalChance',vindictive.p[1]);put('vindictive','criticalDamage',vindictive.p[2]);}
     if(selfCoyote?.forced || selfCoyote?.lastDistance!=null)coyote(selfCoyote.p,selfCoyote.forced?distance:selfCoyote.lastDistance);
     if(future && (fx.auto(future)?flags.armor===1:future.n))put('future','gearTalentDamage',future.p[0]+(fx.find('futureChest')?.p[2]??0));
     if(opportunity && (fx.auto(opportunity)?target.debuffUntil>q.now:opportunity.n))put('opportunistic','amp',opportunity.p[0]);
-    for (const e of s.team) {
-      if (q.now<e.startUs || q.now>=e.endUs || (e.radiusM!=null && (e.distanceM??0)>e.radiusM) ||
-          (e.targetId && e.targetId!==target.id)) continue;
-      const d=teamDefs.get(e.uid),p=d.params;
-      if (d.adapter==='opportunistic') put(d.adapter,'amp',p[0]);
-      if (d.adapter==='future' && flags.armor===1) {
-        const chestBonus=e.chest?(futureChestDef?.params[2]??0):0;
-        put(d.adapter,'gearTalentDamage',p[0]+chestBonus);
-      }
-      if (d.adapter==='overwatch')put(d.adapter,'gearTalentDamage',p[1]);
-      if (d.adapter==='coyote') coyote(p,e.hitDistanceM??distance);
-      if (d.adapter==='vindictive' && (e.distanceM??0)<=p[0]) {put(d.adapter,'criticalChance',p[1]);put(d.adapter,'criticalDamage',p[2]);}
+    for (const effect of teamEffects) {
+      const {def,entry,bonuses}=effect,family=def.teamAdapter;
+      if(entry.recipient==='target' && family!=='opportunistic' || !activeTeam(effect,target))continue;
+      if(family==='survivalist' && !statusAffected(flags,target,q.now))continue;
+      if(family==='coyote')coyote(def.params,entry.hitDistanceM??distance);
+      for(const [stat,value] of Object.entries(bonuses))put(family,stat,value);
     }
     for (const [group,v] of groups) {
       const [,k]=group.split('/');
@@ -283,10 +297,6 @@ function prepareCombat(catalog,spec,input,group,actor) {
   }
   function bonusRate(mods) {
     return (w.prototypeAugments?.echoChance??0)+(mods.blossom?.rate??0);
-  }
-  function scorpioFactor(victim) {
-    const scorpio=fx.find('scorpio');
-    return 1+(scorpio?.forced?scorpio.p[5]:victim.scorpio?.until>q.now?victim.scorpio.bonus:0);
   }
   // Snapshot the same next-round state for the conditional grid and actual discharge.
   function roundBonuses(p,victim) {
@@ -306,7 +316,9 @@ function prepareCombat(catalog,spec,input,group,actor) {
   function adjustedShot(p,victim,mods,round,snapshot=round.snapshot,armorRatio=victim.armorRatio) {
     const profile={...hitProfile(victim,round.forceHead),armorAmp:mods.armorAmp};
     if(armorRatio!==undefined)Object.assign(profile,{pool:'ratio',armorRatio});
-    return shotDamage({...w,panel:round.forceCrit?{...p,criticalChance:1}:p},
+    const targetBonuses=mods.changes.outOfCoverDamage?
+      {...w.targetBonuses,outOfCover:w.targetBonuses.outOfCover+mods.changes.outOfCoverDamage}:w.targetBonuses;
+    return shotDamage({...w,targetBonuses,panel:round.forceCrit?{...p,criticalChance:1}:p},
       {...s,distanceM:distance,headGivenHit:round.forceHead?1:s.headGivenHit},profile,mods.amp*round.scale*victim.bodyMultiplier,snapshot);
   }
   function panel(mods=modifiers()) {
@@ -348,9 +360,7 @@ function prepareCombat(catalog,spec,input,group,actor) {
     const common={damageSource:source,damageType:parent?.damageType??'physical',magazine:origin?.magazine??parent?.magazine??clip().mag,...identity};
     if(!['weapon','negotiator','turmoil','echo','blossom'].includes(source)){
       amount*=1+(fx.find('glass')?.p[0]??0);
-      amount*=scorpioFactor(victim)*(1+fx.moonBonus());
-      const patriot=fx.find('patriot');
-      if (patriot && (victim.redFlag || patriot.forced)) amount*=1+patriot.p[1]+(fx.find('patriotPack')?.p[6]??0);
+      amount*=targetFactor(victim,isPulsed(victim))*(1+fx.moonBonus());
     }
     const req=emit('damage.request',parent,{...common,amount,cell:impact.cell??null},victim);
     emit('damage.raw_notice',req,{...common,damageId:req.id,listenerAmount:amount},victim,'candidate-raw-before-resolution');

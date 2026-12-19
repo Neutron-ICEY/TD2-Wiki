@@ -55,7 +55,10 @@ class RandomBrandCraftingTests(unittest.TestCase):
             recipes = for_brand(name, kind, data=recipes_data)
             if recipes: affected += 1
             total += len(recipes)
-            rows = re.findall(r'<dt>(.*?)</dt><dd>(.*?)</dd>', after, re.S)
+            named, heading, ordinary = after.partition('== 制作与获取 ==')
+            self.assertTrue(heading, path.name)
+            self.assertNotIn('随机品牌制作', named)
+            rows = re.findall(r'<dt>(.*?)</dt><dd>(.*?)</dd>', ordinary, re.S)
             blueprint_rows = [(title, body) for title,body in rows if title.endswith('图纸')]
             self.assertEqual(len(blueprint_rows), 6, path.name)
             for slot,(title,body) in zip(['mask','backpack','chest','gloves','holster','kneepads'],blueprint_rows):

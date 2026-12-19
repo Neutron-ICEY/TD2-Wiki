@@ -17,7 +17,9 @@ class ExoticAcquisitionTests(unittest.TestCase):
         result=self.render(facts)
         self.assertEqual([n.text for n in nodes(result,'td2-acquisition-result')],['暂无获取资料','暂无获取资料'])
         facts['hasBlueprint']=False
-        self.assertEqual([n.text for n in nodes(self.render(facts),'td2-acquisition-result')],['无制作图纸','暂无获取资料'])
+        empty=ExoticLuaReader(acquisition_patch={ID:facts}).fixed(self.raw,{'制作图纸':'','重新配置图纸':''})
+        self.assertEqual([n.text for n in nodes(empty,'td2-blueprint-none')],['无制作图纸','无重新配置图纸'])
+        self.assertEqual([n.text for n in nodes(empty,'td2-acquisition-result')],['—','暂无获取资料'])
     def test_multiple_effective_sources_are_independent(self):
         facts={'equipment':[{'category':'cache','text':'TEST 路线甲；仅甲的前置条件'},{'category':'special','text':'TEST 路线乙'}],'blueprint':[{'category':'vendor','text':'TEST 图纸'}],'hasBlueprint':True}
         result=self.render(facts)

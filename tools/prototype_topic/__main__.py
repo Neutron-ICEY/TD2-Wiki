@@ -154,13 +154,10 @@ def layouts(db, files):
         for r in layout['add']:
             effects.append(dict(op='add', attribute=label(db, r['attribute']), value='+' + number(r['pve'], r['attribute'], db)))
         for r in layout['replace']:
-            # A replacement writes into the item's own slot. For flat-valued attributes the
-            # in-game scaling of that native value is not established, so no number is shown.
-            flat = db['attributes'][r['attribute']]['bonus'] == 'FlatValue'
-            effects.append(dict(op='replace', attribute=label(db, r['attribute']),
-                                value=None if flat else number(r['pve'], r['attribute'], db)))
+            effects.append(dict(op='replaceCore' if r['coreOnly'] else 'replace', attribute=label(db, r['attribute']),
+                                value=number(r['pve'], r['attribute'], db)))
         for r in layout['replaceValues']:
-            effects.append(dict(op='ratio', value=display(r['pve'], dict(bonus='Percentage', unit='Value', rounding='None', decimals=0)) + '%'))
+            effects.append(dict(op='percentile', value=display(r['pve'], dict(bonus='Percentage', unit='Value', rounding='None', decimals=0)) + '%'))
         talent = None
         if layout['replaceTalent']:
             t = talents[layout['replaceTalent']]
@@ -190,7 +187,7 @@ def build():
     files = file_titles(registry(ROOT))
     system = db['system']
     data = dict(
-        build=build_id, version=updates[build_id]['version'],
+        build=build_id, version=updates[build_id]['version'] if build_id in updates else '官方更新编号待核实',
         system=dict(upgradeCost=system['upgradeCost'], augmentChangeCost=system['changeAugmentCosts'][0],
                     layoutChangeCost=system['changeLayoutCost'], levelCosts=system['levelCosts'],
                     levelXp=system['xp']['requiredForNextLevel'], maxLevel=int(system['xp']['myPrototypeMaxLevel']),

@@ -1,5 +1,5 @@
 /** The base dataset uses schema 1. The Functional Lab configuration, trace and export use schema 2. */
-export type BuildNumber = '27309401';
+export type BuildNumber = '27507516';
 export interface Versioned {schema:1; build:BuildNumber; id:string}
 export type Scope = 'weapon' | 'target';
 export interface AttributeModifier {
@@ -176,7 +176,7 @@ export interface EquippedPrototype {
   attributes:Record<string,{attribute:string;pool:string;percentile?:number}>;
   ordinaryTalent?:string|null;
   augment?:{uid:string;level:number;mode?:string;efficiency?:number;enabled?:boolean}|null;
-  /** Target keys are replace:N or replaceValues:N, indexed within the operation. */
+  /** replace:N then replaceValues:N. Each declared slot may be picked once across both operations. */
   layout?:{uid:string;mode?:'PvE'|'PvP';targets?:Record<string,number|'skip'>;skipTalent?:boolean}|null;
 }
 export interface EquippedWeapon {
@@ -223,7 +223,7 @@ export interface CombatScenario extends Omit<ScenarioSpec,'target'> {
   target:CombatTarget;switchUs?:number;windowUs?:number;
   actions?:{type:string;timeUs:number;[field:string]:unknown}[];conditions?:Record<string,unknown>;
   team?:{uid:string;source:string;recipient:'player'|'target';startUs:number;endUs:number;targetId?:string;
-    distanceM?:number;radiusM?:number;hitDistanceM?:number;chest?:boolean}[];
+    distanceM?:number;radiusM?:number;hitDistanceM?:number;enemyDistanceM?:number;chest?:boolean;backpack?:boolean}[];
   kills?:{mode:'entity'|'none'}|{mode:'manual';times:({timeUs:number}&Record<string,unknown>)[]}|
     {mode:'fixed'|'random';firstUs:number;intervalUs:number;tags?:Record<string,unknown>};
   policies?:{random?:'sampled'|'expected';trigger?:'next-shot'|'trigger-shot';pellets?:'per-pellet'|'per-volley';reload?:'snapshot-start'|'dynamic-progress';
@@ -232,6 +232,7 @@ export interface CombatScenario extends Omit<ScenarioSpec,'target'> {
 }
 export type SupportStatus = 'conditional'|'approximate'|'partial'|'outside'|'missing'|'unimplemented';
 export interface TalentSupport {
+  teamAdapter?:string;teamRecipient?:'player'|'target';
   uid:string;name:string;native:string;adapter?:string;status:SupportStatus;outsideWeaponDps:boolean;hasDynamicState:boolean;source:string;reason:string;
   params:number[];controls:CombatControl['mode'][];features:string[];graphs:string[];rules:[string,number][];
 }
@@ -297,12 +298,13 @@ export interface PrototypeItem {
   wikiId:string;recordId:string;modelUid:string;source?:string;config:string;socketOwner:string|null;genType:string|null;
   name:NativeText|null;
   kind:string;status:string;baseQualities:string[];layoutType:string;layoutSubType:string;
-  asset_ref:string|null;image:string|null;sprite:string|null;
+  asset_ref:string;image?:string|null;sprite:string|null;
 }
 export interface PrototypeLayout {
   name:NativeText|null;description:NativeText|null;source?:string;type:string;subType:string;minExpertise:number;
   unlockedByDefault:boolean;quality:string;sprite:string;tags:string[];sourceInfo:string[];
   add:{attribute:string;pve:number;pvp:number;pvpAuthored:boolean}[];replace:{attribute:string;pve:number;pvp:number;coreOnly:boolean;pvpAuthored:boolean}[];
+  /** Absolute percentiles within the target roll's range, including 0 for the lower endpoint. */
   replaceValues:{pve:number;pvp:number;pvpAuthored:boolean}[];replaceTalent:string|null;
 }
 type SlotProfile = {attributeSlots:string|null;talentSlots:string|null};
@@ -332,7 +334,7 @@ export interface PrototypeDatabase {
     wikiAttributeIds:string[];formulaInputs?:string[];consumers?:string[];categories:string[];decimals:number;rounding:string;sign:boolean}>;
   replacementTalents:Record<string,{source?:string;name:NativeText|null;sprite:string|null;description:NativeText|null}>;
   ordinaryTalentSprites:Record<string,string|null>;
-  sprites:Record<string,{sheet:string;id:number;sprite:string;bounds:number[];texture:string;asset_refs:string[]}>;
+  sprites:Record<string,{asset_refs:string[]}>;
   system:{quality:string;qualityOrder:string[];minItemLevel:number;upgradeCost:number;changeLayoutCost:number;
     levelCosts:number[];changeAugmentCosts:number[];terminalChanceSettings:number[];panelOverrides:Record<string,string>;
     conversionBlueprints:string[];sourceInfo:Record<string,{introductionLevel:number;tags:string[];text:NativeText}>;
@@ -349,8 +351,8 @@ export interface PrototypeSlot {
 export function readPrototypeCatalog(catalog:CombatCatalog,bytes:string|Uint8Array|ArrayBuffer):Promise<PrototypeDatabase>;
 export function withPrototypeCatalog(catalog:CombatCatalog,protoDb:PrototypeDatabase):CombatCatalog & {prototypes:PrototypeDatabase};
 export function prototypeText(db:PrototypeDatabase,binding:NativeText|string|null,language?:'zh'|'en'):{text:string|null;language:'zh'|'en'|null;status:string};
-export function prototypeIcon(db:PrototypeDatabase,object:string|{asset_ref?:string|null;image?:string|null;sprite?:string|null},
-  assetManifest?:{prototypeAssets:Record<string,string>}):{key:string;url:string|null;bounds:number[]|null}|null;
+export function prototypeIcon(db:PrototypeDatabase,object:string|{asset_ref?:string|null;sprite?:string|null},
+  assetManifest?:{prototypeAssets:Record<string,string>}):{key:string;url:string|null}|null;
 export function equipmentQualityOptions(catalog:CombatCatalog,db:PrototypeDatabase,uid:string,
   instance?:{quality?:string;level?:number;expertise?:number;requiredExpertise?:number}):{
   uid:string;modelUid:string;ordinaryQualities:string[];prototype:boolean;status:string;level:number;upgradeCost:number;

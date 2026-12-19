@@ -28,6 +28,7 @@ function p.effects(frame)
     return table.concat(output)
 end
 function p.equipment(frame)
+    local mapping=require('Module:TD2资料映射')
     local groups,output={},{}
     for encoded in tostring(frame.args.equipment or ''):gmatch('<span class="td2%-gear%-item" data%-record="([^"]*)"></span>') do
         local row=mw.text.jsonDecode(mw.text.decode(encoded));local slot=row['装备部位']
@@ -40,7 +41,7 @@ function p.equipment(frame)
         local rule=entity and entity.rules['slot:'..slot]
         if not rule then error('装备部位配置未确认') end
         local minor=rule.minor.count
-        local core=require('Module:TD2资料映射').coreValue(frame,rule.core)
+        local core=mapping.coreValue(frame,rule.core)
         local attributes='<div class="td2-equipment-row">' .. call(frame,'TD2装备行图标',{[1]='major_attribute'}) .. '<span class="td2-row-label">主属性：</span><span class="td2-row-value"><span class="td2-major-value">' .. core .. '</span></span></div>'
         if tonumber(minor)>0 then attributes=attributes .. call(frame,'TD2装备槽行',{['数量']=minor,['标签']='次属性',['图标']='minor_attribute',['状态图标']='random',['内容']='随机加成'}) end
         attributes=attributes .. call(frame,'TD2装备槽行',{['数量']=rule.mods,['标签']='插件槽',['图标']='mod_slot',['状态图标']='gear_mod_slot',['内容']='装备改装槽位',['无槽位内容']='无插件槽位'})
@@ -51,19 +52,18 @@ function p.equipment(frame)
             if #parts>0 then links[#links+1]='<span class="td2-gear-talent-links td2-brand-panel td2-brand-' .. mode:lower() .. '">' .. table.concat(parts,' / ') .. '</span>' end
         end
         attributes=attributes .. call(frame,'TD2装备槽行',{['数量']=(slot=='backpack' or slot=='chest') and 1 or 0,['标签']='天赋位',['图标']='talent_slot',['无槽位内容']='无天赋槽位',['内容']=#links>0 and table.concat(links) or '固定专属天赋槽位'})
-        local names={}
+        local cards={}
         for _,row in ipairs(groups[slot]) do
             local notes={};for _,key in ipairs({'核心属性规则','次属性规则','来源说明'}) do if row[key]~='' then notes[#notes+1]=row[key] end end
-            local notice=require('Module:TD2资料映射').nameNotice(frame,row['装备UID'],true)
+            local notice=mapping.nameNotice(frame,row['装备UID'],true)
             local supplement=''
             if #notes>0 then
-                -- 包一层以免 MediaWiki 把补充资料按钮移到 li 外。
                 supplement='<div><div class="td2-gear-notes mw-collapsible mw-collapsed" data-expandtext="补充资料" data-collapsetext="补充资料">'
                     .. '<div class="mw-collapsible-content">' .. table.concat(notes,'<br>') .. '</div></div></div>'
             end
-            names[#names+1]='<li>' .. escape(row['装备名称']) .. notice .. (row['英文原名']~='' and '<div class="td2-model-english">' .. escape(row['英文原名']) .. '</div>' or '') .. supplement .. '</li>'
+            cards[#cards+1]=mapping.appearanceCards(row['装备UID'],row['装备名称'],row['英文原名'],notice .. supplement)
         end
-        local models=#names>0 and '<div role="heading" aria-level="3" class="a-sh">装备型号</div><ul class="td2-equipment-models a-models">' .. table.concat(names) .. '</ul>' or ''
+        local models=mapping.appearanceList(cards)
         output[#output+1]='<div class="td2-equipment-card">' .. call(frame,'装备标题卡',{['章节标题']='否',['中文名称']=slots[slot],['英文名称']=slot,['图标键']=slot,['品质']='gear_set'}) .. '<div class="td2-equipment-attributes"><p class="td2-base-armor">基础装甲：' .. call(frame,'TD2普通装备规则',{[1]='armor',['部位']=slot}) .. '</p><div class="td2-divider-soft" aria-hidden="true"></div><div class="td2-attribute-grid">' .. attributes .. '</div></div>' .. models .. '</div>'
     end end
     return table.concat(output)

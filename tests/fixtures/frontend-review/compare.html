@@ -15,7 +15,7 @@ img[hidden]{display:none}.fit{overflow:auto}iframe{display:block;height:86vh;bor
 <main><figure><figcaption>已验收图像</figcaption><img id="accepted" alt="已验收页面"></figure>
 <figure><figcaption>候选正式源码预览</figcaption><div class="fit"><iframe id="frame" title="候选正式源码预览"></iframe></div></figure></main>
 <script>
-const names={"模拟器": "sim", "首页": "home", "威胁度与索敌机制": "threat", "装备索引": "equipment-index", "武器索引": "weapon-index", "技能索引": "skill-index", "制作与获取": "crafting-acquisition", "制作（旧页）": "crafting", "著作权": "copyright", "战利品（旧页）": "loot", "计算器指南": "guide", "原型": "prototype", "悖论机制与特例": "paradox", "资源": "resources", "机制组件": "mechanic-templates", "天命防御公司": "brand-providence", "突袭者战斗装备": "gearset-striker", "核心力量": "gearset-hardwired", "“土狼”的面具": "exotic-coyote", "忍者摩托车邮差包": "exotic-ninjabike", "投资者": "exotic-investor", "ACS-12": "weapon-acs12", "牛椋鸟": "weapon-oxpecker", "TAC-50 C 步枪": "weapon-tac50", "护盾": "skill-shield", "无人机": "skill-drone", "诱饵": "skill-decoy"};
+const names={"模拟器": "sim", "首页": "home", "威胁度与索敌机制": "threat", "装备索引": "equipment-index", "武器索引": "weapon-index", "技能索引": "skill-index", "制作与获取": "crafting-acquisition", "制作（旧页）": "crafting", "著作权": "copyright", "战利品（旧页）": "loot", "计算器指南": "guide", "原型": "prototype", "悖论机制与特例": "paradox", "火力压制机制": "suppression", "资源": "resources", "机制组件": "mechanic-templates", "天命防御公司": "brand-providence", "突袭者战斗装备": "gearset-striker", "核心力量": "gearset-hardwired", "“土狼”的面具": "exotic-coyote", "忍者摩托车邮差包": "exotic-ninjabike", "投资者": "exotic-investor", "ACS-12": "weapon-acs12", "牛椋鸟": "weapon-oxpecker", "TAC-50 C 步枪": "weapon-tac50", "护盾": "skill-shield", "无人机": "skill-drone", "诱饵": "skill-decoy"};
 const topic=new Set(["paradox", "prototype", "resources"]);
 const early=new Set(["brand-providence", "exotic-coyote", "exotic-investor", "exotic-ninjabike", "gearset-hardwired", "gearset-striker", "skill-decoy", "skill-drone", "skill-shield", "weapon-acs12", "weapon-oxpecker", "weapon-tac50"]);
 const page=document.getElementById('page'), size=document.getElementById('size');
@@ -24,7 +24,7 @@ if(Object.values(names).includes(location.hash.slice(1)))page.value=location.has
 function show(){
   const key=page.value, kind=size.value==='mobile'?'mobile':'desktop';
   const img=document.getElementById('accepted'), frame=document.getElementById('frame'), open=document.getElementById('direct');
-  img.hidden = key === 'copyright' || key === 'crafting-acquisition';
+  img.hidden = ['copyright','crafting-acquisition','suppression'].includes(key);
   img.previousElementSibling.textContent = img.hidden ? '暂无独立验收图像' : '已验收图像';
   if (img.hidden) img.removeAttribute('src');
   else img.src='accepted/'+(early.has(key)?'a-'+key:(topic.has(key)?'topic-':'')+key+'-a')+'-'+kind+'.png';

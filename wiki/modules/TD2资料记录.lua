@@ -63,12 +63,13 @@ function p.body(frame,row,note)
 end
 function p.renderRows(frame,raw,owner,reference)
     local rows,output = p.read(raw),{}
+    local args = frame:getParent().args
     owner=trim(owner)
     for _, mode in ipairs({'PvE','PvP'}) do
         local parts = {}
         for _, row in ipairs(rows) do
             if row['模式'] == mode and row['所属装备'] == owner and (not reference or row['效果ID'] == reference) then
-                local body=p.body(frame,row)
+                local body=p.body(frame,row,p.note(args,row))
                 parts[#parts+1]='<div id="' .. escape(p.anchor(row)) .. '" class="td2-brand-effect">' .. body .. '</div>'
             end
         end

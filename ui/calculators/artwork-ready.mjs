@@ -1,5 +1,5 @@
 // A hidden container gets no image priority, so the first screen would appear with blank icons or alt text.
-// Preload what it shows: <img>, SVG <image> atlas sheets and url() values in inline styles.
+// Include the threat map's SVG <image> icons and url() values in inline styles.
 // Lazy pictures belong to drawers and stay deferred.
 function artworkUrls(root) {
   const urls = new Set();

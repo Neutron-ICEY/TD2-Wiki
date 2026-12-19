@@ -258,7 +258,7 @@ async function createThreat({state, simulator, $, signal, fetchFile, selectBuild
       const builds = state.config.builds.map(b => jobs.prepareBuild(b));
       const players = ui.scene.players.map((p, i) => ({
         ...p, team: normalizeTeam(state.config.builds[i]._team, END),
-        conditions: jobs.inlineConditions(builds[i], state.config.builds[i].talentParameters),
+        conditions: jobs.inlineConditions(builds[i], state.config.builds[i].talentParameters, undefined, state.config.builds[i]._team),
       }));
       return {scene: {...ui.scene, players}, builds};
     },

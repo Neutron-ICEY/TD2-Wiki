@@ -24,6 +24,8 @@ export function combatScenario(input) {
     check(typeof e.source==='string' && e.source && typeof e.uid==='string','队友效果缺少来源');
     integer(e.startUs,'效果开始');integer(e.endUs,'效果结束',e.startUs+1);
     number(e.distanceM??0,'队友距受益者',0);number(e.radiusM??0,'作用半径',0);
+    if(e.enemyDistanceM!==undefined)number(e.enemyDistanceM,'队友距目标',0);
+    if(e.hitDistanceM!==undefined)number(e.hitDistanceM,'队友命中距离',0);
     check(['player','target'].includes(e.recipient),'队友受益对象无效');
   }
   const members=scene.target.kind==='entities'?scene.target.members:[scene.target];

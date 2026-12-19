@@ -58,7 +58,7 @@ class ExoticLuaTests(unittest.TestCase):
         raw=source_for('道格拉斯与哈定企业').read_text(encoding='utf8')
         result=preview_render(raw,ROOT/'tests/fixtures')
         headings = [node for node in nodes(result, 'td2-source-heading') if node.attrs.get('aria-level') == '4']
-        self.assertEqual({node.text for node in headings}, {'图纸获取', '装备获取'})
+        self.assertEqual({node.text for node in headings}, {'装备图纸', '图纸获取', '装备获取'})
         self.assertTrue(all(node.attrs.get('role') == 'heading' for node in headings))
         self.assertNotRegex(result,r'^;.*(?:图纸|获取)',re.M)
 

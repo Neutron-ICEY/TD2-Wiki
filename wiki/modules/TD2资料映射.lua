@@ -1,5 +1,56 @@
 local p = {}
 local data = mw.loadData('Module:TD2装备映射')
+local qualities = {Grey='破旧',Green='标准',Blue='特殊',Purple='精良',Orange='顶级',
+    GearSet='装备组',Prototype='原型',Named='具名',Unknown='外观品质未确认'}
+
+function p.english(name, en)
+    local value = mw.text.trim(en or '')
+    if value ~= '' and value ~= mw.text.trim(name or '') then return value end
+end
+
+function p.appearanceCards(uid, name, en, supplement, stableId)
+    local named = stableId and data.named[stableId]
+    local key = mw.text.trim((named and named['装备UID']) or uid or ''):upper()
+    local cards = {}
+    local variants = key ~= '' and data.models[key] or {{}}
+    for index, variant in ipairs(variants) do
+        local card = mw.html.create('div'):addClass('td2-look')
+        if variant.quality then
+            card:attr('data-quality',variant.quality):attr('title',qualities[variant.quality])
+        end
+        if variant.image then
+            card:tag('span'):addClass('td2-look-visual'):wikitext('[[File:' .. variant.image .. '|link=|alt=]]')
+        end
+        local copy = card:tag('div'):addClass('td2-look-copy')
+        copy:tag('span'):addClass('td2-look-name'):wikitext(mw.text.nowiki(variant.zh or name))
+        local english = p.english(variant.zh or name, variant.en or en)
+        if english then
+            copy:tag('span'):addClass('td2-look-en'):attr('lang','en'):wikitext(mw.text.nowiki(english))
+        end
+        if index == 1 and supplement then copy:wikitext(supplement) end
+        cards[#cards+1] = {quality=variant.quality or 'Unknown', html=tostring(card)}
+    end
+    return cards
+end
+
+function p.appearanceList(groups)
+    local buckets, cards = {}, {}
+    for _, group in ipairs(groups) do
+        for _, card in ipairs(group) do
+            local bucket = buckets[card.quality] or {}
+            bucket[#bucket+1] = card.html
+            buckets[card.quality] = bucket
+        end
+    end
+    for _, quality in ipairs({'Grey','Green','Blue','Purple','Orange','GearSet','Prototype','Named','Unknown'}) do
+        if buckets[quality] then cards[#cards+1] = table.concat(buckets[quality]) end
+    end
+    local body = table.concat(cards)
+    if body == '' then return '' end
+    return '<div role="heading" aria-level="3" class="a-sh td2-looks-heading">外观收藏品</div>'
+        .. '<div class="td2-looks">' .. body .. '</div>'
+end
+
 function p.nameNotice(frame, subject, section)
     local uid=tostring(subject or ''):match('(%x+)$')
     local review=uid and (data.nameNotices or {})[uid:upper()]
@@ -13,10 +64,6 @@ function p.nameNotice(frame, subject, section)
     end
     if review.untranslated then out[#out+1]=frame:expandTemplate{title='未汉化',args={}} end
     return table.concat(out)
-end
-function p.hasBlueprint(subject)
-    local row=(data.acquisition or {})[subject]
-    return row and row.hasBlueprint or false
 end
 function p.acquisitionText(subject,purpose)
     local facts=(data.acquisition or {})[subject] or {}

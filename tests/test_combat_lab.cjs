@@ -420,6 +420,124 @@ test('expected combat and burst DPS respect cover uptime on pool, custom and NPC
   }
 });
 
+function teamEffect(name,fields={}) {
+  const uid=talent(name),def=api.describeTalent(catalog,uid);
+  return {uid,source:name,recipient:def.teamRecipient,startUs:0,endUs:30e6,...fields};
+}
+
+test('all team-only sources keep their native parameters and cannot be enabled as personal talents',async()=>{
+  const {buildTeamBuffCatalog,teamEntry,collectTeamContributions}=await import('../simulator/wiki-ui/team-panel.mjs');
+  const defs=new Map(Object.keys(catalog.combat.talents).map(uid=>[uid,api.describeTalent(catalog,uid)]));
+  const groups=buildTeamBuffCatalog(defs);
+  assert.equal(groups.length,16);
+  for(const [name,receiver,value,stat] of [
+    ['红、白及蓝','target',.30,'amplifiedDamage'],['羁绊','player',.30,'criticalDamage'],
+    ['举手之劳','player',.45,'outOfCoverDamage'],['败血休克','target',.20,'amplifiedDamage'],
+    ['弱点利用','target',.15,'amplifiedDamage'],['攻击指令','target',.10,'amplifiedDamage'],
+    ['惊愕','player',.30,'outOfCoverDamage'],['爆破专家战术链接','player',.05,'outOfCoverDamage'],
+    ['精准射手战术链接','player',.10,'headFlat'],['生存专家战术链接','player',.10,'amplifiedDamage'],
+    ['烈焰之墙战术链接','player',.10,'amplifiedDamage'],
+  ]){
+    const d=defs.get(talent(name));
+    assert.equal(d.teamRecipient,receiver,name);
+    if(!['红、白及蓝','羁绊','败血休克','惊愕'].includes(name))assert.deepEqual(d.controls,['off'],name);
+    const g=groups.find(g=>g.key===d.teamAdapter),v=g.variants.at(-1),entry=teamEntry(g,v);
+    assert.equal(entry.uid,d.uid);
+    assert.match(v.label,new RegExp(Math.round(value*100)+'%'));
+    const rows=collectTeamContributions({_team:[teamEntry(g,g.variants[0]),entry,entry]},defs);
+    assert.equal(rows.length,1);
+    assert.equal(rows[0].stat,stat);near(rows[0].value,value);
+  }
+  assert.match(groups.find(g=>g.key==='scorpio').variants[0].label,/9 层/);
+});
+
+test('out-of-cover team modifiers add to the target bucket once across shots, fractional exposure and conditional grids',()=>{
+  const data=timingCase([],2e5),s=data.scenario,b=data.builds[0];
+  b.modifiers=[modifier('outOfCoverDamage',.2,'target')];
+  const field=teamEffect('举手之劳'),chest=teamEffect('举手之劳',{chest:true});
+  const startling=teamEffect('惊愕'),demolition=teamEffect('爆破专家战术链接');
+  const simulate=(team,ratio=1)=>{s.team=team;s.target.outOfCoverRatio=ratio;return run(data);};
+  const base=simulate([],0);
+  near(simulate([field]).shot.perShot,base.shot.perShot*1.50);
+  near(simulate([chest]).shot.perShot,base.shot.perShot*1.65);
+  b.talents=[{uid:startling.uid,mode:'max'}];
+  for(const ratio of [0,.5,1]){
+    const result=simulate([field,chest,startling,startling,demolition,demolition],ratio);
+    const factor=1+ratio*(.20+.45+.30+.05);
+    near(result.shot.perShot,base.shot.perShot*factor);
+    near(result.totals.effective,base.totals.effective*factor);
+    near(result.static.burstDps,base.static.burstDps*factor);
+    for(const pool of Object.values(result.conditionalGrids))near(pool.ooc.body,pool.cover.body*2);
+    near(result.weapon.targetBonuses.outOfCover,.2);
+  }
+  b.talents[0].mode='auto';
+  s.actions=[{timeUs:1e5,type:'suppress'}];
+  s.durationUs=15.2e6;
+  const amounts=events(simulate([{...field,endUs:1e5}]),'damage.resolved').map(e=>e.requested);
+  near(amounts[0],150000);near(amounts[1],150000);near(amounts.at(-1),120000);
+});
+
+test('own and allied red flags, Scorpio and pulse effects use strongest per family on the affected target',()=>{
+  const data=timingCase([],3e5),s=data.scenario,b=data.builds[0];
+  const red=teamEffect('红、白及蓝'),pack=teamEffect('红、白及蓝',{backpack:true});
+  const venom=teamEffect('败血休克'),pulse=teamEffect('弱点利用'),order=teamEffect('攻击指令');
+  const shot=(...team)=>{s.team=team;return run(data).shot.grid.body;};
+  const zero=shot();
+  near(shot(red),zero*1.15);near(shot(pack,red),zero*1.3);
+  near(shot(pulse),zero);s.conditions.pulse=true;
+  near(shot(pulse,pulse),zero*1.15);s.conditions.pulse=false;
+  near(shot(order,pulse),zero*1.10*1.15);
+  b.talents=[{uid:red.uid,mode:'max'},{uid:venom.uid,mode:'max'}];
+  near(shot(pack,red,venom,venom),zero*1.3*1.2);
+  b.talents.push({uid:talent('爱国强化'),mode:'auto'});
+  near(shot(red,venom,order,order,pulse),zero*1.3*1.2*1.1*1.15);
+  b.talents=[];
+  s.target={kind:'entities',members:[{id:'a',health:1e9},{id:'b',health:1e9}]};
+  s.actions=[{type:'target',id:'b',timeUs:1e5}];
+  s.team=[{...pack,targetId:'a'},{...venom,targetId:'b',endUs:2e5}];
+  const requests=events(run(data),'damage.resolved');
+  assert.deepEqual(requests.map(e=>e.targetId),['a','b','b']);
+  requests.forEach((e,i)=>near(e.requested,zero*[1.30,1.20,1][i]));
+  for(const e of [{...red,recipient:'player'},{...pack,backpack:1},{...venom,backpack:true},{...red,chest:true}]){
+    s.team=[e];
+    assert.throws(()=>run(data),TypeError);
+    assert.throws(()=>config.readConfiguration(catalog,data),TypeError);
+  }
+});
+
+test('Beacon applies one critical damage tier within ten meters including the wearer and deployed skill',()=>{
+  const data=timingCase(['bond'],1),s=data.scenario,b=data.builds[0];
+  const bonus=(allyDistanceM,skillObjectDistanceM,team=[])=>{
+    Object.assign(s,{conditions:{allyDistanceM,skillObjectDistanceM},team});
+    const {body,critBody}=run(data).shot.grid;
+    return critBody/body-1-b.panel.criticalDamage;
+  };
+  near(bonus(11,11),0);near(bonus(11,10),.15);near(bonus(10,10),.30);
+  const ally=teamEffect('羁绊',{distanceM:10});
+  near(bonus(11,10,[ally,ally]),.30);near(bonus(10,10,[ally]),.30);
+  near(bonus(11,10,[{...ally,distanceM:10.1}]),.15);
+  b.talents.push({uid:talent('同伴'),mode:'auto'});
+  const before=run(data).shot.grid.body;
+  near(bonus(11,2),.15);
+  assert.ok(run(data).shot.grid.body>before);
+  b.talents[0].mode='off';near(bonus(1,1),0);near(bonus(1,1,[ally]),.30);
+});
+
+test('tactical links use enemy distance from the link source, status and headshot eligibility',()=>{
+  const data=timingCase([],1),s=data.scenario;
+  const fire=teamEffect('烈焰之墙战术链接',{enemyDistanceM:10}),sharp=teamEffect('精准射手战术链接',{enemyDistanceM:11});
+  const survival=teamEffect('生存专家战术链接');
+  const shot=(...team)=>{s.team=team;return run(data).shot.grid;};
+  const base=shot();
+  near(shot(sharp,sharp).body,base.body);
+  near(shot(sharp).head,base.head+base.body*.10);
+  near(shot({...sharp,enemyDistanceM:10}).head,base.head);
+  near(shot(fire,fire).body,base.body*1.1);
+  near(shot({...fire,enemyDistanceM:10.01},survival).body,base.body);
+  s.conditions.burn=true;
+  near(shot(fire,survival,survival).body,base.body*1.1*1.1);
+});
+
 test('a teammate Future chest uses the native bonus during full armor and its active interval',()=>{
   const data=p('grid'),s=data.scenario,build=data.builds[0];
   Object.assign(s,{headGivenHit:0,durationUs:300000});

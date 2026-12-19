@@ -20,7 +20,7 @@ def project(db):
     view['system']['seasonBonuses'] = {k:[{'attribute':r['attribute']} for r in season[k]] for k in ('grants','tuning')}
     seasonal_stats = {r['attribute'] for k in ('grants','tuning') for r in season[k]}
     view['items'] = {uid:selected(r,'wikiId recordId modelUid name kind status baseQualities layoutType layoutSubType '
-                                  'asset_ref image sprite genType config socketOwner') for uid,r in db['items'].items()}
+                                  'asset_ref sprite genType config socketOwner') for uid,r in db['items'].items()}
     groups, index, interned = {}, {}, {}
     for key,group in sorted(db['slotGroups'].items()):
         # Many distinct native configurations serialize identical slot arrays.
@@ -61,5 +61,5 @@ def project(db):
     used = {v['sprite'] for section in ('items','layouts','replacementTalents','augments') for v in view[section].values()}
     used.add(view['system']['currency']['sprite'])
     used.update(view['ordinaryTalentSprites'].values())
-    view['sprites'] = {k:v for k,v in db['sprites'].items() if k in used}
+    view['sprites'] = {k:selected(v, 'asset_refs') for k,v in db['sprites'].items() if k in used}
     return view

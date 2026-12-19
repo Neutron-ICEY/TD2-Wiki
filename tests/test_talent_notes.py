@@ -20,7 +20,7 @@ class TalentNotesTests(unittest.TestCase):
         names=[t['name'] for e in catalog.values() for t in e.get('talents',[])]
         entities=json.loads((ROOT/'data/equipment/records.json').read_text('utf8'))['entities']
         expected=[(uid,row['效果ID'],row['模式'],row['名称']) for uid,e in entities.items()
-                  if e['template'] in ('装备组信息','奇特装备信息','武器信息') for row in e['effects'] if row.get('名称')]
+                  for row in e['effects'] if row.get('名称')]
         exported=[(uid,t['id'],t['mode'],t['name']) for uid,e in catalog.items()
                   if e['template']!='技能信息' for t in e.get('talents',[])]
         self.assertCountEqual(exported,expected)
@@ -41,6 +41,22 @@ class TalentNotesTests(unittest.TestCase):
             refs=set(re.findall(r'<ref [^>]*name="td2-note-([^"]+)-(pve|pvp|shared)"',markup))
             fields=[(t['id'],'shared' if t['mode']=='通用' else t['mode'].lower()) for t in catalog[uid]['talents']]
             self.assertCountEqual(fields,refs,page['title'])
+    def test_brand_note_is_bound_to_the_named_talent_in_its_own_mode(self):
+        raw=source_for('5.11 Tactical').read_text('utf8')
+        self.assertNotIn('td2-note-perfect_protector',self.render(raw))
+        def note(mode):
+            return '|天赋脚注:perfect_protector:'+mode+'=看守人 '+mode+' 测试\n'
+        result=self.render(raw.replace('|资料ID=',note('PvP')+'|资料ID='))
+        self.assertEqual(result.count('看守人 PvP 测试'),1)
+        self.assertRegex(result,r'完美守护者<ref name="td2-note-perfect_protector-PvP" group="PvP">看守人 PvP 测试</ref>')
+        self.assertIn('class="td2-brand-panel td2-brand-pvp"><references group="PvP">',result)
+        self.assertNotIn('<references group="PvE">',result)
+        self.assertNotIn('td2-note-perfect_protector-PvE',result)
+        both=self.render(raw.replace('|资料ID=',note('PvE')+note('PvP')+'|资料ID='))
+        for mode in ('PvE','PvP'):
+            self.assertEqual(both.count('看守人 '+mode+' 测试'),1)
+            self.assertEqual(both.count('<references group="'+mode+'">'),1)
+
     def test_existing_pve_note_is_on_name_and_absent_from_pvp(self):
         raw=source_for('烈焰大炮').read_text('utf8')
         result=self.render(raw)

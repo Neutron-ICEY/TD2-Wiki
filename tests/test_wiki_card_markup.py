@@ -8,6 +8,7 @@ from tools.brand_sets.dependencies import active_wikitext
 from tools.equipment.wikitext import WikiSubset
 from tools.frontend_review import PREVIEW_DATE
 from tools.identity import registry
+from reader_test_html import nodes
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -109,16 +110,15 @@ class WikiCardTests(unittest.TestCase):
         self.assertEqual(markup.count('td2-gear-notes'), 2)
         self.assertNotIn('td2-models', markup)
         self.assertEqual(markup.count('mw-collapsible mw-collapsed'), 2)
-        notes = ('<div><div class="td2-gear-notes mw-collapsible mw-collapsed" '
-                 'data-expandtext="补充资料" data-collapsetext="补充资料">'
-                 '<div class="mw-collapsible-content">')
-        self.assertIn('<div role="heading" aria-level="3" class="a-sh">装备型号</div><ul class="td2-equipment-models a-models">'
-                      '<li>示例1' + notes + '核心说明<br>次属性说明<br>来源甲</div></div></div></li>'
-                      '<li>示例2</li><li>示例3' + notes + '来源乙</div></div></div></li></ul></div>', markup)
+        cards = nodes(markup, 'td2-look')
+        self.assertEqual([n.text for n in nodes(markup, 'td2-looks-heading')], ['外观收藏品'])
+        self.assertEqual([n.text for n in cards], ['示例1核心说明次属性说明来源甲','示例2','示例3来源乙'])
+        self.assertEqual([len(n.find_all('td2-gear-notes')) for n in cards], [1,0,1])
         empty = gear_models('核心属性规则= |次属性规则= |来源说明= ')
+        self.assertNotIn('td2-look-visual', empty)
         self.assertNotIn('td2-gear-notes', empty)
         self.assertNotIn('mw-collapsible', empty)
-        self.assertIn('<div role="heading" aria-level="3" class="a-sh">装备型号</div><ul class="td2-equipment-models a-models">', empty)
+        self.assertEqual([n.text for n in nodes(empty,'td2-look')], ['示例1'])
 
     def test_gear_note_body_still_passes_through_the_markup_guard(self):
         markup = gear_models('来源说明=<details><summary>不支持</summary>正文</details>')

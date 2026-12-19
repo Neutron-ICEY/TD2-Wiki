@@ -31,12 +31,14 @@ class HomepageIndexTests(unittest.TestCase):
         self.assertNotIn("[[分类:", nav)
         self.assertIn('<div class="td2-navbox td2-mech-navbox"', nav)
         self.assertIn('<h2 class="td2-navbox-heading">[[首页#游戏机制|机制导航]]</h2>', nav)
-        for topic in ("威胁度与索敌机制", "悖论机制与特例"):
+        topics = ("威胁度与索敌机制", "悖论机制与特例", "火力压制机制")
+        self.assertEqual(re.findall(r'data-target="([^"]+)"', nav), ["游戏机制/" + t for t in topics])
+        for topic in topics:
             self.assertIn("[[游戏机制/" + topic + "|" + topic + "]]", nav)
-            self.assertIn('data-target="游戏机制/' + topic + '"', nav)
+        self.assertIn("[[File:TD2-UI-LMGAmmo-Icon.png|40x40px|link=|alt=]]", nav)
         for retired in ("制作", "战利品"):
             self.assertNotIn("[[游戏机制/" + retired, nav)
-        for article in ("威胁度与索敌机制", "悖论机制与特例"):
+        for article in topics:
             source = (ROOT / "wiki/pages/mechanics" / (article + ".wiki")).read_text(encoding="utf-8")
             self.assertNotIn("[[分类:", source)
         self.assertFalse((ROOT / "wiki/categories/游戏机制.wiki").exists())
@@ -77,12 +79,21 @@ class HomepageIndexTests(unittest.TestCase):
                 self.assertIn("a-hr", divider.attrs["class"].split())
                 self.assertEqual((heading.tag, heading.text), ("h2", title))
                 self.assertIn("td2-home-guide-list", cards.attrs["class"].split())
+            self.assertIn('href="suppression.html"', page)
+            suppression = (site / "suppression.html").read_text("utf8")
+            self.assertIn("<h1>游戏机制/火力压制机制</h1>", suppression)
+            self.assertEqual(suppression.count('<table class="td2-article-data">'), 2)
 
     def test_homepage_uses_the_game_calendar_and_its_registered_images(self):
         with TemporaryDirectory() as tmp:
             site = Path(tmp) / "site"
             build(site, as_of=date(2026, 11, 21))
             example = (site / "index.html").read_text("utf8")
+            for topic in ("threat", "paradox", "suppression"):
+                article = (site / f"{topic}.html").read_text("utf8")
+                self.assertIn("TD2-UI-Check-Icon.png", article)
+                self.assertIn("TD2-UI-LMGAmmo-Icon.png", article)
+                self.assertNotIn("td2-icon-placeholder", article)
             release = (site / "release.html").read_text("utf8")
             empty = (site / "empty.html").read_text("utf8")
             season_art = "TD2-UI-RedHorizon-Background.jpg"
@@ -239,11 +250,15 @@ class HomepageIndexTests(unittest.TestCase):
         self.assertEqual([wiki.expand(n.text, {}) for n in nodes(home_source, "td2-home-guide-title")],
                          ["[[游戏机制/威胁度与索敌机制|威胁度与索敌机制]]",
                           "[[游戏机制/悖论机制与特例|悖论机制与特例]]",
+                          "[[游戏机制/火力压制机制|火力压制机制]]",
                           "[[实用工具/配装伤害模拟器|配装伤害模拟器]]", "[[实用工具/配装仇恨模拟器|配装仇恨模拟器]]"])
         calculators = (("site-damage-simulator", "TD2-UI-CoreAttributeWeapon-Icon.png"),
                        ("site-threat-calculator", "TD2-Skill-Symbol-Decoy-Icon.png"))
         hub = (ROOT / rows["hub-calculators"]["source"]).read_text("utf8")
-        tools = nodes(home_source, "td2-home-guide-item")[2:]
+        guides, tools = nodes(home_source, "td2-home-guide-list")
+        icon = guides.find_all("td2-home-guide-icon")[-1]
+        self.assertEqual(wiki.expand(icon.children[0], {}), "[[File:TD2-UI-LMGAmmo-Icon.png|22px|link=|alt=]]")
+        tools = tools.find_all("td2-home-guide-item")
         for tool, (key, image) in zip(tools, calculators, strict=True):
             link = "[[{{TD2页面地址|" + key + "}}|" + rows[key]["title"].rsplit("/", 1)[-1] + "]]"
             self.assertEqual(home_source.count(link), 1)

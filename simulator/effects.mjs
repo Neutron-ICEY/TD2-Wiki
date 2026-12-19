@@ -2,6 +2,7 @@ import {check,integer,number,keys} from './contracts.mjs';
 import {WeaponEffects,weaponStackLimit} from './weapon-effects.mjs';
 
 const sec=x=>Math.round(x*1_000_000);
+const inAllyRange=(flags,radius)=>Math.min(flags.allyDistanceM??Infinity,flags.skillObjectDistanceM??Infinity)<=radius;
 export const onKillStatus={thunder:'shock',flatline:'pulse',eyeless:'blind',ignited:'burn',sadist:'bleed',immobilize:'ensnare',addle:'confuse'};
 const impairments=['bleed','shock','burn','blind','confuse','ensnare','poison','disrupt'];
 export function statusAffected(flags,target,timeUs) {
@@ -75,6 +76,7 @@ export class Effects {
           if (t==='plague') max=p[2];
           if (t==='strega') max=p[2];
           if (t==='scorpio') max=p[4];
+          if (t==='bond') max=2;
           if (t==='mosquito') max=p[0];
           if (['obliterate','breadbasket','strained','rifleman'].includes(t)) max=p[2];
           if (t==='focus') max=Math.round(p[1]/p[0]);
@@ -158,7 +160,12 @@ export class Effects {
         else this.set(r,0,'left-cover',parent);
       }
       if(r.t==='spotter') this.set(r,flags.pulse?1:0,'pulse',parent);
-      if(r.t==='companion') this.set(r,flags.allyDistanceM!=null && flags.allyDistanceM<=r.p[0]?1:0,'ally-range',parent);
+      if(r.t==='bond') {
+        const ally=flags.allyDistanceM!=null && flags.allyDistanceM<=r.p[0];
+        const skill=flags.skillObjectDistanceM!=null && flags.skillObjectDistanceM<=r.p[0];
+        this.set(r,ally?2:skill?1:0,'bond-range',parent);
+      }
+      if(r.t==='companion') this.set(r,inAllyRange(flags,r.p[0])?1:0,'ally-range',parent);
       if(r.t==='future') this.set(r,flags.armor===1?1:0,'full-armor',parent);
     }
   }
@@ -287,7 +294,7 @@ export class Effects {
     for (const r of this.list) {
       if (r.t==='heartbreaker' && r.control.mode!=='off') {
         if (hit.head) this.weapons.status(victim,r,'pulse',r.p[0],ev);
-        if (this.auto(r) && r.lastPulsedVolley!==volley && (this.ctx.flags.pulse || victim.pulseUntil>this.ctx.queue.now)) {
+        if (this.auto(r) && r.lastPulsedVolley!==volley && (this.ctx.flags.pulse || victim.pulseUntil>this.ctx.queue.now || this.ctx.teamPulse(victim))) {
           r.lastPulsedVolley=volley;
           this.set(r,r.n+1,'pulsed-hit',ev);
           this.ctx.emit('actor.armor',ev,{talentUid:r.def.uid,bonusFraction:r.n*(r.p[1]+(this.find('heartbreakerPack')?.p[2]??0))});
@@ -493,6 +500,7 @@ export class Effects {
         break;
       case 'suppress':
         if(r.t==='overwhelm')this.set(r,r.n+1,'suppression',event,p[1]);
+        if(r.t==='startling')this.set(r,1,'suppression',event,p[2]);
         break;
       case 'reloadStart':
         if(r.t==='breadbasket') this.set(r,0,'reload-start',event);
@@ -615,7 +623,8 @@ export class Effects {
       case 'capacitor':{
         const tiers=flags.skillTier??(w.source==='loadout'?Math.min(6,w.sums.skillTier??0):w.sums.skillTier);
         check(tiers!=null,'技能电容需要完整配装或场景中的技能分阶');
-        add('talentDamage',Math.min(6,integer(tiers,'技能分阶',0,6)+(this.find('apexProtocol')?.n??0))*p[4]);break;
+        // The Capacitor script multiplies SkillPowerFinal directly, including half tiers.
+        add('talentDamage',Math.min(6,number(tiers,'技能分阶',0,6)+(this.find('apexProtocol')?.n??0))*p[4]);break;
       }
       case 'thunder':case 'flatline':case 'ignited':case 'eyeless':case 'sadist':case 'immobilize':case 'addle':{
         const kind=onKillStatus[t];
@@ -638,8 +647,6 @@ export class Effects {
         // The last fraction of the magazine forces critical hits past the ordinary cap.
         if(forced || ammo/w.panel.magazine<=p[0]) changes.forcedCrit=true;
         else add('criticalChance',-p[1]);break;
-      case 'patriot':if(target.redFlag || forced)amp*=1+p[1]+(this.find('patriotPack')?.p[6]??0);break;
-      case 'bond':if(flags.allyDistanceM!=null && flags.allyDistanceM<=p[0])add('criticalDamage',p[1]);break;
       case 'adaptation':add('talentDamage',(n-(r.blue??0))*p[1]+(r.converted??0));break;
       case 'camaraderie':add('talentDamage',n*(p[1]+(this.find('camaraderiePack')?.p[0]??0)));add('criticalDamage',n*p[6]);break;
       case 'virtuoso':{
@@ -698,7 +705,7 @@ export class Effects {
       case 'close':if(n)add('talentDamage',p[1]);break;
       case 'vigilance':case 'spark':if(n)add('gearTalentDamage',p[0]);break;
       case 'strained':if(n)add('criticalDamage',n*p[0]);break;
-      case 'companion':if(active(flags.allyDistanceM!=null && flags.allyDistanceM<=p[0]))add('gearTalentDamage',p[1]);break;
+      case 'companion':if(active(inAllyRange(flags,p[0])))add('gearTalentDamage',p[1]);break;
       case 'spotter':if(active(flags.pulse || target.pulseUntil>q.now))amp*=1+p[0];break;
       case 'ranger':amp*=1+Math.floor(distance/p[1])*p[0];break;
       case 'optimist':add('talentDamage',(forced?n:Math.floor(Math.max(0,1-ammo/w.panel.magazine+1e-9)/p[0]))*p[1]);break;

@@ -5,7 +5,7 @@ const assert = require('node:assert/strict');
 const {createHash} = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
-const {chromium} = require('playwright');
+const {launchChrome} = require('../tools/chrome.cjs');
 const preview = path.resolve(process.argv[2], 'pages/a');
 const base = 'http://127.0.0.1/';
 const report = {preview: path.relative(process.cwd(), preview), inputs: {}, roles: [], errors: []};
@@ -112,9 +112,9 @@ async function check() {
   for (const name of ['equipment-index.html', 'weapon-index.html']) {
     assets.set(name, read(name).replace('</body>', '<pre id="highlight-results"></pre></body>'));
   }
-  const browser = await chromium.launch({channel: 'msedge', chromiumSandbox: true});
+  const browser = await launchChrome({chromiumSandbox: true});
   try {
-    report.edge = browser.version();
+    report.chrome = browser.version();
     const page = await browser.newPage({serviceWorkers: 'block'});
     page.setDefaultTimeout(5000);
     page.on('pageerror', error => report.errors.push(error.message));

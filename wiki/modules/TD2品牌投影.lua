@@ -64,9 +64,6 @@ local function recordData(args)
     if data.kind == 'ordinary' then
         rejectOrdinaryFields(args)
     end
-    if data.kind == 'named' then
-        data.blueprint_absent = not require('Module:TD2资料映射').hasBlueprint(data.stable_id)
-    end
     if data.kind == 'named' and (data.stable_id == 'uuid' or not data.stable_id:match('^[%w_%-]+$')) then
         error('具名稳定标识缺失或损坏；请保留原标识并复核。')
     end
@@ -104,38 +101,15 @@ end
 function p.models(frame)
     local slot = trim(frame.args.slot)
     if not slots[slot] then error('型号部位无效。') end
-    local result = mw.html.create('ul'):addClass('td2-equipment-models a-models')
-    local count = 0
-    local craftable = {}
-    for name in (frame.args.blueprints or ''):gmatch('[^;]+') do
-        if trim(name) ~= '无制作图纸' then craftable[trim(name)] = true end
-    end
-    for _, item in ipairs(records((frame.args.ordinary or '') .. (frame.args.named or ''))) do
-        if item.kind == 'ordinary' then rejectOrdinaryFields(item) end
+    local mapping = require('Module:TD2资料映射')
+    local cards = {}
+    for _, item in ipairs(records(frame.args.ordinary or '')) do
+        rejectOrdinaryFields(item)
         if item.slot == slot then
-            local row = result:tag('li'):addClass(item.kind == 'named' and 'td2-model-named' or 'td2-model-ordinary')
-            local hasBlueprint = item.kind == 'ordinary' and craftable[item.name]
-                or item.kind == 'named' and not item.blueprint_absent
-            if hasBlueprint then row:addClass('td2-model-craftable') end
-            if item.kind == 'named' then
-                if not item.stable_id:match('^[%w_%-]+$') then error('具名锚点标识无效。') end
-                row:wikitext('[[#named-' .. item.stable_id .. '|' .. text(item.name) .. ']]')
-            else
-                row:wikitext(text(item.name))
-                row:wikitext(require('Module:TD2资料映射').nameNotice(frame,item.uid,true))
-            end
-            if item.en ~= '' then
-                local english = text(item.en)
-                if item.kind == 'named' then english = '[[#named-' .. item.stable_id .. '|' .. english .. ']]' end
-                row:tag('div'):addClass('td2-model-english'):wikitext(english)
-            end
-            if item.kind == 'named' then row:tag('span'):addClass('td2-tag named'):wikitext('具名') end
-            if hasBlueprint then row:tag('span'):addClass('td2-tag'):wikitext('可制作') end
-            count = count + 1
+            cards[#cards+1] = mapping.appearanceCards(item.uid, item.name, item.en, mapping.nameNotice(frame,item.uid,true))
         end
     end
-    if count == 0 then return '' end
-    return '<div role="heading" aria-level="3" class="a-sh">装备型号</div>' .. tostring(result)
+    return mapping.appearanceList(cards)
 end
 
 local function headingLink(frame, pageId, label)
@@ -172,7 +146,23 @@ function p.ordinaryBlueprintSource(frame)
     end
     return acquisitionText(subject,'blueprint')
 end
-p.blueprintSource=p.ordinaryBlueprintSource
+function p.namedBlueprint(frame)
+    local id = frame.args.source_subject
+    local data = mw.loadData('Module:TD2装备映射')
+    local facts = (data.acquisition or {})[id]
+    local row = data.named[id]
+    local name = row and trim(row['具名图纸名称']) or ''
+    if not facts or facts.hasBlueprint == nil then return '暂无获取资料' end
+    if facts.hasBlueprint == false then name = '无制作图纸' end
+    if name == '' then return '暂无获取资料' end
+    return frame:expandTemplate{title='品牌图纸列表',args={['列表']=name}}
+end
+
+function p.blueprintSource(frame)
+    local fact = (mw.loadData('Module:TD2装备映射').acquisition or {})[frame.args.source_subject]
+    if fact and fact.hasBlueprint == false then return '<p>—</p>' end
+    return p.ordinaryBlueprintSource(frame)
+end
 
 local function renderMajor(frame, values, triple, slot)
     triple = trim(triple)
@@ -208,10 +198,13 @@ function p.namedCards(frame)
         local item = records(card)[1]
         if not item or item.kind ~= 'named' then error('具名卡片缺少原记录投影。') end
         card = card:gsub('<span class="td2%-named%-effects"></span>', function()
-            if item.talent_mode ~= 'fixed' or item.talent_ref == '' then return '' end
+            local mapping = require('Module:TD2资料映射')
+            local modelSection = mapping.appearanceList({mapping.appearanceCards(
+                item.uid, item.name, item.en, nil, item.stable_id)})
+            if item.talent_mode ~= 'fixed' or item.talent_ref == '' then return modelSection end
             local content=require('Module:TD2资料记录').renderRows(frame,frame.args.effects,item.stable_id,item.talent_ref)
-            if content == '' then return '' end
-            return '<h4 class="td2-talent-section-title">天赋</h4>' .. content
+            if content == '' then return modelSection end
+            return modelSection .. '<h4 class="td2-talent-section-title">天赋</h4>' .. content
         end)
         local major=require('Module:TD2资料映射').namedCore(frame,item.stable_id)
         card = card:gsub('<span class="td2%-major%-reference".-</span>', function() return major end)

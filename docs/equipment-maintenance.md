@@ -29,9 +29,11 @@ Navbox 的名称来自原始资料，链接从实体 ID 解析；排序配置保
 | 图纸、固定目标、随机候选、材料身份 | `data/equipment/crafting.json` 按原生 UID 保存；Reader 从装备记录派生目标名称，不再逐页登记图纸名称或图纸 ID 列表。尚未闭合的旧字段保留在 `records.json` |
 | 材料名称、制作与分解 | `crafting.json.currencies` 是名称维护源；公共 Catalog 的显示名称由导入器同步。制作货币及物品要求保留原生规则；分解最终产量继续使用已有公共 Catalog 与实测修订 |
 | 型号与具名身份 | `collections` 中的 `装备UID` / `stable_id`；所属品牌直接由父实体派生 |
+| 品牌、装备组单件外观 | [gear-art.json](../data/equipment/gear-art.json) 按装备 UID 绑定独立原图的 `asset_ref`。同一原生库存图可供多个型号共用。Reader 与计算器分别随装备映射和原型投影生成，当前原件路径由原型目录中的 `image` 核对。 |
+| 外观品质与配色 | [gear-appearances.json](../data/equipment/gear-appearances.json) 由 [gear_appearances.collect](../tools/equipment/gear_appearances.py) 按 `AppearanceItem.myAppearanceItems` 关联已收录型号，读取外观的 `myQuality` 和 `myGearColorPaletteNumber`。首档使用单件原图，后续品质沿继承链匹配 `myVisualAndNameOverrides` 的库存图与名称。同品质配色共用一张图。制作变体仅在继承、外观记录和男女模型都与原版一致时合并。具名优先核对收藏记录，缺少关联时只匹配同品牌同部位唯一的男女模型组合。独立收藏使用具名图。缺少收藏关联但已单独核实独立穿戴造型的型号同时登记于 `distinct_visuals` 和 `unresolved`。动量按男女模型、原图和专用配色显示具名造型，不推定收藏解锁或配色数量。其他未确认的品质使用中性色。图纸与外观分开按 UID 投影。 |
 | 核心、次属性与插件槽 | 品牌、装备组、具名用 `rules`；每个部位或具名单独定位。奇特用稳定 `槽位ID` 的 `slots`，随机池及显示值复用 `attributes.json` |
 | 天赋、加成及模式关系 | `effects` 按 `效果ID + 模式` 保存正文、数值、图标、件数、部位、所属装备和依赖 |
-| 攻略与正文 | 页面 `其他机制`、装备组和奇特装备 `天赋脚注:<效果ID>:<模式>` 及补充正文 |
+| 攻略与正文 | 页面 `其他机制`、具名防具、装备组、奇特装备和武器的 `天赋脚注:<效果ID>:<模式>` 及补充正文 |
 | 获取分类与依据 | `crafting.json.routes` / `sources` 保存原生关系；`acquisition-methods.json.native_route_rules` 登记公共入口、分类与短文案，`blueprint_source_rules` 对应已有证据的原生来源家族 |
 | 公共属性名称和单位 | `attributes.json.identities` 是 32 项身份的唯一维护源；`display_alias` 保留中文别名。原有核心、次属性和 UI 名称是派生兼容视图，消费者直接读取统一身份 |
 
@@ -186,11 +188,11 @@ DPS 由 `weapon_projection.py` 计算。普通模式使用默认单次伤害 × 
 
 「左边」按自身 UID 登记双图。它和 ACS-12 共用武器控制参数，默认配件没有控制力加成。固定天赋 `talent_weapon_sledgehammer_perfect` 的手榴弹标记影响目标移速和受到的装甲伤害，因此两者的默认散布与后坐力轨迹相同。
 
-「武器皮肤」按 `WeaponSkin` 槽的预装物品 UID 及限定适配标签关联 `WeaponSkinItem`、`WeaponTransmogItem`。只有通用 `Skin` 或 `Mod` 标签的皮肤只在真正预装该物品的型号展示。型号专用皮肤和预装涂装进入对应型号的图库，预装项排在前面。普通型号与具名型号都适配的同款皮肤在普通型号下展示一次。具名专用预装涂装按实际所属型号展示。
+「武器皮肤」按 `WeaponSkin` 槽的预装物品 UID 及限定适配标签关联 `WeaponSkinItem`、`WeaponTransmogItem`。只有通用 `Skin` 或 `Mod` 标签的皮肤只在真正预装该物品的型号展示。各型号按适配关系独立展示并按 UID 去重，排除从同族其他型号继承的具名专用预装涂装。预装与专用皮肤在前，老练奖励按青铜、白银、黄金排列，随后展示该型号适用的共用皮肤。英文名与纹理类型按 UID 从 `weapon-skins.json` 读取。
 
 优先采用原生 `myCustomPreviewTexture`，其次采用 `myIcon`。仅有纹理的涂装按 `ItemSkin` 着色器将 `mySkinTexture` 与三组原生颜色合成，再居中等比裁切，铺满图库的 2∶1 展示区。运行 `python -m tools.equipment.weapon_skin_swatches dist/<新目录>` 可重建这些图片。UID、图片来源与 Registry 绑定保存在 `weapon-skins.json`。截图用于核对外观。缺少原生图源的条目保留游戏原名。已确认未实装的皮肤按 UID 登记在 `unreleased`。
 
-奇特武器通过型号已有的 `base_uid` 关联顶级原版，原生依据记在 `native-map.json` 的 `base_evidence`。优先核对实际 WeaponItem 或具体 Weapon 型号 UID；仅有枪族、相似名称或外观时不登记。Reader 在皮肤后复用同一卡片，读取原版型号的名称、图片和 Registry 页面地址。没有皮肤时原版卡仍可独立显示。属性与配件图标复用 TD2图标，配置在 equipment-ui.json 的 weapon_icons。
+奇特武器通过型号已有的 `base_uid` 关联顶级原版，原生依据记在 `native-map.json` 的 `base_evidence`。优先核对实际 WeaponItem 或具体 Weapon 型号 UID；仅有枪族、相似名称或外观时不登记。Reader 在皮肤后独立展示原型卡片，读取原版型号的名称、图片和 Registry 页面地址。没有皮肤时原版卡仍可独立显示。属性与配件图标复用 TD2图标，配置在 equipment-ui.json 的 weapon_icons。
 
 Reader 复用 `品牌套装信息框`，品质栏通过 `TD2图标` 显示枪种或特有武器的弹药图标。图标关联在 `evidence/equipment/weapon-ui-icons.json`，消费入口为 `equipment-ui.json.weapon_icons`。天赋与属性分组复用 `td2-talent-section-title`，具名武器在原版页内排列。
 

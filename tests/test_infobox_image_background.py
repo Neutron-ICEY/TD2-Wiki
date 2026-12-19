@@ -56,7 +56,7 @@ class InfoboxImageBackgroundTests(unittest.TestCase):
         self.assertNotIn('[[File:' + filename + '|', missing)
         self.assertIn('data-icon-key="equipment_slot/backpack"', missing)
 
-    def test_card_names_are_independent_even_when_equal(self):
+    def test_card_preserves_primary_name_and_omits_identical_subtitle(self):
         for zh, en in [('测试中文品牌', 'Test Brand'), ('', 'Test Brand'),
                        ('测试中文品牌', ''), ('', ''), ('5.11 Tactical', '5.11 Tactical')]:
             with self.subTest(zh=zh, en=en):
@@ -65,7 +65,7 @@ class InfoboxImageBackgroundTests(unittest.TestCase):
                 self.assertEqual(nodes(output, 'td2-brand-name-en'), [])
                 page = WikiSubset(ROOT).template('品牌套装内容', {'套装全称':zh, '英文原名':en})
                 self.assertEqual([n.text for n in nodes(page, 'td2-brand-name-zh')], [zh] if zh else [])
-                self.assertEqual([n.text for n in nodes(page, 'td2-brand-name-en')], [en] if en else [])
+                self.assertEqual([n.text for n in nodes(page, 'td2-brand-name-en')], [en] if en and en != zh else [])
                 self.assertIn('<span>顶级</span>', output)
 
 

@@ -2,7 +2,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
 const path = require('node:path');
-const {chromium} = require('playwright');
+const {launchChrome} = require('../../chrome.cjs');
 const {preview} = require('./preview.cjs');
 
 const root = path.resolve(__dirname, '../../..');
@@ -41,11 +41,24 @@ async function checkSheriffCard(browser, origin) {
     await body.getByText('42%',{exact:true}).waitFor();
     assert.equal(await panel.locator('.talent-row-name').innerText(),'悖论');
     assert.doesNotMatch(await panel.innerText(),/Lv\.|6 件|部位/);
+    const breakdown=page.getByText('属性分类明细',{exact:true});
+    await breakdown.click();
+    const sources=await breakdown.locator('..').textContent();
+    assert.match(sources,/莱克星顿 · 突击步枪伤害/);
+    assert.match(sources,/齐射 · 武器伤害/);
+    assert.doesNotMatch(sources,/<\/?color\b/);
+    await breakdown.click();
     const checkRate=async(on,value)=>{
       await panel.getByRole('button',{name:on?'启用':'禁用',exact:true}).click();
       await body.getByText(value,{exact:true}).waitFor();
     };
     await page.locator('[data-slot="primary"]').click();
+    // Lexington has three fixed percentiles. Its calibration steps cannot take a target.
+    const layout=page.locator('select').filter({has:page.getByRole('option',{name:'远地点',exact:true})});
+    await layout.selectOption({label:'远地点'});
+    assert.equal(await page.getByText('无可校准属性',{exact:true}).count(),3);
+    assert.equal(await page.locator('.proto-slot-choice').count(),0);
+    await layout.selectOption({label:'（不使用示意图）'});
     await page.getByRole('searchbox').fill('警长');
     await page.locator('.picker-list').getByRole('button',{name:'警长',exact:true}).click();
     await page.locator('[data-sim=btnCloseDrawer]').click();
@@ -125,7 +138,7 @@ async function check(candidate, baseline) {
   const {release, served, server, origin} = await preview(candidate);
   let browser;
   try {
-    browser = await chromium.launch({channel:'msedge',headless:true,chromiumSandbox:true});
+    browser = await launchChrome({chromiumSandbox: true});
     const page = await browser.newPage({viewport:{width:1440,height:960}});
     const failures = [], workers = [];
     page.on('pageerror', e => failures.push(e.message));
@@ -225,7 +238,10 @@ async function check(candidate, baseline) {
     await page.getByRole('button',{name:'重试',exact:true}).click();
     await page.locator('.picker-list').getByRole('button',{name:'圣艾尔莫引擎',exact:true}).waitFor();
     await page.locator('[data-sim=btnCloseDrawer]').click();
-    assert.ok(await page.locator('.slot-card svg image').count()>0);
+    assert.equal(await page.locator('.slot-card svg image').count(),0);
+    assert.equal(release.targets.some(row=>row.title.includes('Atlas1-Icon.png')),false);
+    assert.ok(await page.locator('.slot-card img.inventory-item-image[src*="TD2-Gear-"]').count()>0);
+    assert.ok(await page.locator('.slot-card img[src*="TD2-Talent-"]').count()>0);
     await page.locator('.slot-card img').evaluateAll(images=>Promise.all(images.map(i=>i.decode())));
     await page.setViewportSize({width:390,height:844});
     await checkHeader();

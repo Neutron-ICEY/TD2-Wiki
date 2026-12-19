@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const {pathToFileURL} = require('node:url');
-const {chromium} = require('playwright');
+const {launchChrome} = require('../tools/chrome.cjs');
 const {preview} = require('../tools/damage_simulator/huiji/preview.cjs');
 
 const pulse = 'skill-family-d165bd135b7557f20001cecd33a2a42b';
@@ -14,7 +14,7 @@ const samples = {
   'weapon-acs12': '.a-hero', [pulse]: '.td2-skills h2', 'skill-index': '.td2-navbox-heading',
   'hub-calculators': '.td2-hub-list li', guide: '.td2-callout', 'threat-guide': '.td2-callout', copyright: '.mw-parser-output > p',
   'crafting-acquisition': '.mw-parser-output > h2', prototype: '.td2-article > p',
-  threat: '#td2-threat-content > p', simulator: '.hud-header', 'threat-calculator': '.hud-header'
+  threat: '.mw-parser-output > .td2-callout', simulator: '.hud-header', 'threat-calculator': '.hud-header'
 };
 
 function measure(first) {
@@ -36,7 +36,7 @@ function measure(first) {
   for (const e of visible('#td2-page-actions > button,.td2-skill-family,.build-tab:first-child,.pane-loadout > * > .hud-section:first-child')) {
     check(near(rect(e).left,rect(rule).left),e.className+' left edge');
   }
-  const joined = '.td2-calc-threat :is(.tc-switches,.tc-transport,.tc-gantt) .hud-btn';
+  const joined = '.td2-calc-threat .tc-switches .hud-btn';
   const buttons = visible('#td2-page-actions button, #td2-page-actions a, .buttons button, .hud-btn, .td2-skill-tab, .g-tile')
     .filter(e=>!e.closest('.td2-inspector-mode') && !e.matches(joined));
   for (const el of buttons) {
@@ -117,7 +117,7 @@ async function run() {
   const errors=[];
   let browser, count=0, sets=0;
   try {
-    browser=await chromium.launch({channel:'msedge'});
+    browser=await launchChrome();
     const page=await browser.newPage({reducedMotion:'reduce'});
     page.on('request',r=>{
       if(decodeURIComponent(r.url()).includes('TD2EnemyAtlas'))errors.push('Unexpected atlas request '+r.url());

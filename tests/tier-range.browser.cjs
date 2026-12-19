@@ -3,7 +3,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const {chromium} = require('playwright');
+const {launchChrome} = require('../tools/chrome.cjs');
 const [dir, shots] = process.argv.slice(2);
 const read = file => fs.readFileSync(path.join(dir, file), 'utf8');
 const plan = new Map(JSON.parse(read('frontend/resource-plan.json')).map(r => [r.title,r]));
@@ -23,7 +23,7 @@ const html = show => '<!doctype html><meta charset="utf-8"><style>' + skin + art
 
 async function run() {
   if (shots) fs.mkdirSync(shots, {recursive:true});
-  const browser = await chromium.launch({channel:'msedge', chromiumSandbox:true});
+  const browser = await launchChrome({chromiumSandbox: true});
   try {
     const page = await browser.newPage({viewport:{width:1360,height:840}, deviceScaleFactor:2.5});
     page.setDefaultTimeout(6000);

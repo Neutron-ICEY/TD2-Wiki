@@ -42,7 +42,7 @@ class PrototypeRelations(unittest.TestCase):
             self.assertIn(config['attributeSlots'],db['slotGroups'])
             talents = db['slotGroups'][config['talentSlots']]['slots']
             self.assertEqual(sum(bool(s.get('isAugment') and not s.get('isRemoved')) for s in talents),1)
-            self.assertTrue(item['asset_ref'] or item['image'] or item['sprite'] in db['sprites'])
+            self.assertTrue(item['asset_ref'], uid)
 
     def test_schematics_effects_and_acquisition_references(self):
         db = self.db
@@ -67,7 +67,7 @@ class PrototypeRelations(unittest.TestCase):
 
     def test_reviewed_roll_and_acquisition_scopes(self):
         db = self.db
-        self.assertEqual(db['build'],'27309401')
+        self.assertEqual(db['build'],'27507516')
         self.assertEqual(Counter(v['layoutType'] for v in db['items'].values()),{'BrandSet':392,'GearSet':180,'Weapon':288})
         self.assertEqual(len(db['augments']),9)
         self.assertEqual(len(db['layouts']),177)
@@ -75,8 +75,44 @@ class PrototypeRelations(unittest.TestCase):
         self.assertEqual([(v['pve'],v['pvp']) for v in jackpot['replace']],[(0.135,0.12),(0.068,0.06)])
         critical = [p['rolls']['4F5DDEA253EB6DD100001F292673DC62'] for p in db['attributePools'].values()
                     if '4F5DDEA253EB6DD100001F292673DC62' in p.get('rolls',{})]
-        self.assertTrue(any(r['displayEndpoints']==['11.6','18'] and r['rollEndpoints'][0]!=r['rangeQueryEndpoints'][0] for r in critical))
+        self.assertTrue(any(r['displayEndpoints']==['12','18'] for r in critical))
         self.assertEqual(len(db['inputs']),sum(b['files'] for b in db['provenance']['batches'].values()))
+
+    def test_laboratory_uses_the_high_power_curve_for_both_prototype_endpoints(self):
+        from tools.equipment.weapon_damage import f32
+        from tools.equipment.prototypes.values import display
+        displays = set()
+        for pool in self.db['attributePools'].values():
+            for uid, roll in pool.get('rolls', {}).items():
+                low, high = roll['powerEndpoints']
+                q, terminal = map(f32, (roll['qualityModifier'], roll['prototypeMax']))
+                bounds = [f32((high if terminal > 0 else low) * q), f32(high * max(q, terminal))]
+                self.assertEqual(roll['rollEndpoints'], bounds)
+                self.assertEqual(roll['rangeQueryEndpoints'], bounds)
+                definition = self.db['attributes'][uid]
+                self.assertEqual(roll['displayEndpoints'], [display(x, definition) for x in bounds])
+                displays.add((definition['key'], *roll['displayEndpoints']))
+        self.assertTrue({('ArmorGearFlatBonus','170000','255001'), ('WeaponDamageModBonus','15','22.5'),
+                         ('WeaponCriticalHitDamageFlatBonus','12','18'), ('SkillPowerFlatBonus','1.5','1.5')} <= displays)
+
+    def test_all_schematic_operations_and_rendered_percentiles(self):
+        from tools.equipment.lua import LuaBoundary
+        from wiki_subset import WikiSubset
+        layouts = list(self.db['layouts'].values())
+        self.assertEqual([sum(len(l[k]) for l in layouts) for k in ('add','replace','replaceValues')], [51,42,17])
+        self.assertEqual(sum(bool(l['replaceTalent']) for l in layouts),114)
+        self.assertEqual(sum(v['coreOnly'] for l in layouts for v in l['replace']),6)
+        calibrated = [l for l in layouts if l['replaceValues']]
+        self.assertEqual((len(calibrated),sum(bool(l['replace']) for l in calibrated)),(13,8))
+        self.assertEqual(Counter((v['pvp'],v['pvpAuthored']) for l in calibrated for v in l['replaceValues']),
+                         {(0,True):15,(0,False):2})
+        html = LuaBoundary(WikiSubset(ROOT)).invoke('TD2原型方案','schematics',{})
+        self.assertEqual(html.count('id="schematic-'),177)
+        self.assertEqual(html.count('主属性替换为'),6)
+        self.assertEqual(html.count('条属性至原型范围的'),13)
+        for text in ('3 条属性至原型范围的','255,001','1.5','100%','80%','70%'):
+            self.assertIn(text,html)
+        self.assertNotIn('数值比例',html)
 
     def test_simplified_chinese_bindings_and_review(self):
         db = self.db
@@ -122,7 +158,7 @@ class PrototypeRelations(unittest.TestCase):
 
     def test_outside_pool_identity_and_quality_inheritance(self):
         db = self.db
-        self.assertEqual(db['build'],'27309401')
+        self.assertEqual(db['build'],'27507516')
         uid = '3797E3755B885C61000239B175F90E8D'
         attr = db['attributes'][uid]
         self.assertEqual((attr['bonus'],attr['formula']),('Percentage','0'))
@@ -182,7 +218,7 @@ class PrototypeRelations(unittest.TestCase):
         # The installed library may be ahead of the approved catalog.
         proof = provenance(ROOT, game.paths | {'raw_files/' + tree.GENERATION_VERSIONS})
         build = consumed_build(proof['batches'])
-        counts = {'26862566': 2322, '27309401': 2324}
+        counts = {'26862566': 2322, '27309401': 2324, '27507516': 2324}
         self.assertIn(build, counts, 'Review native preset coverage for this build')
         self.assertEqual(checked, counts[build])
         self.assertEqual(sorted(misses),[(q,line,'3797E3755B885C61000239B175F90E8D')

@@ -5,6 +5,8 @@
 {{TD2普通装备规则|{{{装备部位|}}}|简介={{{简介|}}}|talent_mode={{{talent_mode|none}}}|固定天赋引用={{#switch:{{{talent_mode|none}}}|fixed={{{天赋引用|}}}|#default=}}|固定次属性={{{固定次属性|}}}|所属品牌=|主属性引用={{{装备部位|}}}|次属性槽数={{{次属性槽数|}}}|插件槽数={{{插件槽数|}}}|次属性槽例外={{{次属性槽例外|}}}|插件槽例外={{{插件槽例外|}}}}}
 <span class="td2-named-effects"></span>
 <div class="td2-divider-soft" aria-hidden="true"></div>
+<div class="td2-source-heading" role="heading" aria-level="4">[[{{TD2页面地址|crafting-acquisition-guide}}|装备图纸]]</div>
+<dl class="td2-ordinary-blueprints"><dt>{{TD2图标|类别=equipment_slot|键={{{装备部位|}}}}}{{#switch:{{{装备部位|}}}|mask=面具|backpack=背包|chest=胸甲|gloves=手套|holster=枪套|kneepads=护膝}}图纸</dt><dd>{{#invoke:TD2品牌投影|namedBlueprint|source_subject={{{stable_id|}}}}}</dd></dl>
 <div class="td2-source-heading" role="heading" aria-level="4">{{#invoke:TD2品牌投影|blueprintHeading}}</div>
 <div class="td2-acquisition-result">{{#invoke:TD2品牌投影|blueprintSource|source_subject={{{stable_id|}}}}}</div>
 <div class="td2-source-heading" role="heading" aria-level="4"><span class="td2-named-acquisition-heading"></span></div>

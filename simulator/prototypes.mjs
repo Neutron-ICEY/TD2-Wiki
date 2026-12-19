@@ -111,10 +111,6 @@ function legalAttribute(slots,index,id,recalibrateCore = false) {
     !slots.some((s,i) => i !== index && s.preset === id);
 }
 
-function isSchematicTarget(slot) {
-  return !slot.isCoreAttribute && !slot.isNamedAttribute;
-}
-
 export function prototypeOptions(db, uid, {quality=db.system.quality,expertise,unlockedLayouts,currentAttributes,recalibration=false} = {}) {
   const item = itemFor(db, uid);
   check(expertise === undefined || (Number.isInteger(expertise) && expertise >= 0), 'Invalid Expertise');
@@ -146,7 +142,7 @@ export function prototypeOptions(db, uid, {quality=db.system.quality,expertise,u
     return [{...slot,index,instanceIndex:active ? nextIndex++ : null,choices,issue,
       status:issue ? 'requires-review' : slot.generationStatus ?? 'generated',
       fixedAttribute:active && !editableCore ? slot.preset ?? null : null,fixedPercentage:active && slot.presetPercentage >= 0 ? slot.presetPercentage : null,
-      schematicReplaceable:active && quality === db.system.quality && isSchematicTarget(slot)}];
+      schematicReplaceable:active && quality === db.system.quality && !slot.isNamedAttribute}];
   });
   const talents = group(db,item,'talentSlots',quality).flatMap((slot,index) => {
     if (slot.isRemoved) return [];
@@ -175,7 +171,7 @@ function fitsType(item,layout) {
     (layout.subType === 'Any' || layout.subType === item.layoutSubType));
 }
 
-/** Candidate slot indices for each ordered operation against the current item's attribute UIDs. */
+/** Candidates on the original item, before the laboratory reserves slots for individual steps. */
 export function prototypeLayoutTargets(db, uid, layoutUid, currentAttributes) {
   const item = itemFor(db,uid);
   const layout = db.layouts[layoutUid];
@@ -185,14 +181,25 @@ export function prototypeLayoutTargets(db, uid, layoutUid, currentAttributes) {
   check(Array.isArray(currentAttributes) && currentAttributes.length === slots.length &&
     currentAttributes.every((id,i) => generated(slots[i]) ? typeof id === 'string' && Object.hasOwn(db.attributes,id) : id === null),
     'Expected current native attribute UIDs, with null for omitted slots');
-  // The laboratory enumerates non-core bonuses first, then checks named and duplicate attributes.
-  const replaceable = slots.flatMap((s,i) => generated(s) && isSchematicTarget(s) ? [i] : []);
-  const replace = layout.replace.map(r => replaceable.filter(i => !r.coreOnly &&
+  const sourceOrder = slots.flatMap((s,i) => generated(s) ? [i] : []);
+  // The lab concatenates cores and minor bonuses. Store picks by declaration even if the core comes last.
+  const eligible = sourceOrder.filter(i => !slots[i].isNamedAttribute);
+  const cores = eligible.filter(i => slots[i].isCoreAttribute);
+  const minors = eligible.filter(i => !slots[i].isCoreAttribute);
+  const replace = layout.replace.map(r => (r.coreOnly ? cores : minors).filter(i =>
     (currentAttributes[i] === r.attribute || !currentAttributes.includes(r.attribute))));
   const talent = layout.replaceTalent ? group(db,item,'talentSlots').flatMap((s,i) =>
     s.isRemoved || s.isAugment || s.isNamedTalent ? [] : [i]) : [];
-  const replaceValues = layout.replaceValues.map(() => [...replaceable]);
-  const sourceOrder = slots.flatMap((s,i) => generated(s) ? [i] : []);
+  const adjustable = layout.replaceValues.length ? [...cores,...minors].filter(i => {
+    const slot = slots[i], attribute = currentAttributes[i];
+    if (slot.presetPercentage >= 0) return false;
+    return slot.pools.some(id => {
+      const pool = resolvePool(db.attributePools,id);
+      const range = pool.rolls[attribute]?.rangeQueryEndpoints;
+      return range && !pool.removed.includes(attribute) && range[0] !== range[1];
+    });
+  }) : [];
+  const replaceValues = layout.replaceValues.map(() => [...adjustable]);
   const instanceIndices = groups => groups.map(indices => indices.map(i => sourceOrder.indexOf(i)));
   return {replace,replaceValues,talent,instanceTargets:{replace:instanceIndices(replace),replaceValues:instanceIndices(replaceValues)}};
 }
@@ -276,7 +283,7 @@ export function prototypeSchematicParameters(db,uid,mode = 'PvE') {
     replaceTalent:layout.replaceTalent,combatApplied:false};
 }
 
-/** Registry IDs and native image paths are keys in the local Wiki UI asset manifest. */
+/** The same registered asset IDs bind item art and talent icons in both projections. */
 export function prototypeIcon(db,object,assetManifest) {
   if (typeof object === 'string') {
     const uid = object;
@@ -284,11 +291,10 @@ export function prototypeIcon(db,object,assetManifest) {
       (uid === db.system.currency.uid ? db.system.currency : {sprite:db.ordinaryTalentSprites[uid]});
   }
   const sprite = db.sprites[object?.sprite];
-  const crop = assetManifest?.prototypeAssets?.[object?.sprite];
-  const key = object?.asset_ref || object?.image || sprite?.asset_refs[0] || (crop ? object.sprite : sprite?.texture);
+  const key = object?.asset_ref || sprite?.asset_refs[0];
   if (!key) return null;
   const path = assetManifest?.prototypeAssets?.[key];
-  return {key,url:path ? '/'+path : null,bounds:key === sprite?.texture ? sprite.bounds : null};
+  return {key,url:path ? '/'+path : null};
 }
 
 export function prototypeAugmentParameters(db, uid, level, mode = 'default', efficiency) {

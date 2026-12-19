@@ -3,7 +3,7 @@ import {normalizeBuild} from './input.mjs';
 import {modelAttributes,sumModifiers,TARGET_STATS,validatePanel} from './attributes.mjs';
 import {grantOptions,slots,statistic,weaponSlots,nativeStat} from './catalog.mjs';
 import {describeTalent,passiveWrites,weaponSupport} from './mechanisms.mjs';
-import {equippedAugment,prototypeTalent,resolvePrototype,resolveAugments} from './prototype-equipment.mjs';
+import {equippedAugment,prototypeTalent,resolvePrototype,resolvePrototypeSlots,resolveAugments} from './prototype-equipment.mjs';
 import {prototypeOptions} from './prototypes.mjs';
 import {whiplashTiming,WHIPLASH} from './extra-mechanisms.mjs';
 
@@ -241,7 +241,10 @@ export function resolveFighter(catalog,spec,slot=spec.active??'primary') {
         const item=equippedModel(catalog,v);
         check(item && (item.category==='Pistol')===(s==='sidearm'),'武器槽位不符 '+s);
         if (item.kind==='exotic') exoticCount++;
-        if (s!==slot && v.prototype?.augment) augments.push(equippedAugment(catalog.prototypes,v));
+        if (s!==slot && v.prototype) {
+          const {options}=resolvePrototypeSlots(catalog.prototypes,v.uid,v.prototype);
+          if (v.prototype.augment) augments.push(equippedAugment(catalog.prototypes,v,options));
+        }
         if (spec.extraMechanisms?.whiplash && s!==slot && item.uid===WHIPLASH) {
           check(!v.quality || v.quality===item.quality,'鞭挞品质不匹配');
           check(!Object.keys(v.mods??{}).length,'鞭挞的配件插槽已锁定');

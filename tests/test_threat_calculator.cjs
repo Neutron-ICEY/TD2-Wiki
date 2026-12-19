@@ -492,6 +492,53 @@ test('integer distance labels preserve exact combat and interpolation distances'
   assert.notEqual(base.range, model.rangeScore(anchors, 14, 'linear'));
 });
 
+test('both hosts transfer all team variants and validate native recipients and upgrades', async () => {
+  const {buildTeamBuffCatalog,teamEntry}=await import('../simulator/wiki-ui/team-panel.mjs');
+  const groups=buildTeamBuffCatalog(talents);
+  const raw=groups.map(g=>teamEntry(g,g.variants.at(-1)));
+  const build=reference();
+  const doc=transfer.encodeNativeLoadout({...build,_team:raw});
+  assert.equal(doc.team.length,16);
+  const red=doc.team.find(e=>e.backpack);
+  assert.equal(talents.get(red.uid).teamAdapter,'patriot');
+  const field=doc.team.find(e=>talents.get(e.uid).teamAdapter==='fieldGeneral');
+  assert.equal(field.chest,true);
+  for(const host of [jobs,damage]){
+    const saved=transfer.readNativeLoadout(doc,host.validateImported).build;
+    assert.deepEqual(saved._team,raw);
+    assert.deepEqual(transfer.encodeNativeLoadout(saved).team,raw);
+    for(const entry of [{...red,backpack:1},{...red,chest:true},{...red,recipient:'player'},
+      {...field,backpack:true},{...field,hitDistanceM:2},{...field,uid:'bad'}])
+      assert.throws(()=>transfer.readNativeLoadout({...doc,team:[entry]},host.validateImported),TypeError);
+  }
+  const conditions=jobs.inlineConditions(jobs.prepareBuild(build),{},undefined,raw);
+  assert.ok(conditions.status && conditions.pulse);
+  const plans=damage.simulationJob({...build,_team:raw},presets.makeDefaultScene());
+  for(const plan of Object.values(plans)){
+    assert.ok(plan.scenario.conditions.pulse && plan.scenario.conditions.status);
+    assert.equal(plan.scenario.team.length,16);
+    assert.ok(plan.scenario.team.every(e=>e.startUs===0 && e.endUs===plan.scenario.durationUs));
+    assert.ok(battle.simulateCombat(catalog,plan.builds[0],{...plan.scenario,durationUs:1}).shot.perShot>0);
+  }
+});
+
+test('Beacon wearer selection persists through burst and team overrides without summing tiers',async()=>{
+  const {collectTeamContributions}=await import('../simulator/wiki-ui/team-panel.mjs');
+  const build=reference(),d=[...talents.values()].find(t=>t.adapter==='bond');
+  build.gear.chest=loadout.defaultGear(catalog,'B005013568FF53C70003883405545FF8');
+  const ally={uid:d.uid,source:'信标',recipient:'player'};
+  for (const [mode,team,bonus] of [['off',[],0],['auto',[],.15],['max',[],.30],['auto',[ally],.30],['max',[ally],.30]]){
+    build.talents=[{uid:d.uid,mode}];build._team=team;
+    for(const plan of Object.values(damage.simulationJob(build,presets.makeDefaultScene()))){
+      const result=battle.simulateCombat(catalog,plan.builds[0],{...plan.scenario,durationUs:1});
+      const {body,critBody}=result.shot.grid;
+      near(critBody/body-1,result.weapon.panel.criticalDamage+bonus);
+      const rows=collectTeamContributions(build,talents,result.weapon.controls);
+      near(rows.filter(r=>r.stat==='criticalDamage').reduce((total,r)=>total+r.value,0),bonus);
+    }
+  }
+});
+
 test('native team effects are per player, shared with the damage host and only affect damage-based threat', async () => {
   const {normalizeTeam} = await import('../simulator/wiki-ui/loadout-jobs.mjs');
   const {describeTalent} = await import('../simulator/mechanisms.mjs');

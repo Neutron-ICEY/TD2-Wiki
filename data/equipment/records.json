@@ -7385,7 +7385,8 @@
           "rows": [
             {
               "中文名称": "电力护膝",
-              "英文名称": "Electrique Kneepads"
+              "英文名称": "Electrique Kneepads",
+              "装备UID": "F58BDD56641C652200036ECBCF60C85B"
             }
           ]
         },

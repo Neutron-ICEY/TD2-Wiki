@@ -2,16 +2,17 @@
 const assert=require('node:assert/strict');
 const fs=require('node:fs/promises');
 const path=require('node:path');
-const {chromium}=require('playwright');
+const {launchChrome}=require('../chrome.cjs');
 
 async function main() {
   const url=new URL(process.argv[2]), output=process.argv[3];
   assert.equal(url.hostname,'127.0.0.1');
-  const browser=await chromium.launch({channel:'msedge',headless:true});
-  const ctx=await browser.newContext({acceptDownloads:true,viewport:{width:1440,height:960}});
+  const browser=await launchChrome();
+  let ctx;
   const requests=[],errors=[],checks=[];
   const hostOrigins=new Set(),blocked={};
   try {
+    ctx=await browser.newContext({acceptDownloads:true,viewport:{width:1440,height:960}});
     const control=await browser.newPage();
     await control.route('**/*',route=>{
       const u=new URL(route.request().url());
@@ -124,6 +125,8 @@ async function main() {
     await fs.writeFile(path.join(output,'browser.json'),JSON.stringify({passed:true,url:url.href,browser:await browser.version(),
       checks,presets:ids.length,worker:true,errors,blankControlOrigins:[...hostOrigins],blocked},null,2)+'\n');
     console.log('Browser PASS:',checks.length,'checks,',ids.length,'presets,',url.href);
-  } finally {await ctx.close();await browser.close();}
+  } finally {
+    try { await ctx?.close(); } finally { await browser.close(); }
+  }
 }
 main().catch(e=>{console.error(e);process.exitCode=1;});
