@@ -48,6 +48,60 @@ async function previewRoute(route) {
   }
 }
 
+async function checkEventDots(page) {
+  await page.goto(articleUrl('home'));
+  const periods = await page.locator('.td2-home-events .td2-home-story').evaluateAll(cards =>
+    cards.map(c=>[Number(c.dataset.start),Number(c.dataset.end)]));
+  const picks = page.locator('.td2-home-event-pick');
+  const checks = [];
+  for (const count of [2,3,4]) {
+    const when = periods.map(([start])=>start).find(t=>periods.filter(([a,b])=>a<=t && t<b).length===count);
+    assert(when, 'calendar overlap for '+count+' events');
+    await page.clock.setFixedTime(new Date((when+1)*1000));
+    await page.reload();
+    assert.equal(await picks.count(),count);
+    for (const [width,zoom] of [[1440,1],[768,1.25],[390,1.5],[320,1],[320,2]]) {
+      await page.setViewportSize({width,height:850});
+      await page.evaluate(z=>{document.documentElement.style.zoom=String(z);},zoom);
+      let positions;
+      const check = async index => {
+        const metrics = await picks.evaluateAll(buttons=>{
+          const dots = buttons[0].parentElement, bar = dots.parentElement;
+          const rects = buttons.map(b=>b.getBoundingClientRect());
+          return {
+            active:buttons.findIndex(b=>b.matches('[aria-pressed="true"]')),
+            positions:rects.map(r=>[r.x,r.y]),
+            size:buttons.map(b=>[getComputedStyle(b).width,getComputedStyle(b,'::after').width,getComputedStyle(b,'::after').height]),
+            wrap:getComputedStyle(dots).flexWrap, gap:getComputedStyle(dots).columnGap,
+            fits:[dots,bar].every(el=>el.scrollWidth<=el.clientWidth && el.scrollHeight<=el.clientHeight),
+            shown:[...document.querySelectorAll('.td2-home-story:not(.td2-home-event-off)')]
+              .flatMap((el,i)=>el.getAttribute('aria-hidden')==='false'?[i]:[])
+          };
+        });
+        assert.equal(metrics.active,index);
+        assert.deepEqual(metrics.shown,[index]);
+        assert.equal(metrics.wrap,'nowrap');
+        assert.equal(metrics.gap,'3px');
+        assert(metrics.fits);
+        assert.deepEqual(metrics.size,Array.from({length:count},(_,i)=>i===index?['8px','8px','8px']:['8px','6px','6px']));
+        assert(metrics.positions.every(([,y])=>y===metrics.positions[0][1]));
+        positions ??= metrics.positions;
+        assert.deepEqual(metrics.positions,positions);
+      };
+      for (let i=0;i<count;i++) {
+        await picks.nth(i).click();
+        await check(i);
+      }
+      await page.keyboard.press('e');
+      await check(0);
+      await page.keyboard.press('q');
+      await check(count-1);
+      checks.push({count,width,zoom});
+    }
+  }
+  return checks;
+}
+
 async function checkArticleHeadings(page, slug) {
   const metrics = await page.evaluate(() => {
     const roots = ':is(.mw-parser-output,.td2-article,#td2-threat-content)';
@@ -304,10 +358,17 @@ async function layout(page, slug, facts, viewport) {
     const article = page.locator('.td2-article');
     assert.equal(await article.locator('h2').count(),5);
     assert.equal(await article.locator('ol li').count(),3);
-    assert.equal(await article.locator('a').count(),8);
+    assert.deepEqual(await article.locator('a').evaluateAll(links=>links.map(a=>decodeURIComponent(a.getAttribute('href')).replace('https://td2.huijiwiki.com/wiki/',''))),
+      ['奇特武器/变色龙','凉爽者','threat.html','无声怒吼','奇特武器/目眩','装备组/倾斜天平']);
     const tables = article.locator('.td2-article-table-wrap[tabindex="0"] table');
-    assert.deepEqual(await tables.evaluateAll(nodes=>nodes.map(t=>[t.rows.length,t.rows[0].cells.length])),[[9,3],[4,5]]);
-    assert.equal(await tables.last().locator('td[colspan="4"]').innerText(),'免疫');
+    assert.deepEqual(await tables.evaluateAll(nodes=>nodes.map(t=>[t.rows.length,t.rows[0].cells.length])),[[9,3],[4,5],[7,5]]);
+    const enemies = article.getByRole('region',{name:'压制门槛、衰减与持续时间'});
+    assert.equal(await enemies.locator('td[colspan="4"]').innerText(),'免疫');
+    const talents = article.getByRole('region',{name:'关联天赋与装备'});
+    assert.deepEqual(await talents.locator('th[scope=col]').allTextContents(),['来源','类别','触发条件','效果','持续／上限']);
+    assert.deepEqual(await talents.locator('th[scope=row]').allTextContents(),['排山倒海','完美排山倒海','惊愕','受控压制','集中火力','压制火力']);
+    assert.equal(await article.locator('h2').last().innerText(),'关联天赋与装备');
+    assert.equal(await article.locator('ul').last().locator('li').count(),2);
   }
   if (['threat','prototype','resources'].includes(slug)) {
     const selector = slug === 'threat' ? '.td2-threat-vision' : '.td2-query';
@@ -856,6 +917,10 @@ async function checkInteraction(page, report) {
       report.checks.push(await checkTalentCards(page,name));
       assert.deepEqual(errors,[]);
       if (name === 'wiki') {
+        const calendar = await browser.newPage({reducedMotion:'reduce'});
+        await calendar.route('**/*',previewRoute);
+        report.eventDots = await checkEventDots(calendar);
+        await calendar.close();
         report.prototypeQuery = await checkPartialPrototypeTable(page);
         report.skills = await checkSkillFamilies(page);
         await checkInteraction(page,report);
@@ -881,6 +946,15 @@ async function checkInteraction(page, report) {
         await page.setViewportSize({width:320,height:800});
         await page.goto(articleUrl('suppression'));
         report.screens.narrow.suppression = {headingPairs:await checkArticleHeadings(page,'suppression')};
+        const scroll = await page.getByRole('region',{name:'关联天赋与装备'}).evaluate(el=>{
+          el.scrollLeft = el.scrollWidth;
+          const category = el.querySelector('tr > td');
+          const css = getComputedStyle(category);
+          const chars = (category.clientWidth-parseFloat(css.paddingLeft)-parseFloat(css.paddingRight))/parseFloat(css.fontSize);
+          return [el.scrollLeft,document.documentElement.scrollWidth,chars];
+        });
+        assert(scroll[0]>0 && scroll[1]<=320,'talent table scrolls inside the narrow article');
+        assert(scroll[2]>=4,'category column has room for Chinese equipment names');
         report.checks.push(await checkTalentCards(page,'narrow'));
         assert.deepEqual(errors,[]);
       }

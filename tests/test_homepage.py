@@ -82,7 +82,28 @@ class HomepageIndexTests(unittest.TestCase):
             self.assertIn('href="suppression.html"', page)
             suppression = (site / "suppression.html").read_text("utf8")
             self.assertIn("<h1>游戏机制/火力压制机制</h1>", suppression)
-            self.assertEqual(suppression.count('<table class="td2-article-data">'), 2)
+            weapons, enemies, talents = nodes(suppression, "td2-article-data")
+            self.assertIn("霰弹枪5—", weapons.text)
+            self.assertIn("叛变特工免疫", enemies.text)
+            self.assertIn("部分首领、敌方机枪塔和无人机无法被常规火力压制。", suppression)
+            self.assertIn("压制本身不算状态效果。</li>", suppression)
+            self.assertEqual(talents.text.count("排山倒海"), 2)
+            for phrase in ("当下未受压制", "最多 4 次", "增伤持续 15 秒", "附近有敌人受压制",
+                           "激活神射手", "对莫尔斯锁定的目标造成伤害", "若该目标正受压制"):
+                self.assertIn(phrase, talents.text)
+
+    def test_suppression_article_links(self):
+        entries = {item["title"]: item for item in registry(ROOT)}
+        source = (ROOT / entries["游戏机制/火力压制机制"]["source"]).read_text("utf8")
+        targets = re.findall(r"\[\[([^\]|]+)", source)
+        self.assertEqual(targets, ["奇特武器/变色龙", "凉爽者", "游戏机制/威胁度与索敌机制",
+                                   "无声怒吼", "奇特武器/目眩", "装备组/倾斜天平"])
+        for title in targets:
+            self.assertIn(title, entries)
+        for title, family in (("凉爽者", "常规武器/M1A CQB"), ("无声怒吼", "常规武器/斯通纳轻突击机枪")):
+            self.assertIn(family, entries)
+            redirect = (ROOT / entries[title]["source"]).read_text("utf8")
+            self.assertIn(f"[[{family}#{title}]]", redirect)
 
     def test_homepage_uses_the_game_calendar_and_its_registered_images(self):
         with TemporaryDirectory() as tmp:
