@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "source_id": "td2-local-steam-27507516-wiki-daily-27507516",
+  "files": {
+    "progress/common": "dda777c1a2e3b0dee989f9287e3bc9cf31e783281de5dac33293296b5b9570c7",
+    "progress/tracks": "b29df7aecdb32c06d9ec24958257c475d09f229365dc1a5212c65b4153285b0d",
+    "progress/collections": "8c5cebe78413081f56b6ca67ef1deaab248d39b1041169adf740972a7ac55be0",
+    "progress/commendations": "94f721fa18cc9d977af8a959a5041b8dfaf34ae640dd77b39d72f80ed370e4bc",
+    "progress/recordings": "8cbcc89048055d4f322b03d2a4bd09b0a3654b47b6e6385ec25ca968f97cb6a6",
+    "progress/sources": "46e7be52224dc6cd2dc025f52068de6b9a1b602abc9676c9fe75b679069c3754",
+    "progress/videos": "ec048e72be3c1b85e9f23ab00d7601078516832fd7ccfacad6a2e8fc1a7b67ce",
+    "progress/admission": "e09b9f64d458e1ac2e0394f32684bb03995eafda1769d6f1a512f793f8441a21",
+    "map/atlas": "5876db460412790bc1de1538972c19256c038464ca874e1e0daafd6653f53160",
+    "map/layers": "1898e222e07d801748df7cafe289ed34502326261e18bba93105919af5ff50e5",
+    "map/locations": "c6f65e28c277c8837d2d4f496afc1fd3030a651313773c93a4b0d24ffdcd8feb",
+    "progress/provenance": "e2c73eab0bb56c03ff6764cf56ea0c86b880b4b188d9977a4b35a577a1e92272",
+    "map/evidence": "fb1d78d595e1767ac5c9eb0409fe32b7d5dbc145b3c76e0546718cedd33a808f",
+    "progress/completion": "34f95f0e296da81b5c6e7a0ab8308f3e76c625a3b6e448f9239f1ca063bf92b6"
+  }
+}

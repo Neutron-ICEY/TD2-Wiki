@@ -1,0 +1,3 @@
+<noinclude>全站地图。没有参数。</noinclude><includeonly>__NOTOC__<div class="td2-topic td2-article td2-control-palette">
+{{#invoke:TD2地图|page}}
+</div></includeonly>

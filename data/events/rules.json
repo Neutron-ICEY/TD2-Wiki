@@ -1,0 +1,1347 @@
+{
+  "optimization-surge-192b258001ea4dda": {
+    "uid": "4F7DD4CF687A316D000370DE9B32DC74",
+    "definition": "optimization-surge",
+    "status": "approved",
+    "category": "rotation",
+    "path": "seasonwrapper/seasonwrappergenericevents.juice",
+    "name": {
+      "guid": "4F7DD4CF687A316B000370CD049B2209",
+      "zh": "优化涌动"
+    },
+    "media": {
+      "texture": "hunter/baked/ui/loose_images/seasonswrapper/surge_events/season_event_surge_optimization.dds",
+      "sprite": {
+        "sheet": "ui_seasons_spritesheet_2",
+        "id": 1986973243
+      }
+    },
+    "kind": {
+      "guid": "81EF474E66A77DB60006B5B0B9CBCCAE",
+      "zh": "赛季活动"
+    },
+    "summary": {
+      "guid": "4F7DD4CF687A316B000370CED579A362",
+      "zh": "活动期间所有来源的优化材料掉率均会翻倍，正是优化配置的大好时机。"
+    },
+    "bonus": {
+      "uid": "4F7DD4CF687A28420025023677272EB9",
+      "path": "rogue/game system data/juice/bonusrewardevents/bonusrewardevent_optimization_materials_x2.mbonusrewardevent"
+    }
+  },
+  "redline-overdrive-f84a435eea7496ff": {
+    "uid": "4F7DD4CF687A7FED000370B0E36F23D4",
+    "definition": "redline-overdrive",
+    "status": "approved",
+    "category": "rotation",
+    "path": "seasonwrapper/seasonwrappergenericevents.juice",
+    "name": {
+      "guid": "4F7DD4CF687A7FDD000370AE7E927344",
+      "zh": "红线过载"
+    },
+    "media": {
+      "texture": "hunter/baked/ui/loose_images/seasonswrapper/overdrive_events/season_event_overdrive_redline.dds",
+      "sprite": {
+        "sheet": "ui_seasons_spritesheet_2",
+        "id": 1569680031
+      }
+    },
+    "kind": {
+      "guid": "81EF474E66A77DB60006B5B0B9CBCCAE",
+      "zh": "赛季活动"
+    },
+    "summary": {
+      "guid": "4F7DD4CF687A7FDD000370AFCFD62543",
+      "zh": "在活动期间通过以下激活的增益来极致提升自身战斗实力：\n+50% 暴击伤害\n+25% 暴击率\n+25% 暴击率上限\n+25% 弹匣大小\n+25% 换弹速度"
+    },
+    "bonus": {
+      "uid": "4F7DD4CF687A7FB0000370A781240249",
+      "path": "rogue/game system data/juice/bonusrewardevents/bonusrewardevent_redlineoverdrive.mbonusrewardevent"
+    }
+  },
+  "shd-exposed-5713c0076e1d778f": {
+    "uid": "B3CF2E925EB131260003772E651C8EA4",
+    "definition": "shd-exposed",
+    "status": "approved",
+    "category": "global",
+    "path": "globalevents/globalevents.juice",
+    "name": {
+      "guid": "B3CF2E925EB130CC00037721747FACDD",
+      "zh": "国土战略局曝光"
+    },
+    "media": {
+      "texture": "hunter/baked/ui/loose_images/seasonswrapper/global_events/season_event_ge_shd_exposed.dds",
+      "sprite": {
+        "sheet": "ui_boo_spritesheet_2",
+        "id": 480477015
+      }
+    },
+    "kind": {
+      "guid": "81EF474E66A77DB60006B5B1FF9297C4",
+      "zh": "全域事件"
+    },
+    "summary": {
+      "guid": "B3CF2E925EB130CC00037723AE75BA13",
+      "zh": "敌方势力有着特殊装备，可锁定并曝光启用 ISAC 的特工。通过掩体间移动或近战攻击，将曝光转移至敌人身上吧。"
+    },
+    "description": {
+      "guid": "B3CF2E925EB130CC0003772211DBABFD",
+      "zh": "我们的敌人设法分离出了国土战略局信号，并利用信号反过来对付我们。特工被敌人目击时会增加“曝光”状态，提升所有受到的伤害，而曝光程度更会随特工移动而增加。不过，特工可以对敌人使用赋能近战攻击，借此转移曝光以扭转局势。此外，完全曝光的特工可以完成一次掩体间移动，通过产生的脉冲效应降低自己所受伤害的同时，将自己的曝光值发散给附近所有敌人。\n\n善用能力来使国土战略局的敌人曝光，但别太鲁莽。美国还需要各位活着贡献己力。"
+    },
+    "challenges": [
+      "B3CF2E925EB14A3C00037733EDCD8E56",
+      "B3CF2E925EB14A3C00037735DE6437E3",
+      "B3CF2E925EB14A3C00037737F1420A2C",
+      "B3CF2E925EB14A3C00037739EE99C37A",
+      "B3CF2E925EB14A3C0003773B9BA92332",
+      "B3CF2E925EB14A3C0003773D43E281FA",
+      "B3CF2E925EB14A3C0003773F31D2C9E3",
+      "B3CF2E925EB14A3C0003774105AC1A0F",
+      "B3CF2E925EB14A3C00037743C7F32CF3",
+      "B3CF2E925EB14A3C00037745457CC316",
+      "B3CF2E925EB14A3C000377473032E555",
+      "B3CF2E925EB14A3C000377499D553CF2",
+      "B3CF2E925EB14A3C0003774B92FC6285",
+      "B3CF2E925EB14A3C0003774D09259D71",
+      "B3CF2E925EB14A3C0003774F545A698E",
+      "B3CF2E925EB14A3C0003775150176D19",
+      "B3CF2E925EB14A3C00037753EC01DE00",
+      "B3CF2E925EB14A3C00037755973F84C3",
+      "B3CF2E925EB14A3C0003775798B635BF",
+      "B3CF2E925EB14A3C00037759D5C691CB",
+      "B3CF2E925EB14A3C0003775BAEAAFC7A",
+      "B3CF2E925EB14A3C0003775D51B3C3FF",
+      "B3CF2E925EB14A3C0003775FEE0A0371",
+      "B3CF2E925EB14A3C0003776143B681B4"
+    ],
+    "rewards": [
+      "B3CF2E925EB16D6F00037792AC5A7835",
+      "B3CF2E925EB16D6F00037795ED894285",
+      "B3CF2E925EB16D6F00037798ECA2D85B",
+      "B3CF2E925EB16D6F0003779BB08A38E1",
+      "B3CF2E925EB16D6F0003779E3AA0316B",
+      "B3CF2E925EB16D6F000377A1488EF119",
+      "B3CF2E925EB16D6F000377A4D0D6CE63",
+      "B3CF2E925EB16D6F000377A705DA7270",
+      "B3CF2E925EB16D6F000377AAA0DA4236",
+      "B3CF2E925EB16D6F000377ADCA0C5F93"
+    ],
+    "alternate_rewards": [
+      "B3CF2E925EB16D6F000377B0DC0272AA",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "B3CF2E925EB16D6F000377B26704D22C"
+    ]
+  },
+  "retaliation-surge-86341a416e944d52": {
+    "uid": "4F7DD4CF68C9A9DB000371A998BD351B",
+    "definition": "retaliation-surge",
+    "status": "approved",
+    "category": "rotation",
+    "path": "seasonwrapper/seasonwrappergenericevents.juice",
+    "name": {
+      "guid": "4F7DD4CF68C9A88D0003719E560B57B7",
+      "zh": "报复行动涌动"
+    },
+    "media": {
+      "texture": "hunter/baked/ui/loose_images/seasonswrapper/surge_events/season_event_surge_retaliation.dds",
+      "sprite": {
+        "sheet": "ui_seasons_spritesheet_2",
+        "id": 1986973243
+      }
+    },
+    "kind": {
+      "guid": "81EF474E66A77DB60006B5B0B9CBCCAE",
+      "zh": "赛季活动"
+    },
+    "summary": {
+      "guid": "4F7DD4CF68C9A88D0003719F87543B6A",
+      "zh": "活动期间所有来源的报复行动势力材料掉率均会翻倍，正是抵御报复行动的大好时机！"
+    },
+    "bonus": {
+      "uid": "4F7DD4CF68C7FE5C000371884A5EF20A",
+      "path": "rogue/game system data/juice/bonusrewardevents/bonusrewardevent_retaliation_currency_x2.mbonusrewardevent"
+    }
+  },
+  "proficiency-xp-ab63ebe7a7ecb1a7": {
+    "uid": "E03CE5EA670E6DA900036C8005CB7F1D",
+    "definition": "proficiency-xp",
+    "status": "approved",
+    "category": "rotation",
+    "path": "seasonwrapper/seasonwrappergenericevents.juice",
+    "name": {
+      "guid": "E03CE5EA670E6CD900036C78B433D314",
+      "zh": "精通等阶经验值活动"
+    },
+    "media": {
+      "texture": "hunter/baked/ui/loose_images/seasonswrapper/xp_events/season_event_xp_proficiency.dds",
+      "sprite": {
+        "sheet": "ui_expertise_spritesheet",
+        "id": -900598907
+      }
+    },
+    "kind": {
+      "guid": "81EF474E66A77DB60006B5B0B9CBCCAE",
+      "zh": "赛季活动"
+    },
+    "summary": {
+      "guid": "E03CE5EA672BADAA00036CE947409EEA",
+      "zh": "在精通等阶经验值活动中更快提升精通等阶"
+    },
+    "bonus": {
+      "uid": "E03CE5EA670E679200036C73A98A4D6D",
+      "path": "rogue/game system data/juice/bonusrewardevents/bonusrewardevent_expertise_xp_event.mbonusrewardevent"
+    }
+  },
+  "corrosive-shell-416fa6d111981ecb": {
+    "uid": "4F7DD4CF69CCFFC5000376313A9B68A9",
+    "definition": "corrosive-shell",
+    "status": "approved",
+    "category": "global",
+    "path": "globalevents/globalevents.juice",
+    "name": {
+      "guid": "4F7DD4CF69CCFFB80003762D8BB73347",
+      "zh": "腐蚀躯壳"
+    },
+    "media": {
+      "texture": "hunter/baked/ui/loose_images/seasonswrapper/global_events/global_event_corrosion.dds",
+      "sprite": {
+        "sheet": "ui_boo_spritesheet_2",
+        "id": -581533799
+      }
+    },
+    "kind": {
+      "guid": "81EF474E66A77DB60006B5B1FF9297C4",
+      "zh": "全域事件"
+    },
+    "summary": {
+      "guid": "4F7DD4CF69CCFFB80003762FCCEFE948",
+      "zh": "敌方势力装备了防弹化学护盾。利用状态效果将其击破，便可触发毒性反应，并获得腐蚀动量增益！"
+    },
+    "description": {
+      "guid": "4F7DD4CF69FB0D300003767B885EB1AB",
+      "zh": "所有敌对势力都装备了一种名为<color name=\"orange\">“腐蚀躯壳”</color>的不稳定化学护盾，能够抵挡大多数的常规伤害。但是，这种护盾受到<color name=\"orange\">状态效果</color>影响时，会丧失稳定性且变得无比危险。\n\n用带有<color name=\"orange\">状态效果</color>的攻击命中带有护盾的敌人后，会烧毁其护盾，并引发有毒的紫火爆炸。爆炸半径内的所有目标都会被<color name=\"orange\">腐蚀</color>减益所影响，包括特工本身。如果敌人在爆炸后幸存，则 15 秒后其<color name=\"orange\">腐蚀躯壳</color>会重生。\n\n击败<color name=\"orange\">被腐蚀</color>的敌人能够让特工获得<color name=\"orange\">“腐蚀动量”</color>增益，这种强大的力量可以提升武器伤害、射速、状态效果和换弹速度。建议特工多多利用环境中的危险物品，以及能够施加状态效果的装备、技能和手雷来击碎敌人的护甲，并保持动量增益，与此同时，也要注意危险的爆炸效果。"
+    },
+    "challenges": [
+      "4F7DD4CF69CD03B70003764A88137161",
+      "4F7DD4CF69CD03B70003764B3AB537E8",
+      "4F7DD4CF69CD03B70003764CCD7FEE9E",
+      "4F7DD4CF69CD03B70003764DDEAA5CF9",
+      "4F7DD4CF69CD03B70003764ECD21A634",
+      "4F7DD4CF69CD03B70003764F5EB8C20F",
+      "4F7DD4CF69CD03B7000376522090029F",
+      "4F7DD4CF69CD03B700037653B8A01438",
+      "4F7DD4CF69CD03B700037654DAA17C68",
+      "4F7DD4CF69CD03B7000376553A4442B9",
+      "4F7DD4CF69CD03B7000376569A603B94",
+      "4F7DD4CF69CD03B70003765722D9FD34",
+      "4F7DD4CF69CD03B70003765A7024780E",
+      "4F7DD4CF69CD03B70003765B9DF91B63",
+      "4F7DD4CF69CD03B70003765C3A2D24B8",
+      "4F7DD4CF69CD03B70003765DCBCC79D6",
+      "4F7DD4CF69CD03B70003765E987B8CA9",
+      "4F7DD4CF69CD03B70003765FCD0CBEC6",
+      "4F7DD4CF69CD03B70003766272A74F5C",
+      "4F7DD4CF69CD03B700037663DAF53540",
+      "4F7DD4CF69CD03B700037664FEDFB3B6",
+      "4F7DD4CF69CD03B70003766524672D60",
+      "4F7DD4CF69CD03B7000376666CF25B1F",
+      "4F7DD4CF69CD03B7000376671FDE3CF4"
+    ],
+    "rewards": [
+      "4F7DD4CF69CE4F7D0003C6C9B0A8EF22",
+      "4F7DD4CF69CE504B0003C6D54C295A3D",
+      "4F7DD4CF69CE504B0003C6D84D92DBB4",
+      "4F7DD4CF69CE50920003C6E1900AC11B",
+      "4F7DD4CF69CE50920003C6E42ED21989",
+      "4F7DD4CF69CE50920003C6E7B1715643",
+      "4F7DD4CF69CE50920003C6EA3DB74996",
+      "4F7DD4CF69CE50920003C6EDFBD7346E",
+      "4F7DD4CF69CE50DA0003C6F88A99C095",
+      "4F7DD4CF69CE50DA0003C6FBA7876086"
+    ],
+    "alternate_rewards": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "4F7DD4CF69CE56C10003762FC9BA0B2B"
+    ]
+  },
+  "dark-zone-surge-59890ec2fe3ed949": {
+    "uid": "4F7DD4CF687F65A10003708D1E75638E",
+    "definition": "dark-zone-surge",
+    "status": "approved",
+    "category": "rotation",
+    "path": "seasonwrapper/seasonwrappergenericevents.juice",
+    "name": {
+      "guid": "4F7DD4CF687F659D0003708ADC33EEB7",
+      "zh": "暗区涌动"
+    },
+    "media": {
+      "texture": "hunter/baked/ui/loose_images/seasonswrapper/surge_events/season_event_surge_darkzone.dds",
+      "sprite": {
+        "sheet": "ui_seasons_spritesheet_2",
+        "id": 1986973243
+      }
+    },
+    "kind": {
+      "guid": "81EF474E66A77DB60006B5B0B9CBCCAE",
+      "zh": "赛季活动"
+    },
+    "summary": {
+      "guid": "4F7DD4CF687F659D0003708B357A4503",
+      "zh": "在活动期间，能够在暗区的电涌中获得 3 倍暗区经验值，且死亡后不会有经验值损失，直到达到经验值上限，并获得双倍暗区资金，以提升自己的实力。"
+    },
+    "bonus": {
+      "uid": "4F7DD4CF687F65E50003709043677938",
+      "path": "rogue/game system data/juice/bonusrewardevents/bonusrewardevent_dark_zone_xp_event_and_dzcurrencysurge.mbonusrewardevent"
+    }
+  },
+  "red-moon-7fac3888e4f9182f": {
+    "uid": "E03CE5EA6A8C16C100037E48E455CA5A",
+    "definition": "red-moon",
+    "status": "approved",
+    "category": "limited",
+    "path": "seasonwrapper/seasonwrapperannouncements.juice",
+    "name": {
+      "guid": "E03CE5EA6A8C165B00037E3C0EA97ADC",
+      "zh": "红月升起"
+    },
+    "media": {
+      "texture": "hunter/baked/ui/loose_images/seasonswrapper/announcement_red_moon_dz_event_timeline_image.dds",
+      "sprite": {
+        "sheet": "ui_pvp_spritesheet",
+        "id": 1568986776
+      }
+    },
+    "kind": {
+      "guid": "1B4546E267C707B4000BF2BE13DC23A4",
+      "zh": "公告"
+    },
+    "summary": {
+      "guid": "E03CE5EA6A8C165B00037E3ED308D205",
+      "zh": "暗区上空升起的一轮红月，使你们的国土战略局装备产生了奇怪的变化，也带来了新的神秘敌人。挺过暗区闪耀的红月事件，并击败 XB-35 “菲比”掠夺者，便有机会获得两件全新的奇特装备组件！"
+    },
+    "description": {
+      "guid": "E03CE5EA6A8C165B00037E3D36CFEFF4",
+      "zh": "暗区上空升起的一轮红月，使你们的国土战略局装备产生了奇怪的变化，也带来了新的神秘敌人。挺过暗区闪耀的红月事件，并击败 XB-35 “菲比”掠夺者，便有机会获得两件全新的奇特装备组件！"
+    },
+    "hidden_in_game_timeline": true
+  },
+  "deadeye-overdrive-5f84aea18f411911": {
+    "uid": "4F7DD4CF687A82ED000370BF8749126D",
+    "definition": "deadeye-overdrive",
+    "status": "approved",
+    "category": "rotation",
+    "path": "seasonwrapper/seasonwrappergenericevents.juice",
+    "name": {
+      "guid": "4F7DD4CF687A82B5000370B8FB9E78B3",
+      "zh": "神枪手过载"
+    },
+    "media": {
+      "texture": "hunter/baked/ui/loose_images/seasonswrapper/overdrive_events/season_event_overdrive_deadeye.dds",
+      "sprite": {
+        "sheet": "ui_seasons_spritesheet_2",
+        "id": 1569680031
+      }
+    },
+    "kind": {
+      "guid": "81EF474E66A77DB60006B5B0B9CBCCAE",
+      "zh": "赛季活动"
+    },
+    "summary": {
+      "guid": "4F7DD4CF687A82B5000370B9FA04C75C",
+      "zh": "在活动期间通过以下激活的增益来提升精准度：\n+60% 爆头伤害\n+30% 武器伤害\n+40% 准确度\n+40% 稳定度\n+40% 弱点伤害"
+    },
+    "bonus": {
+      "uid": "4F7DD4CF687A82A9000370B5318603A7",
+      "path": "rogue/game system data/juice/bonusrewardevents/bonusrewardevent_deadeyeoverdrive.mbonusrewardevent"
+    }
+  },
+  "rage-harvest-8e4593e8a491041d": {
+    "uid": "4F7DD4CF6A2C220E000376860EBA6861",
+    "definition": "rage-harvest",
+    "status": "approved",
+    "category": "global",
+    "path": "globalevents/globalevents.juice",
+    "name": {
+      "guid": "5F7E9D996A32C6480003CB7CC469AF9E",
+      "zh": "愤怒收获"
+    },
+    "media": {
+      "texture": "hunter/baked/ui/loose_images/seasonswrapper/global_events/season_event_ge_rage_harvest.dds",
+      "sprite": {
+        "sheet": "ui_boo_spritesheet_2",
+        "id": 1668079536
+      }
+    },
+    "kind": {
+      "guid": "81EF474E66A77DB60006B5B1FF9297C4",
+      "zh": "全域事件"
+    },
+    "summary": {
+      "guid": "5F7E9D996A32C6520003CB7EDE72D21A",
+      "zh": "敌对阵营正在窃取你的生命值来积累<color name=\"orange\">超量治疗</color>，但将其收获后可以为你的<color name=\"orange\">愤怒</color>充能，并将敌人的生命回复和伤害加成转化为你的终极力量源泉。"
+    },
+    "description": {
+      "guid": "5F7E9D996A32C64D0003CB7D8AB8CDE0",
+      "zh": "敌对阵营正在窃取你的生命值来积累<color name=\"orange\">超量治疗</color>，但将其收获后可以为你的<color name=\"orange\">愤怒</color>充能，并将敌人的生命回复和伤害加成转化为你的终极力量源泉。\n\n所有敌人在战斗开始时都会因为<color name=\"orange\">超量治疗</color>天赋而获得更多的生命值和伤害加成，因此也更加危险。敌人对你造成伤害时，其攻击会首先恢复自身损失的生命值和装甲，然后再用来积累<color name=\"orange\">超量治疗</color>并将生命值翻倍。积累的<color name=\"orange\">超量治疗</color>越多，其造成的伤害也就越高，也越难以对付。\n\n你可以通过射击受到超量治疗的敌人来积累<color name=\"orange\">愤怒</color>，并根据当前<color name=\"orange\">愤怒</color>量逐步获得一定比例的武器伤害、每分钟射速、武器控制力、暴击机率和暴击伤害加成，来扭转这一劣势。必须保持进攻态势才能使此能力生效；如果有数秒钟没有对受超量治疗的目标造成伤害，<color name=\"orange\">愤怒</color>便会开始缓慢衰减。\n\n激活的<color name=\"orange\">守护天使</color>协议，可以为激进的战斗风格提供支援。如果你的装甲降为 0，则几秒内会自动拥有伤害免疫和移速提升，获得进行压制或寻找掩体的窗口期。在进入战斗时，这种保护性安全网络会处于冷却状态，在自动激活前需要几分钟进行充能。"
+    },
+    "challenges": [
+      "4F7DD4CF6A32C76C000378B9E82224AF",
+      "4F7DD4CF6A32C76C000378BA96018D82",
+      "4F7DD4CF6A32C76C000378BBB09BF40D",
+      "4F7DD4CF6A32C76C000378BCC44F8A5D",
+      "4F7DD4CF6A32C76C000378BD3DB1C927",
+      "4F7DD4CF6A32C76C000378BEA7463E8E",
+      "4F7DD4CF6A32C76C000378BFC8128DF7",
+      "4F7DD4CF6A32C76C000378C070B7EBCA",
+      "4F7DD4CF6A32C76C000378C1C3FCEC0A",
+      "4F7DD4CF6A32C76C000378C255D808B5",
+      "4F7DD4CF6A32C76C000378C309F94ACC",
+      "4F7DD4CF6A32C76C000378C4C6DF1982",
+      "4F7DD4CF6A32C76C000378C5E26721EF",
+      "4F7DD4CF6A32C76C000378C6776F00B6",
+      "4F7DD4CF6A32C76C000378C7B4038BBD",
+      "4F7DD4CF6A32C76C000378C88A2E87B6",
+      "4F7DD4CF6A32C76C000378C9519DA745",
+      "4F7DD4CF6A32C76C000378CA5EF87770",
+      "4F7DD4CF6A32C76C000378CBF60E4171",
+      "4F7DD4CF6A32C76C000378CC08E37B31"
+    ],
+    "rewards": [
+      "4F7DD4CF6A311EC4000378F27B32E9BB",
+      "4F7DD4CF6A311EC4000378F59ADAE16A",
+      "4F7DD4CF6A311EC4000378F86B4803C5",
+      "4F7DD4CF6A311EC4000378FB2FDBE410",
+      "4F7DD4CF6A311EC4000378FE81D49F40",
+      "4F7DD4CF6A311EC400037901E7E264EC",
+      "4F7DD4CF6A311EC40003790445FCE6D3",
+      "4F7DD4CF6A311EC400037907891A6E8D",
+      "4F7DD4CF6A311EC40003790AFF8FC171",
+      "4F7DD4CF6A311EC40003790D309884CF"
+    ],
+    "alternate_rewards": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "4F7DD4CF6A311EC400037910B3636958"
+    ]
+  },
+  "countdown-surge-8b310ac3b64443f9": {
+    "uid": "4F7DD4CF687F73F9000370CB1ABE6982",
+    "definition": "countdown-surge",
+    "status": "approved",
+    "category": "rotation",
+    "path": "seasonwrapper/seasonwrappergenericevents.juice",
+    "name": {
+      "guid": "4F7DD4CF687F73F8000370C6EE127BBF",
+      "zh": "倒计时涌动"
+    },
+    "media": {
+      "texture": "hunter/baked/ui/loose_images/seasonswrapper/surge_events/season_event_surge_countdown.dds",
+      "sprite": {
+        "sheet": "ui_seasons_spritesheet_2",
+        "id": 1986973243
+      }
+    },
+    "kind": {
+      "guid": "81EF474E66A77DB60006B5B0B9CBCCAE",
+      "zh": "赛季活动"
+    },
+    "summary": {
+      "guid": "4F7DD4CF687F73F8000370C77122438C",
+      "zh": "活动期间倒计时征调获取翻倍，正是夺取发电厂的大好时机。"
+    },
+    "bonus": {
+      "uid": "4F7DD4CF687F7452000370D590759282",
+      "path": "rogue/game system data/juice/bonusrewardevents/bonusrewardevent_countdown_currency_x2.mbonusrewardevent"
+    }
+  },
+  "shepherd-xp-6a9ad949db0a6d98": {
+    "uid": "E03CE5EA671A6F8700036CD227A66B58",
+    "definition": "shepherd-xp",
+    "status": "approved",
+    "category": "rotation",
+    "path": "seasonwrapper/seasonwrappergenericevents.juice",
+    "name": {
+      "guid": "E03CE5EA671A6E6600036CA000C340CB",
+      "zh": "“牧羊人”经验值活动"
+    },
+    "media": {
+      "texture": "hunter/baked/ui/loose_images/seasonswrapper/xp_events/season_event_xp_shepherd.dds",
+      "sprite": {
+        "sheet": "ui_map_spritesheet",
+        "id": 1825880195
+      }
+    },
+    "kind": {
+      "guid": "81EF474E66A77DB60006B5B0B9CBCCAE",
+      "zh": "赛季活动"
+    },
+    "summary": {
+      "guid": "E03CE5EA67A09BEB00036D9ED8AA44D3",
+      "zh": "在“牧羊人”经验值活动中更快升级"
+    },
+    "bonus": {
+      "uid": "E03CE5EA670E675000036C7140893F9D",
+      "path": "rogue/game system data/juice/bonusrewardevents/bonusrewardevent_shepherd_xp_event.mbonusrewardevent"
+    }
+  },
+  "red-moon-unleashed-d5ef20a39c887623": {
+    "uid": "E03CE5EA6AAAB0230003DF4D8F026658",
+    "definition": "red-moon-unleashed",
+    "status": "approved",
+    "category": "limited",
+    "path": "seasonwrapper/seasonwrapperannouncements.juice",
+    "name": {
+      "guid": "E03CE5EA6AAAB00F0003DF4A7918F8B1",
+      "zh": "红月肆虐"
+    },
+    "media": {
+      "texture": "hunter/baked/ui/loose_images/seasonswrapper/announcement_red_moon_unleashed_timeline_image.dds",
+      "sprite": {
+        "sheet": "ui_generic_menu_spritesheet_4",
+        "id": -1575285678
+      }
+    },
+    "kind": {
+      "guid": "1B4546E267C707B4000BF2BE13DC23A4",
+      "zh": "公告"
+    },
+    "summary": {
+      "guid": "E03CE5EA6AAAB00F0003DF4CB56A6CA0",
+      "zh": "击败死灵法师和他的六位红月复生者来获得钥匙！\n红月钥匙可以用来开启贮藏箱，或是捐赠出去推动社区挑战的进度。"
+    },
+    "description": {
+      "guid": "E03CE5EA6AAAB00F0003DF4BCFF11FE3",
+      "zh": "击败死灵法师和他的六位红月复生者来获得钥匙！\n红月钥匙可以用来开启贮藏箱，或是捐赠出去推动社区挑战的进度。"
+    }
+  },
+  "expertise-surge-1ad73b5bcfa66974": {
+    "uid": "4F7DD4CF687A316D000370D231886B50",
+    "definition": "expertise-surge",
+    "status": "approved",
+    "category": "rotation",
+    "path": "seasonwrapper/seasonwrappergenericevents.juice",
+    "name": {
+      "guid": "4F7DD4CF687A3168000370C5D8527F9E",
+      "zh": "专精涌动"
+    },
+    "media": {
+      "texture": "hunter/baked/ui/loose_images/seasonswrapper/surge_events/season_event_surge_expertise.dds",
+      "sprite": {
+        "sheet": "ui_seasons_spritesheet_2",
+        "id": 1986973243
+      }
+    },
+    "kind": {
+      "guid": "81EF474E66A77DB60006B5B0B9CBCCAE",
+      "zh": "赛季活动"
+    },
+    "summary": {
+      "guid": "4F7DD4CF687A3168000370C6EDCCA54F",
+      "zh": "活动期间所有来源的升级材料掉率均会翻倍，正是提升专精的大好时机。"
+    },
+    "bonus": {
+      "uid": "4F7DD4CF687A21E4002501E5D9582669",
+      "path": "rogue/game system data/juice/bonusrewardevents/bonusrewardevent_expertise_materials_x2.mbonusrewardevent"
+    }
+  },
+  "vanguard-overdrive-b139f2aaa3baad92": {
+    "uid": "4F7DD4CF687A89E600037099349C5AC3",
+    "definition": "vanguard-overdrive",
+    "status": "approved",
+    "category": "rotation",
+    "path": "seasonwrapper/seasonwrappergenericevents.juice",
+    "name": {
+      "guid": "4F7DD4CF687A893F00037094B26ECA24",
+      "zh": "先锋过载"
+    },
+    "media": {
+      "texture": "hunter/baked/ui/loose_images/seasonswrapper/overdrive_events/season_event_overdrive_vanguard.dds",
+      "sprite": {
+        "sheet": "ui_seasons_spritesheet_2",
+        "id": 1569680031
+      }
+    },
+    "kind": {
+      "guid": "81EF474E66A77DB60006B5B0B9CBCCAE",
+      "zh": "赛季活动"
+    },
+    "summary": {
+      "guid": "4F7DD4CF687A893F0003709578A74809",
+      "zh": "在活动期间通过以下激活的增益来带头冲锋：\n+50% 换弹速度\n+50% 切换速度\n+40% 危害防护\n+20% 移动速度\n+15% 击杀回复装甲"
+    },
+    "bonus": {
+      "uid": "4F7DD4CF687E16B500037096663E5999",
+      "path": "rogue/game system data/juice/bonusrewardevents/bonusrewardevent_vanguardoverdrive.mbonusrewardevent"
+    }
+  },
+  "xp-x3-6522455b4c8eb710": {
+    "uid": "E03CE5EA66B50F9000036BAE26E0E58E",
+    "definition": "xp-x3",
+    "status": "approved",
+    "category": "rotation",
+    "path": "seasonwrapper/seasonwrappergenericevents.juice",
+    "name": {
+      "guid": "E03CE5EA66B50FE300036BB7396E8979",
+      "zh": "x3 经验值活动"
+    },
+    "media": {
+      "texture": "hunter/baked/ui/loose_images/seasonswrapper/xp_events/season_event_xp_shdx3.dds",
+      "sprite": {
+        "sheet": "ui_loot_spritesheet",
+        "id": 1220381005
+      }
+    },
+    "kind": {
+      "guid": "81EF474E66A77DB60006B5B0B9CBCCAE",
+      "zh": "赛季活动"
+    },
+    "summary": {
+      "guid": "E03CE5EA66B50FE300036BB99FF3549E",
+      "zh": "获得最多 3 倍经验值"
+    },
+    "description": {
+      "guid": "E03CE5EA66B50FE300036BB8C8B52C80",
+      "zh": "获得最多 3 倍经验值"
+    },
+    "bonus": {
+      "uid": "E03CE5EA66B5080400036BAFB5906AD8",
+      "path": "rogue/game system data/juice/bonusrewardevents/bonusrewardevent_x3_xp_event.mbonusrewardevent"
+    }
+  },
+  "xp-x6-e5acba2db7012add": {
+    "uid": "4F7DD4CF6ACDFB860003817E7D8EC459",
+    "definition": "xp-x6",
+    "status": "approved",
+    "category": "rotation",
+    "path": "seasonwrapper/seasonwrappergenericevents.juice",
+    "name": {
+      "guid": "4F7DD4CF6ACDFAF500038174F3EC16A7",
+      "zh": "x6 经验值活动"
+    },
+    "media": {
+      "texture": "hunter/baked/ui/loose_images/seasonswrapper/xp_events/season_event_xp_shdx6.dds",
+      "sprite": {
+        "sheet": "ui_loot_spritesheet",
+        "id": 1220381005
+      }
+    },
+    "kind": {
+      "guid": "81EF474E66A77DB60006B5B0B9CBCCAE",
+      "zh": "赛季活动"
+    },
+    "summary": {
+      "guid": "4F7DD4CF6ACDFAF500038176DB80FD9C",
+      "zh": "获得最多 6 倍经验值"
+    },
+    "description": {
+      "guid": "4F7DD4CF6ACDFAF5000381752F5C53A5",
+      "zh": "获得最多 6 倍经验值"
+    },
+    "bonus": {
+      "uid": "4F7DD4CF6ACDFC2200038189536A8469",
+      "path": "hunter/game system data/juice/bonusrewardevents/bonusrewardevent_x6_xp_event.mbonusrewardevent"
+    }
+  },
+  "season-xp-x5-e7a0867431ad9a59": {
+    "uid": "E03CE5EA670E7D9C00036C93D69D687B",
+    "definition": "season-xp-x5",
+    "status": "approved",
+    "category": "rotation",
+    "path": "seasonwrapper/seasonwrappergenericevents.juice",
+    "name": {
+      "guid": "E03CE5EA670E7C1300036C88FEC627A2",
+      "zh": "x5 赛季经验值活动"
+    },
+    "media": {
+      "texture": "hunter/baked/ui/loose_images/seasonswrapper/xp_events/season_event_xp_bpx5.dds",
+      "sprite": {
+        "sheet": "ui_generic_menu_spritesheet_2",
+        "id": -2093238372
+      }
+    },
+    "kind": {
+      "guid": "81EF474E66A77DB60006B5B0B9CBCCAE",
+      "zh": "赛季活动"
+    },
+    "summary": {
+      "guid": "E03CE5EA672BADCC00036CEA929E8950",
+      "zh": "在赛季经验值活动期间以五倍的速度升级通行证"
+    },
+    "bonus": {
+      "uid": "E03CE5EA67B35C0100036DBE48C2C65B",
+      "path": "rogue/game system data/juice/bonusrewardevents/bonusrewardevent_x5_season_xp_event.mbonusrewardevent"
+    }
+  },
+  "golden-bullet-21276795aec95bbd": {
+    "uid": "B3CF2E925EB131260003772F448D3C00",
+    "definition": "golden-bullet",
+    "status": "approved",
+    "category": "global",
+    "path": "globalevents/globalevents.juice",
+    "name": {
+      "guid": "B3CF2E925EB3F48E0003798C4DA2FB00",
+      "zh": "黄金子弹"
+    },
+    "media": {
+      "texture": "hunter/baked/ui/loose_images/seasonswrapper/global_events/season_event_ge_golden_bullet.dds",
+      "sprite": {
+        "sheet": "ui_boo_spritesheet_2",
+        "id": 2061548091
+      }
+    },
+    "kind": {
+      "guid": "81EF474E66A77DB60006B5B1FF9297C4",
+      "zh": "全域事件"
+    },
+    "summary": {
+      "guid": "B3CF2E925EB3F48E0003798E9E666D76",
+      "zh": "部分敌人所持有的“黄金子弹”能够对战略局特工造成极大伤害。将这些敌人击倒即可将黄金子弹收入囊中，并有机会强化友方特工！\n \n参与并完成挑战来获得奖励吧！"
+    },
+    "description": {
+      "guid": "B3CF2E925EB3F48E0003798D247B4C88",
+      "zh": "我们的敌人开发出一套新的战斗系统，昵称为“黄金子弹”。在外的敌人可能会制作这些黄金子弹，短暂强化其攻击能力。然而，击倒任何持有该子弹的敌人就能将黄金子弹收入囊中。\n \n在团队作战时，如果在黄金子弹增益下连续击杀敌人，则会累积触发“黄金链接”增益，暂时提升没有黄金子弹效果的全部盟友的武器伤害和控制力\n \n和敌方的黄金子弹不同之处在于，特工能持续击倒敌人以延长自身黄金子弹的持续时间。"
+    },
+    "challenges": [
+      "B3CF2E925EB3F31200037944DE52401E",
+      "4F7DD4CF6A9FE1660003806E996A7543",
+      "4F7DD4CF6A9FE1A300038076E6C132A4",
+      "4F7DD4CF6A9FE1A30003807EFD6E1C76",
+      "B3CF2E925EB3F3120003794C05D1A526",
+      "B3CF2E925EB3F3120003794E623A9C1C",
+      "B3CF2E925EB3F312000379505D7BFFB0",
+      "4F7DD4CF6A9FE16600038070166518B8",
+      "4F7DD4CF6A9FE1A3000380782B1674DF",
+      "4F7DD4CF6A9FE1A300038080242D2305",
+      "B3CF2E925EB3F312000379588E9FE1C9",
+      "B3CF2E925EB3F3120003795A8F200851",
+      "B3CF2E925EB3F3120003795CA73AF4C8",
+      "4F7DD4CF6A9FE1660003807255266554",
+      "4F7DD4CF6A9FE1A30003807A1B803047",
+      "4F7DD4CF6A9FE1A300038082FE5A9A54",
+      "B3CF2E925EB3F312000379640A56D139",
+      "B3CF2E925EB3F312000379665C612ADF",
+      "B3CF2E925EB3F312000379686E5DB4E5",
+      "4F7DD4CF6A9FE1660003807479A237A8",
+      "4F7DD4CF6A9FE1A30003807CC821B37D",
+      "4F7DD4CF6A9FE1A300038084C4F79E3F",
+      "B3CF2E925EB3F31200037970AF0CFC5E",
+      "B3CF2E925EB3F31200037972337B4D5B"
+    ],
+    "rewards": [
+      "B3CF2E925EB3F00D0003792025C781C5",
+      "B3CF2E925EB3F00D00037923F111CDD7",
+      "B3CF2E925EB3F00D000379263258F979",
+      "B3CF2E925EB3F00D0003792963B507F9",
+      "B3CF2E925EB3F00D0003792CB2351DA6",
+      "B3CF2E925EB3F00D0003792F07EDC3F0",
+      "B3CF2E925EB3F00D00037932A6196346",
+      "B3CF2E925EB3F00D00037935DBB378B3",
+      "B3CF2E925EB3F00D0003793BE1D6957A",
+      "4F7DD4CF6ACE020D0003816E694E2160"
+    ],
+    "alternate_rewards": [
+      "B3CF2E925EB3F00D0003793EB863923E",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "B3CF2E925EB3F00D000379382E99F089",
+      "B3CF2E925EB3F00D00037940BC534D71"
+    ]
+  },
+  "central-park-0e46d5a874bd7611": {
+    "uid": "E03CE5EA6ACC89D400038322A0C750FD",
+    "definition": "central-park",
+    "status": "approved",
+    "category": "limited",
+    "path": "seasonwrapper/seasonwrapperannouncements.juice",
+    "name": {
+      "guid": "E03CE5EA6ACC897E00038318262EA927",
+      "zh": "中央公园活动"
+    },
+    "media": {
+      "texture": "hunter/baked/ui/loose_images/seasonswrapper/dlc3_event_timeline.dds",
+      "sprite": {
+        "sheet": "ui_seasons_spritesheet_3",
+        "id": -255460845
+      }
+    },
+    "kind": {
+      "guid": "1B4546E267C707B4000BF2BE13DC23A4",
+      "zh": "公告"
+    },
+    "description": {
+      "guid": "E03CE5EA6ACC897E00038319E5182CC9",
+      "zh": "汤姆·克兰西《全境封锁 2》中央公园残响活动"
+    },
+    "event_pass": {
+      "track_uid": "E03CE5EA6ACC8E1400038323E08EC052",
+      "track_path": "rewards/rewardtracksettings.juice",
+      "uid": "E03CE5EA6A8D83FC00037E5EE5F66E52"
+    }
+  },
+  "kenly-5ea684f14b12261c": {
+    "uid": "E03CE5EA67AF1CAE0003B9930C869E26",
+    "definition": "kenly",
+    "status": "approved",
+    "category": "rotation",
+    "path": "seasonwrapper/seasonwrappergenericevents.juice",
+    "name": {
+      "guid": "E03CE5EA67AF0CE40003B989B9B997BA",
+      "zh": "肯利学院远征"
+    },
+    "media": {
+      "texture": "hunter/baked/ui/loose_images/seasonswrapper/global_events/season_event_ge_kenly_college.dds",
+      "sprite": {
+        "sheet": "ui_generic_menu_spritesheet_2",
+        "id": 1256418056
+      }
+    },
+    "kind": {
+      "guid": "81EF474E66A77DB60006B5B0B9CBCCAE",
+      "zh": "赛季活动"
+    },
+    "summary": {
+      "guid": "E03CE5EA67AF0CE40003B98BEA355B57",
+      "zh": "<color name=\"orange\">肯利学院远征现已登场！</color>\n肯利学院坐落于华盛顿特区东北方，是个小型的博雅教育学校。"
+    },
+    "bonus": {
+      "uid": "E03CE5EA67AF1FE90006E0D9B2BBCFDE",
+      "path": "rogue/game system data/juice/bonusrewardevents/bonusrewardevent_kenly_college_xp.mbonusrewardevent"
+    }
+  },
+  "assault-39e110aeb8824c23": {
+    "uid": "843210E1697A14DB000373859ED44FB5",
+    "definition": "assault",
+    "status": "approved",
+    "category": "global",
+    "path": "globalevents/globalevents.juice",
+    "name": {
+      "guid": "843210E1697A14940003738108B5D594",
+      "zh": "突击"
+    },
+    "media": {
+      "texture": "hunter/baked/ui/loose_images/seasonswrapper/global_events/season_event_ge_anniversary_assault.dds",
+      "sprite": {
+        "sheet": "ui_boo_spritesheet",
+        "id": 684026484
+      }
+    },
+    "kind": {
+      "guid": "81EF474E66A77DB60006B5B1FF9297C4",
+      "zh": "全域事件"
+    },
+    "summary": {
+      "guid": "843210E1697A149400037383726A0DE9",
+      "zh": "特工在安装了国土战略局目标获取软件的全新试验性版本后，便可以在近距离作战时造成更高的伤害。"
+    },
+    "description": {
+      "guid": "843210E1697A149400037382AFC919D8",
+      "zh": "我们正在测试一种快速目标分析算法的改进方案，用以提升国土战略局科技装备的表现。该方案应该可以提升近距离瞄准效果。在测试分支激活期间，你在近距离作战时能够造成更高的伤害。"
+    },
+    "challenges": [
+      "843210E1697A03AA000373DC8A1A4CC7",
+      "843210E1697A657D000373872AF5D4EB",
+      "843210E1697A657D00037389F686A908",
+      "843210E1697A657D0003738BFC3352D2",
+      "843210E1697A657D0003738DB53EE6E4",
+      "843210E16A3A4411000379166CBFFBC1",
+      "843210E16A3A441100037918164ABE3B",
+      "843210E16A3A44110003791AC6BEC6E4",
+      "843210E16A3A44110003791CE584AD4E",
+      "843210E16A3A44110003791EE2B5DD64",
+      "843210E16A3A4411000379206784380C",
+      "843210E16A3A4411000379229C6C50DD",
+      "843210E16A3A4411000379242DC84C58",
+      "843210E16A3A441100037926F4CF9F25",
+      "843210E16A3A441100037928A2126A52",
+      "843210E16A3A44110003792AFEC35E42",
+      "843210E16A3A44110003792CB8BB2182",
+      "843210E16A3A44110003792EC40391B5",
+      "843210E16A3A441100037930789284AF",
+      "843210E16A3A44110003793237D05090",
+      "843210E16A3A441100037934E2FFF078",
+      "843210E16A3A4411000379368F97A45F",
+      "843210E16A3A441100037938B9AEDCC1",
+      "843210E16A3A44110003793A00EEC744"
+    ],
+    "rewards": [
+      "843210E1697A6076000373BFE8359DAD",
+      "843210E16A3E69D3000378D4296E4660",
+      "843210E16A3E69D3000378D7342F4988",
+      "843210E16A3E69D3000378DAA8C001F7",
+      "843210E16A4BACBF00037931EB38A84E",
+      "843210E16A3E69D3000378DD9801927F",
+      "843210E16A3E69D3000378E07945C431",
+      "843210E16A3E69D3000378E3F87665ED",
+      "843210E16A3E69D3000378E66DB0F670",
+      "843210E16A3E69D3000378E9AEE8581E"
+    ],
+    "alternate_rewards": [
+      null,
+      null,
+      null,
+      null,
+      "843210E16A300781000379DE3E315BDC",
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "tech-overdrive-3b8275a53e8050ed": {
+    "uid": "4F7DD4CF687A77AA000370A2A5E7A7F7",
+    "definition": "tech-overdrive",
+    "status": "approved",
+    "category": "rotation",
+    "path": "seasonwrapper/seasonwrappergenericevents.juice",
+    "name": {
+      "guid": "4F7DD4CF687A77360003709E065807E9",
+      "zh": "科技过载"
+    },
+    "media": {
+      "texture": "hunter/baked/ui/loose_images/seasonswrapper/overdrive_events/season_event_overdrive_tech.dds",
+      "sprite": {
+        "sheet": "ui_seasons_spritesheet_2",
+        "id": 1569680031
+      }
+    },
+    "kind": {
+      "guid": "81EF474E66A77DB60006B5B0B9CBCCAE",
+      "zh": "赛季活动"
+    },
+    "summary": {
+      "guid": "4F7DD4CF687A77360003709F536E6440",
+      "zh": "在活动期间通过以下激活的增益来发挥国土战略局装备的全部潜力：\n+3 技能品阶\n+50% 技能伤害\n+50% 技能持续时间\n+25% 技能生命值\n+25% 技能加速"
+    },
+    "bonus": {
+      "uid": "4F7DD4CF687A90C200050D11D39D4819",
+      "path": "rogue/game system data/juice/bonusrewardevents/bonusrewardevent_techoverdrive.mbonusrewardevent"
+    }
+  },
+  "ambush-491d032663022fcc": {
+    "uid": "E03CE5EA69664895000389486C1A2DF9",
+    "definition": "ambush",
+    "status": "approved",
+    "category": "global",
+    "path": "globalevents/globalevents.juice",
+    "name": {
+      "guid": "E03CE5EA696648450003893BB36B1085",
+      "zh": "伏击"
+    },
+    "media": {
+      "texture": "hunter/baked/ui/loose_images/seasonswrapper/global_events/season_event_ge_anniversary_ambush.dds",
+      "sprite": {
+        "sheet": "ui_boo_spritesheet",
+        "id": 684026484
+      }
+    },
+    "kind": {
+      "guid": "81EF474E66A77DB60006B5B1FF9297C4",
+      "zh": "全域事件"
+    },
+    "summary": {
+      "guid": "E03CE5EA6966483E00038939017BA149",
+      "zh": "全新稳定背带原型，能使特工在静止状态下造成更多伤害"
+    },
+    "description": {
+      "guid": "E03CE5EA6966483E00038938E6D57E17",
+      "zh": "我们的技术团队正在研发一种能够提供稳定射击平台的陀螺仪背带，并委托我们进行原型的实战测试。只要保持静止，你在射击时造成的伤害便会提升。只有用户界面的进度条达到 100% 时，增益倍率才会生效。"
+    },
+    "challenges": [
+      "843210E1696A2FF3000373552BB436D2",
+      "843210E1697796CF000552E6FB75C270",
+      "843210E1697796CF000552E8B67409D1",
+      "843210E1697796CF000552EAE272581F",
+      "843210E1697796CF000552ECE9829120",
+      "843210E16A3A3B30000378C0A7990261",
+      "843210E16A3A3B30000378C2E74A4B18",
+      "843210E16A3A3B30000378C4039564EF",
+      "843210E16A3A3B30000378C6CA3041B1",
+      "843210E16A3A3B30000378C889F9738B",
+      "843210E16A3A3B30000378CA0064E149",
+      "843210E16A3A3B30000378CC7D5578B6",
+      "843210E16A3A3B30000378CE9A2CD3E7",
+      "843210E16A3A3B30000378D0E239925A",
+      "843210E16A3A3B30000378D28B9BFB1B",
+      "843210E16A3A3B30000378D46FCE8566",
+      "843210E16A3A3B30000378D6E9B0813B",
+      "843210E16A3A3B30000378D8E83D672D",
+      "843210E16A3A3B30000378DA0779CBE4",
+      "843210E16A3A3B30000378DCEE1B4B15",
+      "843210E16A3A3B30000378DE246CA304",
+      "843210E16A3A3B30000378E01FE40F64",
+      "843210E16A3A3B30000378E2A839532E",
+      "843210E16A3A3B30000378E421EB9BE1"
+    ],
+    "rewards": [
+      "843210E16A3E6A42000378F666554C9D",
+      "843210E16A3E6A42000378F96CE2BB64",
+      "843210E16A3E6A42000378FCAC66D06D",
+      "843210E16A3E6A42000378FFDC13E968",
+      "843210E16A4BABD400037927455AB15E",
+      "843210E16A3E6A4200037902DE2E29EE",
+      "843210E16A3E6A4200037905BFE59469",
+      "843210E16A3E6A4200037908810224AE",
+      "843210E16A3E6A420003790BECEB3EAB",
+      "843210E16A3E6C3900037917D741FD9F"
+    ],
+    "alternate_rewards": [
+      null,
+      null,
+      null,
+      null,
+      "843210E16A2BC0CD000378DDAA6827F7",
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "prototype-surge-2ca2d6704e94fd18": {
+    "uid": "4F7DD4CF6A042E0A00037683AC03DD2B",
+    "definition": "prototype-surge",
+    "status": "approved",
+    "category": "rotation",
+    "path": "seasonwrapper/seasonwrappergenericevents.juice",
+    "name": {
+      "guid": "4F7DD4CF6A042DE600037680747E205E",
+      "zh": "原型涌动"
+    },
+    "media": {
+      "texture": "hunter/baked/ui/loose_images/seasonswrapper/surge_events/season_event_surge_escalation.dds",
+      "sprite": {
+        "sheet": "ui_seasons_spritesheet_2",
+        "id": 1986973243
+      }
+    },
+    "kind": {
+      "guid": "81EF474E66A77DB60006B5B0B9CBCCAE",
+      "zh": "赛季活动"
+    },
+    "summary": {
+      "guid": "4F7DD4CF6A042DE60003768125181996",
+      "zh": "活动期间所有来源的恶化代币和原型核心掉率均会翻倍，正是让装备突破极限的大好时机。"
+    },
+    "bonus": {
+      "uid": "4F7DD4CF6A042E880003768610A7232D",
+      "path": "rogue/game system data/juice/bonusrewardevents/bonusrewardevent_escalation_and_prototype_x2.mbonusrewardevent"
+    }
+  },
+  "guardians-dcbdd39e28a9b20b": {
+    "uid": "C572C89F5D1B6A6A000343734C04A76F",
+    "definition": "guardians",
+    "status": "approved",
+    "category": "global",
+    "path": "globalevents/globalevents.juice",
+    "name": {
+      "guid": "051AA2325D30631700033FA019A9C074",
+      "zh": "守护者"
+    },
+    "media": {
+      "texture": "hunter/baked/ui/loose_images/seasonswrapper/global_events/season_event_ge_guardian.dds",
+      "sprite": {
+        "sheet": "ui_boo_spritesheet",
+        "id": 1009990937
+      }
+    },
+    "kind": {
+      "guid": "81EF474E66A77DB60006B5B1FF9297C4",
+      "zh": "全域事件"
+    },
+    "summary": {
+      "guid": "D24F843F5CEFB1B200033FEF57CC757A",
+      "zh": "还在实验中的新型防护技术已大举投入街头，所有势力都用它武装了自己。\n投入战场并完成挑战以获得奖励！"
+    },
+    "description": {
+      "guid": "2641CC575D8CCDAA00139391B2248AFD",
+      "zh": "<font preset=\"Fixed Bold 32\">简介</font></br>实验性质的防卫科技已落入四散在华盛顿特区各处的敌人手中。</br></br>现在每个敌方队伍都具有一个或以上的<img src=\"hunter\\baked\\ui\\loose_images\\global_events\\global_event_guardian_small.dds\" width=40 /><color name=\"orange\">守护者</color>。只要守护者尚存，其所处队伍的其他成员都会获得<img src=\"hunter\\baked\\ui\\loose_images\\global_events\\global_event_immunity_small.dds\" width=40><color name=\"orange\">极高的减伤</color>。歼灭守护者能暂时提高你的武器伤害、射速、装弹速度，恢复并提升装甲值，并消除受保护敌人的减伤状态。"
+    },
+    "challenges": [
+      "D252C83C5CFA404A00038A9E7AD33082",
+      "D24F843F5CC962C400033EEE661CD412",
+      "D252C83C5CF9408100038A22A7BB5A9B",
+      "D252C83C5CF9408100038A24335A49FD",
+      "D252C83C5CFA806C00038B41C705035E",
+      "D24F843F5CC962C400033EEA4C453632",
+      "D24F843F5CC9636400033EF4A3F0A1AB",
+      "D252C83C5CFA3FB400038A9160A33BAF",
+      "D252C83C5CFA3FB400038A93F5F5C885",
+      "D252C83C5CFA3FB400038A95C64F3205",
+      "D24F843F5CC9636400033EF2741232A6",
+      "D252C83C5CFA806C00038B4BE188CAC8",
+      "D252C83C5CFA81E100038B4FBF9F2CC8",
+      "D24F843F5CC9642F00033F02F1B6DB80",
+      "D252C83C5CFA75EA00038B31CA60D3C3",
+      "D24F843F5CC963EC00033EF8A04B4DE6",
+      "D252C83C5CFA75EA00038B337E7631D0",
+      "D252C83C5CFA75EA00038B2F06D81FEB",
+      "D252C83C5CFA81E100038B553896CA14",
+      "D252C83C5CFA795500038B3733D6C477",
+      "D252C83C5CFA806C00038B3F172B40FC",
+      "D252C83C5CFA795500038B35FE471F1A",
+      "D24F843F5CC9648F00033F081BD4655E",
+      "D252C83C5CFA795500038B396E237C43"
+    ],
+    "rewards": [
+      "D24F843F5CA385AA00033771BF4A0CB2",
+      "D24F843F5CA385AA00033774637D0ED8",
+      "D24F843F5CD54E7D00035D29E3E1EAED",
+      "D24F843F5CD54E7D00035D2C5C5DB7C8",
+      "D24F843F5CD54E7D00035D2DB007882C",
+      "D24F843F5CD54E7D00035D2E2B9CA12D",
+      "D24F843F5CD54E7D00035D2F2478214E",
+      "D24F843F5CD54E7D00035D30952A31FE",
+      "D24F843F5CD54E7D00035D3119E08D9F",
+      "D24F843F5CD54E7D00035D32D7BBD247"
+    ],
+    "alternate_rewards": [
+      "5348798C5EA9740000036DB306D2E385",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "5348798C5EA9740000036DB542372E0D"
+    ]
+  },
+  "directive-51-783333798862e062": {
+    "uid": "E03CE5EA6AFAE360000386E5793171B8",
+    "definition": "directive-51",
+    "status": "approved",
+    "category": "limited",
+    "path": "seasonwrapper/seasonwrapperannouncements.juice",
+    "name": {
+      "guid": "E03CE5EA6AFAE4F7000386F2AB4A11F3",
+      "zh": "51 号政令联动活动"
+    },
+    "media": {
+      "texture": "hunter/baked/ui/loose_images/seasonswrapper/announcement_y8s4_div1_event_pass_timeline_image.dds",
+      "sprite": {
+        "sheet": "ui_seasons_spritesheet_3",
+        "id": -255460845
+      }
+    },
+    "kind": {
+      "guid": "1B4546E267C707B4000BF2BE13DC23A4",
+      "zh": "公告"
+    },
+    "description": {
+      "guid": "E03CE5EA6AFAE4F7000386F3180A99DB",
+      "zh": "汤姆·克兰西《全境封锁 2》 x 《全境封锁》联动活动"
+    },
+    "event_pass": {
+      "track_uid": "E03CE5EA6AFD64EB000382A25AD037E2",
+      "track_path": "rewards/rewardtracksettings.juice",
+      "uid": "E03CE5EA6B00696A000382DE2B12DEEA",
+      "tracks": {
+        "Normal": {
+          "2": "E03CE5EA6B12FAF70003DB33A32BB0AB",
+          "4": "E03CE5EA6B12FAF70003DB34AED7BDC4",
+          "7": "E03CE5EA6B12FAF70003DB316202BF0E",
+          "9": "E03CE5EA6B12FAF70003DB328DA288C0",
+          "12": "E03CE5EA6B12FAF70003DB364027EABC",
+          "14": "E03CE5EA6B12FAF70003DB37BE77A4FB",
+          "17": "E03CE5EA6B12FAF70003DB38AD5D176C",
+          "19": "E03CE5EA6B12FAF70003DB39A0E4D37D"
+        },
+        "VIP": {
+          "1": "E03CE5EA6B12FAF70003DB2DB88C0C16",
+          "3": "E03CE5EA6B12FAF70003DB2EAA68A4FA",
+          "5": "E03CE5EA6977DE88000373D994A43A36",
+          "6": "E03CE5EA6B12FAF70003DB2F86950651",
+          "8": "E03CE5EA6B12FAF70003DB30BA36F8E2",
+          "10": "E03CE5EA6AD88FF40003EFD0F635F0CF",
+          "11": "E03CE5EA6B12FAF70003DB3ADFE9BFD7",
+          "13": "E03CE5EA6B12FAF70003DB3BDCBA88AD",
+          "15": "E03CE5EA6977DE88000373D994A43A36",
+          "16": "E03CE5EA6B12FAF70003DB3C99190221",
+          "18": "E03CE5EA6B12FAF70003DB3D1FE05544",
+          "20": "E03CE5EA6B12FAF70003DB35D95A9DDF"
+        }
+      },
+      "path": "rewards/tieredrewardset_y8s4_seasonlevel.mtieredrewardset"
+    }
+  },
+  "season-xp-x3-fbe1fb703f2c4eba": {
+    "uid": "E03CE5EA6AFAD796000386BA19E907DC",
+    "definition": "season-xp-x3",
+    "status": "approved",
+    "category": "rotation",
+    "path": "seasonwrapper/seasonwrappergenericevents.juice",
+    "name": {
+      "guid": "E03CE5EA6AFAD899000386C39551B074",
+      "zh": "x3 赛季经验值活动"
+    },
+    "media": {
+      "texture": "hunter/baked/ui/loose_images/seasonswrapper/xp_events/season_event_xp_bpx3.dds",
+      "sprite": {
+        "sheet": "ui_generic_menu_spritesheet_2",
+        "id": -2093238372
+      }
+    },
+    "kind": {
+      "guid": "81EF474E66A77DB60006B5B0B9CBCCAE",
+      "zh": "赛季活动"
+    },
+    "summary": {
+      "guid": "E03CE5EA6AFAD899000386C5BF1D5A7D",
+      "zh": "在赛季经验值活动期间以三倍的速度升级通行证"
+    },
+    "bonus": {
+      "uid": "4F7DD4CF6B118C53000387715CD3225B",
+      "path": "hunter/game system data/juice/bonusrewardevents/bonusrewardevent_x3_season_xp_event.mbonusrewardevent"
+    }
+  },
+  "coming-soon-2dc72e47605e3406": {
+    "uid": "E03CE5EA6908C3870006EFC209FA86C9",
+    "definition": "coming-soon",
+    "status": "approved",
+    "category": "notice",
+    "path": "seasonwrapper/seasonwrappergenericevents.juice",
+    "name": {
+      "guid": "E03CE5EA6908C3050006EFB715649062",
+      "zh": "敬请关注！"
+    },
+    "media": {
+      "texture": "hunter/baked/ui/loose_images/seasonswrapper/global_events/season_event_coming_soon.dds",
+      "sprite": {
+        "sheet": "ui_loot_spritesheet_2",
+        "id": -568211101
+      }
+    },
+    "kind": {
+      "guid": "81EF474E66A77DB60006B5B0B9CBCCAE",
+      "zh": "赛季活动"
+    },
+    "summary": {
+      "guid": "E03CE5EA6908C3050006EFB9E0E8B56A",
+      "zh": "下次更新后便会开启全新活动！"
+    },
+    "bonus": {
+      "uid": "4F7DD4CF6A6866620006263164A54731",
+      "path": "hunter/game system data/juice/bonusrewardevents/bonusrewardevent_placeholder.mbonusrewardevent"
+    }
+  },
+  "christmas-project-0b2bb589486e1a19": {
+    "uid": "373FA64D6B070C06000386EC2BC2A9A8",
+    "definition": "christmas-project",
+    "status": "approved",
+    "category": "project",
+    "path": "projects/projects.juice",
+    "name": {
+      "zh": "圣诞计划",
+      "derived_from": "steps"
+    },
+    "steps": [
+      {
+        "uid": "373FA64D6B06C638000386E7AD2BACC6",
+        "name": {
+          "guid": "373FA64D6B06C62E000386E42C6B3B98",
+          "zh": "圣诞计划 - 第 1 天"
+        }
+      },
+      {
+        "uid": "373FA64D6B06E6220003870F5768ABBD",
+        "name": {
+          "guid": "373FA64D6B06E5620003870C620945DA",
+          "zh": "圣诞计划 - 第 2 天"
+        }
+      },
+      {
+        "uid": "373FA64D6B06E9370003871A71957CDF",
+        "name": {
+          "guid": "373FA64D6B06E8EC000387174FC5CEF5",
+          "zh": "圣诞计划 - 第 3 天"
+        }
+      },
+      {
+        "uid": "373FA64D6B06E96A0003872246875CC1",
+        "name": {
+          "guid": "373FA64D6B06E9680003871F867E635C",
+          "zh": "圣诞计划 - 第 4 天"
+        }
+      },
+      {
+        "uid": "373FA64D6B06EB330003872CD0A95F99",
+        "name": {
+          "guid": "373FA64D6B06EB2A000387299A73A987",
+          "zh": "圣诞计划 - 第 5 天"
+        }
+      }
+    ],
+    "media": {
+      "texture": "hunter/baked/ui/loose_images/projects/Projects_UI_NZ08.dds",
+      "sprite": {
+        "sheet": "ui_seasons_spritesheet_2",
+        "id": -660184442
+      }
+    },
+    "kind": {
+      "guid": "F3127A025BF3E918001A7602B334A83E",
+      "zh": "计划"
+    }
+  },
+  "polar-light-d8c891c7688687ae": {
+    "uid": "E03CE5EA6AFAE360000386E48AC02C5B",
+    "definition": "polar-light",
+    "status": "approved",
+    "category": "limited",
+    "path": "seasonwrapper/seasonwrapperannouncements.juice",
+    "name": {
+      "guid": "E03CE5EA6AFAE38D000386E6926CF832",
+      "zh": "极光"
+    },
+    "media": {
+      "texture": "hunter/baked/ui/loose_images/seasonswrapper/announcement_y8s4_winter_event_timeline_image.dds",
+      "sprite": {
+        "sheet": "ui_seasons_spritesheet_2",
+        "id": -660184442
+      }
+    },
+    "kind": {
+      "guid": "1B4546E267C707B4000BF2BE13DC23A4",
+      "zh": "公告"
+    },
+    "summary": {
+      "guid": "E03CE5EA6AFAE38D000386E852A03F21",
+      "zh": "查明德丽法和约库尔对纽约有何图谋，阻止他们，并赢取战利品！\n使用极光钥匙开启贮藏箱，或捐赠钥匙来推进社区挑战。"
+    },
+    "description": {
+      "guid": "E03CE5EA6AFAE38D000386E7D98972BF",
+      "zh": "查明德丽法和约库尔对纽约有何图谋，阻止他们，并赢取战利品！\n使用极光钥匙开启贮藏箱，或捐赠钥匙来推进社区挑战。"
+    },
+    "detail": "y8s4-polar-light",
+    "detail_sha256": "829b166317f46dff554383c61bad72711681381a63af7bd3d0869844366da9c8"
+  }
+}

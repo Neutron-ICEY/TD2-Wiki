@@ -158,6 +158,12 @@
   }
 
   function revealSectionTarget(target) {
+    var fold = target && target.closest('.td2-st-fold');
+    if (fold && fold._td2Expand) return fold._td2Expand();
+    var progress = target && target.closest('[data-progress]');
+    if (progress && progress._td2ProgressReveal) return progress._td2ProgressReveal(target);
+    var season = target && target.closest('[data-season-section]');
+    if (season && season._td2SeasonReveal) return season._td2SeasonReveal(target);
     var inspector = target && target.closest('[data-td2-inspector]');
     var selectedInspector = inspector && inspector._td2InspectorSelect && inspector._td2InspectorSelect(target);
     if (!target || !target.closest('.td2-brand')) return false;
@@ -186,6 +192,10 @@
       if (!target.isConnected) return;
       var spy = typeof jQuery !== 'undefined' && jQuery(document.body).data('bs.scrollspy');
       var offset = spy ? Number(spy.options.offset) || 96 : 96;
+      if (target.closest('.td2-topic')) {
+        alignSkinBars();
+        offset = Math.max(offset, parseFloat(getComputedStyle(target).scrollMarginTop) || 0);
+      }
       window.scrollTo(0, Math.max(0, target.getBoundingClientRect().top + window.scrollY - offset));
       refreshSectionLayout();
     });
@@ -212,22 +222,25 @@
     if (!content) return;
     var boxes = Array.from(content.querySelectorAll('.td2-navbox'));
     var box = boxes[0];
-    if (!box) return;
-    boxes.slice(1).forEach(function (duplicate) { duplicate.remove(); });
-    if (content.lastElementChild !== box) content.appendChild(box);
-    var gearFooter = content.querySelector('.td2-gear-footer');
-    if (gearFooter && gearFooter.nextElementSibling !== box) content.insertBefore(gearFooter, box);
-    Array.from(box.querySelectorAll('.td2-navbox-panel')).forEach(function (panel) {
+    if (box) {
+      boxes.slice(1).forEach(function (duplicate) { duplicate.remove(); });
+      if (content.lastElementChild !== box) content.appendChild(box);
+      var gearFooter = content.querySelector('.td2-gear-footer');
+      if (gearFooter && gearFooter.nextElementSibling !== box) content.insertBefore(gearFooter, box);
+    }
+    Array.from(content.querySelectorAll('.td2-navbox-panel, .td2-st-fold')).forEach(function (panel) {
+      var fold = panel.classList.contains('td2-st-fold');
       var heading = panel.firstElementChild;
       if (heading.querySelector('button')) return;
       var label = heading.querySelector('.mw-headline') || heading;
       var body = heading.nextElementSibling;
       var button = scope.createElement('button');
       button.type = 'button';
+      if (fold) button.className = 'sd-fold';
       var destination = label.querySelector('a[href]');
       if (destination) button.setAttribute('aria-label', '展开或收起' + destination.textContent);
       else button.textContent = label.textContent;
-      body.id = 'td2-navbox-' + panel.getAttribute('data-section');
+      body.id = (fold ? 'td2-st-' : 'td2-navbox-') + panel.getAttribute('data-section');
       button.setAttribute('aria-controls', body.id);
       var animations = [];
       var frozen = [];
@@ -278,7 +291,7 @@
         var targetHeight = open ? body.getBoundingClientRect().height : 0;
         body.style.overflow = 'clip';
         if (open) {
-          var targets = Array.from(body.querySelectorAll('.td2-navbox-heading, .td2-navbox-slot-label, .td2-navbox-card'))
+          var targets = Array.from(body.querySelectorAll(fold ? '.td2-st-row:not(.td2-st-hidden)' : '.td2-navbox-heading, .td2-navbox-slot-label, .td2-navbox-card'))
             .filter(function (target) { return !target.closest('[hidden]'); })
             .map(function (target) { return {target: target, rect: target.getBoundingClientRect()}; })
             .sort(function (a, b) { return a.rect.top - b.rect.top || a.rect.left - b.rect.left; });
@@ -308,13 +321,21 @@
         navboxAnimations.set(panel, finish);
         reduced.addEventListener('change', finish);
       }
-      setOpen((panel.getAttribute('data-default-open') || box.getAttribute('data-default-open')) !== 'false');
+      if (fold) {
+        panel._td2Expand = function () {
+          if (button.getAttribute('aria-expanded') === 'true') return false;
+          setOpen(true, false);
+          return true;
+        };
+        setOpen(panel.contains(sectionTarget(location.hash)), false);
+      } else setOpen((panel.getAttribute('data-default-open') || box.getAttribute('data-default-open')) !== 'false');
       button.addEventListener('click', function () { setOpen(button.getAttribute('aria-expanded') !== 'true', true); });
       if (destination) {
         label.classList.add('td2-navbox-linked-heading');
         label.appendChild(button);
       } else label.replaceChildren(button);
     });
+    if (!box) return;
     var reader = content.querySelector('.td2-brand');
     var title = typeof mw !== 'undefined' && mw.config ? mw.config.get('wgPageName') : reader && reader.getAttribute('data-brand');
     function pageName(value) {
@@ -547,6 +568,9 @@
   }
 
   function displayArticleTitle(scope, heading, context) {
+    heading = heading || scope.getElementById('firstHeading');
+    context = context || pageActionContext();
+    if (!heading || !context) return;
     var full = context.title;
     var slash = full.indexOf('/');
     if (slash <= 0 || slash === full.length - 1) return;
@@ -558,15 +582,19 @@
     var name = identity && identity.textContent.trim();
     if (name === full) return;
     if (short !== name) short = short.replace(/\//g, ' · ');
+    // 图鉴的分类名称和数量分属链接的首个文本节点及其后的 small。
+    var category = scope.querySelector('.td2-st-book .sd-families a[aria-current]');
+    if (category && category.firstChild) short = '活动图鉴 · ' + category.firstChild.textContent.trim();
     var display = context.historical || context.groups.indexOf('sysop') !== -1 ? full : short;
     // 只更新与真实页名相符的文本节点，保留皮肤控件、DISPLAYTITLE 和浏览器标题。
     Array.from(title.childNodes).some(function (child) {
       var node = child.nodeType === 1 && child.matches('span') ? child.firstChild : child;
       if (!node || node.nodeType !== 3) return false;
       var text = node.nodeValue.trim().replace(/_/g, ' ');
-      if (text !== full && !(node._td2FullTitle === full && text === short)) return false;
+      if (text !== full && !(node._td2FullTitle === full && text === node._td2DisplayedTitle)) return false;
       if (text !== display) {
         node._td2FullTitle = full;
+        node._td2DisplayedTitle = display;
         node.nodeValue = node.nodeValue.replace(node.nodeValue.trim(), function () { return display; });
       }
       return true;
@@ -591,7 +619,7 @@
       row.setAttribute('aria-label', '页面操作');
       var copy = readerElement('button', '', '复制链接');
       copy.type = 'button';
-      bindCopyButton(copy, function () { return pageShareURL(scope); });
+      bindCopyButton(copy, function () { return pageShareURL(scope) + (scope.querySelector('[data-map]') ? location.hash : ''); });
       row.appendChild(copy);
       heading.appendChild(row);
       if (!heading.querySelector('.td2-page-heading-rule')) {
@@ -753,23 +781,170 @@
       var zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
       // 活动在上海时区沿用「北京时间」标记。无法识别本地时区时也使用这一读数。
       if (!zone || zone === useServerTimeFor) return null;
-      var format = new Intl.DateTimeFormat('zh-CN', {timeZone: zone, month: 'numeric', day: 'numeric',
+      var format = new Intl.DateTimeFormat('zh-CN', {timeZone: zone, year: 'numeric', month: 'numeric', day: 'numeric',
         hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZoneName: 'shortOffset'});
       return typeof format.formatToParts === 'function' ? format : null;
     } catch (_) { return null; }
   }
 
-  function homeDate(format, epoch) {
+  function homeDate(format, epoch, withYear) {
+    var parts = {};
     if (!format) {
       var beijing = new Date((epoch + 8 * 3600) * 1000);
-      return {reading: (beijing.getUTCMonth() + 1) + '月' + beijing.getUTCDate() + '日 ' +
-        String(beijing.getUTCHours()).padStart(2, '0') + ':' + String(beijing.getUTCMinutes()).padStart(2, '0'),
-        zone: '北京时间'};
+      parts.year = beijing.getUTCFullYear();
+      parts.month = String(beijing.getUTCMonth() + 1);
+      parts.day = String(beijing.getUTCDate());
+      parts.hour = String(beijing.getUTCHours()).padStart(2, '0');
+      parts.minute = String(beijing.getUTCMinutes()).padStart(2, '0');
+      parts.timeZoneName = '北京时间';
+    } else {
+      format.formatToParts(epoch * 1000).forEach(function (part) { parts[part.type] = part.value; });
     }
-    var parts = {};
-    format.formatToParts(epoch * 1000).forEach(function (part) { parts[part.type] = part.value; });
-    return {reading: parts.month + '月' + parts.day + '日 ' + parts.hour + ':' + parts.minute,
+    var date = withYear ? parts.year + '.' + parts.month.padStart(2, '0') + '.' + parts.day.padStart(2, '0') :
+      parts.month + '月' + parts.day + '日';
+    return {reading: date + ' ' + parts.hour + ':' + parts.minute,
       zone: parts.timeZoneName.replace('GMT', 'UTC').replace(/^UTC[+-]0$/, 'UTC')};
+  }
+
+  // 跨时区可能把月初的开放时间移到上月。只在日期改变时重新分组，保留原链接和时间窗。
+  function localizeSchedule(list, format) {
+    var rows = Array.from(list.querySelectorAll('.td2-st-entry'));
+    var changed = false;
+    rows.forEach(function (row) {
+      var date = homeDate(format, Number(row.dataset.start), true).reading.slice(0, 10);
+      if (row.dataset.date !== date) {
+        row.dataset.date = date;
+        changed = true;
+      }
+    });
+    if (!changed) return;
+    var months = list.querySelectorAll('.td2-st-month'), days = list.querySelector('.td2-st-day');
+    var month, day, entries, previous = '';
+    var fragment = document.createDocumentFragment();
+    function group(sample) {
+      var copy = sample.cloneNode(false);
+      copy.appendChild(sample.firstElementChild.cloneNode(true));
+      copy.appendChild(sample.lastElementChild.cloneNode(false));
+      return copy;
+    }
+    rows.forEach(function (row) {
+      var date = row.dataset.date, parts = date.split('.');
+      if (date.slice(0, 7) !== previous.slice(0, 7)) {
+        month = group(months[0]);
+        month.querySelector('b').textContent = String(Number(parts[1]));
+        month.querySelector('small').textContent = parts[0];
+        fragment.appendChild(month);
+      }
+      if (date !== previous) {
+        day = group(days);
+        day.querySelector('b').textContent = parts[2];
+        var weekday = new Date(Date.UTC(parts[0], Number(parts[1]) - 1, parts[2])).getUTCDay();
+        day.querySelector('.td2-st-date span').textContent = '周' + '日一二三四五六'.charAt(weekday);
+        month.lastElementChild.appendChild(day);
+        entries = day.lastElementChild;
+      }
+      entries.appendChild(row);
+      previous = date;
+    });
+    months.forEach(function (node) { node.remove(); });
+    list.insertBefore(fragment, list.firstChild);
+  }
+
+  // 活动图鉴的每组已按开始时间、开放记录 ID 排序，奖励链接始终指向原场次。
+  function updateBookOpening(list, labels) {
+    var runs = list.querySelectorAll('.td2-st-run'), next, ended, past;
+    runs.forEach(function (run) {
+      var current = run.parentNode.dataset.state === 'active';
+      if (run.dataset.state === 'archived') {
+        if (current) {
+          if (!ended || Number(run.dataset.end) > Number(ended.dataset.end)) ended = run;
+        } else if (!past || Number(run.dataset.end) > Number(past.dataset.end)) past = run;
+      } else if (!next && current) next = run;
+      var link = run.querySelector('.td2-st-more a');
+      if (link) {
+        var text = run.dataset.state === 'archived' ? labels.pastAction : labels.action;
+        if (text && text !== link.textContent) link.textContent = text;
+      }
+    });
+    runs.forEach(function (run) {
+      run.parentNode.classList.toggle('td2-st-hidden', run !== (next || ended || past));
+    });
+  }
+
+  var topicTimer;
+  function updateSeasonTopics(scope) {
+    if (topicTimer !== undefined) window.clearTimeout(topicTimer);
+    var topics = scope.querySelectorAll('.td2-season-topic');
+    if (!topics.length) return;
+    var now = Math.floor(Date.now() / 1000);
+    var format = homeDateFormat();
+    var next = Infinity;
+    function setText(node, text) {
+      if (node && node.textContent !== text) node.textContent = text;
+    }
+    topics.forEach(function (topic) {
+      var detail = topic.querySelector('[data-season-section]');
+      topic.querySelectorAll('[data-window]').forEach(function (row) {
+        var start = Number(row.dataset.start), end = Number(row.dataset.end);
+        var state = now < start ? 'upcoming' : now < end ? 'active' : 'archived';
+        if (now < end) next = Math.min(next, now < start ? start : end);
+        if (row.dataset.state !== state) row.dataset.state = state;
+        if (row.dataset.show) row.classList.toggle('td2-st-hidden', state !== row.dataset.show);
+        // An opening has one permalink as it moves from the schedule to the cards and history.
+        if (row.dataset.show && row.matches('.td2-st-entry, .td2-st-card')) {
+          if (row.dataset.show === state) row.id = 'event-' + row.dataset.window;
+          else row.removeAttribute('id');
+        }
+        var badge = row.querySelector('.td2-st-status');
+        if (badge && badge.closest('[data-window]') === row) setText(badge, state === 'archived' ? (badge.dataset.archive ? '已归档' : '已结束') :
+          state === 'upcoming' ? badge.dataset.soon || '即将开放' : badge.dataset.notice ? '预告' : '进行中');
+        var timer = row.querySelector('.td2-st-remaining');
+        if (timer && timer.closest('[data-window]') === row) {
+          var left = state === 'active' ? homeRemaining(end - now) : '';
+          setText(timer, left ? (timer.dataset.nextScout ? left + '后更新' : '剩余 ' + left) : '');
+          if (state === 'active') next = Math.min(next, now + (end - now) % 60 + 1);
+        }
+      });
+      if (detail && detail.classList.contains('td2-st-book')) {
+        detail.querySelectorAll('.td2-st-openings').forEach(function (list) { updateBookOpening(list, detail.dataset); });
+      }
+      topic.querySelectorAll('.td2-st-filter').forEach(function (list) {
+        var empty = list.querySelector('.td2-st-empty, .td2-st-inactive');
+        if (empty) empty.classList.toggle('td2-st-hidden', Array.from(list.querySelectorAll('[data-show]:not(.td2-st-hidden)'))
+          .some(function (item) { return !item.parentElement.closest('.td2-st-hidden'); }));
+      });
+      topic.querySelectorAll('time[data-day]').forEach(function (day) {
+        setText(day, homeDate(format, Number(day.dataset.day), true).reading.slice(5, 10));
+      });
+      topic.querySelectorAll('[data-calendar]').forEach(function (list) {
+        var start = Number(list.dataset.from), end = Number(list.dataset.until || Infinity);
+        list.classList.toggle('td2-st-hidden', now < start || now >= end);
+        if (now < end) next = Math.min(next, now < start ? start : end);
+      });
+      topic.querySelectorAll('.td2-st-period').forEach(function (period) {
+        var times = period.querySelectorAll('time[data-instant]');
+        if (times.length !== 2) return;
+        var a = homeDate(format, Number(times[0].dataset.instant), true);
+        var b = homeDate(format, Number(times[1].dataset.instant), true);
+        setText(times[0], period.classList.contains('td2-st-until') ? a.reading.slice(-5) : a.reading);
+        setText(times[1], b.reading);
+        var card = period.closest('.td2-st-card');
+        if (card) (card.querySelector('.td2-st-card-link a') || card).title = period.textContent;
+      });
+      topic.querySelectorAll('.td2-st-dates').forEach(function (dates) {
+        var start = homeDate(format, Number(dates.dataset.start), true).reading.slice(0, 10);
+        var end = homeDate(format, Number(dates.dataset.end), true).reading.slice(0, 10);
+        setText(dates, start + ' 至 ' + (start.slice(0, 4) === end.slice(0, 4) ? end.slice(5) : end));
+      });
+      topic.querySelectorAll('.td2-st-schedule').forEach(function (list) {
+        localizeSchedule(list, format);
+      });
+      if (detail && detail._td2SeasonRefresh) next = Math.min(next, detail._td2SeasonRefresh(now));
+    });
+    if (Number.isFinite(next)) {
+      topicTimer = window.setTimeout(function () { updateSeasonTopics(scope); },
+        Math.min(2147483647, Math.max(1, next * 1000 - Date.now())));
+    }
   }
 
   function dissolveHomeCaption(caption) {
@@ -848,6 +1023,13 @@
       next = Math.min(next, end);
       var remaining = card.querySelector('.td2-home-event-time');
       if (!remaining) return true;
+      // 让时间提示和整卡都命中同一条真实链接，保留中键与键盘操作。
+      var link = card.querySelector('.td2-home-card-link > a');
+      var status = card.querySelector(':scope > .td2-home-event-status');
+      if (link && status) {
+        link.setAttribute('aria-label', card.getAttribute('aria-label'));
+        link.appendChild(status);
+      }
       var text = homeRemaining(end - now);
       if (remaining.textContent !== text) remaining.textContent = text;
       next = Math.min(next, now + (end - now) % 60 + 1);
@@ -860,7 +1042,8 @@
       eventBoundaryTimer = window.setTimeout(function () { mountHomeEvents(scope); },
         Math.min(2147483647, Math.max(1, next * 1000 - Date.now())));
     }
-    var selectedSlide = null;
+    // 单张卡片进入轮播时也应保留键盘焦点。
+    var selectedSlide = slides.find(function (slide) { return slide.contains(scope.activeElement); });
     var focusLabel = null;
     if (eventDeck) {
       if (eventDeck.panel === panel && slides.length === eventDeck.slides.length &&
@@ -1063,6 +1246,18 @@
     });
   }
 
+  function fadePanel(panel) {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return [];
+    return Array.from(panel.children).filter(function (node) {
+      if (node.hidden || !node.animate) return false;
+      var rect = node.getBoundingClientRect();
+      return rect.width > 0 && rect.height > 0 && rect.bottom > 0 && rect.top < window.innerHeight &&
+        rect.right > 0 && rect.left < window.innerWidth;
+    }).slice(0, 8).map(function (node, i) {
+      return node.animate([{opacity: .4}, {opacity: 1}], {duration: 115, delay: i * 6, easing: 'ease-out'});
+    });
+  }
+
   function inspectorChoices(root, cards, labels, weapon) {
     if (!cards.length) return;
     var menu = readerElement('div', 'td2-inspector-choices g-tiles' + (weapon ? ' wpn' : ''));
@@ -1124,14 +1319,7 @@
       if (writeHash && controls[index] && controls[index].hash !== location.hash) {
         history.pushState(null, '', controls[index].hash);
       }
-      if (animate && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        Array.from(cards[index].children).filter(function (node) {
-          var rect = node.getBoundingClientRect();
-          return !node.hidden && rect.bottom >= 0 && rect.top < window.innerHeight;
-        }).slice(0, 8).forEach(function (node, i) {
-          if (node.animate) node.animate([{opacity: .4}, {opacity: 1}], {duration: 115, delay: i * 6, easing: 'ease-out'});
-        });
-      }
+      if (animate) fadePanel(cards[index]);
       return true;
     }
     controls.forEach(function (link, index) {
@@ -1381,8 +1569,10 @@
       var cards = Array.from(root.querySelectorAll('.td2-skill-tab'));
       if (!cards.length) return;
       var tabs = cards.map(function (card) { return card.querySelector('.td2-navbox-name a'); });
-      function select(index, writeHash) {
+      var fades = [];
+      function select(index, writeHash, animate) {
         if (index < 0 || index >= panels.length) return;
+        var changed = root.getAttribute('data-current-variant') !== panels[index].id;
         var id = panels[index].getAttribute('data-panel');
         panels.forEach(function (panel, i) {
           if (i === index) panel.removeAttribute('hidden');
@@ -1403,6 +1593,10 @@
         root.setAttribute('data-current-variant', panels[index].id);
         updateInspectorMode(root);
         mountEquipmentNavigation(scope);
+        if (changed) {
+          fades.forEach(function (fade) { fade.cancel(); });
+          fades = animate ? fadePanel(panels[index]) : [];
+        }
       }
       function movement(key,index,count,back,forward) {
         if (key === back) return (index+count-1)%count;
@@ -1424,14 +1618,14 @@
         card.addEventListener('click', function (e) {
           if (e.button || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
           e.preventDefault();
-          select(index,true);
+          select(index, true, e.isTrusted);
           tab.focus({preventScroll:true});
         });
         tab.addEventListener('keydown', function (e) {
           var next = movement(e.key,index,tabs.length,'ArrowLeft','ArrowRight');
           if (next < 0) return;
           e.preventDefault();
-          select(next,true);
+          select(next, true, e.isTrusted);
           tabs[next].focus();
         });
         panel.addEventListener('beforematch', function () { select(index,true); });
@@ -1605,6 +1799,34 @@
     return status;
   }
 
+  function pageScript(title, mount) {
+    if (!pageScripts[title]) {
+      pageScripts[title] = Promise.resolve(mw.loader.using('mediawiki.util')).then(function () {
+        return mw.loader.getScript(mw.util.getUrl(title, {action: 'raw', ctype: 'text/javascript'}));
+      }).then(function () {
+        if (!document._td2BrandSetsRuntime[mount]) throw new Error(title + '加载失败');
+        return document._td2BrandSetsRuntime[mount];
+      }).catch(function (error) {
+        pageScripts[title] = null;
+        throw error;
+      });
+    }
+    return pageScripts[title];
+  }
+
+  function enhancePage(scope, selector, title, mount) {
+    var runtime = document._td2BrandSetsRuntime;
+    if (runtime[mount]) {
+      runtime[mount](scope);
+    } else if (scope.querySelector(selector) && typeof mw !== 'undefined' && mw.loader && mw.loader.using) {
+      // Optional controls only. On load failure leave the server-rendered document intact.
+      pageScript(title, mount).then(function (start) {
+        start(scope);
+        if (mount === 'initSeasonDetails') updateSeasonTopics(scope);
+      }).catch(function () {});
+    }
+  }
+
   function loadPageTool(scope, selector, title, mount, label) {
     var root = scope.querySelector(selector);
     if (!root) return;
@@ -1630,18 +1852,7 @@
       if (scope.activeElement === scope.body) error.querySelector('button').focus({preventScroll: true});
     }
     root.addEventListener('td2-tool-error', fail);
-    if (!pageScripts[title]) {
-      pageScripts[title] = Promise.resolve(mw.loader.using('mediawiki.util')).then(function () {
-        return mw.loader.getScript(mw.util.getUrl(title, {action: 'raw', ctype: 'text/javascript'}));
-      }).then(function () {
-        if (!document._td2BrandSetsRuntime[mount]) throw new Error(label + '入口加载失败');
-        return document._td2BrandSetsRuntime[mount];
-      }).catch(function (error) {
-        pageScripts[title] = null;
-        throw error;
-      });
-    }
-    pageScripts[title].then(function (start) {
+    pageScript(title, mount).then(function (start) {
       if (root.isConnected) return start(root);
     }).then(function () {
       if (!root.isConnected) return;
@@ -1654,14 +1865,17 @@
     if (document.readyState === "loading") return;
     var node = root && root[0] ? root[0] : root;
     var scope = node && node.ownerDocument ? node.ownerDocument : document;
-    updateHomeSeasons(scope);
     mountHomeServerStatus(scope);
     loadEnemyAtlas(scope);
     var article = scope.querySelector('#mw-content-text');
     if (article) unwrapSkinSections(article);
     mountInspectors(scope);
     mountSkills(scope);
-    mountHomeEvents(scope);
+    enhancePage(scope, '[data-season-section] :is(.sd-rail, .sd-all, .sd-tiers, [data-levels])', 'Gadget:TD2Season.js', 'initSeasonDetails');
+    enhancePage(scope, '[data-progress]', 'Gadget:TD2Progress.js', 'initProgress');
+    enhancePage(scope, '[data-map]', 'Gadget:TD2Map.js', 'initMap');
+    enhancePage(scope, '.td2-radio, [data-progress] [data-spoken]', 'Gadget:TD2Comms.js', 'initComms');
+    mountSchedules(scope);
     mountEquipmentNavigation(scope);
     if (document._td2NavboxMotion) document._td2NavboxMotion();
     mountPageActions(scope);
@@ -1739,13 +1953,36 @@
     if (previous) modeControls = previous;
     placeModeControls(scope);
     mountReaderHeadings(scope);
+    mountSkinBars(scope);
   }
-  // 单一生命周期注册；重复脚本/content hook 不会重复添加监听器。
+  // 日程也会随页面片段换入、移除。离开专题后释放监听、轮播和边界定时器。
+  var schedulesBound = false;
+  function mountSchedules(scope) {
+    var present = !!scope.querySelector('.td2-home, .td2-season-topic');
+    if (!present && !schedulesBound) return;
+    if (present !== schedulesBound) {
+      var listen = present ? 'addEventListener' : 'removeEventListener';
+      scope[listen]('visibilitychange', resumeSchedules);
+      if (scope.defaultView) scope.defaultView[listen]('pageshow', resumeSchedules);
+      schedulesBound = present;
+    }
+    updateHomeSeasons(scope);
+    mountHomeEvents(scope);
+    updateSeasonTopics(scope);
+  }
+  function resumeSchedules() {
+    if (document.hidden || document.readyState === 'loading') return;
+    mountSchedules(document);
+  }
   if (typeof ResizeObserver !== "undefined") positionObserver = new ResizeObserver(updateModePosition);
   if (document.defaultView) document.defaultView.addEventListener("resize", updateModePosition);
   if (document.defaultView) document.defaultView.addEventListener('hashchange', function () { mountEquipmentNavigation(document); revealSectionHash(); });
   if (document.defaultView) document.defaultView.addEventListener('popstate', function () {
     if (!location.hash) {
+      var progress = document.querySelector('[data-progress]');
+      if (progress && progress._td2ProgressReveal) progress._td2ProgressReveal(null);
+      var season = document.querySelector('[data-season-section]');
+      if (season && season._td2SeasonReveal) season._td2SeasonReveal(null);
       var inspector = document.querySelector('[data-td2-inspector]');
       if (inspector && inspector._td2InspectorSelect) inspector._td2InspectorSelect(null);
       var skills = document.querySelector('.td2-skills');
@@ -1758,12 +1995,228 @@
     var element = event.target.nodeType === 1 ? event.target : event.target.parentElement;
     var link = element.closest('a[href]');
     if (!link || link.download || (link.target && link.target !== '_self') || link.origin !== location.origin || link.pathname !== location.pathname || link.search !== location.search) return;
-    if (link.closest('.td2-skill-tabs, .td2-inspector-choices')) return;
+    if (link.closest('.td2-skill-tabs, .td2-inspector-choices, [data-progress] .sd-rail, [data-map] .sd-rail, [data-season-section]:not([data-season-section="modifiers"]) .sd-rail, [data-sd-paged] .sd-tiers')) return;
     var target = sectionTarget(link.hash);
     var changed = revealSectionTarget(target);
     if (changed) scrollSectionTarget(target);
   }, true);
-  document._td2BrandSetsRuntime = {init: initBrandSets};
+  // 导航名称和旅程长条件共用阅读速度与两端停顿，只切换滚动方向。
+  function animateOverflow(text, distance, vertical) {
+    var travel = distance / 14 * 1000, pause = 1800, duration = travel + 500 + pause * 2;
+    var axis = vertical ? 'translateY(' : 'translateX(';
+    var start = axis + '0)', end = axis + '-' + distance + 'px)';
+    return text.animate([
+      {transform: start, offset: 0},
+      {transform: start, offset: pause / duration},
+      {transform: end, offset: (pause + travel) / duration},
+      {transform: end, offset: (pause * 2 + travel) / duration, easing: 'ease-in-out'},
+      {transform: start, offset: 1}
+    ], {duration: duration, iterations: Infinity, easing: 'linear'});
+  }
+  // 灰机的两条顶栏固定在窗口顶端，第二条在向下滚动时收到第一条后面。吸顶的内容从两条可见的下沿开始：
+  // --td2-top 是此刻的下沿，--td2-bars 是两条都展开时的高度。没有顶栏时不写，样式使用各自的默认值。
+  var barFrame = 0, barListeners;
+  function alignSkinBars() {
+    if (barFrame) cancelAnimationFrame(barFrame);
+    barFrame = 0;
+    var topics = document.querySelectorAll('.td2-topic'), top = 0, height = 0, moving = false;
+    if (!topics.length) return;
+    document.querySelectorAll('#skin-root, .skin-subnav').forEach(function (bar) {
+      if (getComputedStyle(bar).position !== 'fixed') return;
+      top = Math.max(top, bar.getBoundingClientRect().bottom);
+      height += bar.offsetHeight;
+      moving = moving || bar.getAnimations().some(function (animation) { return animation.playState === 'running' && animation.effect.getTiming().iterations !== Infinity; });
+    });
+    topics.forEach(function (topic) {
+      var style = topic.style, now = height ? Math.ceil(top) + 'px' : '', full = height ? height + 'px' : '';
+      if (style.getPropertyValue('--td2-top') !== now) style.setProperty('--td2-top', now);
+      if (style.getPropertyValue('--td2-bars') !== full) style.setProperty('--td2-bars', full);
+    });
+    if (moving) queueSkinBars();
+  }
+  function queueSkinBars() {
+    if (!barFrame) barFrame = requestAnimationFrame(alignSkinBars);
+  }
+  function mountSkinBars(scope) {
+    if (!scope.defaultView || !scope.querySelector('.td2-topic')) {
+      if (barListeners) barListeners.abort();
+      if (barFrame) cancelAnimationFrame(barFrame);
+      barListeners = null;
+      barFrame = 0;
+      return;
+    }
+    if (!barListeners) {
+      barListeners = new AbortController();
+      var signal = barListeners.signal;
+      scope.defaultView.addEventListener('scroll', queueSkinBars, {passive: true, signal: signal});
+      scope.defaultView.addEventListener('resize', queueSkinBars, {signal: signal});
+      scope.addEventListener('transitionrun', function (event) {
+        if (event.target.matches('#skin-root, .skin-subnav')) queueSkinBars();
+      }, {signal: signal});
+    }
+    queueSkinBars();
+  }
+
+  // Reader 可能接到同一个片段多次，也可能只收到下一页的内容钩子。
+  // 每个根节点只有一份订阅，离开文档时统一撤销跨页面的事件、观察器和异步工作。
+  function mountTopic(selector, mount) {
+    var active = new Map();
+    return function (scope) {
+      active.forEach(function (dispose, root) {
+        if (!root.isConnected) { active.delete(root); dispose(); }
+      });
+      scope.querySelectorAll(selector).forEach(function (root) {
+        if (!root.isConnected || active.has(root)) return;
+        var controller = new AbortController(), cleanups = [];
+        function dispose() {
+          controller.abort();
+          cleanups.reverse().forEach(function (fn) { fn(); });
+        }
+        function watch(observer) {
+          cleanups.push(function () { observer.disconnect(); });
+          return observer;
+        }
+        active.set(root, dispose);
+        try {
+          mount(root, {
+            signal: controller.signal,
+            on: function (target, type, handler, options) {
+              target.addEventListener(type, handler, Object.assign(
+                {signal: controller.signal}, options === true ? {capture: true} : options
+              ));
+            },
+            cleanup: function (fn) { cleanups.push(fn); },
+            changes: function (fn) { return watch(new MutationObserver(fn)); },
+            size: function (fn) { return watch(new ResizeObserver(fn)); }
+          });
+        } catch (error) {
+          active.delete(root);
+          dispose();
+          throw error;
+        }
+      });
+    };
+  }
+
+  function topicSearch(root, life, mount) {
+    var search, original, bar, menu;
+    function place() {
+      var actions = document.getElementById('td2-page-actions');
+      if (!search) search = root.querySelector('.td2-query-search');
+      if (!actions || !search || actions === bar) return;
+      if (!original) {
+        original = search.parentNode;
+        life.cleanup(function () { original.prepend(search); });
+      }
+      bar = actions;
+      bar.prepend(search);
+      if (menu) bar.append(menu);
+      else if (mount) menu = mount(bar, search);
+    }
+    place();
+    // 查询框和操作栏加载的顺序不固定，页名也可能单独换入。
+    life.changes(function (changes) {
+      if (!bar || !bar.isConnected || changes.some(function (m) { return m.target === bar.parentNode; })) place();
+    }).observe(document.body, {childList: true, subtree: true});
+  }
+
+  // 分类栏。各页用同一种格子，格数只由宽度决定。一行放得下就平铺；放不下或分了好几组时，平时只露出所选的那一行，
+  // 末尾的按钮展开全部。收起与展开用同一组列，每一项始终在自己的行和列上，选中项不会被挪到别的位置。
+  function mountPicker(root, life) {
+    var picker = root.querySelector(':scope > .sd-picker'), rail = picker && picker.querySelector('.sd-rail');
+    if (!rail) return;
+    var groups = Array.from(rail.querySelectorAll('.sd-group'), function (group) {
+      return Array.from(group.querySelectorAll('a[href]'), function (link) { return link.parentNode; });
+    });
+    var columns = 1, chosen = rail.querySelector('[aria-current]'), current = chosen ? chosen.parentNode : groups[0][0];
+    var key = readerElement('button', 'pg-choose');
+    key.type = 'button';
+    life.on(key, 'click', function () { open(!picker.hasAttribute('data-open')); });
+    life.cleanup(function () {
+      key.remove();
+      picker.removeAttribute('data-open');
+      picker.removeAttribute('data-many');
+      names.forEach(function (name) { name.link.textContent = name.text.textContent; });
+    });
+    picker.prepend(key);
+    // 名称保持一行。放不下的平时从头显示、右侧淡出，悬停或选中时才横向滚动。
+    var names = Array.from(rail.querySelectorAll('a[href]'), function (link) {
+      var clip = document.createElement('span'), text = document.createElement('span');
+      clip.className = 'pg-clip';
+      text.className = 'pg-slide';
+      link.title = text.textContent = link.textContent;
+      clip.append(text);
+      link.replaceChildren(clip);
+      return {link: link, clip: clip, text: text};
+    });
+    function measure() {
+      names.map(function (name) { return name.clip.clientWidth && name.text.offsetWidth - name.clip.clientWidth; }).forEach(function (over, i) {
+        var link = names[i].link, shift = over + 24;  // 多移动淡出的宽度，末尾的字才会完整露出
+        link.toggleAttribute('data-long', over > 0);
+        link.style.setProperty('--shift', -shift + 'px');
+        link.style.setProperty('--time', Math.max(6, shift / 9) + 's');
+      });
+    }
+
+    function place() {
+      groups.forEach(function (list) {
+        var at = list.indexOf(current);
+        list.forEach(function (item, i) {
+          item.toggleAttribute('data-off', at < 0 || Math.floor(i / columns) !== Math.floor(at / columns));
+        });
+      });
+      measure();
+    }
+    function open(on) {
+      picker.toggleAttribute('data-open', on);
+      key.setAttribute('aria-expanded', String(on));
+      key.textContent = on ? '收起' : '展开';
+      if (!on) return;
+      measure();
+      rail.style.maxHeight = Math.max(320, innerHeight - picker.getBoundingClientRect().top - (root.querySelector('.pg-dock:not([hidden])') ? 0 : 24)) + 'px';
+      rail.scrollTop = current.offsetTop + current.offsetHeight > rail.clientHeight ? current.offsetTop - rail.clientHeight / 2 : 0;
+    }
+    // 按钮的位置始终留着，所以格子的宽度与是否平铺无关，临界宽度下不会来回切换。
+    function fit() {
+      var group = rail.querySelector('.sd-group');
+      if (life.signal.aborted || !picker.clientWidth) return;
+      picker.style.setProperty('--room', picker.clientWidth - key.offsetWidth + 'px');
+      columns = getComputedStyle(group).gridTemplateColumns.split(' ').length;
+      var many = groups.length > 1 || groups[0].length > columns;
+      picker.toggleAttribute('data-many', many);
+      if (!many && picker.hasAttribute('data-open')) open(false);
+      place();
+    }
+
+    open(false);
+    life.on(root, 'td2-section', function (event) {
+      groups.forEach(function (list) {
+        list.forEach(function (item) {
+          if (decodeURIComponent(item.querySelector('a[href]').hash.slice(1)) === event.detail.section.id) current = item;
+        });
+      });
+      open(false);
+      place();
+    });
+    life.on(document, 'click', function (event) { if (!picker.contains(event.target)) open(false); });
+    life.on(picker, 'focusout', function (event) { if (event.relatedTarget && !picker.contains(event.relatedTarget)) open(false); });
+    life.on(picker, 'keydown', function (event) {
+      if (event.key !== 'Escape' || !picker.hasAttribute('data-open')) return;
+      open(false);
+      key.focus();
+    });
+    life.size(fit).observe(picker);
+    document.fonts.ready.then(fit);
+    fit();
+  }
+
+  function commsReady() {
+    var init = document._td2BrandSetsRuntime.initComms;
+    return init ? Promise.resolve(init) : pageScript('Gadget:TD2Comms.js', 'initComms');
+  }
+  document._td2BrandSetsRuntime = {init: initBrandSets, sectionTarget: sectionTarget,
+    mountTopic: mountTopic, topicSearch: topicSearch, mountPicker: mountPicker, commsReady: commsReady,
+    scrollSectionTarget: scrollSectionTarget, animateOverflow: animateOverflow, displayArticleTitle: displayArticleTitle};
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", function () { initBrandSets(document); });
   } else {
@@ -1774,11 +2227,15 @@
     var tocChanged = false;
     if (changes.some(function (m) {
       if (m.type === 'attributes') return m.target.matches('.td2-brand h2');
-      if (m.addedNodes.length && m.target && m.target.nodeType === 1 && m.target.closest('#toc')) tocChanged = true;
+      if (m.target && m.target.nodeType === 1) {
+        if (m.target.closest('.td2-radio .sd-player')) return true;
+        if (m.addedNodes.length && m.target.closest('#toc')) tocChanged = true;
+      }
       return Array.from(m.addedNodes).concat(Array.from(m.removedNodes || [])).some(function (n) {
       return n.nodeType===1 && n.querySelector && (
         n.matches("#firstHeading, #td2-js-edit-entry, #ca-edit, #toc") || n.querySelector("#firstHeading, #td2-js-edit-entry, #ca-edit, #toc") ||
-        n.matches(".td2-navbox, .td2-atlas") || n.querySelector(".td2-navbox, .td2-atlas") ||
+        n.matches(".td2-navbox, .td2-atlas, .td2-topic, .td2-home, .td2-radio, .td2-radio audio, [data-season-section], [data-progress], [data-map]") ||
+        n.querySelector(".td2-navbox, .td2-atlas, .td2-topic, .td2-home, .td2-radio, [data-season-section], [data-progress], [data-map]") ||
         n.matches(".td2-brand, .td2-brand-panel, .mw-references-wrap, .td2-threat-vision, h2") ||
         n.querySelector(".td2-brand, .td2-brand-panel, .td2-threat-vision"));
     });})) initBrandSets(document);
@@ -1836,21 +2293,8 @@
       if (distance <= 1) distance = 0;
       if (distance !== entry.distance) {
         if (entry.animation) entry.animation.cancel();
-        entry.animation = null;
         entry.distance = distance;
-        if (distance) {
-          var travel = distance / 14 * 1000;
-          var pause = 1800;
-          var returnDuration = 500;
-          var duration = travel + returnDuration + pause * 2;
-          entry.animation = entry.text.animate([
-            {transform: 'translateX(0)', offset: 0},
-            {transform: 'translateX(0)', offset: pause / duration},
-            {transform: 'translateX(-' + distance + 'px)', offset: (pause + travel) / duration},
-            {transform: 'translateX(-' + distance + 'px)', offset: (pause * 2 + travel) / duration, easing: 'ease-in-out'},
-            {transform: 'translateX(0)', offset: 1}
-          ], {duration: duration, iterations: Infinity, easing: 'linear'});
-        }
+        entry.animation = distance ? document._td2BrandSetsRuntime.animateOverflow(entry.text, distance) : null;
       }
       if (!link.isConnected) { resize.unobserve(entry.window); entries.delete(link); }
     });
@@ -2659,7 +3103,8 @@ if (!document._td2BrandSetsRuntime.initWeaponCharts) {
     var status = element('div', 'td2-query-status');
     status.setAttribute('role', 'status');
     controls.appendChild(status);
-    var empty = element('p', 'td2-query-empty', '没有符合条件的' + unit.replace(/^个/, '') + '。');
+    var noun = root.getAttribute('data-query-noun') || unit.replace(/^个/, '');
+    var empty = element('p', 'td2-query-empty', '没有符合条件的' + noun + '。');
     empty.hidden = true;
     root.insertBefore(controls, root.firstChild);
     root.appendChild(empty);

@@ -1,0 +1,78 @@
+/* 地图和进度共用的分类栏与页头查询框 */
+.pg-cards { --card: #232527; --card-hover: #2e3134; --line: inset 0 -3px var(--td2-navbox-selected); }
+#wiki-body .pg-cards :is(h3, h4, p, ul) { margin: 0; padding: 0; }
+
+/* 搜索框在操作栏末尾，换行后仍与地图的搜索结果右对齐。 */
+#td2-page-actions > :is(.td2-query-search, .pg-found) { width: min(18rem, 100%); }
+#td2-page-actions > .td2-query-search { appearance: none; box-sizing: border-box; order: 1; flex: none; align-self: stretch; min-width: 0; min-height: 34px; margin: 0 0 0 auto; padding: 0 12px; border: 1px solid var(--a-l-light); border-block-color: var(--a-l-heavy); border-radius: 0; background: var(--a-panel); box-shadow: none; color: #fff; font: 15px/1.4 "Microsoft YaHei", Arial, sans-serif; }
+#td2-page-actions > .td2-query-search::placeholder { color: var(--a-muted); opacity: 1; }
+#td2-page-actions > .td2-query-search:focus { outline: none; border-color: #fff; }
+@media (max-width: 640px), (pointer: coarse) {
+  #td2-page-actions > .td2-query-search { min-height: 44px; }
+}
+
+@media print {
+  #td2-page-actions > .td2-query-search { display: none; }
+}
+
+/* 分类栏向下滚动时留在顶端，在皮肤顶栏的下面。链接跳转时让出顶栏与分类栏的高度 */
+.td2-st-detail.pg-cards [id] { scroll-margin-top: calc(var(--td2-bars, 0px) + 6rem); }
+.pg-cards.pg-cards:not([data-sd-ready])::before, .pg-cards.pg-cards:not([data-sd-ready]) > .sd-picker { position: relative; top: 0; }
+.pg-cards:is(.td2-query, [data-map]) { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); margin: 0; }
+.pg-cards > * { min-width: 0; }
+.pg-cards:has(> .sd-picker)::before { content: ""; grid-area: 1 / 1; position: sticky; z-index: 5; top: var(--td2-top, 0px); height: 4.5rem; margin: 0 -1rem; background: #191a1b; box-shadow: 0 1px var(--st-line); }
+.pg-cards > .sd-picker { --cell: 8.5rem; --gap: 1.375rem; grid-area: 1 / 1; position: sticky; z-index: 6; top: var(--td2-top, 0px); display: flex; align-items: center; height: 4.5rem; margin: 0; }
+/* 搜索时在结果上方写命中的数量 */
+.pg-cards > .td2-query-controls { display: flex; gap: 0; margin: 1.25rem 0 .5rem; padding: 0; border: 0; }
+.pg-cards > .td2-query-controls::after { content: none; }
+.pg-cards > .td2-query-controls .td2-query-status { font-size: .9375rem; line-height: 1.6; }
+.pg-cards > .td2-query-controls .td2-query-reset, .pg-cards:not([data-sd-find]) > .td2-query-controls { display: none; }  /* 搜索框里已有清除按钮 */
+.pg-cards .sd-rail { margin: 0; padding: 0; }
+.pg-cards > .sd-picker > .sd-rail { flex: 1; min-width: 0; }
+/* 每页的分类用同一种格子：同样的宽度、间距和行高，展开与收起也一样。
+   格与格之间一条短竖线，画在间距正中，同主导航；第一列的竖线在分类组的左缘之外，由 clip-path 裁掉 */
+.pg-cards .sd-group { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--cell), 1fr)); gap: 0 var(--gap); width: var(--room, 100%); margin: 0 !important; padding: 0; clip-path: inset(0 -3px); }
+.pg-cards .sd-group > div:not(.sd-group-name)::before, .pg-cards .pg-choose::before { content: ""; position: absolute; top: 26%; bottom: 26%; left: calc(var(--gap) / -2); width: 1px; background: rgb(255 255 255 / .14); }
+.pg-cards .sd-group > div:not(.sd-group-name) { position: relative; min-width: 0; }
+.pg-cards .sd-group .sd-icon { position: absolute; left: 0; top: calc(50% - .75rem); width: 1.5rem; opacity: .7; }
+#wiki-body .pg-cards .sd-group a { display: flex; align-items: center; box-sizing: border-box; width: 100%; height: 2.75rem; min-height: 0; padding: .3rem 0 .3rem 1.9rem; color: var(--st-muted); background: none; font-size: .9375rem; }
+#wiki-body .pg-cards .sd-group > div:not(:has(.sd-icon)) a { padding-left: 0; }
+.pg-cards .pg-clip { flex: 1; min-width: 0; overflow: hidden; line-height: 1.6; white-space: nowrap; }
+.pg-cards .pg-slide { display: inline-block; }
+.pg-cards [data-long] .pg-clip { mask-image: linear-gradient(to left, transparent, #000 1.5rem); }
+@media (prefers-reduced-motion: no-preference) { .pg-cards [data-long]:is(:hover, :focus-visible, [aria-current]) .pg-slide { animation: pg-slide var(--time) linear infinite; } }
+@keyframes pg-slide { 0%, 12% { transform: none; } 78%, 92% { transform: translateX(var(--shift)); } 100% { transform: none; } }
+#wiki-body .pg-cards .sd-group a:hover { color: #fff; background: none; }
+#wiki-body .pg-cards .sd-group a[aria-current] { color: #fff; font-weight: 600; background: none; box-shadow: var(--line); }
+.pg-cards .sd-group > div:has([aria-current]) .sd-icon { opacity: 1; }
+#wiki-body .pg-cards .sd-group > div:has([aria-current]) .sd-icon img { filter: none; }
+.pg-cards .sd-group > div[data-empty] { opacity: .35; }
+/* 一行放不下时，末尾的展开按钮 */
+#wiki-body .pg-cards .sd-picker .pg-choose { order: 1; position: relative; display: flex; flex: none; align-items: center; justify-content: flex-end; box-sizing: border-box; width: 5.375rem; min-height: 2.75rem; margin: 0 0 0 auto; padding: 0; white-space: nowrap; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--st-soft); font-family: inherit; font-size: .9375rem; font-weight: 400; line-height: 1.6; cursor: pointer; }
+#wiki-body .pg-cards .sd-picker .pg-choose:hover { color: #fff; background: none; }
+.pg-cards .pg-choose::before { left: calc(var(--gap) / 2); }
+.pg-cards .pg-choose::after { content: ""; flex: none; width: .4rem; height: .4rem; margin: -.25rem .15rem 0 .55rem; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform 160ms ease; }
+.pg-cards .pg-choose[aria-expanded="true"]::after { margin-top: .2rem; transform: rotate(225deg); }
+#wiki-body .pg-cards .sd-picker:not([data-many]) > .pg-choose { visibility: hidden; }
+
+@media screen {
+  /* 收起时只有所选的一行，展开后各行按原来的列排在下面。展开的面板在播放条之上 */
+  .pg-cards .sd-picker[data-many]:not([data-open]) :is([data-off], .sd-group-name) { display: none; }
+  .pg-cards .sd-picker[data-open] .sd-rail { position: absolute; top: 0; left: -1rem; box-sizing: border-box; width: calc(100cqi + 2rem); padding: .875rem 1rem 1.5rem; background: #191a1b; box-shadow: 0 2rem 3rem rgb(0 0 0 / .7); overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgb(255 255 255 / .3) transparent; }
+  .pg-cards > .sd-picker[data-open] { z-index: 8; }
+  .pg-cards .sd-picker[data-open] > .pg-choose { z-index: 1; }
+  .pg-cards .sd-picker[data-many] .sd-group-name { grid-column: 1 / -1; padding: 1rem 0 .25rem; color: var(--st-muted); font-size: .875rem; }
+  .pg-cards .sd-picker[data-many] .sd-group:first-child .sd-group-name { padding-top: 0; }
+}
+@container topic (max-width: 50rem) {
+  .pg-cards:has(> .sd-picker)::before { content: none; }
+  .td2-st-detail.pg-cards [id] { scroll-margin-top: max(6rem, var(--td2-bars, 0px) + 1.5rem); }
+  .pg-cards > .sd-picker { --cell: 6.75rem; --gap: 1rem; z-index: 7; position: relative; top: auto; height: auto; }
+  #wiki-body .pg-cards .sd-picker .pg-choose { gap: 0; width: 4.125rem; }
+  .pg-cards > .td2-query-controls { margin-top: .75rem; }
+}
+@media screen {
+  @container topic (max-width: 50rem) {
+    .pg-cards .sd-picker[data-open] .sd-rail { padding-top: 0; }
+  }
+}

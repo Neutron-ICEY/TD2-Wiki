@@ -1,0 +1,1021 @@
+return {
+    level = 40,
+    levels = {
+        {
+            level = 1,
+            track = "premium",
+            quality = "Exotic",
+            cell = 0,
+            title = "法夫纳 & 红色地平线追踪地雷 &\n红色地平线：威望——青铜",
+            rewards = {
+                { uid = "B00501356A7052B000037D688FCA90E0", kind = "奇特武器", target = "weapon-page-b00501356a7052b000037d688fca90e0", name = "法夫纳" },
+                { uid = "B00501356A753D76001F05EA4C4D6BD5", kind = "图纸", blueprint = "B00501356A7052B000037D688FCA90E0", name = "法夫纳：改装配置" },
+                { uid = "E03CE5EA6A477AB100038F136F091F28", kind = "臂章", name = "红色地平线：威望——青铜" },
+                { uid = "C0F451FB6A7048990003933AED984518", kind = "技能外观", name = "红色地平线追踪地雷" },
+            },
+        },
+        {
+            level = 2,
+            track = "free",
+            quality = "Orange",
+            cell = 1,
+            title = "拖延",
+            rewards = {
+                { uid = "A7101D1D6A72E9E400037DAA61406AAA", kind = "武器皮肤", name = "拖延" },
+            },
+        },
+        {
+            level = 3,
+            track = "premium",
+            quality = "Vanity",
+            cell = 2,
+            title = "理查森",
+            rewards = {
+                { uid = "A7101D1D6A72EBD300037DAD851198AF", kind = "装备染色", name = "理查森" },
+            },
+        },
+        {
+            level = 4,
+            track = "free",
+            quality = "Orange",
+            cell = 3,
+            title = "红色地平线贮藏箱",
+            rewards = {
+                { uid = "E03CE5EA6A26DA6C00038E6A2DA7DD06", kind = "贮藏箱", name = "红色地平线贮藏箱" },
+            },
+        },
+        {
+            level = 5,
+            track = "premium",
+            quality = "Orange",
+            cell = 4,
+            title = "理查森面具",
+            rewards = {
+                { uid = "A7101D1D6A73476100037DAD605D3A90", kind = "服装", name = "理查森面具" },
+            },
+        },
+        {
+            level = 6,
+            track = "premium",
+            quality = "Exotic",
+            cell = 5,
+            title = "奇特贮藏箱",
+            rewards = {
+                { uid = "83ED36DA5E172BF1000353E05A97DA11", kind = "贮藏箱", name = "奇特贮藏箱" },
+            },
+        },
+        {
+            level = 7,
+            track = "free",
+            quality = "Orange",
+            cell = 3,
+            title = "红色地平线贮藏箱",
+            rewards = {
+                { uid = "E03CE5EA6A26DA6C00038E6A2DA7DD06", kind = "贮藏箱", name = "红色地平线贮藏箱" },
+            },
+        },
+        {
+            level = 8,
+            track = "premium",
+            quality = "Vanity",
+            cell = 6,
+            title = "理查森",
+            rewards = {
+                { uid = "A7101D1D6A72E35200037D7FF32A6605", kind = "武器皮肤", name = "理查森" },
+            },
+        },
+        {
+            level = 9,
+            track = "free",
+            quality = "Vanity",
+            cell = 7,
+            title = "红色地平线：青铜",
+            rewards = {
+                { uid = "E03CE5EA6A477ACA00038F1B24F8EE8E", kind = "臂章", name = "红色地平线：青铜" },
+            },
+        },
+        {
+            level = 10,
+            track = "premium",
+            quality = "Orange",
+            cell = 8,
+            title = "理查森夹克",
+            rewards = {
+                { uid = "A7101D1D6A73470E00037DA2E109A131", kind = "服装", name = "理查森夹克" },
+            },
+        },
+        {
+            level = 11,
+            track = "premium",
+            quality = "Orange",
+            cell = 9,
+            title = "制作材料贮藏箱",
+            rewards = {
+                { uid = "83ED36DA5ECBDF6B00036208241C2CDC", kind = "贮藏箱", name = "制作材料贮藏箱" },
+            },
+        },
+        {
+            level = 12,
+            track = "free",
+            quality = "Orange",
+            cell = 10,
+            title = "茶壶",
+            rewards = {
+                { uid = "B00501356A715D6200037D6E301F23C4", kind = "具名武器", target = "weapon-page-5d4179f15b9b691b0003d125992629cb", anchor = "茶壶", name = "茶壶" },
+                { uid = "B00501356A7540FF00037DD30D9A50CF", kind = "图纸", blueprint = "B00501356A715D6200037D6E301F23C4", name = "茶壶图纸" },
+            },
+        },
+        {
+            level = 13,
+            track = "premium",
+            quality = "Vanity",
+            cell = 11,
+            title = "图形识别",
+            rewards = {
+                { uid = "A7101D1D6A72EBFD00037DB067EA2B0B", kind = "装备染色", name = "图形识别" },
+            },
+        },
+        {
+            level = 14,
+            track = "free",
+            quality = "Orange",
+            cell = 3,
+            title = "红色地平线贮藏箱",
+            rewards = {
+                { uid = "E03CE5EA6A26DA6C00038E6A2DA7DD06", kind = "贮藏箱", name = "红色地平线贮藏箱" },
+            },
+        },
+        {
+            level = 15,
+            track = "premium",
+            quality = "Orange",
+            cell = 12,
+            title = "理查森裤子",
+            rewards = {
+                { uid = "A7101D1D6A7346E600037D9EDFDDC57C", kind = "服装", name = "理查森裤子" },
+            },
+        },
+        {
+            level = 16,
+            track = "premium",
+            quality = "Orange",
+            cell = 13,
+            title = "优化材料贮藏箱",
+            rewards = {
+                { uid = "B3CF2E925F7EC77E0003788FA5F8EBAD", kind = "贮藏箱", name = "优化贮藏箱" },
+            },
+        },
+        {
+            level = 17,
+            track = "free",
+            quality = "Orange",
+            cell = 3,
+            title = "红色地平线贮藏箱",
+            rewards = {
+                { uid = "E03CE5EA6A26DA6C00038E6A2DA7DD06", kind = "贮藏箱", name = "红色地平线贮藏箱" },
+            },
+        },
+        {
+            level = 18,
+            track = "premium",
+            quality = "Orange",
+            cell = 14,
+            title = "图形识别",
+            rewards = {
+                { uid = "A7101D1D6A72E73B00037D8370913F90", kind = "武器皮肤", name = "图形识别" },
+            },
+        },
+        {
+            level = 19,
+            track = "free",
+            quality = "Orange",
+            cell = 15,
+            title = "速攻压制",
+            rewards = {
+                { uid = "B00501356A6B0272001074DAC5998031", kind = "具名装备", target = "brand-page-4cdce5b25aab9d3c00068a918eec827e", anchor = "named-gear_b00501356a6b0272001074dac5998031", name = "速攻压制" },
+                { uid = "B00501356A7537FA0012A54C37CD2001", kind = "图纸", blueprint = "B00501356A6B0272001074DAC5998031", name = "速攻压制图纸" },
+            },
+        },
+        {
+            level = 20,
+            track = "premium",
+            quality = "Orange",
+            cell = 16,
+            title = "理查森靴子",
+            rewards = {
+                { uid = "A7101D1D6A7346CA00037D9A0D32B925", kind = "服装", name = "理查森靴子" },
+            },
+        },
+        {
+            level = 21,
+            track = "premium",
+            quality = "Orange",
+            cell = 9,
+            title = "制作材料贮藏箱",
+            rewards = {
+                { uid = "83ED36DA5ECBDF6B00036208241C2CDC", kind = "贮藏箱", name = "制作材料贮藏箱" },
+            },
+        },
+        {
+            level = 22,
+            track = "free",
+            quality = "Orange",
+            cell = 17,
+            title = "具名贮藏箱",
+            rewards = {
+                { uid = "83ED36DA5E17269E00034F54FFF55361", kind = "贮藏箱", name = "具名贮藏箱" },
+            },
+        },
+        {
+            level = 23,
+            track = "premium",
+            quality = "Vanity",
+            cell = 18,
+            title = "神经调控",
+            rewards = {
+                { uid = "A7101D1D6A72E76B00037D86D8422DF1", kind = "装备染色", name = "神经调控" },
+            },
+        },
+        {
+            level = 24,
+            track = "free",
+            quality = "Orange",
+            cell = 3,
+            title = "红色地平线贮藏箱",
+            rewards = {
+                { uid = "E03CE5EA6A26DA6C00038E6A2DA7DD06", kind = "贮藏箱", name = "红色地平线贮藏箱" },
+            },
+        },
+        {
+            level = 25,
+            track = "premium",
+            quality = "Orange",
+            cell = 19,
+            title = "理查森背心 / 理查森手套",
+            rewards = {
+                { uid = "A7101D1D6A856BD300037E1EDC4CEA9A", kind = "服装", name = "理查森背心" },
+                { uid = "A7101D1D6A73473F00037DA834EF4D8F", kind = "服装", name = "理查森手套" },
+            },
+        },
+        {
+            level = 26,
+            track = "premium",
+            quality = "Orange",
+            cell = 13,
+            title = "优化材料贮藏箱",
+            rewards = {
+                { uid = "B3CF2E925F7EC77E0003788FA5F8EBAD", kind = "贮藏箱", name = "优化贮藏箱" },
+            },
+        },
+        {
+            level = 27,
+            track = "free",
+            quality = "Orange",
+            cell = 3,
+            title = "红色地平线贮藏箱",
+            rewards = {
+                { uid = "E03CE5EA6A26DA6C00038E6A2DA7DD06", kind = "贮藏箱", name = "红色地平线贮藏箱" },
+            },
+        },
+        {
+            level = 28,
+            track = "premium",
+            quality = "Orange",
+            cell = 20,
+            title = "神经调控",
+            rewards = {
+                { uid = "A7101D1D6A72E79100037D8AF610320A", kind = "武器皮肤", name = "神经调控" },
+            },
+        },
+        {
+            level = 29,
+            track = "free",
+            quality = "Exotic",
+            cell = 21,
+            title = "钢铁意志 &\n钢铁意志：改装配置",
+            rewards = {
+                { uid = "B00501356A70059D0006F6608BF523EA", kind = "奇特装备", target = "exotic-page-b00501356a70059d0006f6608bf523ea", name = "钢铁意志" },
+                { uid = "B00501356A753EE300037DCA08E8110A", kind = "图纸", blueprint = "B00501356A70059D0006F6608BF523EA", name = "钢铁意志：改装配置" },
+            },
+        },
+        {
+            level = 30,
+            track = "premium",
+            quality = "Orange",
+            cell = 22,
+            title = "50 至尊点数",
+            rewards = {
+                { name = "Premium 点数", amount = 50, uid = "075801E25825C675000012B8A2F99746" },
+            },
+        },
+        {
+            level = 31,
+            track = "premium",
+            quality = "Orange",
+            cell = 9,
+            title = "制作材料贮藏箱",
+            rewards = {
+                { uid = "83ED36DA5ECBDF6B00036208241C2CDC", kind = "贮藏箱", name = "制作材料贮藏箱" },
+            },
+        },
+        {
+            level = 32,
+            track = "free",
+            quality = "Orange",
+            cell = 23,
+            title = "花式射击",
+            rewards = {
+                { uid = "B00501356A6AFC980010EA7B3C3EE12D", kind = "具名装备", target = "brand-page-e03ce5ea67f4d4ad000370239ab06c0d", anchor = "named-gear_b00501356a6afc980010ea7b3c3ee12d", name = "花式射击" },
+                { uid = "B00501356A753775001123D1D8496994", kind = "图纸", blueprint = "B00501356A6AFC980010EA7B3C3EE12D", name = "花式射击图纸" },
+            },
+        },
+        {
+            level = 33,
+            track = "premium",
+            quality = "Vanity",
+            cell = 24,
+            title = "全新战略",
+            rewards = {
+                { uid = "A7101D1D6A72EC8700037DB3759A524C", kind = "装备染色", name = "全新战略" },
+            },
+        },
+        {
+            level = 34,
+            track = "free",
+            quality = "Orange",
+            cell = 3,
+            title = "红色地平线贮藏箱",
+            rewards = {
+                { uid = "E03CE5EA6A26DA6C00038E6A2DA7DD06", kind = "贮藏箱", name = "红色地平线贮藏箱" },
+            },
+        },
+        {
+            level = 35,
+            track = "premium",
+            quality = "Orange",
+            cell = 22,
+            title = "50 至尊点数",
+            rewards = {
+                { name = "Premium 点数", amount = 50, uid = "075801E25825C675000012B8A2F99746" },
+            },
+        },
+        {
+            level = 36,
+            track = "premium",
+            quality = "Orange",
+            cell = 13,
+            title = "优化材料贮藏箱",
+            rewards = {
+                { uid = "B3CF2E925F7EC77E0003788FA5F8EBAD", kind = "贮藏箱", name = "优化贮藏箱" },
+            },
+        },
+        {
+            level = 37,
+            track = "free",
+            quality = "Orange",
+            cell = 3,
+            title = "红色地平线贮藏箱",
+            rewards = {
+                { uid = "E03CE5EA6A26DA6C00038E6A2DA7DD06", kind = "贮藏箱", name = "红色地平线贮藏箱" },
+            },
+        },
+        {
+            level = 38,
+            track = "premium",
+            quality = "Orange",
+            cell = 25,
+            title = "全新战略",
+            rewards = {
+                { uid = "A7101D1D6A72E7B900037D8E2FBA6E2A", kind = "武器皮肤", name = "全新战略" },
+            },
+        },
+        {
+            level = 39,
+            track = "free",
+            quality = "Orange",
+            cell = 17,
+            title = "具名贮藏箱",
+            rewards = {
+                { uid = "83ED36DA5E17269E00034F54FFF55361", kind = "贮藏箱", name = "具名贮藏箱" },
+            },
+        },
+        {
+            level = 40,
+            track = "premium",
+            quality = "Orange",
+            cell = 22,
+            title = "50 至尊点数",
+            rewards = {
+                { name = "Premium 点数", amount = 50, uid = "075801E25825C675000012B8A2F99746" },
+            },
+        },
+        {
+            level = 41,
+            track = "premium",
+            quality = "Orange",
+            cell = 9,
+            title = "制作材料贮藏箱",
+            rewards = {
+                { uid = "83ED36DA5ECBDF6B00036208241C2CDC", kind = "贮藏箱", name = "制作材料贮藏箱" },
+            },
+        },
+        {
+            level = 42,
+            track = "free",
+            quality = "Exotic",
+            cell = 5,
+            title = "奇特贮藏箱",
+            rewards = {
+                { uid = "83ED36DA5E172BF1000353E05A97DA11", kind = "贮藏箱", name = "奇特贮藏箱" },
+            },
+        },
+        {
+            level = 43,
+            track = "premium",
+            quality = "Vanity",
+            cell = 26,
+            title = "生生不息",
+            rewards = {
+                { uid = "A7101D1D6A72ECB700037DBC2C740EA5", kind = "装备染色", name = "生生不息" },
+            },
+        },
+        {
+            level = 44,
+            track = "free",
+            quality = "Orange",
+            cell = 3,
+            title = "红色地平线贮藏箱",
+            rewards = {
+                { uid = "E03CE5EA6A26DA6C00038E6A2DA7DD06", kind = "贮藏箱", name = "红色地平线贮藏箱" },
+            },
+        },
+        {
+            level = 45,
+            track = "premium",
+            quality = "Exotic",
+            cell = 5,
+            title = "奇特贮藏箱",
+            rewards = {
+                { uid = "83ED36DA5E172BF1000353E05A97DA11", kind = "贮藏箱", name = "奇特贮藏箱" },
+            },
+        },
+        {
+            level = 46,
+            track = "premium",
+            quality = "Orange",
+            cell = 13,
+            title = "优化材料贮藏箱",
+            rewards = {
+                { uid = "B3CF2E925F7EC77E0003788FA5F8EBAD", kind = "贮藏箱", name = "优化贮藏箱" },
+            },
+        },
+        {
+            level = 47,
+            track = "free",
+            quality = "Orange",
+            cell = 3,
+            title = "红色地平线贮藏箱",
+            rewards = {
+                { uid = "E03CE5EA6A26DA6C00038E6A2DA7DD06", kind = "贮藏箱", name = "红色地平线贮藏箱" },
+            },
+        },
+        {
+            level = 48,
+            track = "premium",
+            quality = "Orange",
+            cell = 27,
+            title = "生生不息",
+            rewards = {
+                { uid = "A7101D1D6A72E7E000037D92808B9660", kind = "武器皮肤", name = "生生不息" },
+            },
+        },
+        {
+            level = 49,
+            track = "free",
+            quality = "Vanity",
+            cell = 28,
+            title = "红色地平线：白银",
+            rewards = {
+                { uid = "E03CE5EA6A477A7000038F0FD902C83F", kind = "臂章", name = "红色地平线：白银" },
+            },
+        },
+        {
+            level = 50,
+            track = "premium",
+            quality = "Orange",
+            cell = 22,
+            title = "50 至尊点数",
+            rewards = {
+                { name = "Premium 点数", amount = 50, uid = "075801E25825C675000012B8A2F99746" },
+            },
+        },
+        {
+            level = 51,
+            track = "premium",
+            quality = "Orange",
+            cell = 9,
+            title = "制作材料贮藏箱",
+            rewards = {
+                { uid = "83ED36DA5ECBDF6B00036208241C2CDC", kind = "贮藏箱", name = "制作材料贮藏箱" },
+            },
+        },
+        {
+            level = 52,
+            track = "free",
+            quality = "Orange",
+            cell = 29,
+            title = "蒸锅",
+            rewards = {
+                { uid = "B00501356A715FAD00037D875840C66D", kind = "具名武器", target = "weapon-page-66db06045339324f0000039e2c2b732a", anchor = "蒸锅", name = "蒸锅" },
+                { uid = "B00501356A75416700037DDD8A45DF39", kind = "图纸", blueprint = "B00501356A715FAD00037D875840C66D", name = "蒸锅图纸" },
+            },
+        },
+        {
+            level = 53,
+            track = "premium",
+            quality = "Vanity",
+            cell = 30,
+            title = "细胞膜",
+            rewards = {
+                { uid = "A7101D1D6A72ECE700037DBFC3948ADA", kind = "装备染色", name = "细胞膜" },
+            },
+        },
+        {
+            level = 54,
+            track = "free",
+            quality = "Orange",
+            cell = 3,
+            title = "红色地平线贮藏箱",
+            rewards = {
+                { uid = "E03CE5EA6A26DA6C00038E6A2DA7DD06", kind = "贮藏箱", name = "红色地平线贮藏箱" },
+            },
+        },
+        {
+            level = 55,
+            track = "premium",
+            quality = "Orange",
+            cell = 22,
+            title = "50 至尊点数",
+            rewards = {
+                { name = "Premium 点数", amount = 50, uid = "075801E25825C675000012B8A2F99746" },
+            },
+        },
+        {
+            level = 56,
+            track = "premium",
+            quality = "Orange",
+            cell = 13,
+            title = "优化材料贮藏箱",
+            rewards = {
+                { uid = "B3CF2E925F7EC77E0003788FA5F8EBAD", kind = "贮藏箱", name = "优化贮藏箱" },
+            },
+        },
+        {
+            level = 57,
+            track = "free",
+            quality = "Orange",
+            cell = 3,
+            title = "红色地平线贮藏箱",
+            rewards = {
+                { uid = "E03CE5EA6A26DA6C00038E6A2DA7DD06", kind = "贮藏箱", name = "红色地平线贮藏箱" },
+            },
+        },
+        {
+            level = 58,
+            track = "premium",
+            quality = "Orange",
+            cell = 31,
+            title = "细胞膜",
+            rewards = {
+                { uid = "A7101D1D6A72E80600037D965A460755", kind = "武器皮肤", name = "细胞膜" },
+            },
+        },
+        {
+            level = 59,
+            track = "free",
+            quality = "Orange",
+            cell = 32,
+            title = "看守人",
+            rewards = {
+                { uid = "B00501356A6B4D4E001AF7AFF1F451F3", kind = "具名装备", target = "brand-511-tactical", anchor = "named-gear_511_keeper", name = "看守人" },
+                { uid = "B00501356A7538F300152CC7E60938A9", kind = "图纸", blueprint = "B00501356A6B4D4E001AF7AFF1F451F3", name = "看守人图纸" },
+            },
+        },
+        {
+            level = 60,
+            track = "premium",
+            quality = "Orange",
+            cell = 22,
+            title = "50 至尊点数",
+            rewards = {
+                { name = "Premium 点数", amount = 50, uid = "075801E25825C675000012B8A2F99746" },
+            },
+        },
+        {
+            level = 61,
+            track = "premium",
+            quality = "Orange",
+            cell = 9,
+            title = "制作材料贮藏箱",
+            rewards = {
+                { uid = "83ED36DA5ECBDF6B00036208241C2CDC", kind = "贮藏箱", name = "制作材料贮藏箱" },
+            },
+        },
+        {
+            level = 62,
+            track = "free",
+            quality = "Orange",
+            cell = 17,
+            title = "具名贮藏箱",
+            rewards = {
+                { uid = "83ED36DA5E17269E00034F54FFF55361", kind = "贮藏箱", name = "具名贮藏箱" },
+            },
+        },
+        {
+            level = 63,
+            track = "premium",
+            quality = "Vanity",
+            cell = 33,
+            title = "筛选器",
+            rewards = {
+                { uid = "A7101D1D6A72ED0D00037DC2A022052F", kind = "装备染色", name = "筛选器" },
+            },
+        },
+        {
+            level = 64,
+            track = "free",
+            quality = "Orange",
+            cell = 3,
+            title = "红色地平线贮藏箱",
+            rewards = {
+                { uid = "E03CE5EA6A26DA6C00038E6A2DA7DD06", kind = "贮藏箱", name = "红色地平线贮藏箱" },
+            },
+        },
+        {
+            level = 65,
+            track = "premium",
+            quality = "Exotic",
+            cell = 5,
+            title = "奇特贮藏箱",
+            rewards = {
+                { uid = "83ED36DA5E172BF1000353E05A97DA11", kind = "贮藏箱", name = "奇特贮藏箱" },
+            },
+        },
+        {
+            level = 66,
+            track = "premium",
+            quality = "Orange",
+            cell = 13,
+            title = "优化材料贮藏箱",
+            rewards = {
+                { uid = "B3CF2E925F7EC77E0003788FA5F8EBAD", kind = "贮藏箱", name = "优化贮藏箱" },
+            },
+        },
+        {
+            level = 67,
+            track = "free",
+            quality = "Orange",
+            cell = 3,
+            title = "红色地平线贮藏箱",
+            rewards = {
+                { uid = "E03CE5EA6A26DA6C00038E6A2DA7DD06", kind = "贮藏箱", name = "红色地平线贮藏箱" },
+            },
+        },
+        {
+            level = 68,
+            track = "premium",
+            quality = "Orange",
+            cell = 34,
+            title = "筛选器",
+            rewards = {
+                { uid = "A7101D1D6A72E82500037D9A054E19AF", kind = "武器皮肤", name = "筛选器" },
+            },
+        },
+        {
+            level = 69,
+            track = "free",
+            quality = "Exotic",
+            cell = 35,
+            title = "法夫纳 &\n法夫纳：改装配置",
+            rewards = {
+                { uid = "B00501356A7052B000037D688FCA90E0", kind = "奇特武器", target = "weapon-page-b00501356a7052b000037d688fca90e0", name = "法夫纳" },
+                { uid = "B00501356A753D76001F05EA4C4D6BD5", kind = "图纸", blueprint = "B00501356A7052B000037D688FCA90E0", name = "法夫纳：改装配置" },
+            },
+        },
+        {
+            level = 70,
+            track = "premium",
+            quality = "Orange",
+            cell = 22,
+            title = "100 至尊点数",
+            rewards = {
+                { name = "Premium 点数", amount = 100, uid = "075801E25825C675000012B8A2F99746" },
+            },
+        },
+        {
+            level = 71,
+            track = "premium",
+            quality = "Orange",
+            cell = 9,
+            title = "制作材料贮藏箱",
+            rewards = {
+                { uid = "83ED36DA5ECBDF6B00036208241C2CDC", kind = "贮藏箱", name = "制作材料贮藏箱" },
+            },
+        },
+        {
+            level = 72,
+            track = "free",
+            quality = "Orange",
+            cell = 36,
+            title = "挖球器",
+            rewards = {
+                { uid = "B00501356A6B4A8C00163533F2727202", kind = "具名装备", target = "brand-page-4cdce5b25aabea0d00006a36972c42af", anchor = "named-gear_b00501356a6b4a8c00163533f2727202", name = "挖球器" },
+                { uid = "B00501356A75388500141469BD9DEF35", kind = "图纸", blueprint = "B00501356A6B4A8C00163533F2727202", name = "挖球器图纸" },
+            },
+        },
+        {
+            level = 73,
+            track = "premium",
+            quality = "Vanity",
+            cell = 37,
+            title = "喷发",
+            rewards = {
+                { uid = "A7101D1D6A72ED3800037DC515D87B98", kind = "装备染色", name = "喷发" },
+            },
+        },
+        {
+            level = 74,
+            track = "free",
+            quality = "Orange",
+            cell = 3,
+            title = "红色地平线贮藏箱",
+            rewards = {
+                { uid = "E03CE5EA6A26DA6C00038E6A2DA7DD06", kind = "贮藏箱", name = "红色地平线贮藏箱" },
+            },
+        },
+        {
+            level = 75,
+            track = "premium",
+            quality = "Orange",
+            cell = 38,
+            title = "肯维尔手套",
+            rewards = {
+                { uid = "A7101D1D6A742E6E00037DA88301DFA8", kind = "服装", name = "肯维尔手套" },
+            },
+        },
+        {
+            level = 76,
+            track = "premium",
+            quality = "Orange",
+            cell = 13,
+            title = "优化材料贮藏箱",
+            rewards = {
+                { uid = "B3CF2E925F7EC77E0003788FA5F8EBAD", kind = "贮藏箱", name = "优化贮藏箱" },
+            },
+        },
+        {
+            level = 77,
+            track = "free",
+            quality = "Orange",
+            cell = 3,
+            title = "红色地平线贮藏箱",
+            rewards = {
+                { uid = "E03CE5EA6A26DA6C00038E6A2DA7DD06", kind = "贮藏箱", name = "红色地平线贮藏箱" },
+            },
+        },
+        {
+            level = 78,
+            track = "premium",
+            quality = "Orange",
+            cell = 39,
+            title = "喷发",
+            rewards = {
+                { uid = "A7101D1D6A72E84600037D9EFD0DD7D9", kind = "武器皮肤", name = "喷发" },
+            },
+        },
+        {
+            level = 79,
+            track = "free",
+            quality = "Orange",
+            cell = 40,
+            title = "红色地平线无人机",
+            rewards = {
+                { uid = "C0F451FB6A7049F60003933FE4334674", kind = "技能外观", name = "红色地平线无人机" },
+            },
+        },
+        {
+            level = 80,
+            track = "premium",
+            quality = "Orange",
+            cell = 41,
+            title = "肯维尔靴子",
+            rewards = {
+                { uid = "A7101D1D6A74315900037DB07C09B20A", kind = "服装", name = "肯维尔靴子" },
+            },
+        },
+        {
+            level = 81,
+            track = "premium",
+            quality = "Orange",
+            cell = 9,
+            title = "制作材料贮藏箱",
+            rewards = {
+                { uid = "83ED36DA5ECBDF6B00036208241C2CDC", kind = "贮藏箱", name = "制作材料贮藏箱" },
+            },
+        },
+        {
+            level = 82,
+            track = "free",
+            quality = "Orange",
+            cell = 42,
+            title = "波弗特上衣 & 背心",
+            rewards = {
+                { uid = "A7101D1D6A7595DC00037DCBB8D44BCC", kind = "服装", name = "波弗特上衣" },
+                { uid = "A7101D1D6A847F1D0003D0C294814597", kind = "服装", name = "波弗特背心" },
+            },
+        },
+        {
+            level = 83,
+            track = "premium",
+            quality = "Vanity",
+            cell = 43,
+            title = "抓板",
+            rewards = {
+                { uid = "A7101D1D6A72ED5900037DC8B568FED4", kind = "装备染色", name = "抓板" },
+            },
+        },
+        {
+            level = 84,
+            track = "free",
+            quality = "Orange",
+            cell = 44,
+            title = "波弗特面具 & 手套",
+            rewards = {
+                { uid = "A7101D1D6A84894B00061A84D4FEE612", kind = "服装", name = "波弗特面具" },
+                { uid = "A7101D1D6A8481CE0003D10DBCD47A2A", kind = "服装", name = "波弗特手套" },
+            },
+        },
+        {
+            level = 85,
+            track = "premium",
+            quality = "Orange",
+            cell = 45,
+            title = "肯维尔夹克",
+            rewards = {
+                { uid = "A7101D1D6A742DEE00037DA0A88301FE", kind = "服装", name = "肯维尔夹克" },
+            },
+        },
+        {
+            level = 86,
+            track = "premium",
+            quality = "Orange",
+            cell = 13,
+            title = "优化材料贮藏箱",
+            rewards = {
+                { uid = "B3CF2E925F7EC77E0003788FA5F8EBAD", kind = "贮藏箱", name = "优化贮藏箱" },
+            },
+        },
+        {
+            level = 87,
+            track = "free",
+            quality = "Orange",
+            cell = 46,
+            title = "波弗特裤子",
+            rewards = {
+                { uid = "A7101D1D6A75961500037DCF3E30C124", kind = "服装", name = "波弗特裤子" },
+            },
+        },
+        {
+            level = 88,
+            track = "premium",
+            quality = "Orange",
+            cell = 47,
+            title = "抓板",
+            rewards = {
+                { uid = "A7101D1D6A72E93F00037DA29D84B9A3", kind = "武器皮肤", name = "抓板" },
+            },
+        },
+        {
+            level = 89,
+            track = "free",
+            quality = "Orange",
+            cell = 48,
+            title = "波弗特鞋子",
+            rewards = {
+                { uid = "A7101D1D6A75964D00037DD3DE53147B", kind = "服装", name = "波弗特鞋子" },
+            },
+        },
+        {
+            level = 90,
+            track = "premium",
+            quality = "Orange",
+            cell = 49,
+            title = "肯维尔裤子",
+            rewards = {
+                { uid = "A7101D1D6A742E3600037DA49204B588", kind = "服装", name = "肯维尔裤子" },
+            },
+        },
+        {
+            level = 91,
+            track = "premium",
+            quality = "Orange",
+            cell = 9,
+            title = "制作材料贮藏箱",
+            rewards = {
+                { uid = "83ED36DA5ECBDF6B00036208241C2CDC", kind = "贮藏箱", name = "制作材料贮藏箱" },
+            },
+        },
+        {
+            level = 92,
+            track = "free",
+            quality = "Exotic",
+            cell = 5,
+            title = "奇特贮藏箱",
+            rewards = {
+                { uid = "83ED36DA5E172BF1000353E05A97DA11", kind = "贮藏箱", name = "奇特贮藏箱" },
+            },
+        },
+        {
+            level = 93,
+            track = "premium",
+            quality = "Vanity",
+            cell = 50,
+            title = "层级结构",
+            rewards = {
+                { uid = "A7101D1D6A72ED7400037DCB1086B087", kind = "装备染色", name = "层级结构" },
+            },
+        },
+        {
+            level = 94,
+            track = "free",
+            quality = "Orange",
+            cell = 3,
+            title = "红色地平线贮藏箱",
+            rewards = {
+                { uid = "E03CE5EA6A26DA6C00038E6A2DA7DD06", kind = "贮藏箱", name = "红色地平线贮藏箱" },
+            },
+        },
+        {
+            level = 95,
+            track = "premium",
+            quality = "Orange",
+            cell = 51,
+            title = "肯维尔面具",
+            rewards = {
+                { uid = "A7101D1D6A742DC000037D9D32A362B3", kind = "服装", name = "肯维尔面具" },
+            },
+        },
+        {
+            level = 96,
+            track = "premium",
+            quality = "Orange",
+            cell = 13,
+            title = "优化材料贮藏箱",
+            rewards = {
+                { uid = "B3CF2E925F7EC77E0003788FA5F8EBAD", kind = "贮藏箱", name = "优化贮藏箱" },
+            },
+        },
+        {
+            level = 97,
+            track = "free",
+            quality = "Orange",
+            cell = 3,
+            title = "红色地平线贮藏箱",
+            rewards = {
+                { uid = "E03CE5EA6A26DA6C00038E6A2DA7DD06", kind = "贮藏箱", name = "红色地平线贮藏箱" },
+            },
+        },
+        {
+            level = 98,
+            track = "premium",
+            quality = "Orange",
+            cell = 52,
+            title = "层级结构",
+            rewards = {
+                { uid = "A7101D1D6A72E9AA00037DA656BDF572", kind = "武器皮肤", name = "层级结构" },
+            },
+        },
+        {
+            level = 99,
+            track = "free",
+            quality = "Vanity",
+            cell = 53,
+            title = "红色地平线：黄金",
+            rewards = {
+                { uid = "E03CE5EA6A477AD700038F1F5839526A", kind = "臂章", name = "红色地平线：黄金" },
+            },
+        },
+        {
+            level = 100,
+            track = "premium",
+            quality = "Exotic",
+            cell = 54,
+            title = "即兴改装\n红色地平线：威望——黄金",
+            rewards = {
+                { uid = "A7101D1D6A732ED400037D9A2D4A8B82", kind = "武器外观", name = "即兴改装" },
+                { uid = "E03CE5EA6A477ABE00038F17D7596EB9", kind = "臂章", name = "红色地平线：威望——黄金" },
+            },
+        },
+    },
+    sheet = { file = "TD2-UI-Y8S3-SeasonPassRewards-Icon.png", columns = 5 },
+}

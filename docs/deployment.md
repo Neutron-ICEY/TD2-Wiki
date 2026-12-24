@@ -4,6 +4,8 @@ Wiki 页面、模板、Lua、图片以 `publishing/registry.json` 登记；前�
 
 ## 内容与前端
 
+[进度与地图](progress-and-map.md)使用按需加载的 `Gadget:TD2Progress.js`、`Gadget:TD2Map.js` 与共用的 `Gadget:TD2Comms.js`。先核对[Reader 默认纯样式模块](publishing-contract.md#reader--editor)的全部 CSS 和定义依赖，确认禁用脚本后仍有完整样式，再切换引用它们的模板。另核对站内地址、英文媒体和图像清单，再检查模块与页面。上传前在[目标站点配置](https://td2.huijiwiki.com/api.php?action=query&meta=siteinfo&siprop=fileextensions%7Cgeneral&format=json)复核格式与大小。寻获视频使用 WebM，单文件控制在 9.5 MiB 以内。原生 Bink 和本地 MP4 母版不列入发布清单。
+
 灰机 Wiki（huijiwiki）的上传表单未开放 SVG。发布清单应排除 SVG 文件。威胁度的距离图与视野图由 Reader 在页面内绘制，静态 SVG 仅作本地研究资料保留。
 
 先按 [装备维护](equipment-maintenance.md) 回收本批线上修改、导入并生成资料。上游完成字段、关系及代表页面验证，发布工具负责路径、目标、所有权和产物一致性。

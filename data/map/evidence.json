@@ -1,0 +1,675 @@
+{
+  "40A298955CAC8C0600048DED3B8EA573": [
+    "hunter/game system data/juice/mission/dlcep02_mm20_highaccess.mmission",
+    "1f8429c85c6d41550005961686308fe5/t[-1360,0,1200]_b[1]_[d617c32e5ca36e3a000393dc1d4933ec].mbucket.decompiled:2"
+  ],
+  "40A298955CAC8C5800048DF252EF3C89": [
+    "hunter/game system data/juice/mission/dlcep02_mm21_deepchase.mmission",
+    "1f8429c85c6d41550005961686308fe5/t[-1360,0,1160]_b[1]_[d617c32e5ca36e4e000393dd8e23abda].mbucket.decompiled:2"
+  ],
+  "B76B59AD5CA234F3000444EA7C306CB2": [
+    "hunter/game system data/juice/mission/mm18_smithsonianzoo.mmission",
+    "1f8429c85c6d41550005961686308fe5/t[1440,-40,840]_b[1]_[a869e1185cb450d200037a18172f3718].mbucket.decompiled:2"
+  ],
+  "CDBD0E265C9CD0A20003564AFAFD358D": [
+    "hunter/game system data/juice/mission/mm19_campdavid.mmission",
+    "1f8429c85c6d41550005961686308fe5/t[480,-40,-1120]_b[1]_[5119428c5c7ff32a0003cb12ac48406b].mbucket.decompiled:2"
+  ],
+  "B76B59AD5D406D9800111E4940FF1453": [
+    "hunter/game system data/juice/mission/mm22_coneyisland_part1.mmission",
+    "1f8429c85c6d41550005961686308fe5/t[-1560,0,-1760]_b[1]_[a869e1185d3f0f35000551f25fb5b13d].mbucket.decompiled:2"
+  ],
+  "3EE4E1F05D41BA22000697B5660EBAA2": [
+    "hunter/game system data/juice/mission/mm23_coneyisland_part2.mmission",
+    "1f8429c85c6d41550005961686308fe5/t[-1520,-40,-1640]_b[1]_[a869e1185d3f0f12000551f02876baed].mbucket.decompiled:2"
+  ],
+  "2736B3655D3FF52F00049498BF66F7A1": [
+    "hunter/game system data/juice/mission/mm31_tombs.mmission",
+    "4af94da95cc6e4e6000364bc764fca95/t[720,0,880]_b[1].mbucket.decompiled:24"
+  ],
+  "596859F65D516B89001EC8754E8E5837": [
+    "hunter/game system data/juice/mission/mm32_lowline.mmission",
+    "4af94da95cc6e4e6000364bc764fca95/t[0,0,320]_b[1].mbucket.decompiled:3429"
+  ],
+  "D40BEC6C5D37122F00094553A482FB69": [
+    "hunter/game system data/juice/mission/mm33_wall_street.mmission",
+    "4af94da95cc6e4e6000364bc764fca95/t[-200,0,-360]_b[1].mbucket.decompiled:1121"
+  ],
+  "2736B3655D3FF54B000494990C22C6D5": [
+    "hunter/game system data/juice/mission/mm34_tanker.mmission",
+    "4af94da95cc6e4e6000364bc764fca95/t[1080,0,280]_b[1].mbucket.decompiled:1888"
+  ],
+  "5151931C5D667DFE0006104BECD79326": [
+    "hunter/game system data/juice/mission/mm35_statue_of_liberty.mmission",
+    "4af94da95cc6e4e6000364bc764fca95/t[-320,0,-600]_b[1].mbucket.decompiled:582"
+  ],
+  "73631F4564AFC03F000B898732BF0605": [
+    "hunter/game system data/juice/mission/mm40_unitedmetroenergy.mmission",
+    "652ef1c85a8ab28500006f35799c8627/t[1920,0,-1600]_b[1]_[73631f4564afbd27000b88de623a45b4].mbucket.decompiled:2"
+  ],
+  "9DA2FD4F64AB9D930003681A18433592": [
+    "hunter/game system data/juice/mission/mm41_brooklynmuseum.mmission",
+    "652ef1c85a8ab28500006f35799c8627/t[-120,0,-1680]_b[1]_[9da2fd4f64abc61100055ac8e4c10f05].mbucket.decompiled:2"
+  ],
+  "2E54428464AD0CFC000368132603E53F": [
+    "hunter/game system data/juice/mission/mm42_armyterminal.mmission",
+    "652ef1c85a8ab28500006f35799c8627/t[-1880,0,-960]_b[1]_[2e54428464ae559f000719820d9a1934].mbucket.decompiled:2"
+  ],
+  "253B686769A162EE0014EDE3BBB88BAB": [
+    "hunter/game system data/juice/mission/mm50_thebank.mmission",
+    "6eb4a61968c1283200038760f2dd818e/t[-2960,0,-40]_b[1].mbucket.decompiled:1009"
+  ],
+  "FB50C4ED69B00FA4000D676926AA971C": [
+    "hunter/game system data/juice/mission/mm51_theater.mmission",
+    "6eb4a61968c1283200038760f2dd818e/t[-3080,0,320]_b[1].mbucket.decompiled:2594"
+  ],
+  "F465F5F8699DBFB7000760E06CDE5FB1": [
+    "hunter/game system data/juice/mission/mm52_museum.mmission",
+    "6eb4a61968c1283200038760f2dd818e/t[-3080,0,1320]_b[1].mbucket.decompiled:17711"
+  ],
+  "A719E9146903596F0007F1299C677566": [
+    "hunter/game system data/juice/mission/mm53_thepearl.mmission",
+    "6eb4a61968c1283200038760f2dd818e/t[-2800,0,760]_b[1].mbucket.decompiled:8450"
+  ],
+  "F53BCD9762DFB7B40003C13A7664703A": [
+    "hunter/game system data/juice/mission/ninc01_meret_estate.mmission",
+    "1f8429c85c6d41550005961686308fe5/t[-3320,0,3440]_b[1].mbucket.decompiled:2"
+  ],
+  "FBD81EA76978BCDD0003DA9A235F598A": [
+    "hunter/game system data/juice/mission/ninc02_dam.mmission",
+    "6eb4a6196788fa4100203f892660fa35/t[2720,0,2920]_b[1].mbucket.decompiled:2336"
+  ],
+  "A719E9146552139700161BC27BABFC85": [
+    "hunter/game system data/juice/mission/sm_nz40_sm42.mmission",
+    "652ef1c85a8ab28500006f35799c8627/t[-280,0,1120]_b[1].mbucket.decompiled:924"
+  ],
+  "A719E914654E2D880026FF91A867B172": [
+    "hunter/game system data/juice/mission/sm_nz40_sm43.mmission",
+    "652ef1c85a8ab28500006f35799c8627/t[-520,0,1320]_b[1].mbucket.decompiled:1139"
+  ],
+  "4448A42F64DC73C000036201512271F6": [
+    "hunter/game system data/juice/mission/sm_nz41_sm40.mmission",
+    "652ef1c85a8ab28500006f35799c8627/t[640,0,1800]_b[1].mbucket.decompiled:1713"
+  ],
+  "4448A42F64DC74680003623CD5CC3D9B": [
+    "hunter/game system data/juice/mission/sm_nz41_sm41.mmission",
+    "652ef1c85a8ab28500006f35799c8627/t[600,0,1520]_b[1].mbucket.decompiled:902"
+  ],
+  "253B6867698DAA56000B1A389C7DFC5C": [
+    "hunter/game system data/juice/mission/sm_nz50_sm50.mmission",
+    "6eb4a61968c1283200038760f2dd818e/t[-3320,0,-120]_b[1].mbucket.decompiled:276"
+  ],
+  "913C10766995842E0007929ECA5C6DE7": [
+    "hunter/game system data/juice/mission/sm_nz51_sm51.mmission",
+    "6eb4a61968c1283200038760f2dd818e/t[-3080,0,920]_b[1].mbucket.decompiled:1271"
+  ],
+  "09AB96AD69B9733100038BC3308DABD9": [
+    "hunter/game system data/juice/mission/sm_nz51_sm52.mmission",
+    "6eb4a61968c1283200038760f2dd818e/t[-3520,0,1400]_b[1].mbucket.decompiled:1497"
+  ],
+  "A0BFB4953B2B6C1ADDAAFB4FE8723E20": [
+    "hunter/game system data/juice/mission/survivaldungeons_sd.mmission",
+    "672729d158ff58240000831f17e6ca15/t[1000,0,-1040]_b[0]_[fb7b38c66422971c003b73f17dd54c06].mbucket.decompiled:2"
+  ],
+  "D53600E492921A44489601D918630FFB": [
+    "hunter/game system data/juice/mission/survivaldungeons_sd.mmission",
+    "672729d158ff58240000831f17e6ca15/t[120,0,-40]_b[0].mbucket.decompiled:5592"
+  ],
+  "A0FB99F459799A1C000035FF63729AE8": [
+    "rogue/game system data/juice/mission/mm01_grandhyatt.mmission",
+    "672729d158ff58240000831f17e6ca15/t[840,0,40]_b[1].mbucket.decompiled:534"
+  ],
+  "5119428C5A0D8AB000001D4C8992A925": [
+    "rogue/game system data/juice/mission/mm02_lincolnmemorial.mmission",
+    "672729d158ff58240000831f17e6ca15/t[-1120,0,-960]_b[1].mbucket.decompiled:112"
+  ],
+  "A0FB99F459799A6F0000360F24944DB3": [
+    "rogue/game system data/juice/mission/mm03_ronaldreagan.mmission",
+    "672729d158ff58240000831f17e6ca15/t[680,0,-440]_b[1].mbucket.decompiled:1596"
+  ],
+  "A0FB99F459799A7E00003617D563A5B9": [
+    "rogue/game system data/juice/mission/mm04_worldbank.mmission",
+    "672729d158ff58240000831f17e6ca15/t[-440,0,160]_b[1].mbucket.decompiled:1417"
+  ],
+  "A0FB99F459799A8F0000361FEA613F3A": [
+    "rogue/game system data/juice/mission/mm05_coldwarbunker.mmission",
+    "672729d158ff58240000831f17e6ca15/t[-1080,0,520]_b[1].mbucket.decompiled:176"
+  ],
+  "A0FB99F459799AA20000362781C1EF54": [
+    "rogue/game system data/juice/mission/mm06_redcross.mmission",
+    "672729d158ff58240000831f17e6ca15/t[-200,0,-320]_b[1].mbucket.decompiled:845"
+  ],
+  "A0FB99F459799AB20000362F7D723E6B": [
+    "rogue/game system data/juice/mission/mm07_americanhistory.mmission",
+    "672729d158ff58240000831f17e6ca15/t[560,0,-800]_b[1].mbucket.decompiled:2694"
+  ],
+  "A1128DED5A01883A00027FC9E9CCC62C": [
+    "rogue/game system data/juice/mission/mm08_lenfantplaza.mmission",
+    "672729d158ff58240000831f17e6ca15/t[1040,0,-1440]_b[1].mbucket.decompiled:22"
+  ],
+  "A0FB99F459799AD70000363FBFC0B2D9": [
+    "rogue/game system data/juice/mission/mm09_airspace.mmission",
+    "672729d158ff58240000831f17e6ca15/t[1280,0,-1120]_b[1].mbucket.decompiled:1050"
+  ],
+  "A0FB99F459799AE6000036472C477173": [
+    "rogue/game system data/juice/mission/mm10_nasahq.mmission",
+    "672729d158ff58240000831f17e6ca15/t[1640,0,-1400]_b[1].mbucket.decompiled:2957"
+  ],
+  "A0FB99F459799AF20000364FE1893BFB": [
+    "rogue/game system data/juice/mission/mm11_newseum.mmission",
+    "672729d158ff58240000831f17e6ca15/t[1360,0,-560]_b[1].mbucket.decompiled:1174"
+  ],
+  "A0FB99F459799B03000036575585D170": [
+    "rogue/game system data/juice/mission/mm12_verizoncenter.mmission",
+    "672729d158ff58240000831f17e6ca15/t[1200,0,80]_b[1].mbucket.decompiled:3950"
+  ],
+  "A0FB99F459799B130000365FDA8A269D": [
+    "rogue/game system data/juice/mission/mm13_jfkcenter.mmission",
+    "672729d158ff58240000831f17e6ca15/t[-1600,0,-40]_b[1].mbucket.decompiled:254"
+  ],
+  "A0FB99F459799B200000366775EFD4D4": [
+    "rogue/game system data/juice/mission/mm14_roosevelt.mmission",
+    "672729d158ff58240000831f17e6ca15/t[-1960,0,-560]_b[1].mbucket.decompiled:18"
+  ],
+  "A0FB99F459799B350000366FAEB026FC": [
+    "rogue/game system data/juice/mission/mm15_capitol.mmission",
+    "672729d158ff58240000831f17e6ca15/t[2080,0,-880]_b[1].mbucket.decompiled:2"
+  ],
+  "596859F65A61DD000004D005DE982D3D": [
+    "rogue/game system data/juice/mission/mm16_tidalbasin.mmission",
+    "672729d158ff58240000831f17e6ca15/t[-320,0,-960]_b[1]_[a0feddf15a280bfc000180da25a507ff].mbucket.decompiled:2"
+  ],
+  "B76B59AD5B1648950000D90C76E055DB": [
+    "rogue/game system data/juice/mission/odd_site01_branch_a.mmission",
+    "652ef1c85a8ab28500006f35799c8627/t[80,0,0]_b[1]_[b76b59ad5b03fa100004999bfdb9a07e].mbucket.decompiled:2"
+  ],
+  "B76B59AD5B1648A10000D92F389F9D27": [
+    "rogue/game system data/juice/mission/odd_site01_branch_b.mmission",
+    "652ef1c85a8ab28500006f35799c8627/t[0,0,-120]_b[1]_[b76b59ad5b03fa100004999bfdb9a07e].mbucket.decompiled:2"
+  ],
+  "B76B59AD5B1648B10000D952C459015A": [
+    "rogue/game system data/juice/mission/odd_site01_branch_c.mmission",
+    "652ef1c85a8ab28500006f35799c8627/t[0,-40,-40]_b[1]_[b76b59ad5b03fa100004999bfdb9a07e].mbucket.decompiled:2"
+  ],
+  "3F389CC66B16BEA80026B3B394D9473F": [
+    "hunter/scripts/scr_lt_y8s4_winterevent_device.mscript",
+    "4af94da95cc6e4e6000364bc764fca95/ts[-40,0,-240]_b[0].mbucket.decompiled:2"
+  ],
+  "3F389CC66B16BEB00026DBAAF35EF617": [
+    "hunter/scripts/scr_lt_y8s4_winterevent_device.mscript",
+    "4af94da95cc6e4e6000364bc764fca95/ts[-40,0,-40]_b[0].mbucket.decompiled:30"
+  ],
+  "3F389CC66B16BE7B0025F72750784FA3": [
+    "hunter/scripts/scr_lt_y8s4_winterevent_device.mscript",
+    "4af94da95cc6e4e6000364bc764fca95/ts[-440,0,-640]_b[0].mbucket.decompiled:2"
+  ],
+  "3F389CC66B16BE960026771DBCF6E691": [
+    "hunter/scripts/scr_lt_y8s4_winterevent_device.mscript",
+    "4af94da95cc6e4e6000364bc764fca95/ts[-480,0,-400]_b[0].mbucket.decompiled:114"
+  ],
+  "3F389CC66B16BECF002784F52F8DD728": [
+    "hunter/scripts/scr_lt_y8s4_winterevent_device.mscript",
+    "4af94da95cc6e4e6000364bc764fca95/ts[-480,0,0]_b[0].mbucket.decompiled:2"
+  ],
+  "3F389CC66B16BE84002638E41B70D451": [
+    "hunter/scripts/scr_lt_y8s4_winterevent_device.mscript",
+    "4af94da95cc6e4e6000364bc764fca95/ts[-560,0,-240]_b[0].mbucket.decompiled:873"
+  ],
+  "3F389CC66B16BE8E0026501860D87F57": [
+    "hunter/scripts/scr_lt_y8s4_winterevent_device.mscript",
+    "4af94da95cc6e4e6000364bc764fca95/ts[-640,0,-160]_b[0].mbucket.decompiled:34"
+  ],
+  "3F389CC66B16BFAC00299ADDA33DA282": [
+    "hunter/scripts/scr_lt_y8s4_winterevent_device.mscript",
+    "4af94da95cc6e4e6000364bc764fca95/ts[1000,0,600]_b[0].mbucket.decompiled:2"
+  ],
+  "3F389CC66B16BFF4002A21659C0D7D18": [
+    "hunter/scripts/scr_lt_y8s4_winterevent_device.mscript",
+    "4af94da95cc6e4e6000364bc764fca95/ts[1160,0,400]_b[0].mbucket.decompiled:186"
+  ],
+  "3F389CC66B16C004002AD212355E1207": [
+    "hunter/scripts/scr_lt_y8s4_winterevent_device.mscript",
+    "4af94da95cc6e4e6000364bc764fca95/ts[1160,0,600]_b[0].mbucket.decompiled:2"
+  ],
+  "3F389CC66B16BEDF0027E4BFBC4A52F2": [
+    "hunter/scripts/scr_lt_y8s4_winterevent_device.mscript",
+    "4af94da95cc6e4e6000364bc764fca95/ts[120,0,0]_b[0].mbucket.decompiled:2"
+  ],
+  "3F389CC66B16BFFB002A37D21AECC8DB": [
+    "hunter/scripts/scr_lt_y8s4_winterevent_device.mscript",
+    "4af94da95cc6e4e6000364bc764fca95/ts[1280,0,480]_b[0].mbucket.decompiled:1213"
+  ],
+  "3F389CC66B16BEBF00273417061A3B3D": [
+    "hunter/scripts/scr_lt_y8s4_winterevent_device.mscript",
+    "4af94da95cc6e4e6000364bc764fca95/ts[240,0,-120]_b[0].mbucket.decompiled:2"
+  ],
+  "3F389CC66B16BEB700270BB25DC46108": [
+    "hunter/scripts/scr_lt_y8s4_winterevent_device.mscript",
+    "4af94da95cc6e4e6000364bc764fca95/ts[280,0,-280]_b[0].mbucket.decompiled:2"
+  ],
+  "3F389CC66B16BEFC002847BCAB456E07": [
+    "hunter/scripts/scr_lt_y8s4_winterevent_device.mscript",
+    "4af94da95cc6e4e6000364bc764fca95/ts[440,0,400]_b[0].mbucket.decompiled:2"
+  ],
+  "3F389CC66B16BF36002906A8F5B38ED2": [
+    "hunter/scripts/scr_lt_y8s4_winterevent_device.mscript",
+    "4af94da95cc6e4e6000364bc764fca95/ts[480,0,560]_b[0].mbucket.decompiled:34"
+  ],
+  "3F389CC66B16BFA500293D6E08B31C17": [
+    "hunter/scripts/scr_lt_y8s4_winterevent_device.mscript",
+    "4af94da95cc6e4e6000364bc764fca95/ts[680,0,720]_b[0].mbucket.decompiled:2"
+  ],
+  "3F389CC66B16BF1600287D23E48DE07B": [
+    "hunter/scripts/scr_lt_y8s4_winterevent_device.mscript",
+    "4af94da95cc6e4e6000364bc764fca95/ts[800,0,200]_b[0].mbucket.decompiled:2"
+  ],
+  "3F389CC66B16BFE90029DC5FB264906B": [
+    "hunter/scripts/scr_lt_y8s4_winterevent_device.mscript",
+    "4af94da95cc6e4e6000364bc764fca95/ts[920,0,840]_b[0].mbucket.decompiled:2"
+  ],
+  "3F389CC66B16BF2A0028AA537D69013A": [
+    "hunter/scripts/scr_lt_y8s4_winterevent_device.mscript",
+    "4af94da95cc6e4e6000364bc764fca95/ts[960,0,280]_b[0].mbucket.decompiled:21"
+  ],
+  "3F2504D86AEDC00F00117351296C4CDD": [
+    "hunter/game system data/juice/bounty/bnt_h_y8_s4_boss_01.mbounty",
+    "4af94da95cc6e4e6000364bc764fca95/t[960,0,320]_b[4].mbucket.decompiled:2008"
+  ],
+  "3F2504D86AEDD18000102BE96D5BFE6D": [
+    "hunter/game system data/juice/bounty/bnt_h_y8_s4_boss_02.mbounty",
+    "4af94da95cc6e4e6000364bc764fca95/t[440,0,-360]_b[4].mbucket.decompiled:60"
+  ],
+  "3F2504D86AEDE6F40037123C740DF7DF": [
+    "hunter/game system data/juice/bounty/bnt_h_y8_s4_boss_03.mbounty",
+    "4af94da95cc6e4e6000364bc764fca95/t[80,0,40]_b[4].mbucket.decompiled:65"
+  ],
+  "F2A7284D5C920C00000544EAA2E95C53": [
+    "hunter/game system data/juice/opendoordungeon/bs_06_embassy_config.mopendoordungeon",
+    "hunter/game system data/juice/mission/bs_06_embassy.mmission",
+    "672729d158ff58240000831f17e6ca15/t[-1280,0,600]_b[1].mbucket.decompiled:11252"
+  ],
+  "7412EE1A69F2134C0004E230682047B4": [
+    "hunter/game system data/juice/exoticsidemissions/classified_assignments_config.juice",
+    "hunter/game system data/juice/mission/y8_ca06_georgetown_horror.mmission",
+    "672729d158ff58240000831f17e6ca15/t[-1600,0,720]_b[1].mbucket.decompiled:285"
+  ],
+  "F2A7284D5C5C0A150003998B113B1994": [
+    "hunter/game system data/juice/opendoordungeon/bs_03_boathouse_config.mopendoordungeon",
+    "hunter/game system data/juice/mission/bs_03_boathouse.mmission",
+    "672729d158ff58240000831f17e6ca15/t[-1920,0,320]_b[1].mbucket.decompiled:3726"
+  ],
+  "FBD81EA769809A400003C513F81FDD2F": [
+    "hunter/game system data/juice/opendoordungeon/y8_ca04_arcade_config.mopendoordungeon",
+    "hunter/game system data/juice/mission/y8_ca04_arcade.mmission",
+    "672729d158ff58240000831f17e6ca15/t[-280,0,320]_b[1].mbucket.decompiled:1601"
+  ],
+  "F2A7284D5D00E20C000598001075F0D5": [
+    "hunter/game system data/juice/opendoordungeon/bs_07_prison_config.mopendoordungeon",
+    "hunter/game system data/juice/mission/bs_07_prison.mmission",
+    "672729d158ff58240000831f17e6ca15/t[-680,0,400]_b[1].mbucket.decompiled:24065"
+  ],
+  "FBD81EA7697A42B2000968EC858D1D50": [
+    "hunter/game system data/juice/exoticsidemissions/classified_assignments_config.juice",
+    "hunter/game system data/juice/mission/y8_ca03_reservoir.mmission",
+    "672729d158ff58240000831f17e6ca15/t[1520,0,400]_b[1].mbucket.decompiled:1116"
+  ],
+  "F2A7284D5C1907540003B9AA3E4C68CB": [
+    "hunter/game system data/juice/opendoordungeon/bs_01_bank_config.mopendoordungeon",
+    "rogue/game system data/juice/mission/bs_01_bank.mmission",
+    "672729d158ff58240000831f17e6ca15/t[160,0,160]_b[1].mbucket.decompiled:4610"
+  ],
+  "422CFF6469E8F1DF002036F03CFF0F28": [
+    "hunter/game system data/juice/exoticsidemissions/classified_assignments_config.juice",
+    "hunter/game system data/juice/mission/y8_ca05_Burning_Mall.mmission",
+    "672729d158ff58240000831f17e6ca15/t[1640,0,120]_b[1].mbucket.decompiled:857"
+  ],
+  "F2A7284D5C73FE730004A2B7615A0A93": [
+    "hunter/game system data/juice/opendoordungeon/bs_05_data_center_config.mopendoordungeon",
+    "hunter/game system data/juice/mission/bs_05_data_center.mmission",
+    "672729d158ff58240000831f17e6ca15/t[1880,-40,-1000]_b[1].mbucket.decompiled:406"
+  ],
+  "FBD81EA7695BA1170009BA8657079E33": [
+    "hunter/game system data/juice/opendoordungeon/y8_ca01_library_of_congress_config.mopendoordungeon",
+    "hunter/game system data/juice/mission/y8_ca01_library_of_congress.mmission",
+    "672729d158ff58240000831f17e6ca15/t[2000,-40,-1120]_b[1].mbucket.decompiled:2084"
+  ],
+  "F2A7284D5C62A2DF000BFC4557BA4D78": [
+    "hunter/game system data/juice/opendoordungeon/bs_04_aquarium_config.mopendoordungeon",
+    "hunter/game system data/juice/mission/bs_04_aquarium.mmission",
+    "672729d158ff58240000831f17e6ca15/t[320,0,-280]_b[1].mbucket.decompiled:723"
+  ],
+  "FBD81EA7695E78610007F39203142A03": [
+    "hunter/game system data/juice/opendoordungeon/y8_ca02_the_capitol_globe_config.mopendoordungeon",
+    "hunter/game system data/juice/mission/y8_ca02_the_capitol_globe.mmission",
+    "672729d158ff58240000831f17e6ca15/t[360,0,360]_b[1].mbucket.decompiled:481"
+  ],
+  "F2A7284D5C1B74700003D215853BB9FB": [
+    "hunter/game system data/juice/opendoordungeon/bs_02_theatre_config.mopendoordungeon",
+    "rogue/game system data/juice/mission/bs_02_theatre.mmission",
+    "672729d158ff58240000831f17e6ca15/t[680,0,-160]_b[1].mbucket.decompiled:2"
+  ],
+  "F2A7284D5D00E32C00059A139ACCA940": [
+    "hunter/game system data/juice/opendoordungeon/bs_08_nightclub_config.mopendoordungeon",
+    "hunter/game system data/juice/mission/bs_08_nightclub.mmission",
+    "672729d158ff58240000831f17e6ca15/t[760,0,320]_b[1].mbucket.decompiled:224"
+  ],
+  "3EE4E1F05D9C900500069FCA88DED121": [
+    "hunter/game system data/juice/ui/offline_mapreferences.juice — Coney Island Safehouse",
+    "1f8429c85c6d41550005961686308fe5/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:2"
+  ],
+  "7E513B105D1F605F0008D25F4C81E3DD": [
+    "hunter/game system data/juice/ui/offline_mapreferences.juice — Pentagon Library",
+    "1f8429c85c6d41550005961686308fe5/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:339"
+  ],
+  "596515F95D80EF4A0028287C4D821199": [
+    "4af94da95cc6e4e6000364bc764fca95/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:665"
+  ],
+  "5FBF82955D2726C90006F434C2866FDE": [
+    "hunter/game system data/juice/ui/offline_mapreferences.juice — Haven",
+    "4af94da95cc6e4e6000364bc764fca95/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:733"
+  ],
+  "61650ED75D66264C000B416AB18B8C0B": [
+    "4af94da95cc6e4e6000364bc764fca95/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:985"
+  ],
+  "9D0EE20B5D84B8010005F996073222E3": [
+    "hunter/game system data/juice/ui/offline_mapreferences.juice — NZ31 Safe House",
+    "4af94da95cc6e4e6000364bc764fca95/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:4439"
+  ],
+  "9D0EE20B5D8C9CDB0006CE0BE8A9B667": [
+    "hunter/game system data/juice/ui/offline_mapreferences.juice — NZ32 Safe House",
+    "4af94da95cc6e4e6000364bc764fca95/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:4679"
+  ],
+  "9D0EE20B5D8CB9DF000A72A5F1D33632": [
+    "hunter/game system data/juice/ui/offline_mapreferences.juice — NZ33 Safe House",
+    "4af94da95cc6e4e6000364bc764fca95/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:4831"
+  ],
+  "9D0EE20B5D8CC941000E42EDCC8707AB": [
+    "hunter/game system data/juice/ui/offline_mapreferences.juice — NZ34 Safe House",
+    "4af94da95cc6e4e6000364bc764fca95/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:5050"
+  ],
+  "A0FB99F45D80D13D000851A2070CAA0C": [
+    "4af94da95cc6e4e6000364bc764fca95/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:5329"
+  ],
+  "A7ECF0E35D91BDC7000F0C6066BCC97E": [
+    "4af94da95cc6e4e6000364bc764fca95/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:5476"
+  ],
+  "BD7374E05D6646B60007386551932649": [
+    "4af94da95cc6e4e6000364bc764fca95/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:7362"
+  ],
+  "C34AA2325D09FD010006462AC006DFC2": [
+    "4af94da95cc6e4e6000364bc764fca95/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:7586"
+  ],
+  "C34AA2325D6632380005BE867DD74CB5": [
+    "4af94da95cc6e4e6000364bc764fca95/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:7632"
+  ],
+  "F13225F65D6630CA0005F97830C61347": [
+    "4af94da95cc6e4e6000364bc764fca95/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:8640"
+  ],
+  "516B38CF64C7A37C0007512AA9BF6B9F": [
+    "hunter/game system data/juice/ui/offline_mapreferences.juice — NZ41 Safe House",
+    "652ef1c85a8ab28500006f35799c8627/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:804"
+  ],
+  "516B38CF64CCDBF0000AF2B826E09087": [
+    "hunter/game system data/juice/ui/offline_mapreferences.juice — NZ40 Safe House",
+    "652ef1c85a8ab28500006f35799c8627/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:913"
+  ],
+  "A719E914643FD3620010613C66462517": [
+    "652ef1c85a8ab28500006f35799c8627/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:1463"
+  ],
+  "A719E914643FDCB6000B648B7E6DF937": [
+    "652ef1c85a8ab28500006f35799c8627/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:1557"
+  ],
+  "A719E914643FDF45000D0A7BBCFC1A76": [
+    "652ef1c85a8ab28500006f35799c8627/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:1633"
+  ],
+  "A719E914643FE013000DB0A095F7E645": [
+    "652ef1c85a8ab28500006f35799c8627/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:1701"
+  ],
+  "A719E91464A271D5000BD499F849869B": [
+    "652ef1c85a8ab28500006f35799c8627/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:1789"
+  ],
+  "049535F25A4C97AA0003669D90E7CAC3": [
+    "672729d158ff58240000831f17e6ca15/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:2"
+  ],
+  "049535F25A4CA4C90006A53B92B913A2": [
+    "672729d158ff58240000831f17e6ca15/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:48"
+  ],
+  "049535F25A4CB05F000A976564C96B47": [
+    "672729d158ff58240000831f17e6ca15/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:94"
+  ],
+  "29F5647B5A8AECB9000B925B2BBB4F46": [
+    "672729d158ff58240000831f17e6ca15/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:715"
+  ],
+  "29F5647B5A8EFD42000929A15A99FA9F": [
+    "672729d158ff58240000831f17e6ca15/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:761"
+  ],
+  "63276DE05A9E79EC00172D4647A8143F": [
+    "hunter/game system data/juice/ui/offline_mapreferences.juice — NZ12 Safe House",
+    "672729d158ff58240000831f17e6ca15/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:10509"
+  ],
+  "6F070D3A5B03B4D6001CA7948639A3A8": [
+    "672729d158ff58240000831f17e6ca15/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:11361"
+  ],
+  "9D0EE20B5A86CF000002F850D0A5AB65": [
+    "hunter/game system data/juice/ui/offline_mapreferences.juice — NZ04 Safe House",
+    "672729d158ff58240000831f17e6ca15/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:13326"
+  ],
+  "9D0EE20B5A8EBB080009AB5CC7499E8E": [
+    "hunter/game system data/juice/ui/offline_mapreferences.juice — NZ07 Safe House",
+    "672729d158ff58240000831f17e6ca15/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:13523"
+  ],
+  "9D0EE20B5A8FE7180004CE34EDC3E6C7": [
+    "hunter/game system data/juice/ui/offline_mapreferences.juice — NZ08 Safe House",
+    "672729d158ff58240000831f17e6ca15/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:13648"
+  ],
+  "9D0EE20B5A93E7F300088949D04D5378": [
+    "hunter/game system data/juice/ui/offline_mapreferences.juice — NZ14 Safe House",
+    "672729d158ff58240000831f17e6ca15/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:13789"
+  ],
+  "9D0EE20B5A940087000E1933242C637D": [
+    "hunter/game system data/juice/ui/offline_mapreferences.juice — NZ11 Safe House",
+    "672729d158ff58240000831f17e6ca15/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:13918"
+  ],
+  "9D0EE20B5A95138B0003061CA4959726": [
+    "hunter/game system data/juice/ui/offline_mapreferences.juice — NZ06 Safe House",
+    "672729d158ff58240000831f17e6ca15/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:14011"
+  ],
+  "9D0EE20B5A9520A7000A214BC25E6E4D": [
+    "hunter/game system data/juice/ui/offline_mapreferences.juice — NZ09 Safe House",
+    "672729d158ff58240000831f17e6ca15/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:14136"
+  ],
+  "9D0EE20B5BC47966000DA1661AC2B8BE": [
+    "hunter/game system data/juice/ui/offline_mapreferences.juice — NZ05 Safe House",
+    "672729d158ff58240000831f17e6ca15/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:14253"
+  ],
+  "9D1226085AB8D693000F3E3A014F6D7A": [
+    "672729d158ff58240000831f17e6ca15/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:15910"
+  ],
+  "A0FB99F45B7A811100121CFDF57D3BEA": [
+    "672729d158ff58240000831f17e6ca15/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:16716"
+  ],
+  "A0FB99F45BA1F2680019B5CFB9565CBF": [
+    "672729d158ff58240000831f17e6ca15/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:16808"
+  ],
+  "A0FB99F45BBF5BDE001341EBE2FF3554": [
+    "672729d158ff58240000831f17e6ca15/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:16988"
+  ],
+  "A10221EE595CDAF90004974DB1E583BE": [
+    "hunter/game system data/juice/ui/offline_mapreferences.juice — The Campus",
+    "672729d158ff58240000831f17e6ca15/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:17219"
+  ],
+  "A10221EE5A27E8370002904F7C464E8A": [
+    "hunter/game system data/juice/ui/offline_mapreferences.juice — The Theatre",
+    "672729d158ff58240000831f17e6ca15/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:17311"
+  ],
+  "A10221EE5AB26515000639514D52C309": [
+    "hunter/game system data/juice/ui/offline_mapreferences.juice — The Castle",
+    "672729d158ff58240000831f17e6ca15/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:17446"
+  ],
+  "A7ECF0E35B1FCABB000B4689FE6F2E02": [
+    "672729d158ff58240000831f17e6ca15/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:19942"
+  ],
+  "A8669D1B5B6AF0D0000D88F5EEE551BA": [
+    "672729d158ff58240000831f17e6ca15/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:20366"
+  ],
+  "B76B59AD5A79729B00053D6E3FEF085D": [
+    "672729d158ff58240000831f17e6ca15/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:21788"
+  ],
+  "B76B59AD5A8D5EA8000A95D2B7275808": [
+    "672729d158ff58240000831f17e6ca15/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:21834"
+  ],
+  "BD7374E05AB3A744000DD1F5A2A6148B": [
+    "672729d158ff58240000831f17e6ca15/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:22447"
+  ],
+  "BD7374E05AC5F2590006844AECDEFAFD": [
+    "672729d158ff58240000831f17e6ca15/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:22515"
+  ],
+  "C34AA23259B7958F000129EAEE60F3E6": [
+    "672729d158ff58240000831f17e6ca15/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:23670"
+  ],
+  "C34AA23259BBB8E4000B7406F560E3A3": [
+    "672729d158ff58240000831f17e6ca15/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:23716"
+  ],
+  "C34AA23259C13740000E37626F682073": [
+    "672729d158ff58240000831f17e6ca15/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:23762"
+  ],
+  "CB60E5DD5B2784B50012DE28310CE00E": [
+    "672729d158ff58240000831f17e6ca15/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:24025"
+  ],
+  "CB60E5DD5B278C3300184A34FF9BA642": [
+    "672729d158ff58240000831f17e6ca15/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:24097"
+  ],
+  "CB60E5DD5B3206CE000F0B6869747EC1": [
+    "672729d158ff58240000831f17e6ca15/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:24161"
+  ],
+  "CB60E5DD5B3262E7002AD6062F76EDD9": [
+    "672729d158ff58240000831f17e6ca15/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:24261"
+  ],
+  "CB60E5DD5B33B08E000C3A19BC0DFAF9": [
+    "672729d158ff58240000831f17e6ca15/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:24329"
+  ],
+  "D165BD1359549B96000048F81914725C": [
+    "hunter/game system data/juice/ui/offline_mapreferences.juice — The White House",
+    "672729d158ff58240000831f17e6ca15/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:25166"
+  ],
+  "DFE4F3455B92C57C0008BC77C4EDF459": [
+    "672729d158ff58240000831f17e6ca15/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:26683"
+  ],
+  "DFE4F3455B96D44E000EDE2BC4FB6D53": [
+    "672729d158ff58240000831f17e6ca15/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:26835"
+  ],
+  "DFE4F3455B96D4BB000F037ACB792BB5": [
+    "672729d158ff58240000831f17e6ca15/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:26876"
+  ],
+  "DFE4F3455B9824EF000C49C5D19790ED": [
+    "672729d158ff58240000831f17e6ca15/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:26917"
+  ],
+  "DFE4F3455B982678000C62785070E0C4": [
+    "672729d158ff58240000831f17e6ca15/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:26958"
+  ],
+  "DFE4F3455BA3DC4A000AE48341F64167": [
+    "672729d158ff58240000831f17e6ca15/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:26999"
+  ],
+  "DFE4F3455BA3E03F0005EAEB3F18A5F3": [
+    "672729d158ff58240000831f17e6ca15/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:27040"
+  ],
+  "DFE4F3455BA3EEDD000683D484834DF8": [
+    "672729d158ff58240000831f17e6ca15/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:27081"
+  ],
+  "DFE4F3455BA3EFA20006B45FF01732E0": [
+    "672729d158ff58240000831f17e6ca15/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:27122"
+  ],
+  "DFE4F3455BA3F0DD000785A7F8120E0E": [
+    "672729d158ff58240000831f17e6ca15/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:27163"
+  ],
+  "DFE4F3455BA3F2820007B074059A9983": [
+    "672729d158ff58240000831f17e6ca15/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:27204"
+  ],
+  "DFE4F3455BA3F35B0007E4C543E90AF2": [
+    "672729d158ff58240000831f17e6ca15/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:27245"
+  ],
+  "DFE4F3455BA3F39B00081135D51B430B": [
+    "672729d158ff58240000831f17e6ca15/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:27286"
+  ],
+  "DFE4F3455BA3F409000845D9665A750C": [
+    "672729d158ff58240000831f17e6ca15/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:27327"
+  ],
+  "DFE4F3455BA3F474000864C07D5D3488": [
+    "672729d158ff58240000831f17e6ca15/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:27368"
+  ],
+  "DFE4F3455BA3F4F40008975EC33061A4": [
+    "672729d158ff58240000831f17e6ca15/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:27409"
+  ],
+  "DFE4F3455BA3F5DF00094D523D9023B3": [
+    "672729d158ff58240000831f17e6ca15/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:27450"
+  ],
+  "DFE4F3455BA3F66200099B2A050EF66F": [
+    "672729d158ff58240000831f17e6ca15/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:27491"
+  ],
+  "DFE4F3455BA3F873000A0DA3A7E2E307": [
+    "672729d158ff58240000831f17e6ca15/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:27532"
+  ],
+  "DFE4F3455BA3FA7E000CCD9D980CC675": [
+    "672729d158ff58240000831f17e6ca15/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:27573"
+  ],
+  "F13225F65BF42F700035C4BD5F43565B": [
+    "672729d158ff58240000831f17e6ca15/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:28927"
+  ],
+  "FDED44DD5A4DE6E3000B898F89C67F99": [
+    "672729d158ff58240000831f17e6ca15/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:31581"
+  ],
+  "FDED44DD5A4F53C1000B02BD4A8075AE": [
+    "672729d158ff58240000831f17e6ca15/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:31627"
+  ],
+  "FDF088DA5B167C3100258F3A33724866": [
+    "672729d158ff58240000831f17e6ca15/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:32030"
+  ],
+  "FDF088DA5B8E85DF004C68499D2A7FFB": [
+    "672729d158ff58240000831f17e6ca15/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:32130"
+  ],
+  "0B060421696F97ED0012EAB42F635AB8": [
+    "hunter/game system data/juice/ui/offline_mapreferences.juice — The Tower(Settlement)",
+    "6eb4a61968c1283200038760f2dd818e/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:2"
+  ],
+  "25319C7069D8E5BC00081493F829FC60": [
+    "hunter/game system data/juice/ui/offline_mapreferences.juice — NZ51 Safe House",
+    "6eb4a61968c1283200038760f2dd818e/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:256"
+  ],
+  "25319C7069D906950008BE3DCCB731CA": [
+    "hunter/game system data/juice/ui/offline_mapreferences.juice — NZ50 Safe House",
+    "6eb4a61968c1283200038760f2dd818e/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:327"
+  ],
+  "842ECCE46912F005000A7838AD2545E2": [
+    "6eb4a61968c1283200038760f2dd818e/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:801"
+  ],
+  "842ECCE4691329C3000D2AF963EF89DE": [
+    "6eb4a61968c1283200038760f2dd818e/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:861"
+  ],
+  "A20F6E2B6912DB810005ACA4BD7CC8DF": [
+    "6eb4a61968c1283200038760f2dd818e/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:1727"
+  ],
+  "A20F6E2B691329C20016F9092CACDCB5": [
+    "6eb4a61968c1283200038760f2dd818e/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:1787"
+  ],
+  "A719E914690DA7530010D7EBC38DAA6A": [
+    "6eb4a61968c1283200038760f2dd818e/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:2287"
+  ],
+  "A719E914690DA9020011569A71831262": [
+    "6eb4a61968c1283200038760f2dd818e/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:2328"
+  ],
+  "A719E9146A1FEBC8000DB6C531C70AE7": [
+    "6eb4a61968c1283200038760f2dd818e/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:3161"
+  ],
+  "83767B715C1A6B0900246251EB8B100A": [
+    "hunter/game system data/juice/ui/offline_mapreferences.juice — DZ South",
+    "672729d158ff58240000831f17e6ca15/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:12895"
+  ],
+  "83767B715C1A725B00274783052CC243": [
+    "hunter/game system data/juice/ui/offline_mapreferences.juice — DZ West",
+    "672729d158ff58240000831f17e6ca15/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:13040"
+  ],
+  "DFE4F3455B92C78B000A5352C3B9B9A4": [
+    "hunter/game system data/juice/ui/offline_mapreferences.juice — DZ East",
+    "672729d158ff58240000831f17e6ca15/t[9999999,9999999,9999999]_b[4].mbucket.decompiled:26724"
+  ]
+}

@@ -44,8 +44,9 @@ def collect(root):
         overrides = tree.child(owner, 'myVisualAndNameOverrides')['children'] if owner else []
         variants = catalog[uid] = []
         if uid not in palettes:
-            meshes[uid, 'Unknown'] = base
-            variants.append({'quality': 'Unknown'})
+            quality = 'GearSet' if item.get('baseQualities') == ['GearSet'] else 'Unknown'
+            meshes[uid, quality] = base
+            variants.append({'quality': quality})
             continue
         for quality in sorted(palettes[uid], key=QUALITIES.index):
             numbers = sorted(palettes[uid][quality])

@@ -3,6 +3,8 @@ import json
 import re
 import unittest
 from pathlib import Path
+from unittest.mock import patch
+from tools.equipment import gear_appearances
 from tools.equipment.wikitext import WikiSubset
 from reader_test_html import nodes
 
@@ -70,6 +72,40 @@ class EquipmentReaderTests(unittest.TestCase):
             self.assertEqual(named.find_all('td2-look')[0].attrs['data-quality'], 'Green')
         gear = self.render(None, '政令进行式')
         self.assertEqual([n.attrs['data-quality'] for n in nodes(gear,'td2-look')], ['GearSet']*6)
+
+    def test_appearances_without_palette_records(self):
+        variants = json.loads((ROOT/'data/equipment/gear-appearances.json').read_bytes())['variants']
+        entities = json.loads((ROOT/'data/equipment/records.json').read_bytes())['entities']
+        for quality, count, names in [('GearSet', 6, ['余烬引擎', '巅峰协议', '战地将军']),
+                                      ('Unknown', 8, ['军团特攻', '冷漠', '市区前哨', '战队合金', '闪亮猴子装备'])]:
+            for name in names:
+                with self.subTest(name=name):
+                    groups = entities[entity_id(name)]['collections'].values()
+                    uids = [row['装备UID'].upper() for group in groups for row in group['rows']]
+                    self.assertEqual(len(set(uids)), count)
+                    self.assertEqual([variants[uid] for uid in uids], [[{'quality': quality}]] * count)
+                    looks = nodes(self.render(None, name), 'td2-look')
+                    self.assertEqual([look.attrs['data-quality'] for look in looks], [quality] * count)
+
+    def test_only_single_gear_set_quality_can_fill_a_missing_appearance(self):
+        cases = [(['GearSet'], 'GearSet'), (['Orange'], 'Unknown'), (['GearSet', 'Orange'], 'Unknown'),
+                 (['GearSet', 'GearSet'], 'Unknown'), ([], 'Unknown'), (None, 'Unknown')]
+        items, expected = {}, {}
+        for i, (qualities, quality) in enumerate(cases):
+            uid = f'{i:032X}'
+            items[uid] = dict(source='fixture', layoutSubType='Mask')
+            if qualities is not None:
+                items[uid]['baseQualities'] = qualities
+            expected[uid] = [{'quality': quality}]
+        group = {'rows': [{'装备UID': uid} for uid in items]}
+        entity = dict(kind='gear_set', collections={'装备资料': group})
+        with patch.object(gear_appearances, 'read_json', side_effect=[{'items': items}, {'entities': {'test': entity}}]), \
+             patch.object(gear_appearances, 'Source') as source:
+            source.return_value.raw.glob.return_value = []
+            source.return_value.owner.side_effect = lambda row, field: None if field == 'myVisualAndNameOverrides' else {
+                'properties': [('myMaleVisualGearName "m"', 1), ('myFemaleVisualGearName "f"', 2)]}
+            catalog, _ = gear_appearances.collect(ROOT)
+        self.assertEqual(catalog['variants'], expected)
 
     def test_impetus_has_a_dedicated_wearable_image(self):
         rendered = self.render(None, '飞龙纺织')

@@ -1,0 +1,2066 @@
+{
+  "F46FC1EF6580447000036A1516CC90E9": {
+    "uid": "F46FC1EF6580447000036A1516CC90E9",
+    "bink": "hunter/baked/art/event_sequences/ff/ff_e0001_haven/ff_e0001_haven.bk2",
+    "bink_sha256": "8e45172947f1288004f051457133d2b9c4fd606d9ef1c781da612fa0ee40f1bb",
+    "turns": [
+      {
+        "at": "0.0",
+        "stop": "3.6",
+        "zh": "<span class=\"sd-aside\">&#91;静电声&#93;</span>",
+        "en": "<span class=\"sd-aside\">&#91;static&#93;</span>"
+      },
+      {
+        "at": "9.533",
+        "stop": "11.0",
+        "who": "布朗森",
+        "zh": "<span class=\"sd-aside\">&#91;欢快地吠叫&#93;</span>",
+        "en": "<span class=\"sd-aside\">&#91;barks playfully&#93;</span>"
+      },
+      {
+        "at": "12.333",
+        "stop": "15.0",
+        "who": "罗伊·贝尼特兹",
+        "zh": "但愿你不是回来偷我的狗的。",
+        "en": "Hope you're not back to steal my dog."
+      },
+      {
+        "at": "15.033",
+        "stop": "17.033",
+        "who": "布朗森",
+        "zh": "<span class=\"sd-aside\">&#91;欢快地吠叫&#93;</span>",
+        "en": "<span class=\"sd-aside\">&#91;barks playfully&#93;</span>"
+      },
+      {
+        "at": "17.167",
+        "stop": "20.8",
+        "who": "罗伊·贝尼特兹",
+        "zh": "哎呀，行吧，这狗给你行了吧。",
+        "en": "Okay, geez. You can have the dog."
+      },
+      {
+        "at": "20.8",
+        "stop": "22.467",
+        "who": "亚兰妮·凯尔索",
+        "zh": "见到你真好，罗伊。",
+        "en": "It's really good to see you, Roy."
+      },
+      {
+        "at": "22.5",
+        "stop": "25.067",
+        "who": "罗伊·贝尼特兹",
+        "zh": "我也是，孩子。<br>欢迎回家。",
+        "en": "Good to see you too, kid.<br>Welcome home."
+      },
+      {
+        "at": "25.5",
+        "stop": "28.267",
+        "who": "保罗·罗德斯",
+        "zh": "哎，你跟她说狗的事了没有？",
+        "en": "Hey. You tell her about the dog?"
+      },
+      {
+        "at": "28.3",
+        "stop": "29.5",
+        "who": "亚兰妮·凯尔索",
+        "zh": "<span class=\"sd-aside\">&#91;无奈地叹气&#93;</span>",
+        "en": "<span class=\"sd-aside\">&#91;frustrated sigh&#93;</span>"
+      },
+      {
+        "at": "29.567",
+        "stop": "31.3",
+        "who": "亚兰妮·凯尔索",
+        "zh": "狗怎么了？<br>生病了？",
+        "en": "What about the dog?<br>Is he sick?"
+      },
+      {
+        "at": "31.3",
+        "stop": "33.633",
+        "who": "罗伊·贝尼特兹",
+        "zh": "啊，不，不。不是那种。只是……",
+        "en": "Ah, no, no. Nothing like that. Just..."
+      },
+      {
+        "at": "33.7",
+        "stop": "35.633",
+        "who": "罗伊·贝尼特兹",
+        "zh": "我们还以为他是只小德牧。",
+        "en": "We thought he was a German Shepherd puppy."
+      },
+      {
+        "at": "35.667",
+        "stop": "37.867",
+        "who": "罗伊·贝尼特兹",
+        "zh": "可这都三个月过去了，它一点也没长大。",
+        "en": "But it's been three months and he hasn't gotten any bigger, yet."
+      },
+      {
+        "at": "38.467",
+        "stop": "40.733",
+        "who": "保罗·罗德斯",
+        "zh": "<span class=\"sd-aside\">&#91;自嘲&#93;</span>估计是只田园犬。",
+        "en": "<span class=\"sd-aside\">&#91;scoffs&#93;</span> Probably some kind of mutt."
+      },
+      {
+        "at": "41.0",
+        "stop": "42.633",
+        "who": "保罗·罗德斯",
+        "zh": "小问题。",
+        "en": "Don't matter."
+      },
+      {
+        "at": "42.667",
+        "stop": "45.3",
+        "who": "保罗·罗德斯",
+        "zh": "它这么可爱，还从不在地毯上撒尿。",
+        "en": "He's cute as hell and never pees on the carpet."
+      },
+      {
+        "at": "45.333",
+        "stop": "47.333",
+        "who": "保罗·罗德斯",
+        "zh": "就留着呗。",
+        "en": "He can stay."
+      },
+      {
+        "at": "47.6",
+        "stop": "49.2",
+        "who": "亚兰妮·凯尔索",
+        "zh": "老天，好怀念啊。",
+        "en": "God, I missed this."
+      },
+      {
+        "at": "49.233",
+        "stop": "51.0",
+        "who": "罗伊·贝尼特兹",
+        "zh": "你还好吗，孩子？",
+        "en": "You okay, kid?"
+      },
+      {
+        "at": "51.033",
+        "stop": "52.9",
+        "who": "亚兰妮·凯尔索",
+        "zh": "不，不太好。",
+        "en": "Not really, no."
+      },
+      {
+        "at": "52.9",
+        "stop": "54.6",
+        "who": "保罗·罗德斯",
+        "zh": "你看着很累。",
+        "en": "You look tired."
+      },
+      {
+        "at": "54.6",
+        "stop": "56.6",
+        "who": "保罗·罗德斯",
+        "zh": "我们一直留着你地下室的房间。",
+        "en": "We kept your room in the basement."
+      },
+      {
+        "at": "56.667",
+        "stop": "58.667",
+        "who": "保罗·罗德斯",
+        "zh": "你想待多久就待多久。",
+        "en": "You're welcome to stay as long as you like."
+      },
+      {
+        "at": "58.7",
+        "stop": "59.7",
+        "who": "亚兰妮·凯尔索",
+        "zh": "谢谢，保罗。",
+        "en": "Thank you, Paul."
+      },
+      {
+        "at": "59.733",
+        "stop": "62.4",
+        "who": "保罗·罗德斯",
+        "zh": "快去睡会儿吧。你这都要憔悴死了。",
+        "en": "Go get some sleep. You look like shit."
+      },
+      {
+        "at": "62.6",
+        "stop": "64.6",
+        "who": "罗伊·贝尼特兹",
+        "zh": "是啊，就当是帮我们个忙，拜托了。",
+        "en": "Yeah, and for all our sakes. Please."
+      },
+      {
+        "at": "64.767",
+        "stop": "67.067",
+        "who": "罗伊·贝尼特兹",
+        "zh": "快去洗个澡<br>换身新衣服吧。",
+        "en": "Take a shower<br>and put on some new clothes."
+      },
+      {
+        "at": "67.1",
+        "stop": "68.933",
+        "who": "罗伊·贝尼特兹",
+        "zh": "你身上都臭了，孩子。",
+        "en": "You reek, kid."
+      },
+      {
+        "at": "74.8",
+        "stop": "76.8",
+        "who": "安娜",
+        "zh": "欢迎回来，卡珊德拉。",
+        "en": "Welcome back, Cassandra."
+      },
+      {
+        "at": "77.4",
+        "stop": "79.233",
+        "who": "亚兰妮·凯尔索",
+        "zh": "卡珊德拉？",
+        "en": "Cassandra?"
+      },
+      {
+        "at": "79.3",
+        "stop": "81.3",
+        "who": "安娜",
+        "zh": "先锋给你留了件礼物。",
+        "en": "Vanguard left you a present."
+      },
+      {
+        "at": "82.0",
+        "stop": "84.3",
+        "who": "安娜",
+        "zh": "跟着面包屑走吧，你的奖品就在前方。",
+        "en": "Follow the breadcrumbs to claim your prize."
+      },
+      {
+        "at": "84.967",
+        "stop": "86.967",
+        "who": "亚兰妮·凯尔索",
+        "zh": "先锋是他妈哪位？",
+        "en": "Who the fuck is Vanguard?"
+      }
+    ],
+    "duration": "87.941000",
+    "file": "TD2-FoundFootage-09-enUS.webm",
+    "bytes": 9796737,
+    "content_sha256": "27abe7aff6a2a6ddb1b9340714775d74b083268eac9af8fff970c92737e903de",
+    "asset_ref": "video-found-footage-09",
+    "frames": 2638,
+    "master_sha256": "8a3c70ec66ee47db52240f2a81b515a52dfcc99b7febb738dfbf9751c86c557b",
+    "subtitle_source": {
+      "package": "rogue/game system data/juice/binksubtitles/ff_e0001_haven.mbinksub"
+    },
+    "english_pcm_sha256": "77de025ddf2e4f70e9734911c1a0aa2a3e3120f5f2de1eb810be9067c1238cf8",
+    "vp9_qmax": 42
+  },
+  "F46FC1EF6580423800036A06CDF67328": {
+    "uid": "F46FC1EF6580423800036A06CDF67328",
+    "bink": "hunter/baked/art/event_sequences/pcs/pcs_yr5s3_mid/ff_e0002_echo.bk2",
+    "bink_sha256": "998bfd4a449cb27b3f05b0b0d4114b76d41b9ad79098bb30d0d9dcfb6c38314b",
+    "turns": [
+      {
+        "at": "0.133",
+        "stop": "2.133",
+        "zh": "<span class=\"sd-aside\">&#91;机械装置咔嗒作响&#93;</span>",
+        "en": "<span class=\"sd-aside\">&#91;mechanical clicking and loading&#93;</span>"
+      },
+      {
+        "at": "3.633",
+        "stop": "4.967",
+        "who": "安娜",
+        "zh": "暖和点了",
+        "en": "Warmer."
+      },
+      {
+        "at": "7.0",
+        "stop": "8.0",
+        "zh": "<span class=\"sd-aside\">&#91;静电声&#93;</span>",
+        "en": "<span class=\"sd-aside\">&#91;static&#93;</span>"
+      },
+      {
+        "at": "8.1",
+        "stop": "9.5",
+        "who": "安娜",
+        "zh": "暖和点了",
+        "en": "Warmer."
+      },
+      {
+        "at": "11.1",
+        "stop": "12.1",
+        "zh": "<span class=\"sd-aside\">&#91;静电声&#93;</span>",
+        "en": "<span class=\"sd-aside\">&#91;static&#93;</span>"
+      },
+      {
+        "at": "12.467",
+        "stop": "13.5",
+        "who": "安娜",
+        "zh": "好冷。",
+        "en": "Cold."
+      },
+      {
+        "at": "15.7",
+        "stop": "16.7",
+        "zh": "<span class=\"sd-aside\">&#91;静电声&#93;</span>",
+        "en": "<span class=\"sd-aside\">&#91;static&#93;</span>"
+      },
+      {
+        "at": "16.967",
+        "stop": "18.233",
+        "who": "安娜",
+        "zh": "暖和点了",
+        "en": "Warmer."
+      },
+      {
+        "at": "18.833",
+        "stop": "19.867",
+        "who": "安娜",
+        "zh": "好冷。",
+        "en": "Cold."
+      },
+      {
+        "at": "19.933",
+        "stop": "21.0",
+        "zh": "<span class=\"sd-aside\">&#91;静电声&#93;</span>",
+        "en": "<span class=\"sd-aside\">&#91;static&#93;</span>"
+      },
+      {
+        "at": "22.5",
+        "stop": "23.967",
+        "who": "安娜",
+        "zh": "这下热到发烫。",
+        "en": "Red hot."
+      },
+      {
+        "at": "31.667",
+        "stop": "32.667",
+        "zh": "<span class=\"sd-aside\">&#91;静电声&#93;</span>",
+        "en": "<span class=\"sd-aside\">&#91;static&#93;</span>"
+      },
+      {
+        "at": "33.267",
+        "stop": "35.267",
+        "who": "ISAC",
+        "zh": "侦测到ECHO。",
+        "en": "ECHO detected."
+      },
+      {
+        "at": "36.367",
+        "stop": "38.9",
+        "who": "艾伦·基纳",
+        "zh": "<span class=\"sd-aside\">&#91;ECHO录音&#93;</span>很高兴你能来，卡珊德拉。",
+        "en": "<span class=\"sd-aside\">&#91;ECHO recording&#93;</span>Glad you could make it, Cassandra."
+      },
+      {
+        "at": "39.8",
+        "stop": "42.233",
+        "who": "艾伦·基纳",
+        "zh": "好了，你先别说话。",
+        "en": "And now, before you say anything."
+      },
+      {
+        "at": "42.433",
+        "stop": "47.1",
+        "who": "艾伦·基纳",
+        "zh": "我希望你可以深呼吸，然后向我保证<br>拿出一种开明的心态。",
+        "en": "I want you to take a deep breath and promise<br>you'll keep an open mind."
+      },
+      {
+        "at": "47.333",
+        "stop": "49.0",
+        "who": "艾伦·基纳",
+        "zh": "希望你能听听我说的话。",
+        "en": "I need you to listen to me."
+      },
+      {
+        "at": "49.0",
+        "stop": "53.233",
+        "who": "艾伦·基纳",
+        "zh": "我……希望你能真正把我的话听进去，心态开放一些，承认一种可能性……",
+        "en": "To...to truly listen and be open to admitting that maybe..."
+      },
+      {
+        "at": "53.233",
+        "stop": "55.233",
+        "who": "艾伦·基纳",
+        "zh": "就有没有一种可能……",
+        "en": "just maybe..."
+      },
+      {
+        "at": "55.533",
+        "stop": "57.233",
+        "who": "艾伦·基纳",
+        "zh": "你错了。",
+        "en": "You were wrong."
+      },
+      {
+        "at": "57.367",
+        "stop": "59.367",
+        "who": "艾伦·基纳",
+        "zh": "（笑）我……我没有指望你信任我。",
+        "en": "<span class=\"sd-aside\">&#91;scoffs&#93;</span>I...I don't expect you to trust me."
+      },
+      {
+        "at": "60.633",
+        "stop": "63.267",
+        "who": "艾伦·基纳",
+        "zh": "但是，我觉得我们是可以互相帮助的。",
+        "en": "But, I think we can help each other."
+      },
+      {
+        "at": "63.367",
+        "stop": "65.933",
+        "who": "艾伦·基纳",
+        "zh": "我们可以携手解决猎人的问题。",
+        "en": "With our little Hunter problem."
+      },
+      {
+        "at": "65.967",
+        "stop": "67.567",
+        "who": "艾伦·基纳",
+        "zh": "我知道，你现在可能在想……",
+        "en": "Oh, I know you must be thinking..."
+      },
+      {
+        "at": "67.567",
+        "stop": "72.733",
+        "who": "艾伦·基纳",
+        "zh": "“哈，这个艾伦·基纳能有什么可说的？关于猎人的事，<br>还有我不知道的吗？”",
+        "en": "'Hey, what could Aaron Keener possibly tell me about the Hunters<br>that I don't already know?'"
+      },
+      {
+        "at": "73.167",
+        "stop": "77.6",
+        "who": "艾伦·基纳",
+        "zh": "你认为，我和我手下的叛变特工一直在和战略局针锋相对。",
+        "en": "You think me and my Rogues have been targeting Division."
+      },
+      {
+        "at": "78.5",
+        "stop": "81.433",
+        "who": "艾伦·基纳",
+        "zh": "而这种想法，和真相完全是南辕北辙，菲。",
+        "en": "This couldn't be further from the truth, Faye."
+      },
+      {
+        "at": "81.8",
+        "stop": "84.1",
+        "who": "艾伦·基纳",
+        "zh": "只要你真心希望……",
+        "en": "If you really want to stop the Hunters..."
+      },
+      {
+        "at": "84.167",
+        "stop": "86.067",
+        "who": "艾伦·基纳",
+        "zh": "我就可以阻止那些猎人。",
+        "en": "I can stop them."
+      },
+      {
+        "at": "86.1",
+        "stop": "87.533",
+        "who": "艾伦·基纳",
+        "zh": "好吧，老实说，其实没那么简单。",
+        "en": "Well, I can't."
+      },
+      {
+        "at": "87.567",
+        "stop": "91.733",
+        "who": "艾伦·基纳",
+        "zh": "但是，只要我们联手，或许还有成功的希望。",
+        "en": "But, if we work together, we might stand a chance."
+      },
+      {
+        "at": "92.333",
+        "stop": "93.867",
+        "who": "亚兰妮·凯尔索",
+        "zh": "搞什么飞机？",
+        "en": "What the fuck?"
+      },
+      {
+        "at": "93.9",
+        "stop": "95.7",
+        "who": "安娜",
+        "zh": "侦测到礼物。",
+        "en": "Present detected."
+      },
+      {
+        "at": "96.267",
+        "stop": "98.867",
+        "who": "安娜",
+        "zh": "需要两步验证。",
+        "en": "Two factor authentication required."
+      },
+      {
+        "at": "99.0",
+        "stop": "103.0",
+        "zh": "<span class=\"sd-aside\">&#91;凯尔索被电脉冲电击&#93;</span>",
+        "en": "<span class=\"sd-aside\">&#91;Kelso shocked by an electric pulse&#93;</span>"
+      }
+    ],
+    "duration": "112.974000",
+    "file": "TD2-FoundFootage-10-enUS.webm",
+    "bytes": 9755655,
+    "content_sha256": "d420873088f8e6c95e180d073a6a1a3761af57853b450e7f7e50057002995eb4",
+    "asset_ref": "video-found-footage-10",
+    "frames": 3389,
+    "master_sha256": "bb8527f20c265d9dcf60deecb4833d8329e5fb46ef53b70b3c9c91114a3a01ad",
+    "subtitle_source": {
+      "package": "rogue/game system data/juice/binksubtitles/ff_e0002_echo.mbinksub"
+    },
+    "english_pcm_sha256": "c6f571c2f7a3a76e00b7a3ed58f2e78dc8aeea1a6f78706b35cf6adc7e4e889d",
+    "vp9_qmax": 30
+  },
+  "5348798C5B44E3DA000190BCEE3A78E0": {
+    "uid": "5348798C5B44E3DA000190BCEE3A78E0",
+    "bink": "hunter/baked/art/event_sequences/ff/ff_a0001/bink/ff_a0001.bk2",
+    "bink_sha256": "14597455a2ed52d8fd3b294cef8cb87039e0b7b19a0d0a02bb19d00c9407c3b1",
+    "turns": [
+      {
+        "at": "4.533",
+        "stop": "5.3",
+        "zh": "你还好吗？",
+        "en": "You good?"
+      },
+      {
+        "at": "5.3",
+        "stop": "6.867",
+        "zh": "<span class=\"sd-aside\">［呻吟］</span>",
+        "en": "<span class=\"sd-aside\">&#91;grunts&#93;</span>"
+      },
+      {
+        "at": "7.9",
+        "stop": "9.1",
+        "zh": "准备好了？",
+        "en": "You ready?"
+      },
+      {
+        "at": "9.1",
+        "stop": "10.6",
+        "zh": "<span class=\"sd-aside\">［呻吟］</span>",
+        "en": "<span class=\"sd-aside\">&#91;grunts&#93;</span>"
+      },
+      {
+        "at": "11.333",
+        "stop": "12.4",
+        "zh": "很好，老兄。",
+        "en": "All right, man."
+      },
+      {
+        "at": "12.833",
+        "stop": "14.667",
+        "zh": "艾米琳会知道你有多勇敢的。",
+        "en": "Emeline will know of your courage."
+      },
+      {
+        "at": "15.433",
+        "stop": "16.9",
+        "zh": "他们都会。",
+        "en": "They all will."
+      },
+      {
+        "at": "20.633",
+        "stop": "22.033",
+        "zh": "记得我，老兄。",
+        "en": "Remember me, man."
+      },
+      {
+        "at": "22.1",
+        "stop": "23.5",
+        "zh": "我会永远记得你的，兄弟。",
+        "en": "Always, brother."
+      },
+      {
+        "at": "27.3",
+        "stop": "28.733",
+        "zh": "天哪！快阻止他！",
+        "en": "Dear God! Stop him!"
+      }
+    ],
+    "duration": "45.141000",
+    "file": "TD2-FoundFootage-01-enUS.webm",
+    "bytes": 9818622,
+    "content_sha256": "8d866bc657800fadc6ad1f495f4d56cb2ffc49de3a61db7af85e18f0f6f69e01",
+    "asset_ref": "video-found-footage-01",
+    "frames": 1354,
+    "master_sha256": "2ca8fe9141b15c8ed49cec29c78527f7db7be60f0cb671eee4c67951b3a8228a",
+    "subtitle_source": {
+      "package": "rogue/game system data/juice/binksubtitles/ff_a0001.mbinksub"
+    },
+    "english_pcm_sha256": "ec56259cd21a51b5aa088fe8fcf9453f613948989dc5edc12a8d970c73668fd4"
+  },
+  "5348798C5B44E3E3000190BDC9F7C5A4": {
+    "uid": "5348798C5B44E3E3000190BDC9F7C5A4",
+    "bink": "hunter/baked/art/event_sequences/ff/ff_a0002/bink/ff_a0002.bk2",
+    "bink_sha256": "0be60e56bd3b884583f14b056d7a4aba3eb0f859b97901a9adc81b20389f0bd6",
+    "turns": [
+      {
+        "at": "0.1",
+        "stop": "1.0",
+        "zh": "退后！",
+        "en": "Step back!"
+      },
+      {
+        "at": "1.233",
+        "stop": "2.433",
+        "zh": "这应该很轻松。",
+        "en": "This should be easy."
+      },
+      {
+        "at": "2.533",
+        "stop": "3.6",
+        "zh": "你他妈有什么毛病啊？",
+        "en": "What's your fucking problem?"
+      },
+      {
+        "at": "3.7",
+        "stop": "5.6",
+        "zh": "喂，快走吧，我们可不想惹麻烦。",
+        "en": "Just leave, man. We don't want any trouble."
+      },
+      {
+        "at": "5.633",
+        "stop": "6.9",
+        "zh": "想看看我的能耐吗？",
+        "en": "Want to see what I can do?"
+      },
+      {
+        "at": "6.933",
+        "stop": "8.467",
+        "zh": "大伙，也许我们就走吧？",
+        "en": "Guys, maybe we should just leave?"
+      },
+      {
+        "at": "10.033",
+        "stop": "12.033",
+        "zh": "<span class=\"sd-aside\">［笑声］</span>",
+        "en": "<span class=\"sd-aside\">&#91;laughing&#93;</span>"
+      },
+      {
+        "at": "23.133",
+        "stop": "25.267",
+        "zh": "绝不可能！",
+        "en": "No fucking way!"
+      },
+      {
+        "at": "26.6",
+        "stop": "27.867",
+        "zh": "看看这个。",
+        "en": "Look at this."
+      },
+      {
+        "at": "27.9",
+        "stop": "29.333",
+        "zh": "白痴警报！",
+        "en": "Fuckhead alert!"
+      },
+      {
+        "at": "30.9",
+        "stop": "32.067",
+        "zh": "这想必会很精采。",
+        "en": "This is gonna be good."
+      }
+    ],
+    "duration": "34.741000",
+    "file": "TD2-FoundFootage-02-enUS.webm",
+    "bytes": 9795187,
+    "content_sha256": "2f04d8a11391a62b162b5c9b6c497d95253a6f73fa843e3784bff4dd05ca96a0",
+    "asset_ref": "video-found-footage-02",
+    "frames": 1042,
+    "master_sha256": "b4d29479fe66940e880e4ec41e31f73f194c836da6496ff902ac88dece570df4",
+    "subtitle_source": {
+      "package": "rogue/game system data/juice/binksubtitles/ff_a0002.mbinksub"
+    },
+    "english_pcm_sha256": "d1fc2a766c03e35a6934741c69b35e3cb0b17539fcd063cefe0b09305e2ed698"
+  },
+  "5348798C5B44E3ED000190BE772C6E4B": {
+    "uid": "5348798C5B44E3ED000190BE772C6E4B",
+    "bink": "hunter/baked/art/event_sequences/ff/ff_a0003/bink/ff_a0003.bk2",
+    "bink_sha256": "93d13429f5e6477a5b6de33bf2a85494a3db741100f44df33e3fcd854d5ed811",
+    "turns": [
+      {
+        "at": "3.5",
+        "stop": "5.033",
+        "zh": "说出你的名字。",
+        "en": "State your name."
+      },
+      {
+        "at": "15.9",
+        "stop": "17.433",
+        "zh": "说出你的名字。",
+        "en": "State your name."
+      },
+      {
+        "at": "19.0",
+        "stop": "20.333",
+        "zh": "杰森。",
+        "en": "Jason."
+      },
+      {
+        "at": "22.133",
+        "stop": "24.133",
+        "zh": "你的全名。",
+        "en": "Your full name."
+      },
+      {
+        "at": "25.333",
+        "stop": "28.233",
+        "zh": "豪斯纳。杰森·豪斯纳。",
+        "en": "Housner. Jason Housner."
+      },
+      {
+        "at": "28.267",
+        "stop": "29.833",
+        "zh": "<span class=\"sd-aside\">［群众喊叫声］</span>",
+        "en": "<span class=\"sd-aside\">&#91;crowd shouting&#93;</span>"
+      },
+      {
+        "at": "29.833",
+        "stop": "30.733",
+        "zh": "是。",
+        "en": "Yes."
+      },
+      {
+        "at": "31.933",
+        "stop": "34.033",
+        "zh": "我们一切苦痛根源的建筑师。",
+        "en": "The architect of our suffering."
+      },
+      {
+        "at": "35.333",
+        "stop": "37.867",
+        "zh": "我只有绘制建筑设计图而已。",
+        "en": "All I did was draft the site plans."
+      },
+      {
+        "at": "39.5",
+        "stop": "43.133",
+        "zh": "隔离区不是我的主意，我从来没支持过这件事。",
+        "en": "The quarantine wasn't my idea. I was never in favor of it."
+      },
+      {
+        "at": "43.2",
+        "stop": "45.967",
+        "zh": "但是你没有阻止。",
+        "en": "Yet you did nothing to stop it."
+      },
+      {
+        "at": "46.033",
+        "stop": "47.5",
+        "zh": "你还是帮忙了。",
+        "en": "You helped it along."
+      },
+      {
+        "at": "48.8",
+        "stop": "50.633",
+        "zh": "不是我自愿——",
+        "en": "Not by choice."
+      },
+      {
+        "at": "55.733",
+        "stop": "57.833",
+        "zh": "只是服从命令。",
+        "en": "Just following orders."
+      },
+      {
+        "at": "58.667",
+        "stop": "60.467",
+        "zh": "这就是你的借口吗？",
+        "en": "Is that your excuse?"
+      },
+      {
+        "at": "67.7",
+        "stop": "71.133",
+        "zh": "所有事情都会有报应的。",
+        "en": "All will have their turn."
+      },
+      {
+        "at": "72.067",
+        "stop": "74.733",
+        "zh": "<span class=\"sd-aside\">［持续喊叫声］</span>",
+        "en": "<span class=\"sd-aside\">&#91;shouting continues&#93;</span>"
+      },
+      {
+        "at": "75.767",
+        "stop": "78.767",
+        "zh": "<span class=\"sd-aside\">［啜泣］</span>",
+        "en": "<span class=\"sd-aside\">&#91;sobbing&#93;</span>"
+      }
+    ],
+    "duration": "108.341000",
+    "file": "TD2-FoundFootage-03-enUS.webm",
+    "bytes": 9794065,
+    "content_sha256": "e8566767c3dc62560ff89c8fc0ff5c503a1ffee4bff5d65386b88eefc2e06538",
+    "asset_ref": "video-found-footage-03",
+    "frames": 3250,
+    "master_sha256": "d31cb11f2b9b172cc6be75c813e1b1ada318d9f30c0351c77010180f908769b3",
+    "subtitle_source": {
+      "package": "rogue/game system data/juice/binksubtitles/ff_a0003.mbinksub"
+    },
+    "english_pcm_sha256": "a0eba9a76a7e67d7a25fddb48d25357899709b6cac6080116cf40a40945e4196"
+  },
+  "5348798C5B44E3F5000190BF36FB288B": {
+    "uid": "5348798C5B44E3F5000190BF36FB288B",
+    "bink": "hunter/baked/art/event_sequences/ff/ff_a0004/bink/ff_a0004.bk2",
+    "bink_sha256": "8a49f954d8bc4d224906e9d5f79233cdb6a7431c05acdde9c40a5f7cfd247f63",
+    "turns": [
+      {
+        "at": "6.933",
+        "stop": "8.9",
+        "zh": "好吧，那就回答这个问题……",
+        "en": "OK, answer this one..."
+      },
+      {
+        "at": "9.3",
+        "stop": "13.1",
+        "zh": "你比较想知道你什么时候会死？",
+        "en": "Would you rather know when you're going to die?"
+      },
+      {
+        "at": "13.167",
+        "stop": "15.4",
+        "zh": "还是你会怎么死？",
+        "en": "or how you're going to die?"
+      },
+      {
+        "at": "25.067",
+        "stop": "27.967",
+        "zh": "拜托，你得选一个。",
+        "en": "Come on. You have to choose one."
+      },
+      {
+        "at": "28.067",
+        "stop": "29.0",
+        "zh": "<span class=\"sd-aside\">［枪声］</span>",
+        "en": "<span class=\"sd-aside\">&#91;gunshot&#93;</span>"
+      },
+      {
+        "at": "35.667",
+        "stop": "38.0",
+        "zh": "我只想赶快避开这该死的雨。",
+        "en": "I just wanna get out of this fucking rain."
+      },
+      {
+        "at": "38.8",
+        "stop": "40.8",
+        "zh": "谁告诉你们可以停下来不挖的？",
+        "en": "Who told you to stop digging?"
+      }
+    ],
+    "duration": "44.341000",
+    "file": "TD2-FoundFootage-04-enUS.webm",
+    "bytes": 9814692,
+    "content_sha256": "d85f79ab426630423aeb9ec7b23c677747747f090a18598bbe441df2ad070642",
+    "asset_ref": "video-found-footage-04",
+    "frames": 1330,
+    "master_sha256": "e332f12de81e5c7e731cf354e6a48c3c3446032bcf7c1b24b3d65d44c48b0335",
+    "subtitle_source": {
+      "package": "rogue/game system data/juice/binksubtitles/ff_a0004.mbinksub"
+    },
+    "english_pcm_sha256": "a98ba122f757b247a7ca0097b941d275dbaf1bda37254fe665495d5f4231d393"
+  },
+  "5348798C5B44E3FD000190C00B3BABCC": {
+    "uid": "5348798C5B44E3FD000190C00B3BABCC",
+    "bink": "hunter/baked/art/event_sequences/ff/ff_a0005/bink/ff_a0005.bk2",
+    "bink_sha256": "4b324f714b6f94228c8ea6830063abe9f8c44e1613732546788fa13dec52dc96",
+    "turns": [
+      {
+        "at": "2.0",
+        "stop": "3.233",
+        "zh": "开保险。",
+        "en": "Safety off."
+      },
+      {
+        "at": "3.533",
+        "stop": "5.567",
+        "zh": "确保医疗物品都送到诊所去。",
+        "en": "Make sure the medical items get sent to the clinic."
+      },
+      {
+        "at": "5.6",
+        "stop": "8.1",
+        "zh": "食物存到大食堂里。",
+        "en": "And the food goes to the storage by the mess halls."
+      },
+      {
+        "at": "10.233",
+        "stop": "12.333",
+        "zh": "把这些箱子放回卡车上。",
+        "en": "Put those crates back on the truck."
+      },
+      {
+        "at": "13.0",
+        "stop": "14.833",
+        "zh": "等等，怎么回事？",
+        "en": "Wait, what?"
+      },
+      {
+        "at": "15.567",
+        "stop": "18.0",
+        "zh": "我们不会再浪费任何补给品给这些人。",
+        "en": "We're not wasting any more supplies on these people."
+      },
+      {
+        "at": "18.767",
+        "stop": "19.767",
+        "zh": "把东西放回去，二兵。",
+        "en": "Put them back, Private."
+      },
+      {
+        "at": "19.767",
+        "stop": "20.467",
+        "zh": "长官。",
+        "en": "Sir."
+      },
+      {
+        "at": "21.2",
+        "stop": "22.833",
+        "zh": "你他妈在做什么，上校？",
+        "en": "What the hell are you doing, Colonel?"
+      },
+      {
+        "at": "22.867",
+        "stop": "24.8",
+        "zh": "他们已经死了，医生。",
+        "en": "They are already dead, Doctor."
+      },
+      {
+        "at": "25.1",
+        "stop": "28.267",
+        "zh": "你疯了吗？他们需要治疗！",
+        "en": "Are you insane? They need care!"
+      },
+      {
+        "at": "29.033",
+        "stop": "30.333",
+        "zh": "里面的人员怎么办？",
+        "en": "What about the staff?"
+      },
+      {
+        "at": "30.733",
+        "stop": "32.167",
+        "zh": "他们只是附带损害。",
+        "en": "Collateral damage."
+      },
+      {
+        "at": "33.0",
+        "stop": "37.4",
+        "zh": "现在，把你的手从我的士兵身上拿开。",
+        "en": "Now, take your hand off my soldier."
+      },
+      {
+        "at": "37.667",
+        "stop": "40.667",
+        "zh": "如果你执意要这么做，我会举报你——",
+        "en": "If you go ahead with this, I will report your--"
+      },
+      {
+        "at": "40.7",
+        "stop": "41.333",
+        "zh": "搞什么……",
+        "en": "What the fu--"
+      },
+      {
+        "at": "48.467",
+        "stop": "50.233",
+        "zh": "封锁出入口，中士。",
+        "en": "Bar the gates, Sergeant."
+      },
+      {
+        "at": "50.667",
+        "stop": "52.667",
+        "zh": "看来很快就会有暴动了。",
+        "en": "Looks like you've got a riot brewing."
+      },
+      {
+        "at": "54.2",
+        "stop": "55.567",
+        "zh": "子弹上膛！",
+        "en": "Lock and load!"
+      },
+      {
+        "at": "55.6",
+        "stop": "56.767",
+        "zh": "去搞定。",
+        "en": "Put it down."
+      }
+    ],
+    "duration": "59.141000",
+    "file": "TD2-FoundFootage-05-enUS.webm",
+    "bytes": 9811621,
+    "content_sha256": "1a686155f3708aef7042ae02f740ea227d5e2400fffcf2ced68b73e685754709",
+    "asset_ref": "video-found-footage-05",
+    "frames": 1774,
+    "master_sha256": "5e69026890349f576ab68a9519a84d8262abb9289e4692cc6a2fd7f6078902ce",
+    "subtitle_source": {
+      "package": "rogue/game system data/juice/binksubtitles/ff_a0005.mbinksub"
+    },
+    "english_pcm_sha256": "322cf53e3a892c0889c1f04e17139b02aed635afd35850d689850d66665385dc"
+  },
+  "5348798C5B44E405000190C17C9695EA": {
+    "uid": "5348798C5B44E405000190C17C9695EA",
+    "bink": "hunter/baked/art/event_sequences/ff/ff_a0006/bink/ff_a0006.bk2",
+    "bink_sha256": "ade9bf66542900811972534b816957c5070936007fc234df1cc895a2f02ee2fd",
+    "turns": [
+      {
+        "at": "0.967",
+        "stop": "3.4",
+        "zh": "我们已经容忍你们这些蟑螂够久了。",
+        "en": "We've tolerated you cockroaches for long enough."
+      },
+      {
+        "at": "4.033",
+        "stop": "5.633",
+        "zh": "我们甚至释出了善意。",
+        "en": "We even offered you friendship."
+      },
+      {
+        "at": "6.067",
+        "stop": "8.633",
+        "zh": "但是你们，你们他妈一点都不赏脸！",
+        "en": "But you, you spat in our fucking faces!"
+      },
+      {
+        "at": "8.667",
+        "stop": "11.467",
+        "zh": "我们很有耐心了，甚至可以说，宽容。",
+        "en": "We've been patient. Lenient, even."
+      },
+      {
+        "at": "11.533",
+        "stop": "13.367",
+        "zh": "杀了我也不会改变什么！",
+        "en": "Killing me won't change anything!"
+      },
+      {
+        "at": "13.433",
+        "stop": "16.067",
+        "zh": "他们只会选出新的领袖而已！求求你们！",
+        "en": "They'll just elect a new leader! Please!"
+      },
+      {
+        "at": "17.1",
+        "stop": "19.567",
+        "zh": "我们不会杀了你。",
+        "en": "We aren't gonna kill you, no."
+      },
+      {
+        "at": "19.7",
+        "stop": "22.167",
+        "zh": "我们会给你个公平的机会。",
+        "en": "We're gonna give you a fair chance."
+      },
+      {
+        "at": "22.6",
+        "stop": "26.1",
+        "zh": "两枪——你之前每拒绝我们一次就算一枪。",
+        "en": "Two spins - one for each time you refused us."
+      },
+      {
+        "at": "26.2",
+        "stop": "28.9",
+        "zh": "如果你活下来，我们就让你走。",
+        "en": "If you live, we'll let you go."
+      },
+      {
+        "at": "28.967",
+        "stop": "31.667",
+        "zh": "我会补偿你们的！我发誓！让我走吧！",
+        "en": "I'll make it up to you! I swear! Just let me go!"
+      },
+      {
+        "at": "31.7",
+        "stop": "36.2",
+        "zh": "两枪，或是痛苦的死去，你自己选吧。",
+        "en": "Two spins. Or a slow death. You choose."
+      },
+      {
+        "at": "46.0",
+        "stop": "47.967",
+        "zh": "干！",
+        "en": "Fuck!"
+      },
+      {
+        "at": "48.667",
+        "stop": "49.567",
+        "zh": "就这样吗？",
+        "en": "That's all we get?"
+      },
+      {
+        "at": "49.667",
+        "stop": "52.033",
+        "zh": "干嘛？你觉得我只会装一发子弹吗？",
+        "en": "What? Did you think I was only gonna load one round?"
+      },
+      {
+        "at": "53.4",
+        "stop": "55.733",
+        "zh": "干，我沾到血了……",
+        "en": "Shit - I got blood on me..."
+      }
+    ],
+    "duration": "56.241000",
+    "file": "TD2-FoundFootage-06-enUS.webm",
+    "bytes": 9808198,
+    "content_sha256": "4b483ff0373efe988d14db1363cf54cc3dcea4d9cf20fb13aca4efcf5decbc40",
+    "asset_ref": "video-found-footage-06",
+    "frames": 1687,
+    "master_sha256": "ee86eddf5849220d7dd215e89be78cb2d1688992799f1c96ed958bbae6979337",
+    "subtitle_source": {
+      "package": "rogue/game system data/juice/binksubtitles/ff_a0006.mbinksub"
+    },
+    "english_pcm_sha256": "1495bc480b233a886bf704424109731f1d6067573b0f51d92d3ef59463c898a1"
+  },
+  "5348798C5B44E40D000190C268DCF205": {
+    "uid": "5348798C5B44E40D000190C268DCF205",
+    "bink": "hunter/baked/art/event_sequences/ff/ff_a0007/bink/ff_a0007.bk2",
+    "bink_sha256": "962e65c671577f43c4c7111a914a068fda8c830b3d4c3e4f1ae4672ce3b28590",
+    "turns": [
+      {
+        "at": "4.2",
+        "stop": "5.933",
+        "zh": "<span class=\"sd-aside\">［警报声］</span>",
+        "en": "<span class=\"sd-aside\">&#91;alarm&#93;</span>"
+      },
+      {
+        "at": "6.567",
+        "stop": "7.367",
+        "zh": "<span class=\"sd-aside\">［没有动静的躯体］</span>",
+        "en": "<span class=\"sd-aside\">&#91;motionless body&#93;</span>"
+      },
+      {
+        "at": "7.4",
+        "stop": "8.967",
+        "zh": "<span class=\"sd-aside\">［没有作用］</span>",
+        "en": "<span class=\"sd-aside\">&#91;inoperative&#93;</span>"
+      },
+      {
+        "at": "11.067",
+        "stop": "13.7",
+        "zh": "<span class=\"sd-aside\">［平民数：3］</span>",
+        "en": "<span class=\"sd-aside\">&#91;civilians: 3&#93;</span>"
+      },
+      {
+        "at": "14.267",
+        "stop": "17.633",
+        "zh": "<span class=\"sd-aside\">［平民聚落］</span>",
+        "en": "<span class=\"sd-aside\">&#91;civilian settlement&#93;</span>"
+      },
+      {
+        "at": "21.567",
+        "stop": "23.7",
+        "zh": "<span class=\"sd-aside\">［Z 方向位移］</span>",
+        "en": "<span class=\"sd-aside\">&#91;z-displacement&#93;</span>"
+      },
+      {
+        "at": "33.0",
+        "stop": "36.4",
+        "zh": "<span class=\"sd-aside\">［不明］</span>",
+        "en": "<span class=\"sd-aside\">&#91;unknown&#93;</span>"
+      }
+    ],
+    "duration": "42.008000",
+    "file": "TD2-FoundFootage-07-enUS.webm",
+    "bytes": 9786911,
+    "content_sha256": "540b211e78d411c9081bce9d47f5eca35a915cfeb54158ed113e8852fc23b68b",
+    "asset_ref": "video-found-footage-07",
+    "frames": 1260,
+    "master_sha256": "5c4bd50b2d3b6103ef499b6c7d45f10685fbd3c524c38705d4aa910c00512bfb",
+    "subtitle_source": {
+      "package": "rogue/game system data/juice/binksubtitles/ff_a0007.mbinksub"
+    },
+    "english_pcm_sha256": "04c5bfb2bf0f38cb61dd316f6c3a00acf567c1a7c0134e6523ea9b21ec899a42"
+  },
+  "5348798C5B44E415000190C3878C30E5": {
+    "uid": "5348798C5B44E415000190C3878C30E5",
+    "bink": "hunter/baked/art/event_sequences/ff/ff_a0008/bink/ff_a0008.bk2",
+    "bink_sha256": "dcf0d2f3991f99d05ce69d8d778d7f5f53514cabe96f8df8a1543031c6866a42",
+    "turns": [
+      {
+        "at": "21.133",
+        "stop": "22.5",
+        "zh": "掩护我！",
+        "en": "Cover me!"
+      },
+      {
+        "at": "34.667",
+        "stop": "35.667",
+        "zh": "我们得……",
+        "en": "We need..."
+      }
+    ],
+    "duration": "47.708000",
+    "file": "TD2-FoundFootage-08-enUS.webm",
+    "bytes": 9799852,
+    "content_sha256": "40b6a287ae8e4d03a41a733b22f77e4319a314ac0dfcfa5706fd280ead76490d",
+    "asset_ref": "video-found-footage-08",
+    "frames": 1431,
+    "master_sha256": "d6bd70a33e13943a6884522ee01a8bc09629d93e913b125e963a956d30d240a4",
+    "subtitle_source": {
+      "package": "rogue/game system data/juice/binksubtitles/ff_a0008.mbinksub"
+    },
+    "english_pcm_sha256": "8a33ab97205d35d9a13e124f4d501739b3587b4b007d23787d80a7737eb5e553"
+  },
+  "40E4B1026A95409B000CEC8DE324F324": {
+    "uid": "40E4B1026A95409B000CEC8DE324F324",
+    "bink": "hunter/baked/art/event_sequences/ff/ff_g1024_dlciii_poltergeist_01/ff_g1024_dlciii_poltergeist_01.bk2",
+    "bink_sha256": "7e71dfd0f4e21f8d05c25a7176915fa3e63640a5fdf3cecbe249bcb53352a139",
+    "turns": [
+      {
+        "at": "0.067",
+        "stop": "0.767",
+        "zh": "<span class=\"sd-aside\">&#91;咔哒声&#93;</span>",
+        "en": "<span class=\"sd-aside\">&#91;click&#93;</span>"
+      },
+      {
+        "at": "0.8",
+        "stop": "3.167",
+        "zh": "<span class=\"sd-aside\">&#91;静电声&#93;</span>",
+        "en": "<span class=\"sd-aside\">&#91;static&#93;</span>"
+      },
+      {
+        "at": "6.233",
+        "stop": "7.967",
+        "zh": "<span class=\"sd-aside\">［哔哔声］</span>",
+        "en": "<span class=\"sd-aside\">&#91;beeping&#93;</span>"
+      },
+      {
+        "at": "8.0",
+        "stop": "9.4",
+        "zh": "<span class=\"sd-aside\">&#91;静电声&#93;</span>",
+        "en": "<span class=\"sd-aside\">&#91;static&#93;</span>"
+      },
+      {
+        "at": "9.433",
+        "stop": "11.133",
+        "zh": "<span class=\"sd-aside\">［哔哔声］</span>",
+        "en": "<span class=\"sd-aside\">&#91;beeping&#93;</span>"
+      }
+    ],
+    "duration": "30.041000",
+    "file": "TD2-FoundFootage-Poltergeist-enUS.webm",
+    "bytes": 9749884,
+    "content_sha256": "6a6f842b623e4c356c13fac16af85165d2652676c04dd82fff966359e16a96e2",
+    "asset_ref": "video-found-footage-poltergeist",
+    "frames": 901,
+    "master_sha256": "8c32cd7434802e04b69647cb951ac8470d12cea7608527678c5567e5142c4ca9",
+    "subtitle_source": {
+      "package": "rogue/game system data/juice/binksubtitles/ff_g1024_dlciii_poltergeist_01.mbinksub"
+    },
+    "english_pcm_sha256": "7313f96066986fc79fcc7bb0f8d9759d0167d8c4e2b359c7b2bf87fb6fbf3a81"
+  },
+  "40E4B1026A954132000CEC9602F574D9": {
+    "uid": "40E4B1026A954132000CEC9602F574D9",
+    "bink": "hunter/baked/art/event_sequences/ff/ff_g1026_dlciii_hallway_01/ff_g1026_dlciii_hallway_01.bk2",
+    "bink_sha256": "38b718556599ca5aa5605902197cc19393c97165e5d061eb5373ec66e5f2c0f3",
+    "turns": [
+      {
+        "at": "0.033",
+        "stop": "1.5",
+        "zh": "<span class=\"sd-aside\">&#91;咔哒声&#93;</span>",
+        "en": "<span class=\"sd-aside\">&#91;click&#93;</span>"
+      },
+      {
+        "at": "3.3",
+        "stop": "6.133",
+        "zh": "<span class=\"sd-aside\">［脚步声］</span>",
+        "en": "<span class=\"sd-aside\">&#91;footsteps&#93;</span>"
+      },
+      {
+        "at": "32.967",
+        "stop": "36.967",
+        "zh": "<span class=\"sd-aside\">［脚步声］</span>",
+        "en": "<span class=\"sd-aside\">&#91;footsteps&#93;</span>"
+      },
+      {
+        "at": "47.1",
+        "stop": "50.233",
+        "zh": "（惊慌的喘息声）",
+        "en": "<span class=\"sd-aside\">&#91;panicked breathing&#93;</span>"
+      },
+      {
+        "at": "50.267",
+        "stop": "51.7",
+        "zh": "<span class=\"sd-aside\">［喘气］</span>",
+        "en": "<span class=\"sd-aside\">&#91;gasp&#93;</span>"
+      }
+    ],
+    "duration": "55.008000",
+    "file": "TD2-FoundFootage-Hallway-enUS.webm",
+    "bytes": 9760674,
+    "content_sha256": "050b29a35bda49475e3439ca0e48dd5d97f472965e018701dc0a0ffc03f2045b",
+    "asset_ref": "video-found-footage-hallway",
+    "frames": 1650,
+    "master_sha256": "24692bd9fc1d857cc20042e247a5ca8284e0c113f1775cf784b1ceecd90783fe",
+    "subtitle_source": {
+      "package": "rogue/game system data/juice/binksubtitles/ff_g1026_dlciii_hallway_01.mbinksub"
+    },
+    "english_pcm_sha256": "a5f4660d9ebb4963dfb7cb839d71972374141e8c70347d7d2693363235d3817e"
+  },
+  "40E4B1026A9541E6000CEC9F5AB1EB9D": {
+    "uid": "40E4B1026A9541E6000CEC9F5AB1EB9D",
+    "bink": "hunter/baked/art/event_sequences/ff/ff_g1029_dlciii_pursuit_01/ff_g1029_dlciii_pursuit_01.bk2",
+    "bink_sha256": "afc68c3db34332ca05e105f536b94026eb683a52bbc94d990af1122cb6d4a816",
+    "turns": [
+      {
+        "at": "0.3",
+        "stop": "3.767",
+        "zh": "<span class=\"sd-aside\">［用力喘气］</span>",
+        "en": "<span class=\"sd-aside\">&#91;heavy breathing&#93;</span>"
+      },
+      {
+        "at": "4.2",
+        "stop": "7.333",
+        "zh": "<span class=\"sd-aside\">［脚步声］</span>",
+        "en": "<span class=\"sd-aside\">&#91;footsteps&#93;</span>"
+      },
+      {
+        "at": "17.5",
+        "stop": "19.3",
+        "zh": "<span class=\"sd-aside\">［低沉的怒吼声］</span>",
+        "en": "<span class=\"sd-aside\">&#91;growl&#93;</span>"
+      },
+      {
+        "at": "20.233",
+        "stop": "22.033",
+        "zh": "<span class=\"sd-aside\">［低沉的怒吼声］</span>",
+        "en": "<span class=\"sd-aside\">&#91;growl&#93;</span>"
+      },
+      {
+        "at": "22.2",
+        "stop": "24.2",
+        "zh": "（惊慌的喘息声）",
+        "en": "<span class=\"sd-aside\">&#91;panicked breathing&#93;</span>"
+      },
+      {
+        "at": "24.333",
+        "stop": "25.933",
+        "zh": "<span class=\"sd-aside\">［低沉的怒吼声］</span>",
+        "en": "<span class=\"sd-aside\">&#91;growl&#93;</span>"
+      },
+      {
+        "at": "28.0",
+        "stop": "29.4",
+        "zh": "<span class=\"sd-aside\">［低沉的怒吼声］</span>",
+        "en": "<span class=\"sd-aside\">&#91;growl&#93;</span>"
+      },
+      {
+        "at": "31.4",
+        "stop": "33.4",
+        "zh": "<span class=\"sd-aside\">［愤怒的咆哮声］</span>",
+        "en": "<span class=\"sd-aside\">&#91;roaring growl&#93;</span>"
+      },
+      {
+        "at": "33.667",
+        "stop": "35.667",
+        "zh": "<span class=\"sd-aside\">［呛住］</span>",
+        "en": "<span class=\"sd-aside\">&#91;choking&#93;</span>"
+      },
+      {
+        "at": "35.833",
+        "stop": "38.533",
+        "zh": "<span class=\"sd-aside\">［哔哔声］</span>",
+        "en": "<span class=\"sd-aside\">&#91;beeping&#93;</span>"
+      }
+    ],
+    "duration": "40.008000",
+    "file": "TD2-FoundFootage-Pursuit-enUS.webm",
+    "bytes": 9840648,
+    "content_sha256": "26bc4744e11edbc1904e74ee6e9391212a58c7d964ddf8b37f1f5ec10abfcb30",
+    "asset_ref": "video-found-footage-pursuit",
+    "frames": 1200,
+    "master_sha256": "8c9b60e704457a9ab88bec3446c683b18f97fecfc49f0f6d8adebf421b60b62f",
+    "subtitle_source": {
+      "package": "rogue/game system data/juice/binksubtitles/ff_g1029_dlciii_pursuit_01.mbinksub"
+    },
+    "english_pcm_sha256": "15961ad7a6aacb354f2d95a385fc938df2ab1522018fe9d7e0d4ce822779da0e"
+  },
+  "40E4B1026ABB9CDC0008C86E7505A449": {
+    "uid": "40E4B1026ABB9CDC0008C86E7505A449",
+    "bink": "hunter/baked/art/event_sequences/ff/ff_g1017/ff_g1017_dlciii_horrormovie.bk2",
+    "bink_sha256": "74d30e749ba1f3fc8629d1f6b3430d9ee81160a38a5fad6794bed2f1e6019050",
+    "turns": [
+      {
+        "at": "0.033",
+        "stop": "1.767",
+        "zh": "<span class=\"sd-aside\">&#91;工业音乐声&#93;</span>",
+        "en": "<span class=\"sd-aside\">&#91;industrial music&#93;</span>"
+      },
+      {
+        "at": "1.967",
+        "stop": "4.333",
+        "zh": "（惊慌的喘息声）",
+        "en": "<span class=\"sd-aside\">&#91;panicked breathing&#93;</span>"
+      },
+      {
+        "at": "4.433",
+        "stop": "6.0",
+        "zh": "<span class=\"sd-aside\">&#91;远处电锯的轰鸣声&#93;</span>",
+        "en": "<span class=\"sd-aside\">&#91;sounds of a chainsaw far away&#93;</span>"
+      },
+      {
+        "at": "6.1",
+        "stop": "6.833",
+        "zh": "<span class=\"sd-aside\">&#91;铁链的碰撞声&#93;</span>",
+        "en": "<span class=\"sd-aside\">&#91;chains clatter&#93;</span>"
+      },
+      {
+        "at": "6.833",
+        "stop": "8.9",
+        "zh": "<span class=\"sd-aside\">［呻吟］</span>",
+        "en": "<span class=\"sd-aside\">&#91;grunts&#93;</span>"
+      },
+      {
+        "at": "10.833",
+        "stop": "13.933",
+        "zh": "（惊慌的喘息声）",
+        "en": "<span class=\"sd-aside\">&#91;panicked breathing&#93;</span>"
+      },
+      {
+        "at": "15.2",
+        "stop": "17.2",
+        "zh": "<span class=\"sd-aside\">&#91;大门的哐当声&#93;</span>",
+        "en": "<span class=\"sd-aside\">&#91;gate clatters&#93;</span>"
+      },
+      {
+        "at": "17.467",
+        "stop": "19.467",
+        "zh": "<span class=\"sd-aside\">&#91;电锯运转&#93;</span>",
+        "en": "<span class=\"sd-aside\">&#91;chainsaw revs&#93;</span>"
+      },
+      {
+        "at": "21.533",
+        "stop": "23.533",
+        "zh": "<span class=\"sd-aside\">&#91;电锯的轰鸣声&#93;</span>",
+        "en": "<span class=\"sd-aside\">&#91;chainsaw&#93;</span>"
+      },
+      {
+        "at": "24.3",
+        "stop": "26.3",
+        "zh": "<span class=\"sd-aside\">&#91;电锯的轰鸣声&#93;</span>",
+        "en": "<span class=\"sd-aside\">&#91;chainsaw&#93;</span>"
+      },
+      {
+        "at": "26.9",
+        "stop": "28.1",
+        "zh": "<span class=\"sd-aside\">&#91;铁链的碰撞声&#93;</span>",
+        "en": "<span class=\"sd-aside\">&#91;chains clatter&#93;</span>"
+      },
+      {
+        "at": "29.5",
+        "stop": "30.767",
+        "zh": "<span class=\"sd-aside\">&#91;电锯运转&#93;</span>",
+        "en": "<span class=\"sd-aside\">&#91;chainsaw revs&#93;</span>"
+      },
+      {
+        "at": "30.8",
+        "stop": "32.233",
+        "zh": "（凶手的咕哝声）",
+        "en": "<span class=\"sd-aside\">&#91;murderer grunts&#93;</span>"
+      },
+      {
+        "at": "33.033",
+        "stop": "35.033",
+        "zh": "<span class=\"sd-aside\">&#91;持续的工业音乐声&#93;</span>",
+        "en": "<span class=\"sd-aside\">&#91;industrial music continues&#93;</span>"
+      },
+      {
+        "at": "40.267",
+        "stop": "42.9",
+        "zh": "<span class=\"sd-aside\">&#91;电锯的轰鸣声&#93;</span>",
+        "en": "<span class=\"sd-aside\">&#91;chainsaw&#93;</span>"
+      },
+      {
+        "at": "48.367",
+        "stop": "50.367",
+        "zh": "<span class=\"sd-aside\">&#91;远处电锯运转&#93;</span>",
+        "en": "<span class=\"sd-aside\">&#91;chainsaw revs far away&#93;</span>"
+      },
+      {
+        "at": "50.767",
+        "stop": "52.767",
+        "zh": "（沉默）",
+        "en": "<span class=\"sd-aside\">&#91;silence&#93;</span>"
+      },
+      {
+        "at": "53.033",
+        "stop": "55.033",
+        "zh": "<span class=\"sd-aside\">&#91;音乐声渐渐停下&#93;</span>",
+        "en": "<span class=\"sd-aside\">&#91;music falls silent&#93;</span>"
+      },
+      {
+        "at": "56.4",
+        "stop": "58.833",
+        "zh": "<span class=\"sd-aside\">&#91;电锯的轰鸣声&#93;</span>",
+        "en": "<span class=\"sd-aside\">&#91;chainsaw&#93;</span>"
+      },
+      {
+        "at": "59.467",
+        "stop": "61.467",
+        "zh": "（凶手的咕哝声）",
+        "en": "<span class=\"sd-aside\">&#91;murderer grunts&#93;</span>"
+      },
+      {
+        "at": "63.767",
+        "stop": "64.8",
+        "zh": "（大叫）",
+        "en": "<span class=\"sd-aside\">&#91;screams&#93;</span>"
+      },
+      {
+        "at": "64.8",
+        "stop": "66.867",
+        "zh": "（凶手的笑声）",
+        "en": "<span class=\"sd-aside\">&#91;murderer laughs&#93;</span>"
+      },
+      {
+        "at": "67.933",
+        "stop": "70.233",
+        "zh": "<span class=\"sd-aside\">&#91;电锯运转&#93;</span>",
+        "en": "<span class=\"sd-aside\">&#91;chainsaw revs&#93;</span>"
+      },
+      {
+        "at": "73.767",
+        "stop": "75.333",
+        "zh": "<span class=\"sd-aside\">&#91;电锯的轰鸣声&#93;</span>",
+        "en": "<span class=\"sd-aside\">&#91;chainsaw&#93;</span>"
+      },
+      {
+        "at": "75.333",
+        "stop": "76.567",
+        "zh": "（大叫）",
+        "en": "<span class=\"sd-aside\">&#91;screams&#93;</span>"
+      }
+    ],
+    "duration": "76.975000",
+    "file": "TD2-FoundFootage-TheJutlandButcher-enUS.webm",
+    "bytes": 9746902,
+    "content_sha256": "b8aec279351ce0bcc21c8a2cbe1d15f24d1c1995363652a2637074d8d6033ecd",
+    "asset_ref": "video-found-footage-thejutlandbutcher",
+    "frames": 2309,
+    "master_sha256": "fd74af20918b7aa15b50f9a71dbf3b25900076f3eb028902dd8db2e7e8fd8be8",
+    "subtitle_source": {
+      "package": "hunter/game system data/juice/binksubtitles/pcs_g1017_dlciii_horror_movie_clean.mbinksub",
+      "reference": "hunter/baked/ui/videos/pcs_g1017_dlciii_horror_movie_clean.bk2",
+      "sha256": "65cae3b907d48bcc6f766c1be633d42eb4653f84d1bfcddb101e86de85ac7ee8"
+    },
+    "english_pcm_sha256": "99dbe28b37d9dbe2bf56100a6f174f3292bb011d55ba06a33a122a5ccb40e7c1"
+  },
+  "A719E914671779F4000C601A7B851E3F": {
+    "uid": "A719E914671779F4000C601A7B851E3F",
+    "bink": "hunter/baked/art/event_sequences/ff/ff_e0020/bink/ff_e0020_deepfake_01.bk2",
+    "bink_sha256": "d2ad4ca931411fb6a3fa399cd35fb3363c15370798662e969ae8562fae7b28cd",
+    "turns": [
+      {
+        "at": "1.0",
+        "stop": "2.367",
+        "zh": "<span class=\"sd-aside\">［哔哔声］</span>",
+        "en": "<span class=\"sd-aside\">&#91;beeping&#93;</span>"
+      },
+      {
+        "at": "2.533",
+        "stop": "7.0",
+        "who": "艾伦·基纳",
+        "zh": "快向我宣誓尽忠，否则后果自负。",
+        "en": "Swear your fealty to me, or face the consequences."
+      },
+      {
+        "at": "7.033",
+        "stop": "7.733",
+        "who": "马修·格兰特",
+        "zh": "停！",
+        "en": "Cut!"
+      },
+      {
+        "at": "7.833",
+        "stop": "9.667",
+        "who": "艾伦·基纳演员",
+        "zh": "什什什么？",
+        "en": "Whaaaat?"
+      },
+      {
+        "at": "9.8",
+        "stop": "13.3",
+        "who": "马修·格兰特",
+        "zh": "你做得很棒。不过台词<br>是‘效忠’而不是‘尽忠’。",
+        "en": "You're doing great, just the line<br>is 'loyalty', not 'fealty'."
+      },
+      {
+        "at": "13.967",
+        "stop": "16.1",
+        "who": "艾伦·基纳演员",
+        "zh": "没错。但我说什么来着？",
+        "en": "Right. But what did I say?"
+      },
+      {
+        "at": "16.467",
+        "stop": "17.333",
+        "zh": "<span class=\"sd-aside\">［电火花噪声］</span>",
+        "en": "<span class=\"sd-aside\">&#91;electric noises&#93;</span>"
+      },
+      {
+        "at": "17.367",
+        "stop": "20.1",
+        "who": "马修·格兰特",
+        "zh": "“尽忠”。除此之外，都很完美。",
+        "en": "'Fealty'. Other than that, it's perfect."
+      },
+      {
+        "at": "20.167",
+        "stop": "24.333",
+        "who": "马修·格兰特",
+        "zh": "只是，呃……“尽忠”这里，让他听着像个<br>中世纪的封建领主，而，呃……",
+        "en": "It's just, uh... 'Fealty' makes him sound like<br>a medieval feudal lord, and, uh..."
+      },
+      {
+        "at": "24.467",
+        "stop": "25.933",
+        "who": "马修·格兰特",
+        "zh": "你知道的，他还没到那种程度。",
+        "en": "You know, he's not that far gone."
+      },
+      {
+        "at": "26.1",
+        "stop": "27.967",
+        "who": "艾伦·基纳演员",
+        "zh": "<span class=\"sd-aside\">&#91;窃笑&#93;</span>还不行。",
+        "en": "<span class=\"sd-aside\">&#91;chuckles&#93;</span> Not yet."
+      },
+      {
+        "at": "28.367",
+        "stop": "29.933",
+        "who": "马修·格兰特",
+        "zh": "是吧？呃……",
+        "en": "Right? Uh..."
+      },
+      {
+        "at": "30.033",
+        "stop": "31.6",
+        "who": "马修·格兰特",
+        "zh": "是吧？那好，我们，呃，我们再来一遍。",
+        "en": "Right. Okay, let's, uh, let's go again."
+      },
+      {
+        "at": "31.733",
+        "stop": "33.1",
+        "zh": "<span class=\"sd-aside\">［哔哔声］</span>",
+        "en": "<span class=\"sd-aside\">&#91;beeping&#93;</span>"
+      },
+      {
+        "at": "34.2",
+        "stop": "38.7",
+        "who": "艾伦·基纳",
+        "zh": "快向我宣誓效忠，否则后果自负。",
+        "en": "Swear your loyalty to me, or face the consequences."
+      },
+      {
+        "at": "38.833",
+        "stop": "40.267",
+        "who": "平民",
+        "zh": "去你妈的，基纳！",
+        "en": "Fuck you, Keener!"
+      },
+      {
+        "at": "40.733",
+        "stop": "42.233",
+        "zh": "<span class=\"sd-aside\">［开火声］</span>",
+        "en": "<span class=\"sd-aside\">&#91;gun fires&#93;</span>"
+      },
+      {
+        "at": "43.2",
+        "stop": "44.433",
+        "zh": "<span class=\"sd-aside\">［水声］</span>",
+        "en": "<span class=\"sd-aside\">&#91;splashing sound&#93;</span>"
+      },
+      {
+        "at": "45.133",
+        "stop": "46.7",
+        "who": "马修·格兰特",
+        "zh": "停。呃，好吧……<span class=\"sd-aside\">［叹气］</span>",
+        "en": "Cut. Uh, alright... <span class=\"sd-aside\">&#91;sighs&#93;</span>"
+      },
+      {
+        "at": "46.933",
+        "stop": "51.433",
+        "who": "马修·格兰特",
+        "zh": "大家都知道该干什么吧。来吧，呃，重置一下，<br>再给我们的平民弄辆车和新衣服来。",
+        "en": "We know what we need to do. Let's, uh, reset, bring in<br>another car and a new wardrobe for our civvie."
+      },
+      {
+        "at": "54.9",
+        "stop": "55.933",
+        "zh": "<span class=\"sd-aside\">［电火花噪声］</span>",
+        "en": "<span class=\"sd-aside\">&#91;electric noises&#93;</span>"
+      },
+      {
+        "at": "56.233",
+        "stop": "56.867",
+        "zh": "<span class=\"sd-aside\">［哔噼］</span>",
+        "en": "<span class=\"sd-aside\">&#91;beep&#93;</span>"
+      }
+    ],
+    "duration": "57.341000",
+    "file": "TD2-FoundFootage-Vir01-enUS.webm",
+    "bytes": 9693386,
+    "content_sha256": "8bb10da3958dd88b9db4b92fc0edf72156791efee7b68b5e6ddd82b4d3c57986",
+    "asset_ref": "video-found-footage-vir01",
+    "frames": 1720,
+    "master_sha256": "feb7e4bf00488c70af10d78a60df743fffc14855a0b2193e545cd1d47256c245",
+    "subtitle_source": {
+      "package": "rogue/game system data/juice/binksubtitles/ff_e0020_deepfake_01.mbinksub"
+    },
+    "english_pcm_sha256": "9199d2296fe61b67f2b3d1da9a30cb0957d586b7c012663848f837056099c860"
+  },
+  "A719E91467177A75000C601E0C343F70": {
+    "uid": "A719E91467177A75000C601E0C343F70",
+    "bink": "hunter/baked/ui/videos/ff_e0021_friends_02.bk2",
+    "bink_sha256": "a7e6c47bf692847905ad05920de69943a2e8323693742215434a79a1afa34838",
+    "turns": [
+      {
+        "at": "2.033",
+        "stop": "4.767",
+        "who": "莎拉·莫瑞提",
+        "zh": "你很清楚我都不知道自己在干什么，对吧？",
+        "en": "You know that I have no idea what I'm doing, right?"
+      },
+      {
+        "at": "4.8",
+        "stop": "6.833",
+        "who": "狄奥·帕内尔",
+        "zh": "上手前谁也不知道。",
+        "en": "No one does, until they do it."
+      },
+      {
+        "at": "6.867",
+        "stop": "9.767",
+        "who": "狄奥·帕内尔",
+        "zh": "好嘞，我拧紧这个螺栓时<br>你保持稳定就没问题了。",
+        "en": "Alright, just hold this steady while I<br>tighten this bolt and we should be good to go."
+      },
+      {
+        "at": "9.8",
+        "stop": "12.867",
+        "who": "莎拉·莫瑞提",
+        "zh": "好吧，你能快点吗？我……<br>我不知道还能坚持多久了。",
+        "en": "Okay, can you hurry up? I... I don't know<br>how much longer I can hold this thing."
+      },
+      {
+        "at": "12.933",
+        "stop": "13.667",
+        "who": "狄奥·帕内尔",
+        "zh": "<span class=\"sd-aside\">［咕哝声］</span>",
+        "en": "<span class=\"sd-aside\">&#91;grunts&#93;</span>"
+      },
+      {
+        "at": "13.767",
+        "stop": "15.533",
+        "who": "狄奥·帕内尔",
+        "zh": "我这边结束了，谢谢你。",
+        "en": "I'm done. Thank you."
+      },
+      {
+        "at": "16.4",
+        "stop": "17.067",
+        "who": "狄奥·帕内尔",
+        "zh": "<span class=\"sd-aside\">［叹气］</span>",
+        "en": "<span class=\"sd-aside\">&#91;sighs&#93;</span>"
+      },
+      {
+        "at": "17.133",
+        "stop": "18.433",
+        "who": "莎拉·莫瑞提",
+        "zh": "下一步呢？",
+        "en": "What's next?"
+      },
+      {
+        "at": "18.5",
+        "stop": "18.867",
+        "who": "狄奥·帕内尔",
+        "zh": "没什么。",
+        "en": "Nothing."
+      },
+      {
+        "at": "19.867",
+        "stop": "20.433",
+        "zh": "<span class=\"sd-aside\">［开关咔哒声］</span>",
+        "en": "<span class=\"sd-aside\">&#91;switch clicks&#93;</span>"
+      },
+      {
+        "at": "20.433",
+        "stop": "21.267",
+        "zh": "<span class=\"sd-aside\">［发电机嗡鸣］</span>",
+        "en": "<span class=\"sd-aside\">&#91;generator humms&#93;</span>"
+      },
+      {
+        "at": "21.267",
+        "stop": "21.833",
+        "zh": "<span class=\"sd-aside\">［灯泡闪烁］</span>",
+        "en": "<span class=\"sd-aside\">&#91;lightbulbs flicker&#93;</span>"
+      },
+      {
+        "at": "21.933",
+        "stop": "22.7",
+        "who": "莎拉·莫瑞提",
+        "zh": "<span class=\"sd-aside\">［吃惊地笑］</span>",
+        "en": "<span class=\"sd-aside\">&#91;surprised laugh&#93;</span>"
+      },
+      {
+        "at": "22.833",
+        "stop": "23.733",
+        "who": "狄奥·帕内尔",
+        "zh": "<span class=\"sd-aside\">［满足地笑］</span>",
+        "en": "<span class=\"sd-aside\">&#91;satisfied laughter&#93;</span>"
+      },
+      {
+        "at": "25.733",
+        "stop": "26.967",
+        "who": "莎拉·莫瑞提",
+        "zh": "这可真美。",
+        "en": "This is really beautiful."
+      },
+      {
+        "at": "27.033",
+        "stop": "27.5",
+        "who": "狄奥·帕内尔",
+        "zh": "什么？",
+        "en": "Yeah?"
+      },
+      {
+        "at": "28.3",
+        "stop": "29.333",
+        "who": "狄奥·帕内尔",
+        "zh": "你觉得马拉尔会喜欢吗？",
+        "en": "Think Maral will like it?"
+      },
+      {
+        "at": "31.0",
+        "stop": "31.667",
+        "who": "莎拉·莫瑞提",
+        "zh": "她会爱上这里的。",
+        "en": "She'll love it."
+      },
+      {
+        "at": "33.2",
+        "stop": "35.433",
+        "who": "狄奥·帕内尔",
+        "zh": "我……你明白么，我不敢相信<br>自己就要当爸爸了。",
+        "en": "I... You know, I can't believe<br>I'm gonna be a dad."
+      },
+      {
+        "at": "35.467",
+        "stop": "38.167",
+        "who": "莎拉·莫瑞提",
+        "zh": "唔，难以置信，<br>你居然会向她求婚。",
+        "en": "Mmmm, I can't believe you're<br>going to ask her to marry you."
+      },
+      {
+        "at": "38.167",
+        "stop": "39.3",
+        "who": "狄奥·帕内尔",
+        "zh": "什么，你觉得她不会同意？",
+        "en": "What, you think she won't say yes?"
+      },
+      {
+        "at": "39.3",
+        "stop": "40.733",
+        "who": "莎拉·莫瑞提",
+        "zh": "哦，她会同意的！",
+        "en": "Oh, she'll say yes!"
+      },
+      {
+        "at": "40.767",
+        "stop": "41.8",
+        "who": "莎拉·莫瑞提",
+        "zh": "你已经把她肚子搞大了。",
+        "en": "You already knocked her up."
+      },
+      {
+        "at": "41.867",
+        "stop": "45.267",
+        "who": "莎拉·莫瑞提",
+        "zh": "没人会想当一个孩子爹<br>臭名昭著的单亲妈妈。",
+        "en": "No one wants to be a single mom<br>with a notorious baby daddy."
+      },
+      {
+        "at": "45.3",
+        "stop": "47.967",
+        "who": "狄奥·帕内尔",
+        "zh": "<span class=\"sd-aside\">［嘲弄］</span>喂喂喂，我可没有臭名昭著。",
+        "en": "<span class=\"sd-aside\">&#91;scoffs&#93;</span> Excuse me, I'm not notorious."
+      }
+    ],
+    "duration": "48.774000",
+    "file": "TD2-FoundFootage-Vir02-enUS.webm",
+    "bytes": 9800987,
+    "content_sha256": "354ba730ebd626585a5e25b71670920e22fdee7ef0e643c6b4b2007ecd948121",
+    "asset_ref": "video-found-footage-vir02",
+    "frames": 1463,
+    "master_sha256": "c6c6372608af5033a140930148568260e258e311f1336a77be35e8bcafb13e9a",
+    "subtitle_source": {
+      "package": "rogue/game system data/juice/binksubtitles/ff_e0021_friends_02.mbinksub"
+    },
+    "english_pcm_sha256": "74fc33b2ae8224337e0301c6aa697e2b521ba302ec95b90a4f665e9152a4b83a"
+  },
+  "A719E91467177ABB000C60228B4695BD": {
+    "uid": "A719E91467177ABB000C60228B4695BD",
+    "bink": "hunter/baked/ui/videos/ff_e0022_tech_03.bk2",
+    "bink_sha256": "2339a6519a35f00dd3878ada16ffe4473d0260fc838917c288ba8f477fcfcf44",
+    "turns": [
+      {
+        "at": "0.033",
+        "stop": "1.2",
+        "zh": "<span class=\"sd-aside\">［摄像无人机嗡鸣］</span>",
+        "en": "<span class=\"sd-aside\">&#91;camera drone humms&#93;</span>"
+      },
+      {
+        "at": "1.4",
+        "stop": "2.467",
+        "who": "理查·丹佛斯",
+        "zh": "他们都不会怀疑吗？",
+        "en": "They didn't suspect anything?"
+      },
+      {
+        "at": "2.467",
+        "stop": "4.633",
+        "who": "莎拉·莫瑞提",
+        "zh": "<span class=\"sd-aside\">［讥讽］</span>他们把叛变装备<br>丢得到处都是。",
+        "en": "<span class=\"sd-aside\">&#91;scoffs&#93;</span> They leave Rogue Tech<br>laying around everywhere."
+      },
+      {
+        "at": "4.7",
+        "stop": "6.433",
+        "who": "莎拉·莫瑞提",
+        "zh": "丢一两盒是不会<br>有人发现的。",
+        "en": "No one's gonna<br>miss a box or two."
+      },
+      {
+        "at": "6.967",
+        "stop": "7.6",
+        "zh": "<span class=\"sd-aside\">［盒子打开］</span>",
+        "en": "<span class=\"sd-aside\">&#91;box opens&#93;</span>"
+      },
+      {
+        "at": "7.967",
+        "stop": "8.933",
+        "who": "理查·丹佛斯",
+        "zh": "哈，还真是走运。",
+        "en": "Hah, lucky us."
+      },
+      {
+        "at": "9.0",
+        "stop": "9.6",
+        "who": "莎拉·莫瑞提",
+        "zh": "唔。",
+        "en": "Mmmm."
+      },
+      {
+        "at": "11.0",
+        "stop": "11.733",
+        "who": "理查·丹佛斯",
+        "zh": "那另一件事呢？",
+        "en": "The other thing?"
+      },
+      {
+        "at": "11.733",
+        "stop": "12.567",
+        "who": "莎拉·莫瑞提",
+        "zh": "没门。",
+        "en": "No way."
+      },
+      {
+        "at": "14.2",
+        "stop": "15.1",
+        "who": "理查·丹佛斯",
+        "zh": "娜塔一定会很失望的。",
+        "en": "Nat will be disappointed."
+      },
+      {
+        "at": "15.1",
+        "stop": "16.6",
+        "who": "莎拉·莫瑞提",
+        "zh": "好吧，我什么忙都帮不上。",
+        "en": "Well, there's nothing I can do."
+      },
+      {
+        "at": "16.6",
+        "stop": "19.5",
+        "who": "莎拉·莫瑞提",
+        "zh": "存放阿默斯特打印机<br>的库房只有一把钥匙。",
+        "en": "There's only one key to the vault<br>where they keep the Amherst printer."
+      },
+      {
+        "at": "20.167",
+        "stop": "22.567",
+        "who": "莎拉·莫瑞提",
+        "zh": "钥匙就拴在<br>狄奥的脖链上。",
+        "en": "That key is on a chain<br>around Theo's neck."
+      },
+      {
+        "at": "22.6",
+        "stop": "24.567",
+        "who": "莎拉·莫瑞提",
+        "zh": "唯一可能拿到的人<br>就是马拉尔。",
+        "en": "Only person that might be<br>able to get it is Maral."
+      },
+      {
+        "at": "24.8",
+        "stop": "25.633",
+        "who": "理查·丹佛斯",
+        "zh": "你能把她招过来吗？",
+        "en": "Can you recruit her?"
+      },
+      {
+        "at": "25.833",
+        "stop": "26.433",
+        "who": "莎拉·莫瑞提",
+        "zh": "不。",
+        "en": "No."
+      },
+      {
+        "at": "27.267",
+        "stop": "29.367",
+        "who": "莎拉·莫瑞提",
+        "zh": "她爱得太深，<br>是不会背叛他的。",
+        "en": "She loves him too<br>much to betray him."
+      },
+      {
+        "at": "30.733",
+        "stop": "32.5",
+        "who": "莎拉·莫瑞提",
+        "zh": "我们只要有些耐心。",
+        "en": "We just have to be patient."
+      },
+      {
+        "at": "32.5",
+        "stop": "35.067",
+        "who": "莎拉·莫瑞提",
+        "zh": "他上次出城时<br>把钥匙给了坎多。",
+        "en": "Last time he went out of town<br>he gave the key to Kandel."
+      },
+      {
+        "at": "35.067",
+        "stop": "37.333",
+        "who": "莎拉·莫瑞提",
+        "zh": "从医生身上取走钥匙<br>要比从特工那儿轻松得多。",
+        "en": "Much easier to get the key<br>off the doc than an agent."
+      },
+      {
+        "at": "38.1",
+        "stop": "40.033",
+        "who": "理查·丹佛斯",
+        "zh": "好吧，那我们就给他一个<br>出城的理由。",
+        "en": "Well, let's give him a reason<br>to get out of town."
+      },
+      {
+        "at": "40.133",
+        "stop": "41.7",
+        "zh": "<span class=\"sd-aside\">［摄像无人机嗡鸣］</span>",
+        "en": "<span class=\"sd-aside\">&#91;camera drone humms&#93;</span>"
+      }
+    ],
+    "duration": "42.141000",
+    "file": "TD2-FoundFootage-Vir03-enUS.webm",
+    "bytes": 9887365,
+    "content_sha256": "d44e0fb027ae4e26ab4b0889c7bad587db4370487da0d2e39484e7fc9d6554d2",
+    "asset_ref": "video-found-footage-vir03",
+    "frames": 1264,
+    "master_sha256": "747c17d4ea7db99b0f53a4900c0c015547f41ff9250ac4c8a51eba71a24209b2",
+    "subtitle_source": {
+      "package": "rogue/game system data/juice/binksubtitles/ff_e0022_tech_03.mbinksub"
+    },
+    "english_pcm_sha256": "647806c3b6378a82188aa278e7a766605400961eb8bdff8f552830810151a9bc"
+  }
+}

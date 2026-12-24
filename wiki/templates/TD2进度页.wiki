@@ -1,0 +1,3 @@
+<noinclude>参数 1 为栏目：进度、收藏品或功勋。参数 2 为收藏品分类，参数 3 为其中一个小节，小节页写出这一组的全部录音与字幕。</noinclude><includeonly>__NOTOC__<div class="td2-topic td2-article td2-control-palette">
+{{#invoke:TD2进度|page|栏目={{{1|}}}|分类={{{2|}}}|小节={{{3|}}}}}
+</div></includeonly>

@@ -35,7 +35,7 @@ let I, units, by, traits, active, card, requestId=0, frameId=0, statsId=0, f='',
 let view=0, asset='', shape={}, pins=[], blocked=true, selected=null, preview=null, step=0, loaded=false;
 let showMarks=true, tip=null;
 const hiddenPins=new Set();
-let role='',chosenRank='',diff=1,party=1;
+let role='',chosenRank,diff,party;
 const capacity=()=>Math.min(5,Math.max(2,Math.floor((root.clientWidth+7)/192)));
 const sections={common:'通用兵种',exclusive:'势力特有',machine:'机械单位',device:'部署装置'};
 let batch=capacity();
@@ -63,6 +63,7 @@ const panel=(title,body,cls='')=>body?'<section class="ea-panel '+cls+'"><h3>'+t
 const tag=(v,cls='')=>usable(v)?'<span class="td2-resource-tag '+cls+'">'+html(v)+'</span>':'';
 function init(data) {
   I=data;traits=new Set(I.enabled);
+  resetTrial();
   const {factions,classes,names,roles,tags,size,metricsPerFile}=I;
   const start=I.units[I.start][0];
   // Redirects point into this exact order. Build-time exclusions already ran.
@@ -196,28 +197,31 @@ function tile(list){
 }
 function results(){
   const list=buckets(),limit=capacity(), boss=group==='named';
-  const chosen=list.findIndex(g=>g.includes(active)),focus=document.activeElement?.closest('#ea-results button');
+  const focus=document.activeElement?.closest('#ea-results button');
   q('#ea-total').innerHTML='共 <b>'+list.length+'</b> '+(boss?'位':group?'类':'项');
   if(!has('search')){
     q('#ea-results').innerHTML=selectBox('ea-simple','选择兵种',list.map(g=>choice(preferred(g).id,title(g[0]),g.includes(active)?preferred(g).id:'')).join(''));return;
   }
+  const grouped=!word&&!group&&has('tier');
+  const grids=grouped?[1,2,3,4].map(n=>list.filter(g=>tierOrder(g)===n)).filter(rows=>rows.length):[list];
   const expand=q('[data-expand]');
-  expand.hidden=list.length<=limit;
+  expand.hidden=grids.length<=1&&list.length<=limit;
   expand.setAttribute('aria-expanded',expanded);
   expand.textContent=expanded?'收起':'展开';
   const grid=items=>'<div class="ea-cards">'+items.map(tile).join('')+'</div>';
-  const shown=list.slice(0,limit);
-  if(chosen>=limit)shown[limit-1]=list[chosen];
   let body='';
   if(!list.length)body='<p>没有匹配的敌人</p>';
-  else if(expanded&&!word&&!group&&has('tier')){
-    for(const n of [1,2,3,4]){
-      const rows=list.filter(g=>tierOrder(g)===n);
-      if(!rows.length)continue;
+  else if(!expanded){
+    const chosen=list.find(g=>g.includes(active));
+    const rows=grids.find(items=>items.includes(chosen))||grids[0];
+    const start=Math.floor(Math.max(0,rows.indexOf(chosen))/limit)*limit;
+    body=grid(rows.slice(start,start+limit));
+  }else if(grouped){
+    for(const rows of grids){
       const caption=grade(rows[0][0])||'不计入品阶';
       body+='<h3>'+caption+' <small>'+rows.length+'</small></h3>'+grid(rows);
     }
-  }else body=grid(expanded?list:shown);
+  }else body=grid(list);
   const box=q('#ea-results');
   box.style.setProperty('--cols',limit);
   box.classList.toggle('is-open',expanded);
@@ -227,6 +231,12 @@ function results(){
 function reset(){
   clearQuery();f=cat=group='';expanded=false;
   if(has('search'))filters();
+}
+function resetTrial(){
+  chosenRank='';diff=4;party=4;
+}
+function trialRank(u,available){
+  return [chosenRank,'精英',u.r].find(rank=>available.includes(rank))||available[0]||'';
 }
 function change(){
   const list=buckets();
@@ -280,9 +290,9 @@ async function show(u){
   const token=++requestId;
   q('#ea-live').textContent='';q('#ea-main').hidden=false;delete root.dataset.ready;
   try {
-    const same=active?.a===u.a&&category(active)===category(u);
     const [model,marked,...ranks]=u.route||[];
-    const metric=(same?ranks[I.roles.indexOf(chosenRank)]:null)??ranks[I.roles.indexOf(u.r)]??ranks.find(n=>n!=null);
+    const rank=trialRank(u,I.roles.filter((_,i)=>ranks[i]!=null));
+    const metric=ranks[I.roles.indexOf(rank)];
     const angle=model===asset?step:0;
     if(model && !angle && portrait)portrait('art/'+model+'/0.webp').catch(()=>{});
     // Optional shards share the mount cache. Preserve the normal retry and fallback paths.
@@ -292,9 +302,8 @@ async function show(u){
       marked && request('art/'+model+'/'+angle+'.json').catch(()=>null)
     ]);
     if(token!==requestId)return;
-    if(!same)chosenRank='';
     active=u;card=group[u.id];root.dataset.current=u.id;
-    role=card.ranks?.[chosenRank]?chosenRank:card.ranks?.[u.r]?u.r:Object.keys(card.ranks||{})[0]||'';results();
+    role=trialRank(u,Object.keys(card.ranks||{}));results();
     switcher(u);
     q('#ea-name').innerHTML=(has('identity')?icon(which(u).icon,'ea-emblem'):'')+
       '<div class="ea-id"><div><h2>'+html(title(u))+'</h2>'+ (has('identity')&&u.en&&u.en!==title(u)?'<span lang="en">'+html(u.en)+'</span>':'')+'</div><div class="ea-badges">'+
@@ -803,7 +812,7 @@ listen('change', e=>{
 listen('click', e=>{
   const el=e.target.closest('button,[data-id]');if(!el)return;const d=el.dataset;
   if('turnBy' in d)yaw(step+Number(d.turnBy));
-  if('reset' in d){reset();chosenRank='';go(I.start);}
+  if('reset' in d){reset();resetTrial();go(I.start);}
   if('groupTab' in d){
     group=d.groupTab;
     all('[data-group-tab]').forEach(b=>b.setAttribute('aria-pressed',b===el));

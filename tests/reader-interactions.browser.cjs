@@ -101,11 +101,87 @@ async function checkListMotion(page) {
   await panel.evaluate(root => { root.remove(); document._td2NavboxMotion(); });
 }
 
+async function checkPanelMotion(page) {
+  await page.addInitScript(() => {
+    const animate = Element.prototype.animate;
+    window.fades = [];
+    Element.prototype.animate = function (...args) {
+      const animation = animate.apply(this, args);
+      if (this.parentElement?.matches('[data-panel],[data-td2-inspector-detail]')) window.fades.push(animation);
+      return animation;
+    };
+  });
+  report.panelMotion = {};
+  const tabs = page.locator('.td2-skill-tab [role=tab],.td2-inspector-choices [role=tab]');
+  for (const slug of ['brand-providence', 'weapon-acs12', 'skill-drone', 'skill-shield']) {
+    const checks = report.panelMotion[slug] = {};
+    const verify = async (name, index, animate = false) => {
+      const tab = tabs.nth(index);
+      await page.waitForFunction(el => el.getAttribute('aria-selected') === 'true', await tab.elementHandle());
+      const {actual, expected} = await tab.evaluate(tab => {
+        const panel = document.getElementById(tab.getAttribute('aria-controls'));
+        const children = Array.from(panel.children);
+        const expected = children.filter(node => {
+          const r = node.getBoundingClientRect();
+          return !node.hidden && r.width && r.height && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth;
+        }).slice(0, 8).map(node => children.indexOf(node));
+        const actual = window.fades.splice(0).map(({effect}) => {
+          const {duration, delay, easing} = effect.getTiming();
+          return [children.indexOf(effect.target), effect.getKeyframes().map(f => Number(f.opacity)), duration, delay, easing];
+        });
+        return {actual, expected};
+      });
+      if (animate) assert(expected.length > 0, slug + ' ' + name);
+      assert.deepEqual(actual, animate ? expected.map((child, i) => [child, [.4, 1], 115, i * 6, 'ease-out']) : [], slug + ' ' + name);
+      checks[name] = actual;
+    };
+    const url = base + slug + '.html';
+    await page.goto(url);
+    await verify('initial', 0);
+    await tabs.nth(1).evaluate(tab => tab.scrollIntoView({block:'center'}));
+    await tabs.nth(1).click();
+    await verify('click', 1, true);
+    await tabs.nth(1).click();
+    await verify('repeat', 1);
+    await tabs.nth(1).press('ArrowRight');
+    await verify('keyboard', 2, true);
+    await page.goBack();
+    await verify('back', 1);
+    await page.goForward();
+    await verify('forward', 2);
+    if (!slug.startsWith('skill-')) continue;
+    const fragment = await tabs.nth(1).getAttribute('aria-controls');
+    await page.goto(url + '?entry=1#' + encodeURIComponent(fragment));
+    await verify('deepLink', 1);
+    await page.locator('[data-panel]').nth(2).dispatchEvent('beforematch');
+    await verify('beforematch', 2);
+    await tabs.first().evaluate(tab => tab.click());
+    await verify('scriptClick', 0);
+    await tabs.first().press('ArrowRight');
+    await page.keyboard.press('ArrowRight');
+    await page.keyboard.press('ArrowLeft');
+    const rapid = await page.evaluate(() => window.fades.splice(0).map(a =>
+      [a.effect.target.parentElement.id, a.playState]));
+    const ids = await tabs.evaluateAll(nodes => nodes.map(tab => tab.getAttribute('aria-controls')));
+    assert.deepEqual(rapid.map(([id]) => id).filter((id, i) => !i || rapid[i-1][0] !== id), [ids[1], ids[2], ids[1]]);
+    assert(rapid.slice(0, rapid.findLastIndex(([id]) => id === ids[2]) + 1).every(([,state]) => state === 'idle'));
+    assert.equal(await page.locator('[data-panel]:not([hidden])').getAttribute('id'), ids[1]);
+    checks.rapid = rapid;
+    await page.emulateMedia({reducedMotion:'reduce'});
+    await tabs.first().click();
+    await verify('reduced', 0);
+    await page.emulateMedia({reducedMotion:'no-preference'});
+  }
+}
+
 async function check() {
   const assets = new Map(['reader.js', 'reader.css', 'skin.css', 'common.css', 'preview-collapsible.js'].map(name => [name, read(name)]));
   assert.equal(assets.get('reader.js'), fs.readFileSync(path.join(__dirname, '../ui/brand-sets/brand-sets.js'), 'utf8'), '请重建 Reader 预览');
   assets.set('context.js', read('page_actions_preview.js', __dirname));
   assets.set('skill-drone.html', roleFixture());
+  for (const slug of ['skill-shield', 'brand-providence', 'weapon-acs12']) {
+    assets.set(slug + '.html', read(slug + '.html'));
+  }
   assets.set('guide.html', read('guide.html'));
   assets.set('sections.html', '<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="common.css"><link rel="stylesheet" href="reader.css">' +
     '<main id="wiki-body"><aside id="toc"><ul><li><a href="#child">Child</a></li></ul></aside><div id="mw-content-text"></div></main><pre id="results"></pre>');
@@ -133,6 +209,7 @@ async function check() {
     await checkListMotion(page);
     await checkFixture(page, 'sections', 'reader_sections.browser.js', 'results');
     for (const name of ['equipment-index', 'weapon-index']) await checkFixture(page, name, 'navbox-highlight.browser.js', 'highlight-results');
+    await checkPanelMotion(page);
     assert.deepEqual(report.errors, []);
     report.passed = true;
   } finally {

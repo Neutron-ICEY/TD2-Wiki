@@ -1,0 +1,1525 @@
+{
+  "identity": {
+    "id": "10yearanniversary",
+    "uid": "E03CE5EA695E8804000389095F943C8B",
+    "start": 1772524800,
+    "finish": 1775116800,
+    "wrapper": "seasonwrapper/seasonwrapper_10_year_anniversary.mseasonwrapper",
+    "schedule": "scheduling/season_wrapper_schedule.mgameschedule",
+    "period_uid": "E03CE5EA695E89600003890FD2AB0DD5",
+    "name": "周年纪念活动",
+    "status": "approved",
+    "evidence": "season_wrapper_schedule · E03CE5EA695E89600003890FD2AB0DD5 · TenYear_Anniversary_EventPass · myTieredRewardSet = NULLREFERENCE · include rewards/tieredrewardset_10ya_seasonlevel.mtieredrewardset · tieredrewardset_10YA_eventpass · E03CE5EA695E988800038AFE34A1BF2D",
+    "pass": {
+      "uid": "E03CE5EA695E988800038AFE34A1BF2D",
+      "tracks": {
+        "Normal": {
+          "3": "E03CE5EA6977DEBC000373DC4E9B89AE",
+          "5": "E03CE5EA69780D310006F512C4B17D24",
+          "8": "E03CE5EA6977DEBC000373DC4E9B89AE",
+          "11": "E03CE5EA6977EFAE0003747CC307E5A6",
+          "13": "E03CE5EA6977DEBC000373DC4E9B89AE",
+          "15": "E03CE5EA695E9888000389C810E43AC3",
+          "16": "E03CE5EA6977EFAE0003747BF95A97CC",
+          "18": "E03CE5EA6977DEBC000373DC4E9B89AE",
+          "20": "E03CE5EA6977EFAE0003747A3D408D4B",
+          "23": "E03CE5EA6977DEBC000373DC4E9B89AE",
+          "25": "E03CE5EA69780D310006F50F057DF29E",
+          "28": "E03CE5EA6977DEBC000373DC4E9B89AE",
+          "31": "E03CE5EA6977F364000374D6EE1285B4",
+          "33": "E03CE5EA6977DEBC000373DC4E9B89AE",
+          "35": "E03CE5EA695E9888000389C810E43AC3",
+          "36": "E03CE5EA6977F364000374D35C011AAE",
+          "38": "E03CE5EA6977DEBC000373DC4E9B89AE",
+          "40": "E03CE5EA6977F364000374D42B6A73B7",
+          "41": "E03CE5EA69780D310006F5116611215F",
+          "43": "E03CE5EA6977DEBC000373DC4E9B89AE",
+          "45": "E03CE5EA6977F0AB000374951D320C56",
+          "46": "E03CE5EA69780D310006F510CE338D79",
+          "48": "E03CE5EA6977DEBC000373DC4E9B89AE"
+        },
+        "VIP": {
+          "1": "E03CE5EA6977EF5D0003747151176823",
+          "2": "B3CF2E925F7EC949000378808E1CB76D",
+          "4": "83ED36DA5F43CBF300036B0B06E5CA41",
+          "6": "E03CE5EA6977EF5D000374705583B049",
+          "7": "5348798C5F7591D90003628513B8F0B2",
+          "9": "E03CE5EA6977DE88000373D994A43A36",
+          "10": "E03CE5EA695E9888000389CEED741AED",
+          "12": "B3CF2E925F7EC949000378808E1CB76D",
+          "14": "83ED36DA5F43CBF300036B0B06E5CA41",
+          "17": "5348798C5F7591D90003628513B8F0B2",
+          "19": "E03CE5EA6977DE88000373D994A43A36",
+          "21": "E03CE5EA6977F364000374D115D3AE7F",
+          "22": "B3CF2E925F7EC949000378808E1CB76D",
+          "24": "83ED36DA5F43CBF300036B0B06E5CA41",
+          "26": "E03CE5EA6977F364000374CEE1EB2789",
+          "27": "5348798C5F7591D90003628513B8F0B2",
+          "29": "E03CE5EA6977DE88000373D994A43A36",
+          "30": "E03CE5EA6977F364000374CF48B73F6D",
+          "32": "B3CF2E925F7EC949000378808E1CB76D",
+          "34": "83ED36DA5F43CBF300036B0B06E5CA41",
+          "37": "5348798C5F7591D90003628513B8F0B2",
+          "39": "E03CE5EA6977DE88000373D994A43A36",
+          "42": "B3CF2E925F7EC949000378808E1CB76D",
+          "44": "83ED36DA5F43CBF300036B0B06E5CA41",
+          "47": "5348798C5F7591D90003628513B8F0B2",
+          "49": "E03CE5EA6977DE88000373D994A43A36",
+          "50": "E03CE5EA6977F0AB00037499956B7465"
+        }
+      },
+      "path": "rewards/tieredrewardset_10ya_seasonlevel.mtieredrewardset",
+      "shared": "rewards/tieredrewardsets/tieredrewardcommon_seasons.mtieredrewardset"
+    }
+  },
+  "source": {
+    "tiers": [
+      {
+        "level": 1,
+        "track": "VIP",
+        "uid": "E03CE5EA6977EF5D0003747151176823",
+        "path": "rewards/tieredrewardset_10ya_seasonlevel.mtieredrewardset",
+        "title": {
+          "guid": "E03CE5EA6977EF080003745E4E8AD2CF",
+          "zh": "医生制服"
+        },
+        "quality": "Orange",
+        "texture": "hunter/baked/ui/loose_images/seasonsrewards/rewards_player_outfit_mtx_rainbow6siege_defender_uniform_doc_pm_uni_y7_mtx_doc.dds",
+        "group": "E03CE5EA6977EE6B000374547ECEF85D"
+      },
+      {
+        "level": 2,
+        "track": "VIP",
+        "uid": "B3CF2E925F7EC949000378808E1CB76D",
+        "path": "rewards/tieredrewardsets/tieredrewardcommon_seasons.mtieredrewardset",
+        "title": {
+          "guid": "B3CF2E925F86F502000378C475C62ACD",
+          "zh": "优化材料贮藏箱"
+        },
+        "quality": "Orange",
+        "texture": "hunter/baked/ui/loose_images/seasonsrewards/rewards_season_cache_optimization.dds",
+        "group": "B3CF2E925F7EC96F00037881D2D34A7A"
+      },
+      {
+        "level": 3,
+        "track": "Normal",
+        "uid": "E03CE5EA6977DEBC000373DC4E9B89AE",
+        "path": "rewards/tieredrewardsets/tieredrewardcommon_seasons.mtieredrewardset",
+        "title": {
+          "guid": "E03CE5EA6977DEB1000373DAFFE6B9E3",
+          "zh": "周年纪念贮藏箱"
+        },
+        "quality": "Orange",
+        "texture": "hunter/baked/ui/loose_images/seasonsrewards/sealed_cache_10_year_anniversary_icon.dds",
+        "group": "E03CE5EA6977DF50000373E024C2450F"
+      },
+      {
+        "level": 4,
+        "track": "VIP",
+        "uid": "83ED36DA5F43CBF300036B0B06E5CA41",
+        "path": "rewards/tieredrewardsets/tieredrewardcommon_seasons.mtieredrewardset",
+        "title": {
+          "guid": "83ED36DA5F43CC2B00036B0FF17940E9",
+          "zh": "传承赛季贮藏箱"
+        },
+        "quality": "Orange",
+        "texture": "hunter/baked/ui/loose_images/seasonsrewards/rewards_season_cache_legacy.dds",
+        "group": "83ED36DA5EBBFCD90003620F802377A9"
+      },
+      {
+        "level": 5,
+        "track": "Normal",
+        "uid": "E03CE5EA69780D310006F512C4B17D24",
+        "path": "rewards/tieredrewardset_10ya_seasonlevel.mtieredrewardset",
+        "title": {
+          "guid": "E03CE5EA69780D040006F4FBE05BC275",
+          "zh": "换挡"
+        },
+        "quality": "Orange",
+        "texture": "hunter/baked/ui/loose_images/seasonsrewards/rewards_10ya_named_weapon.dds",
+        "group": "E03CE5EA69780DBB0006F5132EB28E2E"
+      },
+      {
+        "level": 6,
+        "track": "VIP",
+        "uid": "E03CE5EA6977EF5D000374705583B049",
+        "path": "rewards/tieredrewardset_10ya_seasonlevel.mtieredrewardset",
+        "title": {
+          "guid": "E03CE5EA6977EF0900037460F453509C",
+          "zh": "医生手套"
+        },
+        "quality": "Orange",
+        "texture": "hunter/baked/ui/loose_images/seasonsrewards/rewards_player_gear_mtx_rainbow6siege_defender_gloves_doc_pm_g_y7_mtx_doc.dds",
+        "group": "E03CE5EA6977EE4F0003745263D7A62B"
+      },
+      {
+        "level": 7,
+        "track": "VIP",
+        "uid": "5348798C5F7591D90003628513B8F0B2",
+        "path": "rewards/tieredrewardsets/tieredrewardcommon_seasons.mtieredrewardset",
+        "title": {
+          "guid": "B3CF2E925F86F4D1000378C20E738186",
+          "zh": "校准制作材料"
+        },
+        "quality": "Orange",
+        "texture": "hunter/baked/ui/loose_images/SeasonsRewards/rewards_season_cache_recalibration.dds",
+        "group": "B3CF2E925E84A0EE000376569E1F7910"
+      },
+      {
+        "level": 8,
+        "track": "Normal",
+        "uid": "E03CE5EA6977DEBC000373DC4E9B89AE",
+        "path": "rewards/tieredrewardsets/tieredrewardcommon_seasons.mtieredrewardset",
+        "title": {
+          "guid": "E03CE5EA6977DEB1000373DAFFE6B9E3",
+          "zh": "周年纪念贮藏箱"
+        },
+        "quality": "Orange",
+        "texture": "hunter/baked/ui/loose_images/seasonsrewards/sealed_cache_10_year_anniversary_icon.dds",
+        "group": "E03CE5EA6977DF50000373E024C2450F"
+      },
+      {
+        "level": 9,
+        "track": "VIP",
+        "uid": "E03CE5EA6977DE88000373D994A43A36",
+        "path": "rewards/tieredrewardsets/tieredrewardcommon_seasons.mtieredrewardset",
+        "title": {
+          "guid": "E03CE5EA6977DE4E000373D1CBC61D87",
+          "zh": "加强版传承赛季贮藏箱"
+        },
+        "quality": "Orange",
+        "texture": "hunter/baked/ui/loose_images/seasonsrewards/rewards_season_cache_premium_legacy.dds",
+        "group": "E03CE5EA6977DDE6000373CB9333BB97"
+      },
+      {
+        "level": 10,
+        "track": "VIP",
+        "uid": "E03CE5EA695E9888000389CEED741AED",
+        "path": "rewards/tieredrewardset_10ya_seasonlevel.mtieredrewardset",
+        "title": {
+          "guid": "E03CE5EA695E988800038984640ECCDD",
+          "zh": "医生头饰"
+        },
+        "quality": "Orange",
+        "texture": "hunter/baked/ui/loose_images/seasonsrewards/rewards_player_gear_mtx_rainbow6siege_defender_headgear_doc_pm_hg_y7_mtx_doc.dds",
+        "group": "E03CE5EA6977EE2F00037450BC47D208"
+      },
+      {
+        "level": 11,
+        "track": "Normal",
+        "uid": "E03CE5EA6977EFAE0003747CC307E5A6",
+        "path": "rewards/tieredrewardset_10ya_seasonlevel.mtieredrewardset",
+        "title": {
+          "guid": "E03CE5EA6977EF9100037472E1DDFCF6",
+          "zh": "IQ 制服"
+        },
+        "quality": "Orange",
+        "texture": "hunter/baked/ui/loose_images/seasonsrewards/rewards_player_outfit_mtx_rainbow6siege_attacker_uniform_iq_pm_uni_y7_mtx_iq.dds",
+        "group": "E03CE5EA6977EE8900037456214ED39C"
+      },
+      {
+        "level": 12,
+        "track": "VIP",
+        "uid": "B3CF2E925F7EC949000378808E1CB76D",
+        "path": "rewards/tieredrewardsets/tieredrewardcommon_seasons.mtieredrewardset",
+        "title": {
+          "guid": "B3CF2E925F86F502000378C475C62ACD",
+          "zh": "优化材料贮藏箱"
+        },
+        "quality": "Orange",
+        "texture": "hunter/baked/ui/loose_images/seasonsrewards/rewards_season_cache_optimization.dds",
+        "group": "B3CF2E925F7EC96F00037881D2D34A7A"
+      },
+      {
+        "level": 13,
+        "track": "Normal",
+        "uid": "E03CE5EA6977DEBC000373DC4E9B89AE",
+        "path": "rewards/tieredrewardsets/tieredrewardcommon_seasons.mtieredrewardset",
+        "title": {
+          "guid": "E03CE5EA6977DEB1000373DAFFE6B9E3",
+          "zh": "周年纪念贮藏箱"
+        },
+        "quality": "Orange",
+        "texture": "hunter/baked/ui/loose_images/seasonsrewards/sealed_cache_10_year_anniversary_icon.dds",
+        "group": "E03CE5EA6977DF50000373E024C2450F"
+      },
+      {
+        "level": 14,
+        "track": "VIP",
+        "uid": "83ED36DA5F43CBF300036B0B06E5CA41",
+        "path": "rewards/tieredrewardsets/tieredrewardcommon_seasons.mtieredrewardset",
+        "title": {
+          "guid": "83ED36DA5F43CC2B00036B0FF17940E9",
+          "zh": "传承赛季贮藏箱"
+        },
+        "quality": "Orange",
+        "texture": "hunter/baked/ui/loose_images/seasonsrewards/rewards_season_cache_legacy.dds",
+        "group": "83ED36DA5EBBFCD90003620F802377A9"
+      },
+      {
+        "level": 15,
+        "track": "Normal",
+        "uid": "E03CE5EA695E9888000389C810E43AC3",
+        "path": "rewards/tieredrewardset_10ya_seasonlevel.mtieredrewardset",
+        "title": {
+          "guid": "E03CE5EA695E98880003897E63639B4D",
+          "zh": "奇特贮藏箱"
+        },
+        "quality": "Exotic",
+        "texture": "hunter/baked/ui/loose_images/SeasonsRewards/rewards_season_cache_exotic.dds",
+        "group": "4F7DD4CF672C988400036CCCD83CAFFE"
+      },
+      {
+        "level": 16,
+        "track": "Normal",
+        "uid": "E03CE5EA6977EFAE0003747BF95A97CC",
+        "path": "rewards/tieredrewardset_10ya_seasonlevel.mtieredrewardset",
+        "title": {
+          "guid": "E03CE5EA6977EF910003747473C5551A",
+          "zh": "IQ 手套"
+        },
+        "quality": "Orange",
+        "texture": "hunter/baked/ui/loose_images/seasonsrewards/rewards_player_gear_mtx_rainbow6siege_attacker_gloves_iq_pm_g_y7_mtx_iq.dds",
+        "group": "E03CE5EA6977EEB60003745A17FC9765"
+      },
+      {
+        "level": 17,
+        "track": "VIP",
+        "uid": "5348798C5F7591D90003628513B8F0B2",
+        "path": "rewards/tieredrewardsets/tieredrewardcommon_seasons.mtieredrewardset",
+        "title": {
+          "guid": "B3CF2E925F86F4D1000378C20E738186",
+          "zh": "校准制作材料"
+        },
+        "quality": "Orange",
+        "texture": "hunter/baked/ui/loose_images/SeasonsRewards/rewards_season_cache_recalibration.dds",
+        "group": "B3CF2E925E84A0EE000376569E1F7910"
+      },
+      {
+        "level": 18,
+        "track": "Normal",
+        "uid": "E03CE5EA6977DEBC000373DC4E9B89AE",
+        "path": "rewards/tieredrewardsets/tieredrewardcommon_seasons.mtieredrewardset",
+        "title": {
+          "guid": "E03CE5EA6977DEB1000373DAFFE6B9E3",
+          "zh": "周年纪念贮藏箱"
+        },
+        "quality": "Orange",
+        "texture": "hunter/baked/ui/loose_images/seasonsrewards/sealed_cache_10_year_anniversary_icon.dds",
+        "group": "E03CE5EA6977DF50000373E024C2450F"
+      },
+      {
+        "level": 19,
+        "track": "VIP",
+        "uid": "E03CE5EA6977DE88000373D994A43A36",
+        "path": "rewards/tieredrewardsets/tieredrewardcommon_seasons.mtieredrewardset",
+        "title": {
+          "guid": "E03CE5EA6977DE4E000373D1CBC61D87",
+          "zh": "加强版传承赛季贮藏箱"
+        },
+        "quality": "Orange",
+        "texture": "hunter/baked/ui/loose_images/seasonsrewards/rewards_season_cache_premium_legacy.dds",
+        "group": "E03CE5EA6977DDE6000373CB9333BB97"
+      },
+      {
+        "level": 20,
+        "track": "Normal",
+        "uid": "E03CE5EA6977EFAE0003747A3D408D4B",
+        "path": "rewards/tieredrewardset_10ya_seasonlevel.mtieredrewardset",
+        "title": {
+          "guid": "E03CE5EA6977EF9200037476974D18A4",
+          "zh": "IQ 头饰"
+        },
+        "quality": "Orange",
+        "texture": "hunter/baked/ui/loose_images/seasonsrewards/rewards_player_gear_mtx_rainbow6siege_attacker_headgear_iq_pm_hg_y7_mtx_iq.dds",
+        "group": "E03CE5EA6977EEA10003745809E340B2"
+      },
+      {
+        "level": 21,
+        "track": "VIP",
+        "uid": "E03CE5EA6977F364000374D115D3AE7F",
+        "path": "rewards/tieredrewardset_10ya_seasonlevel.mtieredrewardset",
+        "title": {
+          "guid": "E03CE5EA6977F381000374DA0FAA5C18",
+          "zh": "射手上衣 / 裤子 / 靴子"
+        },
+        "quality": "Orange",
+        "texture": "hunter/baked/ui/loose_images/seasonsrewards/rewards_player_multi_archer_shirt_pants_shoes.dds",
+        "group": "E03CE5EA6979FD580003739CA3441345"
+      },
+      {
+        "level": 22,
+        "track": "VIP",
+        "uid": "B3CF2E925F7EC949000378808E1CB76D",
+        "path": "rewards/tieredrewardsets/tieredrewardcommon_seasons.mtieredrewardset",
+        "title": {
+          "guid": "B3CF2E925F86F502000378C475C62ACD",
+          "zh": "优化材料贮藏箱"
+        },
+        "quality": "Orange",
+        "texture": "hunter/baked/ui/loose_images/seasonsrewards/rewards_season_cache_optimization.dds",
+        "group": "B3CF2E925F7EC96F00037881D2D34A7A"
+      },
+      {
+        "level": 23,
+        "track": "Normal",
+        "uid": "E03CE5EA6977DEBC000373DC4E9B89AE",
+        "path": "rewards/tieredrewardsets/tieredrewardcommon_seasons.mtieredrewardset",
+        "title": {
+          "guid": "E03CE5EA6977DEB1000373DAFFE6B9E3",
+          "zh": "周年纪念贮藏箱"
+        },
+        "quality": "Orange",
+        "texture": "hunter/baked/ui/loose_images/seasonsrewards/sealed_cache_10_year_anniversary_icon.dds",
+        "group": "E03CE5EA6977DF50000373E024C2450F"
+      },
+      {
+        "level": 24,
+        "track": "VIP",
+        "uid": "83ED36DA5F43CBF300036B0B06E5CA41",
+        "path": "rewards/tieredrewardsets/tieredrewardcommon_seasons.mtieredrewardset",
+        "title": {
+          "guid": "83ED36DA5F43CC2B00036B0FF17940E9",
+          "zh": "传承赛季贮藏箱"
+        },
+        "quality": "Orange",
+        "texture": "hunter/baked/ui/loose_images/seasonsrewards/rewards_season_cache_legacy.dds",
+        "group": "83ED36DA5EBBFCD90003620F802377A9"
+      },
+      {
+        "level": 25,
+        "track": "Normal",
+        "uid": "E03CE5EA69780D310006F50F057DF29E",
+        "path": "rewards/tieredrewardset_10ya_seasonlevel.mtieredrewardset",
+        "title": {
+          "guid": "E03CE5EA69780D050006F5011182086B",
+          "zh": "动量"
+        },
+        "quality": "Orange",
+        "texture": "hunter/baked/ui/loose_images/seasonsrewards/rewards_10ya_named_gear.dds",
+        "group": "E03CE5EA69780DC40006F515934C5BD5"
+      },
+      {
+        "level": 26,
+        "track": "VIP",
+        "uid": "E03CE5EA6977F364000374CEE1EB2789",
+        "path": "rewards/tieredrewardset_10ya_seasonlevel.mtieredrewardset",
+        "title": {
+          "guid": "E03CE5EA6977F3E6000374EECB141471",
+          "zh": "射手手套"
+        },
+        "quality": "Orange",
+        "texture": "hunter/baked/ui/loose_images/seasonsrewards/rewards_player_gear_mtx_splinter_cell_archer_gloves_pm_g_y8s1_mtx_cs_archer.dds",
+        "group": "E03CE5EA6977F5160003751237951662"
+      },
+      {
+        "level": 27,
+        "track": "VIP",
+        "uid": "5348798C5F7591D90003628513B8F0B2",
+        "path": "rewards/tieredrewardsets/tieredrewardcommon_seasons.mtieredrewardset",
+        "title": {
+          "guid": "B3CF2E925F86F4D1000378C20E738186",
+          "zh": "校准制作材料"
+        },
+        "quality": "Orange",
+        "texture": "hunter/baked/ui/loose_images/SeasonsRewards/rewards_season_cache_recalibration.dds",
+        "group": "B3CF2E925E84A0EE000376569E1F7910"
+      },
+      {
+        "level": 28,
+        "track": "Normal",
+        "uid": "E03CE5EA6977DEBC000373DC4E9B89AE",
+        "path": "rewards/tieredrewardsets/tieredrewardcommon_seasons.mtieredrewardset",
+        "title": {
+          "guid": "E03CE5EA6977DEB1000373DAFFE6B9E3",
+          "zh": "周年纪念贮藏箱"
+        },
+        "quality": "Orange",
+        "texture": "hunter/baked/ui/loose_images/seasonsrewards/sealed_cache_10_year_anniversary_icon.dds",
+        "group": "E03CE5EA6977DF50000373E024C2450F"
+      },
+      {
+        "level": 29,
+        "track": "VIP",
+        "uid": "E03CE5EA6977DE88000373D994A43A36",
+        "path": "rewards/tieredrewardsets/tieredrewardcommon_seasons.mtieredrewardset",
+        "title": {
+          "guid": "E03CE5EA6977DE4E000373D1CBC61D87",
+          "zh": "加强版传承赛季贮藏箱"
+        },
+        "quality": "Orange",
+        "texture": "hunter/baked/ui/loose_images/seasonsrewards/rewards_season_cache_premium_legacy.dds",
+        "group": "E03CE5EA6977DDE6000373CB9333BB97"
+      },
+      {
+        "level": 30,
+        "track": "VIP",
+        "uid": "E03CE5EA6977F364000374CF48B73F6D",
+        "path": "rewards/tieredrewardset_10ya_seasonlevel.mtieredrewardset",
+        "title": {
+          "guid": "E03CE5EA6977F3E5000374ECDAAE2E50",
+          "zh": "射手头饰"
+        },
+        "quality": "Orange",
+        "texture": "hunter/baked/ui/loose_images/seasonsrewards/rewards_player_gear_mtx_splinter_cell_archer_headgear_pm_hg_y8s1_mtx_cs_archer.dds",
+        "group": "E03CE5EA6977F50600037510A691B41D"
+      },
+      {
+        "level": 31,
+        "track": "Normal",
+        "uid": "E03CE5EA6977F364000374D6EE1285B4",
+        "path": "rewards/tieredrewardset_10ya_seasonlevel.mtieredrewardset",
+        "title": {
+          "guid": "E03CE5EA6977F380000374D8C21D0D9C",
+          "zh": "茶隼上衣 / 裤子 / 靴子"
+        },
+        "quality": "Orange",
+        "texture": "hunter/baked/ui/loose_images/seasonsrewards/rewards_player_multi_kestrel_shirt_pants_shoes.dds",
+        "group": "E03CE5EA6977F49D00037504D3F29897"
+      },
+      {
+        "level": 32,
+        "track": "VIP",
+        "uid": "B3CF2E925F7EC949000378808E1CB76D",
+        "path": "rewards/tieredrewardsets/tieredrewardcommon_seasons.mtieredrewardset",
+        "title": {
+          "guid": "B3CF2E925F86F502000378C475C62ACD",
+          "zh": "优化材料贮藏箱"
+        },
+        "quality": "Orange",
+        "texture": "hunter/baked/ui/loose_images/seasonsrewards/rewards_season_cache_optimization.dds",
+        "group": "B3CF2E925F7EC96F00037881D2D34A7A"
+      },
+      {
+        "level": 33,
+        "track": "Normal",
+        "uid": "E03CE5EA6977DEBC000373DC4E9B89AE",
+        "path": "rewards/tieredrewardsets/tieredrewardcommon_seasons.mtieredrewardset",
+        "title": {
+          "guid": "E03CE5EA6977DEB1000373DAFFE6B9E3",
+          "zh": "周年纪念贮藏箱"
+        },
+        "quality": "Orange",
+        "texture": "hunter/baked/ui/loose_images/seasonsrewards/sealed_cache_10_year_anniversary_icon.dds",
+        "group": "E03CE5EA6977DF50000373E024C2450F"
+      },
+      {
+        "level": 34,
+        "track": "VIP",
+        "uid": "83ED36DA5F43CBF300036B0B06E5CA41",
+        "path": "rewards/tieredrewardsets/tieredrewardcommon_seasons.mtieredrewardset",
+        "title": {
+          "guid": "83ED36DA5F43CC2B00036B0FF17940E9",
+          "zh": "传承赛季贮藏箱"
+        },
+        "quality": "Orange",
+        "texture": "hunter/baked/ui/loose_images/seasonsrewards/rewards_season_cache_legacy.dds",
+        "group": "83ED36DA5EBBFCD90003620F802377A9"
+      },
+      {
+        "level": 35,
+        "track": "Normal",
+        "uid": "E03CE5EA695E9888000389C810E43AC3",
+        "path": "rewards/tieredrewardset_10ya_seasonlevel.mtieredrewardset",
+        "title": {
+          "guid": "E03CE5EA695E98880003897E63639B4D",
+          "zh": "奇特贮藏箱"
+        },
+        "quality": "Exotic",
+        "texture": "hunter/baked/ui/loose_images/SeasonsRewards/rewards_season_cache_exotic.dds",
+        "group": "4F7DD4CF672C988400036CCCD83CAFFE"
+      },
+      {
+        "level": 36,
+        "track": "Normal",
+        "uid": "E03CE5EA6977F364000374D35C011AAE",
+        "path": "rewards/tieredrewardset_10ya_seasonlevel.mtieredrewardset",
+        "title": {
+          "guid": "E03CE5EA6977F41E000374F842ED053D",
+          "zh": "红隼手套"
+        },
+        "quality": "Orange",
+        "texture": "hunter/baked/ui/loose_images/seasonsrewards/rewards_player_gear_mtx_splinter_cell_kestral_gloves_pm_g_y8s1_mtx_cs_kestrel.dds",
+        "group": "E03CE5EA6977F4CB0003750A6E0791AF"
+      },
+      {
+        "level": 37,
+        "track": "VIP",
+        "uid": "5348798C5F7591D90003628513B8F0B2",
+        "path": "rewards/tieredrewardsets/tieredrewardcommon_seasons.mtieredrewardset",
+        "title": {
+          "guid": "B3CF2E925F86F4D1000378C20E738186",
+          "zh": "校准制作材料"
+        },
+        "quality": "Orange",
+        "texture": "hunter/baked/ui/loose_images/SeasonsRewards/rewards_season_cache_recalibration.dds",
+        "group": "B3CF2E925E84A0EE000376569E1F7910"
+      },
+      {
+        "level": 38,
+        "track": "Normal",
+        "uid": "E03CE5EA6977DEBC000373DC4E9B89AE",
+        "path": "rewards/tieredrewardsets/tieredrewardcommon_seasons.mtieredrewardset",
+        "title": {
+          "guid": "E03CE5EA6977DEB1000373DAFFE6B9E3",
+          "zh": "周年纪念贮藏箱"
+        },
+        "quality": "Orange",
+        "texture": "hunter/baked/ui/loose_images/seasonsrewards/sealed_cache_10_year_anniversary_icon.dds",
+        "group": "E03CE5EA6977DF50000373E024C2450F"
+      },
+      {
+        "level": 39,
+        "track": "VIP",
+        "uid": "E03CE5EA6977DE88000373D994A43A36",
+        "path": "rewards/tieredrewardsets/tieredrewardcommon_seasons.mtieredrewardset",
+        "title": {
+          "guid": "E03CE5EA6977DE4E000373D1CBC61D87",
+          "zh": "加强版传承赛季贮藏箱"
+        },
+        "quality": "Orange",
+        "texture": "hunter/baked/ui/loose_images/seasonsrewards/rewards_season_cache_premium_legacy.dds",
+        "group": "E03CE5EA6977DDE6000373CB9333BB97"
+      },
+      {
+        "level": 40,
+        "track": "Normal",
+        "uid": "E03CE5EA6977F364000374D42B6A73B7",
+        "path": "rewards/tieredrewardset_10ya_seasonlevel.mtieredrewardset",
+        "title": {
+          "guid": "E03CE5EA6977F41E000374F613B8C10E",
+          "zh": "红隼头饰"
+        },
+        "quality": "Orange",
+        "texture": "hunter/baked/ui/loose_images/seasonsrewards/rewards_player_gear_mtx_splinter_cell_kestral_headgear_pm_hg_y8s1_mtx_cs_kestrel.dds",
+        "group": "E03CE5EA6977F4BC000375084BC127FC"
+      },
+      {
+        "level": 41,
+        "track": "Normal",
+        "uid": "E03CE5EA69780D310006F5116611215F",
+        "path": "rewards/tieredrewardset_10ya_seasonlevel.mtieredrewardset",
+        "title": {
+          "guid": "E03CE5EA69780D040006F4FD20DBF7E9",
+          "zh": "猎鹰之傲"
+        },
+        "quality": "Exotic",
+        "texture": "hunter/baked/ui/loose_images/seasonsrewards/rewards_10ya_exotic_gear.dds",
+        "group": "E03CE5EA69780DDB0006F5192FF7A4DC"
+      },
+      {
+        "level": 42,
+        "track": "VIP",
+        "uid": "B3CF2E925F7EC949000378808E1CB76D",
+        "path": "rewards/tieredrewardsets/tieredrewardcommon_seasons.mtieredrewardset",
+        "title": {
+          "guid": "B3CF2E925F86F502000378C475C62ACD",
+          "zh": "优化材料贮藏箱"
+        },
+        "quality": "Orange",
+        "texture": "hunter/baked/ui/loose_images/seasonsrewards/rewards_season_cache_optimization.dds",
+        "group": "B3CF2E925F7EC96F00037881D2D34A7A"
+      },
+      {
+        "level": 43,
+        "track": "Normal",
+        "uid": "E03CE5EA6977DEBC000373DC4E9B89AE",
+        "path": "rewards/tieredrewardsets/tieredrewardcommon_seasons.mtieredrewardset",
+        "title": {
+          "guid": "E03CE5EA6977DEB1000373DAFFE6B9E3",
+          "zh": "周年纪念贮藏箱"
+        },
+        "quality": "Orange",
+        "texture": "hunter/baked/ui/loose_images/seasonsrewards/sealed_cache_10_year_anniversary_icon.dds",
+        "group": "E03CE5EA6977DF50000373E024C2450F"
+      },
+      {
+        "level": 44,
+        "track": "VIP",
+        "uid": "83ED36DA5F43CBF300036B0B06E5CA41",
+        "path": "rewards/tieredrewardsets/tieredrewardcommon_seasons.mtieredrewardset",
+        "title": {
+          "guid": "83ED36DA5F43CC2B00036B0FF17940E9",
+          "zh": "传承赛季贮藏箱"
+        },
+        "quality": "Orange",
+        "texture": "hunter/baked/ui/loose_images/seasonsrewards/rewards_season_cache_legacy.dds",
+        "group": "83ED36DA5EBBFCD90003620F802377A9"
+      },
+      {
+        "level": 45,
+        "track": "Normal",
+        "uid": "E03CE5EA6977F0AB000374951D320C56",
+        "path": "rewards/tieredrewardset_10ya_seasonlevel.mtieredrewardset",
+        "title": {
+          "guid": "E03CE5EA6977F09600037493ADB8C7E8",
+          "zh": "牧羊人制服 / 帽子 / 背包 / 手套"
+        },
+        "quality": "Orange",
+        "texture": "hunter/baked/ui/loose_images/seasonsrewards/rewards_player_multi_nomad_outfit.dds",
+        "group": "E03CE5EA6977F180000374B452EBB47F"
+      },
+      {
+        "level": 46,
+        "track": "Normal",
+        "uid": "E03CE5EA69780D310006F510CE338D79",
+        "path": "rewards/tieredrewardset_10ya_seasonlevel.mtieredrewardset",
+        "title": {
+          "guid": "E03CE5EA69780D050006F4FF0A712510",
+          "zh": "大亚历杭德罗"
+        },
+        "quality": "Exotic",
+        "texture": "hunter/baked/ui/loose_images/seasonsrewards/rewards_10ya_exotic_weapon.dds",
+        "group": "E03CE5EA69780DD20006F51766226A9E"
+      },
+      {
+        "level": 47,
+        "track": "VIP",
+        "uid": "5348798C5F7591D90003628513B8F0B2",
+        "path": "rewards/tieredrewardsets/tieredrewardcommon_seasons.mtieredrewardset",
+        "title": {
+          "guid": "B3CF2E925F86F4D1000378C20E738186",
+          "zh": "校准制作材料"
+        },
+        "quality": "Orange",
+        "texture": "hunter/baked/ui/loose_images/SeasonsRewards/rewards_season_cache_recalibration.dds",
+        "group": "B3CF2E925E84A0EE000376569E1F7910"
+      },
+      {
+        "level": 48,
+        "track": "Normal",
+        "uid": "E03CE5EA6977DEBC000373DC4E9B89AE",
+        "path": "rewards/tieredrewardsets/tieredrewardcommon_seasons.mtieredrewardset",
+        "title": {
+          "guid": "E03CE5EA6977DEB1000373DAFFE6B9E3",
+          "zh": "周年纪念贮藏箱"
+        },
+        "quality": "Orange",
+        "texture": "hunter/baked/ui/loose_images/seasonsrewards/sealed_cache_10_year_anniversary_icon.dds",
+        "group": "E03CE5EA6977DF50000373E024C2450F"
+      },
+      {
+        "level": 49,
+        "track": "VIP",
+        "uid": "E03CE5EA6977DE88000373D994A43A36",
+        "path": "rewards/tieredrewardsets/tieredrewardcommon_seasons.mtieredrewardset",
+        "title": {
+          "guid": "E03CE5EA6977DE4E000373D1CBC61D87",
+          "zh": "加强版传承赛季贮藏箱"
+        },
+        "quality": "Orange",
+        "texture": "hunter/baked/ui/loose_images/seasonsrewards/rewards_season_cache_premium_legacy.dds",
+        "group": "E03CE5EA6977DDE6000373CB9333BB97"
+      },
+      {
+        "level": 50,
+        "track": "VIP",
+        "uid": "E03CE5EA6977F0AB00037499956B7465",
+        "path": "rewards/tieredrewardset_10ya_seasonlevel.mtieredrewardset",
+        "title": {
+          "guid": "E03CE5EA6977F0950003748B84FBAA2A",
+          "zh": "沃克制服 / 头饰 / 手套"
+        },
+        "quality": "Orange",
+        "texture": "hunter/baked/ui/loose_images/seasonsrewards/rewards_player_multi_walker_outfit.dds",
+        "group": "E03CE5EA6977F1A2000374B610FF737D"
+      }
+    ],
+    "pass_uid": "E03CE5EA695E988800038AFE34A1BF2D",
+    "rewards": {
+      "level": 40,
+      "formula": "hunter/game system data/fruit/rewards/rewards.fruit",
+      "groups": {
+        "E03CE5EA6977DF50000373E024C2450F": {
+          "path": "rewards/rwg_10_year_anniversary_cache.mreward",
+          "entries": [
+            {
+              "type": "RewardLoot",
+              "uid": "E03CE5EA6977DF50000373E104479321",
+              "table": "E03CE5EA696A5FC300038968C9C3D5D1",
+              "min_level": 0
+            }
+          ]
+        },
+        "E03CE5EA69780DBB0006F5132EB28E2E": {
+          "path": "rewards/rwg_10ya_named_weapon.mreward",
+          "entries": [
+            {
+              "type": "RewardLoot",
+              "uid": "E03CE5EA699340070003C1F053EC837B",
+              "table": "E03CE5EA699340420003C1F1FBF20F09",
+              "min_level": 40
+            }
+          ]
+        },
+        "E03CE5EA6977EE8900037456214ED39C": {
+          "path": "rewards/rwg_10ya_player_oufit_mtx_rainbow6siege_attacker_uniform_iq.mreward",
+          "entries": [
+            {
+              "type": "RewardItem",
+              "uid": "E03CE5EA6977EE890003745700E65CE3",
+              "item": "E03CE5EA6967BB750003899132B748CC"
+            }
+          ]
+        },
+        "4F7DD4CF672C988400036CCCD83CAFFE": {
+          "path": "rewards/rwg_season_exotic_item_bp.mreward",
+          "entries": [
+            {
+              "type": "RewardLoot",
+              "uid": "4F7DD4CF672C988400036CCD735CE30C",
+              "table": "83ED36DA5DF243A000035A7516A8D3AB",
+              "min_level": 40
+            }
+          ]
+        },
+        "E03CE5EA6977EEB60003745A17FC9765": {
+          "path": "rewards/rwg_10ya_player_gear_mtx_rainbow6siege_attacker_gloves_iq.mreward",
+          "entries": [
+            {
+              "type": "RewardItem",
+              "uid": "E03CE5EA6977EEB60003745B25CFD03D",
+              "item": "E03CE5EA6967BBA8000389990E93F6A5"
+            }
+          ]
+        },
+        "E03CE5EA6977EEA10003745809E340B2": {
+          "path": "rewards/rwg_10ya_player_gear_mtx_rainbow6siege_attacker_headgear_iq.mreward",
+          "entries": [
+            {
+              "type": "RewardItem",
+              "uid": "E03CE5EA6977EEA10003745940797EC5",
+              "item": "E03CE5EA6967BB9200038995076D5A28"
+            }
+          ]
+        },
+        "E03CE5EA69780DC40006F515934C5BD5": {
+          "path": "rewards/rwg_10ya_named_gear.mreward",
+          "entries": [
+            {
+              "type": "RewardLoot",
+              "uid": "E03CE5EA69933E1F0003C1EBC5AA45EA",
+              "table": "E03CE5EA69933E750003C1ECBA0557BA",
+              "min_level": 40
+            }
+          ]
+        },
+        "E03CE5EA6977F49D00037504D3F29897": {
+          "path": "rewards/rwg_10ya_player_gear_mtx_splinter_cell_kestral_shirt.mreward",
+          "entries": [
+            {
+              "type": "RewardItem",
+              "uid": "E03CE5EA6977F49D000375052A63ECD9",
+              "item": "E03CE5EA6967BDA0000389D7A265B259"
+            },
+            {
+              "type": "RewardItem",
+              "uid": "E03CE5EA697B94CD000373C834FCC2B4",
+              "item": "E03CE5EA6967BD88000389D34B3C8A88"
+            },
+            {
+              "type": "RewardItem",
+              "uid": "E03CE5EA697B94CD000373C9AF618A2A",
+              "item": "E03CE5EA6967BDB4000389DB396CF879"
+            }
+          ]
+        },
+        "E03CE5EA6977F4CB0003750A6E0791AF": {
+          "path": "rewards/rwg_10ya_player_gear_mtx_splinter_cell_kestral_gloves.mreward",
+          "entries": [
+            {
+              "type": "RewardItem",
+              "uid": "E03CE5EA6977F4CB0003750BE3BC726A",
+              "item": "E03CE5EA6967BDC7000389DF13D4EF16"
+            }
+          ]
+        },
+        "E03CE5EA6977F4BC000375084BC127FC": {
+          "path": "rewards/rwg_10ya_player_gear_mtx_splinter_cell_kestral_headgear.mreward",
+          "entries": [
+            {
+              "type": "RewardItem",
+              "uid": "E03CE5EA6977F4BC000375097EF10F79",
+              "item": "E03CE5EA6967BDD9000389E71CF7DB42"
+            }
+          ]
+        },
+        "E03CE5EA69780DDB0006F5192FF7A4DC": {
+          "path": "rewards/rwg_10ya_exotic_gear.mreward",
+          "entries": [
+            {
+              "type": "RewardLoot",
+              "uid": "E03CE5EA699343150003C1FF69DAD124",
+              "table": "E03CE5EA6993426B0003C1FB0210C8BF",
+              "min_level": 40
+            },
+            {
+              "type": "RewardItem",
+              "uid": "E03CE5EA69780DDB0006F51A29CCF883",
+              "item": "B0050135699333BB000374003EF529D2"
+            }
+          ]
+        },
+        "E03CE5EA6977F180000374B452EBB47F": {
+          "path": "rewards/rwg_10ya_player_oufit_mtx_ghost_recon_nomad_uniform.mreward",
+          "entries": [
+            {
+              "type": "RewardItem",
+              "uid": "E03CE5EA6977F180000374B5A657F6F1",
+              "item": "E03CE5EA6967C0A000038A282A0BD8F7"
+            },
+            {
+              "type": "RewardItem",
+              "uid": "E03CE5EA697B9385000373C5BB040049",
+              "item": "E03CE5EA6977D8790003739C498EF97B"
+            },
+            {
+              "type": "RewardItem",
+              "uid": "E03CE5EA697B9385000373C6F90350C6",
+              "item": "E03CE5EA6967C0DF00038A2E9580C948"
+            },
+            {
+              "type": "RewardItem",
+              "uid": "E03CE5EA697B9385000373C784AE9277",
+              "item": "E03CE5EA6967C05500038A1A6F1AB961"
+            }
+          ]
+        },
+        "E03CE5EA69780DD20006F51766226A9E": {
+          "path": "rewards/rwg_10ya_exotic_weapon.mreward",
+          "entries": [
+            {
+              "type": "RewardLoot",
+              "uid": "E03CE5EA6993413F0003C1F5A41107F0",
+              "table": "E03CE5EA699341510003C1F62434343A",
+              "min_level": 40
+            },
+            {
+              "type": "RewardItem",
+              "uid": "E03CE5EA699342B00003C1FEED0BA90A",
+              "item": "B0050135699331350005D2F44A1F75B4"
+            }
+          ]
+        },
+        "E03CE5EA6977EE6B000374547ECEF85D": {
+          "path": "rewards/rwg_10ya_player_oufit_mtx_rainbow6siege_defender_uniform_doc.mreward",
+          "entries": [
+            {
+              "type": "RewardItem",
+              "uid": "E03CE5EA6977EE6B00037455FF76D4A7",
+              "item": "E03CE5EA6967BBE70003899FC68B297F"
+            }
+          ]
+        },
+        "B3CF2E925F7EC96F00037881D2D34A7A": {
+          "path": "rewards/rwg_season_optimization_cache.mreward",
+          "entries": [
+            {
+              "type": "RewardLoot",
+              "uid": "B3CF2E925F7EC96F00037882C366509D",
+              "table": "B3CF2E925F7EC992000378841ECDBF1D",
+              "min_level": 0
+            }
+          ]
+        },
+        "83ED36DA5EBBFCD90003620F802377A9": {
+          "path": "rewards/rwg_season_02_legacy_cache.mreward",
+          "entries": [
+            {
+              "type": "RewardLoot",
+              "uid": "83ED36DA5EBBFCD9000362100574D75A",
+              "table": "83ED36DA5EBC0A4200036212B5CB08B3",
+              "min_level": 0
+            }
+          ]
+        },
+        "E03CE5EA6977EE4F0003745263D7A62B": {
+          "path": "rewards/rwg_10ya_player_gear_mtx_rainbow6siege_defender_gloves_doc.mreward",
+          "entries": [
+            {
+              "type": "RewardItem",
+              "uid": "E03CE5EA6977EE4F00037453FC9BA254",
+              "item": "E03CE5EA6967BC18000389A75783A5E1"
+            }
+          ]
+        },
+        "B3CF2E925E84A0EE000376569E1F7910": {
+          "path": "rewards/rwg_season_league_standard_rank08.mreward",
+          "entries": [
+            {
+              "type": "RewardLoot",
+              "uid": "B3CF2E925E84A0EE00037657A8D9C017",
+              "table": "83ED36DA5E1D861F00084C271F484849",
+              "min_level": 0
+            }
+          ]
+        },
+        "E03CE5EA6977DDE6000373CB9333BB97": {
+          "path": "rewards/rwg_enhanced_season_legacy_cache.mreward",
+          "entries": [
+            {
+              "type": "RewardLoot",
+              "uid": "E03CE5EA6977DDE6000373CC26D1C713",
+              "table": "E03CE5EA6977DE00000373CEE49407CD",
+              "min_level": 0
+            }
+          ]
+        },
+        "E03CE5EA6977EE2F00037450BC47D208": {
+          "path": "rewards/rwg_10ya_player_gear_mtx_rainbow6siege_defender_headgear_doc.mreward",
+          "entries": [
+            {
+              "type": "RewardItem",
+              "uid": "E03CE5EA6977EE2F00037451C7A8D239",
+              "item": "E03CE5EA6967BBFD000389A36B323C66"
+            }
+          ]
+        },
+        "E03CE5EA6979FD580003739CA3441345": {
+          "path": "rewards/rwg_10ya_player_gear_mtx_splinter_cell_archer_shirt_pants_boots.mreward",
+          "entries": [
+            {
+              "type": "RewardItem",
+              "uid": "E03CE5EA6979FD580003739D4FBBBB03",
+              "item": "E03CE5EA6967BD2E000389CB14835B10"
+            },
+            {
+              "type": "RewardItem",
+              "uid": "E03CE5EA6979FD910003739E6121AF2C",
+              "item": "E03CE5EA6967BD4D000389CF4683EB18"
+            },
+            {
+              "type": "RewardItem",
+              "uid": "E03CE5EA6979FD910003739F6131B33D",
+              "item": "E03CE5EA6967BD0A000389C7017525F7"
+            }
+          ]
+        },
+        "E03CE5EA6977F5160003751237951662": {
+          "path": "rewards/rwg_10ya_player_gear_mtx_splinter_cell_archer_gloves.mreward",
+          "entries": [
+            {
+              "type": "RewardItem",
+              "uid": "E03CE5EA6977F516000375136917CE7F",
+              "item": "E03CE5EA6967BCDF000389BF28F84BB8"
+            }
+          ]
+        },
+        "E03CE5EA6977F50600037510A691B41D": {
+          "path": "rewards/rwg_10ya_player_gear_mtx_splinter_cell_archer_headgear.mreward",
+          "entries": [
+            {
+              "type": "RewardItem",
+              "uid": "E03CE5EA6977F50600037511112F67B9",
+              "item": "E03CE5EA6967BC84000389AD9D55BFEF"
+            }
+          ]
+        },
+        "E03CE5EA6977F1A2000374B610FF737D": {
+          "path": "rewards/rwg_10ya_player_oufit_mtx_ghost_recon_walker_uniform.mreward",
+          "entries": [
+            {
+              "type": "RewardItem",
+              "uid": "E03CE5EA6977F1A2000374B7420E4368",
+              "item": "E03CE5EA6967C13900038A496DD4883A"
+            },
+            {
+              "type": "RewardItem",
+              "uid": "E03CE5EA697B91D1000373C39ABCED9C",
+              "item": "E03CE5EA6967C12600038A430DAD03DA"
+            },
+            {
+              "type": "RewardItem",
+              "uid": "E03CE5EA697B91D1000373C418F502F4",
+              "item": "E03CE5EA6967C11000038A3B09A95F9F"
+            }
+          ]
+        }
+      },
+      "loot": {
+        "E03CE5EA696A5FC300038968C9C3D5D1": {
+          "path": "loot/loottables/ltref_sealed_cache_10year_anniversary_cache.mloottable",
+          "tags": [
+            "Sealed_Cache_10Year_Anniversary_Items"
+          ],
+          "item": "E03CE5EA696A5F8F00038964AF710F2E"
+        },
+        "E03CE5EA699340420003C1F1FBF20F09": {
+          "path": "loot/loottables/ltref_10ya_seasonreward_weapon_01_named.mloottable",
+          "tags": [
+            "10YA_Weapon_01_Named"
+          ],
+          "item": "B00501356982079F002719D6963F6B5D"
+        },
+        "83ED36DA5DF243A000035A7516A8D3AB": {
+          "path": "loot/loottables/ltref_seasonreward_exotic_item.mloottable",
+          "tags": [
+            "Sealed_Cache_Season_Exotic_Item"
+          ],
+          "item": "83ED36DA5E172BF1000353E05A97DA11"
+        },
+        "E03CE5EA69933E750003C1ECBA0557BA": {
+          "path": "loot/loottables/ltref_seasonreward_10ya_named_gear_01.mloottable",
+          "tags": [
+            "Named_Brand_M",
+            "10YA_Named_Gear_01"
+          ],
+          "item": "B00501356982E761000373AEE32F2668"
+        },
+        "E03CE5EA6993426B0003C1FB0210C8BF": {
+          "path": "loot/loottables/ltref_seasonreward_10ya_exotic_02.mloottable",
+          "tags": [
+            "10YA_Exotic_02"
+          ],
+          "item": "B00501356981F1130013AE726E34B24A"
+        },
+        "E03CE5EA699341510003C1F62434343A": {
+          "path": "loot/loottables/ltref_seasonreward_10ya_exotic_01.mloottable",
+          "tags": [
+            "10YA_Exotic_01"
+          ],
+          "item": "B00501356981A084000373A831EC5EE6"
+        },
+        "B3CF2E925F7EC992000378841ECDBF1D": {
+          "path": "loot/loottables/ltref_seasonreward_optimization_cache.mloottable",
+          "tags": [
+            "Sealed_Cache_Optimization_Items"
+          ],
+          "item": "B3CF2E925F7EC77E0003788FA5F8EBAD"
+        },
+        "83ED36DA5EBC0A4200036212B5CB08B3": {
+          "path": "loot/loottables/ltref_sealed_cache_season_02_legacy_cache.mloottable",
+          "tags": [
+            "Sealed_Cache_Season_02_Legacy_Items"
+          ],
+          "item": "83ED36DA5EBBEFD30003620571129820"
+        },
+        "83ED36DA5E1D861F00084C271F484849": {
+          "path": "loot/loottables/ltref_seasonreward_crafting_recal.mloottable",
+          "tags": [
+            "Sealed_Cache_Season_Crafting_Recal"
+          ],
+          "item": "83ED36DA5E1D878700084C2D3A4C4D30"
+        },
+        "E03CE5EA6977DE00000373CEE49407CD": {
+          "path": "loot/loottables/ltref_sealed_cache_enhanced_season_legacy_cache.mloottable",
+          "tags": [
+            "Sealed_Cache_Enhanced_Legacy_Season_Cache"
+          ],
+          "item": "4F7DD4CF6915A3E90003729E9B32CD6E"
+        }
+      },
+      "items": {
+        "E03CE5EA6967BB750003899132B748CC": {
+          "uid": "E03CE5EA6967BB750003899132B748CC",
+          "path": "item/player_outfit_mtx_rainbow6siege_attacker_uniform_iq.mitem",
+          "type": "ArmorItem",
+          "slot": "Outfit",
+          "icon": "hunter/baked/ui/loose_images/generated icons/vanityoutfit/player_outfit_mtx_rainbow6siege_attacker_uniform_iq_pm_uni_y7_mtx_iq_icon.dds",
+          "name": {
+            "guid": "E03CE5EA6967BB75000389901304E6F4",
+            "zh": "IQ 制服"
+          }
+        },
+        "E03CE5EA6967BBA8000389990E93F6A5": {
+          "uid": "E03CE5EA6967BBA8000389990E93F6A5",
+          "path": "item/player_gear_mtx_rainbow6siege_attacker_gloves_iq.mitem",
+          "type": "ArmorItem",
+          "slot": null,
+          "icon": "hunter/baked/ui/loose_images/generated icons/vanitygloves/player_gear_mtx_rainbow6siege_attacker_gloves_iq_pm_g_y7_mtx_iq_icon.dds",
+          "name": {
+            "guid": "E03CE5EA6967BBA80003899863425CFF",
+            "zh": "IQ 手套"
+          }
+        },
+        "E03CE5EA6967BB9200038995076D5A28": {
+          "uid": "E03CE5EA6967BB9200038995076D5A28",
+          "path": "item/player_gear_mtx_rainbow6siege_attacker_headgear_iq.mitem",
+          "type": "ArmorItem",
+          "slot": null,
+          "icon": "hunter/baked/ui/loose_images/generated icons/vanitymask/player_gear_mtx_rainbow6siege_attacker_headgear_iq_pm_hg_y7_mtx_iq_icon.dds",
+          "name": {
+            "guid": "E03CE5EA6967BB92000389948F14922E",
+            "zh": "IQ 头饰"
+          }
+        },
+        "E03CE5EA6967BDA0000389D7A265B259": {
+          "uid": "E03CE5EA6967BDA0000389D7A265B259",
+          "path": "item/player_gear_mtx_splinter_cell_kestral_shirt.mitem",
+          "type": "ArmorItem",
+          "slot": "Shirt",
+          "icon": "hunter/baked/ui/loose_images/generated icons/vanityshirt/player_gear_mtx_splinter_cell_kestral_shirt_pm_s_l4_y8s1_mtx_cs_kestrel_icon.dds",
+          "name": {
+            "guid": "E03CE5EA6967BDA0000389D60DA211AF",
+            "zh": "茶隼夹克"
+          }
+        },
+        "E03CE5EA6967BD88000389D34B3C8A88": {
+          "uid": "E03CE5EA6967BD88000389D34B3C8A88",
+          "path": "item/player_gear_mtx_splinter_cell_kestral_pants.mitem",
+          "type": "ArmorItem",
+          "slot": "Pants",
+          "icon": "hunter/baked/ui/loose_images/generated icons/vanitypants/player_gear_mtx_splinter_cell_kestral_pants_pm_p_long_y8s1_mtx_cs_kestrel_icon.dds",
+          "name": {
+            "guid": "E03CE5EA6967BD88000389D212BE78EC",
+            "zh": "茶隼裤子"
+          }
+        },
+        "E03CE5EA6967BDB4000389DB396CF879": {
+          "uid": "E03CE5EA6967BDB4000389DB396CF879",
+          "path": "item/player_gear_mtx_splinter_cell_kestral_shoes.mitem",
+          "type": "ArmorItem",
+          "slot": "Shoes",
+          "icon": "hunter/baked/ui/loose_images/generated icons/vanityshoes/player_gear_mtx_splinter_cell_kestral_shoes_pm_f_high_y8s1_mtx_cs_kestrel_icon.dds",
+          "name": {
+            "guid": "E03CE5EA6967BDB4000389DAB6146398",
+            "zh": "茶隼靴子"
+          }
+        },
+        "E03CE5EA6967BDC7000389DF13D4EF16": {
+          "uid": "E03CE5EA6967BDC7000389DF13D4EF16",
+          "path": "item/player_gear_mtx_splinter_cell_kestral_gloves.mitem",
+          "type": "ArmorItem",
+          "slot": null,
+          "icon": "hunter/baked/ui/loose_images/generated icons/vanitygloves/player_gear_mtx_splinter_cell_kestral_gloves_pm_g_y8s1_mtx_cs_kestrel_icon.dds",
+          "name": {
+            "guid": "E03CE5EA6967BDC7000389DE4D2579FB",
+            "zh": "茶隼手套"
+          }
+        },
+        "E03CE5EA6967BDD9000389E71CF7DB42": {
+          "uid": "E03CE5EA6967BDD9000389E71CF7DB42",
+          "path": "item/player_gear_mtx_splinter_cell_kestral_headgear.mitem",
+          "type": "ArmorItem",
+          "slot": null,
+          "icon": "hunter/baked/ui/loose_images/generated icons/vanitymask/player_gear_mtx_splinter_cell_kestral_headgear_pm_hg_y8s1_mtx_cs_kestrel_icon.dds",
+          "name": {
+            "guid": "E03CE5EA6967BDD9000389E6257FB62F",
+            "zh": "茶隼头饰"
+          }
+        },
+        "B0050135699333BB000374003EF529D2": {
+          "uid": "B0050135699333BB000374003EF529D2",
+          "path": "item/blueprint_player_gear_back_exotic_05.mitem",
+          "type": "CraftingBlueprintItem",
+          "slot": null,
+          "icon": "hunter/baked/ui/loose_images/generated icons/backpack/player_gear_back_exotic_05_pm_b_ex3_a1_icon.dds",
+          "crafted_uid": "B00501356981F1130013AE726E34B24A",
+          "name": {
+            "guid": "B0050135699333BB000373FE62D68CA8",
+            "zh": "猎鹰之傲：改装配置"
+          }
+        },
+        "E03CE5EA6967C0A000038A282A0BD8F7": {
+          "uid": "E03CE5EA6967C0A000038A282A0BD8F7",
+          "path": "item/player_outfit_mtx_ghost_recon_nomad_uniform.mitem",
+          "type": "ArmorItem",
+          "slot": "Outfit",
+          "icon": "hunter/baked/ui/loose_images/generated icons/vanityoutfit/player_outfit_mtx_ghost_recon_nomad_uniform_pm_uni_10ya_mtx_GR_Nomad_icon.dds",
+          "name": {
+            "guid": "E03CE5EA6967C0A000038A270A653ABA",
+            "zh": "牧羊人制服"
+          }
+        },
+        "E03CE5EA6977D8790003739C498EF97B": {
+          "uid": "E03CE5EA6977D8790003739C498EF97B",
+          "path": "item/player_gear_mtx_ghost_recon_nomad_hat.mitem",
+          "type": "ArmorItem",
+          "slot": "Hat",
+          "icon": "hunter/baked/ui/loose_images/generated icons/vanityhat/player_gear_mtx_ghost_recon_nomad_hat_pm_hg_10ya_mtx_GR_Nomad_icon.dds",
+          "name": {
+            "guid": "E03CE5EA6977D8790003739B4B871063",
+            "zh": "牧羊人帽子"
+          }
+        },
+        "E03CE5EA6967C0DF00038A2E9580C948": {
+          "uid": "E03CE5EA6967C0DF00038A2E9580C948",
+          "path": "item/player_gear_mtx_ghost_recon_nomad_backpack.mitem",
+          "type": "ArmorItem",
+          "slot": null,
+          "icon": "hunter/baked/ui/loose_images/generated icons/vanitybackpacks/player_gear_mtx_ghost_recon_nomad_backpack_pm_b_10ya_mtx_GR_Nomad_icon.dds",
+          "name": {
+            "guid": "E03CE5EA6967C0DF00038A2D93239455",
+            "zh": "牧羊人背包"
+          }
+        },
+        "E03CE5EA6967C05500038A1A6F1AB961": {
+          "uid": "E03CE5EA6967C05500038A1A6F1AB961",
+          "path": "item/player_gear_mtx_ghost_recon_nomad_gloves.mitem",
+          "type": "ArmorItem",
+          "slot": null,
+          "icon": "hunter/baked/ui/loose_images/generated icons/vanitygloves/player_gear_mtx_ghost_recon_nomad_gloves_pm_g_10ya_mtx_GR_Nomad_icon.dds",
+          "name": {
+            "guid": "E03CE5EA6967C05500038A19A7C4FEA5",
+            "zh": "牧羊人手套"
+          }
+        },
+        "B0050135699331350005D2F44A1F75B4": {
+          "uid": "B0050135699331350005D2F44A1F75B4",
+          "path": "item/blueprint_player_weapon_lightmachinegun_mg48b_t1_exotic.mitem",
+          "type": "CraftingBlueprintItem",
+          "slot": null,
+          "icon": "hunter/baked/ui/loose_images/generated icons/mainweapon/player_weapon_lightmachinegun_mg48b_t1_exotic_icon.dds",
+          "crafted_uid": "B00501356981A084000373A831EC5EE6",
+          "name": {
+            "guid": "B0050135699331350005D2F2FFDAD2DA",
+            "zh": "大亚历杭德罗：改装配置"
+          }
+        },
+        "E03CE5EA6967BBE70003899FC68B297F": {
+          "uid": "E03CE5EA6967BBE70003899FC68B297F",
+          "path": "item/player_outfit_mtx_rainbow6siege_defender_uniform_doc.mitem",
+          "type": "ArmorItem",
+          "slot": "Outfit",
+          "icon": "hunter/baked/ui/loose_images/generated icons/vanityoutfit/player_outfit_mtx_rainbow6siege_defender_uniform_doc_pm_uni_y7_mtx_doc_icon.dds",
+          "name": {
+            "guid": "E03CE5EA6967BBE70003899E2D46272A",
+            "zh": "Doc 制服"
+          }
+        },
+        "E03CE5EA6967BC18000389A75783A5E1": {
+          "uid": "E03CE5EA6967BC18000389A75783A5E1",
+          "path": "item/player_gear_mtx_rainbow6siege_defender_gloves_doc.mitem",
+          "type": "ArmorItem",
+          "slot": null,
+          "icon": "hunter/baked/ui/loose_images/generated icons/vanitygloves/player_gear_mtx_rainbow6siege_defender_gloves_doc_pm_g_y7_mtx_doc_icon.dds",
+          "name": {
+            "guid": "E03CE5EA6967BC18000389A6ADA86D3E",
+            "zh": "Doc 手套"
+          }
+        },
+        "E03CE5EA6967BBFD000389A36B323C66": {
+          "uid": "E03CE5EA6967BBFD000389A36B323C66",
+          "path": "item/player_gear_mtx_rainbow6siege_defender_headgear_doc.mitem",
+          "type": "ArmorItem",
+          "slot": null,
+          "icon": "hunter/baked/ui/loose_images/generated icons/vanitymask/player_gear_mtx_rainbow6siege_defender_headgear_doc_pm_hg_y7_mtx_doc_icon.dds",
+          "name": {
+            "guid": "E03CE5EA6967BBFD000389A2F46D3345",
+            "zh": "Doc 头饰"
+          }
+        },
+        "E03CE5EA6967BD2E000389CB14835B10": {
+          "uid": "E03CE5EA6967BD2E000389CB14835B10",
+          "path": "item/player_gear_mtx_splinter_cell_archer_shirt.mitem",
+          "type": "ArmorItem",
+          "slot": "Shirt",
+          "icon": "hunter/baked/ui/loose_images/generated icons/vanityshirt/player_gear_mtx_splinter_cell_archer_shirt_pm_s_l4_y8s1_mtx_cs_archer_icon.dds",
+          "name": {
+            "guid": "E03CE5EA6967BD2E000389CABC718BF4",
+            "zh": "Archer 夹克"
+          }
+        },
+        "E03CE5EA6967BD4D000389CF4683EB18": {
+          "uid": "E03CE5EA6967BD4D000389CF4683EB18",
+          "path": "item/player_gear_mtx_splinter_cell_archer_pants.mitem",
+          "type": "ArmorItem",
+          "slot": "Pants",
+          "icon": "hunter/baked/ui/loose_images/generated icons/vanitypants/player_gear_mtx_splinter_cell_archer_pants_pm_p_long_y8s1_mtx_cs_archer_icon.dds",
+          "name": {
+            "guid": "E03CE5EA6967BD4D000389CE48D662C9",
+            "zh": "Archer 裤子"
+          }
+        },
+        "E03CE5EA6967BD0A000389C7017525F7": {
+          "uid": "E03CE5EA6967BD0A000389C7017525F7",
+          "path": "item/player_gear_mtx_splinter_cell_archer_shoes.mitem",
+          "type": "ArmorItem",
+          "slot": "Shoes",
+          "icon": "hunter/baked/ui/loose_images/generated icons/vanityshoes/player_gear_mtx_splinter_cell_archer_shoes_pm_f_high_y8s1_mtx_cs_archer_icon.dds",
+          "name": {
+            "guid": "E03CE5EA6967BD0A000389C6630FEE2A",
+            "zh": "Archer 靴子"
+          }
+        },
+        "E03CE5EA6967BCDF000389BF28F84BB8": {
+          "uid": "E03CE5EA6967BCDF000389BF28F84BB8",
+          "path": "item/player_gear_mtx_splinter_cell_archer_gloves.mitem",
+          "type": "ArmorItem",
+          "slot": null,
+          "icon": "hunter/baked/ui/loose_images/generated icons/vanitygloves/player_gear_mtx_splinter_cell_archer_gloves_pm_g_y8s1_mtx_cs_archer_icon.dds",
+          "name": {
+            "guid": "E03CE5EA6967BCDF000389BE9E9A6F76",
+            "zh": "Archer 手套"
+          }
+        },
+        "E03CE5EA6967BC84000389AD9D55BFEF": {
+          "uid": "E03CE5EA6967BC84000389AD9D55BFEF",
+          "path": "item/player_gear_mtx_splinter_cell_archer_headgear.mitem",
+          "type": "ArmorItem",
+          "slot": null,
+          "icon": "hunter/baked/ui/loose_images/generated icons/vanitymask/player_gear_mtx_splinter_cell_archer_headgear_pm_hg_y8s1_mtx_cs_archer_icon.dds",
+          "name": {
+            "guid": "E03CE5EA6967BC84000389AC046BF1D2",
+            "zh": "Archer 头饰"
+          }
+        },
+        "E03CE5EA6967C13900038A496DD4883A": {
+          "uid": "E03CE5EA6967C13900038A496DD4883A",
+          "path": "item/player_outfit_mtx_ghost_recon_walker_uniform.mitem",
+          "type": "ArmorItem",
+          "slot": "Outfit",
+          "icon": "hunter/baked/ui/loose_images/generated icons/vanityoutfit/player_outfit_mtx_ghost_recon_walker_uniform_pm_uni_10ya_mtx_GR_Walker_icon.dds",
+          "name": {
+            "guid": "E03CE5EA6967C13900038A483DF9FA6B",
+            "zh": "沃克制服"
+          }
+        },
+        "E03CE5EA6967C12600038A430DAD03DA": {
+          "uid": "E03CE5EA6967C12600038A430DAD03DA",
+          "path": "item/player_gear_mtx_ghost_recon_walker_headgear.mitem",
+          "type": "ArmorItem",
+          "slot": null,
+          "icon": "hunter/baked/ui/loose_images/generated icons/vanitymask/player_gear_mtx_ghost_recon_walker_headgear_pm_hg_10ya_mtx_GR_Walker_icon.dds",
+          "name": {
+            "guid": "E03CE5EA6967C12600038A42B18E1FED",
+            "zh": "沃克头饰"
+          }
+        },
+        "E03CE5EA6967C11000038A3B09A95F9F": {
+          "uid": "E03CE5EA6967C11000038A3B09A95F9F",
+          "path": "item/player_gear_mtx_ghost_recon_walker_gloves.mitem",
+          "type": "ArmorItem",
+          "slot": null,
+          "icon": "hunter/baked/ui/loose_images/generated icons/vanitygloves/player_gear_mtx_ghost_recon_walker_gloves_pm_g_10ya_mtx_GR_Walker_icon.dds",
+          "name": {
+            "guid": "E03CE5EA6967C11000038A3A1595C44A",
+            "zh": "沃克手套"
+          }
+        },
+        "E03CE5EA696A5F8F00038964AF710F2E": {
+          "uid": "E03CE5EA696A5F8F00038964AF710F2E",
+          "path": "item/sealed_cache_10_year_anniversary.mitem",
+          "type": "BundleItem",
+          "slot": null,
+          "icon": "hunter/baked/ui/loose_images/seasonsrewards/sealed_cache_10_year_anniversary_icon.dds",
+          "name": {
+            "guid": "E03CE5EA696A5F8F000389629F577096",
+            "zh": "周年纪念贮藏箱"
+          }
+        },
+        "B00501356982079F002719D6963F6B5D": {
+          "uid": "B00501356982079F002719D6963F6B5D",
+          "path": "item/player_weapon_lightmachinegun_m249_t3_v1_named.mitem",
+          "type": "WeaponItem",
+          "slot": null,
+          "icon": "hunter/baked/ui/loose_images/generated icons/mainweapon/player_weapon_lightmachinegun_m249_t3_v1_named_icon.dds",
+          "name": {
+            "guid": "B00501356982079E002719D430AFB7BF",
+            "zh": "<color name=\"legendary_orange\">换挡</color>"
+          }
+        },
+        "83ED36DA5E172BF1000353E05A97DA11": {
+          "uid": "83ED36DA5E172BF1000353E05A97DA11",
+          "path": "item/sealed_cache_season_exotic_item.mitem",
+          "type": "BundleItem",
+          "slot": null,
+          "icon": "hunter/baked/ui/loose_images/SeasonsRewards/rewards_season_cache_exotic.dds",
+          "name": {
+            "guid": "83ED36DA5E172BF1000353DFE3E02BD0",
+            "zh": "奇特贮藏箱"
+          }
+        },
+        "B00501356982E761000373AEE32F2668": {
+          "uid": "B00501356982E761000373AEE32F2668",
+          "path": "item/player_gear_chest_m_01_named.mitem",
+          "type": "ArmorItem",
+          "slot": null,
+          "icon": "hunter/baked/ui/loose_images/generated icons/chest/player_gear_chest_m_01_named_icon.dds",
+          "name": {
+            "guid": "B00501356982E761000373AC92F3B901",
+            "zh": "<color name=\"legendary orange\">动量</color>"
+          }
+        },
+        "B00501356981F1130013AE726E34B24A": {
+          "uid": "B00501356981F1130013AE726E34B24A",
+          "path": "item/player_gear_back_exotic_05.mitem",
+          "type": "ArmorItem",
+          "slot": null,
+          "icon": "hunter/baked/ui/loose_images/generated icons/backpack/player_gear_back_exotic_05_pm_b_ex3_a1_icon.dds",
+          "name": {
+            "guid": "B00501356981F1130013AE708F25DDAF",
+            "zh": "猎鹰之傲"
+          }
+        },
+        "B00501356981A084000373A831EC5EE6": {
+          "uid": "B00501356981A084000373A831EC5EE6",
+          "path": "item/player_weapon_lightmachinegun_mg48b_t1_exotic.mitem",
+          "type": "WeaponItem",
+          "slot": null,
+          "icon": "hunter/baked/ui/loose_images/generated icons/mainweapon/player_weapon_lightmachinegun_mg48b_t1_exotic_icon.dds",
+          "name": {
+            "guid": "B00501356981A057000373A604CFAFF8",
+            "zh": "大亚历杭德罗"
+          }
+        },
+        "B3CF2E925F7EC77E0003788FA5F8EBAD": {
+          "uid": "B3CF2E925F7EC77E0003788FA5F8EBAD",
+          "path": "item/sealed_cache_optimization_items.mitem",
+          "type": "BundleItem",
+          "slot": null,
+          "icon": "hunter/baked/ui/loose_images/seasonsrewards/rewards_season_cache_optimization.dds",
+          "name": {
+            "guid": "B3CF2E925F7EC77E0003788E146B9005",
+            "zh": "优化贮藏箱"
+          }
+        },
+        "83ED36DA5EBBEFD30003620571129820": {
+          "uid": "83ED36DA5EBBEFD30003620571129820",
+          "path": "item/sealed_cache_season_02_legacy_items.mitem",
+          "type": "BundleItem",
+          "slot": null,
+          "icon": "hunter/baked/ui/loose_images/seasonsrewards/rewards_season_cache_legacy.dds",
+          "name": {
+            "guid": "83ED36DA5EBBEFD3000362046828BF2E",
+            "zh": "传承赛季贮藏箱"
+          }
+        },
+        "83ED36DA5E1D878700084C2D3A4C4D30": {
+          "uid": "83ED36DA5E1D878700084C2D3A4C4D30",
+          "path": "item/sealed_cache_season_crafting_recal.mitem",
+          "type": "BundleItem",
+          "slot": null,
+          "icon": "hunter/baked/ui/loose_images/SeasonsRewards/rewards_season_cache_recalibration.dds",
+          "name": {
+            "guid": "83ED36DA5E412F5C000572C3379F9820",
+            "zh": "校准制作物贮藏箱"
+          }
+        },
+        "4F7DD4CF6915A3E90003729E9B32CD6E": {
+          "uid": "4F7DD4CF6915A3E90003729E9B32CD6E",
+          "path": "item/sealed_cache_enhanced_legacy_season_cache.mitem",
+          "type": "BundleItem",
+          "slot": null,
+          "icon": "hunter/baked/ui/loose_images/seasonsrewards/rewards_season_cache_premium_legacy.dds",
+          "name": {
+            "guid": "4F7DD4CF6915A3E90003729DDCB31938",
+            "zh": "加强版传承赛季贮藏箱"
+          }
+        }
+      }
+    },
+    "observations": {
+      "equipment": {
+        "B00501356982E761000373AEE32F2668": {
+          "entity": "set:4cdce5b25aabebbd00006a514df570bd",
+          "kind": "具名装备",
+          "anchor": "named-gear_b00501356982e761000373aee32f2668"
+        },
+        "B00501356981F1130013AE726E34B24A": {
+          "entity": "exotic:b00501356981f1130013ae726e34b24a",
+          "kind": "奇特装备"
+        },
+        "B00501356981A084000373A831EC5EE6": {
+          "entity": "weapon:b00501356981a084000373a831ec5ee6",
+          "kind": "奇特武器"
+        },
+        "B00501356982079F002719D6963F6B5D": {
+          "entity": "weapon:10e5bd555507ef9c000006bdadf208a3",
+          "kind": "具名武器",
+          "redirect": "weapon-named-b00501356982079f002719d6963f6b5d"
+        }
+      }
+    }
+  }
+}

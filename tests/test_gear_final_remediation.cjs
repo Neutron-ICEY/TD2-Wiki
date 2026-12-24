@@ -15,18 +15,25 @@ test('approved core footnote remains independent of central text through edits',
   const reopened=gear.create(s.serialize().raw);assert.equal(reopened.state.fields['天赋脚注:gear_effect:p_6cfec5e66374fe9f0003656879110b57:PvE'].value,note);assert.deepEqual(reopened.summary,s.summary);
   s.edit('天赋脚注:gear_effect:p_6cfec5e66374fe9f0003656879110b57:PvE','<script>bad</script>');assert.throws(()=>s.serialize(),/不支持/);
 });
-test('Navbox cycle keeps forward speed and both holds then returns continuously',()=>{
+test('Navbox and journey text share the same forward speed, holds and smooth return',()=>{
   const source=fs.readFileSync(path.join(root,'ui/brand-sets/brand-sets.js'),'utf8');
-  const start=source.indexOf('var travel = distance');
-  assert.ok(start>=0);
-  const segment=source.slice(start,source.indexOf('\n        }',start));
-  let frames,options;vm.runInNewContext(segment,{distance:70,entry:{text:{animate:(f,o)=>{frames=f;options=o;return {};}}}});
-  assert.equal(options.duration,9100);assert.equal(frames[0].transform,frames.at(-1).transform);
-  assert.equal(Math.round(frames[1].offset*options.duration),1800);
-  assert.equal(Math.round((frames[2].offset-frames[1].offset)*options.duration),5000);
-  assert.equal(Math.round((frames[3].offset-frames[2].offset)*options.duration),1800);
-  assert.equal(Math.round((1-frames[3].offset)*options.duration),500);
-  assert.equal(frames[3].easing,'ease-in-out');assert.equal(options.easing,'linear');
+  const segment=source.match(/function animateOverflow\([^]*?\n  \}/);
+  assert.ok(segment);
+  const animate=vm.runInNewContext('('+segment[0]+')');
+  for (const [vertical,axis] of [[false,'X'],[true,'Y']]) {
+    const {frames,options}=animate({animate:(frames,options)=>({frames,options})},70,vertical);
+    assert.equal(options.duration,9100);
+    assert.equal(options.iterations,Infinity);
+    assert.equal(frames[0].transform,'translate'+axis+'(0)');
+    assert.equal(frames[0].transform,frames.at(-1).transform);
+    assert.equal(frames[2].transform,'translate'+axis+'(-70px)');
+    assert.equal(frames[2].transform,frames[3].transform);
+    assert.equal(Math.round(frames[1].offset*options.duration),1800);
+    assert.equal(Math.round((frames[2].offset-frames[1].offset)*options.duration),5000);
+    assert.equal(Math.round((frames[3].offset-frames[2].offset)*options.duration),1800);
+    assert.equal(Math.round((1-frames[3].offset)*options.duration),500);
+    assert.equal(frames[3].easing,'ease-in-out');assert.equal(options.easing,'linear');
+  }
 });
 test('Editor rejects oversized compiled JavaScript before creating its candidate',()=>{
   const file=path.resolve(root,'ui/editor/production/build.cjs'),real=createRequire(file);

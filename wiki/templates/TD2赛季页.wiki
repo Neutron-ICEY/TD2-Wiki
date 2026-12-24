@@ -1,0 +1,3 @@
+<noinclude>参数 1 为栏目，参数 2 为赛季代号。不填赛季时显示当前赛季。</noinclude><includeonly>__NOTOC__<div class="td2-topic td2-season-topic td2-article td2-control-palette{{#ifeq:{{{1|}}}|活动日程| td2-event-topic|}}">{{#html:TD2赛季样式|{} }}{{#switch:{{{1|}}}|活动日程={{#html:TD2活动样式|{} }}|猎捕行动={{#html:TD2赛季专题样式|{} }}|赛季改装={{#html:TD2赛季专题样式|{} }}|旅程任务={{#html:TD2赛季专题样式|{} }}|季票={{#html:TD2赛季专题样式|{} }}|#default=}}
+{{#invoke:TD2赛季活动|page|栏目={{{1|}}}|赛季={{{2|}}}|时刻={{#time:U}}}}
+</div></includeonly>

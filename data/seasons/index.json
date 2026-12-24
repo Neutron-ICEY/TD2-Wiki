@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "batches": [
+    {
+      "source_id": "td2-local-steam-27507516-wiki-daily-27507516",
+      "seasons": "seasons/snapshots.json",
+      "rules": "events/rules.json",
+      "occurrences": "events/occurrences.json",
+      "details": [
+        "events/y8s4-polar-light.json"
+      ],
+      "sections": {
+        "y8s4": "seasons/y8s4-sections.json"
+      },
+      "audio": {
+        "y8s4": "seasons/y8s4-audio.json"
+      },
+      "supplements": {
+        "y6s2": "seasons/y6s2-archive.json",
+        "y6s3": "seasons/y6s3-archive.json",
+        "y7s1": "seasons/y7s1-archive.json",
+        "y7s2": "seasons/y7s2-archive.json",
+        "y7s3": "seasons/y7s3-archive.json",
+        "10yearanniversary": "seasons/season-10yearanniversary-archive.json",
+        "y8s1": "seasons/y8s1-archive.json",
+        "y8s2": "seasons/y8s2-archive.json",
+        "y8s3": "seasons/y8s3-archive.json",
+        "voices": "seasons/voices.json",
+        "art": "seasons/reward-art.json",
+        "catalog": "seasons/catalog.json",
+        "winter": "events/y8s4-winter.json",
+        "handbook": "events/handbook.json"
+      }
+    }
+  ],
+  "raw_root": "raw_files/hunter/game system data/juice/",
+  "active_schedule": "scheduling/activegameschedules.juice",
+  "localizations": [
+    "hunter/localization/packages/english/menus.locpack",
+    "hunter/localization/packages/simplifiedchinese/menus.locpack",
+    "hunter/localization/packages/english/subtitles.locpack",
+    "hunter/localization/packages/simplifiedchinese/subtitles.locpack",
+    "hunter/localization/packages/oasisids.txt",
+    "hunter/localization/packages/durations.txt"
+  ],
+  "files": {
+    "seasons/snapshots.json": "9f76b1bf4869baccab123265b1586719a2170d8ad34be9819f274d6fd69d820f",
+    "events/rules.json": "c9088856b4b30ad9f5670e8c1dc510f5f898d8f13a83800026dc4a0a258207e2",
+    "events/occurrences.json": "4b0a81261b612aa7dbe3087553650bec11156c5d4de157043af9079c5fbb5686",
+    "events/y8s4-polar-light.json": "de5527d949d2a987a47b1420a82a037d236e52f96625e82203b30443091fac03",
+    "seasons/y8s4-sections.json": "8f8272807e073924467205820a18f5d662d3e50e312e2b11a6270b7f7c14075c",
+    "seasons/y8s4-audio.json": "3108f1ff46dc56b3011e99304bbaa06d28a3e46ad61be8d73a628229c70eea6e",
+    "seasons/y6s2-archive.json": "cd0e923287630ca4cad2d9d60ecc104a89b2f9bf6485b2f4bd6bad00b53e0a67",
+    "seasons/y6s3-archive.json": "592761f065001986ace931f3f9902f7dc979a9d488444f6015ca13c7e5c48062",
+    "seasons/y7s1-archive.json": "8df3d08becef46f5b5593055b343da245278a379ed4fd614548f2aa8ed7972fb",
+    "seasons/y7s2-archive.json": "ec7eadda58eac7eb4d7192c4243cde85b2119224533a30f28c9533a789370afe",
+    "seasons/y7s3-archive.json": "ea9714bea173f39636910bb2bc0ea5307334dd55b28d73b231baf3b78517b0ba",
+    "seasons/season-10yearanniversary-archive.json": "f088b8e1a9f68a70f4adad70f97c37018d7a1f9ca2eb1afe38033ee294de927d",
+    "seasons/y8s1-archive.json": "497198440cad2cab587c14f55a47f174ecae1c7f1ee8109a58864a9bf026291b",
+    "seasons/y8s2-archive.json": "9328c9ce8e4e0beb8dfd1bc698e09d026b26eea888e75867d8d2d62309784c1d",
+    "seasons/y8s3-archive.json": "7fe48f4624e55f9cb656c8240143cf3310e0538c62b4fcf091cd970eaf5b9af1",
+    "seasons/voices.json": "c70f1c4877dafe000a3fc56b63a29ebaa47629ebf0b750f84c79e8a19db647fa",
+    "seasons/reward-art.json": "694e182f5960d0aa7a6890bf20c6ec12b14edcdc67061e0b5a8fb6f49125dd2b",
+    "seasons/catalog.json": "b0b8a9a36f643d109918d4e7df1d15ba7b9a54bf1329f65b7f19e947e60f81da",
+    "events/y8s4-winter.json": "afd843c2acdef568f91c80f8a360835795386b9072eeda7a78a24b16d5ac81fa",
+    "events/handbook.json": "db3ccc89064970769954e50c28588c5331cd6d48bd1285f80aa10f5bea84400c"
+  }
+}

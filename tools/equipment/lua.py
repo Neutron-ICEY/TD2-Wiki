@@ -6,10 +6,10 @@ from pathlib import Path
 import sys
 
 class LuaBoundary:
-    def __init__(self,reader):
+    def __init__(self,reader,*,max_memory=None):
         if os.environ.get('TD2_LUA_TEST_PATH'):sys.path.insert(0,os.environ['TD2_LUA_TEST_PATH'])
         from lupa.lua51 import LuaRuntime
-        self.reader=reader;self.lua=LuaRuntime(unpack_returned_tuples=True);g=self.lua.globals()
+        self.reader=reader;self.lua=LuaRuntime(unpack_returned_tuples=True, max_memory=max_memory);g=self.lua.globals()
         def plain(value):
             if hasattr(value,'items'):
                 value=g.dataBacking(value)

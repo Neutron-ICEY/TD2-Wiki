@@ -1,0 +1,738 @@
+{
+  "schema_version": 1,
+  "wrapper": "6F51AEE26AB4D887000398D8E209231F",
+  "language": "en",
+  "codec": "vorbis",
+  "tracks": {
+    "9327A0E16ABD04FA0031C3E43C0A32D1": {
+      "sample_rate": 48000,
+      "samples": 1812064,
+      "gain": 1,
+      "peaks": "f30000adbba00c90ddaa7ca06b200c4bcd5ccb80ccbd7603653ac3000fddad99c07fdbe9bbbe90aec8bccadadc804d60",
+      "sources": [
+        {
+          "guid": "4AFDC9B8352536571205D269390F769C",
+          "file": "play_vo_dlc_y8s4_s4sc_01_001jtf_soldier_y_dry_1374345.wav",
+          "sample": 0,
+          "count": 36165,
+          "pcm_sha256": "9fc60fb8ac716a8af437d4000a4ee5597367ee3c651a19b57e579e6aeea4629a"
+        },
+        {
+          "guid": "437F70B995488765B58D1934D51C87B4",
+          "file": "play_vo_dlc_y8s4_s4sc_01_002colbtschaeffe_dry_1374346.wav",
+          "sample": 110000,
+          "count": 99120,
+          "pcm_sha256": "ef100094bb9c7a972adda247211edd4e058e147334da5f7b7d400eb97fb3b7bf"
+        },
+        {
+          "guid": "4B066235D79B2ED5DA0EDF7E146D5FB1",
+          "file": "play_vo_dlc_y8s4_s4sc_01_003jtf_soldier_y_dry_1374348.wav",
+          "sample": 252000,
+          "count": 248773,
+          "pcm_sha256": "d83415c8b2d532d6422f3b579fa4dc72e751b990e255c55c7b95e1144d6ab459"
+        },
+        {
+          "guid": "41F133F70A4A8C0A2F96B31A2C1E16AB",
+          "file": "play_vo_dlc_y8s4_s4sc_01_004colbtschaeffe_dry_1374349.wav",
+          "sample": 549583,
+          "count": 29520,
+          "pcm_sha256": "a455cf4aee6b2cf47ee6aa20bc48ad3810e433d3fe02ed5e8fb828eba5fd4c60"
+        },
+        {
+          "guid": "4EC52795560A74D385CE03AA032FC881",
+          "file": "play_vo_dlc_y8s4_s4sc_01_005jtf_soldier_y_dry_1374350.wav",
+          "sample": 591583,
+          "count": 268702,
+          "pcm_sha256": "693e8631f4dc720f5322584fa11f7dd4c0249d1d926c3c05daed2f3cfafe1c09"
+        },
+        {
+          "guid": "48DF2C0599E41C2FEA46A1E0AC0F0687",
+          "file": "play_vo_dlc_y8s4_s4sc_01_006colbtschaeffe_dry_1374351.wav",
+          "sample": 900063,
+          "count": 119520,
+          "pcm_sha256": "9067a8a8767e3d5b508d2b4f07a7bed90f43661b068d38ce49b60a0f30036823"
+        },
+        {
+          "guid": "4FECDE4F7591DA47AACA2F37A403C385",
+          "file": "play_vo_dlc_y8s4_s4sc_01_007jtf_soldier_y_dry_1374352.wav",
+          "sample": 1080063,
+          "count": 365973,
+          "pcm_sha256": "cd7174cf5155bea771401d485f0ca92e160bde1489bd16423245320ba4eacaa6"
+        },
+        {
+          "guid": "44F7A4A6266E51F48958837328D3AFAB",
+          "file": "play_vo_dlc_y8s4_s4sc_01_008colbtschaeffe_dry_1374353.wav",
+          "sample": 1486063,
+          "count": 229200,
+          "pcm_sha256": "8521212378b94b7ae4822348e74ac528b6155e0ff67fbb4e64a1ac98302d1aed"
+        },
+        {
+          "guid": "4BA3FC6AE698FB5B425574B228A1B9AB",
+          "file": "play_vo_dlc_y8s4_s4sc_01_009jtf_soldier_y_dry_1374354.wav",
+          "sample": 1752064,
+          "count": 51284,
+          "pcm_sha256": "2fa4fc45e9aba76c30dc3952052aed502a7197ebb4e656f5a172c1c63624ea48"
+        }
+      ],
+      "content_sha256": "ff90dd8adb2a4c3f8c976d432ffd142b114698b652d19c556a52bd5d66f797d8",
+      "bytes": 264024
+    },
+    "9327A0E16ABD05060031E6E2D34CA71D": {
+      "sample_rate": 48000,
+      "samples": 2802879,
+      "gain": 1,
+      "peaks": "8a9c70ccbe100c2d9dde09da0dcc5ddcb0bfcbb0aefbbdbf0c2ded60adcccdb80d100cdedbb0d90ede0400bdf4d3df60",
+      "sources": [
+        {
+          "guid": "4D605249B42E08841A2C7DD2A30E2A88",
+          "file": "play_vo_dlc_y8s4_s4sc_02_001jtf_soldier_y_dry_1374356.wav",
+          "sample": 0,
+          "count": 136040,
+          "pcm_sha256": "9a240e1caf15efaa75778ae73cce58834406ab775f5b2798638d37aacd608d84"
+        },
+        {
+          "guid": "40844B7EEBA9F58ED75C0A552CF6EA89",
+          "file": "play_vo_dlc_y8s4_s4sc_02_002colbtschaeffe_dry_1374357.wav",
+          "sample": 180000,
+          "count": 123120,
+          "pcm_sha256": "99dcd1f4967c53648c443a8b55d71f21d999743a25ddad9bbcea438c88ee9d63"
+        },
+        {
+          "guid": "4432B1DAE1FC60CB22B028C1B1F1439C",
+          "file": "play_vo_dlc_y8s4_s4sc_02_003jtf_soldier_y_dry_1374358.wav",
+          "sample": 368000,
+          "count": 465239,
+          "pcm_sha256": "647f13ee4c44cfe0854e34359f3514ecd5387a0b36f9a3751c1c3fd09b55b0ab"
+        },
+        {
+          "guid": "4E40837D18C5BA9A0D6579B5F9F4108F",
+          "file": "play_vo_dlc_y8s4_s4sc_02_004colbtschaeffe_dry_1374359.wav",
+          "sample": 844000,
+          "count": 60480,
+          "pcm_sha256": "7fc93cd5c7f527678d1081621d9e2df34bb4d9e1638cb3f9794c4d3edbdbecdf"
+        },
+        {
+          "guid": "45258A9FA7EA7E5563BF6B96AE9C1B83",
+          "file": "play_vo_dlc_y8s4_s4sc_02_005jtf_soldier_y_dry_1374360.wav",
+          "sample": 918480,
+          "count": 226017,
+          "pcm_sha256": "82b06e97e4e3bcddc10d7466346ce1237725176ee4ecaba9d422c747920f0013"
+        },
+        {
+          "guid": "4EFAB73D0C5AFBE6382430AD6DF8EB82",
+          "file": "play_vo_dlc_y8s4_s4sc_02_006colbtschaeffe_dry_1374361.wav",
+          "sample": 1184960,
+          "count": 111120,
+          "pcm_sha256": "93162288e6b93e43891e1c2180a629e239fa1d0a3781963d6c10cce378c49ec4"
+        },
+        {
+          "guid": "4443179109752B66C80485449A5C3989",
+          "file": "play_vo_dlc_y8s4_s4sc_02_007jtf_soldier_y_dry_1374362.wav",
+          "sample": 1308960,
+          "count": 62339,
+          "pcm_sha256": "d8933dd8dc14bf7ee77ca0639df5a8404137600191cdfe644a15452b60bed409"
+        },
+        {
+          "guid": "449BEED27D565FCCAC0EA1A5ECDAABB3",
+          "file": "play_vo_dlc_y8s4_s4sc_02_008colbtschaeffe_dry_1374363.wav",
+          "sample": 1384960,
+          "count": 29280,
+          "pcm_sha256": "cb0e2f6f0896e0680505d9cce43bd465dc482b1af4823555c896aec41675a752"
+        },
+        {
+          "guid": "4EC252F5C7D860360C8E3F8F72DDA7B1",
+          "file": "play_vo_dlc_y8s4_s4sc_02_009jtf_soldier_y_dry_1374364.wav",
+          "sample": 1430960,
+          "count": 426283,
+          "pcm_sha256": "f435dedc927adf64afd6fb9e28b1f31290a27f135667083bdc364127095e56c5"
+        },
+        {
+          "guid": "495828F3F29B66CAF63B7F218D75978C",
+          "file": "play_vo_dlc_y8s4_s4sc_02_010jtf_soldier_y_dry_1375168.wav",
+          "sample": 1901440,
+          "count": 501540,
+          "pcm_sha256": "a6556156f0b77b386358fd9f3f788fec5d56da7a6296005142377da393222a36"
+        },
+        {
+          "guid": "4B9284A8DC6344C33E8DB56DE5B0F5AA",
+          "file": "play_vo_dlc_y8s4_s4sc_02_011colbtschaeffe_dry_1374367.wav",
+          "sample": 2421920,
+          "count": 251911,
+          "pcm_sha256": "1000bd0169fd3e1e424bf50aeef6400125854053076fcc05b787bcf6e0282d01"
+        },
+        {
+          "guid": "40A0E01FD399FDF8DBA8E0010449D7A3",
+          "file": "play_vo_dlc_y8s4_s4sc_02_012jtf_soldier_y_dry_1374368.wav",
+          "sample": 2696400,
+          "count": 67790,
+          "pcm_sha256": "153c28a992413c913be6438e933f3a755722c4a62eec49433bf4588b2bf47e70"
+        }
+      ],
+      "content_sha256": "b36919064166c5cfeb00e4ed2a0a574e1e71b5eb38d063b62e188970c0bdea59",
+      "bytes": 431725
+    },
+    "9327A0E16ABD050A0031F0D069F9D4B6": {
+      "sample_rate": 48000,
+      "samples": 2208000,
+      "gain": 1,
+      "peaks": "bbaa908810ba998aa79a60590748c9aab4ac6aa8508fa88999460ac9693bb8a68300aaa008ab7539730799a300bc3000",
+      "sources": [
+        {
+          "guid": "4BAB50F0BEFEF3135963C466FD1DDB81",
+          "file": "play_vo_dlc_y8s4_s4sc_03_001colbtschaeffe_dry_1374334.wav",
+          "sample": 0,
+          "count": 191760,
+          "pcm_sha256": "76b41e0b64476fb5b97e86e5bfde55029316d9f3c705a58418c4c77cfe915eb7"
+        },
+        {
+          "guid": "4A38C98E8B5E1F1C7984F0E2673FEAB7",
+          "file": "play_vo_dlc_y8s4_s4sc_03_002colbtschaeffe_dry_1374335.wav",
+          "sample": 236000,
+          "count": 313680,
+          "pcm_sha256": "19c9452c6a818ddf5ec129a81cf4036d70387ef4b6319f2426d07b5ac546a159"
+        },
+        {
+          "guid": "4E629DEB2C8504BE960F598688245BA6",
+          "file": "play_vo_dlc_y8s4_s4sc_03_003colbtschaeffe_dry_1374336.wav",
+          "sample": 590480,
+          "count": 349868,
+          "pcm_sha256": "ca08fbd58551b9d7ba7c72609f05122fcf1c799f6e6b8a69c7e4ced1fe823596"
+        },
+        {
+          "guid": "439356FF84D162E30D6BE42BD4119EB4",
+          "file": "play_vo_dlc_y8s4_s4sc_03_004colbtschaeffe_dry_1374338.wav",
+          "sample": 980480,
+          "count": 220320,
+          "pcm_sha256": "14cb0eafa005c4a3cefff84891f1fd7ac6f9b3deaae3c8899f5ace2904f3dd42"
+        },
+        {
+          "guid": "419507725E3CFB32C367C1BB32B5E498",
+          "file": "play_vo_dlc_y8s4_s4sc_03_005colbtschaeffe_dry_1375178.wav",
+          "sample": 1232480,
+          "count": 287520,
+          "pcm_sha256": "b2c355d900c953866f3f99a067d9f0aadd2eae404304e6903d86c0a27a3609a8"
+        },
+        {
+          "guid": "430B233C4B97F249B949DF9D6CFA5CA1",
+          "file": "play_vo_dlc_y8s4_s4sc_03_006colbtschaeffe_dry_1374342.wav",
+          "sample": 1564480,
+          "count": 73440,
+          "pcm_sha256": "0450d538893a6396dcb07dc2684b97984ea91c51ff179551fca5b187a9cfef3b"
+        },
+        {
+          "guid": "41E9082F07094BB0ADA4F8EDC0B70E8C",
+          "file": "play_vo_dlc_y8s4_s4sc_03_007colbtschaeffe_dry_1374341.wav",
+          "sample": 1682960,
+          "count": 193200,
+          "pcm_sha256": "f8a54c4b1a91e0b4d1060fa41315d810ae7319f92a4b0f5b8d1aea5f222e71c2"
+        },
+        {
+          "guid": "4BEFFE3736526C55B74414EC4C4EA784",
+          "file": "play_vo_dlc_y8s4_s4sc_03_008colbtschaeffe_dry_1375171.wav",
+          "sample": 1918960,
+          "count": 113520,
+          "pcm_sha256": "4ffb8191f0e234be7d39fd4698dd247ab0b6c3fa577d98004a55cccfb122b702"
+        },
+        {
+          "guid": "4308183B8CD66EC49EE617FEA607B788",
+          "file": "play_vo_dlc_y8s4_s4sc_03_009colbtschaeffe_dry_1374344.wav",
+          "sample": 2075139,
+          "count": 63600,
+          "pcm_sha256": "65fbdf4e36647cbb0d5983def4612b75a3ff44890c48cb4abcfe390eb2a7fbe9"
+        }
+      ],
+      "content_sha256": "52a549bcd1e72fe084cdf2cbb2a4cdc9c1cb1e548f17db1d345a7bdb607641d8",
+      "bytes": 341765
+    },
+    "9327A0E16ABD050F0031FBDFEAE715AE": {
+      "sample_rate": 48000,
+      "samples": 1790314,
+      "gain": 1,
+      "peaks": "b90ca980bcbbb0a3aa600c4002c6a9ba50bddbd620898100ad50adcf7b89b61baab30ab400bca770b9a9874400eb4000",
+      "sources": [
+        {
+          "guid": "415878452F3B25CCAB9F7F47DC1153BA",
+          "file": "play_vo_dlc_y8s4_s4sc_04_001natalya_dry_1374380.wav",
+          "sample": 0,
+          "count": 30743,
+          "pcm_sha256": "745e8a6f5d13937d02bcff21937d189d25e6dcf4bfe4a394ae5c738f11e2786e"
+        },
+        {
+          "guid": "468F917AF93555FBD82FE004970EF38D",
+          "file": "play_vo_dlc_y8s4_s4sc_04_002multi_y8s4_wh_dry_1374381.wav",
+          "sample": 68000,
+          "count": 184000,
+          "pcm_sha256": "5be3e6b728d461735ce8e6369476b4944b5afc54272f8b349d6cf681068a19fe"
+        },
+        {
+          "guid": "478A9256CE990343E07ED4F94DF585B5",
+          "file": "play_vo_dlc_y8s4_s4sc_04_003natalya_dry_1374382.wav",
+          "sample": 270000,
+          "count": 79544,
+          "pcm_sha256": "07e49da5736ab016bb7ecb3b4918289edc2d26da6074f6ac0541d30b85c3475f"
+        },
+        {
+          "guid": "42D4DE6780497325DA62D1DF9029348C",
+          "file": "play_vo_dlc_y8s4_s4sc_04_004multi_y8s4_wh_dry_1374383.wav",
+          "sample": 391893,
+          "count": 42190,
+          "pcm_sha256": "e9ca94e211404a4b8cc95d006c3d76a8f0b4dd399738c7c5dd3e5d2b2e13f94c"
+        },
+        {
+          "guid": "4B4179CEE3B5857A7B68C87E50C664A6",
+          "file": "play_vo_dlc_y8s4_s4sc_04_005natalya_dry_1374384.wav",
+          "sample": 482516,
+          "count": 34449,
+          "pcm_sha256": "181be944894759d30c36491a7d06ecfb23b880dffcfecee579790526dc0787f1"
+        },
+        {
+          "guid": "4AC08D74A53EFA7B2A70FE8A6BC4C990",
+          "file": "play_vo_dlc_y8s4_s4sc_04_006multi_y8s4_wh_dry_1374385.wav",
+          "sample": 532516,
+          "count": 235418,
+          "pcm_sha256": "6e7c0393cc9b156400d162e72a6cd211eed84f2a388af8907ef0208c338b19a0"
+        },
+        {
+          "guid": "4579E74EABB4B195FA0BF52E4C7CE591",
+          "file": "play_vo_dlc_y8s4_s4sc_04_007natalya_dry_1374386.wav",
+          "sample": 786516,
+          "count": 62141,
+          "pcm_sha256": "62369f8c3d258afaa40ca1cd8163703eecf1af22e38a195dabe6b6a29ec67898"
+        },
+        {
+          "guid": "453800BB20FB568E9790E261D6F3C082",
+          "file": "play_vo_dlc_y8s4_s4sc_04_008multi_y8s4_wh_dry_1374387.wav",
+          "sample": 900409,
+          "count": 447008,
+          "pcm_sha256": "fa6883701e1f43ac74e9f82eb19916c931983d143106e99b7f196ddb58212f53"
+        },
+        {
+          "guid": "404E03279142A70870CE1F0A286A5AAA",
+          "file": "play_vo_dlc_y8s4_s4sc_04_009natalya_dry_1374390.wav",
+          "sample": 1386409,
+          "count": 258399,
+          "pcm_sha256": "3198c3866718b5124cd355eafed0853aab272c551b690f0c570fa026b277fc27"
+        },
+        {
+          "guid": "411D7BB805B6044D9CC2E6127CD696B2",
+          "file": "play_vo_dlc_y8s4_s4sc_04_010multi_y8s4_wh_dry_1374391.wav",
+          "sample": 1688409,
+          "count": 45463,
+          "pcm_sha256": "d6bb8dc69cabb534651533494a2604435d2e50ab1e973d8bb5de1560612f2735"
+        }
+      ],
+      "content_sha256": "8f9134d1472241e3a3ed42d98d6f36e7e82af84c14638fef4a58240b625bdec4",
+      "bytes": 252067
+    },
+    "9327A0E16ABD0513003206A087162E99": {
+      "sample_rate": 48000,
+      "samples": 3834871,
+      "gain": 1,
+      "peaks": "bdb6170f8a8790cbebaa974bcb9eaa779a9ada0a60b8401eccaac89b652ebada885970baf2aa70da5796ca2cc9acc778",
+      "sources": [
+        {
+          "guid": "4F365ADA0FF989D6C5CDACFE7E8A37AE",
+          "file": "play_vo_dlc_y8s4_s4sc_05_001colbtschaeffe_dry_1374426.wav",
+          "sample": 0,
+          "count": 235920,
+          "pcm_sha256": "e3c8bdc81735956033413db6d47811934b090ad5adc5488cbbe0a9aeae6e4f12"
+        },
+        {
+          "guid": "4F36F6CFF4746158BDB34B1D62644592",
+          "file": "play_vo_dlc_y8s4_s4sc_05_002colbtschaeffe_dry_1374427.wav",
+          "sample": 294000,
+          "count": 233040,
+          "pcm_sha256": "d95c74385f821f0e97ac8c4e03f82bfbc20ad65416c35bc0acdd9394ec438d34"
+        },
+        {
+          "guid": "474FC374797925B421143714A33EC095",
+          "file": "play_vo_dlc_y8s4_s4sc_05_003colbtschaeffe_dry_1374428.wav",
+          "sample": 570000,
+          "count": 462720,
+          "pcm_sha256": "23d07bb5af72535fe75642c0a57b4568da3e4da5a71fdb415ab2972538f8c96d"
+        },
+        {
+          "guid": "439DCD0AFD38CFD06E53371CDF65B789",
+          "file": "play_vo_dlc_y8s4_s4sc_05_004colbtschaeffe_dry_1374431.wav",
+          "sample": 1070000,
+          "count": 573840,
+          "pcm_sha256": "1210ed326d1d18a5ccf7ae9968c92636aba9a23b4c7669c2534eb928f93d4aa5"
+        },
+        {
+          "guid": "4FD388A833E7205820412DC853C52386",
+          "file": "play_vo_dlc_y8s4_s4sc_05_005colbtschaeffe_dry_1374432.wav",
+          "sample": 1686480,
+          "count": 638880,
+          "pcm_sha256": "bd3d7a593e3aaf287a33822a9477b41ad1aabf3937adab722518b260c281de3f"
+        },
+        {
+          "guid": "4745AB39E162185538540903E018168B",
+          "file": "play_vo_dlc_y8s4_s4sc_05_006colbtschaeffe_dry_1374429.wav",
+          "sample": 2380960,
+          "count": 353280,
+          "pcm_sha256": "c8009381a8de60346c5d704df582f0902edaf2752fa4006f79c1d8a8dea2553a"
+        },
+        {
+          "guid": "4D3E47D6385BD851B5E5938C0506C98F",
+          "file": "play_vo_dlc_y8s4_s4sc_05_007colbtschaeffe_dry_1374433.wav",
+          "sample": 2794960,
+          "count": 264000,
+          "pcm_sha256": "8c2ecef3a3d085a6db02b8b78b1c5057b5e275cd1b332700ad48771adc6843ec"
+        },
+        {
+          "guid": "4621F95CCCE21307027DB2E3CD891298",
+          "file": "play_vo_dlc_y8s4_s4sc_05_008colbtschaeffe_dry_1374434.wav",
+          "sample": 3114390,
+          "count": 339840,
+          "pcm_sha256": "221cd0b23f8ca3a107dde605240b422c86a0b344773c56c9c04fa99f45436da8"
+        },
+        {
+          "guid": "4DF02E54B8DE8F5D34B6D2A58A7C18A4",
+          "file": "play_vo_dlc_y8s4_s4sc_05_009colbtschaeffe_dry_1374435.wav",
+          "sample": 3472391,
+          "count": 338160,
+          "pcm_sha256": "315ff74fe3b0cd211339387e10f884785c838e237cd806865e6e4c7f6fd601f4"
+        }
+      ],
+      "content_sha256": "46edddef87dfe5b6a21ab76c4775988395d23b82239f383338219aa039463cfe",
+      "bytes": 640281
+    },
+    "9327A0E16ABD051F00324A1931D40529": {
+      "sample_rate": 48000,
+      "samples": 2014480,
+      "gain": 1,
+      "peaks": "dd7886edcbbcc877400edc6a6993deca67a7600a0ec8aa800ceccc895601aeeadccddb7710dbdc7603aa6cb7604fd600",
+      "sources": [
+        {
+          "guid": "4881F0E98650BF6469AF4D1BE05A0ABE",
+          "file": "play_vo_dlc_y8s4_s4sc_06_001colbtschaeffe_dry_1374452.wav",
+          "sample": 0,
+          "count": 360720,
+          "pcm_sha256": "5a8079661c714a3e50607e86a3e00073041766c2df241569939ebbbdc7786844"
+        },
+        {
+          "guid": "47052F329629CA0720404C83721B7E80",
+          "file": "play_vo_dlc_y8s4_s4sc_06_002colbtschaeffe_dry_1375073.wav",
+          "sample": 402000,
+          "count": 371280,
+          "pcm_sha256": "f58231a87a394f8c4b43acd94e2f31b366df89617642eee9524dcf94f080422b"
+        },
+        {
+          "guid": "4CED1E8F656F88115087C3E39CE478BC",
+          "file": "play_vo_dlc_y8s4_s4sc_06_003colbtschaeffe_dry_1375075.wav",
+          "sample": 816000,
+          "count": 165600,
+          "pcm_sha256": "f2f756a5a5bf3726552c03a37c329a4b0f21971aef36fc84547a99657e96f080"
+        },
+        {
+          "guid": "4EBE3B9FB60D06053A30F7F83DA545A1",
+          "file": "play_vo_dlc_y8s4_s4sc_06_004colbtschaeffe_dry_1375076.wav",
+          "sample": 1032000,
+          "count": 181440,
+          "pcm_sha256": "35a804110c0cef1f9aca7f9fe9a01ad53b16d69b13c3e94e710e1a25217f0a48"
+        },
+        {
+          "guid": "43F3D174C0D21AD1E61CABE594323688",
+          "file": "play_vo_dlc_y8s4_s4sc_06_005colbtschaeffe_dry_1375083.wav",
+          "sample": 1256480,
+          "count": 257040,
+          "pcm_sha256": "468b59424a8da0a023767eccdb0d968b983b8c1e31a4cd2a7fd569f3a7e25632"
+        },
+        {
+          "guid": "431E248FA9F444DFDCE5E0E6B786A48F",
+          "file": "play_vo_dlc_y8s4_s4sc_06_006colbtschaeffe_dry_1375110.wav",
+          "sample": 1552480,
+          "count": 129600,
+          "pcm_sha256": "c234f29c9a3c9b0340fb0e07dfadee9ce1cca7aeb3045d4aee4c73272f7c3ee6"
+        },
+        {
+          "guid": "49FF0613B293BE0CDDFB0249E8FCBE9C",
+          "file": "play_vo_dlc_y8s4_s4sc_06_007colbtschaeffe_dry_1375077.wav",
+          "sample": 1714480,
+          "count": 257280,
+          "pcm_sha256": "bfb7a94ef9cd49a8dd524c9d2950cf2cf6386d90a9c918511eb59168ef3fba90"
+        }
+      ],
+      "content_sha256": "837f1df8b61038a437d5fd50aedb4bb8071812c2942df2a835d2511507a7433f",
+      "bytes": 323359
+    },
+    "9327A0E16ABD0522003254DB962F3BC1": {
+      "sample_rate": 48000,
+      "samples": 2727442,
+      "gain": 1,
+      "peaks": "bc77a899bbcca7830ac809a99b32a892c420d0aab79ca09b46b3ab9b97a7ba823bb97a97c8caa8a75307f78660f96630",
+      "sources": [
+        {
+          "guid": "4B52E73B48C7775CF2FFC647D456DAA6",
+          "file": "play_vo_dlc_y8s4_s4sc_07_001colbtschaeffe_dry_1374483.wav",
+          "sample": 0,
+          "count": 439811,
+          "pcm_sha256": "ec6e6ddea98d8854c05a0d60c0d21f6481fb55bc21d396239e03e1f206d92fdc"
+        },
+        {
+          "guid": "4F33D51E2697E02891CBE82D71E9B2B8",
+          "file": "play_vo_dlc_y8s4_s4sc_07_002colbtschaeffe_dry_1374484.wav",
+          "sample": 484000,
+          "count": 78480,
+          "pcm_sha256": "099ab54a4c96cf6f7a48f87cd9a50390cc0a09b5e456aa5145f5fc145357da72"
+        },
+        {
+          "guid": "4A1F8E57B6D543926F61293AE888F894",
+          "file": "play_vo_dlc_y8s4_s4sc_07_003colbtschaeffe_dry_1374488.wav",
+          "sample": 608480,
+          "count": 369120,
+          "pcm_sha256": "e4814b692874e232511c952524e803fb3c1a70022df8810897ecff9e38c53ddc"
+        },
+        {
+          "guid": "4AA70842DC59CBC9D50154DE1A6FCABD",
+          "file": "play_vo_dlc_y8s4_s4sc_07_004colbtschaeffe_dry_1374485.wav",
+          "sample": 1020960,
+          "count": 258000,
+          "pcm_sha256": "34cd9df3a5635289fa1952fa4e899009695af4c837acc21df0dadcc22e407e64"
+        },
+        {
+          "guid": "40D43FF3973A58A95201790899D99A8B",
+          "file": "play_vo_dlc_y8s4_s4sc_07_005colbtschaeffe_dry_1374489.wav",
+          "sample": 1323440,
+          "count": 480480,
+          "pcm_sha256": "1882a1ea451f91426e8b2d434bc1bb3bf4a54a4c778e51faca8a37b57b4af1af"
+        },
+        {
+          "guid": "4F7EC318AC87FCE3EE77028BD88058A2",
+          "file": "play_vo_dlc_y8s4_s4sc_07_006colbtschaeffe_dry_1374490.wav",
+          "sample": 1843440,
+          "count": 474000,
+          "pcm_sha256": "b3e3dca00c3ba48bb98074f1f230d4036cf83b50c9235497f75c101ca5148f4a"
+        },
+        {
+          "guid": "4F48E0375ACFF54A22796DFB38185393",
+          "file": "play_vo_dlc_y8s4_s4sc_07_007colbtschaeffe_dry_1375170.wav",
+          "sample": 2377440,
+          "count": 306000,
+          "pcm_sha256": "bed6c47eaccb812be3e27a3eb06e75b74e4feb08795e9c856be05d5143efde28"
+        }
+      ],
+      "content_sha256": "3687462b166143dd820d9d03ba10e7c3ca1cd8445e6bb53649fbc1900bab2047",
+      "bytes": 459542
+    },
+    "9327A0E16ABD0527003260C144B706CF": {
+      "sample_rate": 48000,
+      "samples": 1591584,
+      "gain": 1,
+      "peaks": "b800be70cbddb69b10bb700db7cdaa9aa9ffab99aad8a2000ba2c977000dbb86000bc300bdd0a74000cb40a899a3fc70",
+      "sources": [
+        {
+          "guid": "45CAEF6F5A8AC00D9474AA7628673185",
+          "file": "play_vo_dlc_y8s4_s4sc_08_001natalya_dry_1374522.wav",
+          "sample": 0,
+          "count": 31917,
+          "pcm_sha256": "b28e6f60062aa14257358b01b008aee91051c6eb9fbaf88d78d583c903c73372"
+        },
+        {
+          "guid": "46584BEA255B3EF644BF300A9A9FD4B7",
+          "file": "play_vo_dlc_y8s4_s4sc_08_002multi_y84s_wh_dry_1374530.wav",
+          "sample": 70000,
+          "count": 204629,
+          "pcm_sha256": "ce976e5d44711e311b12d0b793492e170bab604d57964d0a91be8d0958ceb516"
+        },
+        {
+          "guid": "4F7241386E16F33C03A9967BCDC42091",
+          "file": "play_vo_dlc_y8s4_s4sc_08_003natalya_dry_1374531.wav",
+          "sample": 312000,
+          "count": 36672,
+          "pcm_sha256": "f7e63ea67568eb83431a7395a40aa9f360303e171decdce7d36a0784f9a72536"
+        },
+        {
+          "guid": "43DB01094E849A0EC128EEB98967F3A3",
+          "file": "play_vo_dlc_y8s4_s4sc_08_004multi_y84s_wh_dry_1374532.wav",
+          "sample": 386000,
+          "count": 380267,
+          "pcm_sha256": "262599e88728c2bfffb6735bea61bbf338938aa0961fe3863dbc392291c90f48"
+        },
+        {
+          "guid": "4D8354A25689B9B93FFD82B9D4EA5C87",
+          "file": "play_vo_dlc_y8s4_s4sc_08_005natalya_dry_1374533.wav",
+          "sample": 811742,
+          "count": 118231,
+          "pcm_sha256": "24d9bc289e25ef41b76d71ad5e05f4c16dc2e89a78d59e4a5bb460cfba5b8bd7"
+        },
+        {
+          "guid": "4E930B16C03D6A5C7673426168E1499D",
+          "file": "play_vo_dlc_y8s4_s4sc_08_006multi_y84s_wh_dry_1374598.wav",
+          "sample": 976529,
+          "count": 80620,
+          "pcm_sha256": "1362acd8107903ee820870282eaf635e08500c249aa7db41c06f5a07e5a9c00f"
+        },
+        {
+          "guid": "44D28DCE9E70AE561E22135456CA7CA7",
+          "file": "play_vo_dlc_y8s4_s4sc_08_007natalya_dry_1374599.wav",
+          "sample": 1112839,
+          "count": 41644,
+          "pcm_sha256": "e79f3aa134ce61bb2da489ae0d5c5c3c22759a63e137a6121590a5a195248cd5"
+        },
+        {
+          "guid": "40DABDAEDCE0F12289651BE8EDACCEB7",
+          "file": "play_vo_dlc_y8s4_s4sc_08_008multi_y84s_wh_dry_1374600.wav",
+          "sample": 1197104,
+          "count": 119878,
+          "pcm_sha256": "fde6d2a9f2ba7aa96e0a03d2a6b5146aedd95dafee4b37707fb0cd5cdf0a8bf5"
+        },
+        {
+          "guid": "47C6A28E8F5C57F33997622AEC861795",
+          "file": "play_vo_dlc_y8s4_s4sc_08_009natalya_dry_1374606.wav",
+          "sample": 1361584,
+          "count": 156993,
+          "pcm_sha256": "f2339aca499abdf67e5a380e9749913108a8579c7d784b489512e26e348d0619"
+        },
+        {
+          "guid": "430391F2345893C110BC0DA17B7ED8BD",
+          "file": "play_vo_dlc_y8s4_s4sc_08_010multi_y84s_wh_dry_1374607.wav",
+          "sample": 1533584,
+          "count": 39910,
+          "pcm_sha256": "f6be57d82412fd88721801bda461ff4254144a0a24387ecff5ade28162b3816a"
+        }
+      ],
+      "content_sha256": "1c93eb0e8a4e9aa4ea95ed643159fda60c11045e6a7d80f1d41e2c82a6a4e24e",
+      "bytes": 221867
+    },
+    "9327A0E16ABD052B0032784372E38A26": {
+      "sample_rate": 48000,
+      "samples": 2097189,
+      "gain": 1,
+      "peaks": "ddacbab06cbbd6dcb954000bb55965eeb999850047888405dbbacaa86eaca8dbbb8cc7000bdad9047200cfba9cd8b840",
+      "sources": [
+        {
+          "guid": "4CD26354F3EC47DFE50B7A2C8403E09F",
+          "file": "play_vo_dlc_y8s4_s4sc_09_001colbtschaeffe_dry_1374611.wav",
+          "sample": 0,
+          "count": 150720,
+          "pcm_sha256": "fe7c32a8789ae415e4a225e3b69fcb89e083dc7364cd96fff672d48f26d68303"
+        },
+        {
+          "guid": "4945876C848BB97D6BAD8D485647DF9D",
+          "file": "play_vo_dlc_y8s4_s4sc_09_002colbtschaeffe_dry_1374612.wav",
+          "sample": 192000,
+          "count": 246720,
+          "pcm_sha256": "e5a1873876f87016940693e9fc15c4a537344805798a796f4823131f244fe434"
+        },
+        {
+          "guid": "4D21AC4CFC64B0FE2D74A137BAF67F88",
+          "file": "play_vo_dlc_y8s4_s4sc_09_003colbtschaeffe_dry_1374614.wav",
+          "sample": 500242,
+          "count": 326160,
+          "pcm_sha256": "8d297dd5f2ee68ed56018d3c600ff0f2b13afbda5eb657a07e6ba5ae4b18ce44"
+        },
+        {
+          "guid": "41771BA1B6D90FA642B3F008AC987787",
+          "file": "play_vo_dlc_y8s4_s4sc_09_004colbtschaeffe_dry_1374615.wav",
+          "sample": 887299,
+          "count": 110160,
+          "pcm_sha256": "f37456a45be742b0977253fa1219a669c4b9bd27f08733008d5b473f61878a9b"
+        },
+        {
+          "guid": "4110524E30B2DC3B6A36CC5DF91ADE84",
+          "file": "play_vo_dlc_y8s4_s4sc_09_005colbtschaeffe_dry_1374616.wav",
+          "sample": 1041415,
+          "count": 484152,
+          "pcm_sha256": "e351753b283aaffcdb7a0fdab3ca97c6c2bd239e0708d920dd2c10bdb328e655"
+        },
+        {
+          "guid": "4A3F6640B296D6575611F755B4C15895",
+          "file": "play_vo_dlc_y8s4_s4sc_09_006colbtschaeffe_dry_1375180.wav",
+          "sample": 1594708,
+          "count": 192960,
+          "pcm_sha256": "cdc423aee6df13a10a0d28407a8956b9d35ea6bc3e72c0091e24d277dac0b9d0"
+        },
+        {
+          "guid": "41E7C59118D63361A4107D7FD191A6A5",
+          "file": "play_vo_dlc_y8s4_s4sc_09_007colbtschaeffe_dry_1374617.wav",
+          "sample": 1845189,
+          "count": 233040,
+          "pcm_sha256": "2a14fa50df11078228e4d5f89f988589aab10efcb7e4fec3a6897c1f7e9ee3d9"
+        }
+      ],
+      "content_sha256": "ec8fb9adcb010d08ec37eecca7f6a49abf62ec0c5179701dd6f828958a66ac43",
+      "bytes": 339581
+    },
+    "9327A0E16ABD053900332231E38F341E": {
+      "sample_rate": 48000,
+      "samples": 2796103,
+      "gain": 1,
+      "peaks": "bba9a9a6ca67404a988ba70cd89a5705dd89b78bcbde5302ee89a0ec9889aabbcbcb005dbba75600fe97cb8a0ada8b94",
+      "sources": [
+        {
+          "guid": "4034A2AA20BD48B5BF03C7ABCDB03596",
+          "file": "play_vo_dlc_y8s4_s4sc_10_001colbtschaeffe_dry_1374622.wav",
+          "sample": 0,
+          "count": 373920,
+          "pcm_sha256": "61a9e60613225ca624cfbe036bf4c314cfba57019e32f261a4125b9a5529b709"
+        },
+        {
+          "guid": "4BE4AB1E6660DFE52E1822E17B3A02A8",
+          "file": "play_vo_dlc_y8s4_s4sc_10_002colbtschaeffe_dry_1374623.wav",
+          "sample": 424000,
+          "count": 106560,
+          "pcm_sha256": "f294386a33878dbb83eeb1c6c8b93f8f24011e59f2eb3725ece70fd2f4215c74"
+        },
+        {
+          "guid": "40BC6561751234DC405B1C92649F8CBC",
+          "file": "play_vo_dlc_y8s4_s4sc_10_003colbtschaeffe_dry_1375078.wav",
+          "sample": 544000,
+          "count": 94800,
+          "pcm_sha256": "fe36f91357fca033a1d7775053ddadfc731afb5b311f9fda7387f7a1d91c85b8"
+        },
+        {
+          "guid": "49A6F9A2877E89657FE7873D9A2958A6",
+          "file": "play_vo_dlc_y8s4_s4sc_10_004colbtschaeffe_dry_1375079.wav",
+          "sample": 680480,
+          "count": 190560,
+          "pcm_sha256": "f26737560a9c1755ebe111d3c451547584c038c1d292d5e6fdbc012e649f64f7"
+        },
+        {
+          "guid": "4A900FF8B578DB3D2301B2E06EAD59B5",
+          "file": "play_vo_dlc_y8s4_s4sc_10_005colbtschaeffe_dry_1375080.wav",
+          "sample": 926480,
+          "count": 406080,
+          "pcm_sha256": "8816019d9a8b7ae3e95c59ec2320288f7459c913754620eb1725d344213f23a4"
+        },
+        {
+          "guid": "4BC4574F752B87A691DC697AEEF04D9B",
+          "file": "play_vo_dlc_y8s4_s4sc_10_006colbtschaeffe_dry_1375082.wav",
+          "sample": 1394333,
+          "count": 137760,
+          "pcm_sha256": "de9fbeddc63ef344284d372c7e1daa2ac4f0fc6f0dd7eaaef0750a74d8e1bad9"
+        },
+        {
+          "guid": "4D86C716841AF4D835F3D17F2EDAD1AB",
+          "file": "play_vo_dlc_y8s4_s4sc_10_007colbtschaeffe_dry_1375081.wav",
+          "sample": 1576333,
+          "count": 416160,
+          "pcm_sha256": "15996a8b6d6d8c079eacd183f2bfe2c1e32c0100e4b79de34e4f3015b5a880e7"
+        },
+        {
+          "guid": "4255C3E88F30E39E63B50B41C4170D9C",
+          "file": "play_vo_dlc_y8s4_s4sc_10_008colbtschaeffe_dry_1375100.wav",
+          "sample": 2054498,
+          "count": 212880,
+          "pcm_sha256": "73a99f8e5b2705b7df3b22a6cb55af6de1eb09cd59d3db019aac311b6f4aa6a1"
+        },
+        {
+          "guid": "4E8DA78D0D51C144623F8895059C9891",
+          "file": "play_vo_dlc_y8s4_s4sc_10_009colbtschaeffe_dry_1374624.wav",
+          "sample": 2343143,
+          "count": 211920,
+          "pcm_sha256": "99a597eed37a164a44713d409e279d54b83c1c1620a343692a5e2f1b7df7488a"
+        },
+        {
+          "guid": "4EAD1C9F8BAAA6FAE36EE605B686778C",
+          "file": "play_vo_dlc_y8s4_s4sc_10_010colbtschaeffe_dry_1375085.wav",
+          "sample": 2611623,
+          "count": 174480,
+          "pcm_sha256": "ed506da936c2cd3f7bb5a8df5dc0d0af58005c6ff5c3bfa02f91f8779faa4069"
+        }
+      ],
+      "content_sha256": "4a4385802fde0dbaf8266721673bb60ec89250e3a686670ca0b767cb5c22139a",
+      "bytes": 446702
+    }
+  }
+}

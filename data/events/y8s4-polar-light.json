@@ -1,0 +1,1169 @@
+{
+  "uid": "E03CE5EA6AFAE360000386E48AC02C5B",
+  "ui": "hunter/ui/retained/graphs/mainmenu_primer.mretuigraph.decompiled",
+  "community": "community/communitychallenges.juice",
+  "bosses": {
+    "F966A4EA6AFDB738000B6D10F84C582D": {
+      "uid": "F966A4EA6AFDB738000B6D10F84C582D",
+      "name": {
+        "guid": "F966A4EA6AFDB738000B6D09246BC063",
+        "zh": "冷血杀手",
+        "en": "Coldblooded"
+      },
+      "path": "ai/npc/hun_hunter_y8s4_a.mnpc",
+      "loot_path": "loot/loottables/ltdrp_hun_hunter_y8s4_a.mloottable",
+      "loot_uid": "F966A4EA6AFDB75E000B6D1E4461180B"
+    },
+    "C54B7AE26B0582F7001979A14F1161C9": {
+      "uid": "C54B7AE26B0582F7001979A14F1161C9",
+      "name": {
+        "guid": "C54B7AE26B05B9E0000404FC1DFC89B4",
+        "zh": "肆虐冷血杀手",
+        "en": "Coldblooded Unleashed"
+      },
+      "path": "ai/npc/hun_hunter_y8s4_b.mnpc",
+      "loot_path": "loot/loottables/ltdrp_hun_hunter_y8s4_b.mloottable",
+      "loot_uid": "C54B7AE26B059DB900070BFCBE451538"
+    },
+    "F966A4EA6AFAC1910003D7451F211B62": {
+      "uid": "F966A4EA6AFAC1910003D7451F211B62",
+      "name": {
+        "guid": "F966A4EA6AFAC1910003D73A50B3E5F6",
+        "zh": "德丽法",
+        "en": "Drífa"
+      },
+      "path": "ai/npc/rog_boss_alpha_y8s4_rogueagent.mnpc",
+      "loot_path": "loot/loottables/ltdrp_rog_boss_alpha_y8s4_rogueagent.mloottable",
+      "loot_uid": "F966A4EA6AFAC2020003DC026A26D09F"
+    },
+    "F966A4EA6AFDB2E5000B6CBDB51DB5BD": {
+      "uid": "F966A4EA6AFDB2E5000B6CBDB51DB5BD",
+      "name": {
+        "guid": "843210E16B000D8D000386C618048C3F",
+        "zh": "肆虐德丽法",
+        "en": "Drífa Unleashed"
+      },
+      "path": "ai/npc/rog_boss_bravo_y8s4_rogueagent.mnpc",
+      "loot_path": "loot/loottables/ltdrp_rog_boss_bravo_y8s4_rogueagent.mloottable",
+      "loot_uid": "F966A4EA6AFDB30A000B6CCEFB385C05"
+    },
+    "C54B7AE26B05BC8D00040A8EBD5181BC": {
+      "uid": "C54B7AE26B05BC8D00040A8EBD5181BC",
+      "name": {
+        "guid": "C54B7AE26B05BCC700040B7CB1FD82D8",
+        "zh": "约库尔",
+        "en": "Jökull"
+      },
+      "path": "ai/npc/rog_boss_charlie_y8s4_rogueagent.mnpc",
+      "loot_path": "loot/loottables/ltdrp_rog_boss_charlie_y8s4_rogueagent.mloottable",
+      "loot_uid": "C54B7AE26B05C05D00041845690BCCF0"
+    }
+  },
+  "keys": {
+    "earned": {
+      "uid": "E03CE5EA6AFB06DF000382B9620FB48F",
+      "path": "currencies/currencies.rejuice",
+      "currency_type": "Resource",
+      "name": {
+        "guid": "E03CE5EA6AFB0683000382AA23174169",
+        "zh": "极光钥匙",
+        "en": "Polar Key"
+      },
+      "pickup": {
+        "uid": "843210E16AFD7F96000386B5C9582BCA",
+        "path": "item/ri_vanityevent_y8s4_01_winter_event_gameplay_cache_key.mitem",
+        "type": "ResourceItem",
+        "name": {
+          "guid": "843210E16AFD7F96000386B47B6A0584",
+          "zh": "冬日钥匙",
+          "en": "Winter Key"
+        },
+        "slot": null,
+        "quality": "Vanity",
+        "icon": "hunter/baked/ui/loose_images/generated icons/commendation_icon/y7s3_winter_key_icon.dds"
+      },
+      "conversion": 1,
+      "tag": "VE_Y8S4_01_winter_event_gear_cache_single_key",
+      "sources": [
+        "F966A4EA6AFDB738000B6D10F84C582D",
+        "C54B7AE26B0582F7001979A14F1161C9",
+        "F966A4EA6AFAC1910003D7451F211B62",
+        "F966A4EA6AFDB2E5000B6CBDB51DB5BD",
+        "C54B7AE26B05BC8D00040A8EBD5181BC"
+      ],
+      "follower": {
+        "guid": "3F2504D86AEB05D9000D9F75AE60D9A2",
+        "zh": "冰霜追随者",
+        "en": "Freeze Follower"
+      },
+      "loot_uid": "E03CE5EA6AFB0C4A000382C92F4A2FD7",
+      "loot_path": "loot/loottables/ltref_winterevent_y8s4_01_project_key_single.mloottable",
+      "condition": "Event.IsChristmas"
+    },
+    "apparel": {
+      "uid": "E03CE5EA6AFB06DF000382BA4A2909F6",
+      "path": "currencies/currencies.rejuice",
+      "currency_type": "Monetization",
+      "name": {
+        "guid": "E03CE5EA6AFB06470003829C52CA673C",
+        "zh": "极光服装钥匙",
+        "en": "Polar Apparel Key"
+      },
+      "cache_uid": "E03CE5EA6AFB09AA000382C1DE1AC5D3",
+      "cache_path": "item/encrypted_cache_winter_event_y8s4_online_apparel.mitem",
+      "funding_uid": "075801E25825C675000012B8A2F99746",
+      "cache": {
+        "guid": "E03CE5EA6AFB09AA000382BF4F2E0E1C",
+        "zh": "服装贮藏箱"
+      },
+      "description": {
+        "guid": "E03CE5EA6AFB09AA000382C0B1596AE3",
+        "zh": "使用获得的极光钥匙或<color hex=\"ff42d2d2\">至尊点数</color>购买的极光服装钥匙打开。每把钥匙都能保证获得一件全新服装。"
+      }
+    },
+    "vault": {
+      "uid": "373FA64D6B057FD7000386EA337DF705",
+      "path": "currencies/currencies.rejuice",
+      "currency_type": "Consumable",
+      "name": {
+        "guid": "373FA64D6B057ED4000386E6C7F9C6D2",
+        "zh": "金库贮藏箱钥匙",
+        "en": "Treasury Cache Key"
+      },
+      "description": {
+        "guid": "373FA64D6B057ED4000386E7951B6FB1",
+        "zh": "用于在极光活动期间开启“冰冷现金”悬赏中的货物箱。"
+      },
+      "bounty": {
+        "guid": "3F2504D86AEDE6F70037123D067E8EA4",
+        "zh": "冰冷现金"
+      },
+      "bounty_uid": "3F2504D86AEDE6F40037123C740DF7DF",
+      "bounty_path": "bounty/bnt_h_y8_s4_boss_03.mbounty",
+      "reward_uid": "373FA64D6AFB08D7000386956E38FCB3",
+      "reward_path": "rewards/rwg_bnt_y8s4_event_boss_03.mreward",
+      "quantity": 4
+    }
+  },
+  "caches": {
+    "gear": {
+      "uid": "E03CE5EA6AFB095F000382A89000D9A8",
+      "path": "item/sealed_cache_winter_event_y8s4.mitem",
+      "price": 1,
+      "currency_uid": "E03CE5EA6AFB06DF000382B9620FB48F",
+      "name": {
+        "guid": "E03CE5EA6AFB095F000382A65F6969A6",
+        "zh": "装备贮藏箱",
+        "en": "Gear Cache"
+      },
+      "description": {
+        "guid": "E03CE5EA6AFB095F000382A73462E7DF",
+        "zh": "开启后可获得特殊具名装备和奇特装备"
+      },
+      "loot_path": "loot/loottables/ltdrp_sealed_cache_winter_event_y8s4_gameplay_version.mloottable",
+      "loot_uid": "E03CE5EA6AFB0986000382B01D4B2C24"
+    },
+    "bundle": {
+      "uid": "843210E16B12924900038785A406B586",
+      "path": "item/sealed_cache_winter_event_y8s4_5x.mitem",
+      "price": 5,
+      "currency_uid": "E03CE5EA6AFB06DF000382B9620FB48F",
+      "name": {
+        "guid": "843210E16B12924900038783D095FC96",
+        "zh": "装备贮藏箱 x5",
+        "en": "Gear Cache 5x"
+      },
+      "description": {
+        "guid": "843210E16B1292490003878431AC5B9D",
+        "zh": "开启后可获得特殊具名装备和奇特装备"
+      },
+      "loot_path": "loot/loottables/ltdrp_sealed_cache_y8s4_winter_gameplay_5x.mloottable",
+      "loot_uid": "843210E16AFEFCB50030BAC22A1CD791"
+    },
+    "apparel": {
+      "uid": "E03CE5EA6AFB094E000382A229D11F0E",
+      "path": "item/sealed_cache_winter_event_y8s4_apparel_version.mitem",
+      "price": 1,
+      "currency_uid": "E03CE5EA6AFB06DF000382B9620FB48F",
+      "name": {
+        "guid": "E03CE5EA6AFB094E000382A0788B5A97",
+        "zh": "服装贮藏箱",
+        "en": "Apparel Cache"
+      },
+      "description": {
+        "guid": "E03CE5EA6AFB094E000382A1C345E7CF",
+        "zh": "使用获得的极光钥匙或<color hex=\"ff42d2d2\">至尊点数</color>购买的极光服装钥匙打开。每把钥匙都能保证获得一件全新服装。"
+      },
+      "loot_path": "loot/loottables/ltdrp_sealed_cache_winter_event_y8s4_apparel_version.mloottable",
+      "loot_uid": "E03CE5EA6AFB0998000382BC8E2E14FE",
+      "tag": "Winter_Event_y8s4_apparel_gear_cache_01"
+    }
+  },
+  "observations": {
+    "source": "https://www.ubisoft.com/en-us/game/the-division/the-division-2/news-updates/3uzDeXIWYA8ppeSIcmr0md/tuy8s41-the-polar-light-event",
+    "sections": [
+      "Event Bosses",
+      "Treasury Caches",
+      "Event Vendor and Polar Caches",
+      "Apparel Cache",
+      "Community Cache and Challenges"
+    ],
+    "in_game": {
+      "source": "极光活动界面，服装收集总数、社区挑战目标、个人里程碑上限及四项活动奖励",
+      "collection_size": 42,
+      "goal": 5000000,
+      "challenge_uid": "843210E16AFF0AC50030BB35D94244FD",
+      "personal_target": 200
+    },
+    "community_rewards": [
+      {
+        "goal": 5000000,
+        "item_uid": "E03CE5EA6B09840C0003DABA1D4ED4FB"
+      },
+      {
+        "goal": 10000000,
+        "item_uid": "E03CE5EA6B114DF9000383CB4CF8BE16"
+      },
+      {
+        "goal": 20000000,
+        "item_uid": "346395BC5E3BD18100039AE80B15444E"
+      }
+    ],
+    "collection_reward": "A7101D1D6B0988200005875A65A75375",
+    "key_outcomes": {
+      "earned": "expires",
+      "apparel": "refund_premium",
+      "vault": "expires"
+    },
+    "participation": {
+      "contribution_min": 1,
+      "active_challenges_only": true,
+      "simultaneous_credit": true
+    },
+    "bosses": [
+      "F966A4EA6AFDB738000B6D10F84C582D",
+      "F966A4EA6AFAC1910003D7451F211B62",
+      "F966A4EA6AFDB2E5000B6CBDB51DB5BD",
+      "C54B7AE26B05BC8D00040A8EBD5181BC"
+    ],
+    "available_caches": [
+      "gear",
+      "apparel"
+    ],
+    "key_bosses": [
+      "F966A4EA6AFAC1910003D7451F211B62",
+      "C54B7AE26B05BC8D00040A8EBD5181BC"
+    ]
+  },
+  "additional_items": [
+    {
+      "uid": "346395BC5E3BD18100039AE80B15444E",
+      "path": "item/player_weapon_shotgun_m4_named_v1.mitem",
+      "type": "WeaponItem",
+      "name": {
+        "guid": "346395BC5E3BD18100039AE719034414",
+        "zh": "打手",
+        "en": "Enforcer"
+      },
+      "slot": null,
+      "quality": "Orange",
+      "icon": null
+    },
+    {
+      "uid": "E03CE5EA6B114DF9000383CB4CF8BE16",
+      "path": "item/player_backpacktrophy_drifa_unleashed.mitem",
+      "type": "ArmorItem",
+      "name": {
+        "guid": "E03CE5EA6B114DF9000383CA9C3CBC74",
+        "zh": "肆虐德丽法",
+        "en": "Drífa Unleashed"
+      },
+      "slot": "BackpackTrophy",
+      "quality": "Vanity",
+      "icon": "hunter/baked/ui/loose_images/generated icons/vanitybackpacktrophy/player_backpacktrophy_drifa_unleashed_icon.dds"
+    }
+  ],
+  "core": [
+    {
+      "uid": "A7101D1D6B083C61000387056F7F1873",
+      "path": "item/player_gear_mtx_y8s4_coldblooded_hunter_boss_drop_mask.mitem",
+      "type": "ArmorItem",
+      "name": {
+        "guid": "A7101D1D6B083C6100038704F979344F",
+        "zh": "失温面具",
+        "en": "Hypothermia Mask"
+      },
+      "slot": null,
+      "quality": "Exotic",
+      "icon": "hunter/baked/ui/loose_images/generated icons/vanitymask/player_gear_mtx_y8s4_coldblooded_hunter_boss_drop_mask_pm_hg_y8s4_mtx_winter_hunter_boss_icon.dds",
+      "sources": [
+        "F966A4EA6AFDB738000B6D10F84C582D",
+        "C54B7AE26B0582F7001979A14F1161C9"
+      ],
+      "tag": "Winter_Event_y8s4_Drop_IceHunter"
+    },
+    {
+      "uid": "E03CE5EA6B09840C0003DABA1D4ED4FB",
+      "path": "item/player_gear_mtx_y8s4_jokull_chroma_headgear.mitem",
+      "type": "ArmorItem",
+      "name": {
+        "guid": "E03CE5EA6B09840C0003DAB93DE02EB7",
+        "zh": "肆虐约库尔头饰",
+        "en": "Jökull Unleashed Headgear"
+      },
+      "slot": null,
+      "quality": "Orange",
+      "icon": "hunter/baked/ui/loose_images/generated icons/vanitymask/player_gear_mtx_y8s4_jokull_chroma_headgear_pm_hg_y8s4_mtx_polar2a_boss_icon.dds",
+      "sources": []
+    },
+    {
+      "uid": "A7101D1D6B09808200058757CA038C27",
+      "path": "item/player_gear_mtx_y8s4_drifa_boss_drop_headgear.mitem",
+      "type": "ArmorItem",
+      "name": {
+        "guid": "A7101D1D6B09808200058756C8C56B6A",
+        "zh": "肆虐德丽法头饰",
+        "en": "Drífa Unleashed Headgear"
+      },
+      "slot": null,
+      "quality": "Exotic",
+      "icon": "hunter/baked/ui/loose_images/generated icons/vanitymask/player_gear_mtx_y8s4_drifa_boss_drop_headgear_pm_hg_y8s4_mtx_auroraboss_boss_icon.dds",
+      "sources": [
+        "F966A4EA6AFAC1910003D7451F211B62",
+        "F966A4EA6AFDB2E5000B6CBDB51DB5BD"
+      ],
+      "tag": "Winter_Event_y8s4_Drop_Aurora"
+    },
+    {
+      "uid": "A7101D1D6B0988200005875A65A75375",
+      "path": "item/player_backpacktrophy_drifa.mitem",
+      "type": "ArmorItem",
+      "name": {
+        "guid": "A7101D1D6B0988200005875986DAE6FF",
+        "zh": "德丽法",
+        "en": "Drífa"
+      },
+      "slot": "BackpackTrophy",
+      "quality": "Vanity",
+      "icon": "hunter/baked/ui/loose_images/generated icons/vanitybackpacktrophy/player_backpacktrophy_drifa_icon.dds",
+      "sources": []
+    }
+  ],
+  "milestones": [
+    {
+      "threshold": 10,
+      "currency_uid": "E03CE5EA6AFB06DF000382B9620FB48F",
+      "item": {
+        "uid": "E03CE5EA6B09844F0003DACA0902AB0C",
+        "path": "item/player_gear_mtx_y8s4_jokull_shoes.mitem",
+        "type": "ArmorItem",
+        "name": {
+          "guid": "E03CE5EA6B09844F0003DAC979DA9248",
+          "zh": "约库尔靴子",
+          "en": "Jökull Boots"
+        },
+        "slot": "Shoes",
+        "quality": "Orange",
+        "icon": "hunter/baked/ui/loose_images/generated icons/vanityshoes/player_gear_mtx_y8s4_jokull_shoes_pm_f_high_y8s4_mtx_polar2_icon.dds"
+      },
+      "group_uid": "843210E16B10427200038779DDDAADDF",
+      "group_path": "rewards/rwg_winterevent_y8s4_donation_vanity_01.mreward",
+      "grant_uid": "843210E16B1042720003877ACEB476A3",
+      "grant": "RewardItem",
+      "quantity": 1
+    },
+    {
+      "threshold": 20,
+      "currency_uid": "E03CE5EA6AFB06DF000382B9620FB48F",
+      "item": {
+        "uid": "B005013568EDE337000371B66022909C",
+        "path": "item/player_weapon_shotgun_aa12_t1_v1_veteran.mitem",
+        "type": "WeaponItem",
+        "name": {
+          "guid": "B005013568EDE337000371B436440AEC",
+          "zh": "<color name=\"legendary_orange\">印花代理人</color>",
+          "en": "<color name=\"legendary_orange\">Stack Broker</color>"
+        },
+        "slot": null,
+        "quality": "Orange",
+        "icon": "hunter/baked/UI/loose_images/generated icons/mainweapon/W_STG_AA12_T1.dds"
+      },
+      "group_uid": "843210E16B1049A4000854BDF7F85533",
+      "group_path": "rewards/rwg_winterevent_y8s4_donation_weapon_stackbroker.mreward",
+      "grant_uid": "843210E16B1049A4000854BE33DA6CF0",
+      "grant": "RewardLoot",
+      "loot_path": "loot/loottables/ltdrp_y8s4_winter_gameplay_stackbroker.mloottable",
+      "loot_uid": "843210E16B104BB1000854C330F23E30",
+      "tag": "Y7S2_Veteran_Weapon",
+      "quantity": 1
+    },
+    {
+      "threshold": 40,
+      "currency_uid": "E03CE5EA6AFB06DF000382B9620FB48F",
+      "item": {
+        "uid": "E03CE5EA6B09842E0003DAC1C0BC03FF",
+        "path": "item/player_gear_mtx_y8s4_jokull_gloves.mitem",
+        "type": "ArmorItem",
+        "name": {
+          "guid": "E03CE5EA6B09842E0003DAC0B66C0F73",
+          "zh": "约库尔手套",
+          "en": "Jökull Gloves"
+        },
+        "slot": null,
+        "quality": "Orange",
+        "icon": "hunter/baked/ui/loose_images/generated icons/vanitygloves/player_gear_mtx_y8s4_jokull_gloves_pm_g_y8s4_mtx_polar2_icon.dds"
+      },
+      "group_uid": "843210E16B104628000854AC871CE174",
+      "group_path": "rewards/rwg_winterevent_y8s4_donation_vanity_02.mreward",
+      "grant_uid": "843210E16B104628000854AD9A5984CD",
+      "grant": "RewardItem",
+      "quantity": 1
+    },
+    {
+      "threshold": 60,
+      "currency_uid": "E03CE5EA6AFB06DF000382B9620FB48F",
+      "item": {
+        "uid": "B0050135685387A20005B6D2F20CFFF0",
+        "path": "item/player_weapon_marksmanrifle_m24_t3_v1_exotic.mitem",
+        "type": "WeaponItem",
+        "name": {
+          "guid": "B0050135685387A20005B6D04D31E39E",
+          "zh": "裹尸布",
+          "en": "Shroud"
+        },
+        "slot": null,
+        "quality": "Exotic",
+        "icon": "hunter/baked/ui/loose_images/generated icons/mainweapon/player_weapon_marksmanrifle_M24_t3_v1_exotic_icon.dds"
+      },
+      "group_uid": "843210E16B10497F000854BA8DA929FD",
+      "group_path": "rewards/rwg_winterevent_y8s4_donation_weapon_shroud.mreward",
+      "grant_uid": "843210E16B10497F000854BB06B16404",
+      "grant": "RewardLoot",
+      "loot_path": "loot/loottables/ltdrp_y8s4_winter_gameplay_shroud.mloottable",
+      "loot_uid": "843210E16B104A90000854C06E783D3A",
+      "tag": "Y7S2_Exotic_01",
+      "quantity": 1
+    },
+    {
+      "threshold": 80,
+      "currency_uid": "E03CE5EA6AFB06DF000382B9620FB48F",
+      "item": {
+        "uid": "E03CE5EA6B0983FB0003DAB7CAB30A54",
+        "path": "item/player_gear_mtx_y8s4_jokull_headgear.mitem",
+        "type": "ArmorItem",
+        "name": {
+          "guid": "E03CE5EA6B0983FB0003DAB6B3D26B83",
+          "zh": "约库尔头饰",
+          "en": "Jökull Headgear"
+        },
+        "slot": "MaskVanity",
+        "quality": "Orange",
+        "icon": "hunter/baked/ui/loose_images/generated icons/vanitymask/player_gear_mtx_y8s4_jokull_headgear_pm_hg_y8s4_mtx_polar2a_icon.dds"
+      },
+      "group_uid": "843210E16B104633000854AE590B7D50",
+      "group_path": "rewards/rwg_winterevent_y8s4_donation_vanity_03.mreward",
+      "grant_uid": "843210E16B104633000854AF78B5F6D0",
+      "grant": "RewardItem",
+      "quantity": 1
+    },
+    {
+      "threshold": 100,
+      "currency_uid": "E03CE5EA6AFB06DF000382B9620FB48F",
+      "item": {
+        "uid": "E03CE5EA6AFD79D70006BA5B011A23B2",
+        "path": "item/skin_exotic_mtx_shroud_smart_net_02.mitem",
+        "type": "WeaponTransmogItem",
+        "name": {
+          "guid": "E03CE5EA6AFD79D70006BA5AAA8AF38E",
+          "zh": "北极星",
+          "en": "Polaris"
+        },
+        "slot": "WeaponModifier",
+        "quality": "Exotic",
+        "icon": "hunter/baked/ui/loose_images/generated icons/vanityexoticskins/skin_exotic_mtx_shroud_smart_net_02_icon.dds"
+      },
+      "group_uid": "843210E16B104759000854B68C3E1027",
+      "group_path": "rewards/rwg_winterevent_y8s4_donation_weaponskin_shroud.mreward",
+      "grant_uid": "843210E16B104759000854B7F52FD783",
+      "grant": "RewardItem",
+      "quantity": 1
+    },
+    {
+      "threshold": 125,
+      "currency_uid": "E03CE5EA6AFB06DF000382B9620FB48F",
+      "item": {
+        "uid": "E03CE5EA6B0984410003DAC68C1F96E1",
+        "path": "item/player_gear_mtx_y8s4_jokull_pants.mitem",
+        "type": "ArmorItem",
+        "name": {
+          "guid": "E03CE5EA6B0984410003DAC54A0CA8CE",
+          "zh": "约库尔裤子",
+          "en": "Jökull Pants"
+        },
+        "slot": "Pants",
+        "quality": "Orange",
+        "icon": "hunter/baked/ui/loose_images/generated icons/vanitypants/player_gear_mtx_y8s4_jokull_pants_pm_p_long_y8s4_mtx_Polar2_icon.dds"
+      },
+      "group_uid": "843210E16B104641000854B018C2AFF3",
+      "group_path": "rewards/rwg_winterevent_y8s4_donation_vanity_04.mreward",
+      "grant_uid": "843210E16B104641000854B14EEB3FCA",
+      "grant": "RewardItem",
+      "quantity": 1
+    },
+    {
+      "threshold": 150,
+      "currency_uid": "E03CE5EA6AFB06DF000382B9620FB48F",
+      "item": {
+        "uid": "E03CE5EA6AFD6B02000382A4A1DDCD5A",
+        "path": "item/skin_uniq_y8s4_aa12_shotgun_winter_event.mitem",
+        "type": "WeaponSkinItem",
+        "name": {
+          "guid": "E03CE5EA6AFD6B02000382A26E55C3CC",
+          "zh": "冰冻",
+          "en": "Ice Pack"
+        },
+        "slot": null,
+        "quality": "Orange",
+        "icon": "hunter/baked/ui/loose_images/generated icons/vanityskins/skin_uniq_y8s4_aa12_shotgun_winter_event_icon.dds"
+      },
+      "group_uid": "843210E16B10478A000854B805CA03DB",
+      "group_path": "rewards/rwg_winterevent_y8s4_donation_weaponskin_stackbroker.mreward",
+      "grant_uid": "843210E16B10478A000854B9F16AA0DF",
+      "grant": "RewardItem",
+      "quantity": 1
+    },
+    {
+      "threshold": 175,
+      "currency_uid": "E03CE5EA6AFB06DF000382B9620FB48F",
+      "item": {
+        "uid": "E03CE5EA6B0983DD0003DAB244E523BD",
+        "path": "item/player_gear_mtx_y8s4_jokull_vest.mitem",
+        "type": "ArmorItem",
+        "name": {
+          "guid": "E03CE5EA6B0983DD0003DAB1A43E1BD1",
+          "zh": "约库尔背心",
+          "en": "Jökull Vest"
+        },
+        "slot": null,
+        "quality": "Orange",
+        "icon": "hunter/baked/ui/loose_images/generated icons/vanitychest/player_gear_mtx_y8s4_jokull_vest_pm_v_y8s4_mtx_Polar2_icon.dds"
+      },
+      "group_uid": "843210E16B10464E000854B24C082ABA",
+      "group_path": "rewards/rwg_winterevent_y8s4_donation_vanity_05.mreward",
+      "grant_uid": "843210E16B10464E000854B39BDC569D",
+      "grant": "RewardItem",
+      "quantity": 1
+    },
+    {
+      "threshold": 200,
+      "currency_uid": "E03CE5EA6AFB06DF000382B9620FB48F",
+      "item": {
+        "uid": "E03CE5EA6B09841F0003DABD7C0154FD",
+        "path": "item/player_gear_mtx_y8s4_jokull_shirt.mitem",
+        "type": "ArmorItem",
+        "name": {
+          "guid": "E03CE5EA6B09841F0003DABC40A85FC9",
+          "zh": "约库尔上衣",
+          "en": "Jökull Shirt"
+        },
+        "slot": "Shirt",
+        "quality": "Orange",
+        "icon": "hunter/baked/ui/loose_images/generated icons/vanityshirt/player_gear_mtx_y8s4_jokull_shirt_icon.dds"
+      },
+      "group_uid": "843210E16B1046BE000854B4966CCF22",
+      "group_path": "rewards/rwg_winterevent_y8s4_donation_vanity_06.mreward",
+      "grant_uid": "843210E16B1046BE000854B5816EA74A",
+      "grant": "RewardItem",
+      "quantity": 1
+    }
+  ],
+  "challenges": [
+    {
+      "uid": "843210E16AFF0AC50030BB35D94244FD",
+      "key": "PolarWinterCommunityChallenge01",
+      "name": {
+        "guid": "843210E16AFF003E0030BB1064D6210A",
+        "zh": "乐善好施",
+        "en": "Spirit of Giving"
+      },
+      "description": {
+        "guid": "843210E16AFF003E0030BB1115DFCB18",
+        "zh": "捐赠极光钥匙来推进社区挑战！必须至少为挑战捐赠一把钥匙才有资格获取奖励。捐赠信息的更新需要花几分钟时间。"
+      }
+    },
+    {
+      "uid": "843210E16AFF0AC50030BB3678CFBBC1",
+      "key": "PolarWinterCommunityChallenge02",
+      "name": {
+        "guid": "843210E16AFF00360030BB0CBD2A43D5",
+        "zh": "欢乐分享季",
+        "en": "Season of Sharing"
+      },
+      "description": {
+        "guid": "843210E16AFF00360030BB0D30082E16",
+        "zh": "捐赠极光钥匙来推进社区挑战！必须至少为挑战捐赠一把钥匙才有资格获取奖励。捐赠信息的更新需要花几分钟时间。"
+      }
+    },
+    {
+      "uid": "843210E16AFF0AC50030BB373D4E3191",
+      "key": "PolarWinterCommunityChallenge03",
+      "name": {
+        "guid": "843210E16AFF003A0030BB0EA85180EF",
+        "zh": "人人有礼",
+        "en": "A Gift for All"
+      },
+      "description": {
+        "guid": "843210E16AFF003A0030BB0F8B0DEF55",
+        "zh": "捐赠极光钥匙来推进社区挑战！必须至少为挑战捐赠一把钥匙才有资格获取奖励。捐赠信息的更新需要花几分钟时间。"
+      }
+    }
+  ],
+  "collection": [
+    {
+      "uid": "A7101D1D6AC60EC0000661453A3E7114",
+      "path": "item/player_gear_mtx_y8s3_utactical_headgear.mitem",
+      "type": "ArmorItem",
+      "name": {
+        "guid": "A7101D1D6AC60EC000066144B505A6E3",
+        "zh": "夜战头饰",
+        "en": "Nightfighter Headgear"
+      },
+      "slot": null,
+      "quality": "Orange",
+      "icon": "hunter/baked/ui/loose_images/generated icons/vanitymask/player_gear_mtx_y8s3_utactical_headgear_pm_hg_y8s3_mtx_utactical_icon.dds"
+    },
+    {
+      "uid": "A7101D1D6AC60F26000661480FDECE5B",
+      "path": "item/player_gear_mtx_y8s3_utactical_jacket.mitem",
+      "type": "ArmorItem",
+      "name": {
+        "guid": "A7101D1D6AC60F2600066147977450E8",
+        "zh": "夜战夹克",
+        "en": "Nightfighter Jacket"
+      },
+      "slot": "Shirt",
+      "quality": "Orange",
+      "icon": "hunter/baked/ui/loose_images/generated icons/vanityshirt/player_gear_mtx_y8s3_utactical_jacket_pm_s_l4_y8s3_mtx_utactical_icon.dds"
+    },
+    {
+      "uid": "A7101D1D6AC60F800006614C271AE391",
+      "path": "item/player_gear_mtx_y8s3_utactical_backpack.mitem",
+      "type": "ArmorItem",
+      "name": {
+        "guid": "A7101D1D6AC60F800006614BDE4F4215",
+        "zh": "夜战背包",
+        "en": "Nightfighter Backpack"
+      },
+      "slot": null,
+      "quality": "Orange",
+      "icon": "hunter/baked/ui/loose_images/generated icons/vanitybackpacks/player_gear_mtx_y8s3_utactical_backpack_pm_b_y8s3_mtx_utactical_icon.dds"
+    },
+    {
+      "uid": "A7101D1D6AC6103200066152E1A3DE1C",
+      "path": "item/player_gear_mtx_y8s3_utactical_pants.mitem",
+      "type": "ArmorItem",
+      "name": {
+        "guid": "A7101D1D6AC61032000661516E9A443F",
+        "zh": "夜战裤子",
+        "en": "Nightfighter Pants"
+      },
+      "slot": "Pants",
+      "quality": "Orange",
+      "icon": "hunter/baked/ui/loose_images/generated icons/vanitypants/player_gear_mtx_y8s3_utactical_pants_pm_p_long_y8s3_mtx_utactical_icon.dds"
+    },
+    {
+      "uid": "A7101D1D6AC6113E00066156E13C6A6C",
+      "path": "item/player_gear_mtx_y8s3_utactical_gloves.mitem",
+      "type": "ArmorItem",
+      "name": {
+        "guid": "A7101D1D6AC6113E000661551E90049C",
+        "zh": "夜战手套",
+        "en": "Nightfighter Gloves"
+      },
+      "slot": null,
+      "quality": "Orange",
+      "icon": "hunter/baked/ui/loose_images/generated icons/vanitygloves/player_gear_mtx_y8s3_utactical_gloves_pm_g_y8s3_mtx_utactical_icon.dds"
+    },
+    {
+      "uid": "A7101D1D6AC6121A0006615BB9443105",
+      "path": "item/player_gear_mtx_y8s3_utactical_boots.mitem",
+      "type": "ArmorItem",
+      "name": {
+        "guid": "A7101D1D6AC6121A0006615A9FF79581",
+        "zh": "夜战靴",
+        "en": "Nightfighter Boots"
+      },
+      "slot": "Shoes",
+      "quality": "Orange",
+      "icon": "hunter/baked/ui/loose_images/generated icons/vanityshoes/player_gear_mtx_y8s3_utactical_boots_pm_f_high_y8s3_mtx_utactical_icon.dds"
+    },
+    {
+      "uid": "A7101D1D6AC612E800066160B2E2FA8B",
+      "path": "item/skin_camo_mtx_y8s3_utactical.mitem",
+      "type": "WeaponSkinItem",
+      "name": {
+        "guid": "A7101D1D6AC612E80006615E565A6346",
+        "zh": "夜战",
+        "en": "Nightfighter"
+      },
+      "slot": null,
+      "quality": "Orange",
+      "icon": "hunter/baked/ui/loose_images/generated icons/vanityskins/skin_camo_mtx_y8s3_utactical_icon.dds"
+    },
+    {
+      "uid": "E03CE5EA6AFD86E800072DF7828671DC",
+      "path": "item/player_gear_mtx_y8s4_utactical_chroma_backpack.mitem",
+      "type": "ArmorItem",
+      "name": {
+        "guid": "E03CE5EA6AFD86E800072DF616B55075",
+        "zh": "微光背包",
+        "en": "Lowlight Backpack"
+      },
+      "slot": null,
+      "quality": "Orange",
+      "icon": "hunter/baked/ui/loose_images/generated icons/vanitybackpacks/player_gear_mtx_y8s4_utactical_chroma_backpack_pm_b_y8s3_mtx_utactical_chroma_icon.dds"
+    },
+    {
+      "uid": "E03CE5EA6AFD86FA00072DFDC8630D9E",
+      "path": "item/player_gear_mtx_y8s4_utactical_chroma_boots.mitem",
+      "type": "ArmorItem",
+      "name": {
+        "guid": "E03CE5EA6AFD86FA00072DFC85BB7F08",
+        "zh": "微光靴子",
+        "en": "Lowlight Boots"
+      },
+      "slot": "Shoes",
+      "quality": "Orange",
+      "icon": "hunter/baked/ui/loose_images/generated icons/vanityshoes/player_gear_mtx_y8s4_utactical_chroma_boots_pm_f_high_y8s3_mtx_utactical_chroma_icon.dds"
+    },
+    {
+      "uid": "E03CE5EA6AFD870800072E013B04801F",
+      "path": "item/player_gear_mtx_y8s4_utactical_chroma_gloves.mitem",
+      "type": "ArmorItem",
+      "name": {
+        "guid": "E03CE5EA6AFD870800072E00EBDB6F07",
+        "zh": "微光手套",
+        "en": "Lowlight Gloves"
+      },
+      "slot": null,
+      "quality": "Orange",
+      "icon": "hunter/baked/ui/loose_images/generated icons/vanitygloves/player_gear_mtx_y8s4_utactical_chroma_gloves_pm_g_y8s3_mtx_utactical_chroma_icon.dds"
+    },
+    {
+      "uid": "E03CE5EA6AFD871600072E06E26F7526",
+      "path": "item/player_gear_mtx_y8s4_utactical_chroma_headgear.mitem",
+      "type": "ArmorItem",
+      "name": {
+        "guid": "E03CE5EA6AFD871600072E053A6E39EA",
+        "zh": "微光头饰",
+        "en": "Lowlight Headgear"
+      },
+      "slot": null,
+      "quality": "Orange",
+      "icon": "hunter/baked/ui/loose_images/generated icons/vanitymask/player_gear_mtx_y8s4_utactical_chroma_headgear_pm_hg_y8s3_mtx_utactical_chroma_icon.dds"
+    },
+    {
+      "uid": "E03CE5EA6AFD872500072E09060E026C",
+      "path": "item/player_gear_mtx_y8s4_utactical_chroma_jacket.mitem",
+      "type": "ArmorItem",
+      "name": {
+        "guid": "E03CE5EA6AFD872500072E084DE4C353",
+        "zh": "微光夹克",
+        "en": "Lowlight Jacket"
+      },
+      "slot": "Shirt",
+      "quality": "Orange",
+      "icon": "hunter/baked/ui/loose_images/generated icons/vanityshirt/player_gear_mtx_y8s4_utactical_chroma_jacket_pm_s_l4_y8s3_mtx_utactical_chroma_icon.dds"
+    },
+    {
+      "uid": "E03CE5EA6AFD873200072E0DFF36079D",
+      "path": "item/player_gear_mtx_y8s4_utactical_chroma_pants.mitem",
+      "type": "ArmorItem",
+      "name": {
+        "guid": "E03CE5EA6AFD873200072E0C895D69B8",
+        "zh": "微光裤子",
+        "en": "Lowlight Pants"
+      },
+      "slot": "Pants",
+      "quality": "Orange",
+      "icon": "hunter/baked/ui/loose_images/generated icons/vanitypants/player_gear_mtx_y8s4_utactical_chroma_pants_pm_p_long_y8s3_mtx_utactical_chroma_icon.dds"
+    },
+    {
+      "uid": "E03CE5EA6AFDA04E000731707B3768EE",
+      "path": "item/player_gear_mtx_y8s4_snow_festival_b1_backpack.mitem",
+      "type": "ArmorItem",
+      "name": {
+        "guid": "E03CE5EA6AFDA04E0007316F6922A98F",
+        "zh": "冰雪嘉年华背包",
+        "en": "Snow Carnival Backpack"
+      },
+      "slot": null,
+      "quality": "Orange",
+      "icon": "hunter/baked/ui/loose_images/generated icons/backpack/player_gear_mtx_y8s4_snow_festival_b1_backpack_pm_b_cn_snowfestival_b1_icon.dds"
+    },
+    {
+      "uid": "E03CE5EA6AFDA18D00073176FCA7F4FC",
+      "path": "item/player_gear_mtx_y8s4_snow_festival_b1_pants.mitem",
+      "type": "ArmorItem",
+      "name": {
+        "guid": "E03CE5EA6AFDA18D0007317524080CF4",
+        "zh": "冰雪嘉年华裤子",
+        "en": "Snow Carnival Pants"
+      },
+      "slot": "Pants",
+      "quality": "Orange",
+      "icon": "hunter/baked/ui/loose_images/generated icons/vanitypants/player_gear_mtx_y8s4_snow_festival_b1_pants_pm_p_cn_long_snowfestival_b1_icon.dds"
+    },
+    {
+      "uid": "E03CE5EA6AFDA1AD0007317E8137AE11",
+      "path": "item/player_gear_mtx_y8s4_snow_festival_b1_headgear.mitem",
+      "type": "ArmorItem",
+      "name": {
+        "guid": "E03CE5EA6AFDA1AD0007317D82DC9BF1",
+        "zh": "冰雪嘉年华面具",
+        "en": "Snow Carnival Mask"
+      },
+      "slot": null,
+      "quality": "Orange",
+      "icon": "hunter/baked/ui/loose_images/generated icons/vanitymask/player_gear_mtx_y8s4_snow_festival_b1_headgear_pm_hg_cn_snowfestival_b1_icon.dds"
+    },
+    {
+      "uid": "E03CE5EA6AFDA1C9000731862B18F29F",
+      "path": "item/player_gear_mtx_y8s4_snow_festival_b1_boots.mitem",
+      "type": "ArmorItem",
+      "name": {
+        "guid": "E03CE5EA6AFDA1C900073185A4149C2F",
+        "zh": "冰雪嘉年华鞋子",
+        "en": "Snow Carnival Shoes"
+      },
+      "slot": "Shoes",
+      "quality": "Orange",
+      "icon": "hunter/baked/ui/loose_images/generated icons/vanityshoes/player_gear_mtx_y8s4_snow_festival_b1_boots_pm_f_cn_high_snowfestival_b1_icon.dds"
+    },
+    {
+      "uid": "E03CE5EA6AFDD5030007344EB7B908B4",
+      "path": "item/player_gear_mtx_y8s4_snow_festival_b1_shirt.mitem",
+      "type": "ArmorItem",
+      "name": {
+        "guid": "E03CE5EA6AFDD5030007344D83F39442",
+        "zh": "冰雪嘉年华上衣",
+        "en": "Snow Carnival Shirt"
+      },
+      "slot": "Shirt",
+      "quality": "Orange",
+      "icon": "hunter/baked/ui/loose_images/generated icons/vanityshirt/player_gear_mtx_y8s4_snow_festival_b1_shirt_pm_s_cn_l2_snowfestival_b1_icon.dds"
+    },
+    {
+      "uid": "E03CE5EA6AFECA9E000382B6E01A4749",
+      "path": "item/player_gear_mtx_y8s4_snow_festival_b1_hat.mitem",
+      "type": "ArmorItem",
+      "name": {
+        "guid": "E03CE5EA6AFECA9E000382B5051710B8",
+        "zh": "冰雪嘉年华帽子",
+        "en": "Snow Carnival Hat"
+      },
+      "slot": "Hat",
+      "quality": "Orange",
+      "icon": "hunter/baked/ui/loose_images/generated icons/vanityhat/player_gear_mtx_y8s4_snow_festival_b1_hat_ps_h_cn_snowfestival_b1_icon.dds"
+    },
+    {
+      "uid": "E03CE5EA6AFECB1D0003D6514D24D30B",
+      "path": "item/player_gear_mtx_y8s4_snow_festival_b1_glasses.mitem",
+      "type": "ArmorItem",
+      "name": {
+        "guid": "E03CE5EA6AFECB1D0003D65055F85B6D",
+        "zh": "冰雪嘉年华眼镜",
+        "en": "Snow Carnival Glasses"
+      },
+      "slot": "Glasses",
+      "quality": "Orange",
+      "icon": "hunter/baked/ui/loose_images/generated icons/vanityglasses/player_gear_mtx_y8s4_snow_festival_b1_glasses_pm_e_cn_snowfestival_b1_icon.dds"
+    },
+    {
+      "uid": "E03CE5EA6B0015E20003DB023069DD41",
+      "path": "item/player_gear_mtx_y8s4_poncho_chroma_headgear.mitem",
+      "type": "ArmorItem",
+      "name": {
+        "guid": "E03CE5EA6B0015E20003DB0164CA15D8",
+        "zh": "抗寒头饰",
+        "en": "Antifreeze Headgear"
+      },
+      "slot": null,
+      "quality": "Orange",
+      "icon": "hunter/baked/ui/loose_images/generated icons/vanitymask/player_gear_mtx_y8s4_poncho_chroma_headgear_pm_hg_y8s4_mtx_winterss2_chroma1_icon.dds"
+    },
+    {
+      "uid": "E03CE5EA6B0015F90003DB05AF8157A3",
+      "path": "item/player_gear_mtx_y8s4_poncho_chroma_jacket.mitem",
+      "type": "ArmorItem",
+      "name": {
+        "guid": "E03CE5EA6B0015F90003DB049BD1F5D4",
+        "zh": "抗寒夹克",
+        "en": "Antifreeze Jacket"
+      },
+      "slot": "Shirt",
+      "quality": "Orange",
+      "icon": "hunter/baked/ui/loose_images/generated icons/vanityshirt/player_gear_mtx_y8s4_poncho_chroma_jacket_pm_s_l4_y8s4_mtx_winterss2_chroma1_icon.dds"
+    },
+    {
+      "uid": "E03CE5EA6B00160F0003DB091859B765",
+      "path": "item/player_gear_mtx_y8s4_poncho_chroma_vest.mitem",
+      "type": "ArmorItem",
+      "name": {
+        "guid": "E03CE5EA6B00160F0003DB08BDC0D331",
+        "zh": "抗寒背心",
+        "en": "Antifreeze Vest"
+      },
+      "slot": null,
+      "quality": "Orange",
+      "icon": "hunter/baked/ui/loose_images/generated icons/vanitychest/player_gear_mtx_y8s4_poncho_chroma_vest_pm_v_y8s4_winterss2_chroma1_icon.dds"
+    },
+    {
+      "uid": "E03CE5EA6B0018710003DB0E0A43FEDA",
+      "path": "item/player_gear_mtx_y8s4_poncho_chroma_gloves.mitem",
+      "type": "ArmorItem",
+      "name": {
+        "guid": "E03CE5EA6B0018710003DB0DB15E241E",
+        "zh": "抗寒手套",
+        "en": "Antifreeze Gloves"
+      },
+      "slot": null,
+      "quality": "Orange",
+      "icon": "hunter/baked/ui/loose_images/generated icons/vanitygloves/player_gear_mtx_y8s4_poncho_chroma_gloves_pm_g_y8s4_mtx_winterss2_chroma1_icon.dds"
+    },
+    {
+      "uid": "E03CE5EA6B00189B0003DB132DD65E0C",
+      "path": "item/player_gear_mtx_y8s4_poncho_chroma_pants.mitem",
+      "type": "ArmorItem",
+      "name": {
+        "guid": "E03CE5EA6B00189B0003DB12F4583814",
+        "zh": "抗寒裤子",
+        "en": "Antifreeze Pants"
+      },
+      "slot": "Pants",
+      "quality": "Orange",
+      "icon": "hunter/baked/ui/loose_images/generated icons/vanitypants/player_gear_mtx_y8s4_poncho_chroma_pants_pm_p_long_y8s4_mtx_winterss2_chroma1_icon.dds"
+    },
+    {
+      "uid": "E03CE5EA6B0019010003DB1C8FAFE4A3",
+      "path": "item/skin_camo_mtx_y8s4_poncho_chroma.mitem",
+      "type": "WeaponSkinItem",
+      "name": {
+        "guid": "E03CE5EA6B0019010003DB1A944E4ADD",
+        "zh": "抗寒",
+        "en": "Antifreeze"
+      },
+      "slot": null,
+      "quality": "Orange",
+      "icon": "hunter/baked/ui/loose_images/generated icons/vanityskins/skin_camo_mtx_y8s4_poncho_chroma_icon.dds"
+    },
+    {
+      "uid": "E03CE5EA6B003B5B0003DE3EFEAD2930",
+      "path": "item/player_gear_mtx_y8s4_poncho_gloves.mitem",
+      "type": "ArmorItem",
+      "name": {
+        "guid": "E03CE5EA6B003B5B0003DE3D3F3817B3",
+        "zh": "热能手套",
+        "en": "Calor Gloves"
+      },
+      "slot": null,
+      "quality": "Orange",
+      "icon": "hunter/baked/ui/loose_images/generated icons/vanitygloves/player_gear_mtx_y8s4_poncho_gloves_pm_g_y8s4_mtx_winterss2_icon.dds"
+    },
+    {
+      "uid": "E03CE5EA6B003B680003DE43A11D9792",
+      "path": "item/player_gear_mtx_y8s4_poncho_headgear.mitem",
+      "type": "ArmorItem",
+      "name": {
+        "guid": "E03CE5EA6B003B680003DE425C2FB502",
+        "zh": "热能头饰",
+        "en": "Calor Headgear"
+      },
+      "slot": null,
+      "quality": "Orange",
+      "icon": "hunter/baked/ui/loose_images/generated icons/vanitymask/player_gear_mtx_y8s4_poncho_headgear_pm_hg_y8s4_mtx_winterss2_icon.dds"
+    },
+    {
+      "uid": "E03CE5EA6B003B770003DE46AF8B77ED",
+      "path": "item/player_gear_mtx_y8s4_poncho_jacket.mitem",
+      "type": "ArmorItem",
+      "name": {
+        "guid": "E03CE5EA6B003B770003DE458E2D448F",
+        "zh": "热能夹克",
+        "en": "Calor Jacket"
+      },
+      "slot": "Shirt",
+      "quality": "Orange",
+      "icon": "hunter/baked/ui/loose_images/generated icons/vanityshirt/player_gear_mtx_y8s4_poncho_jacket_pm_s_l4_y8s4_mtx_winterss2_icon.dds"
+    },
+    {
+      "uid": "E03CE5EA6B003B990003DE4AC33B588F",
+      "path": "item/player_gear_mtx_y8s4_poncho_pants.mitem",
+      "type": "ArmorItem",
+      "name": {
+        "guid": "E03CE5EA6B003B990003DE4937FB7582",
+        "zh": "热能裤子",
+        "en": "Calor Pants"
+      },
+      "slot": "Pants",
+      "quality": "Orange",
+      "icon": "hunter/baked/ui/loose_images/generated icons/vanitypants/player_gear_mtx_y8s4_poncho_pants_pm_p_long_y8s4_mtx_winterss2_icon.dds"
+    },
+    {
+      "uid": "E03CE5EA6B003BB70003DE52ED3D527E",
+      "path": "item/player_gear_mtx_y8s4_poncho_vest.mitem",
+      "type": "ArmorItem",
+      "name": {
+        "guid": "E03CE5EA6B003BB70003DE5185DB0E50",
+        "zh": "热能背心",
+        "en": "Calor Vest"
+      },
+      "slot": null,
+      "quality": "Orange",
+      "icon": "hunter/baked/ui/loose_images/generated icons/vanitychest/player_gear_mtx_y8s4_poncho_vest_pm_v_y8s4_winterss2_icon.dds"
+    },
+    {
+      "uid": "E03CE5EA6B003CF40003DE5A0F3A51E5",
+      "path": "item/player_gear_mtx_y8s4_poncho_boots.mitem",
+      "type": "ArmorItem",
+      "name": {
+        "guid": "E03CE5EA6B003CF40003DE59EF3E7C2A",
+        "zh": "热能靴子",
+        "en": "Calor Boots"
+      },
+      "slot": "Shoes",
+      "quality": "Orange",
+      "icon": "hunter/baked/ui/loose_images/generated icons/vanityshoes/player_gear_mtx_y8s4_poncho_boots_pm_f_high_y8s4_mtx_winterss2_icon.dds"
+    },
+    {
+      "uid": "E03CE5EA6B003D120003DE5EE00178DC",
+      "path": "item/player_gear_mtx_y8s4_poncho_chroma_boots.mitem",
+      "type": "ArmorItem",
+      "name": {
+        "guid": "E03CE5EA6B003D120003DE5D3D69B3ED",
+        "zh": "抗寒靴子",
+        "en": "Antifreeze Boots"
+      },
+      "slot": "Shoes",
+      "quality": "Orange",
+      "icon": "hunter/baked/ui/loose_images/generated icons/vanityshoes/player_gear_mtx_y8s4_poncho_chroma_shoes_pm_f_high_y8s4_mtx_winterss2_chroma1_icon.dds"
+    },
+    {
+      "uid": "E03CE5EA6B00432D0003DEA24DC881E3",
+      "path": "item/skin_camo_mtx_y8s4_poncho.mitem",
+      "type": "WeaponSkinItem",
+      "name": {
+        "guid": "E03CE5EA6B00432D0003DEA0B78942A9",
+        "zh": "热能",
+        "en": "Calor"
+      },
+      "slot": null,
+      "quality": "Orange",
+      "icon": "hunter/baked/ui/loose_images/generated icons/vanityskins/skin_camo_mtx_y8s4_poncho_icon.dds"
+    },
+    {
+      "uid": "E03CE5EA6B04340E000382DF63CF9751",
+      "path": "item/skin_camo_mtx_y8s4_utactical_chroma.mitem",
+      "type": "WeaponSkinItem",
+      "name": {
+        "guid": "E03CE5EA6B04340E000382DD55186F1D",
+        "zh": "微光",
+        "en": "Lowlight"
+      },
+      "slot": null,
+      "quality": "Orange",
+      "icon": "hunter/baked/ui/loose_images/generated icons/vanityskins/skin_camo_mtx_y8s4_utactical_chroma_icon.dds"
+    },
+    {
+      "uid": "E03CE5EA6B04533F0003834F99371D61",
+      "path": "item/player_gear_mtx_y8s4_krampus_chroma_mask.mitem",
+      "type": "ArmorItem",
+      "name": {
+        "guid": "E03CE5EA6B04533F0003834E006FEDA5",
+        "zh": "冰霜圣诞老鬼",
+        "en": "Frosty Krampus"
+      },
+      "slot": "MaskVanity",
+      "quality": "Orange",
+      "icon": "hunter/baked/ui/loose_images/generated icons/vanitymask/player_gear_mtx_y8s4_krampus_chroma_mask_pm_hg_y8_mtx_krampus_winter_icon.dds"
+    },
+    {
+      "uid": "E03CE5EA6B09853C0003DACF1C4F4E13",
+      "path": "item/skin_camo_mtx_y8s4_jokull.mitem",
+      "type": "WeaponSkinItem",
+      "name": {
+        "guid": "E03CE5EA6B09853C0003DACD034053CF",
+        "zh": "约库尔",
+        "en": "Jökull"
+      },
+      "slot": null,
+      "quality": "Orange",
+      "icon": "hunter/baked/ui/loose_images/generated icons/vanityskins/skin_camo_mtx_y8s4_jokull_w_camo_jokull_icon.dds"
+    },
+    {
+      "uid": "E03CE5EA6B16870A000383800958F57F",
+      "path": "item/dye_camo_mtx_y8s4_poncho.mitem",
+      "type": "GearSkinItem",
+      "name": {
+        "guid": "E03CE5EA6B16870A0003837FEE6AA37B",
+        "zh": "热能",
+        "en": "Calor"
+      },
+      "slot": null,
+      "quality": "Orange",
+      "icon": "hunter/baked/ui/loose_images/generated icons/gear_dye_icons/dye_camo_mtx_y8s4_poncho_icon.dds"
+    },
+    {
+      "uid": "E03CE5EA6B16874300038383BED516AD",
+      "path": "item/dye_camo_mtx_y8s4_poncho_chroma.mitem",
+      "type": "GearSkinItem",
+      "name": {
+        "guid": "E03CE5EA6B16874300038382051F1C0E",
+        "zh": "抗寒",
+        "en": "Antifreeze"
+      },
+      "slot": null,
+      "quality": "Orange",
+      "icon": "hunter/baked/ui/loose_images/generated icons/gear_dye_icons/dye_camo_mtx_y8s4_poncho_chroma_icon.dds"
+    },
+    {
+      "uid": "E03CE5EA6B16876C00038386DCBC1C7A",
+      "path": "item/dye_camo_mtx_y8s4_utactical_chroma.mitem",
+      "type": "GearSkinItem",
+      "name": {
+        "guid": "E03CE5EA6B16876C0003838521BE8B2F",
+        "zh": "微光",
+        "en": "Lowlight"
+      },
+      "slot": null,
+      "quality": "Orange",
+      "icon": "hunter/baked/ui/loose_images/generated icons/gear_dye_icons/dye_camo_mtx_y8s4_utactical_chroma_icon.dds"
+    },
+    {
+      "uid": "E03CE5EA6B1687890003838928DFCCD4",
+      "path": "item/dye_camo_mtx_y8s3_utactical.mitem",
+      "type": "GearSkinItem",
+      "name": {
+        "guid": "E03CE5EA6B16878900038388FDEDC7B5",
+        "zh": "夜战",
+        "en": "Nightfighter"
+      },
+      "slot": null,
+      "quality": "Orange",
+      "icon": "hunter/baked/ui/loose_images/generated icons/gear_dye_icons/dye_camo_mtx_y8s3_utactical_icon.dds"
+    },
+    {
+      "uid": "E03CE5EA6B1687B10003838C1D661C27",
+      "path": "item/dye_camo_mtx_y8s4_jokull.mitem",
+      "type": "GearSkinItem",
+      "name": {
+        "guid": "E03CE5EA6B1687B10003838B8E25B239",
+        "zh": "约库尔",
+        "en": "Jökull"
+      },
+      "slot": null,
+      "quality": "Orange",
+      "icon": "hunter/baked/ui/loose_images/generated icons/gear_dye_icons/dye_camo_mtx_y8s4_jokull_icon.dds"
+    }
+  ]
+}

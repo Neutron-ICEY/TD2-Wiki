@@ -18,6 +18,22 @@ def reader_css(root, config=None):
     return (root / 'ui/brand-sets/brand-sets.css').read_text(encoding='utf8')
 
 
+def reader_styles(naming):
+    """Select the default, script-free style module shared by the site and static previews."""
+    styles = [row for row in naming['reader'] if row['file'].endswith('.css')] + naming['topic_styles']
+    modules = [g['definition'] for g in naming['gadgets'] if g['definition']['module']['type'] == 'styles']
+    require(len(modules) == 1, 'Expected one Reader stylesheet module')
+    settings, module = modules[0]['settings'], modules[0]['module']
+    require(settings['default'] and settings['hidden'] and not module['scripts']
+            and not any(settings[k] for k in ('rights', 'actions', 'skins')),
+            'Reader styles must be available without scripts or special permissions')
+    require(styles and styles[0]['file'] == 'TD2Reader.css'
+            and module['styles'] == [row['file'] for row in styles]
+            and all(row['file'].endswith('.css') and row['title'] == 'Gadget:' + row['file'] for row in styles),
+            'Reader styles do not match their registered titles and load order')
+    return styles
+
+
 def assemble(root, output, resources_only=False):
     """Assemble registered formal sources and an exact maintained Editor build."""
     config = read_json(root / 'publishing/reader-editor-production.json')
@@ -26,6 +42,7 @@ def assemble(root, output, resources_only=False):
     _, holds, _ = distribution.load(root)
     prefixes = namespace_aliases(registry)
     migration = config['resource_naming']
+    reader_styles(migration)
     editor = output / 'editor'
     manifest = read_json(editor / 'manifest.json')
     bindings = manifest['resourceBindings']
@@ -90,7 +107,7 @@ def assemble(root, output, resources_only=False):
                 require(rows[-1]['sha256'] in (previous.get('candidate_sha256'), previous['content_hash']),
                         'Immutable atlas collision: '+title)
                 rows[-1]['operation'] = 'unchanged'
-    for row in migration['reader']:
+    for row in migration['reader'] + migration['topic_styles'] + migration.get('enhancements', []):
         content = safe_path(root, row['source']).read_bytes()
         deps = []
         if row['file'].endswith('.css'):

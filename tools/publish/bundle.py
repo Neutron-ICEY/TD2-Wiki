@@ -30,7 +30,7 @@ def validate_asset_format(target, source, title, payload):
     if target == "huijiwiki-td2":
         require(".svg" not in (suffix, Path(title).suffix.lower(), payload.suffix.lower()),
                 "灰机 Wiki 不支持上传 SVG: " + title)
-    require(suffix in (".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg", ".ogg", ".mp3", ".mp4", ".pdf"),
+    require(suffix in (".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg", ".ogg", ".mp3", ".mp4", ".webm", ".pdf"),
             "不支持的资产类型")
 
 
@@ -349,6 +349,8 @@ def formal_resource_titles(root):
         return set()
     naming = read_json(path)["resource_naming"]
     titles = {title_key(row["title"], 2300) for row in naming["reader"]}
+    for group in ("topic_styles", "enhancements"):
+        titles.update(title_key(row["title"], 2300) for row in naming.get(group, []))
     if "enemy_atlas" in naming and (root/'publishing/baseline.json').is_file():
         prefix = re.escape(naming['enemy_atlas']['prefix'])
         for row in read_json(root/'publishing/baseline.json')['entries']:

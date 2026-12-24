@@ -16,6 +16,79 @@ function reader(name,env){
   return vm.runInNewContext('('+functions.get(name)+')',env);
 }
 
+function cardList(tiers,settings={}){
+  const cards=tiers.map((tier,id)=>[{tier,id}]);
+  const box={style:{setProperty(key,n){assert.equal(key,'--cols');box.cols=n;}},classList:{toggle(){}}};
+  const toggle={setAttribute(){}};
+  const env={group:'',word:'',document:{},buckets:()=>cards,capacity:()=>env.limit,
+    q:s=>s==='#ea-results'?box:s==='[data-expand]'?toggle:{},has:()=>true,
+    tierOrder:g=>g[0].tier||4,grade:u=>String(u.tier),
+    tile:g=>'<button data-key="'+g[0].id+'"></button>',...settings};
+  const render=reader('results',env);
+  function grids(expanded){
+    env.expanded=expanded;
+    render();
+    assert.equal(box.cols,env.limit);
+    return [...box.innerHTML.matchAll(/<div class="ea-cards">(.*?)<\/div>/g)]
+      .map(match=>[...match[1].matchAll(/data-key="(\d+)"/g)].map(m=>+m[1]));
+  }
+  return (index,limit,expected)=>{
+    env.active=index==null?undefined:cards[index]?.[0]||{id:index};
+    env.limit=limit;
+    const expanded=grids(true);
+    assert.equal(toggle.hidden,expanded.length<=1&&cards.length<=limit);
+    const collapsed=grids(false);
+    assert.deepEqual(collapsed,[expected]);
+    const grid=expanded.find(items=>items.includes(index));
+    if(grid)assert.equal(collapsed[0].indexOf(index),grid.indexOf(index)%limit);
+  };
+}
+
+test('ordinary lists keep the complete selected row and never fill a short last row',()=>{
+  const tiers=[1,1,2,2,2,3,3,3,3,3,0,0,0];
+  for(const filter of [{group:'machine'},{word:'搜索'},{has:k=>k!=='tier'}]){
+    const check=cardList(tiers,filter);
+    check(7,5,[5,6,7,8,9]);
+    check(7,4,[4,5,6,7]);
+    check(7,3,[6,7,8]);
+    check(7,2,[6,7]);
+    check(11,5,[10,11,12]);
+    check(12,4,[12]);
+    check(null,4,[0,1,2,3]);
+    check(99,4,[0,1,2,3]);
+  }
+});
+
+test('tier grids start their own rows including the first, short and unranked groups',()=>{
+  const check=cardList([1,1,2,2,2,3,3,3,3,3,3,3,3,0,0,0]);
+  check(11,5,[10,11,12]);
+  check(11,4,[9,10,11,12]);
+  check(11,3,[11,12]);
+  check(11,2,[11,12]);
+  check(14,5,[13,14,15]);
+  check(null,4,[0,1]);
+  check(99,4,[0,1]);
+  cardList([2,3,3])(2,5,[1,2]);
+});
+
+test('default and manual trial settings follow the available ranks across units and reset',()=>{
+  const env={chosenRank:'',diff:0,party:0};
+  const reset=reader('resetTrial',env),rank=reader('trialRank',env);
+  const ordinary={r:'普通'},available=['普通','老兵','精英','具名'];
+  reset();
+  assert.deepEqual([rank(ordinary,available),env.diff,env.party],['精英',4,4]);
+  assert.equal(rank({r:'具名'},['具名']),'具名');
+  assert.equal(rank(ordinary,['老兵','普通']),'普通');
+  assert.equal(rank(ordinary,['老兵']),'老兵');
+  assert.equal(rank(ordinary,[]),'');
+  env.chosenRank='老兵';env.diff=2;env.party=3;
+  assert.equal(rank(ordinary,available),'老兵');
+  assert.equal(rank({r:'精英'},['精英','具名']),'精英');
+  assert.deepEqual([rank(ordinary,available),env.diff,env.party],['老兵',2,3]);
+  reset();
+  assert.deepEqual([rank(ordinary,available),env.diff,env.party],['精英',4,4]);
+});
+
 test('a failed patch rolls back damage but preserves hidden labels',async()=>{
   const canvas={dataset:{mask:'1'}},message={},hiddenPins=new Set([7]);
   let draws=0;
@@ -95,10 +168,11 @@ test('pending data is shared and recently read groups survive eviction',async()=
 test('switching cards starts all known resources and discards a late selection',async()=>{
   const pending=new Map(),starts=[];
   const load=key=>{starts.push(key);return new Promise(resolve=>pending.set(key,resolve));};
-  const env={requestId:0,root:{dataset:{}},q:()=>({}),active:null,I:{roles:['普通','精英']},
+  const env={requestId:0,root:{dataset:{}},q:()=>({}),active:null,I:{roles:['普通','精英']},chosenRank:'',
     asset:'',step:0,load,request:load,portrait:async path=>{starts.push(path);}};
+  env.trialRank=reader('trialRank',env);
   const show=reader('show',env);
-  const first=show({id:'one',a:'old',shard:'d-1',r:'精英',route:['first',true,3,6]});
+  const first=show({id:'one',a:'old',shard:'d-1',r:'普通',route:['first',true,3,6]});
   assert.deepEqual(starts,['art/first/0.webp','d-1','m-6','art/first/0.json']);
   const second=show({id:'two',a:'new',shard:'d-2',r:'普通',route:['second',false,0,null]});
   assert.deepEqual(starts.slice(4),['art/second/0.webp','d-2','m-0']);

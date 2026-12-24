@@ -1,0 +1,1020 @@
+return {
+    level = 40,
+    levels = {
+        {
+            level = 1,
+            track = "premium",
+            quality = "Exotic",
+            cell = 0,
+            title = "奥古斯特&白色獠牙蜂窝&锋矛覆灭：威望——青铜",
+            rewards = {
+                { uid = "B00501356AE87C95001D2FB67E23B83D", image = "TD2-Weapon-August-Icon.png", kind = "奇特武器", target = "weapon-page-b00501356ae87c95001d2fb67e23b83d", name = "奥古斯特" },
+                { uid = "B00501356AFA7CA40003869242FD0428", kind = "图纸", blueprint = "B00501356AE87C95001D2FB67E23B83D", name = "奥古斯特：改装配置" },
+                { uid = "E03CE5EA6AD8C4B60003F185FC920CDA", kind = "臂章", name = "锋矛覆灭：威望——青铜" },
+                { uid = "C0F451FB6AE2049A00039BFC7ED25C53", kind = "技能外观", name = "白牙蜂窝" },
+            },
+        },
+        {
+            level = 2,
+            track = "free",
+            quality = "Orange",
+            cell = 1,
+            title = "聚合",
+            rewards = {
+                { uid = "A7101D1D6AE4A44500039C4F7CE2A432", kind = "武器皮肤", name = "聚合" },
+            },
+        },
+        {
+            level = 3,
+            track = "premium",
+            quality = "Vanity",
+            cell = 2,
+            title = "卡拉德里乌斯",
+            rewards = {
+                { uid = "A7101D1D6AE4A4D400039C588D860D76", kind = "装备染色", name = "卡拉德里乌斯" },
+            },
+        },
+        {
+            level = 4,
+            track = "free",
+            quality = "Orange",
+            cell = 3,
+            title = "锋矛覆灭贮藏箱",
+            rewards = {
+                { uid = "E03CE5EA6AEC544D0003867ECDB73769", kind = "贮藏箱", name = "锋矛覆灭贮藏箱" },
+            },
+        },
+        {
+            level = 5,
+            track = "premium",
+            quality = "Orange",
+            cell = 4,
+            title = "卡拉德里乌斯头罩",
+            rewards = {
+                { uid = "A7101D1D6AE37FA000039C560DC66BF0", kind = "服装", name = "卡拉德里乌斯头罩" },
+            },
+        },
+        {
+            level = 6,
+            track = "premium",
+            quality = "Exotic",
+            cell = 5,
+            title = "奇特贮藏箱",
+            rewards = {
+                { uid = "83ED36DA5E172BF1000353E05A97DA11", kind = "贮藏箱", name = "奇特贮藏箱" },
+            },
+        },
+        {
+            level = 7,
+            track = "free",
+            quality = "Orange",
+            cell = 3,
+            title = "锋矛覆灭贮藏箱",
+            rewards = {
+                { uid = "E03CE5EA6AEC544D0003867ECDB73769", kind = "贮藏箱", name = "锋矛覆灭贮藏箱" },
+            },
+        },
+        {
+            level = 8,
+            track = "premium",
+            quality = "Vanity",
+            cell = 6,
+            title = "卡拉德里乌斯",
+            rewards = {
+                { uid = "A7101D1D6AE384DD00039C6ED40080A7", kind = "武器皮肤", name = "卡拉德里乌斯" },
+            },
+        },
+        {
+            level = 9,
+            track = "free",
+            quality = "Vanity",
+            cell = 7,
+            title = "锋矛覆灭：青铜",
+            rewards = {
+                { uid = "E03CE5EA6AD8C4FC0003F191C23CE15A", kind = "臂章", name = "锋矛覆灭：青铜" },
+            },
+        },
+        {
+            level = 10,
+            track = "premium",
+            quality = "Orange",
+            cell = 8,
+            title = "卡拉德里乌斯夹克",
+            rewards = {
+                { uid = "A7101D1D6AE37FFF00039C59C5F2056F", kind = "服装", name = "卡拉德里乌斯夹克" },
+            },
+        },
+        {
+            level = 11,
+            track = "premium",
+            quality = "Orange",
+            cell = 9,
+            title = "制作材料贮藏箱",
+            rewards = {
+                { uid = "83ED36DA5ECBDF6B00036208241C2CDC", kind = "贮藏箱", name = "制作材料贮藏箱" },
+            },
+        },
+        {
+            level = 12,
+            track = "free",
+            quality = "Orange",
+            cell = 10,
+            title = "黑幕",
+            rewards = {
+                { uid = "B00501356AEDDB7200498280C69D6DA7", image = "TD2-Weapon-Blackout-Icon.png", kind = "具名武器", target = "weapon-page-5d4179f15698e1580007d236e36faac2", anchor = "黑幕", name = "黑幕" },
+                { uid = "B00501356AFA8076000386CF4CA09CB2", kind = "图纸", blueprint = "B00501356AEDDB7200498280C69D6DA7", name = "黑幕图纸" },
+            },
+        },
+        {
+            level = 13,
+            track = "premium",
+            quality = "Vanity",
+            cell = 11,
+            title = "弹孔",
+            rewards = {
+                { uid = "A7101D1D6AE4A53000039C5B950015D3", kind = "装备染色", name = "弹孔" },
+            },
+        },
+        {
+            level = 14,
+            track = "free",
+            quality = "Orange",
+            cell = 3,
+            title = "锋矛覆灭贮藏箱",
+            rewards = {
+                { uid = "E03CE5EA6AEC544D0003867ECDB73769", kind = "贮藏箱", name = "锋矛覆灭贮藏箱" },
+            },
+        },
+        {
+            level = 15,
+            track = "premium",
+            quality = "Orange",
+            cell = 12,
+            title = "卡拉德里乌斯裤子",
+            rewards = {
+                { uid = "A7101D1D6AE3803E00039C5DCB55FEA1", kind = "服装", name = "卡拉德里乌斯裤子" },
+            },
+        },
+        {
+            level = 16,
+            track = "premium",
+            quality = "Orange",
+            cell = 13,
+            title = "优化材料贮藏箱",
+            rewards = {
+                { uid = "B3CF2E925F7EC77E0003788FA5F8EBAD", kind = "贮藏箱", name = "优化贮藏箱" },
+            },
+        },
+        {
+            level = 17,
+            track = "free",
+            quality = "Orange",
+            cell = 3,
+            title = "锋矛覆灭贮藏箱",
+            rewards = {
+                { uid = "E03CE5EA6AEC544D0003867ECDB73769", kind = "贮藏箱", name = "锋矛覆灭贮藏箱" },
+            },
+        },
+        {
+            level = 18,
+            track = "premium",
+            quality = "Orange",
+            cell = 14,
+            title = "弹孔",
+            rewards = {
+                { uid = "A7101D1D6AE3850100039C724C6F47E6", kind = "武器皮肤", name = "弹孔" },
+            },
+        },
+        {
+            level = 19,
+            track = "free",
+            quality = "Orange",
+            cell = 15,
+            title = "强力磁铁",
+            rewards = {
+                { uid = "B00501356AF0C6970003867243D48CB2", image = "TD2-Gear-Kneepads-Magnet-Icon.png", kind = "具名装备", target = "brand-511-tactical", anchor = "named-gear_b00501356af0c6970003867243d48cb2", name = "强力磁铁" },
+                { uid = "B00501356AFA7ECD000386B49EE759DA", kind = "图纸", blueprint = "B00501356AF0C6970003867243D48CB2", name = "强力磁铁图纸" },
+            },
+        },
+        {
+            level = 20,
+            track = "premium",
+            quality = "Orange",
+            cell = 16,
+            title = "卡拉德里乌斯靴子",
+            rewards = {
+                { uid = "A7101D1D6AE3812A00039C69E02B7503", kind = "服装", name = "卡拉德里乌斯靴子" },
+            },
+        },
+        {
+            level = 21,
+            track = "premium",
+            quality = "Orange",
+            cell = 9,
+            title = "制作材料贮藏箱",
+            rewards = {
+                { uid = "83ED36DA5ECBDF6B00036208241C2CDC", kind = "贮藏箱", name = "制作材料贮藏箱" },
+            },
+        },
+        {
+            level = 22,
+            track = "free",
+            quality = "Orange",
+            cell = 17,
+            title = "具名贮藏箱",
+            rewards = {
+                { uid = "83ED36DA5E17269E00034F54FFF55361", kind = "贮藏箱", name = "具名贮藏箱" },
+            },
+        },
+        {
+            level = 23,
+            track = "premium",
+            quality = "Vanity",
+            cell = 18,
+            title = "斯廷法利安",
+            rewards = {
+                { uid = "A7101D1D6AE4A54D00039C5EFC0C59B3", kind = "装备染色", name = "斯廷法利安" },
+            },
+        },
+        {
+            level = 24,
+            track = "free",
+            quality = "Orange",
+            cell = 3,
+            title = "锋矛覆灭贮藏箱",
+            rewards = {
+                { uid = "E03CE5EA6AEC544D0003867ECDB73769", kind = "贮藏箱", name = "锋矛覆灭贮藏箱" },
+            },
+        },
+        {
+            level = 25,
+            track = "premium",
+            quality = "Orange",
+            cell = 19,
+            title = "卡拉德里乌斯手套",
+            rewards = {
+                { uid = "A7101D1D6AE380CE00039C64957FBF8F", kind = "服装", name = "卡拉德里乌斯手套" },
+            },
+        },
+        {
+            level = 26,
+            track = "premium",
+            quality = "Orange",
+            cell = 13,
+            title = "优化材料贮藏箱",
+            rewards = {
+                { uid = "B3CF2E925F7EC77E0003788FA5F8EBAD", kind = "贮藏箱", name = "优化贮藏箱" },
+            },
+        },
+        {
+            level = 27,
+            track = "free",
+            quality = "Orange",
+            cell = 3,
+            title = "锋矛覆灭贮藏箱",
+            rewards = {
+                { uid = "E03CE5EA6AEC544D0003867ECDB73769", kind = "贮藏箱", name = "锋矛覆灭贮藏箱" },
+            },
+        },
+        {
+            level = 28,
+            track = "premium",
+            quality = "Orange",
+            cell = 20,
+            title = "斯廷法利安",
+            rewards = {
+                { uid = "A7101D1D6AE386DB00039C7697299EED", kind = "武器皮肤", name = "斯廷法利安" },
+            },
+        },
+        {
+            level = 29,
+            track = "free",
+            quality = "Exotic",
+            cell = 21,
+            title = "前线观察员&\n前线观察员：改装配置",
+            rewards = {
+                { uid = "B00501356AE8925F00038E3FA871DCD7", image = "TD2-Gear-Exotic-ForwardObserver-Icon.png", kind = "奇特装备", target = "exotic-page-b00501356ae8925f00038e3fa871dcd7", name = "前线观察员" },
+                { uid = "B00501356AF9D071001F4B27CA18133C", kind = "图纸", blueprint = "B00501356AE8925F00038E3FA871DCD7", name = "前线观察员：改装配置" },
+            },
+        },
+        {
+            level = 30,
+            track = "premium",
+            quality = "Orange",
+            cell = 22,
+            title = "50 至尊点数",
+            rewards = {
+                { name = "Premium 点数", amount = 50, uid = "075801E25825C675000012B8A2F99746" },
+            },
+        },
+        {
+            level = 31,
+            track = "premium",
+            quality = "Orange",
+            cell = 9,
+            title = "制作材料贮藏箱",
+            rewards = {
+                { uid = "83ED36DA5ECBDF6B00036208241C2CDC", kind = "贮藏箱", name = "制作材料贮藏箱" },
+            },
+        },
+        {
+            level = 32,
+            track = "free",
+            quality = "Orange",
+            cell = 23,
+            title = "虹吸",
+            rewards = {
+                { uid = "B00501356AF0CB93000A5B84FCF2BAF9", image = "TD2-Gear-Holster-Siphon-Icon.png", kind = "具名装备", target = "brand-page-346395bc5f16893600033057664d551b", anchor = "named-gear_b00501356af0cb93000a5b84fcf2baf9", name = "虹吸" },
+                { uid = "B00501356AFA7F2D000386BA799FFD7B", kind = "图纸", blueprint = "B00501356AF0CB93000A5B84FCF2BAF9", name = "虹吸图纸" },
+            },
+        },
+        {
+            level = 33,
+            track = "premium",
+            quality = "Vanity",
+            cell = 24,
+            title = "树叶",
+            rewards = {
+                { uid = "A7101D1D6AE4A58100039C615AEBD1B7", kind = "装备染色", name = "树叶" },
+            },
+        },
+        {
+            level = 34,
+            track = "free",
+            quality = "Orange",
+            cell = 3,
+            title = "锋矛覆灭贮藏箱",
+            rewards = {
+                { uid = "E03CE5EA6AEC544D0003867ECDB73769", kind = "贮藏箱", name = "锋矛覆灭贮藏箱" },
+            },
+        },
+        {
+            level = 35,
+            track = "premium",
+            quality = "Orange",
+            cell = 22,
+            title = "50 至尊点数",
+            rewards = {
+                { name = "Premium 点数", amount = 50, uid = "075801E25825C675000012B8A2F99746" },
+            },
+        },
+        {
+            level = 36,
+            track = "premium",
+            quality = "Orange",
+            cell = 13,
+            title = "优化材料贮藏箱",
+            rewards = {
+                { uid = "B3CF2E925F7EC77E0003788FA5F8EBAD", kind = "贮藏箱", name = "优化贮藏箱" },
+            },
+        },
+        {
+            level = 37,
+            track = "free",
+            quality = "Orange",
+            cell = 3,
+            title = "锋矛覆灭贮藏箱",
+            rewards = {
+                { uid = "E03CE5EA6AEC544D0003867ECDB73769", kind = "贮藏箱", name = "锋矛覆灭贮藏箱" },
+            },
+        },
+        {
+            level = 38,
+            track = "premium",
+            quality = "Orange",
+            cell = 25,
+            title = "树叶",
+            rewards = {
+                { uid = "A7101D1D6AE3875100039C7A4CEDC26D", kind = "武器皮肤", name = "树叶" },
+            },
+        },
+        {
+            level = 39,
+            track = "free",
+            quality = "Orange",
+            cell = 17,
+            title = "具名贮藏箱",
+            rewards = {
+                { uid = "83ED36DA5E17269E00034F54FFF55361", kind = "贮藏箱", name = "具名贮藏箱" },
+            },
+        },
+        {
+            level = 40,
+            track = "premium",
+            quality = "Orange",
+            cell = 22,
+            title = "50 至尊点数",
+            rewards = {
+                { name = "Premium 点数", amount = 50, uid = "075801E25825C675000012B8A2F99746" },
+            },
+        },
+        {
+            level = 41,
+            track = "premium",
+            quality = "Orange",
+            cell = 9,
+            title = "制作材料贮藏箱",
+            rewards = {
+                { uid = "83ED36DA5ECBDF6B00036208241C2CDC", kind = "贮藏箱", name = "制作材料贮藏箱" },
+            },
+        },
+        {
+            level = 42,
+            track = "free",
+            quality = "Exotic",
+            cell = 5,
+            title = "奇特贮藏箱",
+            rewards = {
+                { uid = "83ED36DA5E172BF1000353E05A97DA11", kind = "贮藏箱", name = "奇特贮藏箱" },
+            },
+        },
+        {
+            level = 43,
+            track = "premium",
+            quality = "Vanity",
+            cell = 26,
+            title = "碎裂",
+            rewards = {
+                { uid = "A7101D1D6AE4A5A700039C6455DA00F7", kind = "装备染色", name = "碎裂" },
+            },
+        },
+        {
+            level = 44,
+            track = "free",
+            quality = "Orange",
+            cell = 3,
+            title = "锋矛覆灭贮藏箱",
+            rewards = {
+                { uid = "E03CE5EA6AEC544D0003867ECDB73769", kind = "贮藏箱", name = "锋矛覆灭贮藏箱" },
+            },
+        },
+        {
+            level = 45,
+            track = "premium",
+            quality = "Exotic",
+            cell = 5,
+            title = "奇特贮藏箱",
+            rewards = {
+                { uid = "83ED36DA5E172BF1000353E05A97DA11", kind = "贮藏箱", name = "奇特贮藏箱" },
+            },
+        },
+        {
+            level = 46,
+            track = "premium",
+            quality = "Orange",
+            cell = 13,
+            title = "优化材料贮藏箱",
+            rewards = {
+                { uid = "B3CF2E925F7EC77E0003788FA5F8EBAD", kind = "贮藏箱", name = "优化贮藏箱" },
+            },
+        },
+        {
+            level = 47,
+            track = "free",
+            quality = "Orange",
+            cell = 3,
+            title = "锋矛覆灭贮藏箱",
+            rewards = {
+                { uid = "E03CE5EA6AEC544D0003867ECDB73769", kind = "贮藏箱", name = "锋矛覆灭贮藏箱" },
+            },
+        },
+        {
+            level = 48,
+            track = "premium",
+            quality = "Orange",
+            cell = 27,
+            title = "碎裂",
+            rewards = {
+                { uid = "A7101D1D6AE4A30700039C378384E35D", kind = "武器皮肤", name = "碎裂" },
+            },
+        },
+        {
+            level = 49,
+            track = "free",
+            quality = "Vanity",
+            cell = 28,
+            title = "锋矛覆灭：白银",
+            rewards = {
+                { uid = "E03CE5EA6AD8C4810003F180C359DDE1", kind = "臂章", name = "锋矛覆灭：白银" },
+            },
+        },
+        {
+            level = 50,
+            track = "premium",
+            quality = "Orange",
+            cell = 22,
+            title = "50 至尊点数",
+            rewards = {
+                { name = "Premium 点数", amount = 50, uid = "075801E25825C675000012B8A2F99746" },
+            },
+        },
+        {
+            level = 51,
+            track = "premium",
+            quality = "Orange",
+            cell = 9,
+            title = "制作材料贮藏箱",
+            rewards = {
+                { uid = "83ED36DA5ECBDF6B00036208241C2CDC", kind = "贮藏箱", name = "制作材料贮藏箱" },
+            },
+        },
+        {
+            level = 52,
+            track = "free",
+            quality = "Orange",
+            cell = 29,
+            title = "电流尖峰",
+            rewards = {
+                { uid = "B00501356AEDDD00004CD4D940D2BE0A", image = "TD2-Weapon-PowerSpike-Icon.png", kind = "具名武器", target = "weapon-page-5d4179f15b72db350001bd552521e246", anchor = "电流尖峰", name = "电流尖峰" },
+                { uid = "B00501356AFA8027000386C9040F95AF", kind = "图纸", blueprint = "B00501356AEDDD00004CD4D940D2BE0A", name = "电流尖峰图纸" },
+            },
+        },
+        {
+            level = 53,
+            track = "premium",
+            quality = "Vanity",
+            cell = 30,
+            title = "爪痕",
+            rewards = {
+                { uid = "A7101D1D6AE4A5CD00039C67F3DB31D4", kind = "装备染色", name = "爪痕" },
+            },
+        },
+        {
+            level = 54,
+            track = "free",
+            quality = "Orange",
+            cell = 3,
+            title = "锋矛覆灭贮藏箱",
+            rewards = {
+                { uid = "E03CE5EA6AEC544D0003867ECDB73769", kind = "贮藏箱", name = "锋矛覆灭贮藏箱" },
+            },
+        },
+        {
+            level = 55,
+            track = "premium",
+            quality = "Orange",
+            cell = 22,
+            title = "50 至尊点数",
+            rewards = {
+                { name = "Premium 点数", amount = 50, uid = "075801E25825C675000012B8A2F99746" },
+            },
+        },
+        {
+            level = 56,
+            track = "premium",
+            quality = "Orange",
+            cell = 13,
+            title = "优化材料贮藏箱",
+            rewards = {
+                { uid = "B3CF2E925F7EC77E0003788FA5F8EBAD", kind = "贮藏箱", name = "优化贮藏箱" },
+            },
+        },
+        {
+            level = 57,
+            track = "free",
+            quality = "Orange",
+            cell = 3,
+            title = "锋矛覆灭贮藏箱",
+            rewards = {
+                { uid = "E03CE5EA6AEC544D0003867ECDB73769", kind = "贮藏箱", name = "锋矛覆灭贮藏箱" },
+            },
+        },
+        {
+            level = 58,
+            track = "premium",
+            quality = "Orange",
+            cell = 31,
+            title = "爪痕",
+            rewards = {
+                { uid = "A7101D1D6AE4A33400039C3B0B10E3AF", kind = "武器皮肤", name = "爪痕" },
+            },
+        },
+        {
+            level = 59,
+            track = "free",
+            quality = "Orange",
+            cell = 32,
+            title = "健壮",
+            rewards = {
+                { uid = "B00501356AF0DF6B0018AEE047D39945", image = "TD2-Gear-Gloves-DiamondbackGloves-Icon.png", kind = "具名装备", target = "brand-page-4cdce5b25aab9f7900068a9e05c08900", anchor = "named-gear_b00501356af0df6b0018aee047d39945", name = "健壮" },
+                { uid = "B00501356AFA7FCC000386C401018CF5", kind = "图纸", blueprint = "B00501356AF0DF6B0018AEE047D39945", name = "健壮图纸" },
+            },
+        },
+        {
+            level = 60,
+            track = "premium",
+            quality = "Orange",
+            cell = 22,
+            title = "50 至尊点数",
+            rewards = {
+                { name = "Premium 点数", amount = 50, uid = "075801E25825C675000012B8A2F99746" },
+            },
+        },
+        {
+            level = 61,
+            track = "premium",
+            quality = "Orange",
+            cell = 9,
+            title = "制作材料贮藏箱",
+            rewards = {
+                { uid = "83ED36DA5ECBDF6B00036208241C2CDC", kind = "贮藏箱", name = "制作材料贮藏箱" },
+            },
+        },
+        {
+            level = 62,
+            track = "free",
+            quality = "Orange",
+            cell = 17,
+            title = "具名贮藏箱",
+            rewards = {
+                { uid = "83ED36DA5E17269E00034F54FFF55361", kind = "贮藏箱", name = "具名贮藏箱" },
+            },
+        },
+        {
+            level = 63,
+            track = "premium",
+            quality = "Vanity",
+            cell = 33,
+            title = "霜冻",
+            rewards = {
+                { uid = "A7101D1D6AE4A5F100039C6A077507AD", kind = "装备染色", name = "霜冻" },
+            },
+        },
+        {
+            level = 64,
+            track = "free",
+            quality = "Orange",
+            cell = 3,
+            title = "锋矛覆灭贮藏箱",
+            rewards = {
+                { uid = "E03CE5EA6AEC544D0003867ECDB73769", kind = "贮藏箱", name = "锋矛覆灭贮藏箱" },
+            },
+        },
+        {
+            level = 65,
+            track = "premium",
+            quality = "Exotic",
+            cell = 5,
+            title = "奇特贮藏箱",
+            rewards = {
+                { uid = "83ED36DA5E172BF1000353E05A97DA11", kind = "贮藏箱", name = "奇特贮藏箱" },
+            },
+        },
+        {
+            level = 66,
+            track = "premium",
+            quality = "Orange",
+            cell = 13,
+            title = "优化材料贮藏箱",
+            rewards = {
+                { uid = "B3CF2E925F7EC77E0003788FA5F8EBAD", kind = "贮藏箱", name = "优化贮藏箱" },
+            },
+        },
+        {
+            level = 67,
+            track = "free",
+            quality = "Orange",
+            cell = 3,
+            title = "锋矛覆灭贮藏箱",
+            rewards = {
+                { uid = "E03CE5EA6AEC544D0003867ECDB73769", kind = "贮藏箱", name = "锋矛覆灭贮藏箱" },
+            },
+        },
+        {
+            level = 68,
+            track = "premium",
+            quality = "Orange",
+            cell = 34,
+            title = "霜冻",
+            rewards = {
+                { uid = "A7101D1D6AE4A35D00039C3FBF4E8003", kind = "武器皮肤", name = "霜冻" },
+            },
+        },
+        {
+            level = 69,
+            track = "free",
+            quality = "Exotic",
+            cell = 35,
+            title = "奥古斯特&\n奥古斯特：改装配置",
+            rewards = {
+                { uid = "B00501356AE87C95001D2FB67E23B83D", image = "TD2-Weapon-August-Icon.png", kind = "奇特武器", target = "weapon-page-b00501356ae87c95001d2fb67e23b83d", name = "奥古斯特" },
+                { uid = "B00501356AFA7CA40003869242FD0428", kind = "图纸", blueprint = "B00501356AE87C95001D2FB67E23B83D", name = "奥古斯特：改装配置" },
+            },
+        },
+        {
+            level = 70,
+            track = "premium",
+            quality = "Orange",
+            cell = 22,
+            title = "100 至尊点数",
+            rewards = {
+                { name = "Premium 点数", amount = 100, uid = "075801E25825C675000012B8A2F99746" },
+            },
+        },
+        {
+            level = 71,
+            track = "premium",
+            quality = "Orange",
+            cell = 9,
+            title = "制作材料贮藏箱",
+            rewards = {
+                { uid = "83ED36DA5ECBDF6B00036208241C2CDC", kind = "贮藏箱", name = "制作材料贮藏箱" },
+            },
+        },
+        {
+            level = 72,
+            track = "free",
+            quality = "Orange",
+            cell = 36,
+            title = "热情",
+            rewards = {
+                { uid = "B00501356AF10E500003868FC0C51030", image = "TD2-Gear-Holster-Hearty-Icon.png", kind = "具名装备", target = "brand-page-b0050135655387960007d89a8aeda2a1", anchor = "named-gear_b00501356af10e500003868fc0c51030", name = "热情" },
+                { uid = "B00501356AFA7F98000386BFD0179792", kind = "图纸", blueprint = "B00501356AF10E500003868FC0C51030", name = "热情图纸" },
+            },
+        },
+        {
+            level = 73,
+            track = "premium",
+            quality = "Vanity",
+            cell = 37,
+            title = "泥沼",
+            rewards = {
+                { uid = "A7101D1D6AE4A61A00039C6D94C802F1", kind = "装备染色", name = "泥沼" },
+            },
+        },
+        {
+            level = 74,
+            track = "free",
+            quality = "Orange",
+            cell = 3,
+            title = "锋矛覆灭贮藏箱",
+            rewards = {
+                { uid = "E03CE5EA6AEC544D0003867ECDB73769", kind = "贮藏箱", name = "锋矛覆灭贮藏箱" },
+            },
+        },
+        {
+            level = 75,
+            track = "premium",
+            quality = "Orange",
+            cell = 38,
+            title = "科卡特里斯手套",
+            rewards = {
+                { uid = "A7101D1D6AEC9C110003866FEBEAD0E9", kind = "服装", name = "科卡特里斯手套" },
+            },
+        },
+        {
+            level = 76,
+            track = "premium",
+            quality = "Orange",
+            cell = 13,
+            title = "优化材料贮藏箱",
+            rewards = {
+                { uid = "B3CF2E925F7EC77E0003788FA5F8EBAD", kind = "贮藏箱", name = "优化贮藏箱" },
+            },
+        },
+        {
+            level = 77,
+            track = "free",
+            quality = "Orange",
+            cell = 3,
+            title = "锋矛覆灭贮藏箱",
+            rewards = {
+                { uid = "E03CE5EA6AEC544D0003867ECDB73769", kind = "贮藏箱", name = "锋矛覆灭贮藏箱" },
+            },
+        },
+        {
+            level = 78,
+            track = "premium",
+            quality = "Orange",
+            cell = 39,
+            title = "泥沼",
+            rewards = {
+                { uid = "A7101D1D6AE4A38C00039C434E56EACA", kind = "武器皮肤", name = "泥沼" },
+            },
+        },
+        {
+            level = 79,
+            track = "free",
+            quality = "Orange",
+            cell = 40,
+            title = "白色獠牙机枪塔",
+            rewards = {
+                { uid = "C0F451FB6AE204AE00039C0162E16695", kind = "技能外观", name = "白牙机枪塔" },
+            },
+        },
+        {
+            level = 80,
+            track = "premium",
+            quality = "Orange",
+            cell = 41,
+            title = "科卡特里斯靴子",
+            rewards = {
+                { uid = "A7101D1D6AEC9C9B0003867621066504", kind = "服装", name = "科卡特里斯靴子" },
+            },
+        },
+        {
+            level = 81,
+            track = "premium",
+            quality = "Orange",
+            cell = 9,
+            title = "制作材料贮藏箱",
+            rewards = {
+                { uid = "83ED36DA5ECBDF6B00036208241C2CDC", kind = "贮藏箱", name = "制作材料贮藏箱" },
+            },
+        },
+        {
+            level = 82,
+            track = "free",
+            quality = "Orange",
+            cell = 42,
+            title = "斯廷法利安帽子 & 斯廷法利安面具",
+            rewards = {
+                { uid = "A7101D1D6AE3753200039C3B439880E2", kind = "服装", name = "斯廷法利安帽子" },
+                { uid = "A7101D1D6AE3763D00039C3F3093FD61", kind = "服装", name = "斯廷法利安面具" },
+            },
+        },
+        {
+            level = 83,
+            track = "premium",
+            quality = "Vanity",
+            cell = 43,
+            title = "另类",
+            rewards = {
+                { uid = "A7101D1D6AE4A65700039C7093E79B0F", kind = "装备染色", name = "另类" },
+            },
+        },
+        {
+            level = 84,
+            track = "free",
+            quality = "Orange",
+            cell = 44,
+            title = "斯廷法利安手套",
+            rewards = {
+                { uid = "A7101D1D6AE377AA00039C4A3EE2E65F", kind = "服装", name = "斯廷法利安手套" },
+            },
+        },
+        {
+            level = 85,
+            track = "premium",
+            quality = "Orange",
+            cell = 45,
+            title = "科卡特里斯夹克",
+            rewards = {
+                { uid = "A7101D1D6AEC9BB100038667A02B430A", kind = "服装", name = "科卡特里斯夹克" },
+            },
+        },
+        {
+            level = 86,
+            track = "premium",
+            quality = "Orange",
+            cell = 13,
+            title = "优化材料贮藏箱",
+            rewards = {
+                { uid = "B3CF2E925F7EC77E0003788FA5F8EBAD", kind = "贮藏箱", name = "优化贮藏箱" },
+            },
+        },
+        {
+            level = 87,
+            track = "free",
+            quality = "Orange",
+            cell = 46,
+            title = "斯廷法利安夹克",
+            rewards = {
+                { uid = "A7101D1D6AE3769D00039C42D34B2325", kind = "服装", name = "斯廷法利安夹克" },
+            },
+        },
+        {
+            level = 88,
+            track = "premium",
+            quality = "Orange",
+            cell = 47,
+            title = "另类",
+            rewards = {
+                { uid = "A7101D1D6AE4A3C300039C477E5C2267", kind = "武器皮肤", name = "另类" },
+            },
+        },
+        {
+            level = 89,
+            track = "free",
+            quality = "Orange",
+            cell = 48,
+            title = "斯廷法利安裤子 & 斯廷法利安靴子",
+            rewards = {
+                { uid = "A7101D1D6AE3771000039C466411F197", kind = "服装", name = "斯廷法利安裤子" },
+                { uid = "A7101D1D6AE3792900039C52C6A2DE76", kind = "服装", name = "斯廷法利安靴子" },
+            },
+        },
+        {
+            level = 90,
+            track = "premium",
+            quality = "Orange",
+            cell = 49,
+            title = "科卡特里斯裤子",
+            rewards = {
+                { uid = "A7101D1D6AEC9BDA0003866B872B5690", kind = "服装", name = "科卡特里斯裤子" },
+            },
+        },
+        {
+            level = 91,
+            track = "premium",
+            quality = "Orange",
+            cell = 9,
+            title = "制作材料贮藏箱",
+            rewards = {
+                { uid = "83ED36DA5ECBDF6B00036208241C2CDC", kind = "贮藏箱", name = "制作材料贮藏箱" },
+            },
+        },
+        {
+            level = 92,
+            track = "free",
+            quality = "Exotic",
+            cell = 5,
+            title = "奇特贮藏箱",
+            rewards = {
+                { uid = "83ED36DA5E172BF1000353E05A97DA11", kind = "贮藏箱", name = "奇特贮藏箱" },
+            },
+        },
+        {
+            level = 93,
+            track = "premium",
+            quality = "Vanity",
+            cell = 50,
+            title = "科卡特里斯",
+            rewards = {
+                { uid = "A7101D1D6AE4A68000039C737385EFA4", kind = "装备染色", name = "科卡特里斯" },
+            },
+        },
+        {
+            level = 94,
+            track = "free",
+            quality = "Orange",
+            cell = 3,
+            title = "锋矛覆灭贮藏箱",
+            rewards = {
+                { uid = "E03CE5EA6AEC544D0003867ECDB73769", kind = "贮藏箱", name = "锋矛覆灭贮藏箱" },
+            },
+        },
+        {
+            level = 95,
+            track = "premium",
+            quality = "Orange",
+            cell = 51,
+            title = "科卡特里斯头饰",
+            rewards = {
+                { uid = "A7101D1D6AEC99E50003866434CEFE09", kind = "服装", name = "科卡特里斯头饰" },
+            },
+        },
+        {
+            level = 96,
+            track = "premium",
+            quality = "Orange",
+            cell = 13,
+            title = "优化材料贮藏箱",
+            rewards = {
+                { uid = "B3CF2E925F7EC77E0003788FA5F8EBAD", kind = "贮藏箱", name = "优化贮藏箱" },
+            },
+        },
+        {
+            level = 97,
+            track = "free",
+            quality = "Orange",
+            cell = 3,
+            title = "锋矛覆灭贮藏箱",
+            rewards = {
+                { uid = "E03CE5EA6AEC544D0003867ECDB73769", kind = "贮藏箱", name = "锋矛覆灭贮藏箱" },
+            },
+        },
+        {
+            level = 98,
+            track = "premium",
+            quality = "Orange",
+            cell = 52,
+            title = "科卡特里斯",
+            rewards = {
+                { uid = "A7101D1D6AE4A40B00039C4BB31D5A25", kind = "武器皮肤", name = "科卡特里斯" },
+            },
+        },
+        {
+            level = 99,
+            track = "free",
+            quality = "Vanity",
+            cell = 53,
+            title = "锋矛覆灭：黄金",
+            rewards = {
+                { uid = "E03CE5EA6AD8C4F00003F18DECF08C05", kind = "臂章", name = "锋矛覆灭：黄金" },
+            },
+        },
+        {
+            level = 100,
+            track = "premium",
+            quality = "Exotic",
+            cell = 54,
+            title = "聚合&\n锋矛覆灭：威望——黄金",
+            rewards = {
+                { uid = "A7101D1D6AE38A0100039C817A3D3077", image = "TD2-Weapon-Skin-August-Convergent-Icon.png", kind = "武器外观", name = "聚合" },
+                { uid = "E03CE5EA6AD8C4CC0003F1890758FC76", kind = "臂章", name = "锋矛覆灭：威望——黄金" },
+            },
+        },
+    },
+    sheet = { file = "TD2-UI-Y8S4-SeasonPassRewards-Icon.png", columns = 5 },
+}

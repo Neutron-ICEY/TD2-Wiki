@@ -1,0 +1,643 @@
+{
+  "entry-e03ce5ea6a5e99cc00039282506a1da8": {
+    "id": "entry-e03ce5ea6a5e99cc00039282506a1da8",
+    "entry_uid": "E03CE5EA6A5E99CC00039282506A1DA8",
+    "group_uid": "E03CE5EA6A5E99CC00039281FAE52BF3",
+    "seasons": [
+      "y8s3"
+    ],
+    "schedule_uid": "C572C89F5D3EFAAC0002C13B8E169173",
+    "start": 1787817600,
+    "finish": 1788249600,
+    "uid": "4F7DD4CF687A316D000370DE9B32DC74",
+    "rule": "optimization-surge-192b258001ea4dda",
+    "definition": "optimization-surge",
+    "status": "approved",
+    "evidence": "calendar"
+  },
+  "entry-e03ce5ea6a5e9aa50003928c82f99ca7": {
+    "id": "entry-e03ce5ea6a5e9aa50003928c82f99ca7",
+    "entry_uid": "E03CE5EA6A5E9AA50003928C82F99CA7",
+    "group_uid": "E03CE5EA6A5E9AA50003928B483E37B1",
+    "seasons": [
+      "y8s3"
+    ],
+    "schedule_uid": "C572C89F5D3EFAAC0002C13B8E169173",
+    "start": 1788249600,
+    "finish": 1788854400,
+    "uid": "4F7DD4CF687A7FED000370B0E36F23D4",
+    "rule": "redline-overdrive-f84a435eea7496ff",
+    "definition": "redline-overdrive",
+    "status": "approved",
+    "evidence": "calendar"
+  },
+  "entry-e03ce5ea6a5e9a4900039289eb6aa27b": {
+    "id": "entry-e03ce5ea6a5e9a4900039289eb6aa27b",
+    "entry_uid": "E03CE5EA6A5E9A4900039289EB6AA27B",
+    "group_uid": "E03CE5EA6A5E9A490003928848F05FBE",
+    "seasons": [
+      "y8s3"
+    ],
+    "schedule_uid": "C572C89F5BDAEF3E00031E502C1D1B8C",
+    "start": 1788249600,
+    "finish": 1788854400,
+    "uid": "B3CF2E925EB131260003772E651C8EA4",
+    "rule": "shd-exposed-5713c0076e1d778f",
+    "definition": "shd-exposed",
+    "status": "approved",
+    "evidence": "calendar"
+  },
+  "entry-4f7dd4cf6a73107b00037d9248d91ea9": {
+    "id": "entry-4f7dd4cf6a73107b00037d9248d91ea9",
+    "entry_uid": "4F7DD4CF6A73107B00037D9248D91EA9",
+    "group_uid": "4F7DD4CF6A73107B00037D91EF40769F",
+    "seasons": [
+      "y8s3"
+    ],
+    "schedule_uid": "C572C89F5D3EFAAC0002C13B8E169173",
+    "start": 1788854400,
+    "finish": 1789459200,
+    "uid": "4F7DD4CF68C9A9DB000371A998BD351B",
+    "rule": "retaliation-surge-86341a416e944d52",
+    "definition": "retaliation-surge",
+    "status": "approved",
+    "evidence": "calendar"
+  },
+  "entry-e03ce5ea6a5e9b0b000392900986b56d": {
+    "id": "entry-e03ce5ea6a5e9b0b000392900986b56d",
+    "entry_uid": "E03CE5EA6A5E9B0B000392900986B56D",
+    "group_uid": "E03CE5EA6A5E9B0B0003928F47D40594",
+    "seasons": [
+      "y8s3"
+    ],
+    "schedule_uid": "C572C89F5D3EFAAC0002C13B8E169173",
+    "start": 1789459200,
+    "finish": 1790064000,
+    "uid": "E03CE5EA670E6DA900036C8005CB7F1D",
+    "rule": "proficiency-xp-ab63ebe7a7ecb1a7",
+    "definition": "proficiency-xp",
+    "status": "approved",
+    "evidence": "calendar"
+  },
+  "entry-e03ce5ea6a5e9b44000392952976f91a": {
+    "id": "entry-e03ce5ea6a5e9b44000392952976f91a",
+    "entry_uid": "E03CE5EA6A5E9B44000392952976F91A",
+    "group_uid": "E03CE5EA6A5E9B44000392949552D9F9",
+    "seasons": [
+      "y8s3"
+    ],
+    "schedule_uid": "C572C89F5BDAEF3E00031E502C1D1B8C",
+    "start": 1789459200,
+    "finish": 1790064000,
+    "uid": "4F7DD4CF69CCFFC5000376313A9B68A9",
+    "rule": "corrosive-shell-416fa6d111981ecb",
+    "definition": "corrosive-shell",
+    "status": "approved",
+    "evidence": "calendar"
+  },
+  "entry-e03ce5ea6a846fac00037e1b21295bc5": {
+    "id": "entry-e03ce5ea6a846fac00037e1b21295bc5",
+    "entry_uid": "E03CE5EA6A846FAC00037E1B21295BC5",
+    "group_uid": "E03CE5EA6A846FAC00037E1A48A6DBD0",
+    "seasons": [
+      "y8s3"
+    ],
+    "schedule_uid": "C572C89F5D3EFAAC0002C13B8E169173",
+    "start": 1790064000,
+    "finish": 1790668800,
+    "uid": "4F7DD4CF687F65A10003708D1E75638E",
+    "rule": "dark-zone-surge-59890ec2fe3ed949",
+    "definition": "dark-zone-surge",
+    "status": "approved",
+    "evidence": "calendar"
+  },
+  "entry-e03ce5ea6a8c180b00037e4ade5ef19c": {
+    "id": "entry-e03ce5ea6a8c180b00037e4ade5ef19c",
+    "entry_uid": "E03CE5EA6A8C180B00037E4ADE5EF19C",
+    "group_uid": "E03CE5EA6A8C180B00037E4976E82F8E",
+    "seasons": [
+      "y8s3"
+    ],
+    "schedule_uid": "1B4546E267BD8A020003760945FADDAC",
+    "start": 1790236800,
+    "finish": 1792051200,
+    "uid": "E03CE5EA6A8C16C100037E48E455CA5A",
+    "rule": "red-moon-7fac3888e4f9182f",
+    "definition": "red-moon",
+    "status": "approved",
+    "evidence": "calendar"
+  },
+  "entry-e03ce5ea6a8c277b00037e3cd6ec9d53": {
+    "id": "entry-e03ce5ea6a8c277b00037e3cd6ec9d53",
+    "entry_uid": "E03CE5EA6A8C277B00037E3CD6EC9D53",
+    "group_uid": "E03CE5EA6A8C277B00037E3B7FC2472F",
+    "seasons": [
+      "y8s3"
+    ],
+    "schedule_uid": "C572C89F5D3EFAAC0002C13B8E169173",
+    "start": 1790668800,
+    "finish": 1791273600,
+    "uid": "4F7DD4CF687A82ED000370BF8749126D",
+    "rule": "deadeye-overdrive-5f84aea18f411911",
+    "definition": "deadeye-overdrive",
+    "status": "approved",
+    "evidence": "calendar"
+  },
+  "entry-e03ce5ea6a8c27ba00037e3f6af21fef": {
+    "id": "entry-e03ce5ea6a8c27ba00037e3f6af21fef",
+    "entry_uid": "E03CE5EA6A8C27BA00037E3F6AF21FEF",
+    "group_uid": "E03CE5EA6A8C27BA00037E3E0764DB13",
+    "seasons": [
+      "y8s3"
+    ],
+    "schedule_uid": "C572C89F5BDAEF3E00031E502C1D1B8C",
+    "start": 1790668800,
+    "finish": 1791273600,
+    "uid": "4F7DD4CF6A2C220E000376860EBA6861",
+    "rule": "rage-harvest-8e4593e8a491041d",
+    "definition": "rage-harvest",
+    "status": "approved",
+    "evidence": "calendar"
+  },
+  "entry-e03ce5ea6a8c283b00037e42877c5f79": {
+    "id": "entry-e03ce5ea6a8c283b00037e42877c5f79",
+    "entry_uid": "E03CE5EA6A8C283B00037E42877C5F79",
+    "group_uid": "E03CE5EA6A8C283B00037E41A6E1B4F5",
+    "seasons": [
+      "y8s3"
+    ],
+    "schedule_uid": "C572C89F5D3EFAAC0002C13B8E169173",
+    "start": 1791273600,
+    "finish": 1791878400,
+    "uid": "4F7DD4CF687F73F9000370CB1ABE6982",
+    "rule": "countdown-surge-8b310ac3b64443f9",
+    "definition": "countdown-surge",
+    "status": "approved",
+    "evidence": "calendar"
+  },
+  "entry-e03ce5ea6a8c28a900037e465ba5951b": {
+    "id": "entry-e03ce5ea6a8c28a900037e465ba5951b",
+    "entry_uid": "E03CE5EA6A8C28A900037E465BA5951B",
+    "group_uid": "E03CE5EA6A8C28A900037E453E47823D",
+    "seasons": [
+      "y8s3"
+    ],
+    "schedule_uid": "C572C89F5D3EFAAC0002C13B8E169173",
+    "start": 1791878400,
+    "finish": 1792483200,
+    "uid": "E03CE5EA671A6F8700036CD227A66B58",
+    "rule": "shepherd-xp-6a9ad949db0a6d98",
+    "definition": "shepherd-xp",
+    "status": "approved",
+    "evidence": "calendar"
+  },
+  "entry-e03ce5ea6aaab0ee0003df589a3665f2": {
+    "id": "entry-e03ce5ea6aaab0ee0003df589a3665f2",
+    "entry_uid": "E03CE5EA6AAAB0EE0003DF589A3665F2",
+    "group_uid": "E03CE5EA6AAAB0EE0003DF5765F976E0",
+    "seasons": [
+      "y8s3"
+    ],
+    "schedule_uid": "1B4546E267BD8A020003760945FADDAC",
+    "start": 1792051200,
+    "finish": 1793692800,
+    "uid": "E03CE5EA6AAAB0230003DF4D8F026658",
+    "rule": "red-moon-unleashed-d5ef20a39c887623",
+    "definition": "red-moon-unleashed",
+    "status": "approved",
+    "evidence": "calendar"
+  },
+  "entry-e03ce5ea6aaaaf4a0003df4108131464": {
+    "id": "entry-e03ce5ea6aaaaf4a0003df4108131464",
+    "entry_uid": "E03CE5EA6AAAAF4A0003DF4108131464",
+    "group_uid": "E03CE5EA6AAAAF4A0003DF40065F8BE3",
+    "seasons": [
+      "y8s3"
+    ],
+    "schedule_uid": "C572C89F5D3EFAAC0002C13B8E169173",
+    "start": 1792483200,
+    "finish": 1793088000,
+    "uid": "4F7DD4CF687A316D000370D231886B50",
+    "rule": "expertise-surge-1ad73b5bcfa66974",
+    "definition": "expertise-surge",
+    "status": "approved",
+    "evidence": "calendar"
+  },
+  "entry-e03ce5ea6aaaaf870003df4585220dbf": {
+    "id": "entry-e03ce5ea6aaaaf870003df4585220dbf",
+    "entry_uid": "E03CE5EA6AAAAF870003DF4585220DBF",
+    "group_uid": "E03CE5EA6AAAAF870003DF4415028B4F",
+    "seasons": [
+      "y8s3"
+    ],
+    "schedule_uid": "C572C89F5D3EFAAC0002C13B8E169173",
+    "start": 1793088000,
+    "finish": 1793692800,
+    "uid": "4F7DD4CF687A89E600037099349C5AC3",
+    "rule": "vanguard-overdrive-b139f2aaa3baad92",
+    "definition": "vanguard-overdrive",
+    "status": "approved",
+    "evidence": "calendar"
+  },
+  "entry-e03ce5ea6ad0b047000383385b75aa24": {
+    "id": "entry-e03ce5ea6ad0b047000383385b75aa24",
+    "entry_uid": "E03CE5EA6AD0B047000383385B75AA24",
+    "group_uid": "E03CE5EA6AD0AF050003831E7B1E1421",
+    "seasons": [
+      "y8s3"
+    ],
+    "schedule_uid": "C572C89F5D3EFAAC0002C13B8E169173",
+    "start": 1793692800,
+    "finish": 1793952000,
+    "uid": "E03CE5EA66B50F9000036BAE26E0E58E",
+    "rule": "xp-x3-6522455b4c8eb710",
+    "definition": "xp-x3",
+    "status": "approved",
+    "evidence": "calendar"
+  },
+  "entry-e03ce5ea6ac4a86c0003812ad8f8a96b": {
+    "id": "entry-e03ce5ea6ac4a86c0003812ad8f8a96b",
+    "entry_uid": "E03CE5EA6AC4A86C0003812AD8F8A96B",
+    "group_uid": "E03CE5EA6AC4A77F0003811DBF6CB400",
+    "seasons": [
+      "y8s3"
+    ],
+    "schedule_uid": "C572C89F5D3EFAAC0002C13B8E169173",
+    "start": 1793952000,
+    "finish": 1794297600,
+    "uid": "4F7DD4CF6ACDFB860003817E7D8EC459",
+    "rule": "xp-x6-e5acba2db7012add",
+    "definition": "xp-x6",
+    "status": "approved",
+    "evidence": "calendar"
+  },
+  "entry-e03ce5ea6ac4a84500038128e3cfd1ca": {
+    "id": "entry-e03ce5ea6ac4a84500038128e3cfd1ca",
+    "entry_uid": "E03CE5EA6AC4A84500038128E3CFD1CA",
+    "group_uid": "E03CE5EA6AC4A77F0003811E551EEA02",
+    "seasons": [
+      "y8s3"
+    ],
+    "schedule_uid": "C572C89F5D3EFAAC0002C13B8E169173",
+    "start": 1794297600,
+    "finish": 1794902400,
+    "uid": "E03CE5EA670E7D9C00036C93D69D687B",
+    "rule": "season-xp-x5-e7a0867431ad9a59",
+    "definition": "season-xp-x5",
+    "status": "approved",
+    "evidence": "calendar"
+  },
+  "entry-e03ce5ea6ac4a7ef0003812611992fa1": {
+    "id": "entry-e03ce5ea6ac4a7ef0003812611992fa1",
+    "entry_uid": "E03CE5EA6AC4A7EF0003812611992FA1",
+    "group_uid": "E03CE5EA6AC4A77F0003811F43C20BF4",
+    "seasons": [
+      "y8s3"
+    ],
+    "schedule_uid": "C572C89F5BDAEF3E00031E502C1D1B8C",
+    "start": 1794297600,
+    "finish": 1794902400,
+    "uid": "B3CF2E925EB131260003772F448D3C00",
+    "rule": "golden-bullet-21276795aec95bbd",
+    "definition": "golden-bullet",
+    "status": "approved",
+    "evidence": "calendar"
+  },
+  "entry-e03ce5ea6acc8f810003832fef67528f": {
+    "id": "entry-e03ce5ea6acc8f810003832fef67528f",
+    "entry_uid": "E03CE5EA6ACC8F810003832FEF67528F",
+    "group_uid": "E03CE5EA6ACC8F810003832EAFB0026D",
+    "seasons": [
+      "y8s3"
+    ],
+    "schedule_uid": "1B4546E267BD8A020003760945FADDAC",
+    "start": 1794297600,
+    "finish": 1795507200,
+    "uid": "E03CE5EA6ACC89D400038322A0C750FD",
+    "rule": "central-park-0e46d5a874bd7611",
+    "definition": "central-park",
+    "status": "approved",
+    "evidence": "calendar"
+  },
+  "entry-e03ce5ea6ac4a7cd00038124d6ee8a90": {
+    "id": "entry-e03ce5ea6ac4a7cd00038124d6ee8a90",
+    "entry_uid": "E03CE5EA6AC4A7CD00038124D6EE8A90",
+    "group_uid": "E03CE5EA6AC4A77F00038120217FA0C3",
+    "seasons": [
+      "y8s3"
+    ],
+    "schedule_uid": "C572C89F5D3EFAAC0002C13B8E169173",
+    "start": 1794902400,
+    "finish": 1795680000,
+    "uid": "E03CE5EA67AF1CAE0003B9930C869E26",
+    "rule": "kenly-5ea684f14b12261c",
+    "definition": "kenly",
+    "status": "approved",
+    "evidence": "calendar"
+  },
+  "entry-e03ce5ea6ac4a77f00038122598577cd": {
+    "id": "entry-e03ce5ea6ac4a77f00038122598577cd",
+    "entry_uid": "E03CE5EA6AC4A77F00038122598577CD",
+    "group_uid": "E03CE5EA6AC4A77F00038121FB69DC58",
+    "seasons": [
+      "y8s3"
+    ],
+    "schedule_uid": "C572C89F5BDAEF3E00031E502C1D1B8C",
+    "start": 1794902400,
+    "finish": 1795680000,
+    "uid": "843210E1697A14DB000373859ED44FB5",
+    "rule": "assault-39e110aeb8824c23",
+    "definition": "assault",
+    "status": "approved",
+    "evidence": "calendar"
+  },
+  "entry-e03ce5ea6ae86eea0003f3ceb033a654": {
+    "id": "entry-e03ce5ea6ae86eea0003f3ceb033a654",
+    "entry_uid": "E03CE5EA6AE86EEA0003F3CEB033A654",
+    "group_uid": "E03CE5EA6AE86EEA0003F3CD7234AAD0",
+    "seasons": [
+      "y8s4"
+    ],
+    "schedule_uid": "C572C89F5D3EFAAC0002C13B8E169173",
+    "start": 1795680000,
+    "finish": 1796112000,
+    "uid": "E03CE5EA670E6DA900036C8005CB7F1D",
+    "rule": "proficiency-xp-ab63ebe7a7ecb1a7",
+    "definition": "proficiency-xp",
+    "status": "approved",
+    "evidence": "calendar"
+  },
+  "entry-e03ce5ea6ae871b70003f3e1e0e0d3eb": {
+    "id": "entry-e03ce5ea6ae871b70003f3e1e0e0d3eb",
+    "entry_uid": "E03CE5EA6AE871B70003F3E1E0E0D3EB",
+    "group_uid": "E03CE5EA6AE871B70003F3E0D4BD01C1",
+    "seasons": [
+      "y8s4"
+    ],
+    "schedule_uid": "C572C89F5D3EFAAC0002C13B8E169173",
+    "start": 1796112000,
+    "finish": 1796716800,
+    "uid": "4F7DD4CF687A7FED000370B0E36F23D4",
+    "rule": "redline-overdrive-f84a435eea7496ff",
+    "definition": "redline-overdrive",
+    "status": "approved",
+    "evidence": "calendar"
+  },
+  "entry-e03ce5ea6ae871f30003f3e5dfefc87b": {
+    "id": "entry-e03ce5ea6ae871f30003f3e5dfefc87b",
+    "entry_uid": "E03CE5EA6AE871F30003F3E5DFEFC87B",
+    "group_uid": "E03CE5EA6AE871B70003F3E305F98142",
+    "seasons": [
+      "y8s4"
+    ],
+    "schedule_uid": "C572C89F5BDAEF3E00031E502C1D1B8C",
+    "start": 1796112000,
+    "finish": 1796716800,
+    "uid": "4F7DD4CF69CCFFC5000376313A9B68A9",
+    "rule": "corrosive-shell-416fa6d111981ecb",
+    "definition": "corrosive-shell",
+    "status": "approved",
+    "evidence": "calendar"
+  },
+  "entry-e03ce5ea6ae872310003f3e70b9fd610": {
+    "id": "entry-e03ce5ea6ae872310003f3e70b9fd610",
+    "entry_uid": "E03CE5EA6AE872310003F3E70B9FD610",
+    "group_uid": "E03CE5EA6AE871B70003F3E439763B35",
+    "seasons": [
+      "y8s4"
+    ],
+    "schedule_uid": "C572C89F5D3EFAAC0002C13B8E169173",
+    "start": 1796716800,
+    "finish": 1797321600,
+    "uid": "4F7DD4CF687F73F9000370CB1ABE6982",
+    "rule": "countdown-surge-8b310ac3b64443f9",
+    "definition": "countdown-surge",
+    "status": "approved",
+    "evidence": "calendar"
+  },
+  "entry-e03ce5ea6afad3eb00038694253fc537": {
+    "id": "entry-e03ce5ea6afad3eb00038694253fc537",
+    "entry_uid": "E03CE5EA6AFAD3EB00038694253FC537",
+    "group_uid": "E03CE5EA6AFAD3EB00038693074B92CF",
+    "seasons": [
+      "y8s4"
+    ],
+    "schedule_uid": "C572C89F5D3EFAAC0002C13B8E169173",
+    "start": 1797321600,
+    "finish": 1797926400,
+    "uid": "4F7DD4CF687A316D000370DE9B32DC74",
+    "rule": "optimization-surge-192b258001ea4dda",
+    "definition": "optimization-surge",
+    "status": "approved",
+    "evidence": "calendar"
+  },
+  "entry-e03ce5ea6afef2d3000382b9a5f6e19f": {
+    "id": "entry-e03ce5ea6afef2d3000382b9a5f6e19f",
+    "entry_uid": "E03CE5EA6AFEF2D3000382B9A5F6E19F",
+    "group_uid": "E03CE5EA6AFAEC34000386FF1F2B6482",
+    "seasons": [
+      "y8s4"
+    ],
+    "schedule_uid": "1B4546E267BD8A020003760945FADDAC",
+    "start": 1797494400,
+    "finish": 1799308800,
+    "uid": "E03CE5EA6AFAE360000386E48AC02C5B",
+    "rule": "polar-light-d8c891c7688687ae",
+    "definition": "polar-light",
+    "status": "approved",
+    "evidence": "polar"
+  },
+  "entry-e03ce5ea6afad513000386975a37bb2d": {
+    "id": "entry-e03ce5ea6afad513000386975a37bb2d",
+    "entry_uid": "E03CE5EA6AFAD513000386975A37BB2D",
+    "group_uid": "E03CE5EA6AFAD5130003869601B18C3E",
+    "seasons": [
+      "y8s4"
+    ],
+    "schedule_uid": "C572C89F5D3EFAAC0002C13B8E169173",
+    "start": 1797926400,
+    "finish": 1798531200,
+    "uid": "E03CE5EA66B50F9000036BAE26E0E58E",
+    "rule": "xp-x3-6522455b4c8eb710",
+    "definition": "xp-x3",
+    "status": "approved",
+    "evidence": "calendar"
+  },
+  "entry-e03ce5ea6afad5840003869a230c16d0": {
+    "id": "entry-e03ce5ea6afad5840003869a230c16d0",
+    "entry_uid": "E03CE5EA6AFAD5840003869A230C16D0",
+    "group_uid": "E03CE5EA6AFAD58400038699AE51AF58",
+    "seasons": [
+      "y8s4"
+    ],
+    "schedule_uid": "C572C89F5D3EFAAC0002C13B8E169173",
+    "start": 1798531200,
+    "finish": 1799136000,
+    "uid": "4F7DD4CF687A77AA000370A2A5E7A7F7",
+    "rule": "tech-overdrive-3b8275a53e8050ed",
+    "definition": "tech-overdrive",
+    "status": "approved",
+    "evidence": "calendar"
+  },
+  "entry-e03ce5ea6afad5a40003869db0799164": {
+    "id": "entry-e03ce5ea6afad5a40003869db0799164",
+    "entry_uid": "E03CE5EA6AFAD5A40003869DB0799164",
+    "group_uid": "E03CE5EA6AFAD5840003869C9371C73D",
+    "seasons": [
+      "y8s4"
+    ],
+    "schedule_uid": "C572C89F5BDAEF3E00031E502C1D1B8C",
+    "start": 1798531200,
+    "finish": 1799136000,
+    "uid": "E03CE5EA69664895000389486C1A2DF9",
+    "rule": "ambush-491d032663022fcc",
+    "definition": "ambush",
+    "status": "approved",
+    "evidence": "calendar"
+  },
+  "entry-e03ce5ea6afad602000386a00347f995": {
+    "id": "entry-e03ce5ea6afad602000386a00347f995",
+    "entry_uid": "E03CE5EA6AFAD602000386A00347F995",
+    "group_uid": "E03CE5EA6AFAD6020003869F1E129D45",
+    "seasons": [
+      "y8s4"
+    ],
+    "schedule_uid": "C572C89F5D3EFAAC0002C13B8E169173",
+    "start": 1799136000,
+    "finish": 1799740800,
+    "uid": "4F7DD4CF6A042E0A00037683AC03DD2B",
+    "rule": "prototype-surge-2ca2d6704e94fd18",
+    "definition": "prototype-surge",
+    "status": "approved",
+    "evidence": "calendar"
+  },
+  "entry-e03ce5ea6afad68b000386a833ca19f3": {
+    "id": "entry-e03ce5ea6afad68b000386a833ca19f3",
+    "entry_uid": "E03CE5EA6AFAD68B000386A833CA19F3",
+    "group_uid": "E03CE5EA6AFAD658000386A30394F3F3",
+    "seasons": [
+      "y8s4"
+    ],
+    "schedule_uid": "C572C89F5D3EFAAC0002C13B8E169173",
+    "start": 1799740800,
+    "finish": 1800345600,
+    "uid": "4F7DD4CF687A316D000370D231886B50",
+    "rule": "expertise-surge-1ad73b5bcfa66974",
+    "definition": "expertise-surge",
+    "status": "approved",
+    "evidence": "calendar"
+  },
+  "entry-e03ce5ea6afad658000386a50d09cc73": {
+    "id": "entry-e03ce5ea6afad658000386a50d09cc73",
+    "entry_uid": "E03CE5EA6AFAD658000386A50D09CC73",
+    "group_uid": "E03CE5EA6AFAD658000386A43F232945",
+    "seasons": [
+      "y8s4"
+    ],
+    "schedule_uid": "C572C89F5BDAEF3E00031E502C1D1B8C",
+    "start": 1799740800,
+    "finish": 1800345600,
+    "uid": "C572C89F5D1B6A6A000343734C04A76F",
+    "rule": "guardians-dcbdd39e28a9b20b",
+    "definition": "guardians",
+    "status": "approved",
+    "evidence": "calendar"
+  },
+  "entry-e03ce5ea6b0068b8000382dccdabbf8d": {
+    "id": "entry-e03ce5ea6b0068b8000382dccdabbf8d",
+    "entry_uid": "E03CE5EA6B0068B8000382DCCDABBF8D",
+    "group_uid": "E03CE5EA6B0068B8000382DB6EDB1BFE",
+    "seasons": [
+      "y8s4"
+    ],
+    "schedule_uid": "1B4546E267BD8A020003760945FADDAC",
+    "start": 1799740800,
+    "finish": 1800950400,
+    "uid": "E03CE5EA6AFAE360000386E5793171B8",
+    "rule": "directive-51-783333798862e062",
+    "definition": "directive-51",
+    "status": "approved",
+    "evidence": "calendar"
+  },
+  "entry-e03ce5ea6afad70f000386abaf26b9b2": {
+    "id": "entry-e03ce5ea6afad70f000386abaf26b9b2",
+    "entry_uid": "E03CE5EA6AFAD70F000386ABAF26B9B2",
+    "group_uid": "E03CE5EA6AFAD70F000386AA9105FDDE",
+    "seasons": [
+      "y8s4"
+    ],
+    "schedule_uid": "C572C89F5D3EFAAC0002C13B8E169173",
+    "start": 1800345600,
+    "finish": 1800950400,
+    "uid": "E03CE5EA6AFAD796000386BA19E907DC",
+    "rule": "season-xp-x3-fbe1fb703f2c4eba",
+    "definition": "season-xp-x3",
+    "status": "approved",
+    "evidence": "calendar"
+  },
+  "entry-e03ce5ea6afadf5c000386df431728c4": {
+    "id": "entry-e03ce5ea6afadf5c000386df431728c4",
+    "entry_uid": "E03CE5EA6AFADF5C000386DF431728C4",
+    "group_uid": "E03CE5EA6AFADF5C000386DEECF9BBF4",
+    "seasons": [
+      "y8s4"
+    ],
+    "schedule_uid": "C572C89F5D3EFAAC0002C13B8E169173",
+    "start": 1800950400,
+    "finish": 1801555200,
+    "uid": "4F7DD4CF687A89E600037099349C5AC3",
+    "rule": "vanguard-overdrive-b139f2aaa3baad92",
+    "definition": "vanguard-overdrive",
+    "status": "approved",
+    "evidence": "calendar"
+  },
+  "entry-e03ce5ea6afadf5c000386e27d32d09c": {
+    "id": "entry-e03ce5ea6afadf5c000386e27d32d09c",
+    "entry_uid": "E03CE5EA6AFADF5C000386E27D32D09C",
+    "group_uid": "E03CE5EA6AFADF5C000386E15C35E6F5",
+    "seasons": [
+      "y8s4"
+    ],
+    "schedule_uid": "C572C89F5BDAEF3E00031E502C1D1B8C",
+    "start": 1800950400,
+    "finish": 1801555200,
+    "uid": "B3CF2E925EB131260003772F448D3C00",
+    "rule": "golden-bullet-21276795aec95bbd",
+    "definition": "golden-bullet",
+    "status": "approved",
+    "evidence": "calendar"
+  },
+  "entry-e03ce5ea6ae86e9e0003f3cbfbdfa010": {
+    "id": "entry-e03ce5ea6ae86e9e0003f3cbfbdfa010",
+    "entry_uid": "E03CE5EA6AE86E9E0003F3CBFBDFA010",
+    "group_uid": "E03CE5EA6AE86E9E0003F3CA2DBDEF05",
+    "seasons": [
+      "y8s4"
+    ],
+    "schedule_uid": "C572C89F5D3EFAAC0002C13B8E169173",
+    "start": 1801555200,
+    "finish": 1805184000,
+    "uid": "E03CE5EA6908C3870006EFC209FA86C9",
+    "rule": "coming-soon-2dc72e47605e3406",
+    "definition": "coming-soon",
+    "status": "approved",
+    "evidence": "calendar"
+  },
+  "pool-843210e16b080ad8000db48375df039d-c3dad3fc070a": {
+    "id": "pool-843210e16b080ad8000db48375df039d-c3dad3fc070a",
+    "entry_uid": "843210E16B080AD8000DB48375DF039D",
+    "period_key": "WinterPool",
+    "schedule": "scheduling/projects_y8s4_event_schedule_01.mgameschedule",
+    "pool": "scheduling/projects_y8s4_winter_event_pool_01.mgameschedulepool",
+    "seasons": [
+      "y8s4"
+    ],
+    "start": 1798099200,
+    "finish": 1799308800,
+    "uid": "373FA64D6B070C06000386EC2BC2A9A8",
+    "rule": "christmas-project-0b2bb589486e1a19",
+    "definition": "christmas-project",
+    "status": "approved",
+    "evidence": "ordered"
+  }
+}

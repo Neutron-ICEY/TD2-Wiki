@@ -156,7 +156,10 @@ async function main(){
       assert.equal(boot.size,3);
       assert.equal(requests.filter(([p])=>p.endsWith('.webp')).length,1);
       assert.equal(await page.getAttribute('.ea-portrait','src'),origin+'/td2/uploads/f/ff/'+images.get('art/cle_tank/0.webp')+'?revision=1');
-      await page.locator('.ea-numbers[data-case]').waitFor();
+      await page.locator('.ea-numbers[data-case="40/4/4"][data-rank="精英"]').waitFor();
+      assert.equal(await page.innerText('#ea-name .ea-min'),'最低阶级 · 精英');
+      assert.equal(await page.innerText('.ea-stat-0 b'),'5,011,557');
+      assert.equal(await page.innerText('.ea-plates b'),'10,023,113');
       await page.evaluate(()=>document.fonts.ready);
       const measure=await page.evaluate(()=>{
         const $=s=>document.querySelector(s),rect=s=>$(s).getBoundingClientRect();
@@ -186,6 +189,8 @@ async function main(){
       await page.evaluate(()=>{for(let i=0;i<3;i++)mw.hook('wikipage.content').fire(document.querySelector('.td2-atlas'));});
       assert.equal(await page.locator('#ea-stage').count(),1);
       const n=requests.length;
+      await page.selectOption('#ea-party','1');
+      await page.locator('.ea-numbers[data-case="40/4/1"]').waitFor();
       await page.selectOption('#ea-diff','2');await page.selectOption('#ea-party','4');
       await page.locator('.ea-numbers[data-case="40/2/4"]').waitFor();
       assert.equal(requests.length,n);
@@ -204,6 +209,7 @@ async function main(){
         document.querySelector('#ea-name h2')?.textContent==='肉盾' &&
         document.querySelector('#ea-name .ea-faction')?.textContent==='净化者');
       await page.locator('[data-reset]').click();
+      await page.locator('.ea-numbers[data-case="40/4/4"][data-rank="精英"]').waitFor();
       await page.evaluate(()=>{
         const root=document.querySelector('.td2-atlas');
         window.detached=root;
@@ -232,6 +238,20 @@ async function main(){
     await ready();
     const deepLink=await page.getAttribute('.td2-atlas','data-current');
     assert.equal(deepLink,uid);
+    await page.locator('.ea-numbers[data-case="40/4/4"][data-rank="精英"]').waitFor();
+    assert.equal(await page.innerText('#ea-name .ea-min'),'最低阶级 · 普通');
+    assert.deepEqual(await page.locator('#ea-equipment dd').allTextContents(),['冲锋枪','冲锋枪']);
+    await page.selectOption('#ea-role','老兵');
+    await page.selectOption('#ea-diff','3');
+    await page.selectOption('#ea-party','2');
+    await page.locator('.ea-numbers[data-case="40/3/2"][data-rank="老兵"]').waitFor();
+    assert.deepEqual(await page.locator('#ea-equipment dd').allTextContents(),['冲锋枪','手枪']);
+    for(const id of ['96C6A7A35D134AAA0004A48F86DA8D2A','6B33C8FE596784AD0002DCDDEAFC9575','B1046E3B5D9C94F8000389043679B19F']){
+      await page.evaluate(id=>{location.hash=id;},id);
+      await page.locator('[data-ready="'+id+'"] .ea-numbers[data-case="40/3/2"][data-rank="老兵"]').waitFor();
+    }
+    await page.locator('[data-reset]').click();
+    await page.locator('.ea-numbers[data-case="40/4/4"][data-rank="精英"]').waitFor();
     const checked=[];
     for(const width of [1440,390]){
       await page.setViewportSize({width,height:width===390?844:1080});

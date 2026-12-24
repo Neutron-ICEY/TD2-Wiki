@@ -30,7 +30,7 @@ Navbox 的名称来自原始资料，链接从实体 ID 解析；排序配置保
 | 材料名称、制作与分解 | `crafting.json.currencies` 是名称维护源；公共 Catalog 的显示名称由导入器同步。制作货币及物品要求保留原生规则；分解最终产量继续使用已有公共 Catalog 与实测修订 |
 | 型号与具名身份 | `collections` 中的 `装备UID` / `stable_id`；所属品牌直接由父实体派生 |
 | 品牌、装备组单件外观 | [gear-art.json](../data/equipment/gear-art.json) 按装备 UID 绑定独立原图的 `asset_ref`。同一原生库存图可供多个型号共用。Reader 与计算器分别随装备映射和原型投影生成，当前原件路径由原型目录中的 `image` 核对。 |
-| 外观品质与配色 | [gear-appearances.json](../data/equipment/gear-appearances.json) 由 [gear_appearances.collect](../tools/equipment/gear_appearances.py) 按 `AppearanceItem.myAppearanceItems` 关联已收录型号，读取外观的 `myQuality` 和 `myGearColorPaletteNumber`。首档使用单件原图，后续品质沿继承链匹配 `myVisualAndNameOverrides` 的库存图与名称。同品质配色共用一张图。制作变体仅在继承、外观记录和男女模型都与原版一致时合并。具名优先核对收藏记录，缺少关联时只匹配同品牌同部位唯一的男女模型组合。独立收藏使用具名图。缺少收藏关联但已单独核实独立穿戴造型的型号同时登记于 `distinct_visuals` 和 `unresolved`。动量按男女模型、原图和专用配色显示具名造型，不推定收藏解锁或配色数量。其他未确认的品质使用中性色。图纸与外观分开按 UID 投影。 |
+| 外观品质与配色 | [gear-appearances.json](../data/equipment/gear-appearances.json) 由 [gear_appearances.collect](../tools/equipment/gear_appearances.py) 按 `AppearanceItem.myAppearanceItems` 关联已收录型号，读取外观的 `myQuality` 和 `myGearColorPaletteNumber`。首档使用单件原图，后续品质沿继承链匹配 `myVisualAndNameOverrides` 的库存图与名称。同品质配色共用一张图。制作变体仅在继承、外观记录和男女模型都与原版一致时合并。具名优先核对收藏记录，缺少关联时只匹配同品牌同部位唯一的男女模型组合。独立收藏使用具名图。缺少收藏关联但已单独核实独立穿戴造型的型号同时登记于 `distinct_visuals` 和 `unresolved`。动量按男女模型、原图和专用配色显示具名造型，不推定收藏解锁或配色数量。没有外观记录时，只有物品的 `baseQualities` 恰为 `["GearSet"]` 才沿用装备组品质，配色数量仍未知，不写 `versions`。其他缺少记录或品质冲突的条目保留 `Unknown`，未确认的品质使用中性色。图纸与外观分开按 UID 投影。 |
 | 核心、次属性与插件槽 | 品牌、装备组、具名用 `rules`；每个部位或具名单独定位。奇特用稳定 `槽位ID` 的 `slots`，随机池及显示值复用 `attributes.json` |
 | 天赋、加成及模式关系 | `effects` 按 `效果ID + 模式` 保存正文、数值、图标、件数、部位、所属装备和依赖 |
 | 攻略与正文 | 页面 `其他机制`、具名防具、装备组、奇特装备和武器的 `天赋脚注:<效果ID>:<模式>` 及补充正文 |

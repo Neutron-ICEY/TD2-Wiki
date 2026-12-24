@@ -1,0 +1,19 @@
+{
+  "level": 40,
+  "directives": 0,
+  "difficulties": [
+    "一般",
+    "困难",
+    "挑战",
+    "英雄",
+    "传奇"
+  ],
+  "measured": {
+    "credits": 8300,
+    "xp": 37400
+  },
+  "native": {
+    "hunter/game system data/juice/rewards/rwg_collectible_subsetcompletion.mreward": "41fe87f32f0544c3cf83baf0706b93defa15e66c55dc99e1d3bc3853a1416157",
+    "hunter/game system data/juice/rewards/rwref_collectibles_subsetcompletion_xp.mreward": "d3179e61252528dbf436b0b716c9b402438724a6b34d423109582d7f126e2202"
+  }
+}

@@ -40,7 +40,7 @@ async function check() {
     assert.deepEqual(await nav.locator('button').allTextContents(), ['游戏资料', '游戏机制', '实用工具', '娱乐']);
     const wiki = 'https://td2.huijiwiki.com/wiki/';
     const groups = [
-      ['equipment-index.html','weapon-index.html','skill-index.html','prototype.html',wiki+'敌人图鉴',
+      ['equipment-index.html','weapon-index.html','skill-index.html','prototype.html',wiki+'敌人图鉴','map.html',
         'crafting-acquisition.html','hub-reference.html'],
       ['threat.html','paradox.html','suppression.html','hub-mechanics.html'],
       ['../../sim/','../../threat/'],
@@ -96,7 +96,12 @@ async function check() {
     await card.locator('a').click();
     assert.equal(page.url(),articles+'suppression.html');
     await page.goto(articles + 'hub-reference.html');
-    assert.deepEqual((await hrefs('.td2-hub-list a')).map(decodeURI), [...groups[0].slice(0,6), 'resources.html']);
+    assert.deepEqual((await hrefs('.td2-hub-list a')).map(decodeURI), [...groups[0].slice(0,5), 'progress-index.html', ...groups[0].slice(5,-1), 'resources.html', 'event-index.html']);
+    await page.locator('.td2-hub-list a').last().click();
+    assert.equal(page.url(), articles + 'event-index.html');
+    // The server supplies the full title. Reader shortens it on DOMContentLoaded.
+    await page.waitForLoadState('domcontentloaded');
+    assert.equal(await page.locator('#firstHeading h1').innerText(), '活动');
     await page.goto(articles + 'hub-mechanics.html');
     assert.deepEqual(await hrefs('.td2-hub-list a'), groups[1].slice(0,-1));
     assert.deepEqual(await page.locator('.td2-hub-list a').allTextContents(),topics);
@@ -122,7 +127,7 @@ async function check() {
       assert.equal(await back.evaluate(a => a.href), tool);
     }
     assert.deepEqual(errors, []);
-    console.log('4 menus, 15 links, home and footer at 7 widths, 3 hubs, both simulators, guides and return links passed.');
+    console.log(groups.length + ' menus, ' + groups.flat().length + ' links, home and footer at 7 widths, 3 hubs, both simulators, guides and return links passed.');
   } finally {
     await browser.close();
   }

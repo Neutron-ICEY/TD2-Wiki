@@ -1,0 +1,139 @@
+/* 全站地图。无脚本和打印时按区域排列清单，保留底图、日期和所有点位。 */
+.pg-atlas :is(.pg-district, .pg-layers, .pg-own) { display: none; }
+.pg-atlas .pg-spots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 2.5rem; margin-bottom: 2.5rem; }
+#wiki-body .pg-atlas .pg-kind { color: var(--st-muted); font-size: .8125rem; line-height: 1.5; }
+#wiki-body .pg-atlas .pg-brief { margin-top: .4rem; color: var(--st-soft); font-size: .9375rem; line-height: 1.65; }
+#wiki-body .pg-atlas :is(.pg-from, .pg-when, .pg-gains) { margin-top: .4rem; color: var(--st-muted); font-size: .875rem; line-height: 1.6; }
+#wiki-body .pg-atlas .pg-gains > span { display: block; margin-top: .75rem; font-size: .8125rem; }
+#wiki-body .pg-atlas .pg-gains a { color: var(--st-soft); text-decoration: none; }
+#wiki-body .pg-atlas h4 a::after { content: "›"; margin-left: .4em; color: var(--st-muted); font-weight: 400; }
+#wiki-body .pg-atlas :is(h4, .pg-gains) a:hover { color: #fff; text-decoration: underline; text-decoration-color: var(--td2-navbox-selected); text-underline-offset: .3em; }
+
+@media screen {
+  /* 左侧是图层，右侧是画面。条目留在页面里，占用的位置就是链接跳转的位置 */
+  .pg-atlas[data-sd-ready] { --tall: clamp(24rem, 100vh - var(--td2-bars, 0px) - 11.5rem, 48rem); grid-template-columns: 12.5rem minmax(0, 1fr); column-gap: 1.5rem; }
+  .pg-atlas[data-sd-ready]::before, .pg-atlas[data-sd-ready] > .sd-picker { grid-column: 1 / -1; }
+  .pg-atlas[data-sd-ready] > .sd-view { position: absolute; top: 4.5rem; left: 0; width: 100%; height: 0; margin: 0; overflow: hidden; visibility: hidden; }
+  .pg-atlas[data-sd-ready] :is(.sd-section, .pg-spot) { position: absolute; top: 0; }
+  .td2-st-detail.pg-atlas [id], .pg-atlas .pg-map { scroll-margin-top: calc(var(--td2-bars, 0px) + 5.25rem); }
+  .pg-atlas[data-sd-ready] > .pg-layers { grid-area: 2 / 1; display: block; box-sizing: border-box; height: var(--tall); margin-top: .75rem; overflow: hidden auto; scrollbar-width: thin; scrollbar-color: #45494d transparent; }
+  .pg-atlas > :is(.pg-map-bar, .td2-query-empty) { display: none; }
+
+  /* 图层：只列当前区域有点位的。“全部”、大类与细类用同一种开关，左侧一列方块对齐：
+     实心橙色是打开，斜切的半格是部分打开，灰色空框是关闭，关闭的一行变暗。只列出一个细类的大类只写名称 */
+  #wiki-body .pg-atlas > .pg-layers button { position: relative; display: flex; align-items: center; gap: .625rem; box-sizing: border-box; width: 100%; height: 2rem; min-height: 0; margin: 0; padding: 0 .5rem 0 .375rem; border: 0; border-radius: 0; background: none; box-shadow: none; color: #85898d; font: inherit; font-size: .9375rem; line-height: 1.4; text-align: left; cursor: pointer; }
+  #wiki-body .pg-atlas > .pg-layers :is(button, .pg-layer-name)[hidden] { display: none; }
+  .pg-atlas > .pg-layers button::before { content: ""; flex: none; box-sizing: border-box; width: .75rem; height: .75rem; border: 1px solid #686d72; }
+  .pg-atlas > .pg-layers button:hover::before { border-color: #fff; }
+  .pg-atlas > .pg-layers button:is([aria-pressed="true"], [aria-pressed="mixed"])::before { border-color: var(--td2-navbox-selected); }
+  .pg-atlas > .pg-layers button[aria-pressed="true"]::before { background: var(--td2-navbox-selected); }
+  .pg-atlas > .pg-layers button[aria-pressed="mixed"]::before { background: linear-gradient(to top right, var(--td2-navbox-selected) 50%, transparent 50%); }
+  #wiki-body .pg-atlas > .pg-layers button:hover { background: rgb(255 255 255 / .08); color: #fff; }
+  #wiki-body .pg-atlas > .pg-layers :is([aria-pressed="true"], [aria-pressed="mixed"]) { color: #fff; }
+  .pg-atlas .pg-layer-group { margin-top: .5rem; padding-top: .5rem; border-top: 1px solid var(--st-line); }
+  .pg-atlas .pg-layer-group[hidden] { display: none; }
+  #wiki-body .pg-atlas > .pg-layers .pg-layer-group > .pg-layer-name { font-size: .875rem; font-weight: 600; }
+  .pg-atlas > .pg-layers span.pg-layer-name { display: flex; align-items: center; height: 2rem; padding-left: 1.75rem; color: var(--st-soft); }
+  .pg-atlas .pg-layers .sd-icon { flex: none; width: 1.25rem; line-height: 0; opacity: .5; }
+  .pg-atlas .pg-layers [aria-pressed="true"] .sd-icon { opacity: 1; }
+  .pg-atlas .pg-count { margin-left: auto; color: var(--st-muted); font: 400 .9375rem/1 var(--st-num); }
+  #wiki-body .pg-atlas > .pg-layers .pg-bygone { margin-top: .75rem; font-size: .875rem; }
+
+  .pg-atlas .pg-map { grid-area: 2 / 2; position: relative; height: var(--tall); margin-top: .75rem; background: #14171a; overflow: clip; isolation: isolate; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+  .pg-atlas .pg-map[data-still] { cursor: default; }  /* 底图完整放在画面里，没有可拖的方向 */
+  .pg-atlas .pg-map[data-drag] { cursor: grabbing; }
+  .pg-atlas .pg-map:focus { outline: 0; }
+  .pg-atlas .pg-map:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+  .pg-atlas .pg-plane { position: absolute; top: 0; left: 0; transform-origin: 0 0; pointer-events: none; }
+  .pg-atlas .pg-plane > :is(img, svg) { position: absolute; inset: 0; display: block; width: 100%; max-width: none; height: 100%; }
+  .pg-atlas .pg-plane > img { opacity: 0; transition: opacity 200ms ease; }
+  .pg-atlas .pg-plane > img[data-ready] { opacity: 1; }
+  .pg-atlas .pg-plane::after { content: ""; position: absolute; inset: -1px; background: linear-gradient(to right, #14171a, transparent 5%, transparent 95%, #14171a), linear-gradient(#14171a, transparent 5%, transparent 95%, #14171a); }  /* 底图四边淡出，不留硬边 */
+  .pg-atlas .pg-plane polygon { fill: none; stroke: rgb(255 255 255 / .11); stroke-width: var(--hair); }
+  .pg-atlas .pg-plane polygon[data-dark] { fill: rgb(190 40 20 / .1); }  /* 暗区 */
+  .pg-atlas .pg-plane polygon[data-aim] { fill: rgb(255 106 19 / .1); stroke: var(--td2-navbox-selected); stroke-width: calc(var(--hair) * 2); }
+  .pg-atlas .pg-names > span { position: absolute; top: 0; left: 0; translate: -50% -50%; color: rgb(255 255 255 / .34); line-height: 1.2; letter-spacing: .15em; text-indent: .15em; white-space: nowrap; pointer-events: none; }  /* 地区名称是底图的一部分，位置固定，点位压在上面 */
+  .pg-atlas .pg-names > [data-aim] { color: #fff; font-weight: 600; }
+  /* 单个点位直接放原生图标，深色投影紧贴轮廓，压在建筑上也看得清；只有数字是圆形 */
+  #wiki-body .pg-atlas .pg-marks button { position: absolute; top: 0; left: 0; display: grid; place-items: center; box-sizing: border-box; width: 2.125rem; height: 2.125rem; min-width: 0; min-height: 0; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; color: #fff; font: 400 1rem/1 var(--st-num); translate: -50% -50%; cursor: pointer; }
+  #wiki-body .pg-atlas .pg-marks button:is(:hover, :focus-visible) { z-index: 2; outline: 0; }
+  #wiki-body .pg-atlas .pg-marks button[data-on] { z-index: 3; }
+  .pg-atlas .pg-marks img { display: block; width: 1.875rem; height: 1.875rem; filter: drop-shadow(0 0 1px #000) drop-shadow(0 0 1.5px #000); pointer-events: none; }
+  .pg-atlas .pg-marks [data-small]:not(:hover, :focus-visible, [data-on]) > img { width: 1.375rem; height: 1.375rem; }
+  .pg-atlas .pg-marks [data-detailed]:not(:hover, :focus-visible, [data-on]) > img { width: 1.75rem; height: 1.75rem; }
+  .pg-atlas .pg-marks :is(:hover, :focus-visible, [data-on]) > img { width: 2.25rem; height: 2.25rem; }
+  .pg-atlas .pg-marks :focus-visible > img { filter: drop-shadow(0 0 1px #000) drop-shadow(0 0 1.5px #000) drop-shadow(0 0 2px #fff); }
+  .pg-atlas .pg-marks [data-on] > img { filter: drop-shadow(0 0 1px #000) drop-shadow(0 0 1.5px #000) drop-shadow(0 0 2px var(--td2-navbox-selected)) drop-shadow(0 0 5px var(--td2-navbox-selected)); }
+  #wiki-body .pg-atlas .pg-marks .pg-many { border: 1px solid rgb(255 255 255 / .5); border-radius: 50%; background: rgb(13 15 17 / .88); }
+  #wiki-body .pg-atlas .pg-marks .pg-many:is(:hover, :focus-visible) { border-color: #fff; background: #3a3e42; }
+  #wiki-body .pg-atlas .pg-marks .pg-many[data-on] { border-color: var(--td2-navbox-selected); background: var(--td2-navbox-selected); color: #000; font-weight: 600; }
+  .pg-atlas .pg-mark-name { position: absolute; bottom: calc(100% + .375rem); left: 50%; display: none; padding: .2rem .6rem; background: #0d0f11; color: #fff; font: 400 .875rem/1.6 "Microsoft YaHei", Arial, sans-serif; white-space: nowrap; transform: translateX(calc(-50% + var(--lean, 0px))); pointer-events: none; }
+  .pg-atlas .pg-marks button:not([data-on]):is(:hover, :focus-visible) > .pg-mark-name { display: block; }
+  .pg-atlas .pg-mark-name[data-under] { top: calc(100% + .375rem); bottom: auto; }
+  .pg-atlas .pg-zoom { position: absolute; z-index: 4; top: 1rem; right: 1rem; display: grid; gap: 1px; }
+  #wiki-body .pg-atlas .pg-zoom button { position: relative; box-sizing: border-box; width: 2.5rem; height: 2.5rem; margin: 0; padding: 0; border: 0; border-radius: 0; background: #2b2e31; box-shadow: none; color: #fff; cursor: pointer; }
+  #wiki-body .pg-atlas .pg-zoom button:hover { background: #45494d; }
+  #wiki-body .pg-atlas .pg-zoom button:disabled { background: #232527; color: rgb(255 255 255 / .3); cursor: default; }
+  .pg-atlas .pg-zoom button::before { content: ""; position: absolute; inset: 0; margin: auto; width: 1rem; height: 1rem; background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat; }
+  .pg-atlas .pg-zoom .pg-in::before { background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat, linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat; }
+  .pg-atlas .pg-zoom .pg-fit::before { --edge: linear-gradient(currentColor, currentColor); background: var(--edge) 0 0 / 6px 2px, var(--edge) 0 0 / 2px 6px, var(--edge) 100% 0 / 6px 2px, var(--edge) 100% 0 / 2px 6px, var(--edge) 0 100% / 6px 2px, var(--edge) 0 100% / 2px 6px, var(--edge) 100% 100% / 6px 2px, var(--edge) 100% 100% / 2px 6px; background-repeat: no-repeat; }
+  .pg-atlas .pg-spot-card { position: absolute; z-index: 5; top: 0; left: 0; box-sizing: border-box; width: 21rem; max-height: calc(100% - 1.5rem); padding: 1rem 1.25rem 1.1rem; background: #232527; box-shadow: 0 1rem 2.5rem rgb(0 0 0 / .6); overflow: hidden auto; cursor: default; user-select: text; -webkit-user-select: text; }
+  .pg-atlas .pg-spot-card[hidden] { display: none; }
+  #wiki-body .pg-atlas .pg-spot-card :is(.pg-kind, h4) { margin-right: 1.75rem; }
+  #wiki-body .pg-atlas .pg-spot-card .pg-brief { display: -webkit-box; overflow: hidden; -webkit-line-clamp: 4; -webkit-box-orient: vertical; }
+  #wiki-body .pg-atlas .pg-close { width: 2.25rem; height: 2.25rem; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--st-soft); cursor: pointer; }
+  #wiki-body .pg-atlas .pg-close:hover { color: #fff; }
+  #wiki-body .pg-atlas .pg-spot-card .pg-close { position: absolute; top: .5rem; right: .5rem; }
+  .pg-atlas .pg-spot-card .pg-close::before { width: 1rem; height: 1rem; }
+  .pg-atlas .pg-marks [data-ended]:not([data-on]) { opacity: .55; }
+  /* 限时活动的日期与“已结束” */
+  .pg-atlas .pg-over { margin-left: .75em; color: var(--st-soft); }
+  /* 重叠的点位列成清单 */
+  .pg-atlas .pg-spot-card.pg-pile { width: 20rem; padding: .875rem 0 .5rem; }
+  #wiki-body .pg-atlas .pg-pile > .pg-kind { margin: 0 3rem .5rem 1.25rem; }
+  #wiki-body .pg-atlas .pg-choices { list-style: none; }
+  #wiki-body .pg-atlas .pg-choices > li { margin: 0; }
+  #wiki-body .pg-choice { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr); gap: 0 .75rem; align-items: center; box-sizing: border-box; width: 100%; min-height: 0; margin: 0; padding: .5rem 1.25rem; border: 0; border-radius: 0; background: none; box-shadow: none; color: #fff; font: inherit; font-size: .9375rem; line-height: 1.45; text-align: left; cursor: pointer; }
+  #wiki-body .pg-choice:is(:hover, :focus-visible, [aria-selected]) { background: #34383c; outline: 0; }
+  .pg-choice > :is(img, svg) { grid-row: 1 / 3; display: block; width: 1.5rem; height: 1.5rem; }
+  .pg-choice > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pg-choice > .pg-choice-kind { color: #a9abae; font-size: .8125rem; }
+  /* 搜索结果贴齐操作栏右下方的搜索框。区域与行政区的图标是它们的轮廓 */
+  #td2-page-actions:has(> .pg-found) { position: relative; }
+  #td2-page-actions > .pg-found { position: absolute; z-index: 9; top: calc(100% + .25rem); right: 0; box-sizing: border-box; max-height: min(26rem, 60vh); padding: .375rem 0; background: #232527; box-shadow: 0 1rem 2.5rem rgb(0 0 0 / .6); text-align: left; overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #45494d transparent; }
+  #td2-page-actions > .pg-found[hidden] { display: none; }
+  #td2-page-actions > .pg-found > p { margin: 0; padding: .5rem 1.25rem; color: #a9abae; font-size: .9375rem; }
+  .pg-found polygon { fill: rgb(255 255 255 / .12); stroke: #d6d7d9; stroke-width: 1px; vector-effect: non-scaling-stroke; }
+  /* 点选之后焦点跟到所选的一项，用鼠标时不画键盘焦点框 */
+  #wiki-body .pg-atlas[data-pointer] :is(.pg-choice:not(:hover), .pg-map, .pg-spot-card a, .pg-spot-card button):focus-visible { outline: 0; background: none; }
+  #wiki-body .pg-atlas[data-pointer] .pg-map:focus-visible { background: #14171a; }
+
+  /* 放不下两栏时，图层收进按钮，打开后盖在画面上 */
+  @container topic (max-width: 57rem) {
+    .pg-atlas[data-sd-ready] { grid-template-columns: minmax(0, 1fr); }
+    .pg-atlas > .pg-map-bar { grid-area: 2 / 1; display: flex; align-items: center; justify-content: space-between; height: 3rem; }
+    #wiki-body .pg-atlas .pg-layers-key { display: flex; align-items: center; gap: .6rem; height: 2.5rem; min-height: 0; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; color: #fff; font: inherit; font-size: 1rem; cursor: pointer; }
+    .pg-atlas .pg-layers-key::after { content: ""; width: .5rem; height: .5rem; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-.15rem) rotate(45deg); }
+    .pg-atlas .pg-layers-key[aria-expanded="true"]::after { transform: translateY(.15rem) rotate(225deg); }
+    .pg-atlas .pg-map { grid-area: 3 / 1; margin-top: 0; }
+    .pg-atlas[data-sd-ready] > .pg-layers { grid-area: 3 / 1; z-index: 6; justify-self: start; display: none; width: 16rem; height: auto; max-height: var(--tall); margin: 0; padding: .75rem .5rem 1rem; background: #232527; box-shadow: 0 1rem 2.5rem rgb(0 0 0 / .6); }
+    .pg-atlas[data-sd-ready] > .pg-layers[data-open] { display: block; }
+    .td2-st-detail.pg-atlas [id], .pg-atlas .pg-map { scroll-margin-top: calc(var(--td2-bars, 0px) + 8.25rem); }
+  }
+  @container topic (max-width: 50rem) {
+    .pg-atlas[data-sd-ready] { --tall: clamp(24rem, 100vh - var(--td2-bars, 0px) - 12rem, 36rem); }
+    .pg-atlas[data-sd-ready] > .sd-view { top: 0; }
+    .td2-st-detail.pg-atlas [id], .pg-atlas .pg-map { scroll-margin-top: calc(var(--td2-bars, 0px) + 4rem); }
+    .pg-atlas .pg-map { margin: 0 -.8rem; }
+    .pg-atlas[data-sd-ready] > .pg-layers { width: auto; justify-self: stretch; margin: 0 -.8rem; padding-inline: .8rem; }
+    #wiki-body .pg-atlas > .pg-layers :is(button, .pg-layer-name) { height: 2.75rem; }
+    /* 点位的卡片与清单固定在画面底部 */
+    .pg-atlas .pg-spot-card.pg-spot-card { top: auto; bottom: 0; width: 100%; max-height: 70%; }
+    .pg-atlas .pg-spots { grid-template-columns: minmax(0, 1fr); }
+  }
+}
+@media print {
+  .pg-atlas :is(.pg-map, .pg-map-bar, .sd-picker, .td2-query-controls),
+  #td2-page-actions > .pg-found { display: none; }
+  .pg-atlas .pg-spot { break-inside: avoid; }
+}

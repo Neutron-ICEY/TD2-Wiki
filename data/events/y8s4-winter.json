@@ -1,0 +1,174 @@
+{
+  "project": {
+    "bounty": "诡异火光",
+    "days": [
+      {
+        "any": true,
+        "day": 1,
+        "start": 1798099200,
+        "uid": "373FA64D6B06C638000386E7AD2BACC6",
+        "objectives": [
+          {
+            "guid": "373FA64D6B06E35C00038705EB8EAD45",
+            "en": "Perform \"Jingle Bell\" Emote around other Agents.",
+            "zh": "在其他特工旁边做出“圣诞钟声”表情动作。"
+          },
+          {
+            "guid": "373FA64D6B12E1DA000387A377B08A6A",
+            "en": "Capture a Control Point.",
+            "zh": null,
+            "action": "6F2AF9195A4C9AB1000012127DEC3DA5",
+            "action_zh": "占领控制点",
+            "amount": 1
+          }
+        ],
+        "required": 1
+      },
+      {
+        "day": 2,
+        "start": 1798185600,
+        "uid": "373FA64D6B06E6220003870F5768ABBD",
+        "objectives": [
+          {
+            "guid": "373FA64D6B06E6430003871154966D54",
+            "en": "Clear \"Celebration Hotel\" Control Point",
+            "zh": "肃清“欢庆酒店”控制点"
+          }
+        ],
+        "required": 1
+      },
+      {
+        "any": true,
+        "day": 3,
+        "start": 1798272000,
+        "uid": "373FA64D6B06E9370003871A71957CDF",
+        "objectives": [
+          {
+            "guid": "373FA64D6B06E8EC00038716D17A2055",
+            "en": "Perform \"Christmas Carol\" Emote around other Agents.",
+            "zh": "在其他特工旁边做出“圣诞颂歌”表情动作。"
+          },
+          {
+            "guid": "373FA64D6B12E74F000387A8DE16D2BE",
+            "en": "Capture a Control Point.",
+            "zh": null,
+            "action": "6F2AF9195A4C9AB1000012127DEC3DA5",
+            "action_zh": "占领控制点",
+            "amount": 1
+          }
+        ],
+        "required": 1
+      },
+      {
+        "day": 4,
+        "start": 1798358400,
+        "uid": "373FA64D6B06E96A0003872246875CC1",
+        "objectives": [
+          {
+            "guid": "373FA64D6B06E9680003871D7987AC7A",
+            "en": "Clear \"City Hall\" Control Point",
+            "zh": "肃清“市政厅”控制点"
+          }
+        ],
+        "required": 1
+      },
+      {
+        "day": 5,
+        "start": 1798444800,
+        "uid": "373FA64D6B06EB330003872CD0A95F99",
+        "objectives": [
+          {
+            "guid": "373FA64D6B06EB2A0003872789F63985",
+            "en": "Clear \"Brooklyn Bridge\" Control Point",
+            "zh": "肃清“布鲁克林大桥”控制点"
+          }
+        ],
+        "required": 1
+      }
+    ],
+    "description": "圣诞佳节，尽情享受节日的欢乐吧。",
+    "name": "圣诞计划"
+  },
+  "groups": [
+    {
+      "title": "夜战",
+      "items": [
+        "A7101D1D6AC60EC0000661453A3E7114",
+        "A7101D1D6AC60F26000661480FDECE5B",
+        "A7101D1D6AC60F800006614C271AE391",
+        "A7101D1D6AC6113E00066156E13C6A6C",
+        "A7101D1D6AC6103200066152E1A3DE1C",
+        "A7101D1D6AC6121A0006615BB9443105",
+        "E03CE5EA6B1687890003838928DFCCD4",
+        "A7101D1D6AC612E800066160B2E2FA8B"
+      ]
+    },
+    {
+      "title": "微光",
+      "items": [
+        "E03CE5EA6AFD871600072E06E26F7526",
+        "E03CE5EA6AFD872500072E09060E026C",
+        "E03CE5EA6AFD86E800072DF7828671DC",
+        "E03CE5EA6AFD870800072E013B04801F",
+        "E03CE5EA6AFD873200072E0DFF36079D",
+        "E03CE5EA6AFD86FA00072DFDC8630D9E",
+        "E03CE5EA6B16876C00038386DCBC1C7A",
+        "E03CE5EA6B04340E000382DF63CF9751"
+      ]
+    },
+    {
+      "title": "抗寒",
+      "items": [
+        "E03CE5EA6B0015E20003DB023069DD41",
+        "E03CE5EA6B0015F90003DB05AF8157A3",
+        "E03CE5EA6B00160F0003DB091859B765",
+        "E03CE5EA6B0018710003DB0E0A43FEDA",
+        "E03CE5EA6B00189B0003DB132DD65E0C",
+        "E03CE5EA6B003D120003DE5EE00178DC",
+        "E03CE5EA6B16874300038383BED516AD",
+        "E03CE5EA6B0019010003DB1C8FAFE4A3"
+      ]
+    },
+    {
+      "title": "热能",
+      "items": [
+        "E03CE5EA6B003B680003DE43A11D9792",
+        "E03CE5EA6B003B770003DE46AF8B77ED",
+        "E03CE5EA6B003BB70003DE52ED3D527E",
+        "E03CE5EA6B003B5B0003DE3EFEAD2930",
+        "E03CE5EA6B003B990003DE4AC33B588F",
+        "E03CE5EA6B003CF40003DE5A0F3A51E5",
+        "E03CE5EA6B16870A000383800958F57F",
+        "E03CE5EA6B00432D0003DEA24DC881E3"
+      ]
+    },
+    {
+      "title": "冰雪嘉年华",
+      "items": [
+        "E03CE5EA6AFECA9E000382B6E01A4749",
+        "E03CE5EA6AFDA1AD0007317E8137AE11",
+        "E03CE5EA6AFECB1D0003D6514D24D30B",
+        "E03CE5EA6AFDD5030007344EB7B908B4",
+        "E03CE5EA6AFDA04E000731707B3768EE",
+        "E03CE5EA6AFDA18D00073176FCA7F4FC",
+        "E03CE5EA6AFDA1C9000731862B18F29F"
+      ]
+    },
+    {
+      "title": "其他",
+      "items": [
+        "E03CE5EA6B04533F0003834F99371D61",
+        "E03CE5EA6B1687B10003838C1D661C27",
+        "E03CE5EA6B09853C0003DACF1C4F4E13"
+      ]
+    }
+  ],
+  "occurrence": "pool-843210e16b080ad8000db48375df039d-c3dad3fc070a",
+  "community": {
+    "843210E16AFF0AC50030BB35D94244FD": 5000000,
+    "843210E16AFF0AC50030BB3678CFBBC1": 10000000,
+    "843210E16AFF0AC50030BB373D4E3191": 20000000
+  },
+  "evidence": "2026-12 游戏内社区挑战名称、目标与奖励画面",
+  "art": "ui-event-y8s4-polar-light-art"
+}

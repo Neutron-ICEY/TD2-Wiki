@@ -1,0 +1,4 @@
+<noinclude>参数 1 为“赛季代号/活动名”，与 Module:TD2活动数据 的子页名相同。</noinclude><includeonly>__NOTOC__<div class="td2-topic td2-season-topic td2-article td2-control-palette td2-event-topic">{{#html:TD2赛季样式|{} }}{{#html:TD2赛季专题样式|{} }}{{#html:TD2活动样式|{} }}
+{{#invoke:TD2赛季活动|limited|活动={{{1|}}}|时刻={{#time:U}}}}
+{{TD2活动补充/{{{1|}}}}}
+</div></includeonly>

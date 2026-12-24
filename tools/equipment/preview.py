@@ -113,8 +113,20 @@ def render(raw, directory, page_urls=None, *, today=None, sources=None, page_tit
 
     def link(m):
         parts=m[1].split('|');target=parts[0]
+        if target.startswith(('Media:', '媒体:')):
+            name = target.split(':', 1)[1]
+            label = html.escape(parts[-1] if len(parts) > 1 else name)
+            if name not in names:
+                return label
+            return '<a href="/images/' + quote(name) + '">' + label + '</a>'
         if target.startswith(('File:','文件:')):
             name=target.split(':',1)[1]
+            if name.lower().endswith('.ogg'):
+                if name not in names:
+                    return ''
+                label = html.escape(parts[-1] if len(parts) > 1 else name, quote=True)
+                return ('<audio controls preload="none" aria-label="' + label + '" src="/images/' +
+                        quote(name) + '"></audio>')
             if name not in names:return '<span class="td2-icon-placeholder"></span>'
             size=next((s for s in parts[1:] if re.fullmatch(r'(?:\d+|\d*x\d+)px',s)),None)
             src,size_attributes=thumbnail(name,size)

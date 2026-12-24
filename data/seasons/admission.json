@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "evidence": {
+    "calendar": "TD2赛季日程、TD2活动日程的已收录记录与 activegameschedules.juice 启用的原生排程逐项核对，含日历预告。",
+    "polar": "游戏内极光活动页实测、已收录公告及同版原生 UI、物品、奖励和本地化引用。",
+    "ordered": "已收录圣诞计划与启用的 myCustomEventSchedule 有序计划池。",
+    "variant": "客户端存在另一奖励版本，未在所收录赛季中确认开放。",
+    "modifier": "myHideFromTimeline 和 ISAC 阶段属性确认，仅为改装配置，排除出活动日历。"
+  },
+  "seasons": {
+    "y8s3": {"uid":"E03CE5EA6A5AB3D60003926850DD3E0C","status":"approved","evidence":"calendar"},
+    "y8s4": {"uid":"6F51AEE26AB4D887000398D8E209231F","status":"approved","evidence":"calendar"}
+  },
+  "definitions": {
+    "red-moon": {"category":"limited","uid":"E03CE5EA6A8C16C100037E48E455CA5A","status":"approved","evidence":"calendar","retained_hidden_announcement":true},
+    "red-moon-unleashed": {"category":"limited","uid":"E03CE5EA6AAAB0230003DF4D8F026658","status":"approved","evidence":"calendar"},
+    "central-park": {"category":"limited","uid":"E03CE5EA6ACC89D400038322A0C750FD","status":"approved","evidence":"calendar"},
+    "polar-light": {"category":"limited","uid":"E03CE5EA6AFAE360000386E48AC02C5B","status":"approved","evidence":"polar"},
+    "directive-51": {"category":"limited","uid":"E03CE5EA6AFAE360000386E5793171B8","status":"approved","evidence":"calendar"},
+    "christmas-project": {"category":"project","uid":"373FA64D6B070C06000386EC2BC2A9A8","status":"approved","evidence":"ordered"},
+    "ambush": {"category":"global","uid":"E03CE5EA69664895000389486C1A2DF9","status":"approved","evidence":"calendar"},
+    "assault": {"category":"global","uid":"843210E1697A14DB000373859ED44FB5","status":"approved","evidence":"calendar"},
+    "shd-exposed": {"category":"global","uid":"B3CF2E925EB131260003772E651C8EA4","status":"approved","evidence":"calendar"},
+    "corrosive-shell": {"category":"global","uid":"4F7DD4CF69CCFFC5000376313A9B68A9","status":"approved","evidence":"calendar"},
+    "guardians": {"category":"global","uid":"C572C89F5D1B6A6A000343734C04A76F","status":"approved","evidence":"calendar"},
+    "rage-harvest": {"category":"global","uid":"4F7DD4CF6A2C220E000376860EBA6861","status":"approved","evidence":"calendar"},
+    "golden-bullet": {"category":"global","uid":"B3CF2E925EB131260003772F448D3C00","status":"approved","evidence":"calendar"},
+    "optimization-surge": {"category":"rotation","uid":"4F7DD4CF687A316D000370DE9B32DC74","status":"approved","evidence":"calendar"},
+    "retaliation-surge": {"category":"rotation","uid":"4F7DD4CF68C9A9DB000371A998BD351B","status":"approved","evidence":"calendar"},
+    "dark-zone-surge": {"category":"rotation","uid":"4F7DD4CF687F65A10003708D1E75638E","status":"approved","evidence":"calendar"},
+    "countdown-surge": {"category":"rotation","uid":"4F7DD4CF687F73F9000370CB1ABE6982","status":"approved","evidence":"calendar"},
+    "expertise-surge": {"category":"rotation","uid":"4F7DD4CF687A316D000370D231886B50","status":"approved","evidence":"calendar"},
+    "prototype-surge": {"category":"rotation","uid":"4F7DD4CF6A042E0A00037683AC03DD2B","status":"approved","evidence":"calendar"},
+    "redline-overdrive": {"category":"rotation","uid":"4F7DD4CF687A7FED000370B0E36F23D4","status":"approved","evidence":"calendar"},
+    "deadeye-overdrive": {"category":"rotation","uid":"4F7DD4CF687A82ED000370BF8749126D","status":"approved","evidence":"calendar"},
+    "vanguard-overdrive": {"category":"rotation","uid":"4F7DD4CF687A89E600037099349C5AC3","status":"approved","evidence":"calendar"},
+    "tech-overdrive": {"category":"rotation","uid":"4F7DD4CF687A77AA000370A2A5E7A7F7","status":"approved","evidence":"calendar"},
+    "proficiency-xp": {"category":"rotation","uid":"E03CE5EA670E6DA900036C8005CB7F1D","status":"approved","evidence":"calendar"},
+    "shepherd-xp": {"category":"rotation","uid":"E03CE5EA671A6F8700036CD227A66B58","status":"approved","evidence":"calendar"},
+    "xp-x3": {"category":"rotation","uid":"E03CE5EA66B50F9000036BAE26E0E58E","status":"approved","evidence":"calendar"},
+    "xp-x6": {"category":"rotation","uid":"4F7DD4CF6ACDFB860003817E7D8EC459","status":"approved","evidence":"calendar"},
+    "season-xp-x5": {"category":"rotation","uid":"E03CE5EA670E7D9C00036C93D69D687B","status":"approved","evidence":"calendar"},
+    "season-xp-x3": {"category":"rotation","uid":"E03CE5EA6AFAD796000386BA19E907DC","status":"approved","evidence":"calendar"},
+    "kenly": {"category":"rotation","uid":"E03CE5EA67AF1CAE0003B9930C869E26","status":"approved","evidence":"calendar"},
+    "coming-soon": {"category":"notice","uid":"E03CE5EA6908C3870006EFC209FA86C9","status":"approved","evidence":"calendar"}
+  },
+  "variants": [
+    {"definition":"ambush","uid":"843210E16978C9B700055060C4A26384","status":"pending","evidence":"variant"},
+    {"definition":"assault","uid":"843210E1697A15CB000373A5FBD04429","status":"pending","evidence":"variant"}
+  ],
+  "excluded": [
+    {"uid":"04B83DF56AB3E210000E5AC77889F8A8","status":"excluded","evidence":"modifier"},
+    {"uid":"04B83DF56ABBAACA00038A9E3CBC3491","status":"excluded","evidence":"modifier"},
+    {"uid":"04B83DF56ABBAACA00038A9F77C99E86","status":"excluded","evidence":"modifier"},
+    {"uid":"04B83DF56ABBAACA00038AA06129D2C8","status":"excluded","evidence":"modifier"},
+    {"uid":"04B83DF56ABBAACA00038AA11A4BE449","status":"excluded","evidence":"modifier"}
+  ]
+}
