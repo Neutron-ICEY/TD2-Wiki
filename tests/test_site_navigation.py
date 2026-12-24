@@ -18,7 +18,7 @@ class SiteNavigationTests(unittest.TestCase):
 
     def test_subnav_targets_and_hub_titles(self):
         groups = {
-            '游戏资料': ['equipment-index', 'weapon-index', 'skill-index', 'prototype-index', 'enemy-atlas',
+            '游戏资料': ['equipment-index', 'weapon-index', 'skill-index', 'prototype-index', 'enemy-atlas', 'map',
                      'crafting-acquisition-guide', 'hub-reference'],
             '游戏机制': ['mechanic-threat', 'mechanic-paradox-detail', 'mechanic-suppression', 'hub-mechanics'],
             '实用工具': ['site-damage-simulator', 'site-threat-calculator'],
@@ -39,6 +39,10 @@ class SiteNavigationTests(unittest.TestCase):
                 caption = {'hub-reference': '全部资料 →', 'hub-mechanics': '全部机制 →'}.get(key, title.split('/')[-1])
                 links.append(f'<li>[[{title}|{caption}]]</li>')
             self.assertIn(f'<button>{name}</button><ul>' + ''.join(links) + '</ul>', markup)
+        self.assertIn('[[{{TD2页面地址|event-index}}|活动]]', self.source('hub-reference'))
+        self.assertIn('[[{{TD2页面地址|progress-index}}|进度]]', self.source('hub-reference'))
+        self.assertIn('[[{{TD2页面地址|map}}|地图]]', self.source('hub-reference'))
+        self.assertNotIn('TD2页面地址|event-index', self.source('site-subnav'))
         for key in ('hub-reference', 'hub-mechanics', 'hub-calculators'):
             title = self.rows[key]['title']
             self.assertIn(f'id="{title}"', self.source('td2-home'))

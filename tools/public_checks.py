@@ -64,6 +64,11 @@ PRIVATE_TESTS = {
         'test_weapons.WeaponsTests.test_all_navigation_targets_and_registered_images',
         'test_weapons.WeaponsTests.test_weapon_records_share_the_identity_validator',
     ),
+    'registered season images and recordings': (
+        'test_season_details.SeasonDetailTests.test_registered_recording_bytes',
+        'test_season_topic.CatalogTests.test_generation_with_registered_media',
+        'test_season_topic.SnapshotFixtureTests',
+    ),
     'publication history and readback receipts': (
         'test_brand_publication.BrandPublicationTests.test_unrecorded_file_revision_or_changed_upload_is_rejected',
         'test_publishing.PublishingTests.test_repository_baseline_receipts_are_available',

@@ -26,6 +26,10 @@ Name 优先采用已核实游戏英文名。来源为当前原生本地化 GUID�
 
 新文件先核实语义再生成候选。完整 File 名全局查重，不能按逻辑分类分开检查。少量确有冲突者添加经核实的所属者、部位或用途；仍不能区分时才申请短稳定标识。不能使用随机数字掩盖身份疑问。Windows 设备名、尾随点/空格和危险路径拒绝；标题保守碰撞键使用 NFC、下划线/空白归一及 Unicode casefold，Python/Node 规则一致。线上仍需核对站点实际规范标题和目标占用。
 
+## 进度与地图
+
+[进度和地图](progress-and-map.md)使用 `TD2-UI-<Name>-Icon.png`、`TD2-UI-<Name>-Photo.jpg`、`TD2-UI-<Name>-Background.jpg`（背景图）和 `TD2-UI-Map<Name>-Background.png`（区域底图）。首页进度、地图分别使用 `TD2-UI-Progress-Icon.png`、`TD2-UI-Map-Icon.png`。地图入口取原生 `map_all` 图标，区域底图按原生区域和模型核对。收藏品照片按自身定义与原生引用绑定。没有对应图片时使用已核实的类别图标或仅显示名称。
+
 ## 敌人图鉴
 
 Enemy 只使用 WebP。单帧采用 `TD2-Enemy-<外观键>-<方向>-View.webp`，方向按正面起每 45° 编为 `Angle000` 至 `Angle315`。透明部件图集采用 `TD2-Enemy-<外观键>-PartsAtlas.webp`。外观键取已核对装配记录的英文技术标识，保留来源 UID、模型摘要与配置绑定，不作为游戏显示名称。只有明确登记的共用外观且单视角、模型和成图一致时才能复用。图格表沿用 UI / Icon。

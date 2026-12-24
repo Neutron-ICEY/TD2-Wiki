@@ -146,6 +146,10 @@ class WikiSubset:
             if head == "PAGENAME": return self.page_title
             if head == "SUBPAGENAME": return self.page_title.rsplit('/', 1)[-1]
             if head == "NAMESPACENUMBER": return str(self.namespace)
+            # The preview resolves these registered local styles after the shell's
+            # conditionals have run. A raw source scan includes unselected branches.
+            if head.startswith('#html:') and len(parts) == 2 and branch(1).strip() == '{}':
+                return '{{' + head + '|{} }}'
             if head == "#time:U":
                 if len(parts) > 1:
                     try:

@@ -1,0 +1,309 @@
+{
+  "y8s3": {
+    "id": "y8s3",
+    "uid": "E03CE5EA6A5AB3D60003926850DD3E0C",
+    "start": 1787817600,
+    "finish": 1795680000,
+    "status": "approved",
+    "evidence": "calendar",
+    "schedule": "scheduling/season_wrapper_schedule.mgameschedule",
+    "schedule_uid": "C572C89F5D19BCF70003426DF57B4C01",
+    "period_uid": "E03CE5EA6A5AB39200039263D51ABE96",
+    "wrapper": "seasonwrapper/seasonwrapper_y8s3.mseasonwrapper",
+    "name": {
+      "guid": "E03CE5EA6A5AB3D600039267F01FBD24",
+      "zh": "红色地平线"
+    },
+    "title": {
+      "guid": "E03CE5EA6A5AB3D600039266F0F143A2",
+      "zh": "第 8 年第 3 赛季"
+    },
+    "summary": {
+      "guid": "4F7DD4CF6B07FD6E000386F31C95AFC7",
+      "zh": "<font preset=\"Fixed Bold 32 monospaced numbers\">红色地平线</font>赛季通行证收录了最初在<font preset=\"Fixed Bold 32 monospaced numbers\">第 8 年第 3 赛季</font>推出的 100 级奖励，包括奇特装备<font preset=\"Fixed Bold 32 monospaced numbers\">法夫纳</font>和<font preset=\"Fixed Bold 32 monospaced numbers\">钢铁意志</font>，<font preset=\"Fixed Bold 32 monospaced numbers\">理查森</font>、<font preset=\"Fixed Bold 32 monospaced numbers\">肯维尔</font>和<font preset=\"Fixed Bold 32 monospaced numbers\">波弗特</font>等服装，以及大量贮藏箱和其他奖励。"
+    },
+    "media": {
+      "texture": "hunter/baked/ui/loose_images/seasonsrewards/hun_ui_menustore_y8s3pass_popup_texture_final.dds",
+      "sprite": {
+        "sheet": "ui_seasons_spritesheet",
+        "id": -1454183279
+      }
+    }
+  },
+  "y8s4": {
+    "id": "y8s4",
+    "uid": "6F51AEE26AB4D887000398D8E209231F",
+    "start": 1795680000,
+    "finish": 1805184000,
+    "status": "approved",
+    "evidence": "calendar",
+    "schedule": "scheduling/season_wrapper_schedule.mgameschedule",
+    "schedule_uid": "C572C89F5D19BCF70003426DF57B4C01",
+    "period_uid": "6F51AEE26AB4D1E5000398C205DAA0C8",
+    "wrapper": "seasonwrapper/seasonwrapper_y8s4.mseasonwrapper",
+    "name": {
+      "guid": "6F51AEE26AB4D887000398D75AB64107",
+      "zh": "锋矛覆灭"
+    },
+    "title": {
+      "guid": "6F51AEE26AB4D887000398D566EEF2C1",
+      "zh": "第 8 年第 4 赛季"
+    },
+    "summary": {
+      "guid": "4F7DD4CF6B07FD6F000386F4EACC72BC",
+      "zh": "<font preset=\"Fixed Bold 32 monospaced numbers\">锋矛覆灭</font>赛季通行证收录了最初在<font preset=\"Fixed Bold 32 monospaced numbers\">第 8 年第 4 赛季</font>推出的 100 级奖励，包括奇特装备<font preset=\"Fixed Bold 32 monospaced numbers\">奥古斯特</font>和<font preset=\"Fixed Bold 32 monospaced numbers\">前线观察员</font>，<font preset=\"Fixed Bold 32 monospaced numbers\">卡拉德里乌斯</font>、<font preset=\"Fixed Bold 32 monospaced numbers\">科卡特里斯</font>和<font preset=\"Fixed Bold 32 monospaced numbers\">斯廷法利安</font>等服装，以及大量贮藏箱和其他奖励。"
+    },
+    "media": {
+      "texture": "hunter/baked/ui/loose_images/seasonsrewards/hun_ui_menustore_y8s4pass_popup_texture_final.dds",
+      "sprite": {
+        "sheet": "ui_seasons_spritesheet",
+        "id": 964252690
+      }
+    },
+    "pass": {
+      "uid": "E03CE5EA6AD88FF40003EFFE8CE22DB0",
+      "tracks": {
+        "Normal": {
+          "2": "E03CE5EA6AD88FF40003EFC7B31868D5",
+          "4": "C0F451FB6AFC6F63000386F24896FCF4",
+          "7": "C0F451FB6AFC6F63000386F24896FCF4",
+          "9": "E03CE5EA6AD88FF40003EFCA41204002",
+          "12": "E03CE5EA6AD88FF40003EFAF17B7D07F",
+          "14": "C0F451FB6AFC6F63000386F24896FCF4",
+          "17": "C0F451FB6AFC6F63000386F24896FCF4",
+          "19": "E03CE5EA6AD88FF40003EFABEBCEFB71",
+          "22": "E03CE5EA6AD88FF40003EFD1A8B7634F",
+          "24": "C0F451FB6AFC6F63000386F24896FCF4",
+          "27": "C0F451FB6AFC6F63000386F24896FCF4",
+          "29": "E03CE5EA6AD88FF40003EFB29961A2D5",
+          "32": "E03CE5EA6AD88FF40003EFACA19D7324",
+          "34": "C0F451FB6AFC6F63000386F24896FCF4",
+          "37": "C0F451FB6AFC6F63000386F24896FCF4",
+          "39": "E03CE5EA6AD88FF40003EFD1A8B7634F",
+          "42": "E03CE5EA6AD88FF40003EFD0F635F0CF",
+          "44": "C0F451FB6AFC6F63000386F24896FCF4",
+          "47": "C0F451FB6AFC6F63000386F24896FCF4",
+          "49": "E03CE5EA6AD88FF40003EFCB310ED633",
+          "52": "E03CE5EA6AD88FF40003EFB05DF985FE",
+          "54": "C0F451FB6AFC6F63000386F24896FCF4",
+          "57": "C0F451FB6AFC6F63000386F24896FCF4",
+          "59": "E03CE5EA6AD88FF40003EFADAAC21301",
+          "62": "E03CE5EA6AD88FF40003EFD1A8B7634F",
+          "64": "C0F451FB6AFC6F63000386F24896FCF4",
+          "67": "C0F451FB6AFC6F63000386F24896FCF4",
+          "69": "E03CE5EA6AD88FF40003EFB1E719CF5B",
+          "72": "E03CE5EA6AD88FF40003EFAE8B3EA71A",
+          "74": "C0F451FB6AFC6F63000386F24896FCF4",
+          "77": "C0F451FB6AFC6F63000386F24896FCF4",
+          "79": "E03CE5EA6AD88FF40003EFD328FE544A",
+          "82": "E03CE5EA6AD88FF40003EFDE6AC34B0D",
+          "84": "E03CE5EA6AD88FF40003EFE44D4322B8",
+          "87": "E03CE5EA6AD88FF40003EFE25CF78FF7",
+          "89": "E03CE5EA6AD88FF40003EFDFBCD335BC",
+          "92": "E03CE5EA6AD88FF40003EFD0F635F0CF",
+          "94": "C0F451FB6AFC6F63000386F24896FCF4",
+          "97": "C0F451FB6AFC6F63000386F24896FCF4",
+          "99": "E03CE5EA6AD88FF40003EFCC27C59E84"
+        },
+        "VIP": {
+          "1": "E03CE5EA6AD88FF40003EFC83B05BB05",
+          "3": "E03CE5EA6AD88FF40003EFB330FCADAE",
+          "5": "E03CE5EA6AD88FF40003EFD95CA0FC58",
+          "6": "E03CE5EA6AD88FF40003EFD0F635F0CF",
+          "8": "E03CE5EA6AD88FF40003EFBDC1B5DF6C",
+          "10": "E03CE5EA6AD88FF40003EFDAD2AADC4E",
+          "11": "83ED36DA5F44D2D500036B33EB1EB59E",
+          "13": "E03CE5EA6AD88FF40003EFB4A1BB083A",
+          "15": "E03CE5EA6AD88FF40003EFDCB516DAE8",
+          "16": "B3CF2E925F7EC949000378808E1CB76D",
+          "18": "E03CE5EA6AD88FF40003EFBE022252F1",
+          "20": "E03CE5EA6AD88FF40003EFDDEE0FB22E",
+          "21": "83ED36DA5F44D2D500036B33EB1EB59E",
+          "23": "E03CE5EA6AD88FF40003EFB588F16841",
+          "25": "E03CE5EA6AD88FF40003EFDBB46C555C",
+          "26": "B3CF2E925F7EC949000378808E1CB76D",
+          "28": "E03CE5EA6AD88FF40003EFBF0C447AD6",
+          "30": "E03CE5EA6AD88FF40003EFCDF994E917",
+          "31": "83ED36DA5F44D2D500036B33EB1EB59E",
+          "33": "E03CE5EA6AD88FF40003EFB61C120480",
+          "35": "E03CE5EA6AD88FF40003EFCDF994E917",
+          "36": "B3CF2E925F7EC949000378808E1CB76D",
+          "38": "E03CE5EA6AD88FF40003EFC046295CE9",
+          "40": "E03CE5EA6AD88FF40003EFCDF994E917",
+          "41": "83ED36DA5F44D2D500036B33EB1EB59E",
+          "43": "E03CE5EA6AD88FF40003EFB7C9564B71",
+          "45": "E03CE5EA6AD88FF40003EFD0F635F0CF",
+          "46": "B3CF2E925F7EC949000378808E1CB76D",
+          "48": "E03CE5EA6AD88FF40003EFC12908A5FF",
+          "50": "E03CE5EA6AD88FF40003EFCDF994E917",
+          "51": "83ED36DA5F44D2D500036B33EB1EB59E",
+          "53": "E03CE5EA6AD88FF40003EFB8B0D570B9",
+          "55": "E03CE5EA6AD88FF40003EFCDF994E917",
+          "56": "B3CF2E925F7EC949000378808E1CB76D",
+          "58": "E03CE5EA6AD88FF40003EFC239ADCFF5",
+          "60": "E03CE5EA6AD88FF40003EFCDF994E917",
+          "61": "83ED36DA5F44D2D500036B33EB1EB59E",
+          "63": "E03CE5EA6AD88FF40003EFB9B365B582",
+          "65": "E03CE5EA6AD88FF40003EFD0F635F0CF",
+          "66": "B3CF2E925F7EC949000378808E1CB76D",
+          "68": "E03CE5EA6AD88FF40003EFC3161090DC",
+          "70": "E03CE5EA6AD88FF40003EFCEBAF78677",
+          "71": "83ED36DA5F44D2D500036B33EB1EB59E",
+          "73": "E03CE5EA6AD88FF40003EFBA3FDF916A",
+          "75": "E03CE5EA6AD88FF40003EFD660BDC72D",
+          "76": "B3CF2E925F7EC949000378808E1CB76D",
+          "78": "E03CE5EA6AD88FF40003EFC41AD248E3",
+          "80": "E03CE5EA6AD88FF40003EFD868AD3ADB",
+          "81": "83ED36DA5F44D2D500036B33EB1EB59E",
+          "83": "E03CE5EA6AD88FF40003EFBB44A95823",
+          "85": "E03CE5EA6AD88FF40003EFD562AAD264",
+          "86": "B3CF2E925F7EC949000378808E1CB76D",
+          "88": "E03CE5EA6AD88FF40003EFC57699311B",
+          "90": "E03CE5EA6AD88FF40003EFD7BA3B9374",
+          "91": "83ED36DA5F44D2D500036B33EB1EB59E",
+          "93": "E03CE5EA6AD88FF40003EFBC5FE2B8B7",
+          "95": "E03CE5EA6AD88FF40003EFD471146A12",
+          "96": "B3CF2E925F7EC949000378808E1CB76D",
+          "98": "E03CE5EA6AD88FF40003EFC6211C8A5A",
+          "100": "E03CE5EA6AD88FF40003EFC984AB4497"
+        }
+      },
+      "path": "rewards/tieredrewardset_y8s4_seasonlevel.mtieredrewardset"
+    },
+    "journey": {
+      "path": "projects/projectsseasonaljourney.juice",
+      "scout_uid": "9327A0E16ABD0452002F9A59B4C010E5",
+      "projects": [
+        {
+          "uid": "9327A0E16ABE12240003830A6E274FE1",
+          "required": 6,
+          "objectives": [
+            "9327A0E16ABE1224000383129EDBA19A",
+            "9327A0E16ABE1224000383140F4DDA18",
+            "9327A0E16ABE12240003831996B706CE",
+            "9327A0E16ABE12240003831BF2DECDA1",
+            "9327A0E16ABE12240003831D65FFDA55",
+            "9327A0E16ABE12240003831F6ADA1C59",
+            "9327A0E16ABE1224000383213BD232B2",
+            "9327A0E16ABE12240003832384076B82"
+          ]
+        },
+        {
+          "uid": "9327A0E16ABE12240003830B30C50CF6",
+          "required": 6,
+          "objectives": [
+            "9327A0E16AC4B3950003DAE1241184A3",
+            "9327A0E16AC4B3950003DAE4E28DBD7B",
+            "9327A0E16AC6472000000013421DABF3",
+            "9327A0E16AC64720000000167FA07CB1",
+            "9327A0E16AC647200000001901697742",
+            "9327A0E16AC647200000001C9BE75395",
+            "9327A0E16AC64FC20003D9060CF4E512",
+            "9327A0E16AC6472000000022EFCCB5E0"
+          ]
+        },
+        {
+          "uid": "9327A0E16ABE12240003830CEE48B482",
+          "required": 6,
+          "objectives": [
+            "9327A0E16AC4C10F0003DDC3296C634D",
+            "9327A0E16ABE122400038326BF5069C0",
+            "9327A0E16AC4C10F0003DDC0C1CC8AAF",
+            "9327A0E16ABE12240003832C551CF8D2",
+            "9327A0E16AC4C10F0003DDC65C54833D",
+            "9327A0E16AC4C10F0003DDC9870403A9",
+            "9327A0E16AC5F9D800000013A73FE369",
+            "9327A0E16AC7853B0007E46440A3B298"
+          ]
+        },
+        {
+          "uid": "9327A0E16ABE12240003830D4DA2D30B",
+          "required": 6,
+          "objectives": [
+            "9327A0E16AEC8F9E000386726604DF14",
+            "9327A0E16AC4E2AA0003E900B51FC4DA",
+            "9327A0E16AEC8FAD00038673FBE6C7BB",
+            "9327A0E16AEC8FCC000386745B255F83",
+            "9327A0E16AC4E2AA0003E90369F13A11",
+            "9327A0E16AC4E2B30003E90693D0FCE4",
+            "9327A0E16AC799900003853F491A7DF0",
+            "9327A0E16AE9FADE00038667F3BB2C79"
+          ]
+        },
+        {
+          "uid": "9327A0E16ABE12240003830E19AEC519",
+          "required": 6,
+          "objectives": [
+            "9327A0E16AEC906B000386757059BA63",
+            "9327A0E16AC5004B0003ECE8E3657A07",
+            "9327A0E16AEC908F0003867630E53703",
+            "9327A0E16AEC909F000386788C5B74C1",
+            "9327A0E16AC5F9D80000001077B7FDEA",
+            "9327A0E16AC7898F0007E47324DFFAE5",
+            "9327A0E16AC799900003854262FDC63C",
+            "9327A0E16AE9FADE0003866AE0481808"
+          ]
+        },
+        {
+          "uid": "9327A0E16ABE12240003830F0114D866",
+          "required": 6,
+          "objectives": [
+            "9327A0E16AC4C10F0003DDD82771464D",
+            "9327A0E16AEC90E100038679316C4D8B",
+            "9327A0E16AEC90EB0003867A2828398A",
+            "9327A0E16AC5004B0003ECEE0CC3F062",
+            "9327A0E16AC5F9D80000000D1B36B3DE",
+            "9327A0E16AC647200000001F62CCBEEE",
+            "9327A0E16AC5004B0003ECF443CB876A",
+            "9327A0E16ABE122400038329C5B3DDE0"
+          ]
+        },
+        {
+          "uid": "9327A0E16ABE122400038310AA539062",
+          "required": 6,
+          "objectives": [
+            "9327A0E16ABE1224000383340BB10D76",
+            "9327A0E16ABE122400038336630BA905",
+            "9327A0E16ABE12240003833885539E88",
+            "9327A0E16ABE12240003833AC50DEC65",
+            "9327A0E16ABE12240003833C8D24B06A",
+            "9327A0E16ABE12240003833E5D66A05D"
+          ]
+        }
+      ]
+    },
+    "campaign_uid": "9327A0E16ABD05B200371A5191166CA5",
+    "modifier_stages": {
+      "04B83DF56AB3E210000E5AC77889F8A8": {
+        "uid": "04B83DF56ABCBCB50003EBD48BDE36D2",
+        "path": "hunter/game system data/juice/bonusrewardevents/bonusrewardevent_y8s4_stage1.mbonusrewardevent",
+        "attribute": "04B83DF56ABFA60300038A8AF257CE64",
+        "value": 1.0
+      },
+      "04B83DF56ABBAACA00038A9E3CBC3491": {
+        "uid": "04B83DF56ABCC5C200038A8A42EE1BB1",
+        "path": "hunter/game system data/juice/bonusrewardevents/bonusrewardevent_y8s4_stage2.mbonusrewardevent",
+        "attribute": "04B83DF56ABFA60300038A8AF257CE64",
+        "value": 2.0
+      },
+      "04B83DF56ABBAACA00038A9F77C99E86": {
+        "uid": "04B83DF56ABCC5D000038A8B18ED5236",
+        "path": "hunter/game system data/juice/bonusrewardevents/bonusrewardevent_y8s4_stage3.mbonusrewardevent",
+        "attribute": "04B83DF56ABFA60300038A8AF257CE64",
+        "value": 3.0
+      },
+      "04B83DF56ABBAACA00038AA06129D2C8": {
+        "uid": "04B83DF56ABCC5E500038A8CACE0312C",
+        "path": "hunter/game system data/juice/bonusrewardevents/bonusrewardevent_y8s4_stage4.mbonusrewardevent",
+        "attribute": "04B83DF56ABFA60300038A8AF257CE64",
+        "value": 4.0
+      },
+      "04B83DF56ABBAACA00038AA11A4BE449": {
+        "uid": "04B83DF56ABCC5F600038A8DC1931428",
+        "path": "hunter/game system data/juice/bonusrewardevents/bonusrewardevent_y8s4_stage5.mbonusrewardevent",
+        "attribute": "04B83DF56ABFA60300038A8AF257CE64",
+        "value": 5.0
+      }
+    }
+  }
+}

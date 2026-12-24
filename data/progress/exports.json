@@ -1,0 +1,24 @@
+{
+  "source_id": "td2-local-steam-27507516-wiki-daily-27507516",
+  "sessions": {
+    "baked": "wiki-baked-maps-27507516-20261223",
+    "audio": "wiki-all-comms-27507516-20261222",
+    "audio_scout": "wiki-scout-02-10-27507516-20261221",
+    "videos": "wiki-foundfootage-27507516-20261223",
+    "models": "wiki-megamap-models-27507516-20261223",
+    "buildings": "wiki-megamap-buildings-27507516-20261223",
+    "places": "wiki-megamap-places-27507516-20261223",
+    "raids": "wiki-megamap-raids-27507516-20261223",
+    "dam": "wiki-megamap-dam-27507516-20261223",
+    "subtitle_reference": "wiki-progress-subtitle-g1017-27507516-20261223"
+  },
+  "subtitle_matches": {
+    "40E4B1026ABB9CDC0008C86E7505A449": {
+      "bink_sha256": "74d30e749ba1f3fc8629d1f6b3430d9ee81160a38a5fad6794bed2f1e6019050",
+      "movie": "hunter/baked/ui/videos/pcs_g1017_dlciii_horror_movie_clean.bk2",
+      "sha256": "65cae3b907d48bcc6f766c1be633d42eb4653f84d1bfcddb101e86de85ac7ee8",
+      "package": "hunter/game system data/juice/binksubtitles/pcs_g1017_dlciii_horror_movie_clean.mbinksub",
+      "frames": 2309
+    }
+  }
+}

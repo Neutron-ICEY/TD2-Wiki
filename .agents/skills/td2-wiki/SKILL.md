@@ -16,6 +16,8 @@ description: 为 TD2 Wiki 工程任务定位维护源、发现已有工具、梳
 | JS Editor、共享数据与构建 | [组件关系](../../../docs/td2-reader-component-architecture.md)、[Editor 构建](../../../ui/editor/production/README.md)；`ui/editor/src/`、`ui/editor/production/build.cjs`；`tools/equipment/catalog.cjs` |
 | 稳定身份、页面与图片地址 | `publishing/registry.json`；`tools.identity` / `tools/identity.cjs`；[装备维护](../../../docs/equipment-maintenance.md)、[图片命名](../../../docs/IMAGE-NAMING-STANDARD.md)；当前地址从稳定 ID 解析 |
 | Wiki 首页、顶栏与页脚 | [首页维护](../../../docs/homepage.md)；`wiki/pages/site/首页.wiki`、`wiki/templates/TD2首页导航.wiki`、`wiki/pages/system/Subnav.wiki`、`wiki/pages/system/Footer.wiki`；单页预览 `tools.homepage_preview`，组合预览 `tools.frontend_review` |
+| 赛季与活动 | [原生复核与归档](../../../docs/seasons-and-events.md) · `tools.season_topic`、`data/seasons/`、`data/events/`，由首页日程、专题模块和两种本地预览共用 |
+| 进度、收藏品、功勋与地图 | [原生复核、媒体与页面生成](../../../docs/progress-and-map.md) · `tools.progress`、`data/progress/`、`data/map/`，查询和播放器由 Reader 共用，限时点位读取活动日程 |
 | 从夯到拉 | [排名数据与交互](../../../docs/td2-reader-component-architecture.md#从夯到拉) · `tools/tier_list.py`、`ui/tier-list/`，共享装备与武器 Navbox、敌人导航数据和拼音搜索 |
 | 品阶靶场 | [题库与预览](../../../docs/td2-reader-component-architecture.md#品阶靶场) · `tools/tier_range.py`、`ui/tier-range/`，复用敌人图鉴品阶、正面图和兵种图集 |
 | Wiki 计算器模板、公共外壳与动效 | [计算器接入](../../../docs/damage-simulator/前端接入.md#公共计算器)；`wiki/templates/TD2计算器.wiki`、`ui/calculators/`，灰机构建由 `tools.damage_simulator.huiji` 组装 |

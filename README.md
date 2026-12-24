@@ -43,6 +43,8 @@
 | 目录 | 职责与文档入口 |
 | --- | --- |
 | `data/` | 装备与武器记录、制作关系、原生基准与武器图表<br>[装备维护](docs/equipment-maintenance.md) |
+| `data/seasons/`、`data/events/` | [赛季、季票与活动日程](docs/seasons-and-events.md) |
+| `data/progress/`、`data/map/` | [进度、收藏品、功勋与地图](docs/progress-and-map.md) |
 | `wiki/` | 首页、各类词条、重定向、模板、Lua 与站点样式<br>[首页维护](docs/homepage.md) · [技能维护](docs/skills-maintenance.md) · [组件关系](docs/td2-reader-component-architecture.md) |
 | `simulator/` | [配装伤害模拟器](https://td2.huijiwiki.com/p/2346) · [伤害指南](https://td2.huijiwiki.com/p/2344) · [维护说明](docs/damage-simulator/README.md) |
 | `simulator/threat/` | [配装仇恨模拟器](https://td2.huijiwiki.com/p/2591) · [仇恨指南](https://td2.huijiwiki.com/p/2592) · [模型与验收](docs/damage-simulator/配装仇恨模拟器.md) |
@@ -80,7 +82,7 @@ npm ci --prefix tools/damage_simulator/huiji --ignore-scripts
 
 ### 2. 本地离线预览（无需游戏解包）
 
-本地预览使用仓库的模板和 Lua。`--without-assets` 使用缺图占位，可查看首页、装备样本和代表性武器页面及其图表。
+本地预览使用仓库的模板和 Lua。`--without-assets` 使用缺图占位，可查看首页、赛季与进度等专题、装备样本和代表性武器页面及其图表。
 
 ```powershell
 # 配装伤害模拟工作台
@@ -111,7 +113,7 @@ Wiki 业务图片由灰机文件系统及维护者本地资源库管理，本仓
 
 ### 需要本地完整维护环境
 
-- **完整配图预览与图片校验**：按 `registry.json` 的 `source` 放置登记图片；首页完整预览另需本地活动快照与头像。
+- **完整配图预览与图片校验**：按 `registry.json` 的 `source` 放置登记图片、音频和视频；首页完整预览另需本地活动快照与头像。
 - **游戏版本解包更新与全量回归**：依赖游戏原件、已校验的导出会话、本地来源索引与私有夹具。使用 `tools.version_update resources` 预演[资源更新](docs/game-resources.md)。
 - **线上发布包准备与回退**：结合登记图片、发布回执与远端修订核对（[部署流程](docs/deployment.md)）。
 

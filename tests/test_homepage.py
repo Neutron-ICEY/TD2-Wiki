@@ -68,6 +68,12 @@ class HomepageIndexTests(unittest.TestCase):
             self.assertEqual(list((site / "images").iterdir()), [])
             self.assertIn("td2-icon-placeholder", page)
             self.assertIn('href="weapons.html"', page)
+            self.assertIn('href="equipment.html"', page)
+            equipment = (site / "equipment.html").read_text("utf8")
+            rotations = (site / "event-rotation.html").read_text("utf8")
+            for fragment in ("td2-index-gear_sets", "td2-index-brands"):
+                self.assertIn(f'href="equipment.html#{fragment}"', rotations)
+                self.assertIn(f'id="{fragment}"', equipment)
             self.assertIn("—", nodes(page, "td2-home-reading")[0].text)
             self.assertNotIn("homepage-preview-avatar", page)
             self.assertIn('<h2 id="游戏资料">游戏资料</h2>', page)
@@ -187,7 +193,8 @@ class HomepageIndexTests(unittest.TestCase):
         for event, present in [(expired, False), (current, True), ("{{TD2首页活动}}", False)]:
             with self.subTest(event=event):
                 markup = wiki.expand("{{TD2首页消息栏|赛季=|活动=" + event + "}}", {})
-                self.assertEqual(re.findall("<h2>(.*?)</h2>", markup), ["赛季信息", "活动日程"])
+                self.assertEqual(re.findall("<h2>(.*?)</h2>", markup),
+                                 ["[[赛季/当前赛季|赛季信息]]", "[[游戏资料/活动|活动日程]]"])
                 self.assertEqual([n.text for n in nodes(markup, "td2-home-empty")], ["暂无赛季信息", "暂无活动日程"])
                 self.assertEqual(bool(nodes(markup, "td2-home-story")), present)
 
@@ -259,9 +266,11 @@ class HomepageIndexTests(unittest.TestCase):
         navigation = wiki.template("TD2首页导航", {})
         labels = [n.text for n in nodes(navigation, "td2-home-label")]
         self.assertEqual(labels, ["[[游戏资料/装备|装备]]", "[[游戏资料/武器|武器]]", "天赋", "[[游戏资料/技能|技能]]", "[[游戏资料/制作与获取|制作与获取]]",
-                                  "[[游戏资料/资源|资源]]", "专精", "[[游戏资料/原型|原型]]", "活动", "地图", "[[敌人图鉴|敌人图鉴]]",
+                                  "[[游戏资料/资源|资源]]", "专精", "[[游戏资料/原型|原型]]", "[[进度|进度]]", "[[地图|地图]]", "[[敌人图鉴|敌人图鉴]]",
                                   "[https://www.ubisoft.com/zh-cn/game/the-division/the-division-2/status 服务器状态]"])
-        self.assertEqual(len(nodes(navigation, "td2-home-link")), 8)
+        self.assertEqual(len(nodes(navigation, "td2-home-link")), 10)
+        self.assertIn("TD2-UI-Progress-Icon.png", navigation)
+        self.assertIn("TD2-UI-Map-Icon.png", navigation)
         server, = nodes(navigation, "plainlinks")
         self.assertEqual(server.text, labels[-1])
         potato, = nodes(navigation, "td2-home-potato")

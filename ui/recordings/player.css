@@ -1,0 +1,180 @@
+/* TD2 通讯录音。待播时是一条控制栏；播放时中间一行显示当前字幕；完整字幕由读者打开。 */
+.td2-radio {
+  --sd-accent: #ff6a13; --sd-text: #d6d7d9; --sd-muted: #a9abae; --sd-line: rgb(255 255 255 / .149); --sd-tile: 4.75rem;
+  min-width: 0; margin: 1.5rem 0; container: td2-radio / inline-size; font-variant-numeric: tabular-nums;
+}
+.td2-radio .sd-console { position: relative; background: rgb(0 0 0 / .42); border-block: 1px solid rgb(255 255 255 / .451); border-inline: 0; }
+.td2-radio .sd-console > .td2-frame-corners { display: contents; --td2-frame-color: #fff; }
+.td2-radio .sd-title { padding: .85rem 1.25rem; min-width: 0; }
+#wiki-body .td2-radio h4 { margin: 0; padding: 0; font-size: 1rem; font-weight: 600; line-height: 1.5; }
+#wiki-body .td2-radio .sd-title p { margin: 0; color: var(--sd-muted); font-size: .8125rem; line-height: 1.55; }
+.td2-radio .sd-player { padding: 0 1.25rem 1rem; }
+.td2-radio .sd-console > .sd-badge { display: none; }
+.td2-radio .sd-player audio { display: block; width: 100%; max-width: 100%; }
+
+.td2-radio:not([data-duration]) .sd-console { background: none; border-width: 1px 0 0; border-color: var(--sd-line); }
+.td2-radio:not([data-duration]) .sd-console :is(.sd-title, .sd-title p) { padding-inline: 0; }
+
+/* 控制栏 */
+.td2-radio.is-ready .sd-console { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; }
+.td2-radio.is-ready .sd-title { grid-area: 1 / 2; padding: .8rem 1.25rem .35rem; }
+.td2-radio.is-ready:not([data-state="error"]) .sd-player { display: none; }
+.td2-radio .sd-deck { --p: 0; display: contents; color: var(--sd-text); }
+.td2-radio .sd-deck svg { display: block; width: 100%; height: 100%; }
+#wiki-body .td2-radio .sd-deck button, #wiki-body .td2-radio .sd-jump {
+  appearance: none; box-sizing: border-box; min-width: 0; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none;
+  color: inherit; font: inherit; cursor: pointer; transition: color 140ms ease, background-color 140ms ease;
+}
+#wiki-body .td2-radio .sd-deck .sd-play { grid-area: 1 / 1 / 3 / 2; display: grid; place-items: center; width: var(--sd-tile); height: var(--sd-tile); margin: .7rem 0 .7rem .7rem; color: #fff; background: rgb(255 255 255 / .08); }
+#wiki-body .td2-radio .sd-deck .sd-play:hover { color: #000; background: #f2f2f2; }
+.td2-radio .sd-deck .sd-play svg { grid-area: 1 / 1; width: 2.5rem; height: 2.5rem; }
+.td2-radio .sd-play path { fill: currentColor; }
+.td2-radio[data-state="loading"] .sd-play svg { animation: td2-radio-load 900ms ease-in-out infinite alternate; }
+@keyframes td2-radio-load { to { opacity: .35; } }
+.td2-radio .sd-icon-pause, .td2-radio:is([data-state="playing"], [data-state="loading"]) .sd-icon-play { display: none; }
+.td2-radio:is([data-state="playing"], [data-state="loading"]) .sd-icon-pause { display: inline; }
+
+/* 与游戏相同：方格里是这类通讯的图标，播放时方格变为橙色，竖线波形代替图标。指向方格时显示播放或暂停 */
+.td2-radio .sd-play .sd-badge { grid-area: 1 / 1; width: 2.75rem; height: 2.75rem; line-height: 0; }
+.td2-radio .sd-play .sd-badge img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.td2-radio .sd-play .sd-badge:has(.td2-icon-placeholder) { display: none; }
+.td2-radio[data-state="playing"] .sd-play .sd-badge, .td2-radio .sd-play:is(:hover, :focus-visible) .sd-badge { visibility: hidden; }
+.td2-radio:not([data-state="playing"]) .sd-play:not(:hover, :focus-visible) .sd-badge:not(:has(.td2-icon-placeholder)) ~ svg:not(.sd-wave) { visibility: hidden; }
+#wiki-body .td2-radio[data-state="playing"] .sd-deck .sd-play { color: #000; background: var(--sd-accent); }
+#wiki-body .td2-radio[data-state="playing"] .sd-deck .sd-play:hover { background: #ff8d4a; }
+.td2-radio .sd-play .sd-wave { visibility: hidden; }
+/* 尺寸与坐标一一对应，细线始终落在整列像素上 */
+.td2-radio .sd-deck .sd-play .sd-wave { width: 60px; height: 60px; }
+.td2-radio .sd-wave path { fill: none; stroke: currentColor; stroke-width: 1px; }
+.td2-radio[data-state="playing"] .sd-play:is([data-fresh], :not(:hover, :focus-visible)) .sd-wave { visibility: visible; }
+.td2-radio[data-state="playing"] .sd-play:is([data-fresh], :not(:hover, :focus-visible)) svg:not(.sd-wave) { visibility: hidden; }
+
+/* 进度线，已播放的部分变色 */
+.td2-radio .sd-track { grid-area: 2 / 2 / 3 / -1; position: relative; height: 1.25rem; margin: 0 1.25rem .5rem; }
+.td2-radio .sd-track::before { content: ""; position: absolute; inset: calc(50% - 1px) 0; background: linear-gradient(var(--sd-accent), var(--sd-accent)) 0 0 / calc(var(--p) * 1%) 100% no-repeat rgb(255 255 255 / .3); pointer-events: none; }
+.td2-radio .sd-track:hover::before { background-color: rgb(255 255 255 / .5); }
+.td2-radio :is(.sd-seek, .sd-volume) { appearance: none; box-sizing: border-box; min-width: 0; margin: 0; padding: 0; border: 0; background: none; cursor: pointer; }
+/* 两侧各外扩半个滑块，使滑块中线与进度线严格对齐 */
+.td2-radio .sd-seek { position: absolute; top: 0; left: -12px; width: calc(100% + 24px); max-width: none; height: 100%; touch-action: pan-y; }
+.td2-radio .sd-seek:disabled { cursor: default; opacity: .4; }
+.td2-radio .sd-seek::-webkit-slider-runnable-track { height: 100%; background: none; }
+.td2-radio .sd-seek::-moz-range-track { height: 100%; background: none; }
+.td2-radio .sd-seek::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 100%; border: 0; border-radius: 0; box-shadow: none; background: linear-gradient(#fff, #fff) 50% 50% / 3px .75rem no-repeat; }
+.td2-radio .sd-seek::-moz-range-thumb { width: 24px; height: 100%; border: 0; border-radius: 0; background: linear-gradient(#fff, #fff) 50% 50% / 3px .75rem no-repeat; }
+.td2-radio .sd-track:not(:hover, :focus-within) .sd-seek { opacity: 0; }
+
+/* 时间、字幕、音量 */
+.td2-radio .sd-time { grid-area: 1 / 3; min-width: 5.5rem; box-sizing: border-box; padding-left: .9rem; display: flex; align-items: center; justify-content: flex-end; color: var(--sd-muted); font-size: .875rem; white-space: nowrap; }
+/* 停止键只在有内容可停时出现，位置始终留着 */
+#wiki-body .td2-radio .sd-deck .sd-stop { flex: none; width: 2rem; height: 2rem; margin-right: .35rem; padding: .4rem; color: var(--sd-muted); }
+#wiki-body .td2-radio .sd-deck .sd-stop:hover { color: #fff; }
+.td2-radio .sd-stop path { fill: currentColor; }
+.td2-radio:not([data-state="playing"], [data-state="loading"], [data-state="paused"]) .sd-stop { visibility: hidden; }
+.td2-radio .sd-at { color: #fff; }
+.td2-radio .sd-at::after { content: "/"; margin: 0 .3em; color: var(--sd-muted); }
+.td2-radio[data-state="idle"] .sd-at { display: none; }
+.td2-radio:not([data-state="loading"], [data-state="error"]) .sd-state { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.td2-radio .sd-state { margin-right: .6em; color: #ff8a47; }
+.td2-radio .sd-meta { grid-area: 1 / 4; display: flex; align-items: center; gap: .25rem; padding: 0 1.25rem 0 .6rem; }
+#wiki-body .td2-radio .sd-deck .sd-mute { flex: none; width: 2rem; height: 2rem; padding: .4rem; color: var(--sd-muted); }
+#wiki-body .td2-radio .sd-deck .sd-mute:hover { color: #fff; }
+.td2-radio .sd-mute path { fill: none; stroke: currentColor; stroke-width: 1.8; }
+.td2-radio .sd-mute .sd-speaker { fill: currentColor; stroke: none; }
+.td2-radio .sd-mute[aria-pressed="true"] .sd-sound, .td2-radio .sd-mute[aria-pressed="false"] .sd-cross { display: none; }
+.td2-radio .sd-volume { flex: 0 1 3.25rem; width: 3.25rem; height: 2rem; }
+.td2-radio .sd-volume::-webkit-slider-runnable-track { height: 2px; background: #6d6e73; }
+.td2-radio .sd-volume::-moz-range-track { height: 2px; background: #6d6e73; }
+.td2-radio .sd-volume::-webkit-slider-thumb { -webkit-appearance: none; width: 6px; height: 14px; margin-top: -6px; border: 0; border-radius: 0; box-shadow: none; background: var(--sd-text); }
+.td2-radio .sd-volume::-moz-range-thumb { width: 6px; height: 14px; border: 0; border-radius: 0; background: var(--sd-text); }
+.td2-radio .sd-deck [hidden] { display: none; }
+#wiki-body .td2-radio .sd-note { grid-column: 1 / -1; margin: 0; padding: 0 1.25rem .8rem; font-size: .8125rem; line-height: 1.6; }
+#wiki-body .td2-radio .sd-note:empty { display: none; }
+
+/* 说话人与场景说明的颜色取自游戏字幕 */
+.td2-radio .sd-who { color: #76f3f3; font-size: .8125rem; line-height: 1.6; }
+.td2-radio .sd-who:empty { display: none; }
+.td2-radio .sd-aside { color: #ffbd00; }
+
+/* 播放中的当前一句：中文在上，英文小一号在下 */
+.td2-radio .sd-caption { grid-area: 3 / 1 / 4 / -1; display: none; position: relative; padding: .1rem 1.25rem .9rem; transition: opacity 200ms ease; }
+.td2-radio:is([data-state="playing"], [data-state="loading"], [data-state="paused"]):not([data-script]) .sd-caption { display: grid; }
+#wiki-body .td2-radio .sd-caption p { margin: 0; padding: 0; color: #fff; font-size: 1.0625rem; line-height: 1.6; }
+#wiki-body .td2-radio .sd-caption p.sd-who { color: #76f3f3; font-size: .8125rem; }
+#wiki-body .td2-radio .sd-caption p[lang=en] { color: var(--sd-text); font-size: .9375rem; }
+#wiki-body .td2-radio .sd-caption p.sd-next { color: #75777b; font-size: .9375rem; }
+#wiki-body .td2-radio .sd-caption p.sd-next span { color: inherit; }
+.td2-radio .sd-caption > div { grid-area: 1 / 1; align-self: start; }
+.td2-radio .sd-sizer { visibility: hidden; }
+.td2-radio .sd-caption.is-silent { opacity: .45; }
+#wiki-body .td2-radio .sd-deck .sd-toggle { display: inline-flex; align-items: center; gap: .35rem; margin-left: .75rem; padding: .4rem 0; color: var(--sd-muted); font-size: .875rem; line-height: 1.6; }
+#wiki-body .td2-radio .sd-deck .sd-toggle:hover, #wiki-body .td2-radio .sd-deck .sd-toggle[aria-expanded="true"] { color: #fff; }
+.td2-radio .sd-deck .sd-toggle svg { width: .75rem; height: .75rem; transition: transform 140ms ease; }
+.td2-radio .sd-toggle path { fill: none; stroke: currentColor; stroke-width: 1.5; }
+.td2-radio .sd-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+
+/* 完整字幕 */
+.td2-radio .sd-script { color: var(--sd-text); font-size: .9375rem; background: rgb(0 0 0 / .42); }
+.td2-radio .sd-script:not(:empty) { padding: .5rem 0 .6rem; }
+.td2-radio.is-ready:not([data-script]) .sd-script { display: none; }
+.td2-radio .sd-emphasis { color: var(--st-accent, #ff8a47); }
+.td2-radio .sd-turn { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2rem; padding: .35rem 1.25rem; line-height: 1.7; overflow-wrap: anywhere; }
+.td2-radio .sd-turn:has(.sd-who):not(:first-child) { padding-top: .8rem; }
+.td2-radio .sd-turn .sd-who { grid-column: 1 / -1; }
+.td2-radio .sd-said[lang=en] { color: var(--sd-muted); font-size: .875rem; line-height: 1.82; }
+.td2-radio .has-jump { padding-left: calc(var(--sd-tile) + 1.95rem); cursor: pointer; transition: background-color 140ms ease; }
+.td2-radio .has-jump:hover { background: rgb(255 255 255 / .08); }
+.td2-radio .sd-turn.is-current { background: rgb(255 255 255 / .1); box-shadow: inset 3px 0 var(--sd-accent); }
+.td2-radio .sd-line.is-current { color: #fff; }
+#wiki-body .td2-radio .sd-jump { position: absolute; inset: 0 auto 0 0; display: flex; justify-content: center; align-items: flex-start; width: calc(var(--sd-tile) + 1.4rem); padding-top: .35rem; color: var(--sd-muted); font-size: .8125rem; line-height: 1.95; user-select: none; }
+#wiki-body .td2-radio .sd-turn:has(.sd-who):not(:first-child) .sd-jump { padding-top: .8rem; }
+#wiki-body .td2-radio .sd-turn:hover .sd-jump { color: #fff; }
+#wiki-body .td2-radio .sd-turn.is-current .sd-jump { color: #ff8a47; }
+#wiki-body .td2-radio :is(button, input):focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+/* 加载失败：原生播放器占据标题位置 */
+.td2-radio.is-ready[data-state="error"] .sd-player { grid-area: 2 / 2 / 3 / -1; padding: .2rem 1.25rem .6rem; }
+.td2-radio[data-state="error"] :is(.sd-track, .sd-time, .sd-mute, .sd-volume) { display: none; }
+
+@container td2-radio (max-width: 44rem) {
+  .td2-radio > * { --sd-tile: 4rem; }
+  .td2-radio.is-ready .sd-title { grid-area: 1 / 2; padding-inline: 1rem .5rem; }
+  #wiki-body .td2-radio .sd-deck .sd-play { margin: .6rem 0 .6rem .6rem; }
+  .td2-radio .sd-track { margin-inline: 1rem; }
+  .td2-radio .sd-turn { grid-template-columns: minmax(0, 1fr); }
+}
+@container td2-radio (max-width: 32rem) {
+  .td2-radio .sd-volume { display: none; }
+  .td2-radio.is-ready .sd-title p { display: none; }
+  .td2-radio.is-ready .sd-title { grid-column: 2 / -1; padding-bottom: 0; }
+  #wiki-body .td2-radio .sd-deck .sd-play { grid-row: 1 / 4; }
+  .td2-radio.is-ready[data-state="error"] .sd-player { grid-row: 3; }
+  .td2-radio .sd-time { grid-area: 2 / 2; min-width: 0; padding-left: 1rem; justify-content: flex-start; }
+  #wiki-body .td2-radio .sd-deck .sd-stop { order: 1; margin: 0 0 0 .25rem; }
+  .td2-radio[data-duration] .sd-meta { grid-area: 2 / 4; padding: 0 .75rem 0 .25rem; }
+  .td2-radio .sd-track { grid-area: 3 / 2 / 4 / -1; }
+  .td2-radio .sd-caption { grid-row: 4; }
+  #wiki-body .td2-radio .sd-caption p { font-size: 1rem; }
+  .td2-radio .sd-turn { padding-right: .8rem; }
+  .td2-radio .has-jump { padding-left: 3.75rem; }
+  #wiki-body .td2-radio .sd-jump { width: 3.75rem; }
+}
+/* 触屏没有指向状态，图标右下角始终留一个播放标记 */
+@media (hover: none) {
+  .td2-radio:not([data-state="playing"]) .sd-play:has(.sd-badge)::after { content: ""; grid-area: 1 / 1; place-self: end; margin: .4rem; border: solid transparent; border-width: .3rem 0 .3rem .5rem; border-left-color: currentColor; }
+}
+@media (pointer: coarse) {
+  #wiki-body .td2-radio .sd-deck :is(.sd-toggle, .sd-mute) { min-height: 2.75rem; }
+  #wiki-body .td2-radio .sd-deck .sd-mute { width: 2.75rem; padding: .7rem; }
+}
+@media (prefers-reduced-motion: reduce) { .td2-radio * { animation: none !important; transition: none !important; } }
+@media (forced-colors: active) {
+  .td2-radio .sd-turn.is-current { outline: 2px solid Highlight; outline-offset: -2px; }
+  .td2-radio .sd-track::before { background: linear-gradient(Highlight, Highlight) 0 0 / calc(var(--p) * 1%) 100% no-repeat CanvasText; forced-color-adjust: none; }
+}
+@media print {
+  .td2-radio :is(.sd-player, .sd-deck) { display: none !important; }
+  .td2-radio.is-ready .sd-console { display: block; }
+  .td2-radio .sd-script, .td2-radio.is-ready:not([data-script]) .sd-script { display: block; background: none; color: #000; }
+  .td2-radio .sd-turn { background: none !important; color: #000; break-inside: avoid; }
+  .td2-radio :is(.sd-who, .sd-aside, .sd-said) { color: #000; }
+}

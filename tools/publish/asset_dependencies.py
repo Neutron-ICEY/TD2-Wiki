@@ -9,7 +9,7 @@ from . import PublishError, normalized_title_name, require
 
 FILE_LINK = re.compile(r'\[\[\s*:?\s*([^:{}|\[\]\s]+)\s*:\s*([^{}|\[\]\n]+?)(?=\||\]\])')
 ASSET_CALL = re.compile(r'\{\{\s*(?:(?:Template|模板):\s*)?TD2资产\s*\|\s*(?:1\s*=\s*)?([^{}|\r\n]+?)\s*\}\}', re.I)
-EXTENSIONS = r'png|jpe?g|gif|webp|svg|ogg|mp3|mp4|pdf'
+EXTENSIONS = r'png|jpe?g|gif|webp|svg|ogg|mp3|mp4|webm|pdf'
 # The address and logo resolvers emit bare filenames as switch results.
 FILE_VALUE = re.compile(r'=\s*([^=<>\[\]{}|\r\n]+?\.(?:' + EXTENSIONS + r'))\s*(?=\||\}\})', re.I)
 # catalog.cjs serializes each registered weapon or skin filename in this Lua field.
@@ -22,7 +22,7 @@ class AssetDependencies:
         self.assets = {row['id']: row for row in entries if row['kind'] == 'assets'}
         self.names = {normalized_title_name(row['title'].split(':', 1)[1]): row['id']
                       for row in self.assets.values()}
-        self.prefixes = {'file', 'image', '文件', '檔案', '图片', '圖片', '图像', '圖像'}
+        self.prefixes = {'file', 'media', '媒体', '媒體', 'image', '文件', '檔案', '图片', '圖片', '图像', '圖像'}
         self.prefixes.update(row['title'].split(':', 1)[0].casefold() for row in self.assets.values())
         self.read_text = read_text
         self.direct = {}

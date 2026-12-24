@@ -1,0 +1,122 @@
+return {
+    sheet = { file = "TD2-UI-Y8S1-Modifiers-Icon.png", columns = 8 },
+    ranges = {  },
+    groups = {
+        {
+            title = "全域改装",
+            items = {
+                { uid = "9E75F5EF69159DD4000388AE495333CB", name = "重组", cell = 0, description = "获得根据叠加数值提供不同加成的<span class=\"sd-emphasis\">三个模块</span>。<span class=\"sd-emphasis\">攻击模块</span>能够提升作战效率，<span class=\"sd-emphasis\">防御模块</span>能够提高存活率，而<span class=\"sd-emphasis\">功能模块</span>能够加强国土战略局技能。<br><br>每个模块起始均有<span class=\"sd-emphasis\"> 8 层叠加</span>，并可通过<span class=\"sd-emphasis\">升级</span>主动改装来获得永久提升。装备被动改装则可以<span class=\"sd-emphasis\">进一步调整</span>这些数值，而被动的顺序决定了最终的结果。", maximum = 1 },
+            },
+        },
+        {
+            title = "主动改装",
+            items = {
+                {
+                    uid = "C487423D6978CF050003CC113DDF3E3F",
+                    name = "灯火管制脉冲",
+                    cell = 1,
+                    description = "启用后释放电磁脉冲，在<span class=\"sd-emphasis\"> <b data-levels=\"14 15.5 17 18.5 20\">14 / 15.5 / 17 / 18.5 / 20</b> 米</span>半径范围内<span class=\"sd-emphasis\">摧毁敌方设备</span>并<span class=\"sd-emphasis\">电击</span>所有敌人（基础为 <b>10</b> 米，每层攻击叠加额外增加 <b>0.5</b> 米）。<br><br>冷却时间：<span class=\"sd-emphasis\"> <b>90</b> 秒</span>",
+                    maximum = 5,
+                    stage = 3,
+                    effects = {
+                        { level = 2, text = "将所有基础模块叠加层数永久提升 <span class=\"sd-emphasis\"><b>1</b></span>。" },
+                        { level = 3, text = "将所有基础模块叠加层数永久提升 <span class=\"sd-emphasis\"><b>1</b></span>。灯火管制脉冲的冷却时间<span class=\"sd-emphasis\">降低 <b data-levels=\"14 14 14 17 20\">14 / 17 / 20</b> 秒</span>（每层防御 <b>1</b> 秒）。" },
+                        { level = 4, text = "将所有基础模块叠加层数永久提升 <span class=\"sd-emphasis\"><b>1</b></span>。" },
+                        { level = 5, text = "将所有基础模块叠加层数永久提升 <span class=\"sd-emphasis\"><b>1</b></span>。激活后，范围内的敌人也会<span class=\"sd-emphasis\">受脉冲影响，持续 <b>6</b> 秒</span>（基础 <b>4</b> 秒，每层功能额外增加 <b>0.1</b> 秒）。" },
+                    },
+                },
+                {
+                    uid = "C487423D6979D7520003D3B3B12D2630",
+                    name = "云端装甲",
+                    cell = 2,
+                    description = "启用后为自身及<span class=\"sd-emphasis\"> <b>10</b> 米</span>半径范围内的友方<span class=\"sd-emphasis\">修复装甲</span>，效率为每秒<span class=\"sd-emphasis\"> <b data-levels=\"6.6 7.2 7.8 8.4 9\">6.6 / 7.2 / 7.8 / 8.4 / 9</b>% </span>总装甲值（基础为 <b>5</b>%，每层防御叠加额外增加 <b>0.2</b>%）。此效果总计持续<span class=\"sd-emphasis\"> <b>10</b> </span>秒。<br><br>冷却时间：<span class=\"sd-emphasis\"><b>90</b> 秒</span>",
+                    maximum = 5,
+                    stage = 3,
+                    effects = {
+                        { level = 2, text = "将所有基础模块叠加层数永久提升 <span class=\"sd-emphasis\"><b>1</b></span>。" },
+                        { level = 3, text = "将所有基础模块叠加层数永久提升 <span class=\"sd-emphasis\"><b>1</b></span>。云端装甲的冷却时间<span class=\"sd-emphasis\">降低 <b data-levels=\"14 14 14 17 20\">14 / 17 / 20</b> 秒</span>（每层功能 <b>1</b> 秒）。" },
+                        { level = 4, text = "将所有基础模块叠加层数永久提升 <span class=\"sd-emphasis\"><b>1</b></span>。" },
+                        { level = 5, text = "将所有基础模块叠加层数永久提升 <span class=\"sd-emphasis\"><b>1</b></span>。激活后，范围内的敌人也会<span class=\"sd-emphasis\">受到致盲效果，持续 <b>6</b> 秒</span>（基础 <b>4</b> 秒，每层攻击额外增加 <b>0.1</b> 秒）。" },
+                    },
+                },
+                {
+                    uid = "C487423D69660A970003C9D023B13D4A",
+                    name = "优化/过载",
+                    cell = 3,
+                    description = "启用后降低<span class=\"sd-emphasis\"> <b data-levels=\"36.4 38.8 41.2 43.6 46\">36.4 / 38.8 / 41.2 / 43.6 / 46</b>% </span>自身主动<span class=\"sd-emphasis\">技能冷却时间</span>（基础为 <b>30</b>%，每层功能额外增加 <b>0.8</b>%）。<br><br>冷却时间：<span class=\"sd-emphasis\"><b>90</b> 秒</span>",
+                    maximum = 5,
+                    stage = 3,
+                    effects = {
+                        { level = 2, text = "将所有基础模块叠加层数永久提升 <span class=\"sd-emphasis\"><b>1</b></span>。" },
+                        { level = 3, text = "将所有基础模块叠加层数永久提升 <span class=\"sd-emphasis\"><b>1</b></span>。优化/过载的冷却时间<span class=\"sd-emphasis\">降低 <b data-levels=\"14 14 14 17 20\">14 / 17 / 20</b> 秒</span>（每层攻击 <b>1</b> 秒）。" },
+                        { level = 4, text = "将所有基础模块叠加层数永久提升 <span class=\"sd-emphasis\"><b>1</b></span>。" },
+                        { level = 5, text = "将所有基础模块叠加层数永久提升 <span class=\"sd-emphasis\"><b>1</b></span>。激活后，技能也会<span class=\"sd-emphasis\">超载，持续 <b>9</b> 秒</span>（基础 <b>5</b> 秒，每层防御额外增加 <b>0.2</b> 秒）。" },
+                    },
+                },
+            },
+            note = "数值按三项主动改装等级相同计算。任意一项每升 1 级，三个模块各增加 1 层叠加。",
+        },
+        {
+            title = "被动改装 · 攻击",
+            items = {
+                { uid = "9E75F5EF691B1C660003D806D92260A8", name = "稳定（攻击）", cell = 7, description = "攻击叠加层数被<span class=\"sd-emphasis\">锁定</span>且无法更改。（其基础值仍可通过升级<span class=\"sd-emphasis\">灯火管制脉冲</span>进行提升。）", maximum = 1 },
+                { uid = "9E75F5EF691C33E2001F004E50B0E164", name = "支点（攻击）", cell = 8, description = "最低模块叠加层数提升<span class=\"sd-emphasis\"> <b>15</b> </span>层，攻击叠加层数降低<span class=\"sd-emphasis\"> <b>10</b> </span>层。如果攻击层数已是最低，或防御和功能层数同为最低，则不会产生任何效果。", maximum = 1 },
+                { uid = "9E75F5EF691C3400001F013972A27710", name = "饱和（攻击）", cell = 9, description = "攻击叠加提升<span class=\"sd-emphasis\"> <b>25</b> </span>层，但攻击叠加<span class=\"sd-emphasis\">不再影响属性</span>（武器控制力、爆头伤害、弹匣容量）。", maximum = 1 },
+                { uid = "9E75F5EF691C342A001F02240D2080D2", name = "消耗（攻击）", cell = 10, description = "攻击叠加层数提升<span class=\"sd-emphasis\"> <b>10</b> </span>层，防御和功能叠加层数均降低<span class=\"sd-emphasis\"> <b>5</b> </span>层。", maximum = 1, stage = 3 },
+                { uid = "9E75F5EF691C3442001F030F87FF2622", name = "增幅（攻击）", cell = 11, description = "攻击叠加层数提升<span class=\"sd-emphasis\"> <b>5</b> </span>层。", maximum = 1 },
+                { uid = "9E75F5EF691C345F001F03FA50934C78", name = "转换 2（攻击）", cell = 12, description = "攻击叠加不再影响武器控制力，而是提升<span class=\"sd-emphasis\">弹匣容量</span>，每层攻击叠加的基础提升率为<span class=\"sd-emphasis\"> <b>1</b>%</span>。", maximum = 1 },
+                { uid = "9E75F5EF691B1C2C0003D80420B122F7", name = "拆分（攻击）", cell = 13, description = "攻击叠加层数降低<span class=\"sd-emphasis\"> <b>15</b> </span>层，防御和功能叠加层数均提升<span class=\"sd-emphasis\"> <b>10</b> </span>层。", maximum = 1 },
+                { uid = "9E75F5EF691B1C480003D805B086BD3B", name = "转换 1（攻击）", cell = 14, description = "攻击叠加不再影响武器控制力，而是提升<span class=\"sd-emphasis\">爆头伤害</span>，每层攻击叠加的基础提升率为<span class=\"sd-emphasis\"> <b>3</b>%</span>。", maximum = 1 },
+                { uid = "9E75F5EF691C33AB001EFF638C40C2A6", name = "反转（攻击）", cell = 15, description = "将攻击叠加层数与当前<span class=\"sd-emphasis\">最高模块叠加层数</span><span class=\"sd-emphasis\">交换</span>。如果攻击叠加层数已是最高，或防御和功能层数同为最高，则不会产生任何效果。", maximum = 1 },
+                { uid = "9E75F5EF6981C2120003E70F6A2D55E4", name = "压缩（攻击）", cell = 38, description = "攻击叠加层数降低<span class=\"sd-emphasis\"> <b>10</b></span>，但计算受攻击叠加层数影响的属性时，每层的<span class=\"sd-emphasis\">效果提升 <b>50</b>%</span>。", maximum = 1 },
+            },
+        },
+        {
+            title = "被动改装 · 防御",
+            items = {
+                { uid = "9E75F5EF696A086C00037358DC9E30B6", name = "稳定（防御）", cell = 16, description = "防御叠加层数被<span class=\"sd-emphasis\">锁定</span>且无法更改。（其基础值仍可通过升级<span class=\"sd-emphasis\">云端装甲</span>进行提升。）", maximum = 1 },
+                { uid = "9E75F5EF696A08A30003735A9D10D8B2", name = "支点（防御）", cell = 17, description = "最低模块叠加层数提升<span class=\"sd-emphasis\"> <b>15</b> </span>层，防御叠加层数降低<span class=\"sd-emphasis\"> <b>10</b> </span>层。如果防御层数已是最低，或攻击和功能层数同为最低，则不会产生任何效果。", maximum = 1 },
+                { uid = "9E75F5EF696A08E10003735B47BB8B48", name = "饱和（防御）", cell = 18, description = "防御叠加提升<span class=\"sd-emphasis\"> <b>25</b> </span>层，但防御叠加<span class=\"sd-emphasis\">不再影响属性</span>（装甲、对精英的防御、危害防护）。", maximum = 1 },
+                { uid = "9E75F5EF696A08F50003735C6A8D1889", name = "消耗（防御）", cell = 19, description = "防御叠加层数提升<span class=\"sd-emphasis\"> <b>10</b> </span>层，攻击和功能叠加层数均降低<span class=\"sd-emphasis\"> <b>5</b> </span>层。", maximum = 1, stage = 3 },
+                { uid = "9E75F5EF696A090D0003735D7386A99D", name = "增幅（防御）", cell = 20, description = "防御叠加层数提升<span class=\"sd-emphasis\"> <b>5</b> </span>层。", maximum = 1 },
+                { uid = "9E75F5EF696A09250003735E68483A17", name = "转换 2（防御）", cell = 21, description = "防御叠加不再影响装甲，而是提升<span class=\"sd-emphasis\">危害防护</span>，每层防御叠加的基础提升率为<span class=\"sd-emphasis\"> <b>1</b>%</span>。", maximum = 1 },
+                { uid = "9E75F5EF696A093E0003735FF3321D9D", name = "拆分（防御）", cell = 22, description = "防御叠加层数降低<span class=\"sd-emphasis\"> <b>15</b> </span>层，攻击和功能叠加层数均提升<span class=\"sd-emphasis\"> <b>10</b> </span>层。", maximum = 1 },
+                { uid = "9E75F5EF696A095500037360F1791A22", name = "转换 1（防御）", cell = 23, description = "防御叠加不再影响装甲，而是提升<span class=\"sd-emphasis\">对精英的防御</span>，每层防御叠加的基础提升率为<span class=\"sd-emphasis\"> <b>0.5</b>%</span>。", maximum = 1 },
+                { uid = "9E75F5EF696A088D0003735936A5F6EB", name = "反转（防御）", cell = 24, description = "将防御叠加层数与当前<span class=\"sd-emphasis\">最高模块叠加层数</span><span class=\"sd-emphasis\">交换</span>。如果防御叠加层数已是最高，或攻击和功能层数同为最高，则不会产生任何效果。", maximum = 1 },
+                { uid = "9E75F5EF6981C2240003E7FA95AFC79D", name = "压缩（防御）", cell = 39, description = "防御叠加层数降低<span class=\"sd-emphasis\"> <b>10</b></span>，但计算受防御叠加层数影响的属性时，每层的<span class=\"sd-emphasis\">效果提升 <b>50</b>%</span>。", maximum = 1 },
+            },
+        },
+        {
+            title = "被动改装 · 功能",
+            items = {
+                { uid = "9E75F5EF696A12700003E8A16F0592B0", name = "稳定（功能）", cell = 25, description = "功能叠加层数被<span class=\"sd-emphasis\">锁定</span>且无法更改。（其基础值仍可通过升级<span class=\"sd-emphasis\">优化/过载</span>进行提升。）", maximum = 1 },
+                { uid = "9E75F5EF696A12A00003E8A3040B4E5B", name = "支点（功能）", cell = 26, description = "最低模块叠加层数提升<span class=\"sd-emphasis\"> <b>15</b> </span>层，功能叠加层数降低<span class=\"sd-emphasis\"> <b>10</b> </span>层。如果功能层数已是最低，或攻击和防御层数同为最低，则不会产生任何效果。", maximum = 1 },
+                { uid = "9E75F5EF696A12B50003E8A45E98C71C", name = "饱和（功能）", cell = 27, description = "功能叠加提升<span class=\"sd-emphasis\"> <b>25</b> </span>层，但功能叠加<span class=\"sd-emphasis\">不再影响属性</span>（技能伤害、技能修复、状态效果）。", maximum = 1 },
+                { uid = "9E75F5EF696A12C60003E8A51D4B4E6D", name = "消耗（功能）", cell = 28, description = "功能叠加层数提升<span class=\"sd-emphasis\"> <b>10</b> </span>层，攻击和防御叠加层数均降低<span class=\"sd-emphasis\"> <b>5</b> </span>层。", maximum = 1, stage = 3 },
+                { uid = "9E75F5EF696A12D60003E8A6C3258F6C", name = "增幅（功能）", cell = 29, description = "功能叠加层数提升<span class=\"sd-emphasis\"> <b>5</b> </span>层。", maximum = 1 },
+                { uid = "9E75F5EF696A12FB0003E8A79D0278C5", name = "转换 2（功能）", cell = 30, description = "功能叠加不再影响技能伤害，而是提升<span class=\"sd-emphasis\">状态效果</span>，每层功能叠加的基础提升率为<span class=\"sd-emphasis\"> <b>1</b>%</span>。", maximum = 1 },
+                { uid = "9E75F5EF696A13490003E8A8053AEC5E", name = "拆分（功能）", cell = 31, description = "功能叠加层数降低<span class=\"sd-emphasis\"> <b>15</b> </span>层，攻击和防御叠加层数均提升<span class=\"sd-emphasis\"> <b>10</b> </span>层。", maximum = 1 },
+                { uid = "9E75F5EF696A13620003E8A94245F2B2", name = "转换 1（功能）", cell = 32, description = "功能叠加不再影响技能伤害，而是提升<span class=\"sd-emphasis\">技能修复</span>，每层功能叠加的基础提升率为<span class=\"sd-emphasis\"> <b>1</b>%</span>。", maximum = 1 },
+                { uid = "9E75F5EF696A128F0003E8A2EBA6A2DA", name = "反转（功能）", cell = 33, description = "将功能叠加层数与当前<span class=\"sd-emphasis\">最高模块叠加层数</span><span class=\"sd-emphasis\">交换</span>。如果功能叠加层数已是最高，或攻击和防御层数同为最高，则不会产生任何效果。", maximum = 1 },
+                { uid = "9E75F5EF6981C2370003E8E5BBF158C4", name = "压缩（功能）", cell = 40, description = "功能叠加层数降低<span class=\"sd-emphasis\"> <b>10</b></span>，但计算受功能叠加层数影响的属性时，每层的<span class=\"sd-emphasis\">效果提升 <b>50</b>%</span>。", maximum = 1 },
+            },
+        },
+        {
+            title = "被动改装 · 百搭",
+            items = {
+                { uid = "9E75F5EF696A13B80003E8ACF1348A67", name = "串联", cell = 34, description = "属性和主动改装<span class=\"sd-emphasis\">不再受到</span>最高模块叠加层数的影响，但<span class=\"sd-emphasis\">其数值的一半会被加至另外两种模块层数上</span>。如果有至少两个模块拥有相同的最高叠加层数，则不会产生任何效果。", maximum = 1 },
+                { uid = "9E75F5EF696A13CE0003E8AD9C892691", name = "汇聚", cell = 35, description = "最低叠加层数的模块获得<span class=\"sd-emphasis\">其他两个叠加数值的平均值</span>，但另外两个叠加层数降为<span class=\"sd-emphasis\"> 0 </span>。如果有至少两个模块拥有相同的最低叠加层数，则不会产生任何效果。", maximum = 1 },
+                { uid = "9E75F5EF696A13DF0003E8AE932919FA", name = "平等", cell = 36, description = "所有模块的叠加层数变为<span class=\"sd-emphasis\">中间值</span>。如果中间值模块的叠加层数等同于最大值或最小值，则不会产生任何效果。", maximum = 1 },
+                { uid = "9E75F5EF696A13A40003E8AB23BECA52", name = "无效", cell = 37, description = "将施加于<span class=\"sd-emphasis\">最低模块叠加层数</span>的任何数值变化<span class=\"sd-emphasis\">反转</span>（例如，增加变为减少，反之亦然）。反转被动改装不受影响。", maximum = 1 },
+            },
+        },
+        {
+            title = "敌方改装",
+            items = {
+                { uid = "C487423D691DCD510003BEFE1FDA9ACD", name = "系统吸收", cell = 4, description = "此敌人对你造成伤害时，<span class=\"sd-emphasis\">每次命中减少 <b>2</b> 层</span>所有模块的叠加层数，最大为<span class=\"sd-emphasis\"> <b>20</b> </span>层。效果持续<span class=\"sd-emphasis\"> <b>10</b> 秒</span>（从首次命中起计算）。", maximum = 1 },
+                { uid = "C487423D692EFEF4002967C4505B7087", name = "反转场", cell = 5, description = "此敌人会生成一个<span class=\"sd-emphasis\">半径 <b>7.5</b> 米的作用场</span>，位于其中时，<span class=\"sd-emphasis\">叠加层数最高的模块加成会被反转</span>。消灭该敌人后会对反转场免疫，持续<span class=\"sd-emphasis\"> <b>10</b> 秒</span>。", maximum = 1 },
+                { uid = "C487423D6931A72A0011CC864479988C", name = "阻碍病毒", cell = 6, description = "如果消灭此敌人的方式<span class=\"sd-emphasis\">并非爆头</span>，则随机禁用你的一项被动改装。消灭<span class=\"sd-emphasis\"> <b>3</b> 名敌人</span>（或脱离战斗）后此效果结束。", maximum = 1 },
+            },
+        },
+    },
+}

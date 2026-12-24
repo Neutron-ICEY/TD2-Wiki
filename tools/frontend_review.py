@@ -1,6 +1,6 @@
 """Build the formal Reader and article samples for local front-end review."""
 import argparse
-from datetime import datetime, timezone
+from datetime import datetime, time, timedelta, timezone
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import html
@@ -8,14 +8,34 @@ import json
 from pathlib import Path
 import re
 import shutil
+from urllib.parse import quote
 
+from tools.brand_sets.production import reader_styles
 from tools.equipment.preview import render, relative_images, write_reader_css
 from tools.identity import registry
 from tools.skills.preview import render_citations
 
 ROOT = Path(__file__).resolve().parents[1]
 PREVIEW_DATE = datetime(2026, 12, 9, 4, tzinfo=timezone.utc)
+TOPICS = {row['id']: row['id'] for row in registry(ROOT)
+          if row['kind'] == 'pages' and (row['source'].startswith(('wiki/pages/seasons/', 'wiki/pages/events/',
+                                                                     'wiki/pages/progress/')) or row['id'] == 'map')}
+REWARD_SAMPLES = {
+    'weapon-page-5d4179f1569771580000db08f5a8cf47': 'weapon-acs12',
+    'weapon-page-66db060453393e1e000002ebb2809413': 'weapon-super90',
+    'weapon-page-b0050135685387a20005b6d2f20cfff0': 'weapon-shroud',
+    'weapon-page-b00501356ae87c95001d2fb67e23b83d': 'weapon-august',
+    'weapon-page-5d4179f15698e1580007d236e36faac2': 'weapon-x45',
+    'weapon-page-5d4179f15b72db350001bd552521e246': 'weapon-1886',
+    'exotic-page-b00501356ae8925f00038e3fa871dcd7': 'exotic-forward-observer',
+    'brand-511-tactical': 'brand-511-tactical',
+    'brand-page-346395bc5f16893600033057664d551b': 'brand-belstone',
+    'brand-page-4cdce5b25aab9f7900068a9e05c08900': 'brand-gila',
+    'brand-page-b0050135655387960007d89a8aeda2a1': 'brand-palisade',
+    'gear-set-d1': 'gear-set-d1',
+}
 ARTICLES = {
+    **TOPICS,
     'td2-home': 'home', 'weapon-index': 'weapon-index', 'equipment-index': 'equipment-index',
     'hub-reference': 'hub-reference', 'hub-mechanics': 'hub-mechanics',
     'hub-calculators': 'hub-calculators', 'hub-versions': 'hub-versions',
@@ -184,24 +204,108 @@ def review_images(body):
     return re.sub(r'(?<=[\s"\x27])images/', '../images/', relative_images(body))
 
 
-def document(title, body, styles='', home=False):
+def preview_instant(as_of):
+    instant = as_of if isinstance(as_of, datetime) else datetime.combine(as_of, time())
+    if instant.tzinfo is None:
+        instant = instant.replace(tzinfo=timezone(timedelta(hours=8)))
+    return instant.astimezone(timezone.utc)
+
+
+def preview_runtime(title, instant=None):
     config = {'wgNamespaceNumber': 0, 'wgPageName': title, 'wgAction': 'view', 'wgIsArticle': True,
               'wgUserGroups': ['*'], 'wgUserId': 0, 'wgArticleId': 0}
     preset = json.dumps(config, ensure_ascii=False)
     stub = ('window.mw={config:{get:function(k){return ' + preset + '[k];}},'
             'util:{getUrl:function(){return location.href.split("#")[0];}},hook:function(){return {add:function(){}}}};')
+    if instant is not None:
+        stub += f'Date.now = () => {int(instant.timestamp() * 1000)} + Math.floor(performance.now());'
+    return '<script>' + stub + '</script>'
+
+
+def copy_reader_resources(directory):
+    naming = json.loads((ROOT/'publishing/reader-editor-production.json').read_bytes())['resource_naming']
+    # write_reader_css already localizes TD2Reader.css and its image URLs.
+    sheets = reader_styles(naming)[1:]
+    for row in sheets + naming['enhancements']:
+        shutil.copyfile(ROOT / row['source'], directory / row['file'])
+    return ''.join(f'<link rel="stylesheet" href="{row["file"]}">' for row in sheets)
+
+
+def enhancements(body):
+    # Register the same page-only scripts before Reader handles DOMContentLoaded.
+    scripts = []
+    if 'data-season-section=' in body and any(k in body for k in ('sd-rail', 'sd-tiers', 'sd-all', 'data-levels=')):
+        scripts.append('TD2Season.js')
+    if 'data-progress=' in body:
+        scripts.append('TD2Progress.js')
+    if 'data-map=' in body:
+        scripts.append('TD2Map.js')
+    if 'td2-radio' in body or 'data-spoken=' in body:
+        scripts.append('TD2Comms.js')
+    return ''.join(f'<script src="{file}"></script>' for file in scripts)
+
+
+def reward_samples(entries, *, without_assets=False):
+    """Include linked historical rewards while keeping existing preview URLs stable."""
+    from tools.season_topic.projection import projections
+
+    _, refs = projections(ROOT, entries.values())
+    if not without_assets:
+        refs.check_files()
+    return REWARD_SAMPLES | {key: key for key in sorted(refs.pages - TOPICS.keys() - REWARD_SAMPLES.keys())}
+
+
+def reward_redirects(entries, urls):
+    """Keep named weapon selections when leaving a reward list in either local preview."""
+    for key, row in entries.items():
+        if not key.startswith('weapon-named-'):
+            continue
+        redirect = (ROOT / row['source']).read_text('utf8')
+        match = re.search(r'\[\[([^#\]]+)#([^\]]+)\]\]', redirect)
+        if match and match[1] in urls:
+            urls[row['title']] = urls[match[1]] + '#' + quote(match[2])
+
+
+def topic_styles(source, entries):
+    styles = {row['title']: row for row in entries.values() if row['title'].startswith('Html:')}
+    css = []
+
+    def include(match):
+        row = styles['Html:' + match[1]]
+        css.append((ROOT / row['source']).read_text('utf8'))
+        return ''
+
+    raw = re.sub(r'\{\{#html:([^|{}]+)\|\{\}\s*\}\}', include, MAGIC_WORDS.sub('', source))
+    return raw, ''.join(css)
+
+
+def offline_skin(pages, without_assets, images='images'):
+    """Use local equivalents in the preview only. Explicit skin captures take precedence."""
+    css = pages / 'reader.css'
+    background = 'none' if without_assets else f'url("{images}/TD2-UI-DamageSimulator-Background.png")'
+    sheet = re.sub(r'url\("https://ubi-static-website-hosting-prod\.ubisoft\.com/division2/prod/[^"]+\.png"\)',
+                   background, css.read_text('utf8'))
+    css.write_text(sheet, encoding='utf8')
+    css = pages / 'common.css'
+    sheet = css.read_text('utf8').replace('url("https://fs.huijiwiki.com/www/resources/font/Sansation_Regular.ttf") format("truetype")',
+                                          'local("Sansation")')
+    css.write_text(sheet, encoding='utf8')
+
+
+def document(title, body, styles='', home=False, instant=None, without_assets=False):
     heading = '' if home else '<header id="firstHeading" class="page-header"><h1>' + html.escape(title) + '</h1></header>'
+    background = 'none' if without_assets else 'url("../images/TD2-UI-DamageSimulator-Background.png")'
     return f"""<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>{html.escape(title)}</title>
 <link rel="stylesheet" href="skin.css"><link rel="stylesheet" href="common.css"><link rel="stylesheet" href="reader.css">
 <style>
 body {{margin:0; min-height:100vh; color:#f5f5f5; line-height:1.5; background:#191919}}
 main {{max-width:74rem; margin:auto; padding:clamp(.8rem, 3vw, 2.5rem)}}
-html:has(body.ns-0.action-view) body.ns-0:not(:has(#td2-threat-content,.td2-calculator,#td2-damage-simulator))::before {{background-image:url("../images/TD2-UI-DamageSimulator-Background.png")}}
+html:has(body.ns-0.action-view) body.ns-0:not(:has(#td2-threat-content,.td2-calculator,#td2-damage-simulator))::before {{background-image:{background}}}
 </style>{styles}</head><body class="ns-0 ns-subject action-view sitedir-ltr{' td2-home-page' if home else ''}">
 <main id="wiki-body"><div id="content">{heading}<div id="bodyContent"><div id="mw-content-text" class="mw-content-ltr">
-<div class="mw-parser-output">{body}</div></div></div></div></main><script>{stub}</script>
-<script src="reader.js"></script><script src="preview-collapsible.js"></script></body></html>"""
+<div class="mw-parser-output">{body}</div></div></div></div></main>{preview_runtime(title, instant)}
+<script src="reader.js"></script>{enhancements(body)}<script src="preview-collapsible.js"></script></body></html>"""
 
 
 def site_preview(home, entries, output, urls):
@@ -229,7 +333,7 @@ def site_preview(home, entries, output, urls):
             .replace('</main>', slot('site-footer') + '</main>'))
 
 
-def build(output):
+def build(output, *, as_of=None, without_assets=False):
     from tools.homepage_preview import huiji_snapshot
 
     if output.exists():
@@ -241,20 +345,25 @@ def build(output):
     pages.mkdir()
     entries = {item['id']: item for item in registry(ROOT)}
     styles = {item['title'].split(':',1)[-1]: item for item in entries.values() if item['title'].startswith('Html:')}
-    for row in entries.values():
-        if row['kind'] == 'assets' and (ROOT / row['source']).is_file():
-            shutil.copyfile(ROOT/row['source'], images / Path(row['source']).name)
-    shutil.copyfile(ROOT/'tools/homepage-preview-avatar.png', images/'homepage-preview-avatar.png')
-    write_reader_css(ROOT, pages, images='../images')
+    date = preview_instant(as_of) if as_of else PREVIEW_DATE
+    if not without_assets:
+        for row in entries.values():
+            if row['kind'] == 'assets' and (ROOT / row['source']).is_file():
+                shutil.copyfile(ROOT/row['source'], images / Path(row['source']).name)
+        shutil.copyfile(ROOT/'tools/homepage-preview-avatar.png', images/'homepage-preview-avatar.png')
+    write_reader_css(ROOT, pages, images='../images', without_assets=without_assets)
+    site_css = copy_reader_resources(pages)
     for src,dest in [('wiki/pages/site/Common.css','common.css'),
                      ('ui/brand-sets/brand-sets.js','reader.js'),('tools/equipment/preview-skin.css','skin.css'),
                      ('tests/fixtures/frontend-review/preview-collapsible.js','preview-collapsible.js')]:
         shutil.copyfile(ROOT/src,pages/dest)
-    snapshot = json.loads((ROOT/'tools/homepage-preview-snapshot.json').read_bytes())
+    offline_skin(pages, without_assets, '../images')
+    snapshot = None if without_assets else json.loads((ROOT/'tools/homepage-preview-snapshot.json').read_bytes())
     skills = {key: INSPECTOR_SAMPLES.get(key, key) for key in entries if key.startswith('skill-family-')}
-    ids = ARTICLES | INSPECTOR_SAMPLES | skills
+    ids = ARTICLES | INSPECTOR_SAMPLES | reward_samples(entries, without_assets=without_assets) | skills
     (pages/'skills.json').write_text(json.dumps(list(skills.values())), encoding='utf-8')
     urls = {entries[key]['title']: f'{name}.html' for key,name in ids.items()}
+    reward_redirects(entries, urls)
     urls[entries['site-damage-simulator']['title']] = '../../sim/'
     urls[entries['site-threat-calculator']['title']] = '../../threat/'
     for key, slug in ids.items():
@@ -262,31 +371,35 @@ def build(output):
         home = key == 'td2-home'
         source = (ROOT / row['source']).read_text(encoding='utf-8')
         source = MAGIC_WORDS.sub('', source)
-        source = re.sub(r'\{\{#html:[^|{}]+\|\{\}\s*\}\}', '', source)
+        css = (ROOT / styles[STYLE_PAGES[key]]['source']).read_text(encoding='utf-8') if key in STYLE_PAGES else ''
+        if key not in TOPICS:
+            source = re.sub(r'\{\{#html:[^|{}]+\|\{\}\s*\}\}', '', source)
         if home:
             source = huiji_snapshot(source, snapshot)
         # References expand to a block before MediaWiki's paragraph pass.
-        body = footnotes(MAGIC_WORDS.sub('', render(thumbs(source), output, urls, today=PREVIEW_DATE, page_title=row['title'])))
+        body = footnotes(MAGIC_WORDS.sub('', render(thumbs(source), output, urls, today=date, page_title=row['title'])))
+        if key in TOPICS:
+            body, css = topic_styles(body, entries)
         if key in ARTICLES and slug not in {'home','weapon-index','skill-index','equipment-index'}:
             body = article_markup(body)
         body = review_images(body)
-        css = (ROOT / styles[STYLE_PAGES[key]]['source']).read_text(encoding='utf-8') if key in STYLE_PAGES else ''
-        rendered = document(row['title'], body, styles=css, home=home)
+        rendered = document(row['title'], body, styles=site_css + css, home=home,
+                            instant=date if as_of else None, without_assets=without_assets)
         (pages / (slug + '.html')).write_text(rendered, encoding='utf-8')
         if home:
             (pages / 'site.html').write_text(site_preview(rendered, entries, output, urls), encoding='utf8')
         print(slug,flush=True)
     source = "{{机制页头|赛季=Y8S4 锋矛覆灭|范围=PvE}}\n\n{{TD2提示框|类型=失效|标题=示例：旧规则已改版|说明=下文保留旧版说明。}}\n\n{{机制导航}}"
     body = review_images(render(source,output,urls,page_title='机制组件'))
-    (pages/'mechanic-templates.html').write_text(document('机制组件',body),encoding='utf-8')
+    (pages/'mechanic-templates.html').write_text(document('机制组件',body, styles=site_css, without_assets=without_assets),encoding='utf-8')
 
 
-def bundle(output, simulator):
+def bundle(output, simulator, **options):
     if output.exists():
         raise ValueError('Use a fresh output directory')
     if not simulator.is_relative_to(ROOT/'dist') or not (simulator/'sim/index.html').is_file():
         raise ValueError('Use an assembled Wiki simulator in dist')
-    build(output/'pages')
+    build(output/'pages', **options)
     shutil.copytree(simulator,output,dirs_exist_ok=True)
     for folder, key in [('sim', 'site-damage-simulator-guide'), ('threat', 'site-threat-calculator-guide')]:
         path = output / folder / 'index.html'
@@ -312,6 +425,8 @@ class ReviewHandler(SimpleHTTPRequestHandler):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', required=True, type=Path)
+    parser.add_argument('--as-of', type=datetime.fromisoformat, help='Replay at an ISO time (default zone Beijing)')
+    parser.add_argument('--without-assets', action='store_true', help='Render Reader pages without local images')
     parser.add_argument('--sim-build', type=Path, help='Include the existing Wiki simulator and assemble a comparison bundle')
     parser.add_argument('--serve', type=int, metavar='PORT', help='Serve an existing comparison bundle on loopback')
     args = parser.parse_args()
@@ -321,9 +436,9 @@ def main():
     if args.serve is not None and args.sim_build:
         parser.error('--serve uses an existing bundle')
     if args.sim_build:
-        bundle(output,args.sim_build.resolve())
+        bundle(output, args.sim_build.resolve(), as_of=args.as_of, without_assets=args.without_assets)
     elif args.serve is None:
-        build(output)
+        build(output, as_of=args.as_of, without_assets=args.without_assets)
     else:
         if not (output/'compare.html').is_file() or not (output/'pages/a').is_dir():
             raise ValueError('Select the assembled comparison bundle')

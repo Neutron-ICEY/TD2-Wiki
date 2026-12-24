@@ -37,7 +37,8 @@ def static_module(root, data):
     idx=data['index']
     uid,name,fac,_,bits,*_=idx['units'][idx['start']]
     item=data['d-0'][uid]
-    metric=item.get('ranks',{}).get(idx['roles'][bits&3])
+    ranks=item.get('ranks',{})
+    metric=ranks.get('精英') or ranks.get(idx['roles'][bits&3]) or next(iter(ranks.values()),None)
     title=(idx['factions'][fac][1].get('name') or '未知')+' · '+(idx['names'][name][0] or '未知')
     hero=dict(title=title,text=re.sub('<[^>]*>','',item.get('official') or ''),
               metric='m-'+str((int(metric[1:])+idx['metricsPerFile']-1)//idx['metricsPerFile']) if metric else '')

@@ -1,0 +1,398 @@
+<style>
+.td2-st-detail:not([data-sd-ready]) .sd-objective:target,
+.td2-st-detail .sd-task:target,
+.td2-st-detail .sd-level:target:not([data-sd-paged] .sd-level),
+.td2-st-detail .sd-book .sd-level[data-highlight] { outline: 2px solid #fff; outline-offset: 2px; }
+/* 奖励列表的图标与装备页材料行同一标准：24px 见方，按长边缩放，不裁切 */
+.td2-st-detail .sd-grant > .sd-icon { width: 1.5rem; }
+.td2-st-detail .sd-grant > .sd-icon.sd-look { aspect-ratio: 4 / 3; }
+.td2-st-detail .sd-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem 1rem; margin-bottom: 1rem; }
+#wiki-body .td2-st-detail .sd-head h3 { margin: 0; font-size: 1.75rem; line-height: 1.3; }
+.td2-st-detail .sd-need { color: var(--st-muted); }
+.td2-st-detail .sd-amount { color: #fff; font: 400 1.75rem/1.1 var(--st-num); text-align: right; white-space: nowrap; }
+.td2-st-detail .sd-amount i { color: #6f7276; font-style: normal; }
+.td2-st-detail .sd-guide { margin-top: .6rem; padding: .1rem 0 .1rem 1rem; border-left: 2px solid var(--sd-rule); color: var(--st-soft); }
+
+/* 奖励：不加底色，只作列表 */
+.td2-st-detail .sd-side { display: grid; gap: 1.75rem; align-content: start; }
+#wiki-body .td2-st-detail .sd-rewards h4 { margin: 0 0 .7rem; padding: 0 0 .45rem; border-bottom: 1px solid var(--sd-rule); font-size: 1rem; font-weight: 600; line-height: 1.5; }
+#wiki-body .td2-st-detail .sd-rewards ul { display: grid; gap: .45rem; margin: 0; padding: 0; list-style: none; }
+/* 物品图合集一格为 4:3，圆形图为正方形 */
+.td2-season-topic .sd-look { aspect-ratio: 4 / 3; }
+.td2-season-topic .sd-disc { aspect-ratio: 1; }
+.td2-st-detail .sd-grant { display: inline-flex; align-items: center; gap: .6rem; }
+#wiki-body .td2-st-detail .sd-rewards li { min-height: 1.75rem; margin: 0; padding: 0 0 0 .6rem; border-left: 4px solid var(--tone, transparent); color: var(--st-soft); font-size: .9375rem; line-height: 1.5; }
+.td2-st-detail .sd-quantity { color: #fff; font-size: 1.0625rem; font-family: var(--st-num); white-space: nowrap; }
+.td2-st-detail .sd-count { margin-left: auto; color: var(--st-muted); font-size: .875rem; white-space: nowrap; }
+.td2-st-detail [data-xp="SeasonXP"] :is(.sd-quantity, .sd-grant-name) { color: var(--st-accent); }
+
+/* 改装：全部内容排在一页。线框、角点与图标的位置同游戏，等级数值直接写在说明里 */
+#wiki-body .td2-st-detail .sd-mods > h2 { margin: 0 0 .9rem; }
+.td2-st-detail .sd-mods + .sd-mods { margin-top: 2.75rem; }
+.td2-st-detail .sd-mod-group + .sd-mod-group { margin-top: 1.5rem; }
+#wiki-body .td2-st-detail .sd-mod-group > h3 { margin: 0 0 .6rem; color: var(--st-muted); font-size: 1rem; font-weight: 400; line-height: 1.5; }
+.td2-st-detail .sd-mod-list { display: grid; gap: .75rem; }
+.td2-st-detail .sd-mod { display: grid; min-width: 0; box-sizing: border-box; border: 1px solid var(--st-line); background: var(--st-nodes), var(--st-panel); }
+.td2-st-detail .sd-mod:target { --st-panel: rgb(255 255 255 / .12); }
+.td2-st-detail .sd-mod-head { display: flex; align-items: center; min-width: 0; }
+/* 主动改装的说明较长时，名称留在视野里 */
+@media screen and (min-width: 60rem) { .td2-st-detail [data-kind="active"] .sd-mod-head { position: sticky; top: var(--st-top); } }
+#wiki-body .td2-st-detail .sd-mod h4 { margin: 0; padding: 0; font-weight: 600; line-height: 1.35; }
+.td2-st-detail .sd-unlocked { color: var(--st-muted); font-size: .875rem; line-height: 1.6; }
+.td2-st-detail .sd-mod-body { min-width: 0; }
+#wiki-body .td2-st-detail .sd-copy p { margin: 0; max-width: 46em; font-size: inherit; line-height: inherit; }
+.td2-st-detail .sd-copy > * + :is(p, .sd-facts) { margin-top: .85rem; }
+#wiki-body .td2-st-detail .sd-copy > * + p { margin-top: .85rem; }
+.td2-st-detail :is(.sd-emphasis, .sd-copy b, .sd-upgrades > div > div b) { color: var(--st-accent); }
+.td2-st-detail .sd-effect { padding: .8rem 0; border-top: 1px solid var(--st-line); }
+.td2-st-detail :not(.sd-effect) + .sd-effect { margin-top: 1rem; }
+.td2-st-detail .sd-effect + :not(.sd-effect) { padding-top: .8rem; border-top: 1px solid var(--st-line); }
+#wiki-body .td2-st-detail .sd-effect + p { margin-top: 0; }
+.td2-st-detail .sd-effect:last-child { padding-bottom: 0; }
+.td2-st-detail .sd-effect-name { font-weight: 600; color: #fff; }
+.td2-st-detail .sd-effect-name :is(.sd-emphasis, b) { color: inherit; font-weight: inherit; }
+.td2-st-detail :is(.sd-effect-name > span:last-child, .sd-facts i) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.td2-st-detail .sd-facts { display: flex; flex-wrap: wrap; gap: .2rem 2rem; }
+.td2-st-detail .sd-facts > div { display: flex; align-items: baseline; gap: .6rem; }
+.td2-st-detail .sd-facts > div > span { color: var(--st-muted); font-size: .9375rem; }
+.td2-st-detail .sd-facts > div > b { font-weight: 400; }
+#wiki-body .td2-st-detail .sd-note { margin: .9rem 0 0; color: var(--st-muted); font-size: .9375rem; }
+#wiki-body .td2-st-detail .sd-mod h5 { display: flex; gap: .75rem; align-items: baseline; margin: 0; padding: 0 0 .5rem; font-size: 1rem; font-weight: 600; line-height: 1.5; }
+.td2-st-detail .sd-mod h5 span { color: var(--st-muted); font-size: .875rem; font-weight: 400; }
+
+/* 全域改装：一行，图标与名称在左，说明在右 */
+.td2-st-detail [data-kind="global"] .sd-mod { grid-template-columns: 19rem minmax(0, 1fr); }
+.td2-st-detail [data-kind="global"] .sd-mod-head { flex-direction: column; justify-content: center; gap: .9rem; padding: 2rem 1.25rem; border-right: 1px solid var(--st-line); text-align: center; }
+.td2-st-detail [data-kind="global"] .sd-mod-head > .sd-icon { width: 7rem; }
+#wiki-body .td2-st-detail [data-kind="global"] h4 { font-size: 1.75rem; }
+.td2-st-detail [data-kind="global"] .sd-mod-body { align-self: center; padding: 1.75rem 2rem 1.9rem; }
+.td2-st-detail [data-kind="global"] .sd-copy { font-size: 1.0625rem; line-height: 1.85; }
+/* 主动改装：每项一行 */
+.td2-st-detail [data-kind="active"] .sd-mod { grid-template-columns: 19rem minmax(0, 1fr); }
+.td2-st-detail [data-kind="active"] .sd-mod-head { align-self: start; gap: 1rem; padding: 1.35rem 1.25rem; }
+.td2-st-detail [data-kind="active"] .sd-mod-head > .sd-icon { width: 4rem; }
+#wiki-body .td2-st-detail [data-kind="active"] h4 { font-size: 1.3125rem; }
+.td2-st-detail [data-kind="active"] .sd-mod-body { padding: 1.35rem 2rem 1.5rem; border-left: 1px solid var(--st-line); }
+.td2-st-detail [data-kind="active"] .sd-copy { line-height: 1.8; }
+.td2-st-detail :is([data-kind="global"], [data-kind="active"]) .sd-effect { display: grid; grid-template-columns: 9rem minmax(0, 1fr); }
+/* 被动与敌方改装：两列 */
+.td2-st-detail :is([data-kind="passive"], [data-kind="enemy"]) .sd-mod-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.td2-st-detail :is([data-kind="passive"], [data-kind="enemy"]) .sd-mod { align-content: start; padding: 1rem 1.25rem 1.1rem 5.25rem; border: 0; background: var(--st-panel); position: relative; }
+.td2-st-detail :is([data-kind="passive"], [data-kind="enemy"]) .sd-mod-head > .sd-icon { position: absolute; top: 1.1rem; left: 1.1rem; width: 3rem; }
+.td2-st-detail :is([data-kind="passive"], [data-kind="enemy"]) .sd-mod-head > div { display: flex; flex: 1; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1rem; }
+#wiki-body .td2-st-detail :is([data-kind="passive"], [data-kind="enemy"]) h4 { font-size: 1.0625rem; line-height: 1.6; }
+.td2-st-detail :is([data-kind="passive"], [data-kind="enemy"]) .sd-copy { margin-top: .2rem; color: var(--st-soft); font-size: .9375rem; line-height: 1.75; }
+.td2-st-detail [data-kind="enemy"] .sd-effect { padding: .6rem 0; }
+
+/* 正好三项时三项同一行 */
+@container topic (min-width: 50.01rem) { .td2-st-detail :is([data-kind="passive"], [data-kind="enemy"]) .sd-mod-list:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* 增强轨道：五段并排，与游戏的轨道相同 */
+.td2-st-detail :is(.sd-mechanic, .sd-upgrades) { margin-top: 1.5rem; }
+.td2-st-detail .sd-ranges { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.td2-st-detail .sd-range { padding: .1rem .75rem; font-size: .875rem; line-height: 1.5; }
+.td2-st-detail .sd-range:first-child { padding-left: 0; }
+.td2-st-detail .sd-range + .sd-range { border-left: 1px solid var(--st-line); }
+.td2-st-detail .sd-range > b { display: block; margin-bottom: .3rem; color: #fff; font: 400 1.25rem/1.3 var(--st-num); }
+.td2-st-detail .sd-range > div + div { margin-top: .35rem; }
+.td2-st-detail .sd-range span { display: block; color: var(--st-muted); }
+.td2-st-detail .sd-range strong { color: var(--st-accent); font-weight: 400; white-space: nowrap; }
+/* 主动改装升级后追加的效果 */
+.td2-st-detail .sd-upgrades > div { display: grid; grid-template-columns: 5rem minmax(0, 1fr); align-items: baseline; padding: .5rem 0; border-top: 1px solid var(--st-line); line-height: 1.75; }
+.td2-st-detail .sd-upgrades > div > b { color: #fff; font: 400 1.1875rem/1.4 var(--st-num); white-space: nowrap; }
+.td2-st-detail .sd-upgrades > div > b i { color: #6f7276; font-style: normal; }
+.td2-st-detail .sd-upgrades small { color: var(--st-muted); font-size: .8125rem; }
+
+/* 旅程：每项目标一个线框，右侧是调暗的目标类型图标 */
+#wiki-body .td2-st-detail.sd-narrow .sd-picker a { justify-content: center; min-height: 3.5rem; padding: 0; font: 400 1.375rem/1 var(--st-num); }
+.td2-st-detail .sd-stage { display: grid; grid-template-columns: minmax(0, 1fr) 16.5rem; grid-template-rows: max-content 1fr; align-items: start; column-gap: 2.5rem; }
+.td2-st-detail .sd-stage > .sd-side { grid-area: 1 / 2 / 3; }
+.td2-st-detail .sd-stage > .sd-guide { grid-column: 1 / -1; }
+.td2-st-detail .sd-stage > .sd-head,
+#wiki-body .td2-st-detail .sd-stage .sd-side h4 { display: flex; align-items: center; min-height: 3.5rem; margin: 0 0 .5rem; box-sizing: border-box; padding: 0; }
+.td2-st-detail .sd-stage .sd-side { gap: 1rem; }
+.td2-st-detail .sd-objectives { display: grid; grid-template-columns: minmax(0, 1fr); gap: .6rem; }
+.td2-st-detail .sd-objective { display: grid; grid-template-columns: minmax(2.5rem, max-content) minmax(0, 1fr) auto; align-items: center; gap: 0 .875rem; min-height: 4.75rem; box-sizing: border-box; padding: .65rem 1rem; border: 1px solid var(--st-line); background: var(--st-nodes), var(--st-panel); font-size: 1.0625rem; }
+.td2-st-detail .sd-stage .sd-objective { grid-template-columns: var(--sd-count-width, 2.7rem) minmax(0, 1fr) auto; }
+.td2-st-detail .sd-stage .sd-large-count { --sd-count-width: 4.25rem; }
+.td2-st-detail .sd-stage .sd-amount { display: block; font-size: 1.625rem; font-variant-numeric: tabular-nums; text-align: right; }
+.td2-st-detail .sd-condition { line-height: 1.5; }
+.td2-st-detail .sd-goal > .sd-objective-detail:not(:empty) { margin: 0 1rem .5rem; padding-block: .625rem; }
+#wiki-body .td2-st-detail .sd-goal .sd-objective-detail h4 { display: block; min-height: 0; margin: 0 0 .25rem; font-size: .875rem; font-weight: 400; color: var(--st-muted); border: 0; }
+#wiki-body .td2-st-detail .sd-goal .sd-objective-detail ul { display: flex; flex-wrap: wrap; gap: .45rem 1.25rem; }
+.td2-st-detail .sd-kind { display: flex; align-items: center; gap: .9rem; color: var(--st-muted); font-size: .875rem; }
+.td2-st-detail .sd-kind .sd-icon { width: 2.75rem; opacity: .2; }
+.td2-st-detail .sd-kind > span:not(.sd-icon) { order: -1; }
+#wiki-body .td2-st-detail .sd-select-goal { display: block; margin: 0; padding: 0; background: none; border: none; box-shadow: none; cursor: pointer; }
+@media screen {
+  .td2-st-detail[data-sd-ready] .sd-stage .sd-objective { cursor: pointer; }
+  .td2-st-detail[data-sd-ready] .sd-stage .sd-objective:hover { background: var(--st-nodes), var(--st-hover); }
+  #wiki-body .td2-st-detail .sd-stage .sd-objective[data-selected] { background: var(--td2-navbox-selected); border-color: transparent; }
+  #wiki-body .td2-st-detail .sd-objective[data-selected],
+  #wiki-body .td2-st-detail .sd-objective[data-selected] :is(.sd-amount, .sd-kind, .sd-condition, a, span) { color: #000; text-shadow: none; }
+  #wiki-body .td2-st-detail .sd-stage .sd-objective a { transition: none; }
+  #wiki-body .td2-st-detail .sd-objective[data-selected] a { border-color: currentColor; }
+  .td2-st-detail .sd-objective[data-selected] .sd-kind .sd-icon { opacity: 1; filter: brightness(0); }
+  #wiki-body .td2-st-detail .sd-objective:has(.sd-select-goal:focus-visible) { outline: 2px solid #fff; outline-offset: 2px; }
+  #wiki-body .td2-st-detail .sd-objective .sd-select-goal:focus-visible { outline: none; }
+}
+/* 只有能播放溢出条件时才限制行高，打印和减少动态效果保留完整正文。 */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .td2-st-detail[data-sd-motion] .sd-objective:not([data-selected]) { height: 4.75rem; }
+  .td2-st-detail[data-sd-motion] .sd-objective:not([data-selected]) .sd-objective-text { max-height: 3em; overflow: clip; }
+  .td2-st-detail[data-sd-ready] .sd-goal > .sd-objective-detail { display: none; }
+}
+
+/* 奖励格：图与文字的高度固定，横幅压在图的上缘，所有格子一样高、上下对齐。
+   季票格的底色取第一项奖励的品质，等级写在图的左下角。图按游戏的取景显示，不放大到边框。 */
+.td2-st-detail :is(.sd-pass, .sd-pages, .sd-page) { display: grid; gap: .75rem; }
+.td2-st-detail .sd-page { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.td2-st-detail .sd-level { display: grid; position: relative; grid-template: 10.75rem 1fr / minmax(0, 1fr); min-width: 0; }
+.td2-st-detail .sd-cell { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); min-width: 0; border-top: 1px solid var(--st-line); }
+.td2-st-detail .sd-cell > .sd-face { min-height: 3.25rem; padding: 0; }
+.td2-st-detail .sd-cell > .sd-items { min-height: 0; }
+.td2-st-detail .sd-book .sd-cell { grid-template-columns: 2.5rem minmax(0, 1fr); }
+.td2-st-detail:not([data-sd-ready]) .sd-book .sd-cell > .sd-items { padding: .4rem .5rem; font-size: .875rem; line-height: 1.3; }
+.td2-st-detail .sd-all > .sd-cell:first-child { display: none; }
+.td2-st-detail .sd-band { position: absolute; z-index: 1; inset: 0 0 auto; padding: 0 .75rem; color: #000; background: #f2f2f2; font-size: .8125rem; font-weight: 600; line-height: 1.5rem; }
+.td2-st-detail .sd-band[data-band="premium"] { background: #e8b23c; }
+.td2-st-detail .sd-face { position: relative; box-sizing: border-box; padding-top: 1.25rem; display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; overflow: hidden; background: linear-gradient(to bottom, color-mix(in srgb, var(--tone, #a6a6a6) 58%, #000), rgb(0 0 0 / .25) 92%) #0b0d10; }
+.td2-st-detail .sd-picture { width: 100%; max-width: 16rem; aspect-ratio: 2; }
+.td2-st-detail .sd-single { width: 100%; max-width: 16rem; line-height: 0; }
+.td2-st-detail .sd-single:not(.sd-art) { width: 85%; max-width: 13.6rem; }
+.td2-st-detail .sd-single:not(.sd-art) img { display: block; margin: auto; max-width: 100%; height: auto; }
+.td2-st-detail .sd-single.sd-disc { width: 44%; max-width: 7rem; }
+.td2-st-detail .sd-single.sd-patch { width: 70%; }
+.td2-st-detail .sd-mark { position: absolute; left: .7rem; bottom: .55rem; color: #fff; font: 400 1.75rem/1 var(--st-num); text-shadow: 0 0 .35rem #000; }
+.td2-st-detail .sd-items { box-sizing: border-box; min-height: 4rem; padding: .6rem .75rem .65rem; background: var(--st-panel); font-size: .9375rem; line-height: 1.375rem; }
+.td2-st-detail .sd-items small { display: block; color: var(--st-muted); font-size: .8125rem; }
+.td2-st-detail .sd-items b { font-weight: 400; white-space: nowrap; }
+/* 多重奖励：角标写明还有几项。脚本可用时点开浮层，否则（以及打印时）其余几项列在格子下方 */
+#wiki-body .td2-st-detail .sd-plus { position: absolute; right: 0; bottom: 0; min-width: 2.25rem; padding: .25rem .6rem; border: 0; border-radius: 0; box-shadow: none; background: rgb(8 9 11 / .78); color: #fff; font: 400 1.25rem/1.3 var(--st-num); text-align: center; }
+#wiki-body .td2-st-detail button.sd-plus { cursor: pointer; }
+.td2-st-detail .sd-level:has(> .sd-face > button.sd-plus) { cursor: pointer; }
+.td2-st-detail .sd-level:has(> .sd-face > button.sd-plus):hover { outline: 1px solid rgb(255 255 255 / .7); }
+/* 活动的奖励格：顶端是条件，名称旁是品质色条 */
+.td2-st-detail .sd-step { grid-template-rows: auto 8.5rem 1fr; background: var(--st-panel); }
+.td2-st-detail .sd-step-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem; padding: .55rem .75rem .4rem; border-bottom: 1px solid var(--st-line); }
+.td2-st-detail .sd-step-head > span { color: var(--st-muted); font: 400 .9375rem/1.5 var(--st-num); white-space: nowrap; }
+.td2-st-detail .sd-step-head > b { display: inline-flex; align-items: center; gap: .3rem; color: #fff; font-size: 1rem; font-weight: 600; line-height: 1.4; white-space: nowrap; }
+.td2-st-detail .sd-step-head .sd-icon { width: 1rem; }
+.td2-st-detail .sd-step .sd-face { padding: 0; background: none; }
+.td2-st-detail .sd-step .sd-items { border-left: 4px solid var(--tone, rgb(255 255 255 / .3)); background: linear-gradient(100deg, color-mix(in srgb, var(--tone, #fff0) 24%, transparent), transparent 75%); }
+.td2-st-detail .sd-items .sd-alternate { color: var(--st-muted); font-size: .8125rem; }
+.td2-st-detail .sd-page:has(.sd-alternate) .sd-items { min-height: 5.25rem; }
+
+/* 猎捕：周次列表 */
+.td2-st-detail .sd-target { padding: 0 0 1rem; }
+.td2-st-detail .sd-target > span { display: block; color: var(--st-muted); font-size: .875rem; }
+.td2-st-detail .sd-target strong { font-size: 1.3125rem; font-weight: 600; line-height: 1.4; }
+.td2-st-detail .sd-week-day { color: var(--st-muted); font-size: .875rem; }
+.td2-st-detail .sd-picker a[data-hvt] .sd-week { font-weight: 600; }
+#wiki-body .td2-st-detail .sd-picker a[data-future]:not([aria-current], :hover) { color: #85878b; }
+.td2-st-detail .sd-picker a[data-future]:not([aria-current]) .sd-week-day { color: #85878b; }
+#wiki-body .td2-st-detail .sd-picker a[data-live] { box-shadow: inset 3px 0 var(--td2-navbox-selected); }
+#wiki-body .td2-st-detail .sd-picker a[data-live] .sd-week-day { color: var(--st-accent); }
+#wiki-body .td2-st-detail .sd-picker a[aria-current] .sd-week-day { color: #000; font-weight: 400; }
+.td2-st-detail .sd-picker .sd-rail > button { margin-bottom: .6rem; }
+/* 周次标记与游戏时间轴相同：圆为侦察，方为高价值目标周 */
+.td2-st-detail .sd-picker .sd-rail:has(.sd-week) { position: relative; }
+#wiki-body .td2-st-detail .sd-picker :is(a:has(.sd-week), .sd-rail > button) { position: relative; padding-left: 2.4rem; }
+.td2-st-detail .sd-rail > button::before { content: ""; position: absolute; left: .95rem; top: 50%; width: .625rem; height: .5rem; margin-top: -.25rem; background: linear-gradient(currentColor, currentColor) 0 0 / 100% 1.5px, linear-gradient(currentColor, currentColor) 0 50% / 100% 1.5px, linear-gradient(currentColor, currentColor) 0 100% / 100% 1.5px; background-repeat: no-repeat; }
+.td2-st-detail .sd-picker a:has(.sd-week)::before { content: ""; position: absolute; left: .95rem; top: 50%; width: .625rem; height: .625rem; margin-top: -.3125rem; box-sizing: border-box; border: 1.5px solid currentColor; border-radius: 50%; }
+.td2-st-detail .sd-picker a[data-hvt]:has(.sd-week)::before { border-radius: 0; }
+.td2-st-detail .sd-picker a:has(.sd-week)::after { content: ""; position: absolute; left: calc(.95rem + .3125rem - .5px); top: calc(50% + .3125rem); width: 1px; height: calc(100% - .625rem); background: rgb(255 255 255 / .3); pointer-events: none; }
+.td2-st-detail .sd-picker a:nth-last-of-type(1)::after { content: none; }
+
+/* 猎捕：情报 → 目标 → 通讯 → 奖励 */
+.td2-st-detail .sd-dossier { position: absolute; top: 0; right: 0; width: 66%; height: 15rem; overflow: hidden; pointer-events: none; }
+.td2-st-detail .sd-dossier :not(img) { display: block; height: 100%; }
+.td2-st-detail .sd-dossier img { display: block; width: 100% !important; height: 100% !important; object-fit: cover; object-position: 50% 32%; opacity: .75;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 55%), linear-gradient(#000 50%, transparent); -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 55%), linear-gradient(#000 50%, transparent); mask-composite: intersect; }
+.td2-st-detail .sd-dossier .td2-icon-placeholder { display: none; }
+.td2-st-detail .sd-scout { position: relative; }
+.td2-st-detail .sd-brief { display: flex; flex-direction: column; justify-content: center; min-height: 14rem; box-sizing: border-box; padding: 0 46% 0 0; }
+#wiki-body .td2-st-detail .sd-brief h3 { margin: 0; font-size: 2.25rem; line-height: 1.3; }
+.td2-st-detail .sd-intel { margin-top: .6rem; color: var(--st-soft); line-height: 1.8; text-wrap: pretty; }
+.td2-st-detail .sd-timing { display: flex; gap: .6rem; color: var(--st-muted); font-size: .875rem; }
+.td2-st-detail [data-future] .sd-timing { color: var(--st-accent); }
+.td2-st-detail .sd-tasks { display: grid; gap: .6rem; margin-top: 1rem; }
+.td2-st-detail .sd-task { display: grid; grid-template-columns: 2rem minmax(0, 1fr) auto; gap: 0 1rem; align-items: center; min-height: 6rem; box-sizing: border-box; padding: 1rem 1.5rem 1rem 1.25rem; border: 1px solid var(--st-line); background: var(--st-nodes), var(--st-panel); }
+.td2-st-detail .sd-number { color: var(--st-muted); font: 400 1.25rem/1 var(--st-num); }
+.td2-st-detail .sd-answer { font-size: 1.3125rem; line-height: 1.5; }
+.td2-st-detail .sd-answer strong { font-weight: 600; }
+.td2-st-detail .sd-clue { margin-top: .15rem; color: var(--st-muted); font-size: .9375rem; }
+.td2-st-detail .sd-task .sd-amount { font-size: 2.25rem; }
+.td2-st-detail .sd-scout > .td2-radio { margin: 2.5rem 0 0; }
+.td2-st-detail .sd-scout > .sd-side { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem; margin-top: 2.75rem; }
+
+@container topic (max-width: 62rem) {
+  .td2-st-detail .sd-stage { grid-template-columns: minmax(0, 1fr); }
+  .td2-st-detail .sd-stage > .sd-side { grid-area: auto; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); margin-top: 1.25rem; }
+  .td2-st-detail .sd-brief { padding-right: 40%; }
+}
+@container topic (max-width: 50rem) {
+  .td2-st-detail[data-season-section="manhunt"] .sd-picker .sd-rail { display: block; columns: 10rem; column-gap: .5rem; }
+  #wiki-body .td2-st-detail .sd-picker a:has(.sd-week) {
+    break-inside: avoid; flex-wrap: wrap; gap: 0 .3rem; padding-inline: 1.875rem .35rem; font-size: .875rem; white-space: nowrap;
+  }
+  .td2-st-detail .sd-week-day { margin-left: auto; }
+  .td2-st-detail [data-kind="global"] .sd-mod, .td2-st-detail [data-kind="active"] .sd-mod { grid-template-columns: minmax(0, 1fr); }
+  .td2-st-detail [data-kind="global"] .sd-mod-head { flex-direction: row; justify-content: flex-start; padding: 1.25rem 1.25rem 0; border: 0; text-align: left; }
+  .td2-st-detail [data-kind="global"] .sd-mod-head > .sd-icon { width: 4.5rem; }
+  .td2-st-detail [data-kind="active"] .sd-mod-head { padding-bottom: 0; }
+  .td2-st-detail :is([data-kind="global"], [data-kind="active"]) .sd-mod-body { padding: 1rem 1.25rem 1.25rem; border: 0; }
+  .td2-st-detail .sd-page { gap: .5rem; }
+}
+@container topic (min-width: 40.01rem) and (max-width: 50rem) {
+  .td2-st-detail .sd-step-head { padding-inline: .6rem; }
+  .td2-st-detail .sd-step-head > b { font-size: .9375rem; }
+}
+@container topic (max-width: 40rem) {
+  .td2-st-detail .sd-page { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .td2-st-detail .sd-step-head { gap: .25rem; padding-inline: .6rem; }
+  .td2-st-detail .sd-step-head > span { font-size: .8125rem; }
+  .td2-st-detail .sd-step-head > b { font-size: .8125rem; }
+  .td2-st-detail .sd-step-head > b:only-child { font-size: .875rem; white-space: normal; }
+  .td2-st-detail .sd-objective { gap: 0 .5rem; padding: .55rem .625rem; font-size: 1rem; }
+  .td2-st-detail .sd-stage .sd-amount { font-size: 1.375rem; }
+  .td2-st-detail .sd-stage .sd-objectives { --sd-count-width: 2.35rem; }
+  .td2-st-detail .sd-stage .sd-large-count { --sd-count-width: 3.625rem; }
+  .td2-st-detail .sd-kind { flex-direction: column; gap: .1rem; font-size: .75rem; }
+  .td2-st-detail .sd-kind .sd-icon { width: 1.75rem; opacity: .4; }
+  .td2-st-detail .sd-kind > span:not(.sd-icon) { order: 1; }
+  .td2-st-detail :is([data-kind="passive"], [data-kind="enemy"]) .sd-mod-list { grid-template-columns: minmax(0, 1fr); }
+  .td2-st-detail :is([data-kind="passive"], [data-kind="enemy"]) .sd-mod { padding: .9rem 1rem 1rem 4.25rem; }
+  .td2-st-detail :is([data-kind="passive"], [data-kind="enemy"]) .sd-mod-head > .sd-icon { left: .8rem; width: 2.75rem; }
+  .td2-st-detail :is([data-kind="global"], [data-kind="active"]) .sd-effect { grid-template-columns: minmax(0, 1fr); }
+  .td2-st-detail .sd-ranges { grid-template-columns: minmax(0, 1fr); }
+  .td2-st-detail .sd-range { padding: .5rem 0; display: grid; grid-template-columns: 2rem repeat(2, minmax(0, 1fr)); gap: 0 .5rem; }
+  .td2-st-detail .sd-range + .sd-range { border: solid var(--st-line); border-width: 1px 0 0; }
+  .td2-st-detail .sd-range > div + div { margin: 0; }
+  .td2-st-detail .sd-upgrades > div { grid-template-columns: 4.25rem minmax(0, 1fr); }
+  .td2-st-detail .sd-dossier { width: 100%; opacity: .5; }
+  .td2-st-detail .sd-brief { min-height: 11rem; padding: 0; }
+  #wiki-body .td2-st-detail .sd-brief h3 { font-size: 1.75rem; }
+  .td2-st-detail .sd-task { grid-template-columns: 1.25rem minmax(0, 1fr) auto; gap: 0 .75rem; min-height: 0; padding: .85rem .9rem; }
+  .td2-st-detail .sd-answer { font-size: 1.125rem; }
+  .td2-st-detail .sd-task .sd-amount { font-size: 1.625rem; }
+  .td2-st-detail .sd-scout > .sd-side { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+}
+
+@media screen {
+  /* 展开的多重奖励：每项奖励各成一格，与网格对齐，盖在旁边的格子上，其余格子退暗 */
+  .td2-st-detail[data-sd-ready] .sd-all { display: none; }
+  .td2-st-detail[data-sd-ready] [data-open] > .sd-all {
+    position: absolute; z-index: 3; top: 0; left: calc(var(--shift) * (-100% - var(--gap))); width: calc(var(--span) * 100% + (var(--span) - 1) * var(--gap)); min-height: 100%;
+    display: grid; grid-template-columns: repeat(var(--span), minmax(0, 1fr)); gap: var(--gap); background: #0b0d10; box-shadow: 0 0 0 var(--gap) #0b0d10, 0 1rem 3rem var(--gap) rgb(0 0 0 / .8); cursor: auto;
+  }
+  .td2-st-detail[data-sd-ready] .sd-all > .sd-cell { display: grid; grid-template: 10.75rem 1fr / minmax(0, 1fr); border: 0; }
+  .td2-st-detail .sd-page[data-spread] > .sd-level:not([data-open]) { opacity: .4; }
+  @media (prefers-reduced-motion: no-preference) {
+    .td2-st-detail .sd-page > .sd-level { transition: opacity 140ms ease; }
+    .td2-st-detail[data-sd-ready] [data-open] > .sd-all > .sd-cell { animation: td2-spread 180ms ease-out; }
+    @keyframes td2-spread { from { opacity: 0; transform: translateX(-1.5rem); } }
+  }
+  .td2-st-detail[data-sd-ready] .sd-cell > .sd-face { padding-top: 1.25rem; }
+  .td2-st-detail[data-sd-ready] .sd-cell > .sd-items { min-height: 4rem; }
+  .td2-st-detail [data-sd-skip] { display: none !important; }
+  .td2-st-detail[data-sd-ready] .sd-scout:not([data-future]) .sd-timing { display: none; }
+
+  /* 全部周次：每周一行标题和三项目标 */
+  .td2-st-detail[data-sd-all] :is(.sd-dossier, .sd-intel, .sd-number), .td2-st-detail[data-sd-all] .sd-scout > :is(.sd-side, .td2-radio) { display: none; }
+  .td2-st-detail[data-sd-all] .sd-scout { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 0 1.5rem; margin: 0; padding: 1.25rem 0; border-top: 1px solid var(--sd-rule); }
+  .td2-st-detail[data-sd-all] .sd-scout:first-of-type { border-top-color: var(--a-l-heavy, rgb(255 255 255 / .451)); }
+  .td2-st-detail[data-sd-all] .sd-brief { display: block; min-height: 0; padding: 0; }
+  #wiki-body .td2-st-detail[data-sd-all] .sd-brief h3 { font-size: 1.125rem; line-height: 2rem; }
+  .td2-st-detail[data-sd-all] .sd-tasks { gap: 0; margin: 0; }
+  .td2-st-detail[data-sd-all] .sd-task { grid-template-columns: minmax(0, 1fr) auto; min-height: 2rem; padding: .15rem 0; border: 0; background: none; }
+  .td2-st-detail[data-sd-all] .sd-answer { font-size: 1rem; }
+  .td2-st-detail[data-sd-all] .sd-answer strong { font-weight: 400; }
+  .td2-st-detail[data-sd-all] .sd-task .sd-amount { font-size: 1.1875rem; }
+  @container topic (max-width: 40rem) {
+    .td2-st-detail[data-sd-all] .sd-scout { grid-template-columns: minmax(0, 1fr); }
+  }
+}
+@media print {
+  .td2-st-detail .sd-book .sd-level { grid-template-rows: 8.5rem 1fr; }
+  .td2-st-detail .sd-book .sd-items { padding: .4rem .5rem; font-size: .875rem; line-height: 1.35; }
+  .td2-st-detail .sd-book .sd-page { gap: .5rem; }
+  .td2-st-detail .sd-condition { transform: none !important; }
+  .td2-st-detail .sd-stage { display: block; }
+  .td2-st-detail .sd-goal { break-inside: avoid; }
+  .td2-st-detail .sd-objectives { display: block; }
+  .td2-st-detail .sd-stage .sd-side { margin-top: 1rem; }
+  #wiki-body .td2-st-detail .sd-plus { display: none; }
+  #wiki-body .td2-st-detail :is(.sd-picker button, .sd-dossier) { display: none; }
+  .td2-st-detail :is(.sd-task, .sd-mod, .sd-objective, .sd-level) { break-inside: avoid; }
+  .td2-st-detail .sd-split, .td2-st-detail.sd-narrow .sd-split { display: block; }
+  .td2-st-detail .sd-brief { min-height: 0; padding: 0; }
+}
+
+/* 无脚本时季票各组均可通过锚点到达。 */
+.td2-st-detail .sd-pass { grid-template-columns: minmax(0, 1fr); }
+.td2-st-detail .sd-tiers { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; }
+#wiki-body .td2-st-detail .sd-tiers a {
+  display: grid; place-items: center; min-height: 2.25rem; line-height: 1.25; font-size: .875rem; color: var(--st-soft);
+  white-space: nowrap; text-decoration: none; background: var(--st-panel);
+}
+#wiki-body .td2-st-detail .sd-tiers a:hover { color: #fff; background: var(--st-hover); }
+#wiki-body .td2-st-detail .sd-tiers a[aria-current] { color: #000; font-weight: 600; background: var(--td2-navbox-selected); }
+/* 季票刻度有完整的命中区，只有细线着色。分页前各级均能由正文锚点直接到达。 */
+@media screen {
+  .td2-st-detail .sd-book[data-sd-paged] { grid-template-columns: 1.5rem minmax(0, 1fr); gap: .65rem .5rem; }
+  .td2-st-detail .sd-pager { grid-column: 1 / -1; display: flex; align-items: center; justify-content: flex-end; gap: .5rem; padding-bottom: .3rem; border-bottom: 1px solid var(--st-line); }
+  .td2-st-detail .sd-pager span { color: #fff; font: 400 1.125rem/1.25 var(--st-num); font-variant-numeric: tabular-nums; }
+  .td2-st-detail .sd-pager button { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; margin: 0; padding: 0; background: none; border: 0; color: var(--st-soft); font: 1.625rem/1 Arial, sans-serif; cursor: pointer; }
+  .td2-st-detail .sd-pager button:disabled { opacity: .28; cursor: default; }
+  .td2-st-detail .sd-pager button:enabled:hover { color: #fff; background: var(--st-hover); }
+  .td2-st-detail [data-sd-paged] .sd-pages { display: block; min-width: 0; }
+  .td2-st-detail [data-sd-paged] .sd-tiers { grid-template-columns: 1fr; grid-auto-rows: 1fr; gap: .35rem; align-self: center; height: min(80%, 20rem); }
+  #wiki-body .td2-st-detail [data-sd-paged] .sd-tiers a { display: flex; justify-content: center; align-items: center; min-height: 0; font-size: 0; color: rgb(255 255 255 / .4); background: none; }
+  #wiki-body .td2-st-detail [data-sd-paged] .sd-tiers a::before { content: ""; width: 3px; height: 100%; background: currentColor; }
+  #wiki-body .td2-st-detail [data-sd-paged] .sd-tiers a:hover { color: #fff; }
+  #wiki-body .td2-st-detail [data-sd-paged] .sd-tiers a[aria-current] { color: var(--st-accent); }
+  #wiki-body .td2-st-detail [data-sd-paged] .sd-tiers a[aria-current]::before { width: 6px; }
+  #wiki-body .td2-st-detail [data-sd-paged] :is(.sd-tiers a, .sd-pager button, .sd-pages):focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
+  @container topic (max-width: 40rem) {
+    .td2-st-detail .sd-book[data-sd-paged] { grid-template-columns: minmax(0, 1fr); }
+    .td2-st-detail [data-sd-paged] .sd-tiers { grid-template-columns: repeat(10, 1fr); height: 1.5rem; }
+    #wiki-body .td2-st-detail [data-sd-paged] .sd-tiers a::before { width: 100%; height: 3px; }
+    #wiki-body .td2-st-detail [data-sd-paged] .sd-tiers a[aria-current]::before { width: 100%; height: 5px; }
+  }
+}
+.td2-st-detail .sd-tools { display: flex; flex-wrap: wrap; gap: 1px; }
+.td2-st-detail .sd-mod .sd-tools { margin: .6rem 0 .95rem; }
+.td2-st-detail .sd-tools button {
+  flex: 1 1 auto; min-height: 2.25rem; padding: 0 .9rem; display: grid; place-items: center; border: 0; border-radius: 0;
+  text-decoration: none; cursor: pointer; color: var(--st-soft); background: var(--st-panel); font: inherit; font-size: .9375rem;
+}
+.td2-st-detail .sd-tools button:hover { color: white; background: var(--st-hover); }
+.td2-st-detail .sd-tools button[aria-pressed="true"], .td2-st-detail .sd-tools button[aria-pressed="true"]:hover { color: #000; background: var(--td2-navbox-selected); font-weight: 600; }
+.td2-st-detail .sd-mod-body { min-width: 0; }
+.td2-st-detail .sd-stats { container: sd-stats / inline-size; overflow-x: auto; margin-top: 1.2rem; }
+.td2-st-detail .sd-stats table { width: 100%; text-align: right; border-collapse: collapse; }
+.td2-st-detail .sd-stats :is(td, th) { white-space: nowrap; padding: .4rem .65rem; border-bottom: 1px solid var(--st-line); }
+.td2-st-detail .sd-stats th:first-child { padding-left: 0; text-align: left; font-weight: 400; }
+.td2-st-detail .sd-stats th[scope=col] { color: var(--st-muted); font-size: .875rem; }
+.td2-st-detail .sd-stats td { color: var(--st-accent); font: 1.0625rem var(--st-num); }
+@container sd-stats (max-width: 30rem) {
+  .td2-st-detail .sd-stats :is(td, th) { padding: .4rem .18rem; }
+  .td2-st-detail .sd-stats th:first-child { white-space: normal; overflow-wrap: anywhere; font-size: .8125rem; line-height: 1.4; }
+  .td2-st-detail .sd-stats th[scope=col] { font-size: .78rem; }
+  .td2-st-detail .sd-stats td { font-size: .9375rem; }
+}
+@container topic (max-width: 22rem) {
+  .td2-st-detail .sd-stats { margin-inline: -.5rem; }
+  .td2-st-detail .sd-stats td { font-size: .875rem; }
+}
+.td2-st-detail .sd-other-comms .td2-radio { margin: 1rem 0; }
+@container topic (max-width: 42rem) {
+  #wiki-body .td2-st-detail .sd-tiers a { font-size: .8125rem; }
+}
+@media print {
+  .td2-st-detail :is(.sd-tools, .sd-tiers, .sd-pager) { display: none; }
+  .td2-st-detail .sd-page[hidden] { display: grid !important; content-visibility: visible; }
+}
+</style>

@@ -1,0 +1,3 @@
+<noinclude>显示经验值活动、涌动、过载等轮换活动的介绍，内容来自 Module:TD2轮换活动。</noinclude><includeonly>__NOTOC__<div class="td2-topic td2-season-topic td2-article td2-control-palette td2-event-topic">{{#html:TD2赛季样式|{} }}{{#html:TD2赛季专题样式|{} }}{{#html:TD2活动样式|{} }}
+{{#invoke:TD2赛季活动|rotation|时刻={{#time:U}}}}
+</div></includeonly>

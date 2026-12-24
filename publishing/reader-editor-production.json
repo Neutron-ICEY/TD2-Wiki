@@ -25,6 +25,55 @@
         "source": "ui/brand-sets/brand-sets.js"
       }
     ],
+    "topic_styles": [
+      {
+        "title": "Gadget:TD2Topic.css",
+        "file": "TD2Topic.css",
+        "source": "ui/topics/base.css"
+      },
+      {
+        "title": "Gadget:TD2Comms.css",
+        "file": "TD2Comms.css",
+        "source": "ui/recordings/player.css"
+      },
+      {
+        "title": "Gadget:TD2Picker.css",
+        "file": "TD2Picker.css",
+        "source": "ui/topics/picker.css"
+      },
+      {
+        "title": "Gadget:TD2Progress.css",
+        "file": "TD2Progress.css",
+        "source": "ui/progress/progress.css"
+      },
+      {
+        "title": "Gadget:TD2Map.css",
+        "file": "TD2Map.css",
+        "source": "ui/map/map.css"
+      }
+    ],
+    "enhancements": [
+      {
+        "title": "Gadget:TD2Season.js",
+        "file": "TD2Season.js",
+        "source": "ui/seasons/sections.js"
+      },
+      {
+        "title": "Gadget:TD2Comms.js",
+        "file": "TD2Comms.js",
+        "source": "ui/recordings/player.js"
+      },
+      {
+        "title": "Gadget:TD2Progress.js",
+        "file": "TD2Progress.js",
+        "source": "ui/progress/progress.js"
+      },
+      {
+        "title": "Gadget:TD2Map.js",
+        "file": "TD2Map.js",
+        "source": "ui/map/map.js"
+      }
+    ],
     "enemy_atlas": {
       "prefix": "TD2EnemyAtlas"
     },
@@ -56,13 +105,18 @@
           "module": {
             "scripts": [],
             "styles": [
-              "TD2Reader.css"
+              "TD2Reader.css",
+              "TD2Topic.css",
+              "TD2Comms.css",
+              "TD2Picker.css",
+              "TD2Progress.css",
+              "TD2Map.css"
             ],
             "datas": [],
             "peers": [],
             "dependencies": [],
             "messages": [],
-            "type": "style"
+            "type": "styles"
           }
         }
       },

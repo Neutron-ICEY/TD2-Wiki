@@ -46,11 +46,13 @@ Editor 初次构建按含占位符的 Entry 计量，资源清单记录构建时
 | asset_relationships | 直接引用自动识别。此数组只补充由代码动态选择的资产 ID，通常为 `[]` |
 | asset_relationship_source | 可选。动态消费者可指定提供文件名映射的模板 ID。全局资产地址模板使用 `registry-assets` 引用整个资产登记表 |
 
-内容构建与 Reader / Editor 完整组装都从本次使用的 Wiki 源解析文件链接、`{{TD2资产|稳定ID}}` 和模板返回的已登记文件名。构建还从 `Module:TD2装备映射` 实际写出的 `image` 字段识别武器与皮肤图片，按文件名核对 Registry，未登记的引用会阻止构建。同一文件在一个消费者内只列一次。生成源更新后，新图片会自动进入发布清单，已有 baseline 不是纳入依赖的条件。注释、nowiki 等展示用文本不产生依赖。无法静态识别的动态选图由上述两个关系字段表达。
+内容构建与 Reader / Editor 完整组装都从本次使用的 Wiki 源解析文件链接（包括 `Media:`）、`{{TD2资产|稳定ID}}` 和模板返回的已登记文件名。构建还从 `Module:TD2装备映射` 实际写出的 `image` 字段识别武器与皮肤图片，按文件名核对 Registry，未登记的引用会阻止构建。同一文件在一个消费者内只列一次。生成源更新后，新图片会自动进入发布清单，已有 baseline 不是纳入依赖的条件。注释、nowiki 等展示用文本不产生依赖。无法静态识别的动态选图由上述两个关系字段表达。
 
 `catalog.cjs` 只对 `equipment-mapping-data` 使用紧凑 Lua 表。合法 ASCII 标识符可作裸键，`["image"]`、保留字（含 `goto`）、数字串及其他键保留引号。该模块只承载数据，模板依赖从双引号字符串提取，避免把相邻表括号识别为模板。若引入可执行逻辑，须同步调整依赖扫描。前端组装要求解析出的模板与模块已登记，站点提供的 Infobox 除外。
 
 `templates`、`modules`、`categories`、`assets` 默认要求 namespace 10、828、14、6；`redirects` 可以在已配置的文本 namespace 中使用，源必须为单一 `#REDIRECT [[目标]]` 指令。Wiki 扩展名支持 `.wiki`、`.wikitext`、`.lua`、`.json`，JSON 会检查语法；不声称解析所有 wikitext 或执行 Lua。资产支持常见图片、音视频及 PDF 后缀，但具体上传许可、MIME、安全与授权需人工核验。资产 title 使用 `File:名称.扩展名` 等已配置别名。
+
+[进度与地图](progress-and-map.md)的数据模块按本批实际使用的图片、英文 OGG 和 WebM 声明 `asset_relationships`。Lua 拼接的文件名由生成器和资产登记逐一核对。通讯以原生 UID、语言、时间轴和摘要确认复用，寻获视频按收藏品 UID 核对英文成片。
 
 路径不允许越界、隐藏文件、跨根符号链接；标题采用保守归一化查重，发布前核对实际规范标题。未登记文件不会导出。
 
@@ -81,6 +83,8 @@ baseline 和图片回执继续保存最后确认的线上旧地址，不能用�
 ## Reader / Editor
 
 正式源、资源名和 Gadget 定义由 `reader-editor-production.json` 登记。站点深色公共样式为 `MediaWiki:Common.css`，namespace 8、content_model 为 css。
+
+Reader 的默认样式模块使用 `type: styles`，默认启用并隐藏，脚本、权限、操作和皮肤限制列表均为空。`resource_naming.reader` 的基础 CSS 与 `resource_naming.topic_styles` 登记的专题 CSS 必须与定义的 `module.styles` 顺序一致。`TD2Reader.css` 之后依次加载 `TD2Topic.css`、`TD2Comms.css`、`TD2Picker.css`、`TD2Progress.css` 和 `TD2Map.css`。样式源只包含 CSS，按组件选择器限定范围。Gadget 定义依赖这些资源，页面模板不重复嵌入。
 
 `resource_naming.tier_list` 和 `resource_naming.tier_range` 分别登记按需加载的 `Gadget:TD2TierList.js` 和 `Gadget:TD2TierRange.js`，默认 Reader 脚本列表只包含公共入口。`resource-plan.json` 在各脚本下列出图片依赖，在「娱乐/从夯到拉」和「娱乐/品阶靶场」页面下列出各自的脚本、局部样式与 Reader 资源。排名页另依赖边框模板。
 

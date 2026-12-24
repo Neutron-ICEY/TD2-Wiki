@@ -1,0 +1,365 @@
+<style>
+/* 进行中：结构、比例与悬停效果同首页消息卡。 */
+#wiki-body .td2-event-topic .td2-st-events > h2 { margin-top: 2rem; }
+#wiki-body .td2-event-topic .td2-st-events #active { margin-top: 0; }
+.td2-event-topic .td2-st-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr)); gap: 1rem; }
+.td2-event-topic .td2-st-cards > .td2-st-empty { grid-column: 1 / -1; }
+/* 标题条只在指针移上时升高。高度跟着卡片宽度走，过渡只作用在 --rise 上：
+   直接过渡 min-height 时，Firefox 在页面打开、卡片宽度确定的那一刻也会播放一次。 */
+@property --rise { syntax: "<number>"; inherits: true; initial-value: 0; }
+.td2-event-topic .td2-st-card {
+  --rise: 0; --caption-surface: #080808; --caption-ink: #f2f2f2; transition: --rise 150ms cubic-bezier(.2, .72, .26, 1);
+  position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr); container-type: inline-size; min-width: 0; background: #111;
+}
+@media (hover: hover) {
+  .td2-event-topic .td2-st-card:hover { --rise: 1; --caption-surface: var(--td2-navbox-selected); --caption-ink: #15110e; }
+}
+.td2-event-topic .td2-st-card-link { display: contents; }
+#wiki-body .td2-event-topic .td2-st-card-link a { position: absolute; inset: 0; z-index: 2; overflow: hidden; text-indent: -10000px; white-space: nowrap; }
+#wiki-body .td2-event-topic .td2-st-card-link a:focus-visible { outline: 2px solid var(--td2-navbox-selected); outline-offset: -3px; }
+/* 和首页日历一样，整张原生纹理填满游戏的 450 × 600 画框。仅日历海报使用这个比例。 */
+.td2-event-topic .td2-st-poster { position: relative; flex: none; width: 100%; aspect-ratio: 3 / 4; }
+.td2-event-topic .td2-st-poster img { position: absolute; inset: 0; display: block; width: 100% !important; height: 100% !important; object-fit: fill; }
+.td2-event-topic .td2-st-card > .td2-st-poster { grid-area: 1 / 1; align-self: start; }
+.td2-event-topic .td2-st-card { align-self: start; scroll-margin-top: 6rem; }
+.td2-event-topic .td2-st-card:target { outline: 2px solid var(--st-accent); }
+.td2-event-topic .td2-st-card > .td2-st-period { grid-area: 2 / 1; padding: .3rem .65rem; color: var(--st-soft); font-size: .8125rem; line-height: 1.5; }
+/* Reader 在链接上提供完整时段，无脚本和打印时直接排在海报下。 */
+@media screen and (scripting: enabled) {
+  .td2-event-topic .td2-st-card > .td2-st-period { position: absolute; inset-inline: 0; clip-path: inset(50%); pointer-events: none; }
+}
+.td2-event-topic .td2-st-card-status {
+  position: relative; grid-area: 1 / 1; align-self: start; display: grid; align-content: center; min-height: 20cqi; box-sizing: border-box; padding: .55em .75em;
+  background: linear-gradient(rgb(5 7 10 / .92), rgb(5 7 10 / .6) 75%, transparent); color: var(--st-accent); font-size: clamp(.86rem, 5.4cqi, 1.1rem); line-height: 1.3;
+}
+.td2-event-topic .td2-st-caption {
+  grid-area: 1 / 1; align-self: end; z-index: 1; position: relative; display: flex; justify-content: space-between; align-items: center; gap: .4rem; min-height: calc(25cqi + var(--rise) * 100cqi / 12); box-sizing: border-box;
+  padding: clamp(.5rem, 3.5cqi, .9rem) clamp(.6rem, 4.4cqi, 1rem); background: var(--caption-surface); color: var(--caption-ink); line-height: 1.22;
+}
+.td2-event-topic .td2-st-card:is(.td2-st-text, :has(.td2-st-poster .td2-icon-placeholder)) .td2-st-caption { grid-area: 2 / 1; }
+.td2-event-topic .td2-st-card:is(.td2-st-text, :has(.td2-st-poster .td2-icon-placeholder)) > .td2-st-period { grid-area: 3 / 1; }
+.td2-event-topic .td2-st-caption > div { min-width: 0; align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; }
+.td2-event-topic .td2-st-card-kind { margin-bottom: .4em; font-size: clamp(.78rem, 4.9cqi, 1rem); }
+.td2-event-topic .td2-st-card-title { font-size: clamp(1.05rem, 7.8cqi, 1.8rem); }
+.td2-event-topic .td2-st-card-icon { flex: 0 0 22%; max-width: 4.8rem; opacity: .42; }
+.td2-event-topic .td2-st-card-icon img { display: block; width: 100%; height: auto; }
+.td2-event-topic .td2-st-card:hover .td2-st-card-icon img { filter: brightness(0); }
+
+/* 日程：月 → 日 → 活动，三级各占一列。 */
+.td2-event-topic .td2-st-month { display: grid; grid-template-columns: 9rem minmax(0, 1fr); border-top: 1px solid var(--a-l-heavy, rgb(255 255 255 / .451)); }
+.td2-event-topic .td2-st-month + .td2-st-month { margin-top: 2rem; }
+#wiki-body .td2-event-topic .td2-st-month h3 { position: sticky; top: var(--st-top); align-self: start; margin: 0; padding: 1rem 0; font-size: 1rem; font-weight: 400; line-height: 1; color: var(--st-soft); }
+.td2-event-topic .td2-st-month h3 b { margin-right: .2rem; color: #fff; font: 400 2.75rem/1 var(--st-num); }
+.td2-event-topic .td2-st-month h3 small { display: block; margin-top: .5rem; color: var(--st-muted); font-size: .875rem; }
+.td2-event-topic .td2-st-day { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); padding: 1.1rem 0; }
+.td2-event-topic .td2-st-day + .td2-st-day { border-top: 1px solid var(--st-line); }
+.td2-event-topic .td2-st-date { display: flex; align-items: baseline; gap: .5rem; color: var(--st-muted); font-size: .875rem; line-height: 2rem; }
+.td2-event-topic .td2-st-date b { color: #fff; font: 400 1.5rem/2rem var(--st-num); }
+.td2-event-topic .td2-st-entries { display: grid; gap: .35rem; }
+@container topic (min-width: 40.01rem) {
+  .td2-event-topic .td2-st-day:has(.td2-st-entry:first-child:is([data-category="limited"], [data-category="project"], [data-category="season"])) .td2-st-date { line-height: 2.75rem; }
+}
+.td2-event-topic .td2-st-entry { display: grid; grid-template-columns: 2rem minmax(0, 1fr) 7rem 13rem; align-items: center; gap: 0 .9rem; min-height: 2rem; scroll-margin-top: 6rem; }
+.td2-event-topic .td2-st-entry > .td2-st-icon { justify-self: center; }
+.td2-event-topic .td2-st-entry strong { grid-column: 2; color: var(--st-soft); font-size: 1rem; font-weight: 400; line-height: 1.5; }
+.td2-event-topic :is(.td2-st-kind, .td2-st-until) { color: var(--st-muted); font-size: .875rem; }
+.td2-event-topic .td2-st-until { text-align: right; }
+.td2-event-topic .td2-st-entry:is([data-category="limited"], [data-category="project"], [data-category="season"]) { min-height: 2.75rem; }
+.td2-event-topic .td2-st-entry:is([data-category="limited"], [data-category="project"], [data-category="season"]) > .td2-st-icon { width: 2rem; }
+.td2-event-topic .td2-st-entry:is([data-category="limited"], [data-category="project"], [data-category="season"]) strong { color: #fff; font-size: 1.3125rem; font-weight: 600; }
+.td2-event-topic .td2-st-entry:is([data-category="limited"], [data-category="project"], [data-category="season"]) :is(.td2-st-kind, .td2-st-until) { color: var(--st-soft); }
+.td2-event-topic .td2-st-entry[data-category="season"] .td2-st-kind { grid-column: 3 / -1; }
+.td2-event-topic .td2-st-entry[data-category="notice"] :is(strong, .td2-st-icon) { opacity: .6; }
+.td2-event-topic .td2-st-entry:target { outline: 2px solid #fff; outline-offset: 4px; }
+.td2-event-topic :is(.td2-st-month, .td2-st-day):not(:has(.td2-st-entry:not(.td2-st-hidden))) { display: none; }
+
+.td2-event-topic .td2-st-shortlink:not(:target) { display: none; }
+
+/* 图鉴的分类跨页共用，左侧条目沿用旅程和侦察的选择器。 */
+.td2-event-topic .sd-families { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-bottom: 1px solid var(--st-line); }
+#wiki-body .td2-event-topic .sd-families a { padding: .5rem 0; line-height: 1.7; text-align: center; text-decoration: none; color: var(--st-soft); border-bottom: 2px solid transparent; }
+#wiki-body .td2-event-topic .sd-families a:hover { background: var(--st-hover); }
+#wiki-body .td2-event-topic .sd-families a[aria-current],
+#wiki-body .td2-st-limited .sd-families a:first-child { color: #fff; font-weight: 600; border-color: var(--td2-navbox-selected); }
+.td2-event-topic .sd-families small { padding-left: .55rem; font-variant-numeric: tabular-nums; font-family: var(--st-num); font-weight: 400; }
+.td2-st-book .sd-event-label small { color: var(--st-muted); font-size: .8125rem; font-weight: 400; }
+.td2-st-book .sd-book-controls, .td2-st-book .sd-event-label small:empty { display: none; }
+.td2-st-book .sd-event-label { display: grid; gap: .1rem; }
+.td2-st-book .sd-event-hint { flex: none; color: var(--st-muted); font-size: .9375rem; font-variant-numeric: tabular-nums; }
+.td2-st-book .sd-event-label small[data-phase="upcoming"] { color: #91d4d6; }
+.td2-st-book .sd-event-label small[data-phase="active"] { color: var(--st-accent); }
+#wiki-body .td2-st-book .sd-group a { min-height: 3.6rem; gap: .35rem; padding-block: .425rem; line-height: 1.35; }
+#wiki-body .td2-st-book .sd-picker a[aria-current] :is(small, .sd-event-hint) { color: #000; }
+.td2-st-book .sd-group[hidden] { display: none; }
+.td2-st-book .sd-group + .sd-group { margin-top: 0; }
+.td2-st-book .td2-st-run { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .6rem; font-size: .875rem; color: var(--st-soft); }
+.td2-st-book .td2-st-run[data-state="upcoming"] .td2-st-status { color: #87dcdc; }
+.td2-st-book .td2-st-run[data-state="active"] .td2-st-status { color: var(--st-accent); }
+.td2-st-book .td2-st-last { color: var(--st-muted); }
+.td2-st-book .td2-st-last .td2-st-dates { white-space: normal; }
+.td2-st-book .td2-st-run:not([data-state="archived"]) .td2-st-last,
+.td2-st-book .td2-st-run[data-state="archived"] :is(.td2-st-status, .td2-st-period),
+.td2-st-book .td2-st-openings:not(:has(> :not(.td2-st-hidden))) { display: none; }
+@media screen and (max-width: 25rem) {
+  #content :is(#firstHeading, .page-header):has(~ * .td2-st-book[data-sd-ready]) h1 { font-size: clamp(1rem, 10vw - 1rem, 1.5rem); }
+}
+@media screen {
+  html:has(.td2-event-topic .sd-families) { scrollbar-gutter: stable; }
+  .td2-event-topic .td2-st-book .sd-split { grid-template-columns: clamp(16rem, 28%, 21rem) minmax(0, 1fr); gap: 2rem; }
+  .td2-st-book[data-sd-ready] .sd-family > h2 { display: none; }
+  .td2-event-topic .td2-st-book:not([data-sd-ready]) .sd-split { display: block; }
+  .td2-st-rotations:not([data-sd-ready]) .sd-picker { display: none; }
+  @container topic (max-width: 50rem) {
+    .td2-st-book .sd-group { display: block; }
+    .td2-st-book .sd-group[hidden], .td2-st-book[data-sd-ready][data-reading] .sd-picker,
+    .td2-st-book[data-sd-ready]:not([data-reading]) .sd-view { display: none; }
+    .td2-st-book[data-reading] .sd-book-controls:not([hidden]):has(button:enabled) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .875rem; margin-bottom: .5rem; }
+    .td2-st-book .sd-book-controls:last-child { border-top: 1px solid var(--st-line); margin-top: 1.25rem; }
+    .td2-st-book .sd-book-controls button { cursor: pointer; min-height: 2.75rem; border: 0; background: transparent; color: #a7e4e5; font-size: 1rem; padding: .35rem .25rem; }
+    .td2-st-book .sd-book-controls button:first-child { text-align: left; }
+    .td2-st-book .sd-book-controls button + button { grid-column: 2; text-align: right; }
+    .td2-st-book .sd-book-controls button:disabled { display: none; }
+    .td2-st-book .sd-book-controls button span { display: block; margin-top: .2rem; color: var(--st-soft); font-size: .875rem; line-height: 1.4; }
+  }
+  @container topic (max-width: 38rem) {
+    .td2-event-topic .sd-families { grid-template-columns: 1.4fr 1.7fr repeat(3, 1fr); font-size: clamp(.75rem, 4cqi, .9375rem); }
+    .td2-event-topic .sd-families small { display: block; padding: 0; line-height: 1.2; }
+  }
+}
+.td2-st-rotations .td2-st-rotation { display: grid; grid-template-columns: 13.5rem minmax(0, 1fr); grid-template-rows: auto 1fr; align-items: start; gap: 1.25rem 1.5rem; }
+.td2-st-rotations .td2-st-poster { grid-row: 1 / 3; }
+#wiki-body .td2-st-rotations .td2-st-rotation .td2-st-intro h3 { margin: .18rem 0 .45rem; padding: 0; border: 0; font-size: 1.625rem; font-weight: 600; line-height: 1.4; }
+#wiki-body .td2-st-rotation p { margin: .65rem 0 0; color: var(--st-soft); font-size: 1rem; line-height: 1.75; }
+.td2-st-rotations .td2-st-rotation:has(.td2-st-yield) .td2-st-poster { grid-row: 1; }
+.td2-st-rotations .td2-st-benefits:has(.td2-st-yield) { grid-column: 1 / -1; }
+.td2-st-rotations .td2-st-benefits:empty { display: none; }
+.td2-st-rotations .td2-st-metrics { display: flex; align-items: center; gap: .65rem 1.4rem; flex-wrap: wrap; }
+.td2-st-rotations .td2-st-metrics b { color: var(--st-accent); font: 600 2.5rem/1 var(--st-num); }
+.td2-st-rotations .td2-st-metrics > span { display: grid; gap: .2rem; font: 500 1.25rem/1.3 var(--st-num); }
+.td2-st-rotations .td2-st-metrics strong { font-size: 1rem; font-weight: 500; }
+.td2-st-rotation small { color: var(--st-muted); font: 400 .875rem/1.4 sans-serif; }
+.td2-st-rotations .td2-st-bonus { margin-top: 1.2rem; padding-top: .8rem; border-top: 1px solid var(--st-line); }
+.td2-st-rotations .td2-st-bonus small { display: block; }
+.td2-st-rotations .td2-st-bonus .sd-grant { display: flex; border-left: 4px solid var(--tone, transparent); padding-left: .6rem; }
+.td2-st-rotations .td2-st-bonus .sd-icon { width: 4.5rem; aspect-ratio: 4 / 3; align-items: center; justify-content: center; overflow: hidden; }
+/* 原生箱图的可见区域在贴图中央一半。 */
+.td2-st-rotations .td2-st-bonus .sd-icon:not(.sd-art) img { transform: scale(1.875); }
+.td2-st-rotations .td2-st-effect { display: flex; align-items: baseline; gap: .25rem .75rem; flex-wrap: wrap; }
+.td2-st-rotations .td2-st-effect b { margin-left: auto; color: var(--st-accent); font: 500 1.25rem/1.4 var(--st-num); }
+.td2-st-rotations .td2-st-effect + .td2-st-effect { margin-top: .35rem; padding-top: .35rem; border-top: 1px solid var(--st-line); }
+.td2-st-rotations .td2-st-yield + * { margin-top: 1.2rem; }
+#wiki-body .td2-st-yield ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13.5rem), 1fr)); gap: .55rem 1rem; margin: .65rem 0 0; padding: 0; list-style: none; }
+#wiki-body .td2-st-yield li { display: flex; align-items: center; gap: .55rem; margin: 0; padding-left: .5rem; border-left: 2px solid var(--tone, transparent); color: var(--st-soft); font-size: .9375rem; }
+.td2-st-rotations .td2-st-yield .sd-icon { width: 1.375rem; }
+@container topic (max-width: 58rem) {
+  .td2-st-rotations .sd-section.td2-st-rotation { grid-template-columns: 9rem minmax(0, 1fr); gap: 1rem; }
+  .td2-st-rotations .td2-st-poster { grid-row: 1; }
+  .td2-st-rotations .td2-st-benefits { grid-column: 1 / -1; }
+}
+@container topic (max-width: 32rem) {
+  .td2-st-rotations .sd-section.td2-st-rotation { grid-template-columns: 6.375rem minmax(0, 1fr); }
+  #wiki-body .td2-st-rotations .td2-st-rotation .td2-st-intro h3 { font-size: 1.25rem; }
+  #wiki-body .td2-st-rotation p { font-size: .9375rem; }
+  .td2-st-rotations .td2-st-run { font-size: .8125rem; }
+  .td2-st-rotations .td2-st-metrics { column-gap: .8rem; }
+  .td2-st-rotations .td2-st-metrics b { font-size: 2rem; }
+  #wiki-body .td2-st-yield ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem .75rem; }
+  #wiki-body .td2-st-yield li { min-width: 0; padding-left: .25rem; gap: .25rem; font-size: .875rem; line-height: 1.4; text-wrap: balance; }
+  .td2-st-rotations .td2-st-yield .sd-icon { flex: none; width: 1.125rem; }
+}
+
+.td2-event-topic .td2-st-event { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: .875rem; min-height: 20rem; box-sizing: border-box; padding: 1.2rem 1.5rem 1.45rem; }
+.td2-event-topic .td2-st-event .td2-st-keyart::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to right, rgb(5 7 10 / .94) 25%, rgb(5 7 10 / .76) 48%, rgb(5 7 10 / .08) 88%); }
+.td2-event-topic .td2-st-event .td2-st-lead { display: flex; align-items: end; gap: 1.1rem; }
+.td2-event-topic .td2-st-event .td2-st-lead .td2-st-emblem { width: 4.5rem; }
+.td2-event-topic .td2-st-event .td2-st-lead strong { display: block; font-size: 2.25rem; font-weight: 600; line-height: 1.2; }
+.td2-event-topic .td2-st-event .td2-st-when { margin-top: .5rem; gap: .25rem 1.35rem; text-shadow: 0 1px 4px #000; }
+.td2-event-topic .td2-st-event .td2-st-remaining { font-size: 1.0625rem; font-weight: 600; }
+.td2-event-topic .td2-st-event .td2-st-period { color: #cdd2d7; font-size: .875rem; }
+.td2-event-topic .td2-st-event > p { max-width: 40em; margin: 0; color: #f1f1f1; line-height: 1.8; }
+.td2-event-topic .td2-st-event .sd-emphasis { color: var(--st-accent); }
+.td2-event-topic .td2-st-portrait .td2-st-keyart { left: auto; width: 52%; }
+.td2-event-topic .td2-st-portrait .td2-st-keyart img { object-position: 50% 32%; -webkit-mask-image: linear-gradient(to right, transparent, #000 50%); mask-image: linear-gradient(to right, transparent, #000 50%); }
+.td2-event-topic .td2-st-portrait .td2-st-keyart::after { content: none; }
+
+/* 全域事件玩法：左边原文，右边数值 */
+.td2-event-topic .td2-st-rules { display: grid; grid-template-columns: minmax(0, 1fr) 19rem; align-items: start; gap: 1.5rem 3.5rem; }
+#wiki-body .td2-event-topic .td2-st-rules p { max-width: 44em; margin: 0; color: var(--st-soft); font-size: 1.0625rem; line-height: 1.85; }
+#wiki-body .td2-event-topic .td2-st-rules p + p { margin-top: 1rem; }
+.td2-event-topic .td2-st-effects { display: grid; gap: 1.5rem; }
+#wiki-body .td2-event-topic .td2-st-effects h3 { margin: 0; padding: 0 0 .45rem; border-bottom: 1px solid var(--a-l-heavy, rgb(255 255 255 / .451)); font-size: 1.0625rem; }
+.td2-event-topic .td2-st-effects > div > div { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: .3rem 0; border-bottom: 1px solid var(--st-line); color: var(--st-soft); }
+.td2-event-topic .td2-st-effects b { color: #fff; font: 400 1.1875rem/1.4 var(--st-num); white-space: nowrap; }
+
+/* 全域事件总页：左侧选事件，右侧是这一个的介绍图、玩法与数值 */
+.td2-event-topic .sd-view .td2-st-event { min-height: 15rem; margin-bottom: 1.75rem; background: #0b0d10; }
+.td2-event-topic .sd-view .td2-st-event .td2-st-lead { grid-row: 2; align-items: center; }
+.td2-event-topic .sd-view .td2-st-keyart { left: 20%; }
+.td2-event-topic .sd-view .td2-st-event .td2-st-keyart::after { background: linear-gradient(to right, rgb(11 13 16), rgb(5 7 10 / .78) 50%, rgb(5 7 10 / .05) 94%); }
+.td2-event-topic .sd-view .td2-st-rules { grid-template-columns: minmax(0, 1fr) 17rem; gap: 1.5rem 2.5rem; }
+.td2-event-topic .td2-st-header .td2-st-event:has(> .td2-st-more) { grid-template-rows: auto auto minmax(0, 1fr); min-height: 17.5rem; }
+.td2-event-topic .td2-st-more { font-size: .9375rem; }
+#wiki-body .td2-st-book .td2-st-more a {
+  display: inline-flex; align-items: center; gap: 1.1rem; padding: .5rem 1rem; margin-top: .55rem;
+  color: #080808; background: #fff; border: 0; text-decoration: none; text-shadow: none; font-weight: 600;
+}
+#wiki-body .td2-st-book .td2-st-more a::after { content: ""; width: .45rem; height: .45rem; border: solid currentColor; border-width: 2px 2px 0 0; transform: rotate(45deg); }
+#wiki-body .td2-st-book .td2-st-more a:hover { background: var(--td2-navbox-selected); }
+#wiki-body .td2-st-book [data-state="archived"] > .td2-st-more a {
+  color: var(--st-soft); background: none; font-size: .875rem; font-weight: 400; text-shadow: 0 1px 4px #000;
+  padding: .3rem 0; margin-top: .15rem; gap: .6rem;
+}
+#wiki-body .td2-st-book [data-state="archived"] > .td2-st-more a::after { border-width: 1px 1px 0 0; }
+#wiki-body .td2-st-book [data-state="archived"] > .td2-st-more a:hover { color: var(--st-accent); text-decoration: underline; }
+#wiki-body .td2-st-book .td2-st-more a:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+.td2-event-topic .td2-st-openings, .td2-st-book .td2-st-more { flex-basis: 100%; }
+
+/* 每日挑战 */
+.td2-event-topic .td2-st-daily { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 3rem; }
+#wiki-body .td2-event-topic .td2-st-daily h3 { margin: 0; padding: 0 0 .45rem; border-bottom: 1px solid var(--a-l-heavy, rgb(255 255 255 / .451)); font-size: 1.0625rem; }
+.td2-event-topic .td2-st-daily .sd-objective { grid-template-columns: 3.25rem minmax(0, 1fr) auto; gap: 0 1rem; min-height: 3.25rem; padding: .55rem 0; border: 0; border-bottom: 1px solid var(--st-line); background: none; font-size: 1rem; }
+.td2-event-topic .td2-st-daily .sd-objective .sd-amount { font-size: 1.375rem; }
+.td2-event-topic .td2-st-stars { display: flex; align-items: center; gap: .35rem; color: #fff; }
+.td2-event-topic .td2-st-stars .td2-st-icon { width: 1rem; }
+#wiki-body .td2-event-topic .td2-st-limited > h2 { margin-top: 2rem; }
+#wiki-body .td2-event-topic :is(.td2-st-limited, .td2-st-events) > h2 small { margin-left: .75rem; color: var(--st-muted); font-size: .875rem; font-weight: 400; }
+.td2-event-topic .td2-st-aside { margin: 0 0 1rem; }
+#wiki-body .td2-event-topic .td2-st-aside p { margin: 0; color: var(--st-soft); font-size: .9375rem; line-height: 1.75; }
+
+/* 服装贮藏箱：每套一组，套装名在上，物品每行四件 */
+.td2-event-topic .td2-st-set + .td2-st-set { margin-top: 1.75rem; }
+#wiki-body .td2-event-topic .td2-st-set h3 { margin: 0 0 .7rem; padding: 0 0 .45rem; border-bottom: 1px solid var(--a-l-heavy, rgb(255 255 255 / .451)); font-size: 1.125rem; line-height: 1.5; }
+.td2-event-topic .td2-st-set .sd-page { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.td2-event-topic .td2-st-set .sd-level { grid-template-rows: 9rem 1fr; }
+.td2-event-topic .td2-st-set .sd-items { min-height: 0; }
+
+/* 每日计划：五天并排，每天一格 */
+.td2-event-topic .td2-st-days { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.td2-event-topic .td2-st-today { padding: .9rem 1rem 1.1rem; background: var(--st-panel); }
+.td2-event-topic .td2-st-today + .td2-st-today { border-left: 1px solid var(--st-line); }
+.td2-event-topic .td2-st-today > div:first-child { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem; }
+#wiki-body .td2-event-topic .td2-st-today h3 { margin: 0; font-size: 1.0625rem; }
+.td2-event-topic .td2-st-today time { color: var(--st-muted); font-size: .875rem; }
+.td2-event-topic .td2-st-today[data-state="upcoming"] time { color: var(--st-accent); }
+#wiki-body .td2-event-topic .td2-st-tasks p { margin: .5rem 0 0; color: var(--st-soft); font-size: .9375rem; line-height: 1.65; }
+.td2-event-topic .td2-st-or { display: flex; align-items: center; gap: .6rem; margin-top: .5rem; color: var(--st-muted); font-size: .8125rem; line-height: 1.4; }
+.td2-event-topic .td2-st-or::after { content: ""; flex: 1; border-top: 1px solid var(--st-line); }
+.td2-event-topic .td2-st-daily-reward { display: flex; align-items: center; gap: .6rem; margin-top: .9rem; color: var(--st-soft); font-size: .9375rem; }
+
+.td2-event-topic .td2-st-keys { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
+.td2-event-topic .td2-st-keys > div { padding: 1rem 1.25rem 1.1rem; background: var(--st-panel); }
+#wiki-body .td2-event-topic .td2-st-keys h3 { margin: 0 0 .4rem; font-size: 1.125rem; }
+.td2-event-topic .td2-st-keys > div > div { display: grid; grid-template-columns: 2.75rem minmax(0, 1fr); padding: .15rem 0; font-size: .9375rem; line-height: 1.7; color: var(--st-soft); }
+.td2-event-topic .td2-st-keys .td2-st-label { line-height: inherit; }
+#wiki-body .td2-event-topic h2#participation { margin: 1.75rem 0 .875rem; padding-top: 1rem; border-top: 1px solid var(--st-line); font-size: 1.125rem; }
+.td2-event-topic .td2-st-common { display: grid; grid-template-columns: .8fr 1fr 1.55fr 1.25fr; gap: 1.25rem 2rem; }
+#wiki-body .td2-event-topic .td2-st-common h3 { margin: 0 0 .375rem; font-size: 1rem; line-height: 1.5; }
+#wiki-body .td2-event-topic .td2-st-common p { margin: 0; color: var(--st-soft); font-size: .9375rem; line-height: 1.65; }
+#wiki-body .td2-event-topic .td2-st-common p + p { margin-top: .375rem; }
+@container topic (max-width: 58rem) {
+  .td2-event-topic .td2-st-common { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container topic (max-width: 32rem) {
+  .td2-event-topic .td2-st-common { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+}
+
+@container topic (max-width: 52rem) {
+  .td2-event-topic :is(.td2-st-keys, .td2-st-daily, .td2-st-rules, .sd-view .td2-st-rules) { grid-template-columns: minmax(0, 1fr); }
+  .td2-event-topic .td2-st-days { grid-template-columns: minmax(0, 1fr); }
+  .td2-event-topic .td2-st-today + .td2-st-today { border: solid var(--st-line); border-width: 1px 0 0; }
+}
+@container topic (max-width: 46rem) {
+  .td2-event-topic .td2-st-event { min-height: 15rem; padding: 1.25rem 1rem; }
+  .td2-event-topic .td2-st-event .td2-st-lead .td2-st-emblem { width: 3.5rem; }
+  .td2-event-topic .td2-st-event .td2-st-lead strong { font-size: 1.75rem; }
+  .td2-event-topic .td2-st-event .td2-st-keyart { opacity: .45; }
+  .td2-event-topic .td2-st-portrait .td2-st-keyart { width: 100%; }
+  .td2-event-topic .td2-st-cards { grid-template-columns: repeat(auto-fill, minmax(min(100%, 10.5rem), 1fr)); gap: .75rem; }
+}
+@container topic (max-width: 40rem) {
+  .td2-event-topic .td2-st-set .sd-page { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container topic (max-width: 52rem) {
+  .td2-event-topic .td2-st-month { grid-template-columns: minmax(0, 1fr); }
+  #wiki-body .td2-event-topic .td2-st-month h3 { position: static; padding: .9rem 0 .3rem; }
+  .td2-event-topic .td2-st-month h3 b { font-size: 2rem; }
+  .td2-event-topic .td2-st-month h3 small { display: inline; margin: 0 0 0 .5rem; }
+}
+@container topic (max-width: 40rem) {
+  .td2-event-topic .td2-st-day { grid-template-columns: 3.25rem minmax(0, 1fr); padding: .8rem 0; }
+  .td2-event-topic .td2-st-date { display: block; line-height: 1.3; }
+  .td2-event-topic .td2-st-date b { display: block; line-height: 1.6rem; }
+  .td2-event-topic .td2-st-entry { grid-template-columns: 1.75rem minmax(0, 1fr); gap: 0 .6rem; }
+  .td2-event-topic .td2-st-entry .td2-st-kind { display: none; }
+  .td2-event-topic .td2-st-entry .td2-st-until { grid-column: 2; text-align: left; }
+}
+.td2-event-topic .sd-fold {
+  display: flex; align-items: center; justify-content: space-between; gap: 1em;
+  width: 100%; padding: .5em .7em; font: inherit; text-align: left; border: 0;
+  color: inherit; background: var(--td2-control-surface); cursor: pointer;
+}
+.td2-event-topic .sd-fold:is(:hover, :focus-visible) { background: var(--td2-control-hover); }
+.td2-event-topic .sd-fold:focus-visible { outline: 2px solid var(--st-accent); }
+.td2-event-topic .sd-fold::after {
+  content: ""; width: .46em; height: .46em; border: solid var(--st-accent);
+  border-width: 0 2px 2px 0; transform: rotate(45deg) translate(-15%, -15%);
+}
+.td2-event-topic .sd-fold[aria-expanded="true"]::after { transform: rotate(225deg) translate(-15%, -15%); }
+@media screen {
+  .td2-event-topic .td2-st-fold > [hidden] { display: none !important; }
+}
+.td2-event-topic .td2-st-list .td2-st-entry { padding: .75rem 0; border-bottom: 1px solid var(--st-line); }
+.td2-event-topic .td2-st-list .td2-st-period { font-size: .875rem; text-align: right; color: var(--st-muted); }
+.td2-event-topic .td2-st-entry:has(strong a) { position: relative; }
+.td2-event-topic .td2-st-entry strong a::after { content: ""; position: absolute; inset: 0; }
+.td2-event-topic .td2-st-entry:has(a:is(:hover,:focus-visible)) { background: var(--st-hover); }
+.td2-event-topic .td2-st-full [data-state="archived"] strong { color: var(--st-muted); }
+@container topic (min-width: 52rem) {
+  .td2-event-topic .td2-st-list .td2-st-entry { grid-template-columns: 2rem minmax(0,1fr) 6rem min(54%, 27rem); }
+}
+@container topic (max-width: 52rem) {
+  .td2-event-topic .td2-st-list .td2-st-entry { grid-template-columns: 1.75rem minmax(0,1fr); }
+  .td2-event-topic .td2-st-list .td2-st-kind { display: none; }
+  .td2-event-topic .td2-st-list .td2-st-period { grid-column: 2; text-align: left; }
+}
+@media print {
+  .td2-event-topic .td2-st-book { print-color-adjust: exact; background: #191919; }
+  .td2-event-topic .sd-families, .td2-st-book .sd-book-controls { display: none; }
+  .td2-event-topic .td2-st-rotations .sd-section.td2-st-rotation { display: flow-root !important; }
+  .td2-st-rotations .td2-st-rotation + .td2-st-rotation { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--st-line); }
+  .td2-st-rotations .td2-st-poster { float: left; width: 5rem; margin-right: 1rem; }
+  .td2-st-rotations .td2-st-benefits:has(.td2-st-yield) { clear: both; padding-top: .5rem; }
+  .td2-st-book .td2-st-event, .td2-st-book .td2-st-effects > div { break-inside: avoid; }
+  .td2-event-topic .td2-st-list .td2-st-entry { padding-block: .375rem; }
+  .td2-st-rotations :is(h2, h3), .td2-event-topic .td2-st-month h3 { break-after: avoid; }
+  .td2-event-topic :is(.td2-st-rotation, .td2-st-card, .td2-st-entry, .td2-st-day) { break-inside: avoid; }
+  .td2-event-topic .td2-st-day { padding-block: .55rem; }
+  .td2-event-topic .td2-st-month + .td2-st-month { margin-top: 1rem; }
+  .td2-event-topic .td2-st-fold > :last-child { display: block !important; height: auto !important; overflow: visible !important; opacity: 1 !important; }
+  .td2-event-topic .td2-st-common > div { break-inside: avoid; }
+  .td2-event-topic .td2-st-fold > :last-child > * { opacity: 1 !important; }
+  .td2-event-topic .sd-fold::after { display: none; }
+}
+
+.td2-event-topic .td2-st-detail .sd-page.sd-core { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.td2-event-topic .td2-st-detail .sd-page.sd-community { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.td2-event-topic .sd-core .sd-step-head { min-height: 2.8em; align-items: flex-start; }
+@supports (grid-template-rows: subgrid) {
+  .td2-event-topic :is(.sd-core, .sd-community) { grid-auto-rows: auto 8.5rem auto; }
+  .td2-event-topic :is(.sd-core, .sd-community) .sd-step { grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; }
+  .td2-event-topic .sd-core .sd-step-head { min-height: 0; }
+}
+.td2-event-topic .sd-core .sd-step-head > b { white-space: normal; text-wrap: balance; }
+@container topic (max-width: 32rem) {
+  .td2-event-topic .sd-community .sd-step-head { padding-inline: .25rem; }
+  .td2-event-topic .sd-community .sd-step-head > b { font-size: .75rem; white-space: normal; }
+  .td2-event-topic .sd-community .sd-items { padding-inline: .35rem; }
+  .td2-event-topic .sd-community { grid-auto-rows: auto 5rem auto; }
+}
+@container topic (max-width: 70rem) {
+  .td2-event-topic .sd-community .sd-step-head { flex-direction: column; gap: 0; }
+}
+@container topic (min-width: 48rem) {
+  .td2-event-topic .td2-st-detail .sd-page.sd-core { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+</style>

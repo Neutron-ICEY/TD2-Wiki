@@ -6,6 +6,7 @@ import tempfile
 import unittest
 
 from formal_candidate import ROOT, EDITOR, NODE, candidate
+from tools.publish.bundle import formal_resource_titles, title_key
 
 
 class ResourceNamingTests(unittest.TestCase):
@@ -42,7 +43,20 @@ assert.equal(reader.mw.td2EditorEntryPolicy.forms[0].runtime.exportName,'td2Edit
         self.assertEqual(sum('AtlasData-' in r['title'] for r in atlas),76)
         for r in atlas:
             self.assertIn('-'+r['sha256'][:20]+'.', r['title'])
-        self.assertEqual(len(resources)-len(atlas), 6 + len(config['resource_naming']['gadgets']) * 2)
+        enhancements = config['resource_naming']['enhancements']
+        self.assertEqual({r['title'] for r in enhancements}, {'Gadget:TD2Season.js', 'Gadget:TD2Comms.js',
+                                                                  'Gadget:TD2Progress.js', 'Gadget:TD2Map.js'})
+        expected = ['TD2Reader.css', 'TD2Topic.css', 'TD2Comms.css', 'TD2Picker.css', 'TD2Progress.css', 'TD2Map.css']
+        sheets = [row for row in config['resource_naming']['reader'] if row['file'].endswith('.css')]
+        sheets += config['resource_naming']['topic_styles']
+        titles = formal_resource_titles(ROOT)
+        for row in sheets:
+            self.assertIn(title_key(row['title'], 2300), titles)
+        self.assertEqual([row['file'] for row in sheets], expected)
+        self.assertEqual(len(resources)-len(atlas), 11 + len(enhancements) + len(config['resource_naming']['gadgets']) * 2)
+        for row in enhancements + sheets:
+            self.assertIn(row['title'], [r['title'] for r in resources])
+            self.assertEqual((output / 'resources' / row['file']).read_bytes(), (ROOT / row['source']).read_bytes())
         self.assertEqual(len(plan)-len(resources), len(config['content_ids']))
         sources={row['source'] for row in plan}
         for name in ('TD2效果映射','TD2装备属性数据','TD2奇特装备'):
@@ -54,10 +68,16 @@ assert.equal(reader.mw.td2EditorEntryPolicy.forms[0].runtime.exportName,'td2Edit
             self.assertEqual(hashlib.sha256(data).hexdigest(), row['sha256'])
             if row['title'].startswith('Gadget definition:'):
                 definition = json.loads(data)
+                if row['title'] == 'Gadget definition:TD2P16SandboxStyle':
+                    self.assertEqual(definition['module']['type'], 'styles')
+                    self.assertTrue(definition['settings']['default'])
+                    self.assertTrue(definition['settings']['hidden'])
+                    self.assertEqual(definition['module']['scripts'], [])
+                    self.assertEqual(row['dependencies'], ['Gadget:' + name for name in expected])
                 scripts += definition['module']['scripts']
                 styles += definition['module']['styles']
         self.assertEqual(scripts, ['TD2Reader.js', 'TD2EditorEntry.js'])
-        self.assertEqual(styles, ['TD2Reader.css'])
+        self.assertEqual(styles, expected)
         self.assertNotIn('TD2EditorRuntime.js', scripts)
         self.assertNotIn('TD2TierList.js', scripts)
         self.assertNotIn('TD2TierRange.js', scripts)

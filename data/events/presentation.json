@@ -1,0 +1,538 @@
+{
+  "schema_version": 1,
+  "season_names": {
+    "y6s3": {
+      "uid": "E03CE5EA674F1182000382B9F947938E",
+      "guid": "E03CE5EA674F1182000382B87A162C0D",
+      "source": "traditionalchinese/menus.locpack",
+      "original": "Burden of Truth",
+      "name": "沉重真相"
+    }
+  },
+  "season_pages": {
+    "y8s4": "season-y8s4",
+    "y8s3": "season-y8s3"
+  },
+  "occurrence_pages": {
+    "entry-e03ce5ea6afef2d3000382b9a5f6e19f": {
+      "page": "event-y8s4-polar-light",
+      "featured": true
+    },
+    "pool-843210e16b080ad8000db48375df039d-c3dad3fc070a": {
+      "page": "event-y8s4-polar-light",
+      "anchor": "project",
+      "parent": "entry-e03ce5ea6afef2d3000382b9a5f6e19f"
+    },
+    "entry-e03ce5ea6ae871f30003f3e5dfefc87b": {
+      "page": "event-global-corrosive-shell"
+    },
+    "entry-e03ce5ea6afadf5c000386e27d32d09c": {
+      "page": "event-global-golden-bullet"
+    },
+    "entry-e03ce5ea6afad5a40003869db0799164": {
+      "page": "event-global-ambush"
+    },
+    "entry-e03ce5ea6afad658000386a50d09cc73": {
+      "page": "event-global-guardians"
+    }
+  },
+  "definition_pages": {
+    "xp-x3": {
+      "page": "event-rotation",
+      "anchor": "rotation-xp-x3"
+    },
+    "xp-x6": {
+      "page": "event-rotation",
+      "anchor": "rotation-xp-x6"
+    },
+    "season-xp-x3": {
+      "page": "event-rotation",
+      "anchor": "rotation-season-xp-x3"
+    },
+    "season-xp-x5": {
+      "page": "event-rotation",
+      "anchor": "rotation-season-xp-x5"
+    },
+    "proficiency-xp": {
+      "page": "event-rotation",
+      "anchor": "rotation-proficiency-xp"
+    },
+    "shepherd-xp": {
+      "page": "event-rotation",
+      "anchor": "rotation-shepherd-xp"
+    },
+    "optimization-surge": {
+      "page": "event-rotation",
+      "anchor": "rotation-optimization-surge"
+    },
+    "expertise-surge": {
+      "page": "event-rotation",
+      "anchor": "rotation-expertise-surge"
+    },
+    "prototype-surge": {
+      "page": "event-rotation",
+      "anchor": "rotation-prototype-surge"
+    },
+    "countdown-surge": {
+      "page": "event-rotation",
+      "anchor": "rotation-countdown-surge"
+    },
+    "dark-zone-surge": {
+      "page": "event-rotation",
+      "anchor": "rotation-dark-zone-surge"
+    },
+    "retaliation-surge": {
+      "page": "event-rotation",
+      "anchor": "rotation-retaliation-surge"
+    },
+    "tech-overdrive": {
+      "page": "event-rotation",
+      "anchor": "rotation-tech-overdrive"
+    },
+    "redline-overdrive": {
+      "page": "event-rotation",
+      "anchor": "rotation-redline-overdrive"
+    },
+    "deadeye-overdrive": {
+      "page": "event-rotation",
+      "anchor": "rotation-deadeye-overdrive"
+    },
+    "vanguard-overdrive": {
+      "page": "event-rotation",
+      "anchor": "rotation-vanguard-overdrive"
+    },
+    "kenly": {
+      "page": "event-rotation",
+      "anchor": "rotation-kenly"
+    },
+    "shd-exposed": {
+      "page": "event-global",
+      "anchor": "global-shd-exposed"
+    },
+    "corrosive-shell": {
+      "page": "event-global",
+      "anchor": "global-corrosive-shell"
+    },
+    "rage-harvest": {
+      "page": "event-global",
+      "anchor": "global-rage-harvest"
+    },
+    "golden-bullet": {
+      "page": "event-global",
+      "anchor": "global-golden-bullet"
+    },
+    "assault": {
+      "page": "event-global",
+      "anchor": "global-assault"
+    },
+    "ambush": {
+      "page": "event-global",
+      "anchor": "global-ambush"
+    },
+    "guardians": {
+      "page": "event-global",
+      "anchor": "global-guardians"
+    }
+  },
+  "media": {
+    "373FA64D6B070C06000386EC2BC2A9A8": {
+      "image": "ui-home-event-x-mas-project",
+      "icon": "ui-home-event-winter-event"
+    },
+    "4F7DD4CF687A316D000370D231886B50": {
+      "image": "ui-home-event-expertise-surge",
+      "icon": "ui-ge-type-surge"
+    },
+    "4F7DD4CF687A316D000370DE9B32DC74": {
+      "image": "ui-home-event-optimization-surge",
+      "icon": "ui-ge-type-surge"
+    },
+    "4F7DD4CF687A77AA000370A2A5E7A7F7": {
+      "image": "ui-home-event-tech-overdrive",
+      "icon": "ui-ge-type-overdrive"
+    },
+    "4F7DD4CF687A7FED000370B0E36F23D4": {
+      "image": "ui-home-event-redline-overdrive",
+      "icon": "ui-ge-type-overdrive"
+    },
+    "4F7DD4CF687A82ED000370BF8749126D": {
+      "image": "ui-home-event-deadeye-overdrive",
+      "icon": "ui-ge-type-overdrive"
+    },
+    "4F7DD4CF687A89E600037099349C5AC3": {
+      "image": "ui-home-event-vanguard-overdrive",
+      "icon": "ui-ge-type-overdrive"
+    },
+    "4F7DD4CF687F65A10003708D1E75638E": {
+      "image": "ui-home-event-dark-zone-surge",
+      "icon": "ui-ge-type-surge"
+    },
+    "4F7DD4CF687F73F9000370CB1ABE6982": {
+      "image": "ui-home-event-countdown-surge",
+      "icon": "ui-ge-type-surge"
+    },
+    "4F7DD4CF68C9A9DB000371A998BD351B": {
+      "image": "ui-home-event-retaliation-surge",
+      "icon": "ui-ge-type-surge"
+    },
+    "4F7DD4CF69CCFFC5000376313A9B68A9": {
+      "image": "ui-home-event-corrosive-shell",
+      "icon": "ui-global-event-corrosion"
+    },
+    "4F7DD4CF6A042E0A00037683AC03DD2B": {
+      "image": "ui-home-event-prototype-surge",
+      "icon": "ui-ge-type-surge"
+    },
+    "4F7DD4CF6A2C220E000376860EBA6861": {
+      "image": "ui-home-event-rage-harvest",
+      "icon": "ui-global-event-death-by-daylight"
+    },
+    "4F7DD4CF6ACDFB860003817E7D8EC459": {
+      "image": "ui-home-event-x6-xp-event",
+      "icon": "ui-xp-points"
+    },
+    "6F51AEE26AB4D887000398D8E209231F": {
+      "image": "ui-home-spearfall",
+      "icon": "ui-home-spearfall-icon"
+    },
+    "843210E1697A14DB000373859ED44FB5": {
+      "image": "ui-home-event-assault",
+      "icon": "ui-global-event"
+    },
+    "B3CF2E925EB131260003772E651C8EA4": {
+      "image": "ui-home-event-shd-exposed",
+      "icon": "ui-global-event-exposed"
+    },
+    "B3CF2E925EB131260003772F448D3C00": {
+      "image": "ui-home-event-golden-bullet",
+      "icon": "ui-global-event-goldenbullet"
+    },
+    "C572C89F5D1B6A6A000343734C04A76F": {
+      "image": "ui-home-event-guardians",
+      "icon": "ui-home-event-global-event-guardian"
+    },
+    "E03CE5EA66B50F9000036BAE26E0E58E": {
+      "image": "ui-home-event-x3-xp-event",
+      "icon": "ui-xp-points"
+    },
+    "E03CE5EA670E6DA900036C8005CB7F1D": {
+      "image": "ui-home-event-proficiency-xp-event",
+      "icon": "project-ui-proficient"
+    },
+    "E03CE5EA670E7D9C00036C93D69D687B": {
+      "image": "ui-home-event-x5-season-xp-event",
+      "icon": "ui-season-xp"
+    },
+    "E03CE5EA671A6F8700036CD227A66B58": {
+      "image": "ui-home-event-shepherd-xp-event",
+      "icon": "ui-shepherd-call-for-backup"
+    },
+    "E03CE5EA67AF1CAE0003B9930C869E26": {
+      "image": "ui-home-event-kenly-college-expedition",
+      "icon": "ui-kenly-college"
+    },
+    "E03CE5EA6908C3870006EFC209FA86C9": {
+      "image": "ui-home-event-stay-tuned",
+      "icon": "ui-home-event-question-mark"
+    },
+    "E03CE5EA69664895000389486C1A2DF9": {
+      "image": "ui-home-event-ambush",
+      "icon": "ui-global-event"
+    },
+    "E03CE5EA6A5AB3D60003926850DD3E0C": {
+      "image": "ui-home-red-horizon",
+      "icon": "ui-home-red-horizon-icon"
+    },
+    "E03CE5EA6A8C16C100037E48E455CA5A": {
+      "image": "ui-home-event-red-moon-rising",
+      "icon": "ui-dark-zone"
+    },
+    "E03CE5EA6AAAB0230003DF4D8F026658": {
+      "image": "ui-home-event-red-moon-unleashed",
+      "icon": "ui-main-icon-halloween"
+    },
+    "E03CE5EA6ACC89D400038322A0C750FD": {
+      "image": "ui-home-event-central-park-event",
+      "icon": "ui-eventpass"
+    },
+    "E03CE5EA6AFAD796000386BA19E907DC": {
+      "image": "ui-home-event-x3-season-xp-event",
+      "icon": "ui-season-xp"
+    },
+    "E03CE5EA6AFAE360000386E48AC02C5B": {
+      "image": "ui-home-event-polar-light",
+      "icon": "ui-home-event-winter-event"
+    },
+    "E03CE5EA6AFAE360000386E5793171B8": {
+      "image": "ui-home-event-directive-51-event",
+      "icon": "ui-eventpass"
+    }
+  },
+  "items": {
+    "B005013568EDE337000371B66022909C": {
+      "page": "weapon-named-b005013568ede337000371b66022909c",
+      "asset": "weapon-art-4cdce5b25c0fd40000031d12112d6dab"
+    },
+    "B0050135685387A20005B6D2F20CFFF0": {
+      "page": "weapon-page-b0050135685387a20005b6d2f20cfff0",
+      "asset": "weapon-art-b0050135685387a20005b6d2f20cfff0"
+    },
+    "E03CE5EA6AFD79D70006BA5B011A23B2": {
+      "asset": "weapon-skin-e03ce5ea6afd79d70006ba5b011a23b2"
+    },
+    "E03CE5EA6AFD6B02000382A4A1DDCD5A": {
+      "asset": "weapon-skin-e03ce5ea6afd6b02000382a4a1ddcd5a"
+    },
+    "346395BC5E3BD18100039AE80B15444E": {
+      "page": "weapon-named-346395bc5e3bd18100039ae80b15444e",
+      "asset": "weapon-art-346395bc5e3bd18100039ae80b15444e"
+    },
+    "A7101D1D6AE38A0100039C817A3D3077": {
+      "asset": "weapon-skin-a7101d1d6ae38a0100039c817a3d3077"
+    },
+    "B00501356AE85983000386A7D8EE8CBA": {
+      "asset": "gear-art-b00501356ae85983000386a7d8ee8cba"
+    },
+    "B00501356AE853760003865E06D3C4A2": {
+      "asset": "gear-art-b00501356ae853760003865e06d3c4a2"
+    },
+    "B00501356AE85576000386723AF1E807": {
+      "asset": "gear-art-b00501356ae85576000386723af1e807"
+    },
+    "B00501356AE856D200038686C50F82C3": {
+      "asset": "gear-art-b00501356ae856d200038686c50f82c3"
+    },
+    "B00501356AE8583000038691F02DA293": {
+      "asset": "gear-art-b00501356ae8583000038691f02da293"
+    },
+    "B00501356AE859230003869CC724565B": {
+      "asset": "gear-art-b00501356ae859230003869cc724565b"
+    },
+    "B00501356AEDDB7200498280C69D6DA7": {
+      "asset": "weapon-art-b00501356aeddb7200498280c69d6da7"
+    },
+    "B00501356AF0C6970003867243D48CB2": {
+      "asset": "gear-art-b00501356af0c6970003867243d48cb2"
+    },
+    "B00501356AE8925F00038E3FA871DCD7": {
+      "asset": "exotic-gear-art-b00501356ae8925f00038e3fa871dcd7"
+    },
+    "B00501356AF0CB93000A5B84FCF2BAF9": {
+      "asset": "gear-art-b00501356af0cb93000a5b84fcf2baf9"
+    },
+    "B00501356AEDDD00004CD4D940D2BE0A": {
+      "asset": "weapon-art-b00501356aeddd00004cd4d940d2be0a"
+    },
+    "B00501356AF0DF6B0018AEE047D39945": {
+      "asset": "gear-art-4cdce5b25aa1008600007bdcb4a8485b"
+    },
+    "B00501356AE87C95001D2FB67E23B83D": {
+      "asset": "weapon-art-b00501356ae87c95001d2fb67e23b83d"
+    },
+    "B00501356AF10E500003868FC0C51030": {
+      "asset": "gear-art-b00501356af10e500003868fc0c51030"
+    }
+  },
+  "modifiers": {
+    "205305C86A99648D0003DDC410A0CC4A": "ui-isac-y8s4-205305c86a99648d0003ddc410a0cc4a",
+    "C541AEEB6A9AD1C70003E2BA2CEFD8C8": "ui-isac-y8s4-c541aeeb6a9ad1c70003e2ba2cefd8c8",
+    "C541AEEB6A9AD1ED0003E2BC2EB1C60B": "ui-isac-y8s4-c541aeeb6a9ad1ed0003e2bc2eb1c60b",
+    "C541AEEB6A9AD20D0003E2BEB95F067B": "ui-isac-y8s4-c541aeeb6a9ad20d0003e2beb95f067b",
+    "04B83DF56AB2495300040A3AF87F161A": "ui-isac-y8s4-04b83df56ab2495300040a3af87f161a",
+    "04B83DF56AB3890A0016905A53E54D6C": "ui-isac-y8s4-04b83df56ab3890a0016905a53e54d6c",
+    "04B83DF56AB389170016914532A0F02C": "ui-isac-y8s4-04b83df56ab389170016914532a0f02c",
+    "04B83DF56AB389250016923016BB3E10": "ui-isac-y8s4-04b83df56ab389250016923016bb3e10",
+    "04B83DF56AB3893A0016931BBE48E549": "ui-isac-y8s4-04b83df56ab3893a0016931bbe48e549",
+    "205305C86AABAB840003E11C0C08FF7D": "ui-isac-y8s4-205305c86aabab840003e11c0c08ff7d",
+    "205305C86AAAADE2001B11581EDA1DBC": "ui-isac-y8s4-205305c86aaaade2001b11581eda1dbc",
+    "205305C86AAAABCD001A2564F5B5288D": "ui-isac-y8s4-205305c86aaaabcd001a2564f5b5288d",
+    "205305C86AAAAF0A001C174F25474CC8": "ui-isac-y8s4-205305c86aaaaf0a001c174f25474cc8",
+    "205305C86AAA947D001639A3673CD5DC": "ui-isac-y8s4-205305c86aaa947d001639a3673cd5dc",
+    "205305C86AA93024002DAD465354BE74": "ui-isac-y8s4-205305c86aa93024002dad465354be74",
+    "19373B006AAA84950010D09E94B9E1C4": "ui-isac-y8s4-19373b006aaa84950010d09e94b9e1c4",
+    "19373B006AAA84AE0010D276D2CCFE9F": "ui-isac-y8s4-19373b006aaa84ae0010d276d2ccfe9f",
+    "19373B006AAA839E0010C9269C5D81B3": "ui-isac-y8s4-19373b006aaa839e0010c9269c5d81b3",
+    "19373B006AA94A3F0003E4EE54C54FA3": "ui-isac-y8s4-19373b006aa94a3f0003e4ee54c54fa3"
+  },
+  "recordings": {
+    "9327A0E16ABD04FA0031C3E43C0A32D1": "comms-y8s4-scout-01-en",
+    "9327A0E16ABD05060031E6E2D34CA71D": "comms-y8s4-scout-02-en",
+    "9327A0E16ABD050A0031F0D069F9D4B6": "comms-y8s4-scout-03-en",
+    "9327A0E16ABD050F0031FBDFEAE715AE": "comms-y8s4-scout-04-en",
+    "9327A0E16ABD0513003206A087162E99": "comms-y8s4-scout-05-en",
+    "9327A0E16ABD051F00324A1931D40529": "comms-y8s4-scout-06-en",
+    "9327A0E16ABD0522003254DB962F3BC1": "comms-y8s4-scout-07-en",
+    "9327A0E16ABD0527003260C144B706CF": "comms-y8s4-scout-08-en",
+    "9327A0E16ABD052B0032784372E38A26": "comms-y8s4-scout-09-en",
+    "9327A0E16ABD053900332231E38F341E": "comms-y8s4-scout-10-en",
+    "F46FC1EF669FBC7400036B9AD50AB308": "comms-y6s2-scout-01-en",
+    "F46FC1EF66A0ED9B00036BAA1F615757": "comms-y6s2-scout-02-en",
+    "F46FC1EF66A0EE2B00036BB6C017D8C9": "comms-y6s2-scout-03-en",
+    "F46FC1EF66A0EEC100036BC29CF1FB70": "comms-y6s2-scout-04-en",
+    "F46FC1EF66A0EF7E00036BCE6E1E8F3E": "comms-y6s2-scout-05-en",
+    "F46FC1EF66A0F07C00036BDF66B33C5D": "comms-y6s2-scout-06-en",
+    "F46FC1EF66A0F37A00036BFB61FFE6EB": "comms-y6s2-scout-07-en",
+    "F46FC1EF66A0F49A00036C07A64F7C9C": "comms-y6s2-scout-08-en",
+    "F46FC1EF66A0F51800036C189483BB4F": "comms-y6s2-scout-09-en",
+    "F46FC1EF66A24F300003822AE84D5CB8": "comms-y6s2-scout-10-en",
+    "F46FC1EF66A0F5AD00036C241B850D65": "comms-y6s2-scout-11-en",
+    "F46FC1EF66A248AB000381F5ACEDE2B9": "comms-y6s2-scout-12-en",
+    "F46FC1EF66A24FA000038237E5B8C146": "comms-y6s2-scout-13-en",
+    "F46FC1EF66A24A2600038202D391C063": "comms-y6s2-scout-14-en",
+    "F46FC1EF66A24AC80003821032027321": "comms-y6s2-scout-15-en",
+    "F46FC1EF66A24BA90003821D4DE6F112": "comms-y6s2-scout-16-en",
+    "F46FC1EF66A25DB100038249CDF8501B": "comms-y6s2-f46fc1ef66a25db100038249cdf8501b-en",
+    "F46FC1EF66A260C9000382563FCE871D": "comms-y6s2-f46fc1ef66a260c9000382563fce871d-en",
+    "F46FC1EF66A2611C0003826316917D42": "comms-y6s2-f46fc1ef66a2611c0003826316917d42-en",
+    "F46FC1EF66A2616A000382755F2D5EA4": "comms-y6s2-f46fc1ef66a2616a000382755f2d5ea4-en",
+    "F46FC1EF6784C33400036D6225257072": "comms-y6s3-scout-01-en",
+    "F46FC1EF6784C42100036D7729FAF6A7": "comms-y6s3-scout-02-en",
+    "F46FC1EF6784C4B300036D89FAE4FDBC": "comms-y6s3-scout-03-en",
+    "F46FC1EF6784C83800036D9661A44375": "comms-y6s3-scout-04-en",
+    "F46FC1EF6784C8A900036DA322926738": "comms-y6s3-scout-05-en",
+    "F46FC1EF6784C91000036DB035E38286": "comms-y6s3-scout-06-en",
+    "F46FC1EF6784CBDC00036DBDD99AFB51": "comms-y6s3-scout-07-en",
+    "F46FC1EF6784CC6400036DCA5D77D72D": "comms-y6s3-scout-08-en",
+    "F46FC1EF6784D6F800036DD71E92EF3B": "comms-y6s3-scout-09-en",
+    "F46FC1EF6784D7D700036DE941373DD1": "comms-y6s3-scout-10-en",
+    "F46FC1EF6784D88C00036DF69DE18329": "comms-y6s3-scout-11-en",
+    "F46FC1EF679CA60600036DACE38F31DE": "comms-y6s3-f46fc1ef679ca60600036dace38f31de-en",
+    "F46FC1EF679CACD000036DEC8B32BA31": "comms-y6s3-f46fc1ef679cacd000036dec8b32ba31-en",
+    "F46FC1EF679CAD2800036DF9777B15D5": "comms-y6s3-f46fc1ef679cad2800036df9777b15d5-en",
+    "FD24090567FFA3D20031A91A60319A41": "comms-y7s1-scout-01-en",
+    "FD24090567FFAC8E0031A93815A206E5": "comms-y7s1-scout-02-en",
+    "FD24090567FFAD400031A94A642FCE60": "comms-y7s1-scout-03-en",
+    "FD24090567FFADD10031A960F045747F": "comms-y7s1-scout-04-en",
+    "FD24090567FFAE620031A9767A123455": "comms-y7s1-scout-05-en",
+    "FD24090567FFAF1A0031A98D4469104C": "comms-y7s1-scout-06-en",
+    "FD24090567FFB5250031A9D21FFDED4E": "comms-y7s1-scout-07-en",
+    "FD24090567FFB42D0031A9BA71A0F40E": "comms-y7s1-scout-08-en",
+    "FD24090567FFB5C80031A9E9C58C73B8": "comms-y7s1-scout-09-en",
+    "FD24090567FFB6C10031AA0053580B0D": "comms-y7s1-scout-10-en",
+    "FD2409056859215A000370C2D4762F47": "comms-y7s1-scout-11-en",
+    "FD24090567FFB7410031AA1755957679": "comms-y7s1-scout-12-en",
+    "FD240905686D218E000370E309090A23": "comms-y7s1-fd240905686d218e000370e309090a23-en",
+    "FD240905686D221B000370F257ADC9F0": "comms-y7s1-fd240905686d221b000370f257adc9f0-en",
+    "FD2409056880DA32000371FFA2E82A19": "comms-y7s2-scout-01-en",
+    "FD2409056880DAC10003720E40100969": "comms-y7s2-scout-02-en",
+    "FD2409056880DB2F0003721DE01B7BC0": "comms-y7s2-scout-03-en",
+    "FD2409056880DBC70003722C38C0323D": "comms-y7s2-scout-04-en",
+    "FD2409056880DC350003723B34AD0030": "comms-y7s2-scout-05-en",
+    "FD2409056880E17C0003727764F43D27": "comms-y7s2-scout-06-en",
+    "FD2409056880DD310003724A68AA546B": "comms-y7s2-scout-07-en",
+    "FD2409056880DEC300037268FB8DEEA9": "comms-y7s2-scout-08-en",
+    "FD2409056880E22100037286D8A4AADB": "comms-y7s2-scout-09-en",
+    "FD2409056880E3CB00037295761A2310": "comms-y7s2-scout-10-en",
+    "FD240905691F42930003724730900F3F": "comms-y7s2-fd240905691f42930003724730900f3f-en",
+    "FD240905691F4348000372567A782B9D": "comms-y7s2-fd240905691f4348000372567a782b9d-en",
+    "FD240905691F44E60003727C84F22E3F": "comms-y7s2-fd240905691f44e60003727c84f22e3f-en",
+    "FD2409056880DE4700037259E1D33099": "comms-y7s2-fd2409056880de4700037259e1d33099-en",
+    "B5AFC8E468E4D7720003739D6D34DD87": "comms-y7s2-b5afc8e468e4d7720003739d6d34dd87-en",
+    "B5AFC8E468E4D83B000373A42CF1FC05": "comms-y7s2-b5afc8e468e4d83b000373a42cf1fc05-en",
+    "B5AFC8E468E4DE84000373AB3C434E00": "comms-y7s2-b5afc8e468e4de84000373ab3c434e00-en",
+    "B5AFC8E468E4E018000373B1D16C55EB": "comms-y7s2-b5afc8e468e4e018000373b1d16c55eb-en",
+    "FD240905691F43C300037265D9955CDE": "comms-y7s2-fd240905691f43c300037265d9955cde-en",
+    "FD24090568FA546E00061B4DEE17A496": "comms-y7s3-scout-01-en",
+    "FD24090568FA55D000061B96460B6390": "comms-y7s3-scout-02-en",
+    "FD24090568FA563E00061BA50A951B30": "comms-y7s3-scout-03-en",
+    "FD24090568FA57B200061BC35F7C85C3": "comms-y7s3-scout-04-en",
+    "FD24090568FA56E200061BB416807931": "comms-y7s3-scout-05-en",
+    "FD24090568FA581900061BD2CB078B9F": "comms-y7s3-scout-06-en",
+    "FD24090568FA589800061BE11D6395BC": "comms-y7s3-scout-07-en",
+    "FD24090568FA591700061BF0B9AF825D": "comms-y7s3-scout-08-en",
+    "FD24090568FA599200061BFFD352613A": "comms-y7s3-scout-09-en",
+    "FD24090568FA5A0A00061C0EEC597687": "comms-y7s3-scout-10-en",
+    "FD24090568FA5A8200061C1D0CF2D9A9": "comms-y7s3-scout-11-en",
+    "FD240905690CA6590003736262B49308": "comms-y7s3-scout-12-en",
+    "516B38CF697760830003730BA03F1A33": "comms-y7s3-516b38cf697760830003730ba03f1a33-en",
+    "516B38CF6977609F0003731357047AA9": "comms-y7s3-516b38cf6977609f0003731357047aa9-en",
+    "373FA64D69B3EE530003761C9F1B1807": "comms-y8s1-scout-01-en",
+    "373FA64D69B3F73B0003762C3D406B3F": "comms-y8s1-scout-02-en",
+    "373FA64D69B3EC29000376120218D6C9": "comms-y8s1-scout-03-en",
+    "373FA64D69B3F7B90003763089DA070C": "comms-y8s1-scout-04-en",
+    "373FA64D69B3F7F400037634E9B7BE13": "comms-y8s1-scout-05-en",
+    "373FA64D69B3F83E000376382939D692": "comms-y8s1-scout-06-en",
+    "373FA64D69B3F8E30003764478BC3602": "comms-y8s1-scout-07-en",
+    "373FA64D69B3EF070003762059B37521": "comms-y8s1-scout-08-en",
+    "373FA64D69B3F9680003764CE620D29D": "comms-y8s1-scout-09-en",
+    "373FA64D69E0B75D0003767B0CF0B2D7": "comms-y8s1-373fa64d69e0b75d0003767b0cf0b2d7-en",
+    "373FA64D69E0B7DB0003767FC5409F50": "comms-y8s1-373fa64d69e0b7db0003767fc5409f50-en",
+    "373FA64D6A0711B10003785D8CBD5EC3": "comms-y8s2-scout-01-en",
+    "373FA64D6A06F568000378EBA60F3458": "comms-y8s2-scout-02-en",
+    "373FA64D6A070AEE0003782167C65F73": "comms-y8s2-scout-03-en",
+    "373FA64D6A070B7500037831857428ED": "comms-y8s2-scout-04-en",
+    "373FA64D6A070A5D00037819D44F19FC": "comms-y8s2-scout-05-en",
+    "373FA64D6A070BD800037839EF952BAD": "comms-y8s2-scout-06-en",
+    "373FA64D6A07109900037845972180DA": "comms-y8s2-scout-07-en",
+    "373FA64D6A0710F70003784DC84BBEA9": "comms-y8s2-scout-08-en",
+    "373FA64D6A07114400037855AD8993E3": "comms-y8s2-scout-09-en",
+    "373FA64D6A423BE000037940B0F34B6A": "comms-y8s2-373fa64d6a423be000037940b0f34b6a-en",
+    "373FA64D6A424C150003794C7D5ED93F": "comms-y8s2-373fa64d6a424c150003794c7d5ed93f-en",
+    "373FA64D6A424C840003795487FFD2C1": "comms-y8s2-373fa64d6a424c840003795487ffd2c1-en",
+    "373FA64D6A424CD00003795C627B13D2": "comms-y8s2-373fa64d6a424cd00003795c627b13d2-en",
+    "373FA64D6A42503000037964F36F9FC5": "comms-y8s2-373fa64d6a42503000037964f36f9fc5-en",
+    "5BCE255C6A5F819300037CAE65AFBBCA": "comms-y8s3-scout-01-en",
+    "5BCE255C6A60B63C002CD0800D3CA8EB": "comms-y8s3-scout-02-en",
+    "5BCE255C6A60B7D5002CD0CB4C7AF4D5": "comms-y8s3-scout-03-en",
+    "5BCE255C6A61CC860038DD775E3222A7": "comms-y8s3-scout-04-en",
+    "5BCE255C6A69C5C70005755584832524": "comms-y8s3-scout-05-en",
+    "5BCE255C6A69DE8A0005756D387B7847": "comms-y8s3-scout-06-en",
+    "5BCE255C6A69DF1500057575DF3996A3": "comms-y8s3-scout-07-en",
+    "5BCE255C6A69E027000575837CDC7D2D": "comms-y8s3-scout-08-en",
+    "5BCE255C6A69E9AB00057591E73FFA3A": "comms-y8s3-scout-09-en",
+    "5BCE255C6A69EA100005759F436E5E78": "comms-y8s3-scout-10-en",
+    "5BCE255C6A69EAB5000575BBC40E1656": "comms-y8s3-scout-12-en",
+    "373FA64D6ACCA84F00037F1D645CE5F2": "comms-y8s3-373fa64d6acca84f00037f1d645ce5f2-en",
+    "373FA64D6ACCA8AB00037F25E4317550": "comms-y8s3-373fa64d6acca8ab00037f25e4317550-en",
+    "373FA64D6ACCAA3400037F2DBE22877B": "comms-y8s3-373fa64d6accaa3400037f2dbe22877b-en",
+    "5BCE255C6A69EB09000575C9DC72F1E8": "comms-y8s3-5bce255c6a69eb09000575c9dc72f1e8-en"
+  },
+  "pass_art": {
+    "y8s4": {
+      "asset": "ui-pass-y8s4-rewards",
+      "inventory_icons": {
+        "E03CE5EA6AD88FF40003EFD660BDC72D": "A7101D1D6AEC9C110003866FEBEAD0E9"
+      }
+    },
+    "y6s2": {
+      "asset": "ui-pass-y6s2-rewards"
+    },
+    "y6s3": {
+      "asset": "ui-pass-y6s3-rewards"
+    },
+    "y7s1": {
+      "asset": "ui-pass-y7s1-rewards"
+    },
+    "y7s2": {
+      "asset": "ui-pass-y7s2-rewards"
+    },
+    "y7s3": {
+      "asset": "ui-pass-y7s3-rewards"
+    },
+    "10yearanniversary": {
+      "asset": "ui-pass-10yearanniversary-rewards"
+    },
+    "y8s1": {
+      "asset": "ui-pass-y8s1-rewards"
+    },
+    "y8s2": {
+      "asset": "ui-pass-y8s2-rewards"
+    },
+    "y8s3": {
+      "asset": "ui-pass-y8s3-rewards"
+    }
+  },
+  "reward_icons": {
+    "XP": "ui-xp-points",
+    "SeasonXP": "ui-season-xp",
+    "4CDCE5B25A9EBF6200007DC6E7B57AA3": "material-icon-4cdce5b25a9ebf6200007dc6e7b57aa3",
+    "4CDCE5B25A9EBF6200007DC7B6A7FD24": "material-image-ed131bf2541f1d25",
+    "4CDCE5B25A9EC03E00006652A563DEF7": "material-icon-4cdce5b25a9ec03e00006652a563def7",
+    "4CDCE5B25A9EC03E000066549581AEC0": "material-image-38f52279b0830f0b",
+    "4CDCE5B25A9EC14A000066765D5BBCA1": "material-image-5af0929638fa1155",
+    "B3CF2E925F72FA310003783C7B241D22": "material-icon-b3cf2e925f72fa310003783c7b241d22",
+    "4CDCE5B25C45CE7F0003FD348154686B": "material-icon-4cdce5b25c45ce7f0003fd348154686b",
+    "B3CF2E925F72FA310003783B0C07983E": "material-icon-b3cf2e925f72fa310003783b0c07983e",
+    "83ED36DA5E172BF1000353E05A97DA11": "ui-exotic-cache"
+  }
+}

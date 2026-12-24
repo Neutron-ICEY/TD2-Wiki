@@ -255,8 +255,7 @@ def prepare(root, output, generate=False, full=False):
             ('exotics',[node,'tools/exotic_gear/generate.cjs','generate']),
             ('weapons',python+['-m','tools.equipment.weapons','generate']),
             ('skills',python+['-m','tools.skills','generate']),
-            ('season',python+['-m','tools.homepage_season','--write']),
-            ('events',python+['-m','tools.homepage_events','--write']),
+            ('seasons-and-events',python+['-m','tools.season_topic','generate']),
         ]
         for name, command in jobs:
             call(root,output,name,command)

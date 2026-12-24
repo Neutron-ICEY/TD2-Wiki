@@ -1,0 +1,3523 @@
+{
+  "rotation": {
+    "groups": [
+      {
+        "key": "xp",
+        "title": "经验值活动",
+        "events": [
+          {
+            "definition": "xp-x3",
+            "name": "x3 经验值活动",
+            "icon": "ui-xp-points",
+            "image": "ui-home-event-x3-xp-event",
+            "description": [
+              "获得最多 3 倍经验值"
+            ],
+            "buffs": null,
+            "levels": [
+              {
+                "name": "国土战略局等级",
+                "rate": 3,
+                "levels": 1000,
+                "each": 700000
+              }
+            ],
+            "yields": null,
+            "outside": null,
+            "reward": {
+              "uid": "83ED36DA5E172BF1000353E05A97DA11",
+              "name": "奇特贮藏箱",
+              "kind": "贮藏箱",
+              "target": null,
+              "image": null
+            },
+            "earned": true,
+            "source": {
+              "uid": "E03CE5EA66B50F9000036BAE26E0E58E",
+              "rule": "xp-x3-6522455b4c8eb710",
+              "path": "rogue/game system data/juice/bonusrewardevents/bonusrewardevent_x3_xp_event.mbonusrewardevent",
+              "bonus": "E03CE5EA66B5080400036BAFB5906AD8",
+              "text": "E03CE5EA66B50FE300036BB99FF3549E"
+            }
+          },
+          {
+            "definition": "xp-x5",
+            "name": "x5 经验值活动",
+            "icon": "ui-xp-points",
+            "image": "ui-event-xp-x5",
+            "description": [
+              "获得最多 5 倍经验值"
+            ],
+            "buffs": null,
+            "levels": [
+              {
+                "name": "国土战略局等级",
+                "rate": 5,
+                "levels": 1000,
+                "each": 700000
+              }
+            ],
+            "yields": null,
+            "outside": null,
+            "reward": {
+              "uid": "83ED36DA5E172BF1000353E05A97DA11",
+              "name": "奇特贮藏箱",
+              "kind": "贮藏箱",
+              "target": null,
+              "image": null
+            },
+            "earned": true,
+            "source": {
+              "uid": "E03CE5EA66B50F9000036BAF53B84493",
+              "wrapper": "E03CE5EA6655F1F500038123E1942FE9",
+              "group": "E03CE5EA66ED8D8D00036C3E47ED6A5B",
+              "entry": "E03CE5EA66ED8D8D00036C3F193FD751",
+              "path": "rogue/game system data/juice/bonusrewardevents/bonusrewardevent_x5_xp_event.mbonusrewardevent",
+              "bonus": "E03CE5EA66B5081900036BB0D2EF462C",
+              "text": "E03CE5EA66BA06E500036BADBE6B0FD4"
+            }
+          },
+          {
+            "definition": "xp-x6",
+            "name": "x6 经验值活动",
+            "icon": "ui-xp-points",
+            "image": "ui-home-event-x6-xp-event",
+            "description": [
+              "获得最多 6 倍经验值"
+            ],
+            "buffs": null,
+            "levels": [
+              {
+                "name": "国土战略局等级",
+                "rate": 6,
+                "levels": 1000,
+                "each": 700000
+              }
+            ],
+            "yields": null,
+            "outside": null,
+            "reward": {
+              "uid": "83ED36DA5E172BF1000353E05A97DA11",
+              "name": "奇特贮藏箱",
+              "kind": "贮藏箱",
+              "target": null,
+              "image": null
+            },
+            "earned": true,
+            "source": {
+              "uid": "4F7DD4CF6ACDFB860003817E7D8EC459",
+              "rule": "xp-x6-e5acba2db7012add",
+              "path": "hunter/game system data/juice/bonusrewardevents/bonusrewardevent_x6_xp_event.mbonusrewardevent",
+              "bonus": "4F7DD4CF6ACDFC2200038189536A8469",
+              "text": "4F7DD4CF6ACDFAF500038176DB80FD9C"
+            }
+          },
+          {
+            "definition": "season-xp-x2",
+            "name": "x2 赛季经验值活动",
+            "icon": "ui-season-xp",
+            "image": "ui-event-season-xp-x2",
+            "description": [
+              "在赛季经验值活动期间以两倍的速度升级通行证"
+            ],
+            "buffs": null,
+            "levels": [
+              {
+                "name": "赛季等级",
+                "rate": 2,
+                "levels": 100,
+                "each": 1000
+              }
+            ],
+            "yields": null,
+            "outside": null,
+            "reward": {
+              "uid": "83ED36DA5E172BF1000353E05A97DA11",
+              "name": "奇特贮藏箱",
+              "kind": "贮藏箱",
+              "target": null,
+              "image": null
+            },
+            "earned": true,
+            "source": {
+              "uid": "E03CE5EA67AF24590006EA0B285355A9",
+              "wrapper": "E03CE5EA674F1182000382B9F947938E",
+              "group": "E03CE5EA67B3576300036DB4046FF06D",
+              "entry": "E03CE5EA67B3576300036DB5F5444C4B",
+              "path": "rogue/game system data/juice/bonusrewardevents/bonusrewardevent_x2_season_xp_event.mbonusrewardevent",
+              "bonus": "E03CE5EA67B35BBB00036DBD5FA5FF82",
+              "text": "E03CE5EA67AF24080006EA03E3657F48"
+            }
+          },
+          {
+            "definition": "season-xp-x3",
+            "name": "x3 赛季经验值活动",
+            "icon": "ui-season-xp",
+            "image": "ui-home-event-x3-season-xp-event",
+            "description": [
+              "在赛季经验值活动期间以三倍的速度升级通行证"
+            ],
+            "buffs": null,
+            "levels": [
+              {
+                "name": "赛季等级",
+                "rate": 3,
+                "levels": 100,
+                "each": 1000
+              }
+            ],
+            "yields": null,
+            "outside": null,
+            "reward": {
+              "uid": "83ED36DA5E172BF1000353E05A97DA11",
+              "name": "奇特贮藏箱",
+              "kind": "贮藏箱",
+              "target": null,
+              "image": null
+            },
+            "earned": true,
+            "source": {
+              "uid": "E03CE5EA6AFAD796000386BA19E907DC",
+              "rule": "season-xp-x3-fbe1fb703f2c4eba",
+              "path": "hunter/game system data/juice/bonusrewardevents/bonusrewardevent_x3_season_xp_event.mbonusrewardevent",
+              "bonus": "4F7DD4CF6B118C53000387715CD3225B",
+              "text": "E03CE5EA6AFAD899000386C5BF1D5A7D"
+            }
+          },
+          {
+            "definition": "season-xp-x5",
+            "name": "x5 赛季经验值活动",
+            "icon": "ui-season-xp",
+            "image": "ui-home-event-x5-season-xp-event",
+            "description": [
+              "在赛季经验值活动期间以五倍的速度升级通行证"
+            ],
+            "buffs": null,
+            "levels": [
+              {
+                "name": "赛季等级",
+                "rate": 5,
+                "levels": 100,
+                "each": 1000
+              }
+            ],
+            "yields": null,
+            "outside": null,
+            "reward": {
+              "uid": "83ED36DA5E172BF1000353E05A97DA11",
+              "name": "奇特贮藏箱",
+              "kind": "贮藏箱",
+              "target": null,
+              "image": null
+            },
+            "earned": true,
+            "source": {
+              "uid": "E03CE5EA670E7D9C00036C93D69D687B",
+              "rule": "season-xp-x5-e7a0867431ad9a59",
+              "path": "rogue/game system data/juice/bonusrewardevents/bonusrewardevent_x5_season_xp_event.mbonusrewardevent",
+              "bonus": "E03CE5EA67B35C0100036DBE48C2C65B",
+              "text": "E03CE5EA672BADCC00036CEA929E8950"
+            }
+          },
+          {
+            "definition": "proficiency-xp",
+            "name": "精通等阶经验值活动",
+            "icon": "project-ui-proficient",
+            "image": "ui-home-event-proficiency-xp-event",
+            "description": [
+              "在精通等阶经验值活动中更快提升精通等阶"
+            ],
+            "buffs": null,
+            "levels": [
+              {
+                "name": "精通等级",
+                "rate": 3
+              }
+            ],
+            "yields": null,
+            "outside": null,
+            "reward": {
+              "uid": "83ED36DA5E172BF1000353E05A97DA11",
+              "name": "奇特贮藏箱",
+              "kind": "贮藏箱",
+              "target": null,
+              "image": null
+            },
+            "earned": null,
+            "source": {
+              "uid": "E03CE5EA670E6DA900036C8005CB7F1D",
+              "rule": "proficiency-xp-ab63ebe7a7ecb1a7",
+              "path": "rogue/game system data/juice/bonusrewardevents/bonusrewardevent_expertise_xp_event.mbonusrewardevent",
+              "bonus": "E03CE5EA670E679200036C73A98A4D6D",
+              "text": "E03CE5EA672BADAA00036CE947409EEA"
+            }
+          },
+          {
+            "definition": "shepherd-xp",
+            "name": "“牧羊人”经验值活动",
+            "icon": "ui-shepherd-call-for-backup",
+            "image": "ui-home-event-shepherd-xp-event",
+            "description": [
+              "在“牧羊人”经验值活动中更快升级"
+            ],
+            "buffs": null,
+            "levels": [
+              {
+                "name": "“牧羊人”阶级",
+                "rate": 3,
+                "levels": 98,
+                "each": null
+              }
+            ],
+            "yields": null,
+            "outside": null,
+            "reward": {
+              "uid": "83ED36DA5E172BF1000353E05A97DA11",
+              "name": "奇特贮藏箱",
+              "kind": "贮藏箱",
+              "target": null,
+              "image": null
+            },
+            "earned": true,
+            "source": {
+              "uid": "E03CE5EA671A6F8700036CD227A66B58",
+              "rule": "shepherd-xp-6a9ad949db0a6d98",
+              "path": "rogue/game system data/juice/bonusrewardevents/bonusrewardevent_shepherd_xp_event.mbonusrewardevent",
+              "bonus": "E03CE5EA670E675000036C7140893F9D",
+              "text": "E03CE5EA67A09BEB00036D9ED8AA44D3"
+            }
+          },
+          {
+            "definition": "conflict-xp",
+            "name": "冲突战经验值活动",
+            "icon": "ui-xp-points",
+            "image": "ui-event-conflict-xp",
+            "description": [
+              "在冲突战经验值活动中更快提升冲突战等级"
+            ],
+            "buffs": null,
+            "levels": [
+              {
+                "name": "冲突战等级",
+                "rate": 3,
+                "levels": 100,
+                "each": null
+              }
+            ],
+            "yields": null,
+            "outside": null,
+            "reward": {
+              "uid": "83ED36DA5E172BF1000353E05A97DA11",
+              "name": "奇特贮藏箱",
+              "kind": "贮藏箱",
+              "target": null,
+              "image": null
+            },
+            "earned": true,
+            "source": {
+              "uid": "E03CE5EA67596EE800036D5BDD21EABD",
+              "wrapper": "E03CE5EA674F1182000382B9F947938E",
+              "group": "E03CE5EA67B357AA00036DB7ABB48A1E",
+              "entry": "E03CE5EA67B357AA00036DB8D023EB9D",
+              "path": "rogue/game system data/juice/bonusrewardevents/bonusrewardevent_organized_pvp_xp_event.mbonusrewardevent",
+              "bonus": "E03CE5EA67596E9200036D50322B4092",
+              "text": "E03CE5EA67596EB800036D532E2950E8"
+            }
+          },
+          {
+            "definition": "clan-xp",
+            "name": "战队经验值活动",
+            "icon": "ui-season-clan-x-p",
+            "image": "ui-event-clan-xp",
+            "description": [
+              "在战队经验值活动期间可以更快地升级战队"
+            ],
+            "buffs": null,
+            "levels": [
+              {
+                "name": "战队等级",
+                "rate": 3,
+                "levels": null,
+                "each": null
+              }
+            ],
+            "yields": null,
+            "outside": null,
+            "source": {
+              "uid": "E03CE5EA671A6F8700036CD0626FA880",
+              "wrapper": "E03CE5EA67C57F1A0003799FE52ABA58",
+              "group": "E03CE5EA67C5B269000384A85BF60FC5",
+              "entry": "E03CE5EA67C5B3A5000384B88619E70F",
+              "path": "rogue/game system data/juice/bonusrewardevents/bonusrewardevent_clan_xp_event.mbonusrewardevent",
+              "bonus": "E03CE5EA670E667600036C678374F872",
+              "text": "E03CE5EA671A6E6900036CAA192C7DD0"
+            }
+          }
+        ]
+      },
+      {
+        "key": "surge",
+        "title": "涌动",
+        "events": [
+          {
+            "definition": "optimization-surge",
+            "name": "优化涌动",
+            "icon": "ui-ge-type-surge",
+            "image": "ui-home-event-optimization-surge",
+            "description": [
+              "活动期间所有来源的优化材料掉率均会翻倍，正是优化配置的大好时机。"
+            ],
+            "buffs": null,
+            "levels": null,
+            "yields": [
+              {
+                "rate": 2,
+                "items": [
+                  {
+                    "uid": "B3CF2E925F72FA3100037828CF4A9DC3",
+                    "name": "突击步枪合金",
+                    "cell": 0,
+                    "quality": "Orange",
+                    "target": null
+                  },
+                  {
+                    "uid": "B3CF2E925F72FA3100037829E6869380",
+                    "name": "轻机枪合金",
+                    "cell": 1,
+                    "quality": "Orange",
+                    "target": null
+                  },
+                  {
+                    "uid": "B3CF2E925F72FA310003782AAF90EFC2",
+                    "name": "射手步枪合金",
+                    "cell": 2,
+                    "quality": "Orange",
+                    "target": null
+                  },
+                  {
+                    "uid": "B3CF2E925F72FA310003782BB54A760F",
+                    "name": "手枪合金",
+                    "cell": 3,
+                    "quality": "Orange",
+                    "target": null
+                  },
+                  {
+                    "uid": "B3CF2E925F72FA310003782C2E7541E0",
+                    "name": "步枪合金",
+                    "cell": 4,
+                    "quality": "Orange",
+                    "target": null
+                  },
+                  {
+                    "uid": "B3CF2E925F72FA310003782DFCBDCD3D",
+                    "name": "霰弹枪合金",
+                    "cell": 5,
+                    "quality": "Orange",
+                    "target": null
+                  },
+                  {
+                    "uid": "B3CF2E925F72FA310003782ED47BC397",
+                    "name": "冲锋枪合金",
+                    "cell": 6,
+                    "quality": "Orange",
+                    "target": null
+                  },
+                  {
+                    "uid": "B3CF2E925F72FA310003782F32672D19",
+                    "name": "背包织物",
+                    "cell": 7,
+                    "quality": "Orange",
+                    "target": "reader-material-page-07"
+                  },
+                  {
+                    "uid": "B3CF2E925F72FA3100037830B69910F4",
+                    "name": "胸甲织物",
+                    "cell": 8,
+                    "quality": "Orange",
+                    "target": "reader-material-page-08"
+                  },
+                  {
+                    "uid": "B3CF2E925F72FA3100037831A45FF73F",
+                    "name": "手套织物",
+                    "cell": 9,
+                    "quality": "Orange",
+                    "target": "reader-material-page-09"
+                  },
+                  {
+                    "uid": "B3CF2E925F72FA3100037832AE32FF58",
+                    "name": "枪套织物",
+                    "cell": 10,
+                    "quality": "Orange",
+                    "target": "reader-material-page-10"
+                  },
+                  {
+                    "uid": "B3CF2E925F72FA3100037833A5360062",
+                    "name": "护膝织物",
+                    "cell": 11,
+                    "quality": "Orange",
+                    "target": "reader-material-page-11"
+                  },
+                  {
+                    "uid": "B3CF2E925F72FA3100037834DB56BA80",
+                    "name": "面具织物",
+                    "cell": 12,
+                    "quality": "Orange",
+                    "target": "reader-material-page-06"
+                  },
+                  {
+                    "uid": "B3CF2E925F72FA310003783B0C07983E",
+                    "name": "实战侦查数据",
+                    "cell": 13,
+                    "quality": "Orange",
+                    "target": null
+                  },
+                  {
+                    "uid": "B3CF2E925F72FA310003783C7B241D22",
+                    "name": "国土战略局校准数据",
+                    "cell": 14,
+                    "quality": "Orange",
+                    "target": null
+                  },
+                  {
+                    "uid": "B3CF2E925F72FA310003783D6F7B642F",
+                    "name": "流亡者战术评估数据",
+                    "cell": 15,
+                    "quality": "Orange",
+                    "target": null
+                  },
+                  {
+                    "uid": "B3CF2E925F72FA310003783E49455FA1",
+                    "name": "真实之子战术评估数据",
+                    "cell": 16,
+                    "quality": "Orange",
+                    "target": null
+                  },
+                  {
+                    "uid": "B3CF2E925F72FA310003783F79B3F8DF",
+                    "name": "鬣狗战术评估数据",
+                    "cell": 17,
+                    "quality": "Orange",
+                    "target": null
+                  },
+                  {
+                    "uid": "B3CF2E925F72FA3100037840222537C6",
+                    "name": "黯牙战术评估数据",
+                    "cell": 18,
+                    "quality": "Orange",
+                    "target": null
+                  },
+                  {
+                    "uid": "B3CF2E925F72FA310003784196CB75B1",
+                    "name": "净化者战术评估数据",
+                    "cell": 19,
+                    "quality": "Orange",
+                    "target": null
+                  },
+                  {
+                    "uid": "B3CF2E925F72FA3100037842F510889E",
+                    "name": "赖克斯帮战术评估数据",
+                    "cell": 20,
+                    "quality": "Orange",
+                    "target": null
+                  }
+                ],
+                "title": "优化材料"
+              }
+            ],
+            "outside": null,
+            "source": {
+              "uid": "4F7DD4CF687A316D000370DE9B32DC74",
+              "rule": "optimization-surge-192b258001ea4dda",
+              "path": "rogue/game system data/juice/bonusrewardevents/bonusrewardevent_optimization_materials_x2.mbonusrewardevent",
+              "bonus": "4F7DD4CF687A28420025023677272EB9",
+              "text": "4F7DD4CF687A316B000370CED579A362"
+            }
+          },
+          {
+            "definition": "expertise-surge",
+            "name": "专精涌动",
+            "icon": "ui-ge-type-surge",
+            "image": "ui-home-event-expertise-surge",
+            "description": [
+              "活动期间所有来源的升级材料掉率均会翻倍，正是提升专精的大好时机。"
+            ],
+            "buffs": null,
+            "levels": null,
+            "yields": [
+              {
+                "rate": 2,
+                "items": [
+                  {
+                    "uid": "4CDCE5B25A9EBF6200007DC7B6A7FD24",
+                    "name": "防御性布料",
+                    "cell": 31,
+                    "quality": "Grey",
+                    "target": "reader-material-page-01"
+                  },
+                  {
+                    "uid": "4CDCE5B25A9EBF6200007DC6E7B57AA3",
+                    "name": "机匣零件",
+                    "cell": 32,
+                    "quality": "Grey",
+                    "target": null
+                  },
+                  {
+                    "uid": "4CDCE5B25A9EC03E000066549581AEC0",
+                    "name": "陶瓷碎片",
+                    "cell": 33,
+                    "quality": "Green",
+                    "target": "reader-material-page-05"
+                  },
+                  {
+                    "uid": "4CDCE5B25A9EC14A000066765D5BBCA1",
+                    "name": "聚碳酸酯",
+                    "cell": 34,
+                    "quality": "Green",
+                    "target": "reader-material-page-02"
+                  },
+                  {
+                    "uid": "4CDCE5B25A9EC03E00006652A563DEF7",
+                    "name": "钢铁",
+                    "cell": 35,
+                    "quality": "Green",
+                    "target": null
+                  },
+                  {
+                    "uid": "4CDCE5B25A9EC14A00006671F9C06EB9",
+                    "name": "碳纤维",
+                    "cell": 36,
+                    "quality": "Blue",
+                    "target": "reader-material-page-04"
+                  },
+                  {
+                    "uid": "4CDCE5B25A9EC14A000066726C6579B8",
+                    "name": "电子元件",
+                    "cell": 37,
+                    "quality": "Blue",
+                    "target": "reader-material-page-03"
+                  },
+                  {
+                    "uid": "4CDCE5B25A9EC14A000066733B15C6A3",
+                    "name": "钛合金",
+                    "cell": 38,
+                    "quality": "Blue",
+                    "target": null
+                  },
+                  {
+                    "uid": "4CDCE5B25BD6DC5F0003127772EA6621",
+                    "name": "打印耗材",
+                    "cell": 39,
+                    "quality": "Purple",
+                    "target": null
+                  },
+                  {
+                    "uid": "4CDCE5B25C45CE7F0003FD348154686B",
+                    "name": "奇特零件",
+                    "cell": 40,
+                    "quality": "Exotic",
+                    "target": null
+                  },
+                  {
+                    "uid": "B3CF2E925F72FA310003783C7B241D22",
+                    "name": "国土战略局校准数据",
+                    "cell": 14,
+                    "quality": "Orange",
+                    "target": null
+                  },
+                  {
+                    "uid": "B3CF2E925F72FA310003783B0C07983E",
+                    "name": "实战侦查数据",
+                    "cell": 13,
+                    "quality": "Orange",
+                    "target": null
+                  }
+                ],
+                "title": "升级材料"
+              }
+            ],
+            "outside": null,
+            "source": {
+              "uid": "4F7DD4CF687A316D000370D231886B50",
+              "rule": "expertise-surge-1ad73b5bcfa66974",
+              "path": "rogue/game system data/juice/bonusrewardevents/bonusrewardevent_expertise_materials_x2.mbonusrewardevent",
+              "bonus": "4F7DD4CF687A21E4002501E5D9582669",
+              "text": "4F7DD4CF687A3168000370C6EDCCA54F"
+            }
+          },
+          {
+            "definition": "prototype-surge",
+            "name": "原型涌动",
+            "icon": "ui-ge-type-surge",
+            "image": "ui-home-event-prototype-surge",
+            "description": [
+              "活动期间所有来源的恶化代币和原型核心掉率均会翻倍，正是让装备突破极限的大好时机。"
+            ],
+            "buffs": null,
+            "levels": null,
+            "yields": [
+              {
+                "rate": 2,
+                "items": [
+                  {
+                    "uid": "06FDC2DB69296AC000052CAD0ABB0BBF",
+                    "name": "原型点数",
+                    "cell": 41,
+                    "quality": "Grey",
+                    "target": null
+                  },
+                  {
+                    "uid": "1EAD7986699F023A012EB0D92EA62DD7",
+                    "name": "原型核心",
+                    "cell": 42,
+                    "quality": "Exotic",
+                    "target": null
+                  }
+                ],
+                "title": null
+              }
+            ],
+            "outside": null,
+            "source": {
+              "uid": "4F7DD4CF6A042E0A00037683AC03DD2B",
+              "rule": "prototype-surge-2ca2d6704e94fd18",
+              "path": "rogue/game system data/juice/bonusrewardevents/bonusrewardevent_escalation_and_prototype_x2.mbonusrewardevent",
+              "bonus": "4F7DD4CF6A042E880003768610A7232D",
+              "text": "4F7DD4CF6A042DE60003768125181996"
+            }
+          },
+          {
+            "definition": "countdown-surge",
+            "name": "倒计时涌动",
+            "icon": "ui-ge-type-surge",
+            "image": "ui-home-event-countdown-surge",
+            "description": [
+              "活动期间倒计时征调获取翻倍，正是夺取发电厂的大好时机。"
+            ],
+            "buffs": null,
+            "levels": null,
+            "yields": [
+              {
+                "rate": 2,
+                "items": [
+                  {
+                    "uid": "B3CF2E926180F12A000363F48E9CCF45",
+                    "name": "倒计时征调单",
+                    "cell": 30,
+                    "quality": "Grey",
+                    "target": null
+                  }
+                ],
+                "title": null
+              }
+            ],
+            "outside": null,
+            "source": {
+              "uid": "4F7DD4CF687F73F9000370CB1ABE6982",
+              "rule": "countdown-surge-8b310ac3b64443f9",
+              "path": "rogue/game system data/juice/bonusrewardevents/bonusrewardevent_countdown_currency_x2.mbonusrewardevent",
+              "bonus": "4F7DD4CF687F7452000370D590759282",
+              "text": "4F7DD4CF687F73F8000370C77122438C"
+            }
+          },
+          {
+            "definition": "dark-zone-surge",
+            "name": "暗区涌动",
+            "icon": "ui-ge-type-surge",
+            "image": "ui-home-event-dark-zone-surge",
+            "description": [
+              "在活动期间，能够在暗区的电涌中获得 3 倍暗区经验值，且死亡后不会有经验值损失，直到达到经验值上限，并获得双倍暗区资金，以提升自己的实力。"
+            ],
+            "buffs": null,
+            "levels": [
+              {
+                "name": "暗区等级",
+                "rate": 3,
+                "levels": 25,
+                "each": null
+              }
+            ],
+            "yields": [
+              {
+                "rate": 2,
+                "items": [
+                  {
+                    "uid": "075801E25BDD930000031AB99D0304D5",
+                    "name": "暗区资源",
+                    "cell": 29,
+                    "quality": "Grey",
+                    "target": null
+                  }
+                ],
+                "title": null
+              }
+            ],
+            "outside": null,
+            "reward": {
+              "uid": "83ED36DA5E172BF1000353E05A97DA11",
+              "name": "奇特贮藏箱",
+              "kind": "贮藏箱",
+              "target": null,
+              "image": null
+            },
+            "earned": true,
+            "source": {
+              "uid": "4F7DD4CF687F65A10003708D1E75638E",
+              "rule": "dark-zone-surge-59890ec2fe3ed949",
+              "path": "rogue/game system data/juice/bonusrewardevents/bonusrewardevent_dark_zone_xp_event_and_dzcurrencysurge.mbonusrewardevent",
+              "bonus": "4F7DD4CF687F65E50003709043677938",
+              "text": "4F7DD4CF687F659D0003708B357A4503"
+            }
+          },
+          {
+            "definition": "retaliation-surge",
+            "name": "报复行动涌动",
+            "icon": "ui-ge-type-surge",
+            "image": "ui-home-event-retaliation-surge",
+            "description": [
+              "活动期间所有来源的报复行动势力材料掉率均会翻倍，正是抵御报复行动的大好时机！"
+            ],
+            "buffs": null,
+            "levels": null,
+            "yields": [
+              {
+                "rate": 2,
+                "items": [
+                  {
+                    "uid": "FB6E28D2688CC3AB000370F2C6DEF06A",
+                    "name": "结晶香料",
+                    "cell": 21,
+                    "quality": "Exotic",
+                    "target": null
+                  },
+                  {
+                    "uid": "FB6E28D2688CC558000370FA85D22F1F",
+                    "name": "军队狗牌",
+                    "cell": 22,
+                    "quality": "Exotic",
+                    "target": null
+                  },
+                  {
+                    "uid": "FB6E28D2688CC558000370FB0BE186EB",
+                    "name": "生化罐",
+                    "cell": 23,
+                    "quality": "Exotic",
+                    "target": null
+                  },
+                  {
+                    "uid": "FB6E28D2688CC558000370FCF403681C",
+                    "name": "自动防御系统零件",
+                    "cell": 24,
+                    "quality": "Exotic",
+                    "target": null
+                  },
+                  {
+                    "uid": "FB6E28D2688CC558000370FD2E100618",
+                    "name": "燃烧灰烬",
+                    "cell": 25,
+                    "quality": "Exotic",
+                    "target": null
+                  },
+                  {
+                    "uid": "FB6E28D2688CC558000370FE3AAE7E12",
+                    "name": "交错头套",
+                    "cell": 26,
+                    "quality": "Exotic",
+                    "target": null
+                  },
+                  {
+                    "uid": "FB6E28D2688CB4F90006A8F9F827515B",
+                    "name": "损坏的国土战略局手表",
+                    "cell": 27,
+                    "quality": "Exotic",
+                    "target": null
+                  },
+                  {
+                    "uid": "F46C7DF2699DC2FD000374E51337FEEC",
+                    "name": "钻石收发器",
+                    "cell": 28,
+                    "quality": "Exotic",
+                    "target": null
+                  }
+                ],
+                "title": "报复行动势力材料"
+              }
+            ],
+            "outside": null,
+            "source": {
+              "uid": "4F7DD4CF68C9A9DB000371A998BD351B",
+              "rule": "retaliation-surge-86341a416e944d52",
+              "path": "rogue/game system data/juice/bonusrewardevents/bonusrewardevent_retaliation_currency_x2.mbonusrewardevent",
+              "bonus": "4F7DD4CF68C7FE5C000371884A5EF20A",
+              "text": "4F7DD4CF68C9A88D0003719F87543B6A"
+            }
+          },
+          {
+            "definition": "gear-set-surge",
+            "name": "装备组涌动",
+            "icon": "ui-ge-type-surge",
+            "image": "ui-event-gear-set-surge",
+            "description": [
+              "活动期间所有来源的装备组材料掉率均会翻倍，正是提升配置的大好时机。"
+            ],
+            "buffs": null,
+            "levels": null,
+            "yields": [
+              {
+                "rate": 2,
+                "items": null,
+                "title": "装备组材料",
+                "whole": 42,
+                "missing": [
+                  "巅峰协议材料",
+                  "战地将军材料"
+                ]
+              }
+            ],
+            "outside": null,
+            "source": {
+              "uid": "4F7DD4CF68C9A9DB000371A6343EEEB3",
+              "wrapper": "0B9940F3696639460004066C772D4F9A",
+              "group": "E03CE5EA69F0C6B60009334E8E88F4A5",
+              "entry": "E03CE5EA69F0C6B60009334FDAAC76FB",
+              "path": "rogue/game system data/juice/bonusrewardevents/bonusrewardevent_crafting_gearset_x2.mbonusrewardevent",
+              "bonus": "4F7DD4CF68C935CE001E4EA40B26C951",
+              "text": "4F7DD4CF68C9A88C0003719DE961DF02"
+            }
+          },
+          {
+            "definition": "brand-surge",
+            "name": "品牌涌动",
+            "icon": "ui-ge-type-surge",
+            "image": "ui-event-brand-surge",
+            "description": [
+              "活动期间所有来源的品牌材料掉率均会翻倍，正是升级装备的大好时机。"
+            ],
+            "buffs": null,
+            "levels": null,
+            "yields": [
+              {
+                "rate": 2,
+                "items": null,
+                "title": "品牌材料",
+                "whole": 37,
+                "missing": null
+              }
+            ],
+            "outside": null,
+            "source": {
+              "uid": "4F7DD4CF687A303D000370AC86DC4230",
+              "wrapper": "E03CE5EA68377ED100031119F54C1216",
+              "group": "E03CE5EA68B58C1A0003718B1665F782",
+              "entry": "E03CE5EA68B58D5600037191F9AA9715",
+              "path": "rogue/game system data/juice/bonusrewardevents/bonusrewardevent_crafting_brand_x2.mbonusrewardevent",
+              "bonus": "4F7DD4CF687A158C001C92E3EDADE6A1",
+              "text": "4F7DD4CF68F63A5B001B120D700FBD2F"
+            }
+          },
+          {
+            "definition": "descent-surge",
+            "name": "逃出生天涌动",
+            "icon": "ui-ge-type-surge",
+            "image": "ui-event-descent-surge",
+            "description": [
+              "在活动期间，逃出生天货币和国安局科技的收益翻倍，正是进行模拟的大好时机。"
+            ],
+            "buffs": null,
+            "levels": null,
+            "yields": [
+              {
+                "rate": 2,
+                "items": [
+                  {
+                    "uid": "5DB1BD656304ECDF000594DDF15B996B",
+                    "name": "逃出生天货币",
+                    "cell": 43,
+                    "quality": "Grey",
+                    "target": null
+                  },
+                  {
+                    "uid": "F9601CF063C93C27002C521DC1E08B01",
+                    "name": "国安局科技",
+                    "cell": 44,
+                    "quality": "Grey",
+                    "target": null
+                  }
+                ],
+                "title": null
+              }
+            ],
+            "outside": null,
+            "source": {
+              "uid": "4F7DD4CF687F73F9000370C8569CCD0A",
+              "wrapper": "0B9940F3696639460004066C772D4F9A",
+              "group": "E03CE5EA696E6BAB0003896A07E576CE",
+              "entry": "E03CE5EA696E6BD30003896E3DCB20B0",
+              "path": "rogue/game system data/juice/bonusrewardevents/bonusrewardevent_descent_currencies_x2.mbonusrewardevent",
+              "bonus": "4F7DD4CF687F742E000370CE45C239A4",
+              "text": "4F7DD4CF687F73F3000370BDE11BE400"
+            }
+          },
+          {
+            "definition": "ammo-surge",
+            "name": "弹药涌动",
+            "icon": "ui-ge-type-surge",
+            "image": "ui-event-ammo-surge",
+            "description": [
+              "活动期间专长弹药掉率变为三倍且特殊弹药的掉率翻倍，正是倾泻火力的大好时机。"
+            ],
+            "buffs": null,
+            "levels": null,
+            "yields": [
+              {
+                "rate": 2,
+                "items": [
+                  {
+                    "uid": "5961D1FC5A7192D700005F995121DBB3",
+                    "name": "燃烧子弹",
+                    "cell": 45,
+                    "quality": "Grey",
+                    "target": null
+                  },
+                  {
+                    "uid": "5961D1FC5A7192D700005F9AB0DE2DC6",
+                    "name": "爆破子弹",
+                    "cell": 46,
+                    "quality": "Grey",
+                    "target": null
+                  },
+                  {
+                    "uid": "5961D1FC5A7192D700005F9C901895DC",
+                    "name": "高速子弹",
+                    "cell": 47,
+                    "quality": "Grey",
+                    "target": null
+                  },
+                  {
+                    "uid": "5961D1FC5A7192D700005F9B2D468880",
+                    "name": "电击子弹",
+                    "cell": 48,
+                    "quality": "Grey",
+                    "target": null
+                  },
+                  {
+                    "uid": "346395BC5DDF8A2D0003A16E403BB6DC",
+                    "name": "空尖弹弹药",
+                    "cell": 49,
+                    "quality": "Grey",
+                    "target": null
+                  }
+                ],
+                "title": "特殊弹药"
+              },
+              {
+                "rate": 3,
+                "items": [
+                  {
+                    "uid": "075801E25ABB452D000068F3CE5EA5AC",
+                    "name": "十字弓弹药",
+                    "cell": 50,
+                    "quality": "Grey",
+                    "target": null
+                  },
+                  {
+                    "uid": "544DB9085D8B7EFA00034AE1B9054E95",
+                    "name": "高辛烷值汽油",
+                    "cell": 51,
+                    "quality": "Grey",
+                    "target": null
+                  },
+                  {
+                    "uid": "5D4179F15A02F9310002DDF721494C3C",
+                    "name": "榴弹发射器弹药",
+                    "cell": 52,
+                    "quality": "Grey",
+                    "target": null
+                  },
+                  {
+                    "uid": "346395BC5CC2C629000367A2805C41B4",
+                    "name": "迷你炮机枪弹药",
+                    "cell": 53,
+                    "quality": "Grey",
+                    "target": null
+                  },
+                  {
+                    "uid": "075801E25ABB452D000068F41DC181EA",
+                    "name": "狙击弹药",
+                    "cell": 54,
+                    "quality": "Grey",
+                    "target": null
+                  },
+                  {
+                    "uid": "346395BC5D15D35C00045D5A1214A26C",
+                    "name": "P-017 导弹",
+                    "cell": 55,
+                    "quality": "Grey",
+                    "target": null
+                  }
+                ],
+                "title": "专长弹药"
+              }
+            ],
+            "outside": null,
+            "source": {
+              "uid": "4F7DD4CF687A316D000370DB7405B0E6",
+              "wrapper": "A719E914688B569400037102BC79DDCC",
+              "group": "E03CE5EA691F71960003BC34C5F9AE32",
+              "entry": "E03CE5EA691F71960003BC35F66F22CA",
+              "path": "rogue/game system data/juice/bonusrewardevents/bonusrewardevent_special_ammo_x2_and_signature_ammo_x3.mbonusrewardevent",
+              "bonus": "4F7DD4CF687A277F00250228AD98326A",
+              "text": "4F7DD4CF687A316A000370CC2C64ABCF"
+            }
+          }
+        ]
+      },
+      {
+        "key": "overdrive",
+        "title": "过载",
+        "events": [
+          {
+            "definition": "tech-overdrive",
+            "name": "科技过载",
+            "icon": "ui-ge-type-overdrive",
+            "image": "ui-home-event-tech-overdrive",
+            "description": [
+              "在活动期间通过以下激活的增益来发挥国土战略局装备的全部潜力："
+            ],
+            "buffs": [
+              {
+                "value": "+3",
+                "name": "技能品阶"
+              },
+              {
+                "value": "+50%",
+                "name": "技能伤害"
+              },
+              {
+                "value": "+50%",
+                "name": "技能持续时间"
+              },
+              {
+                "value": "+25%",
+                "name": "技能生命值"
+              },
+              {
+                "value": "+25%",
+                "name": "技能加速"
+              }
+            ],
+            "levels": null,
+            "yields": null,
+            "outside": true,
+            "source": {
+              "uid": "4F7DD4CF687A77AA000370A2A5E7A7F7",
+              "rule": "tech-overdrive-3b8275a53e8050ed",
+              "path": "rogue/game system data/juice/bonusrewardevents/bonusrewardevent_techoverdrive.mbonusrewardevent",
+              "bonus": "4F7DD4CF687A90C200050D11D39D4819",
+              "text": "4F7DD4CF687A77360003709F536E6440"
+            }
+          },
+          {
+            "definition": "redline-overdrive",
+            "name": "红线过载",
+            "icon": "ui-ge-type-overdrive",
+            "image": "ui-home-event-redline-overdrive",
+            "description": [
+              "在活动期间通过以下激活的增益来极致提升自身战斗实力："
+            ],
+            "buffs": [
+              {
+                "value": "+50%",
+                "name": "暴击伤害"
+              },
+              {
+                "value": "+25%",
+                "name": "暴击率"
+              },
+              {
+                "value": "+25%",
+                "name": "暴击率上限"
+              },
+              {
+                "value": "+25%",
+                "name": "弹匣大小"
+              },
+              {
+                "value": "+25%",
+                "name": "换弹速度"
+              }
+            ],
+            "levels": null,
+            "yields": null,
+            "outside": true,
+            "source": {
+              "uid": "4F7DD4CF687A7FED000370B0E36F23D4",
+              "rule": "redline-overdrive-f84a435eea7496ff",
+              "path": "rogue/game system data/juice/bonusrewardevents/bonusrewardevent_redlineoverdrive.mbonusrewardevent",
+              "bonus": "4F7DD4CF687A7FB0000370A781240249",
+              "text": "4F7DD4CF687A7FDD000370AFCFD62543"
+            }
+          },
+          {
+            "definition": "deadeye-overdrive",
+            "name": "神枪手过载",
+            "icon": "ui-ge-type-overdrive",
+            "image": "ui-home-event-deadeye-overdrive",
+            "description": [
+              "在活动期间通过以下激活的增益来提升精准度："
+            ],
+            "buffs": [
+              {
+                "value": "+60%",
+                "name": "爆头伤害"
+              },
+              {
+                "value": "+30%",
+                "name": "武器伤害"
+              },
+              {
+                "value": "+40%",
+                "name": "准确度"
+              },
+              {
+                "value": "+40%",
+                "name": "稳定度"
+              },
+              {
+                "value": "+40%",
+                "name": "弱点伤害"
+              }
+            ],
+            "levels": null,
+            "yields": null,
+            "outside": true,
+            "source": {
+              "uid": "4F7DD4CF687A82ED000370BF8749126D",
+              "rule": "deadeye-overdrive-5f84aea18f411911",
+              "path": "rogue/game system data/juice/bonusrewardevents/bonusrewardevent_deadeyeoverdrive.mbonusrewardevent",
+              "bonus": "4F7DD4CF687A82A9000370B5318603A7",
+              "text": "4F7DD4CF687A82B5000370B9FA04C75C"
+            }
+          },
+          {
+            "definition": "vanguard-overdrive",
+            "name": "先锋过载",
+            "icon": "ui-ge-type-overdrive",
+            "image": "ui-home-event-vanguard-overdrive",
+            "description": [
+              "在活动期间通过以下激活的增益来带头冲锋："
+            ],
+            "buffs": [
+              {
+                "value": "+50%",
+                "name": "换弹速度"
+              },
+              {
+                "value": "+50%",
+                "name": "切换速度"
+              },
+              {
+                "value": "+40%",
+                "name": "危害防护"
+              },
+              {
+                "value": "+20%",
+                "name": "移动速度"
+              },
+              {
+                "value": "+15%",
+                "name": "击杀回复装甲"
+              }
+            ],
+            "levels": null,
+            "yields": null,
+            "outside": true,
+            "source": {
+              "uid": "4F7DD4CF687A89E600037099349C5AC3",
+              "rule": "vanguard-overdrive-b139f2aaa3baad92",
+              "path": "rogue/game system data/juice/bonusrewardevents/bonusrewardevent_vanguardoverdrive.mbonusrewardevent",
+              "bonus": "4F7DD4CF687E16B500037096663E5999",
+              "text": "4F7DD4CF687A893F0003709578A74809"
+            }
+          }
+        ]
+      },
+      {
+        "key": "expedition",
+        "title": "远征",
+        "events": [
+          {
+            "definition": "kenly",
+            "name": "肯利学院远征",
+            "icon": "ui-kenly-college",
+            "image": "ui-home-event-kenly-college-expedition",
+            "description": [
+              "<span class=\"sd-emphasis\">肯利学院远征现已登场！</span>",
+              "肯利学院坐落于华盛顿特区东北方，是个小型的博雅教育学校。"
+            ],
+            "buffs": null,
+            "levels": [
+              {
+                "name": "国土战略局等级",
+                "rate": 2,
+                "levels": 15,
+                "each": 700000
+              }
+            ],
+            "yields": null,
+            "outside": null,
+            "reward": {
+              "uid": "83ED36DA5E172BF1000353E05A97DA11",
+              "name": "奇特贮藏箱",
+              "kind": "贮藏箱",
+              "target": null,
+              "image": null
+            },
+            "earned": true,
+            "source": {
+              "uid": "E03CE5EA67AF1CAE0003B9930C869E26",
+              "rule": "kenly-5ea684f14b12261c",
+              "path": "rogue/game system data/juice/bonusrewardevents/bonusrewardevent_kenly_college_xp.mbonusrewardevent",
+              "bonus": "E03CE5EA67AF1FE90006E0D9B2BBCFDE",
+              "text": "E03CE5EA67AF0CE40003B98BEA355B57"
+            }
+          }
+        ]
+      }
+    ],
+    "sheet": {
+      "file": "ui-surge-materials-sheet",
+      "columns": 8
+    }
+  },
+  "global_events": {
+    "events": [
+      {
+        "definition": "shd-exposed",
+        "name": "国土战略局曝光",
+        "icon": "ui-global-event-exposed",
+        "art": "ui-global-shd-exposed-overview",
+        "target": null,
+        "description": [
+          "我们的敌人设法分离出了国土战略局信号，并利用信号反过来对付我们。特工被敌人目击时会增加“曝光”状态，提升所有受到的伤害，而曝光程度更会随特工移动而增加。不过，特工可以对敌人使用赋能近战攻击，借此转移曝光以扭转局势。此外，完全曝光的特工可以完成一次掩体间移动，通过产生的脉冲效应降低自己所受伤害的同时，将自己的曝光值发散给附近所有敌人。",
+          "善用能力来使国土战略局的敌人曝光，但别太鲁莽。美国还需要各位活着贡献己力。"
+        ],
+        "effects": [
+          {
+            "name": "曝光",
+            "values": [
+              {
+                "name": "上限",
+                "value": "100 层"
+              },
+              {
+                "name": "脉冲半径",
+                "value": "40 米"
+              },
+              {
+                "name": "脉冲持续",
+                "value": "10 秒"
+              }
+            ]
+          }
+        ],
+        "source": {
+          "uid": "B3CF2E925EB131260003772E651C8EA4",
+          "rule": "shd-exposed-5713c0076e1d778f"
+        }
+      },
+      {
+        "definition": "corrosive-shell",
+        "name": "腐蚀躯壳",
+        "icon": "ui-global-event-corrosion",
+        "art": "ui-global-corrosive-shell-overview",
+        "description": [
+          "所有敌对势力都装备了一种名为<span class=\"sd-emphasis\">“腐蚀躯壳”</span>的不稳定化学护盾，能够抵挡大多数的常规伤害。但是，这种护盾受到<span class=\"sd-emphasis\">状态效果</span>影响时，会丧失稳定性且变得无比危险。",
+          "用带有<span class=\"sd-emphasis\">状态效果</span>的攻击命中带有护盾的敌人后，会烧毁其护盾，并引发有毒的紫火爆炸。爆炸半径内的所有目标都会被<span class=\"sd-emphasis\">腐蚀</span>减益所影响，包括特工本身。如果敌人在爆炸后幸存，则 15 秒后其<span class=\"sd-emphasis\">腐蚀躯壳</span>会重生。",
+          "击败<span class=\"sd-emphasis\">被腐蚀</span>的敌人能够让特工获得<span class=\"sd-emphasis\">“腐蚀动量”</span>增益，这种强大的力量可以提升武器伤害、射速、状态效果和换弹速度。建议特工多多利用环境中的危险物品，以及能够施加状态效果的装备、技能和手雷来击碎敌人的护甲，并保持动量增益，与此同时，也要注意危险的爆炸效果。"
+        ],
+        "effects": [
+          {
+            "name": "腐蚀动量",
+            "values": [
+              {
+                "name": "武器伤害",
+                "value": "+50%"
+              },
+              {
+                "name": "射速",
+                "value": "+25%"
+              },
+              {
+                "name": "状态效果",
+                "value": "+25%"
+              },
+              {
+                "name": "换弹速度",
+                "value": "+50%"
+              },
+              {
+                "name": "持续",
+                "value": "20 秒"
+              }
+            ]
+          },
+          {
+            "name": "腐蚀躯壳",
+            "values": [
+              {
+                "name": "爆炸半径",
+                "value": "10 米"
+              },
+              {
+                "name": "重生",
+                "value": "15 秒"
+              }
+            ]
+          }
+        ],
+        "source": {
+          "uid": "4F7DD4CF69CCFFC5000376313A9B68A9",
+          "rule": "corrosive-shell-416fa6d111981ecb"
+        }
+      },
+      {
+        "definition": "rage-harvest",
+        "name": "愤怒收获",
+        "icon": "ui-global-event-death-by-daylight",
+        "art": "ui-global-rage-harvest-overview",
+        "target": null,
+        "description": [
+          "敌对阵营正在窃取你的生命值来积累<span class=\"sd-emphasis\">超量治疗</span>，但将其收获后可以为你的<span class=\"sd-emphasis\">愤怒</span>充能，并将敌人的生命回复和伤害加成转化为你的终极力量源泉。",
+          "所有敌人在战斗开始时都会因为<span class=\"sd-emphasis\">超量治疗</span>天赋而获得更多的生命值和伤害加成，因此也更加危险。敌人对你造成伤害时，其攻击会首先恢复自身损失的生命值和装甲，然后再用来积累<span class=\"sd-emphasis\">超量治疗</span>并将生命值翻倍。积累的<span class=\"sd-emphasis\">超量治疗</span>越多，其造成的伤害也就越高，也越难以对付。",
+          "你可以通过射击受到超量治疗的敌人来积累<span class=\"sd-emphasis\">愤怒</span>，并根据当前<span class=\"sd-emphasis\">愤怒</span>量逐步获得一定比例的武器伤害、每分钟射速、武器控制力、暴击机率和暴击伤害加成，来扭转这一劣势。必须保持进攻态势才能使此能力生效；如果有数秒钟没有对受超量治疗的目标造成伤害，<span class=\"sd-emphasis\">愤怒</span>便会开始缓慢衰减。",
+          "激活的<span class=\"sd-emphasis\">守护天使</span>协议，可以为激进的战斗风格提供支援。如果你的装甲降为 0，则几秒内会自动拥有伤害免疫和移速提升，获得进行压制或寻找掩体的窗口期。在进入战斗时，这种保护性安全网络会处于冷却状态，在自动激活前需要几分钟进行充能。"
+        ],
+        "effects": [
+          {
+            "name": "愤怒充满时",
+            "values": [
+              {
+                "name": "武器伤害",
+                "value": "+125%"
+              },
+              {
+                "name": "射速",
+                "value": "+25%"
+              },
+              {
+                "name": "武器控制力",
+                "value": "+35%"
+              },
+              {
+                "name": "暴击机率",
+                "value": "+25%"
+              },
+              {
+                "name": "暴击伤害",
+                "value": "+50%"
+              },
+              {
+                "name": "开始衰减",
+                "value": "10 秒"
+              }
+            ]
+          },
+          {
+            "name": "守护天使协议",
+            "values": [
+              {
+                "name": "移速",
+                "value": "+20%"
+              },
+              {
+                "name": "持续",
+                "value": "10 秒"
+              },
+              {
+                "name": "冷却",
+                "value": "120 秒"
+              }
+            ]
+          }
+        ],
+        "source": {
+          "uid": "4F7DD4CF6A2C220E000376860EBA6861",
+          "rule": "rage-harvest-8e4593e8a491041d"
+        }
+      },
+      {
+        "definition": "golden-bullet",
+        "name": "黄金子弹",
+        "icon": "ui-global-event-goldenbullet",
+        "art": "ui-global-golden-bullet-overview",
+        "description": [
+          "我们的敌人开发出一套新的战斗系统，昵称为“黄金子弹”。在外的敌人可能会制作这些黄金子弹，短暂强化其攻击能力。然而，击倒任何持有该子弹的敌人就能将黄金子弹收入囊中。",
+          "在团队作战时，如果在黄金子弹增益下连续击杀敌人，则会累积触发“黄金链接”增益，暂时提升没有黄金子弹效果的全部盟友的武器伤害和控制力",
+          "和敌方的黄金子弹不同之处在于，特工能持续击倒敌人以延长自身黄金子弹的持续时间。"
+        ],
+        "effects": [
+          {
+            "name": "黄金子弹",
+            "values": [
+              {
+                "name": "武器伤害",
+                "value": "+100%"
+              },
+              {
+                "name": "射速",
+                "value": "+20%"
+              },
+              {
+                "name": "武器控制力",
+                "value": "+200%"
+              },
+              {
+                "name": "持续",
+                "value": "10 秒"
+              }
+            ]
+          },
+          {
+            "name": "黄金链接",
+            "values": [
+              {
+                "name": "武器伤害",
+                "value": "+50%"
+              },
+              {
+                "name": "射速",
+                "value": "+10%"
+              },
+              {
+                "name": "武器控制力",
+                "value": "+100%"
+              },
+              {
+                "name": "持续",
+                "value": "10 秒"
+              }
+            ]
+          }
+        ],
+        "source": {
+          "uid": "B3CF2E925EB131260003772F448D3C00",
+          "rule": "golden-bullet-21276795aec95bbd"
+        }
+      },
+      {
+        "definition": "assault",
+        "name": "突击",
+        "icon": "ui-global-event",
+        "art": "ui-global-assault-overview",
+        "target": null,
+        "description": [
+          "我们正在测试一种快速目标分析算法的改进方案，用以提升国土战略局科技装备的表现。该方案应该可以提升近距离瞄准效果。在测试分支激活期间，你在近距离作战时能够造成更高的伤害。"
+        ],
+        "effects": [
+          {
+            "name": "近距离",
+            "values": [
+              {
+                "name": "伤害",
+                "value": "+100%"
+              },
+              {
+                "name": "范围",
+                "value": "15 米"
+              }
+            ]
+          }
+        ],
+        "source": {
+          "uid": "843210E1697A14DB000373859ED44FB5",
+          "rule": "assault-39e110aeb8824c23"
+        }
+      },
+      {
+        "definition": "ambush",
+        "name": "伏击",
+        "icon": "ui-global-event",
+        "art": "ui-global-ambush-overview",
+        "description": [
+          "我们的技术团队正在研发一种能够提供稳定射击平台的陀螺仪背带，并委托我们进行原型的实战测试。只要保持静止，你在射击时造成的伤害便会提升。只有用户界面的进度条达到 100% 时，增益倍率才会生效。"
+        ],
+        "effects": [
+          {
+            "name": "静止时",
+            "values": [
+              {
+                "name": "伤害",
+                "value": "+100%"
+              },
+              {
+                "name": "充满进度条",
+                "value": "6.25 秒"
+              },
+              {
+                "name": "移动后清空",
+                "value": "8 秒"
+              }
+            ]
+          }
+        ],
+        "source": {
+          "uid": "E03CE5EA69664895000389486C1A2DF9",
+          "rule": "ambush-491d032663022fcc"
+        }
+      },
+      {
+        "definition": "guardians",
+        "name": "守护者",
+        "icon": "ui-home-event-global-event-guardian",
+        "art": "ui-global-guardians-overview",
+        "description": [
+          "实验性质的防卫科技已落入四散在华盛顿特区各处的敌人手中。",
+          "现在每个敌方队伍都具有一个或以上的<span class=\"sd-emphasis\">守护者</span>。只要守护者尚存，其所处队伍的其他成员都会获得<span class=\"sd-emphasis\">极高的减伤</span>。歼灭守护者能暂时提高你的武器伤害、射速、装弹速度，恢复并提升装甲值，并消除受保护敌人的减伤状态。"
+        ],
+        "effects": [
+          {
+            "name": "消灭守护者后",
+            "values": [
+              {
+                "name": "武器伤害",
+                "value": "+50%"
+              },
+              {
+                "name": "射速",
+                "value": "+50%"
+              },
+              {
+                "name": "装弹速度",
+                "value": "+50%"
+              },
+              {
+                "name": "持续",
+                "value": "15 秒"
+              }
+            ]
+          }
+        ],
+        "source": {
+          "uid": "C572C89F5D1B6A6A000343734C04A76F",
+          "rule": "guardians-dcbdd39e28a9b20b"
+        }
+      },
+      {
+        "definition": "polarity-switch",
+        "name": "极性切换",
+        "icon": "ui-season-global-event-polarity",
+        "art": "ui-global-polarity-switch-overview",
+        "target": null,
+        "description": [
+          "因为一起反常的雷暴现象导致所有特工及敌军的武器都变得具有极性——正极或负极。特工必须攻击与自己极性相同的敌人以造成更大的伤害。",
+          "攻击与自己极性相反的敌人将造成较少的伤害。",
+          "特工能通过重新装弹或切换武器来改变自身武器极性。击败敌人可以完全补充武器弹匣。若近战攻击一名敌人则会更改所有敌人的极性——正极变成负极，反之亦然。",
+          "极性将会对所有特工的武器造成影响，其中包括专长武器，而技能和手雷则不会受到影响。"
+        ],
+        "effects": [
+          {
+            "name": "击杀相同极性的敌人",
+            "values": [
+              {
+                "name": "武器伤害，每层",
+                "value": "+25%"
+              },
+              {
+                "name": "上限",
+                "value": "4 层"
+              },
+              {
+                "name": "持续",
+                "value": "30 秒"
+              }
+            ]
+          },
+          {
+            "name": "攻击相反极性的敌人",
+            "values": [
+              {
+                "name": "武器伤害",
+                "value": "−90%"
+              }
+            ]
+          }
+        ],
+        "source": {
+          "uid": "BBEA6BCC5D9C824500034B981839B84B",
+          "wrapper": "C572C89F5D2704A5000648BB13694162",
+          "group": "83E36AE35F6472240003626F1B785718",
+          "entry": "BBEA6BCC5D9C73C200034B8780485D98"
+        }
+      },
+      {
+        "definition": "reanimated",
+        "name": "复活",
+        "icon": "ui-season-global-event-reanimated",
+        "art": "ui-global-reanimated-overview",
+        "target": null,
+        "description": [
+          "敌方的新科技让他们能起死回生。自动体外心脏除颤器背心会电击被击倒的敌人，使之复活，帮助他们起身重返战斗，再次大肆破坏！",
+          "阻止这种重生的唯一方法就是通过爆头击杀中断大脑反应。产生的云雾会治疗并强化附近特工，同时对任何装备自动体外心脏除颤器的人造成腐蚀伤害。",
+          "自动体外心脏除颤器背心仅能复活敌人一次，因此特工们可以进行两次击杀来确保目标已消灭。此外，此力量有其限制，重生敌人的生命值将大幅减少。",
+          "特工们请小心，敌人将再次奋起战斗！"
+        ],
+        "effects": [
+          {
+            "name": "云雾",
+            "values": [
+              {
+                "name": "伤害",
+                "value": "+50%"
+              },
+              {
+                "name": "半径",
+                "value": "15 米"
+              },
+              {
+                "name": "持续",
+                "value": "8 秒"
+              }
+            ]
+          },
+          {
+            "name": "敌人复活",
+            "values": [
+              {
+                "name": "倒下后",
+                "value": "5.5 秒"
+              }
+            ]
+          }
+        ],
+        "source": {
+          "uid": "9913E4115DA448A000034DEC730A8F92",
+          "wrapper": "C572C89F5D2704A5000648BB13694162",
+          "group": "83E36AE35F647224000362759601DC4D",
+          "entry": "9913E4115DA4468C00034DE11F326C51"
+        }
+      },
+      {
+        "definition": "hollywood",
+        "name": "好莱坞",
+        "icon": "ui-season-global-event-hollywood",
+        "art": "ui-global-hollywood-overview",
+        "target": null,
+        "description": [
+          "叛变方已经替所有敌对势力装备可防御众多典型伤害的能量护盾。不过这些护盾若是受到适当刺激，就会变得非常危险。",
+          "使用炸药、电磁脉冲伤害或任何类型的专长武器攻击带有护盾的敌军，便可使其护盾烧毁、爆炸并掉落特殊弹药。",
+          "建议特工尽量多携带炸药来强化武装，在铲除美国的敌人时竭尽所能维持致命火力。",
+          "特别注意：老练和精英敌人装备较先进的护盾，或许能承受多次突击。"
+        ],
+        "effects": [
+          {
+            "name": "护盾",
+            "values": [
+              {
+                "name": "受到的一般伤害",
+                "value": "−50%"
+              },
+              {
+                "name": "烧毁后恢复",
+                "value": "30 秒"
+              },
+              {
+                "name": "精英敌人恢复",
+                "value": "15 秒"
+              },
+              {
+                "name": "具名敌人恢复",
+                "value": "10 秒"
+              }
+            ]
+          },
+          {
+            "name": "护盾爆炸",
+            "values": [
+              {
+                "name": "伤害，占敌人生命值",
+                "value": "30%"
+              },
+              {
+                "name": "半径",
+                "value": "15 米"
+              }
+            ]
+          }
+        ],
+        "source": {
+          "uid": "B3CF2E925E7085DF00035FF5A3BC3B9B",
+          "wrapper": "B3CF2E925E5FCB490003719697E27644",
+          "group": "83E36AE35F648F8F0003626F5DCA4D86",
+          "entry": "B3CF2E925E7DCD8600035FD82E07E9CC"
+        }
+      }
+    ],
+    "rules": [
+      {
+        "name": "团队",
+        "text": [
+          "队长能决定团队的全域事件启动状态。"
+        ]
+      },
+      {
+        "name": "匹配",
+        "text": [
+          "在匹配时，你会自动和其他开启全域事件的特工们组队。"
+        ]
+      },
+      {
+        "name": "奖励",
+        "text": [
+          "全域事件每天都会有新的挑战。完成这些挑战以推进全域事件分阶并获得奖励。",
+          "奖励可以通过在行动基地、避风港、城堡或大桥聚落的季度商人，或在“暂停”菜单的“赛季”页中领取。如果你未在该全域事件结束前领取奖励，它们会自动移至你的信箱。"
+        ]
+      },
+      {
+        "name": "地点",
+        "text": [
+          "全域事件启动后，其影响会遍及华盛顿特区、曼哈顿下城与偏远的任务区域。",
+          "注意：暗区、冲突战、远征、掠夺战、倒计时行动、逃出生天以及入侵不受全域事件的影响。"
+        ]
+      }
+    ]
+  },
+  "occurrences": {
+    "event-global-corrosive-shell": {
+      "occurrence": "entry-e03ce5ea6ae871f30003f3e5dfefc87b",
+      "rule": "corrosive-shell-416fa6d111981ecb",
+      "summary": "敌方势力装备了防弹化学护盾。利用状态效果将其击破，便可触发毒性反应，并获得腐蚀动量增益！",
+      "track": [
+        {
+          "threshold": 1,
+          "item": {
+            "uid": "83ED36DA5E17269E00034F54FFF55361",
+            "name": "具名物品贮藏箱",
+            "kind": "贮藏箱",
+            "target": null,
+            "image": null
+          },
+          "alternate": null
+        },
+        {
+          "threshold": 5,
+          "item": {
+            "uid": "83ED36DA5E1D84C500084C2050DBCCD3",
+            "name": "装备制作物贮藏箱",
+            "kind": "贮藏箱",
+            "target": null,
+            "image": null
+          },
+          "alternate": null
+        },
+        {
+          "threshold": 10,
+          "item": {
+            "uid": "83ED36DA5E1D7DD00003526F51BBF5AB",
+            "name": "武器制作物贮藏箱",
+            "kind": "贮藏箱",
+            "target": null,
+            "image": null
+          },
+          "alternate": null
+        },
+        {
+          "threshold": 15,
+          "item": {
+            "uid": "E03CE5EA6AEC544D0003867ECDB73769",
+            "name": "赛季贮藏箱",
+            "kind": "贮藏箱",
+            "target": null,
+            "image": null
+          },
+          "alternate": null
+        },
+        {
+          "threshold": 20,
+          "item": {
+            "uid": "B3CF2E925F7EC77E0003788FA5F8EBAD",
+            "name": "优化贮藏箱",
+            "kind": "贮藏箱",
+            "target": null,
+            "image": null
+          },
+          "alternate": null
+        },
+        {
+          "threshold": 30,
+          "item": {
+            "uid": "83ED36DA5E17269E00034F54FFF55361",
+            "name": "具名物品贮藏箱",
+            "kind": "贮藏箱",
+            "target": null,
+            "image": null
+          },
+          "alternate": null
+        },
+        {
+          "threshold": 40,
+          "item": {
+            "uid": "E03CE5EA6AEC544D0003867ECDB73769",
+            "name": "赛季贮藏箱",
+            "kind": "贮藏箱",
+            "target": null,
+            "image": null
+          },
+          "alternate": null
+        },
+        {
+          "threshold": 50,
+          "item": {
+            "uid": "B3CF2E925F7EC77E0003788FA5F8EBAD",
+            "name": "优化贮藏箱",
+            "kind": "贮藏箱",
+            "target": null,
+            "image": null
+          },
+          "alternate": null
+        },
+        {
+          "threshold": 60,
+          "item": {
+            "uid": "83ED36DA5E172BF1000353E05A97DA11",
+            "name": "奇特贮藏箱",
+            "kind": "贮藏箱",
+            "target": null,
+            "image": null
+          },
+          "alternate": null
+        },
+        {
+          "threshold": 70,
+          "item": {
+            "uid": "E03CE5EA69F0C8FF000933581B07580F",
+            "name": "腐蚀面具",
+            "kind": "服装",
+            "target": null,
+            "image": null
+          },
+          "alternate": {
+            "uid": "83ED36DA5E172BF1000353E05A97DA11",
+            "name": "奇特贮藏箱",
+            "kind": "贮藏箱",
+            "target": null,
+            "image": null
+          }
+        }
+      ],
+      "days": [
+        {
+          "day": 1,
+          "tasks": [
+            {
+              "uid": "4F7DD4CF69CD03B70003764A88137161",
+              "task": "消灭被腐蚀的敌人",
+              "amount": 120,
+              "stars": 2
+            },
+            {
+              "uid": "4F7DD4CF69CD03B70003764B3AB537E8",
+              "task": "使用流血状态效果击破腐蚀躯壳",
+              "amount": 25,
+              "stars": 3
+            },
+            {
+              "uid": "4F7DD4CF69CD03B70003764CCD7FEE9E",
+              "task": "在腐蚀动量生效状态下消灭敌人",
+              "amount": 100,
+              "stars": 3
+            },
+            {
+              "uid": "4F7DD4CF69CD03B70003764DDEAA5CF9",
+              "task": "消灭被腐蚀的鬣狗或真实之子",
+              "amount": 100,
+              "stars": 2
+            },
+            {
+              "uid": "4F7DD4CF69CD03B70003764ECD21A634",
+              "task": "自身受腐蚀减益影响时消灭敌人",
+              "amount": 20,
+              "stars": 4
+            },
+            {
+              "uid": "4F7DD4CF69CD03B70003764F5EB8C20F",
+              "task": "以困难或更高的难易度完成主线任务",
+              "amount": 1,
+              "stars": 2
+            }
+          ]
+        },
+        {
+          "day": 2,
+          "tasks": [
+            {
+              "uid": "4F7DD4CF69CD03B7000376522090029F",
+              "task": "消灭被腐蚀的老练敌人",
+              "amount": 60,
+              "stars": 2
+            },
+            {
+              "uid": "4F7DD4CF69CD03B700037653B8A01438",
+              "task": "使用燃烧状态效果击破腐蚀躯壳",
+              "amount": 25,
+              "stars": 3
+            },
+            {
+              "uid": "4F7DD4CF69CD03B700037654DAA17C68",
+              "task": "在腐蚀动量生效状态下使用随身武器消灭敌人",
+              "amount": 20,
+              "stars": 3
+            },
+            {
+              "uid": "4F7DD4CF69CD03B7000376553A4442B9",
+              "task": "消灭被腐蚀的净化者",
+              "amount": 60,
+              "stars": 2
+            },
+            {
+              "uid": "4F7DD4CF69CD03B7000376569A603B94",
+              "task": "自身受腐蚀影响时消灭老练敌人",
+              "amount": 10,
+              "stars": 4
+            },
+            {
+              "uid": "4F7DD4CF69CD03B70003765722D9FD34",
+              "task": "以困难或更高的难易度完成任意入侵任务",
+              "amount": 1,
+              "stars": 2
+            }
+          ]
+        },
+        {
+          "day": 3,
+          "tasks": [
+            {
+              "uid": "4F7DD4CF69CD03B70003765A7024780E",
+              "task": "消灭被腐蚀的精英敌人",
+              "amount": 40,
+              "stars": 4
+            },
+            {
+              "uid": "4F7DD4CF69CD03B70003765B9DF91B63",
+              "task": "使用致盲状态效果击破腐蚀躯壳",
+              "amount": 25,
+              "stars": 3
+            },
+            {
+              "uid": "4F7DD4CF69CD03B70003765C3A2D24B8",
+              "task": "在腐蚀动量生效状态下使用专长武器消灭敌人",
+              "amount": 20,
+              "stars": 3
+            },
+            {
+              "uid": "4F7DD4CF69CD03B70003765DCBCC79D6",
+              "task": "消灭被腐蚀的赖克斯帮",
+              "amount": 60,
+              "stars": 2
+            },
+            {
+              "uid": "4F7DD4CF69CD03B70003765E987B8CA9",
+              "task": "自身受腐蚀影响时消灭精英敌人",
+              "amount": 5,
+              "stars": 4
+            },
+            {
+              "uid": "4F7DD4CF69CD03B70003765FCD0CBEC6",
+              "task": "以挑战或更高的难易度完成主线任务",
+              "amount": 1,
+              "stars": 3
+            }
+          ]
+        },
+        {
+          "day": 4,
+          "tasks": [
+            {
+              "uid": "4F7DD4CF69CD03B70003766272A74F5C",
+              "task": "消灭被腐蚀的具名敌人",
+              "amount": 5,
+              "stars": 4
+            },
+            {
+              "uid": "4F7DD4CF69CD03B700037663DAF53540",
+              "task": "使用诱捕状态效果击破腐蚀躯壳",
+              "amount": 25,
+              "stars": 3
+            },
+            {
+              "uid": "4F7DD4CF69CD03B700037664FEDFB3B6",
+              "task": "在腐蚀动量生效状态下用技能消灭敌人",
+              "amount": 20,
+              "stars": 3
+            },
+            {
+              "uid": "4F7DD4CF69CD03B70003766524672D60",
+              "task": "消灭被腐蚀的黯牙",
+              "amount": 60,
+              "stars": 2
+            },
+            {
+              "uid": "4F7DD4CF69CD03B7000376666CF25B1F",
+              "task": "自身受腐蚀影响时消灭具名敌人",
+              "amount": 1,
+              "stars": 4
+            },
+            {
+              "uid": "4F7DD4CF69CD03B7000376671FDE3CF4",
+              "task": "以挑战或更高的难易度完成一个据点任务",
+              "amount": 1,
+              "stars": 3
+            }
+          ]
+        }
+      ]
+    },
+    "event-global-golden-bullet": {
+      "occurrence": "entry-e03ce5ea6afadf5c000386e27d32d09c",
+      "rule": "golden-bullet-21276795aec95bbd",
+      "summary": "部分敌人所持有的“黄金子弹”能够对战略局特工造成极大伤害。将这些敌人击倒即可将黄金子弹收入囊中，并有机会强化友方特工！<br><br>参与并完成挑战来获得奖励吧！",
+      "track": [
+        {
+          "threshold": 1,
+          "item": {
+            "uid": "B3CF2E925F33926800036AE90061C77A",
+            "name": "最后一发",
+            "kind": "臂章",
+            "target": null,
+            "image": null
+          },
+          "alternate": {
+            "uid": "83ED36DA5E17269E00034F54FFF55361",
+            "name": "具名物品贮藏箱",
+            "kind": "贮藏箱",
+            "target": null,
+            "image": null
+          }
+        },
+        {
+          "threshold": 5,
+          "item": {
+            "uid": "83ED36DA5E1D84C500084C2050DBCCD3",
+            "name": "装备制作物贮藏箱",
+            "kind": "贮藏箱",
+            "target": null,
+            "image": null
+          },
+          "alternate": null
+        },
+        {
+          "threshold": 10,
+          "item": {
+            "uid": "83ED36DA5E1D7DD00003526F51BBF5AB",
+            "name": "武器制作物贮藏箱",
+            "kind": "贮藏箱",
+            "target": null,
+            "image": null
+          },
+          "alternate": null
+        },
+        {
+          "threshold": 15,
+          "item": {
+            "uid": "E03CE5EA6AEC544D0003867ECDB73769",
+            "name": "赛季贮藏箱",
+            "kind": "贮藏箱",
+            "target": null,
+            "image": null
+          },
+          "alternate": null
+        },
+        {
+          "threshold": 20,
+          "item": {
+            "uid": "B3CF2E925F7EC77E0003788FA5F8EBAD",
+            "name": "优化贮藏箱",
+            "kind": "贮藏箱",
+            "target": null,
+            "image": null
+          },
+          "alternate": null
+        },
+        {
+          "threshold": 25,
+          "item": {
+            "uid": "83ED36DA5E17269E00034F54FFF55361",
+            "name": "具名物品贮藏箱",
+            "kind": "贮藏箱",
+            "target": null,
+            "image": null
+          },
+          "alternate": null
+        },
+        {
+          "threshold": 30,
+          "item": {
+            "uid": "E03CE5EA6AEC544D0003867ECDB73769",
+            "name": "赛季贮藏箱",
+            "kind": "贮藏箱",
+            "target": null,
+            "image": null
+          },
+          "alternate": null
+        },
+        {
+          "threshold": 35,
+          "item": {
+            "uid": "B3CF2E925F7EC77E0003788FA5F8EBAD",
+            "name": "优化贮藏箱",
+            "kind": "贮藏箱",
+            "target": null,
+            "image": null
+          },
+          "alternate": null
+        },
+        {
+          "threshold": 40,
+          "item": {
+            "uid": "B3CF2E925F33A43E0003AE0B083532C0",
+            "name": "黄金枪",
+            "kind": "背包挂饰",
+            "target": null,
+            "image": null
+          },
+          "alternate": {
+            "uid": "83ED36DA5E172BF1000353E05A97DA11",
+            "name": "奇特贮藏箱",
+            "kind": "贮藏箱",
+            "target": null,
+            "image": null
+          }
+        },
+        {
+          "threshold": 50,
+          "item": {
+            "uid": "E03CE5EA6ACCD74B000384385D70A5A4",
+            "name": "线索捕手面具",
+            "kind": "服装",
+            "target": null,
+            "image": null
+          },
+          "alternate": {
+            "uid": "83ED36DA5E172BF1000353E05A97DA11",
+            "name": "奇特贮藏箱",
+            "kind": "贮藏箱",
+            "target": null,
+            "image": null
+          }
+        }
+      ],
+      "days": [
+        {
+          "day": 1,
+          "tasks": [
+            {
+              "uid": "B3CF2E925EB3F31200037944DE52401E",
+              "task": "使用黄金子弹爆头击杀敌人",
+              "amount": 50,
+              "stars": 4
+            },
+            {
+              "uid": "4F7DD4CF6A9FE1660003806E996A7543",
+              "task": "使用黄金子弹在近距离消灭敌人",
+              "amount": 50,
+              "stars": 2
+            },
+            {
+              "uid": "4F7DD4CF6A9FE1A300038076E6C132A4",
+              "task": "在敌人拥有黄金子弹时击杀对方",
+              "amount": 30,
+              "stars": 2
+            },
+            {
+              "uid": "4F7DD4CF6A9FE1A30003807EFD6E1C76",
+              "task": "使用黄金链接歼灭敌人",
+              "amount": 100,
+              "stars": 3
+            },
+            {
+              "uid": "B3CF2E925EB3F3120003794C05D1A526",
+              "task": "歼灭精英黯牙",
+              "amount": 25,
+              "stars": 2
+            },
+            {
+              "uid": "B3CF2E925EB3F3120003794E623A9C1C",
+              "task": "以困难或更高的难易度来完成任意主线任务",
+              "amount": 1,
+              "stars": 1
+            }
+          ]
+        },
+        {
+          "day": 2,
+          "tasks": [
+            {
+              "uid": "B3CF2E925EB3F312000379505D7BFFB0",
+              "task": "使用黄金子弹，用随身武器击杀敌人",
+              "amount": 50,
+              "stars": 4
+            },
+            {
+              "uid": "4F7DD4CF6A9FE16600038070166518B8",
+              "task": "使用黄金子弹在静止状态下消灭敌人",
+              "amount": 50,
+              "stars": 2
+            },
+            {
+              "uid": "4F7DD4CF6A9FE1A3000380782B1674DF",
+              "task": "在老练敌人拥有黄金子弹时击杀对方",
+              "amount": 15,
+              "stars": 2
+            },
+            {
+              "uid": "4F7DD4CF6A9FE1A300038080242D2305",
+              "task": "使用黄金链接歼灭老练敌人",
+              "amount": 20,
+              "stars": 3
+            },
+            {
+              "uid": "B3CF2E925EB3F312000379588E9FE1C9",
+              "task": "击杀精英真实之子",
+              "amount": 25,
+              "stars": 2
+            },
+            {
+              "uid": "B3CF2E925EB3F3120003795A8F200851",
+              "task": "以困难或更高的难易度来完成任意入侵任务",
+              "amount": 1,
+              "stars": 1
+            }
+          ]
+        },
+        {
+          "day": 3,
+          "tasks": [
+            {
+              "uid": "B3CF2E925EB3F3120003795CA73AF4C8",
+              "task": "使用黄金子弹通过专长武器击杀敌人",
+              "amount": 50,
+              "stars": 4
+            },
+            {
+              "uid": "4F7DD4CF6A9FE1660003807255266554",
+              "task": "使用黄金子弹在非静止状态下消灭敌人",
+              "amount": 50,
+              "stars": 2
+            },
+            {
+              "uid": "4F7DD4CF6A9FE1A30003807A1B803047",
+              "task": "在精英敌人拥有黄金子弹时击杀对方",
+              "amount": 10,
+              "stars": 2
+            },
+            {
+              "uid": "4F7DD4CF6A9FE1A300038082FE5A9A54",
+              "task": "使用黄金链接歼灭精英敌人",
+              "amount": 10,
+              "stars": 3
+            },
+            {
+              "uid": "B3CF2E925EB3F312000379640A56D139",
+              "task": "击杀精英鬣狗",
+              "amount": 25,
+              "stars": 2
+            },
+            {
+              "uid": "B3CF2E925EB3F312000379665C612ADF",
+              "task": "以挑战或更高的难易度来完成任意主线任务",
+              "amount": 1,
+              "stars": 1
+            }
+          ]
+        },
+        {
+          "day": 4,
+          "tasks": [
+            {
+              "uid": "B3CF2E925EB3F312000379686E5DB4E5",
+              "task": "使用黄金子弹击杀精英敌人",
+              "amount": 50,
+              "stars": 4
+            },
+            {
+              "uid": "4F7DD4CF6A9FE1660003807479A237A8",
+              "task": "使用黄金子弹在 50 米外消灭敌人",
+              "amount": 50,
+              "stars": 2
+            },
+            {
+              "uid": "4F7DD4CF6A9FE1A30003807CC821B37D",
+              "task": "在具名敌人拥有黄金子弹时击杀对方",
+              "amount": 3,
+              "stars": 2
+            },
+            {
+              "uid": "4F7DD4CF6A9FE1A300038084C4F79E3F",
+              "task": "使用黄金链接歼灭具名敌人",
+              "amount": 2,
+              "stars": 3
+            },
+            {
+              "uid": "B3CF2E925EB3F31200037970AF0CFC5E",
+              "task": "击杀具名敌人",
+              "amount": 10,
+              "stars": 2
+            },
+            {
+              "uid": "B3CF2E925EB3F31200037972337B4D5B",
+              "task": "以困难或更高的难易度通关任意据点",
+              "amount": 1,
+              "stars": 1
+            }
+          ]
+        }
+      ]
+    },
+    "event-global-ambush": {
+      "occurrence": "entry-e03ce5ea6afad5a40003869db0799164",
+      "rule": "ambush-491d032663022fcc",
+      "summary": "全新稳定背带原型，能使特工在静止状态下造成更多伤害",
+      "track": [
+        {
+          "threshold": 1,
+          "item": {
+            "uid": "B3CF2E925F7EC77E0003788FA5F8EBAD",
+            "name": "优化贮藏箱",
+            "kind": "贮藏箱",
+            "target": null,
+            "image": null
+          },
+          "alternate": null
+        },
+        {
+          "threshold": 5,
+          "item": {
+            "uid": "83ED36DA5E1D84C500084C2050DBCCD3",
+            "name": "装备制作物贮藏箱",
+            "kind": "贮藏箱",
+            "target": null,
+            "image": null
+          },
+          "alternate": null
+        },
+        {
+          "threshold": 10,
+          "item": {
+            "uid": "83ED36DA5E1D7DD00003526F51BBF5AB",
+            "name": "武器制作物贮藏箱",
+            "kind": "贮藏箱",
+            "target": null,
+            "image": null
+          },
+          "alternate": null
+        },
+        {
+          "threshold": 15,
+          "item": {
+            "uid": "E03CE5EA6AEC544D0003867ECDB73769",
+            "name": "赛季贮藏箱",
+            "kind": "贮藏箱",
+            "target": null,
+            "image": null
+          },
+          "alternate": null
+        },
+        {
+          "threshold": 20,
+          "item": {
+            "uid": "E03CE5EA696667D40003E248DA76D408",
+            "name": "壕沟面具",
+            "kind": "服装",
+            "target": null,
+            "image": null
+          },
+          "alternate": {
+            "uid": "83ED36DA5E172BF1000353E05A97DA11",
+            "name": "奇特贮藏箱",
+            "kind": "贮藏箱",
+            "target": null,
+            "image": null
+          }
+        },
+        {
+          "threshold": 25,
+          "item": {
+            "uid": "83ED36DA5E17269E00034F54FFF55361",
+            "name": "具名贮藏箱",
+            "kind": "贮藏箱",
+            "target": null,
+            "image": null
+          },
+          "alternate": null
+        },
+        {
+          "threshold": 30,
+          "item": {
+            "uid": "E03CE5EA6AEC544D0003867ECDB73769",
+            "name": "赛季贮藏箱",
+            "kind": "贮藏箱",
+            "target": null,
+            "image": null
+          },
+          "alternate": null
+        },
+        {
+          "threshold": 35,
+          "item": {
+            "uid": "B3CF2E925F7EC77E0003788FA5F8EBAD",
+            "name": "优化贮藏箱",
+            "kind": "贮藏箱",
+            "target": null,
+            "image": null
+          },
+          "alternate": null
+        },
+        {
+          "threshold": 40,
+          "item": {
+            "uid": "83ED36DA5E172BF1000353E05A97DA11",
+            "name": "奇特贮藏箱",
+            "kind": "贮藏箱",
+            "target": null,
+            "image": null
+          },
+          "alternate": null
+        },
+        {
+          "threshold": 50,
+          "item": {
+            "uid": "843210E16AE302E3000386302C6737EA",
+            "name": "威望奇特零件贮藏箱",
+            "kind": "贮藏箱",
+            "target": null,
+            "image": null
+          },
+          "alternate": null
+        }
+      ],
+      "days": [
+        {
+          "day": 1,
+          "tasks": [
+            {
+              "uid": "843210E1696A2FF3000373552BB436D2",
+              "task": "在静止状态下使用技能消灭敌人",
+              "amount": 150,
+              "stars": 4
+            },
+            {
+              "uid": "843210E1697796CF000552E6FB75C270",
+              "task": "在静止状态下使用手雷消灭敌人",
+              "amount": 50,
+              "stars": 3
+            },
+            {
+              "uid": "843210E1697796CF000552E8B67409D1",
+              "task": "在静止状态下使用突击步枪消灭敌人",
+              "amount": 200,
+              "stars": 3
+            },
+            {
+              "uid": "843210E1697796CF000552EAE272581F",
+              "task": "在静止状态下消灭敌人",
+              "amount": 200,
+              "stars": 3
+            },
+            {
+              "uid": "843210E1697796CF000552ECE9829120",
+              "task": "在静止状态下使敌人燃烧",
+              "amount": 40,
+              "stars": 4
+            },
+            {
+              "uid": "843210E16A3A3B30000378C0A7990261",
+              "task": "以困难或更高的难易度完成主线任务",
+              "amount": 1,
+              "stars": 2
+            }
+          ]
+        },
+        {
+          "day": 2,
+          "tasks": [
+            {
+              "uid": "843210E16A3A3B30000378C2E74A4B18",
+              "task": "在静止状态下消灭精英敌人",
+              "amount": 40,
+              "stars": 2
+            },
+            {
+              "uid": "843210E16A3A3B30000378C4039564EF",
+              "task": "在静止状态下使用霰弹枪消灭敌人",
+              "amount": 200,
+              "stars": 4
+            },
+            {
+              "uid": "843210E16A3A3B30000378C6CA3041B1",
+              "task": "在静止状态下消灭流亡者",
+              "amount": 80,
+              "stars": 3
+            },
+            {
+              "uid": "843210E16A3A3B30000378C889F9738B",
+              "task": "完成悬赏",
+              "amount": 10,
+              "stars": 2
+            },
+            {
+              "uid": "843210E16A3A3B30000378CA0064E149",
+              "task": "在静止状态下近战击杀敌人",
+              "amount": 20,
+              "stars": 3
+            },
+            {
+              "uid": "843210E16A3A3B30000378CC7D5578B6",
+              "task": "以困难或更高的难易度完成任意入侵任务",
+              "amount": 1,
+              "stars": 2
+            }
+          ]
+        },
+        {
+          "day": 3,
+          "tasks": [
+            {
+              "uid": "843210E16A3A3B30000378CE9A2CD3E7",
+              "task": "在静止状态下使用精确射手步枪消灭敌人",
+              "amount": 200,
+              "stars": 4
+            },
+            {
+              "uid": "843210E16A3A3B30000378D0E239925A",
+              "task": "在静止状态下爆头消灭敌人",
+              "amount": 200,
+              "stars": 4
+            },
+            {
+              "uid": "843210E16A3A3B30000378D28B9BFB1B",
+              "task": "在静止状态下使用步枪消灭敌人",
+              "amount": 150,
+              "stars": 3
+            },
+            {
+              "uid": "843210E16A3A3B30000378D46FCE8566",
+              "task": "在静止状态下消灭战争猎犬",
+              "amount": 30,
+              "stars": 2
+            },
+            {
+              "uid": "843210E16A3A3B30000378D6E9B0813B",
+              "task": "在静止状态下消灭无人机",
+              "amount": 50,
+              "stars": 3
+            },
+            {
+              "uid": "843210E16A3A3B30000378D8E83D672D",
+              "task": "以挑战或更高的难易度完成主线任务",
+              "amount": 1,
+              "stars": 3
+            }
+          ]
+        },
+        {
+          "day": 4,
+          "tasks": [
+            {
+              "uid": "843210E16A3A3B30000378DA0779CBE4",
+              "task": "在静止状态下使用轻机枪消灭敌人",
+              "amount": 200,
+              "stars": 3
+            },
+            {
+              "uid": "843210E16A3A3B30000378DCEE1B4B15",
+              "task": "在静止状态下消灭真实之子",
+              "amount": 80,
+              "stars": 3
+            },
+            {
+              "uid": "843210E16A3A3B30000378DE246CA304",
+              "task": "在静止状态下使用专长武器消灭敌人",
+              "amount": 50,
+              "stars": 3
+            },
+            {
+              "uid": "843210E16A3A3B30000378E01FE40F64",
+              "task": "在静止状态下消灭具名敌人",
+              "amount": 5,
+              "stars": 2
+            },
+            {
+              "uid": "843210E16A3A3B30000378E2A839532E",
+              "task": "在静止状态下通过攻击弱点击杀敌人",
+              "amount": 100,
+              "stars": 4
+            },
+            {
+              "uid": "843210E16A3A3B30000378E421EB9BE1",
+              "task": "以挑战或更高的难易度完成一个据点任务",
+              "amount": 1,
+              "stars": 3
+            }
+          ]
+        }
+      ]
+    },
+    "event-global-guardians": {
+      "occurrence": "entry-e03ce5ea6afad658000386a50d09cc73",
+      "rule": "guardians-dcbdd39e28a9b20b",
+      "summary": "还在实验中的新型防护技术已大举投入街头，所有势力都用它武装了自己。<br>投入战场并完成挑战以获得奖励！",
+      "track": [
+        {
+          "threshold": 1,
+          "item": {
+            "uid": "B3CF2E925E186D250003556EF88C0A9C",
+            "name": "守护破坏者",
+            "kind": "臂章",
+            "target": null,
+            "image": null
+          },
+          "alternate": {
+            "uid": "83ED36DA5E17269E00034F54FFF55361",
+            "name": "具名物品贮藏箱",
+            "kind": "贮藏箱",
+            "target": null,
+            "image": null
+          }
+        },
+        {
+          "threshold": 5,
+          "item": {
+            "uid": "83ED36DA5E1D84C500084C2050DBCCD3",
+            "name": "装备制作物贮藏箱",
+            "kind": "贮藏箱",
+            "target": null,
+            "image": null
+          },
+          "alternate": null
+        },
+        {
+          "threshold": 10,
+          "item": {
+            "uid": "83ED36DA5E1D7DD00003526F51BBF5AB",
+            "name": "武器制作物贮藏箱",
+            "kind": "贮藏箱",
+            "target": null,
+            "image": null
+          },
+          "alternate": null
+        },
+        {
+          "threshold": 15,
+          "item": {
+            "uid": "E03CE5EA6AEC544D0003867ECDB73769",
+            "name": "赛季贮藏箱",
+            "kind": "贮藏箱",
+            "target": null,
+            "image": null
+          },
+          "alternate": null
+        },
+        {
+          "threshold": 20,
+          "item": {
+            "uid": "B3CF2E925F7EC77E0003788FA5F8EBAD",
+            "name": "优化贮藏箱",
+            "kind": "贮藏箱",
+            "target": null,
+            "image": null
+          },
+          "alternate": null
+        },
+        {
+          "threshold": 25,
+          "item": {
+            "uid": "83ED36DA5E17269E00034F54FFF55361",
+            "name": "具名物品贮藏箱",
+            "kind": "贮藏箱",
+            "target": null,
+            "image": null
+          },
+          "alternate": null
+        },
+        {
+          "threshold": 30,
+          "item": {
+            "uid": "E03CE5EA6AEC544D0003867ECDB73769",
+            "name": "赛季贮藏箱",
+            "kind": "贮藏箱",
+            "target": null,
+            "image": null
+          },
+          "alternate": null
+        },
+        {
+          "threshold": 35,
+          "item": {
+            "uid": "B3CF2E925F7EC77E0003788FA5F8EBAD",
+            "name": "优化贮藏箱",
+            "kind": "贮藏箱",
+            "target": null,
+            "image": null
+          },
+          "alternate": null
+        },
+        {
+          "threshold": 40,
+          "item": {
+            "uid": "83ED36DA5E172BF1000353E05A97DA11",
+            "name": "奇特贮藏箱",
+            "kind": "贮藏箱",
+            "target": null,
+            "image": null
+          },
+          "alternate": null
+        },
+        {
+          "threshold": 50,
+          "item": {
+            "uid": "B3CF2E925E186D3300035572215E1E96",
+            "name": "完美防御",
+            "kind": "背包挂饰",
+            "target": null,
+            "image": null
+          },
+          "alternate": {
+            "uid": "83ED36DA5E172BF1000353E05A97DA11",
+            "name": "奇特贮藏箱",
+            "kind": "贮藏箱",
+            "target": null,
+            "image": null
+          }
+        }
+      ],
+      "days": [
+        {
+          "day": 1,
+          "tasks": [
+            {
+              "uid": "D252C83C5CFA404A00038A9E7AD33082",
+              "task": "歼灭守护者",
+              "amount": 200,
+              "stars": 4
+            },
+            {
+              "uid": "D24F843F5CC962C400033EEE661CD412",
+              "task": "利用守护者的增益效果消灭敌人",
+              "amount": 100,
+              "stars": 3
+            },
+            {
+              "uid": "D252C83C5CF9408100038A22A7BB5A9B",
+              "task": "借由攻击守护者的弱点以破坏敌方防护",
+              "amount": 50,
+              "stars": 2
+            },
+            {
+              "uid": "D252C83C5CF9408100038A24335A49FD",
+              "task": "利用一名守护者的爆炸使敌方受到伤害",
+              "amount": 50,
+              "stars": 2
+            },
+            {
+              "uid": "D252C83C5CFA806C00038B41C705035E",
+              "task": "以偏移防弹护盾歼灭守护者",
+              "amount": 20,
+              "stars": 2
+            },
+            {
+              "uid": "D24F843F5CC962C400033EEA4C453632",
+              "task": "以一般或更高的难易度完成任意主线任务",
+              "amount": 1,
+              "stars": 1
+            }
+          ]
+        },
+        {
+          "day": 2,
+          "tasks": [
+            {
+              "uid": "D24F843F5CC9636400033EF4A3F0A1AB",
+              "task": "以爆头歼灭守护者",
+              "amount": 100,
+              "stars": 4
+            },
+            {
+              "uid": "D252C83C5CFA3FB400038A9160A33BAF",
+              "task": "干扰守护者",
+              "amount": 30,
+              "stars": 3
+            },
+            {
+              "uid": "D252C83C5CFA3FB400038A93F5F5C885",
+              "task": "近战攻击受到保护的敌人",
+              "amount": 30,
+              "stars": 2
+            },
+            {
+              "uid": "D252C83C5CFA3FB400038A95C64F3205",
+              "task": "歼灭老练守护者",
+              "amount": 50,
+              "stars": 2
+            },
+            {
+              "uid": "D24F843F5CC9636400033EF2741232A6",
+              "task": "以困难或更高的难易度完成主线任务",
+              "amount": 1,
+              "stars": 2
+            },
+            {
+              "uid": "D252C83C5CFA806C00038B4BE188CAC8",
+              "task": "击杀精英鬣狗",
+              "amount": 25,
+              "stars": 1
+            }
+          ]
+        },
+        {
+          "day": 3,
+          "tasks": [
+            {
+              "uid": "D252C83C5CFA81E100038B4FBF9F2CC8",
+              "task": "利用守护者的爆炸对另一名守护者造成伤害",
+              "amount": 3,
+              "stars": 4
+            },
+            {
+              "uid": "D24F843F5CC9642F00033F02F1B6DB80",
+              "task": "摧毁一名守护者的弱点",
+              "amount": 50,
+              "stars": 3
+            },
+            {
+              "uid": "D252C83C5CFA75EA00038B31CA60D3C3",
+              "task": "在敌方防护被破坏时造成伤害",
+              "amount": 100,
+              "stars": 2
+            },
+            {
+              "uid": "D24F843F5CC963EC00033EF8A04B4DE6",
+              "task": "以挑战或更高的难易度完成主线任务",
+              "amount": 1,
+              "stars": 2
+            },
+            {
+              "uid": "D252C83C5CFA75EA00038B337E7631D0",
+              "task": "使用专长武器歼灭守护者",
+              "amount": 25,
+              "stars": 1
+            },
+            {
+              "uid": "D252C83C5CFA75EA00038B2F06D81FEB",
+              "task": "让守护者着火",
+              "amount": 30,
+              "stars": 1
+            }
+          ]
+        },
+        {
+          "day": 4,
+          "tasks": [
+            {
+              "uid": "D252C83C5CFA81E100038B553896CA14",
+              "task": "利用守护者的增益效果击杀老练敌人",
+              "amount": 50,
+              "stars": 4
+            },
+            {
+              "uid": "D252C83C5CFA795500038B3733D6C477",
+              "task": "以技能击杀消灭老练守护者",
+              "amount": 25,
+              "stars": 2
+            },
+            {
+              "uid": "D252C83C5CFA806C00038B3F172B40FC",
+              "task": "以手雷击杀守护者",
+              "amount": 10,
+              "stars": 2
+            },
+            {
+              "uid": "D252C83C5CFA795500038B35FE471F1A",
+              "task": "歼灭流亡者守护者",
+              "amount": 20,
+              "stars": 2
+            },
+            {
+              "uid": "D24F843F5CC9648F00033F081BD4655E",
+              "task": "以困难或更高的难易度通关任意据点",
+              "amount": 1,
+              "stars": 2
+            },
+            {
+              "uid": "D252C83C5CFA795500038B396E237C43",
+              "task": "击杀黯牙守护者",
+              "amount": 25,
+              "stars": 1
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "grants": {
+    "level": 40,
+    "formula": "hunter/game system data/fruit/rewards/rewards.fruit",
+    "groups": {
+      "B3CF2E925E187483000355A3B113BB9F": {
+        "path": "rewards/rwg_globalevent_03_tier_06.mreward",
+        "entries": [
+          {
+            "type": "RewardLoot",
+            "uid": "B3CF2E925E187483000355A47DCF0FCE",
+            "table": "83ED36DA5DF248A500035A7E10FCC38E",
+            "min_level": 0
+          }
+        ]
+      },
+      "B3CF2E925E18710A00035597EAB4464D": {
+        "path": "rewards/rwg_globalevent_03_tier_02.mreward",
+        "entries": [
+          {
+            "type": "RewardLoot",
+            "uid": "B3CF2E925E18710A00035598971BF57D",
+            "table": "83ED36DA5E1D840200084C18443F7BB8",
+            "min_level": 0
+          }
+        ]
+      },
+      "B3CF2E925E1873220003559A2AEEC8A1": {
+        "path": "rewards/rwg_globalevent_03_tier_03.mreward",
+        "entries": [
+          {
+            "type": "RewardLoot",
+            "uid": "B3CF2E925E1873220003559B6220659F",
+            "table": "83ED36DA5E1D81DE0006385838134E5E",
+            "min_level": 0
+          }
+        ]
+      },
+      "B3CF2E925E1873ED0003559D284DA821": {
+        "path": "rewards/rwg_globalevent_03_tier_04.mreward",
+        "entries": [
+          {
+            "type": "RewardLoot",
+            "uid": "B3CF2E925E1873ED0003559E74BAC649",
+            "table": "83ED36DA5DDBEE2D0003597657461589",
+            "min_level": 0
+          }
+        ]
+      },
+      "B3CF2E925E187458000355A0F9C6BAC1": {
+        "path": "rewards/rwg_globalevent_03_tier_05.mreward",
+        "entries": [
+          {
+            "type": "RewardLoot",
+            "uid": "B3CF2E925F86DDDE0003788F921A0B43",
+            "table": "B3CF2E925F7EC992000378841ECDBF1D",
+            "min_level": 0
+          }
+        ]
+      },
+      "B3CF2E925E187554000355A68F9D16B9": {
+        "path": "rewards/rwg_globalevent_03_tier_07.mreward",
+        "entries": [
+          {
+            "type": "RewardLoot",
+            "uid": "B3CF2E925E187554000355A7A37E8B96",
+            "table": "83ED36DA5DDBEE2D0003597657461589",
+            "min_level": 0
+          }
+        ]
+      },
+      "B3CF2E925E187580000355A967AAD96A": {
+        "path": "rewards/rwg_globalevent_03_tier_08.mreward",
+        "entries": [
+          {
+            "type": "RewardLoot",
+            "uid": "B3CF2E925F86DEDD000378C540442FCB",
+            "table": "B3CF2E925F7EC992000378841ECDBF1D",
+            "min_level": 0
+          }
+        ]
+      },
+      "B3CF2E925E1875AD000355ACA32461E2": {
+        "path": "rewards/rwg_globalevent_03_tier_09.mreward",
+        "entries": [
+          {
+            "type": "RewardLoot",
+            "uid": "B3CF2E925E1875AD000355AD92749D65",
+            "table": "83ED36DA5DF243A000035A7516A8D3AB",
+            "min_level": 0
+          }
+        ]
+      },
+      "4F7DD4CF69CE51800003C700AD142114": {
+        "path": "rewards/rwg_globalevent_corrosiveshell_mask.mreward",
+        "entries": [
+          {
+            "type": "RewardItem",
+            "uid": "4F7DD4CF69CE64720003762E2A69C5AA",
+            "item": "E03CE5EA69F0C8FF000933581B07580F"
+          }
+        ]
+      },
+      "B3CF2E925EB29FDE00037730D6873826": {
+        "path": "rewards/rwg_globalevent_goldenbullet_tier_01.mreward",
+        "entries": [
+          {
+            "type": "RewardItem",
+            "uid": "B3CF2E925EB29FDE00037731DFDCC9A3",
+            "item": "B3CF2E925F33926800036AE90061C77A"
+          }
+        ]
+      },
+      "B3CF2E925EB29FEF00037732B8ECE893": {
+        "path": "rewards/rwg_globalevent_goldenbullet_tier_10.mreward",
+        "entries": [
+          {
+            "type": "RewardItem",
+            "uid": "B3CF2E925EB29FEF00037733CD733E30",
+            "item": "B3CF2E925F33A43E0003AE0B083532C0"
+          }
+        ]
+      },
+      "4F7DD4CF6ACE023A0003817190FFE07A": {
+        "path": "rewards/rwg_globalevent_goldenbullet_new_tier_10.mreward",
+        "entries": [
+          {
+            "type": "RewardItem",
+            "uid": "4F7DD4CF6ACE023A0003817288A29624",
+            "item": "E03CE5EA6ACCD74B000384385D70A5A4"
+          }
+        ]
+      },
+      "B3CF2E925E1846C0000355555A9F8CA7": {
+        "path": "rewards/rwg_globalevent_02_tier_02.mreward",
+        "entries": [
+          {
+            "type": "RewardLoot",
+            "uid": "B3CF2E925E186EC40003558894A1D57F",
+            "table": "83ED36DA5E1D840200084C18443F7BB8",
+            "min_level": 0
+          }
+        ]
+      },
+      "B3CF2E925E1847A0000355579EE7EE67": {
+        "path": "rewards/rwg_globalevent_02_tier_03.mreward",
+        "entries": [
+          {
+            "type": "RewardLoot",
+            "uid": "B3CF2E925E1847A00003555849BB3CC5",
+            "table": "83ED36DA5E1D81DE0006385838134E5E",
+            "min_level": 0
+          }
+        ]
+      },
+      "B3CF2E925E1847C70003555AA2A4DD29": {
+        "path": "rewards/rwg_globalevent_02_tier_04.mreward",
+        "entries": [
+          {
+            "type": "RewardLoot",
+            "uid": "B3CF2E925E1847C70003555B03918BCC",
+            "table": "83ED36DA5DDBEE2D0003597657461589",
+            "min_level": 0
+          }
+        ]
+      },
+      "843210E16970EF3E00037369ACDD10DD": {
+        "path": "rewards/rwg_globalevent_ambush1_tier_01.mreward",
+        "entries": [
+          {
+            "type": "RewardItem",
+            "uid": "843210E16970EF3E0003736A8388E930",
+            "item": "E03CE5EA696667D40003E248DA76D408"
+          }
+        ]
+      },
+      "B3CF2E925E1848340003555F4C397794": {
+        "path": "rewards/rwg_globalevent_02_tier_06.mreward",
+        "entries": [
+          {
+            "type": "RewardLoot",
+            "uid": "B3CF2E925E1848340003556039038BC6",
+            "table": "83ED36DA5DF248A500035A7E10FCC38E",
+            "min_level": 0
+          }
+        ]
+      },
+      "B3CF2E925E18485D00035562F3825879": {
+        "path": "rewards/rwg_globalevent_02_tier_07.mreward",
+        "entries": [
+          {
+            "type": "RewardLoot",
+            "uid": "B3CF2E925E18485D000355637480144A",
+            "table": "83ED36DA5DDBEE2D0003597657461589",
+            "min_level": 0
+          }
+        ]
+      },
+      "B3CF2E925E18491800035568CEEF6A6C": {
+        "path": "rewards/rwg_globalevent_02_tier_09.mreward",
+        "entries": [
+          {
+            "type": "RewardLoot",
+            "uid": "B3CF2E925E186F560003558C90BA3365",
+            "table": "83ED36DA5DF243A000035A7516A8D3AB",
+            "min_level": 0
+          }
+        ]
+      },
+      "843210E16A3E6BAC00037913717FB9D8": {
+        "path": "rewards/rwg_globalevent_02_tier_n.mreward",
+        "entries": [
+          {
+            "type": "RewardLoot",
+            "uid": "843210E16A3E6BAC00037914BACC64E5",
+            "table": "843210E16A3E6B8A000379119F378D60",
+            "min_level": 0
+          }
+        ]
+      },
+      "B3CF2E925D6E4B0200035D3122958527": {
+        "path": "rewards/rwg_globalevent_01_tier_01.mreward",
+        "entries": [
+          {
+            "type": "RewardItem",
+            "uid": "B3CF2E925E186E6200035586860A0975",
+            "item": "B3CF2E925E186D250003556EF88C0A9C"
+          }
+        ]
+      },
+      "B3CF2E925D6E4EF400035D4BA01EC54B": {
+        "path": "rewards/rwg_globalevent_01_tier_06.mreward",
+        "entries": [
+          {
+            "type": "RewardLoot",
+            "uid": "B3CF2E925D6E4F2D00035D4E1400744D",
+            "table": "83ED36DA5DF248A500035A7E10FCC38E",
+            "min_level": 0
+          }
+        ]
+      },
+      "B3CF2E925D6E4CBB00035D3AF21EEE79": {
+        "path": "rewards/rwg_globalevent_01_tier_02.mreward",
+        "entries": [
+          {
+            "type": "RewardLoot",
+            "uid": "B3CF2E925E1870780003558EF92E8BCB",
+            "table": "83ED36DA5E1D840200084C18443F7BB8",
+            "min_level": 0
+          }
+        ]
+      },
+      "B3CF2E925D6E4D1500035D3DCAC49347": {
+        "path": "rewards/rwg_globalevent_01_tier_03.mreward",
+        "entries": [
+          {
+            "type": "RewardLoot",
+            "uid": "B3CF2E925D6E4D2D00035D403A3D7CD7",
+            "table": "83ED36DA5E1D81DE0006385838134E5E",
+            "min_level": 0
+          }
+        ]
+      },
+      "B3CF2E925D6E4D9700035D427D82F36C": {
+        "path": "rewards/rwg_globalevent_01_tier_04.mreward",
+        "entries": [
+          {
+            "type": "RewardLoot",
+            "uid": "B3CF2E925D6E4D9700035D4319DCC4BD",
+            "table": "83ED36DA5DDBEE2D0003597657461589",
+            "min_level": 0
+          }
+        ]
+      },
+      "B3CF2E925D6E4F5A00035D5075AA4AC4": {
+        "path": "rewards/rwg_globalevent_01_tier_07.mreward",
+        "entries": [
+          {
+            "type": "RewardLoot",
+            "uid": "B3CF2E925D6E4F5A00035D517E8C444A",
+            "table": "83ED36DA5DDBEE2D0003597657461589",
+            "min_level": 0
+          }
+        ]
+      },
+      "B3CF2E925D6E4FF900035D585B072D8C": {
+        "path": "rewards/rwg_globalevent_01_tier_09.mreward",
+        "entries": [
+          {
+            "type": "RewardLoot",
+            "uid": "B3CF2E925E18707800035592A8E293DB",
+            "table": "83ED36DA5DF243A000035A7516A8D3AB",
+            "min_level": 0
+          }
+        ]
+      },
+      "B3CF2E925D6E509800035D5D07C10083": {
+        "path": "rewards/rwg_globalevent_01_tier_10.mreward",
+        "entries": [
+          {
+            "type": "RewardItem",
+            "uid": "B3CF2E925E186E68000355875C1D80A9",
+            "item": "B3CF2E925E186D3300035572215E1E96"
+          }
+        ]
+      }
+    },
+    "loot": {
+      "83ED36DA5DF248A500035A7E10FCC38E": {
+        "path": "loot/loottables/ltref_sealed_cache_named_item_cache.mloottable",
+        "tags": [
+          "Sealed_Cache_Season_Named_Item"
+        ],
+        "item": "83ED36DA5E17269E00034F54FFF55361"
+      },
+      "83ED36DA5E1D840200084C18443F7BB8": {
+        "path": "loot/loottables/ltref_seasonreward_crafting_gear.mloottable",
+        "tags": [
+          "Sealed_Cache_Season_Crafting_Gear"
+        ],
+        "item": "83ED36DA5E1D84C500084C2050DBCCD3"
+      },
+      "83ED36DA5E1D81DE0006385838134E5E": {
+        "path": "loot/loottables/ltref_seasonreward_crafting_weapon.mloottable",
+        "tags": [
+          "Sealed_Cache_Season_Crafting_Weapon"
+        ],
+        "item": "83ED36DA5E1D7DD00003526F51BBF5AB"
+      },
+      "83ED36DA5DDBEE2D0003597657461589": {
+        "path": "loot/loottables/ltref_sealed_cache_season_cache.mloottable",
+        "tags": [
+          "Sealed_Cache_Current_Season_Textile_Vendor"
+        ],
+        "item": "E03CE5EA6AEC544D0003867ECDB73769"
+      },
+      "B3CF2E925F7EC992000378841ECDBF1D": {
+        "path": "loot/loottables/ltref_seasonreward_optimization_cache.mloottable",
+        "tags": [
+          "Sealed_Cache_Optimization_Items"
+        ],
+        "item": "B3CF2E925F7EC77E0003788FA5F8EBAD"
+      },
+      "83ED36DA5DF243A000035A7516A8D3AB": {
+        "path": "loot/loottables/ltref_seasonreward_exotic_item.mloottable",
+        "tags": [
+          "Sealed_Cache_Season_Exotic_Item"
+        ],
+        "item": "83ED36DA5E172BF1000353E05A97DA11"
+      },
+      "843210E16A3E6B8A000379119F378D60": {
+        "path": "loot/loottables/ltref_sealed_exotic_10components_globalevents.mloottable",
+        "tags": [
+          "Sealed_Cache_Prestige_Exotic_Components"
+        ],
+        "item": "843210E16AE302E3000386302C6737EA"
+      }
+    },
+    "items": {
+      "E03CE5EA69F0C8FF000933581B07580F": {
+        "uid": "E03CE5EA69F0C8FF000933581B07580F",
+        "path": "item/player_gear_mtx_corrosive_shell_mask.mitem",
+        "type": "ArmorItem",
+        "slot": "MaskVanity",
+        "icon": "hunter/baked/ui/loose_images/generated icons/vanitymask/player_gear_mtx_corrosive_shell_mask_pm_hg_y8s1_corrosive_shell_icon.dds",
+        "name": {
+          "guid": "E03CE5EA69F0C8FF000933572E90796D",
+          "zh": "腐蚀面具"
+        }
+      },
+      "B3CF2E925F33926800036AE90061C77A": {
+        "uid": "B3CF2E925F33926800036AE90061C77A",
+        "path": "item/player_patchitem_globalevent_goldenbullet_participation.mitem",
+        "type": "PatchItem",
+        "slot": null,
+        "icon": "hunter/baked/art/ui/patches/shd_patch_season3_global_event_golden_bullet.dds",
+        "name": {
+          "guid": "B3CF2E925F33926300036AE709014D1D",
+          "zh": "最后一发"
+        }
+      },
+      "B3CF2E925F33A43E0003AE0B083532C0": {
+        "uid": "B3CF2E925F33A43E0003AE0B083532C0",
+        "path": "item/player_backpacktrophy_globalevent_goldenbullet_aspiration.mitem",
+        "type": "ArmorItem",
+        "slot": "BackpackTrophy",
+        "icon": "hunter/baked/ui/loose_images/generated icons/vanitybackpacktrophy/player_backpacktrophy_globalevent_goldenbullet_aspiration_ps_bt_y2s3_goldengun.dds",
+        "name": {
+          "guid": "B3CF2E925F33A43B0003AE09E9C6343B",
+          "zh": "黄金枪"
+        }
+      },
+      "E03CE5EA6ACCD74B000384385D70A5A4": {
+        "uid": "E03CE5EA6ACCD74B000384385D70A5A4",
+        "path": "item/player_gear_mtx_golden_bullet_revamped_mask.mitem",
+        "type": "ArmorItem",
+        "slot": "MaskVanity",
+        "icon": "hunter/baked/ui/loose_images/generated icons/vanitymask/player_gear_mtx_golden_bullet_revamped_mask_pm_hg_dlc3_mtx_GOLDENBULLET_MASK_icon.dds",
+        "name": {
+          "guid": "E03CE5EA6ACCD74B00038437E99F7F43",
+          "zh": "线索捕手面具"
+        }
+      },
+      "E03CE5EA696667D40003E248DA76D408": {
+        "uid": "E03CE5EA696667D40003E248DA76D408",
+        "path": "item/player_gear_mtx_nostalgia_outbreak_mask.mitem",
+        "type": "ArmorItem",
+        "slot": "MaskVanity",
+        "icon": "hunter/baked/ui/loose_images/generated icons/vanitymask/player_gear_mtx_nostalgia_outbreak_mask_pm_hg_y7s3_mtx_ann10_Outbreak_icon.dds",
+        "name": {
+          "guid": "E03CE5EA696667D40003E2473F138208",
+          "zh": "壕沟面具"
+        }
+      },
+      "B3CF2E925E186D250003556EF88C0A9C": {
+        "uid": "B3CF2E925E186D250003556EF88C0A9C",
+        "path": "item/player_patchitem_season01_globalevent01_participation.mitem",
+        "type": "PatchItem",
+        "slot": null,
+        "icon": "hunter/baked/art/ui/patches/shd_patch_global_event_guardian.dds",
+        "name": {
+          "guid": "B3CF2E925E186D250003556CE13A2EF3",
+          "zh": "守护破坏者"
+        }
+      },
+      "B3CF2E925E186D3300035572215E1E96": {
+        "uid": "B3CF2E925E186D3300035572215E1E96",
+        "path": "item/player_backpacktrophy_season01_globalevent01_aspiration.mitem",
+        "type": "ArmorItem",
+        "slot": "BackpackTrophy",
+        "icon": "hunter/baked/ui/loose_images/generated icons/vanitybackpacktrophy/player_backpacktrophy_season01_globalevent01_aspiration_ps_bt_guardian_01.dds",
+        "name": {
+          "guid": "B3CF2E925E186D3300035570009A41CD",
+          "zh": "完美防御"
+        }
+      },
+      "83ED36DA5E17269E00034F54FFF55361": {
+        "uid": "83ED36DA5E17269E00034F54FFF55361",
+        "path": "item/sealed_cache_season_named_item.mitem",
+        "type": "BundleItem",
+        "slot": null,
+        "icon": "hunter/baked/ui/loose_images/SeasonsRewards/rewards_season_cache_named_item.dds",
+        "name": {
+          "guid": "83ED36DA5E17269E00034F5367CC8637",
+          "zh": "具名贮藏箱"
+        }
+      },
+      "83ED36DA5E1D84C500084C2050DBCCD3": {
+        "uid": "83ED36DA5E1D84C500084C2050DBCCD3",
+        "path": "item/sealed_cache_season_crafting_gear.mitem",
+        "type": "BundleItem",
+        "slot": null,
+        "icon": null,
+        "name": {
+          "guid": "83ED36DA5E1D849500084C1F05501763",
+          "zh": "装备制作物贮藏箱"
+        }
+      },
+      "83ED36DA5E1D7DD00003526F51BBF5AB": {
+        "uid": "83ED36DA5E1D7DD00003526F51BBF5AB",
+        "path": "item/sealed_cache_season_crafting_weapon.mitem",
+        "type": "BundleItem",
+        "slot": null,
+        "icon": null,
+        "name": {
+          "guid": "83ED36DA5E1D7DA10003526EC3216F40",
+          "zh": "武器制作物贮藏箱"
+        }
+      },
+      "E03CE5EA6AEC544D0003867ECDB73769": {
+        "uid": "E03CE5EA6AEC544D0003867ECDB73769",
+        "path": "item/sealed_cache_y8s4_items.mitem",
+        "type": "BundleItem",
+        "slot": null,
+        "icon": "hunter/baked/ui/loose_images/SeasonsRewards/rewards_season_cache_season.dds",
+        "name": {
+          "guid": "E03CE5EA6AEC544D0003867D315B0383",
+          "zh": "锋矛覆灭贮藏箱"
+        }
+      },
+      "B3CF2E925F7EC77E0003788FA5F8EBAD": {
+        "uid": "B3CF2E925F7EC77E0003788FA5F8EBAD",
+        "path": "item/sealed_cache_optimization_items.mitem",
+        "type": "BundleItem",
+        "slot": null,
+        "icon": "hunter/baked/ui/loose_images/seasonsrewards/rewards_season_cache_optimization.dds",
+        "name": {
+          "guid": "B3CF2E925F7EC77E0003788E146B9005",
+          "zh": "优化贮藏箱"
+        }
+      },
+      "83ED36DA5E172BF1000353E05A97DA11": {
+        "uid": "83ED36DA5E172BF1000353E05A97DA11",
+        "path": "item/sealed_cache_season_exotic_item.mitem",
+        "type": "BundleItem",
+        "slot": null,
+        "icon": "hunter/baked/ui/loose_images/SeasonsRewards/rewards_season_cache_exotic.dds",
+        "name": {
+          "guid": "83ED36DA5E172BF1000353DFE3E02BD0",
+          "zh": "奇特贮藏箱"
+        }
+      },
+      "843210E16AE302E3000386302C6737EA": {
+        "uid": "843210E16AE302E3000386302C6737EA",
+        "path": "item/sealed_cache_globalevent_prestige_exotic_components.mitem",
+        "type": "BundleItem",
+        "slot": null,
+        "icon": "hunter/baked/ui/loose_images/seasonsrewards/prestige_exotic_components_cache.dds",
+        "name": {
+          "guid": "843210E16AE302E30003862F6D4E4189",
+          "zh": "威望奇特零件贮藏箱"
+        }
+      }
+    },
+    "achievements": {
+      "4F7DD4CF69CE4F7D0003C6C9B0A8EF22": "B3CF2E925E187483000355A3B113BB9F",
+      "4F7DD4CF69CE504B0003C6D54C295A3D": "B3CF2E925E18710A00035597EAB4464D",
+      "4F7DD4CF69CE504B0003C6D84D92DBB4": "B3CF2E925E1873220003559A2AEEC8A1",
+      "4F7DD4CF69CE50920003C6E1900AC11B": "B3CF2E925E1873ED0003559D284DA821",
+      "4F7DD4CF69CE50920003C6E42ED21989": "B3CF2E925E187458000355A0F9C6BAC1",
+      "4F7DD4CF69CE50920003C6E7B1715643": "B3CF2E925E187483000355A3B113BB9F",
+      "4F7DD4CF69CE50920003C6EA3DB74996": "B3CF2E925E187554000355A68F9D16B9",
+      "4F7DD4CF69CE50920003C6EDFBD7346E": "B3CF2E925E187580000355A967AAD96A",
+      "4F7DD4CF69CE50DA0003C6F88A99C095": "B3CF2E925E1875AD000355ACA32461E2",
+      "4F7DD4CF69CE50DA0003C6FBA7876086": "4F7DD4CF69CE51800003C700AD142114",
+      "4F7DD4CF69CE56C10003762FC9BA0B2B": "B3CF2E925E1875AD000355ACA32461E2",
+      "4F7DD4CF6ACE020D0003816E694E2160": "4F7DD4CF6ACE023A0003817190FFE07A",
+      "5348798C5EA9740000036DB306D2E385": "B3CF2E925D6E4EF400035D4BA01EC54B",
+      "5348798C5EA9740000036DB542372E0D": "B3CF2E925D6E4FF900035D585B072D8C",
+      "843210E16A2BC0CD000378DDAA6827F7": "B3CF2E925E1875AD000355ACA32461E2",
+      "843210E16A3E6A42000378F666554C9D": "B3CF2E925E187458000355A0F9C6BAC1",
+      "843210E16A3E6A42000378F96CE2BB64": "B3CF2E925E1846C0000355555A9F8CA7",
+      "843210E16A3E6A42000378FCAC66D06D": "B3CF2E925E1847A0000355579EE7EE67",
+      "843210E16A3E6A42000378FFDC13E968": "B3CF2E925E1847C70003555AA2A4DD29",
+      "843210E16A3E6A4200037902DE2E29EE": "B3CF2E925E1848340003555F4C397794",
+      "843210E16A3E6A4200037905BFE59469": "B3CF2E925E18485D00035562F3825879",
+      "843210E16A3E6A4200037908810224AE": "B3CF2E925E187580000355A967AAD96A",
+      "843210E16A3E6A420003790BECEB3EAB": "B3CF2E925E18491800035568CEEF6A6C",
+      "843210E16A3E6C3900037917D741FD9F": "843210E16A3E6BAC00037913717FB9D8",
+      "843210E16A4BABD400037927455AB15E": "843210E16970EF3E00037369ACDD10DD",
+      "B3CF2E925EB3F00D0003792025C781C5": "B3CF2E925EB29FDE00037730D6873826",
+      "B3CF2E925EB3F00D00037923F111CDD7": "B3CF2E925E18710A00035597EAB4464D",
+      "B3CF2E925EB3F00D000379263258F979": "B3CF2E925E1873220003559A2AEEC8A1",
+      "B3CF2E925EB3F00D0003792963B507F9": "B3CF2E925E1873ED0003559D284DA821",
+      "B3CF2E925EB3F00D0003792CB2351DA6": "B3CF2E925E187458000355A0F9C6BAC1",
+      "B3CF2E925EB3F00D0003792F07EDC3F0": "B3CF2E925E187483000355A3B113BB9F",
+      "B3CF2E925EB3F00D00037932A6196346": "B3CF2E925E187554000355A68F9D16B9",
+      "B3CF2E925EB3F00D00037935DBB378B3": "B3CF2E925E187580000355A967AAD96A",
+      "B3CF2E925EB3F00D000379382E99F089": "B3CF2E925E1875AD000355ACA32461E2",
+      "B3CF2E925EB3F00D0003793BE1D6957A": "B3CF2E925EB29FEF00037732B8ECE893",
+      "B3CF2E925EB3F00D0003793EB863923E": "B3CF2E925E187483000355A3B113BB9F",
+      "B3CF2E925EB3F00D00037940BC534D71": "B3CF2E925E1875AD000355ACA32461E2",
+      "D24F843F5CA385AA00033771BF4A0CB2": "B3CF2E925D6E4B0200035D3122958527",
+      "D24F843F5CA385AA00033774637D0ED8": "B3CF2E925D6E4CBB00035D3AF21EEE79",
+      "D24F843F5CD54E7D00035D29E3E1EAED": "B3CF2E925D6E4D1500035D3DCAC49347",
+      "D24F843F5CD54E7D00035D2C5C5DB7C8": "B3CF2E925D6E4D9700035D427D82F36C",
+      "D24F843F5CD54E7D00035D2DB007882C": "B3CF2E925E187458000355A0F9C6BAC1",
+      "D24F843F5CD54E7D00035D2E2B9CA12D": "B3CF2E925D6E4EF400035D4BA01EC54B",
+      "D24F843F5CD54E7D00035D2F2478214E": "B3CF2E925D6E4F5A00035D5075AA4AC4",
+      "D24F843F5CD54E7D00035D30952A31FE": "B3CF2E925E187580000355A967AAD96A",
+      "D24F843F5CD54E7D00035D3119E08D9F": "B3CF2E925D6E4FF900035D585B072D8C",
+      "D24F843F5CD54E7D00035D32D7BBD247": "B3CF2E925D6E509800035D5D07C10083"
+    }
+  }
+}

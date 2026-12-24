@@ -124,6 +124,8 @@ def main(argv=None):
         ('weapon-dismantling', python + ['-m', 'tools.equipment.weapon_dismantle', 'check']),
         ('prototype-topic', python + ['-m', 'tools.prototype_topic', 'check']),
         ('resource-topic', python + ['-m', 'tools.resource_topic', 'check']),
+        ('season-topic', python + ['-m', 'tools.season_topic', 'check']),
+        ('progress-topic', python + ['-m', 'tools.progress', 'check']),
         ('skill-generation', python + ['-m', 'tools.skills', 'check']),
         ('search-generation', python + ['-m', 'tools.search_pages', 'check']),
     ]
