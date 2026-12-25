@@ -763,6 +763,30 @@
       "change_reason": "首页技能入口使用原生技能分类图标。"
     },
     {
+      "id": "ui-home-specializations",
+      "kind": "assets",
+      "source": "assets/TD2-UI-Specializations-Icon.png",
+      "title": "File:TD2-UI-Specializations-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "UI",
+        "subtype": "",
+        "english_label": "Specializations",
+        "evidence": [
+          "resources/game/current/raw_files/hunter/ui/spritesheets/ui_boo_spritesheet.spritesheet.decompiled — specializations",
+          "resources/game/current/raw_files/hunter/ui/graphs/boo_research.muigraph.decompiled — node 348854, Sprite ID -149239821",
+          "resources/game/current/images/hunter/baked/ui/spritesheets/ui_boo_spritesheet.png#specializations — crop (640, 0, 768, 128); white RGB, source grayscale as alpha"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "929870934660b8dbd28e4e60e8455d9fe6f76c52ad2edcc011d028871e12a930",
+      "change_reason": "首页专长入口使用行动基地的原生专长分类图标。"
+    },
+    {
       "id": "ui-loadout-11",
       "kind": "assets",
       "source": "assets/TD2-UI-Loadout11-Icon.png",
@@ -1389,7 +1413,7 @@
       "namespace": 274,
       "related_entity": null,
       "ownership": "manual",
-      "change_reason": "首页页首采用通栏华盛顿纪念碑全景，按正文宽度调整字标与取景。",
+      "change_reason": "首页轮播切换和标题链接立即响应。",
       "asset_relationships": []
     },
     {
@@ -1422,7 +1446,7 @@
       "namespace": 10,
       "related_entity": null,
       "ownership": "manual",
-      "change_reason": "普通编辑者在 Wiki 维护首页栏目、顺序、图标与总览链接。",
+      "change_reason": "接通天赋、专长与专精资料。",
       "asset_relationships": []
     },
     {
@@ -19452,6 +19476,174 @@
       "change_reason": "登记武器资料共用的属性、配件或弹药图标。"
     },
     {
+      "id": "weapon-ui-class-ar",
+      "kind": "assets",
+      "source": "assets/TD2-UI-WeaponClassAssaultRifle-Icon.png",
+      "title": "File:TD2-UI-WeaponClassAssaultRifle-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "UI",
+        "subtype": "",
+        "english_label": "WeaponClassAssaultRifle",
+        "evidence": [
+          "resources/game/current/raw_files/hunter/ui/spritesheets/ui_hud_notifications.spritesheet.decompiled — hud_ar, Sprite ID 1147361123",
+          "resources/game/current/images/hunter/baked/ui/spritesheets/ui_hud_notifications.png#hud_ar — crop (256, 256, 384, 384); white RGB, source grayscale as alpha",
+          "resources/game/current/raw_files/hunter/ui/graphs/boo_recalibration_library.muigraph.decompiled — Sprite ID 1147361123"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "0b7985760a0ab6aa938ab3e7452bfbc24552b5af4a96e6bf19d059ddf1701698",
+      "change_reason": "以原生 HUD 枪种剪影标识武器类别。"
+    },
+    {
+      "id": "weapon-ui-class-smg",
+      "kind": "assets",
+      "source": "assets/TD2-UI-WeaponClassSubmachineGun-Icon.png",
+      "title": "File:TD2-UI-WeaponClassSubmachineGun-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "UI",
+        "subtype": "",
+        "english_label": "WeaponClassSubmachineGun",
+        "evidence": [
+          "resources/game/current/raw_files/hunter/ui/spritesheets/ui_hud_notifications.spritesheet.decompiled — hud_smg, Sprite ID -1451415958",
+          "resources/game/current/images/hunter/baked/ui/spritesheets/ui_hud_notifications.png#hud_smg — crop (128, 256, 256, 384); white RGB, source grayscale as alpha",
+          "resources/game/current/raw_files/hunter/ui/graphs/boo_recalibration_library.muigraph.decompiled — Sprite ID -1451415958"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "9deed3bcd75e4c11656b3dc545f8adf0203802822e40ac0f6a63e5efe3b86dab",
+      "change_reason": "以原生 HUD 枪种剪影标识武器类别。"
+    },
+    {
+      "id": "weapon-ui-class-lmg",
+      "kind": "assets",
+      "source": "assets/TD2-UI-WeaponClassLightMachineGun-Icon.png",
+      "title": "File:TD2-UI-WeaponClassLightMachineGun-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "UI",
+        "subtype": "",
+        "english_label": "WeaponClassLightMachineGun",
+        "evidence": [
+          "resources/game/current/raw_files/hunter/ui/spritesheets/ui_hud_notifications.spritesheet.decompiled — hud_lmg, Sprite ID 51606235",
+          "resources/game/current/images/hunter/baked/ui/spritesheets/ui_hud_notifications.png#hud_lmg — crop (384, 256, 512, 384); white RGB, source grayscale as alpha",
+          "resources/game/current/raw_files/hunter/ui/graphs/boo_recalibration_library.muigraph.decompiled — Sprite ID 51606235"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "72bd96b4075919cafa597a1c2c469a3b6ac956c635376ce03413fed6b284f7c7",
+      "change_reason": "以原生 HUD 枪种剪影标识武器类别。"
+    },
+    {
+      "id": "weapon-ui-class-rifle",
+      "kind": "assets",
+      "source": "assets/TD2-UI-WeaponClassRifle-Icon.png",
+      "title": "File:TD2-UI-WeaponClassRifle-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "UI",
+        "subtype": "",
+        "english_label": "WeaponClassRifle",
+        "evidence": [
+          "resources/game/current/raw_files/hunter/ui/spritesheets/ui_hud_notifications.spritesheet.decompiled — hud_br, Sprite ID 1181622088",
+          "resources/game/current/images/hunter/baked/ui/spritesheets/ui_hud_notifications.png#hud_br — crop (768, 256, 896, 384); white RGB, source grayscale as alpha",
+          "resources/game/current/raw_files/hunter/ui/graphs/boo_recalibration_library.muigraph.decompiled — Sprite ID 1181622088"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "d6aff25996e1d852accc8db1685780ba1f052a21dc26166dd1f1d05a49714b87",
+      "change_reason": "以原生 HUD 枪种剪影标识武器类别。"
+    },
+    {
+      "id": "weapon-ui-class-marksman",
+      "kind": "assets",
+      "source": "assets/TD2-UI-WeaponClassMarksmanRifle-Icon.png",
+      "title": "File:TD2-UI-WeaponClassMarksmanRifle-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "UI",
+        "subtype": "",
+        "english_label": "WeaponClassMarksmanRifle",
+        "evidence": [
+          "resources/game/current/raw_files/hunter/ui/spritesheets/ui_hud_notifications.spritesheet.decompiled — hud_marksman, Sprite ID -128065136",
+          "resources/game/current/images/hunter/baked/ui/spritesheets/ui_hud_notifications.png#hud_marksman — crop (512, 256, 640, 384); white RGB, source grayscale as alpha",
+          "resources/game/current/raw_files/hunter/ui/graphs/boo_recalibration_library.muigraph.decompiled — Sprite ID -128065136"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "d5ee27de6607c653f47a256c8b9da5c910b12e8c1e40d527f4f49391ea9ef1cc",
+      "change_reason": "以原生 HUD 枪种剪影标识武器类别。"
+    },
+    {
+      "id": "weapon-ui-class-shotgun",
+      "kind": "assets",
+      "source": "assets/TD2-UI-WeaponClassShotgun-Icon.png",
+      "title": "File:TD2-UI-WeaponClassShotgun-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "UI",
+        "subtype": "",
+        "english_label": "WeaponClassShotgun",
+        "evidence": [
+          "resources/game/current/raw_files/hunter/ui/spritesheets/ui_hud_notifications.spritesheet.decompiled — hud_shotgun, Sprite ID -513084647",
+          "resources/game/current/images/hunter/baked/ui/spritesheets/ui_hud_notifications.png#hud_shotgun — crop (0, 256, 128, 384); white RGB, source grayscale as alpha",
+          "resources/game/current/raw_files/hunter/ui/graphs/boo_recalibration_library.muigraph.decompiled — Sprite ID -513084647"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "119d1fae786898d06d3fdbc5f218d1936c6d08fd8d2529b7c78ea5446721b4e1",
+      "change_reason": "以原生 HUD 枪种剪影标识武器类别。"
+    },
+    {
+      "id": "weapon-ui-class-pistol",
+      "kind": "assets",
+      "source": "assets/TD2-UI-WeaponClassPistol-Icon.png",
+      "title": "File:TD2-UI-WeaponClassPistol-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "UI",
+        "subtype": "",
+        "english_label": "WeaponClassPistol",
+        "evidence": [
+          "resources/game/current/raw_files/hunter/ui/spritesheets/ui_hud_notifications.spritesheet.decompiled — hud_pistol, Sprite ID 1401549331",
+          "resources/game/current/images/hunter/baked/ui/spritesheets/ui_hud_notifications.png#hud_pistol — crop (640, 256, 768, 384); white RGB, source grayscale as alpha",
+          "resources/game/current/raw_files/hunter/ui/graphs/boo_recalibration_library.muigraph.decompiled — Sprite ID 1401549331"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "951d5a9952db4c796adca95de603f461abc4873ca768f1aab52a696615e01976",
+      "change_reason": "以原生 HUD 枪种剪影标识武器类别。"
+    },
+    {
       "id": "weapon-ui-ammo-ar",
       "kind": "assets",
       "source": "assets/TD2-UI-ARAmmo-Icon.png",
@@ -35757,7 +35949,7 @@
       "related_entity": null,
       "ownership": "manual",
       "asset_relationships": [],
-      "change_reason": "游戏资料专题索引。"
+      "change_reason": "接通天赋、专长与专精资料。"
     },
     {
       "id": "hub-mechanics",
@@ -140662,6 +140854,2051 @@
         "status": "ready"
       },
       "content_sha256": "b8aec279351ce0bcc21c8a2cbe1d15f24d1c1995363652a2637074d8d6033ecd"
+    },
+    {
+      "id": "specialization-talent-sharpshooter-medkit",
+      "kind": "assets",
+      "source": "assets/talents/TD2-Talent-Specialization-SharpshooterMedkit-Icon.png",
+      "title": "File:TD2-Talent-Specialization-SharpshooterMedkit-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "专长天赋树原生图标。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Talent",
+        "subtype": "Specialization",
+        "english_label": "sharpshooter_medkit",
+        "evidence": [
+          "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#-1825908202",
+          "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "ce7328cf051ba2c253a7574729ee3f15c01f86d9269f921628b2fff9ed3422f4"
+    },
+    {
+      "id": "specialization-talent-survivalist-outgoing-healing",
+      "kind": "assets",
+      "source": "assets/talents/TD2-Talent-Specialization-SurvivalistOutgoingHealing-Icon.png",
+      "title": "File:TD2-Talent-Specialization-SurvivalistOutgoingHealing-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "专长天赋树原生图标。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Talent",
+        "subtype": "Specialization",
+        "english_label": "survivalist_outgoing_healing",
+        "evidence": [
+          "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#1346462832",
+          "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "2bf42235e3e20d3205ba8fe9e91cebdc4b7405f6e156232b126f0a0f543d84cf"
+    },
+    {
+      "id": "specialization-talent-survivalist-protection-from-elites",
+      "kind": "assets",
+      "source": "assets/talents/TD2-Talent-Specialization-SurvivalistProtectionFromElites-Icon.png",
+      "title": "File:TD2-Talent-Specialization-SurvivalistProtectionFromElites-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "专长天赋树原生图标。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Talent",
+        "subtype": "Specialization",
+        "english_label": "survivalist_protection_from_elites",
+        "evidence": [
+          "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#-94439816",
+          "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "98fc80f4663b0933cc1b9fab0c94f828391288f932bc445901880361c4c5eb0d"
+    },
+    {
+      "id": "specialization-talent-demolitionist-signature",
+      "kind": "assets",
+      "source": "assets/talents/TD2-Talent-Specialization-DemolitionistSignature-Icon.png",
+      "title": "File:TD2-Talent-Specialization-DemolitionistSignature-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "专长天赋树原生图标。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Talent",
+        "subtype": "Specialization",
+        "english_label": "demolitionist_signature",
+        "evidence": [
+          "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#1070548214",
+          "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "84a2fe7631d9e09e2b2db6a13c51b1d15e27e6b11f03b099b2246f21a19d7cc0"
+    },
+    {
+      "id": "specialization-talent-survivalist-signature",
+      "kind": "assets",
+      "source": "assets/talents/TD2-Talent-Specialization-SurvivalistSignature-Icon.png",
+      "title": "File:TD2-Talent-Specialization-SurvivalistSignature-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "专长天赋树原生图标。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Talent",
+        "subtype": "Specialization",
+        "english_label": "survivalist_signature",
+        "evidence": [
+          "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#-54147700",
+          "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "01d3c03be8a7c0b31433f2949ca316b383f849b6019fd0a7c8f9016a6da3ff70"
+    },
+    {
+      "id": "specialization-talent-sharpshooter-signature",
+      "kind": "assets",
+      "source": "assets/talents/TD2-Talent-Specialization-SharpshooterSignature-Icon.png",
+      "title": "File:TD2-Talent-Specialization-SharpshooterSignature-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "专长天赋树原生图标。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Talent",
+        "subtype": "Specialization",
+        "english_label": "sharpshooter_signature",
+        "evidence": [
+          "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#2108943787",
+          "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "729387743275c0314aef639f59e9bec18e43fae12165d32c8d6b026b5dfc0400"
+    },
+    {
+      "id": "specialization-talent-gunner-ammo-talent",
+      "kind": "assets",
+      "source": "assets/talents/TD2-Talent-Specialization-GunnerAmmoTalent-Icon.png",
+      "title": "File:TD2-Talent-Specialization-GunnerAmmoTalent-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "专长天赋树原生图标。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Talent",
+        "subtype": "Specialization",
+        "english_label": "gunner_ammo_talent",
+        "evidence": [
+          "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#-618542945",
+          "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "05edb5acd9dd2d671c134622c1142dcd4606503301228bed2b68e95d0d672d98"
+    },
+    {
+      "id": "specialization-talent-gunner-marksman-dmg",
+      "kind": "assets",
+      "source": "assets/talents/TD2-Talent-Specialization-GunnerMarksmanDmg-Icon.png",
+      "title": "File:TD2-Talent-Specialization-GunnerMarksmanDmg-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "专长天赋树原生图标。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Talent",
+        "subtype": "Specialization",
+        "english_label": "gunner_marksman_dmg",
+        "evidence": [
+          "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#1448009848",
+          "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "8a648dac20eaa230e07f76e36d00b18a6a0f8d1e0dadabc694d57746273b9a08"
+    },
+    {
+      "id": "specialization-talent-gunner-medkit",
+      "kind": "assets",
+      "source": "assets/talents/TD2-Talent-Specialization-GunnerMedkit-Icon.png",
+      "title": "File:TD2-Talent-Specialization-GunnerMedkit-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "专长天赋树原生图标。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Talent",
+        "subtype": "Specialization",
+        "english_label": "gunner_medkit",
+        "evidence": [
+          "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#1868014105",
+          "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "b49b9643cc801348a0ab03ce4aa9af2286afa882dd0f1edf9e322ec26b1fe46c"
+    },
+    {
+      "id": "specialization-talent-gunner-supply-line",
+      "kind": "assets",
+      "source": "assets/talents/TD2-Talent-Specialization-GunnerSupplyLine-Icon.png",
+      "title": "File:TD2-Talent-Specialization-GunnerSupplyLine-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "专长天赋树原生图标。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Talent",
+        "subtype": "Specialization",
+        "english_label": "gunner_supply_line",
+        "evidence": [
+          "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#-2038044460",
+          "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "7df178d949777117b2ff5278b7f13e94882af4742cb27793b0640b658a9e3147"
+    },
+    {
+      "id": "specialization-talent-gunner-emplacement",
+      "kind": "assets",
+      "source": "assets/talents/TD2-Talent-Specialization-GunnerEmplacement-Icon.png",
+      "title": "File:TD2-Talent-Specialization-GunnerEmplacement-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "专长天赋树原生图标。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Talent",
+        "subtype": "Specialization",
+        "english_label": "gunner_emplacement",
+        "evidence": [
+          "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#-384491149",
+          "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "c6ef0ac8b192ba9cdda833c84fb9bd76438cb69f611a26084dede0b07ca8a1f9"
+    },
+    {
+      "id": "specialization-talent-gunner-incessant",
+      "kind": "assets",
+      "source": "assets/talents/TD2-Talent-Specialization-GunnerIncessant-Icon.png",
+      "title": "File:TD2-Talent-Specialization-GunnerIncessant-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "专长天赋树原生图标。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Talent",
+        "subtype": "Specialization",
+        "english_label": "gunner_incessant",
+        "evidence": [
+          "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#1150967434",
+          "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "6340301db24420bbd4c74299fc733b55eb9f3a2ab3dd867d9508e9bb02c43523"
+    },
+    {
+      "id": "specialization-talent-gunner-barrage",
+      "kind": "assets",
+      "source": "assets/talents/TD2-Talent-Specialization-GunnerBarrage-Icon.png",
+      "title": "File:TD2-Talent-Specialization-GunnerBarrage-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "专长天赋树原生图标。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Talent",
+        "subtype": "Specialization",
+        "english_label": "gunner_barrage",
+        "evidence": [
+          "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#2017647178",
+          "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "8181f908d311559caf27d1df86e0961601a5278604d460e0a699bdec25ffaa6e"
+    },
+    {
+      "id": "specialization-talent-gunner-signature",
+      "kind": "assets",
+      "source": "assets/talents/TD2-Talent-Specialization-GunnerSignature-Icon.png",
+      "title": "File:TD2-Talent-Specialization-GunnerSignature-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "专长天赋树原生图标。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Talent",
+        "subtype": "Specialization",
+        "english_label": "gunner_signature",
+        "evidence": [
+          "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#1913986934",
+          "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "0c2a9ff2c57435de9cf823c9f1917acf736afb7fa25287a4ff4f5a4ce37105bc"
+    },
+    {
+      "id": "specialization-talent-gunner-coupler",
+      "kind": "assets",
+      "source": "assets/talents/TD2-Talent-Specialization-GunnerCoupler-Icon.png",
+      "title": "File:TD2-Talent-Specialization-GunnerCoupler-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "专长天赋树原生图标。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Talent",
+        "subtype": "Specialization",
+        "english_label": "gunner_coupler",
+        "evidence": [
+          "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#1516017380",
+          "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "304c4de88384e0e4d8c3dc8cacb6482b16316ee715c6037d6abb7eb73f8e0c07"
+    },
+    {
+      "id": "specialization-talent-gunner-group-ammo",
+      "kind": "assets",
+      "source": "assets/talents/TD2-Talent-Specialization-GunnerGroupAmmo-Icon.png",
+      "title": "File:TD2-Talent-Specialization-GunnerGroupAmmo-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "专长天赋树原生图标。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Talent",
+        "subtype": "Specialization",
+        "english_label": "gunner_group_ammo",
+        "evidence": [
+          "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#-442110835",
+          "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "eada882188bb80a349f6bd13fe58c9a3bb02ee9c6d023e6fa3f03a0d30ee67d1"
+    },
+    {
+      "id": "specialization-talent-technician-amped",
+      "kind": "assets",
+      "source": "assets/talents/TD2-Talent-Specialization-TechnicianAmped-Icon.png",
+      "title": "File:TD2-Talent-Specialization-TechnicianAmped-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "专长天赋树原生图标。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Talent",
+        "subtype": "Specialization",
+        "english_label": "technician_amped",
+        "evidence": [
+          "hunter/ui/spritesheets/ui_specialization_tree_spritesheet_2.spritesheet#1955956086",
+          "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet_2.png"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "673a8da0762f772ed74d631c8e05ccef4a76de4d72c203b68f3d21046e88cfe0"
+    },
+    {
+      "id": "specialization-talent-technician-ammo-acquisition",
+      "kind": "assets",
+      "source": "assets/talents/TD2-Talent-Specialization-TechnicianAmmoAcquisition-Icon.png",
+      "title": "File:TD2-Talent-Specialization-TechnicianAmmoAcquisition-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "专长天赋树原生图标。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Talent",
+        "subtype": "Specialization",
+        "english_label": "technician_ammo_acquisition",
+        "evidence": [
+          "hunter/ui/spritesheets/ui_specialization_tree_spritesheet_2.spritesheet#-1978666984",
+          "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet_2.png"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "a9d7645d8eeb53b5beec46ca80d35f24dd4aca5ffe19386b2a54d18df40512fc"
+    },
+    {
+      "id": "specialization-talent-technician-signature",
+      "kind": "assets",
+      "source": "assets/talents/TD2-Talent-Specialization-TechnicianSignature-Icon.png",
+      "title": "File:TD2-Talent-Specialization-TechnicianSignature-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "专长天赋树原生图标。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Talent",
+        "subtype": "Specialization",
+        "english_label": "technician_signature",
+        "evidence": [
+          "hunter/ui/spritesheets/ui_specialization_tree_spritesheet_2.spritesheet#1151655627",
+          "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet_2.png"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "a990f69f90a3b78011afb5a975df02fed41caee98501ffcdc0f28aae4cfa96f2"
+    },
+    {
+      "id": "specialization-talent-technician-medkit",
+      "kind": "assets",
+      "source": "assets/talents/TD2-Talent-Specialization-TechnicianMedkit-Icon.png",
+      "title": "File:TD2-Talent-Specialization-TechnicianMedkit-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "专长天赋树原生图标。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Talent",
+        "subtype": "Specialization",
+        "english_label": "technician_medkit",
+        "evidence": [
+          "hunter/ui/spritesheets/ui_specialization_tree_spritesheet_2.spritesheet#1483275126",
+          "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet_2.png"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "9117d14980c62840cc9dfaece3667a853863f0da964ad7f46bc509649d19b961"
+    },
+    {
+      "id": "specialization-talent-technician-overclocked-cpu",
+      "kind": "assets",
+      "source": "assets/talents/TD2-Talent-Specialization-TechnicianOverclockedCpu-Icon.png",
+      "title": "File:TD2-Talent-Specialization-TechnicianOverclockedCpu-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "专长天赋树原生图标。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Talent",
+        "subtype": "Specialization",
+        "english_label": "technician_overclocked_cpu",
+        "evidence": [
+          "hunter/ui/spritesheets/ui_specialization_tree_spritesheet_2.spritesheet#-320239845",
+          "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet_2.png"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "f8f5463a45738af7dc7cc4604f87b96f58d0f3523f8e1efc96e8a2f1f04f5511"
+    },
+    {
+      "id": "specialization-talent-technician-enhanced-diagnostics",
+      "kind": "assets",
+      "source": "assets/talents/TD2-Talent-Specialization-TechnicianEnhancedDiagnostics-Icon.png",
+      "title": "File:TD2-Talent-Specialization-TechnicianEnhancedDiagnostics-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "专长天赋树原生图标。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Talent",
+        "subtype": "Specialization",
+        "english_label": "technician_enhanced_diagnostics",
+        "evidence": [
+          "hunter/ui/spritesheets/ui_specialization_tree_spritesheet_2.spritesheet#-1896111545",
+          "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet_2.png"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "846d7f68da80c4158628ee970d9c70f342751dcbdb14a95dddd3ad723a7f4331"
+    },
+    {
+      "id": "specialization-talent-technician-faraday-field",
+      "kind": "assets",
+      "source": "assets/talents/TD2-Talent-Specialization-TechnicianFaradayField-Icon.png",
+      "title": "File:TD2-Talent-Specialization-TechnicianFaradayField-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "专长天赋树原生图标。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Talent",
+        "subtype": "Specialization",
+        "english_label": "technician_faraday_field",
+        "evidence": [
+          "hunter/ui/spritesheets/ui_specialization_tree_spritesheet_2.spritesheet#-1380856604",
+          "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet_2.png"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "cd6a018140ac5a9f4859f7f490e9ecc1a489753544457c5c3159144dd2a948f6"
+    },
+    {
+      "id": "specialization-talent-technician-technomancy",
+      "kind": "assets",
+      "source": "assets/talents/TD2-Talent-Specialization-TechnicianTechnomancy-Icon.png",
+      "title": "File:TD2-Talent-Specialization-TechnicianTechnomancy-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "专长天赋树原生图标。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Talent",
+        "subtype": "Specialization",
+        "english_label": "technician_technomancy",
+        "evidence": [
+          "hunter/ui/spritesheets/ui_specialization_tree_spritesheet_2.spritesheet#993488366",
+          "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet_2.png"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "f751c54580995b9942020b22758076132f9c0c6ed483594e9b1c788ac2e6840f"
+    },
+    {
+      "id": "specialization-talent-technician-dismantling",
+      "kind": "assets",
+      "source": "assets/talents/TD2-Talent-Specialization-TechnicianDismantling-Icon.png",
+      "title": "File:TD2-Talent-Specialization-TechnicianDismantling-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "专长天赋树原生图标。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Talent",
+        "subtype": "Specialization",
+        "english_label": "technician_dismantling",
+        "evidence": [
+          "hunter/ui/spritesheets/ui_specialization_tree_spritesheet_2.spritesheet#2043231003",
+          "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet_2.png"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "79018f3765bdb1ca79d906451fcd95f2a0147d3a38724d483a3ab0da725de40a"
+    },
+    {
+      "id": "specialization-talent-vital-protection",
+      "kind": "assets",
+      "source": "assets/talents/TD2-Talent-Specialization-VitalProtection-Icon.png",
+      "title": "File:TD2-Talent-Specialization-VitalProtection-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "专长天赋树原生图标。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Talent",
+        "subtype": "Specialization",
+        "english_label": "vital_protection",
+        "evidence": [
+          "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#1407389888",
+          "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "8945c41032117091daa8c1ac96dc626a89f14055d4fa1a7117ed171df91f73a7"
+    },
+    {
+      "id": "specialization-talent-flamethrower-ammo-aquisition",
+      "kind": "assets",
+      "source": "assets/talents/TD2-Talent-Specialization-FlamethrowerAmmoAquisition-Icon.png",
+      "title": "File:TD2-Talent-Specialization-FlamethrowerAmmoAquisition-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "专长天赋树原生图标。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Talent",
+        "subtype": "Specialization",
+        "english_label": "flamethrower_ammo_aquisition",
+        "evidence": [
+          "hunter/ui/spritesheets/ui_specialization_tree_spritesheet_2.spritesheet#-1201145224",
+          "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet_2.png"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "c1f997ba1ef6f9f2b01cd2aba4c1ee9c3bb2a04efba3e2b6e2ebea275b880079"
+    },
+    {
+      "id": "specialization-talent-sharpshooter-group-ammo",
+      "kind": "assets",
+      "source": "assets/talents/TD2-Talent-Specialization-SharpshooterGroupAmmo-Icon.png",
+      "title": "File:TD2-Talent-Specialization-SharpshooterGroupAmmo-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "专长天赋树原生图标。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Talent",
+        "subtype": "Specialization",
+        "english_label": "sharpshooter_group_ammo",
+        "evidence": [
+          "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#941582834",
+          "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "a1b4fc8cd655bc83f0fdd70aac30f82f0619cd1b35d272e83df63c0c9d9c0aaa"
+    },
+    {
+      "id": "specialization-talent-flamethrower-signature",
+      "kind": "assets",
+      "source": "assets/talents/TD2-Talent-Specialization-FlamethrowerSignature-Icon.png",
+      "title": "File:TD2-Talent-Specialization-FlamethrowerSignature-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "专长天赋树原生图标。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Talent",
+        "subtype": "Specialization",
+        "english_label": "flamethrower_signature",
+        "evidence": [
+          "hunter/ui/spritesheets/ui_specialization_tree_spritesheet_2.spritesheet#-1593242071",
+          "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet_2.png"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "9cc6cfa02123f36ea44b10c9045e198c7b7934d8e9b92cdcc97b8751563f846c"
+    },
+    {
+      "id": "specialization-talent-flamethrower-medkit",
+      "kind": "assets",
+      "source": "assets/talents/TD2-Talent-Specialization-FlamethrowerMedkit-Icon.png",
+      "title": "File:TD2-Talent-Specialization-FlamethrowerMedkit-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "专长天赋树原生图标。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Talent",
+        "subtype": "Specialization",
+        "english_label": "flamethrower_medkit",
+        "evidence": [
+          "hunter/ui/spritesheets/ui_specialization_tree_spritesheet_2.spritesheet#1061775416",
+          "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet_2.png"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "dd667ce4cc9f49333a8732f6eaede8aed7d1427243e51d72369bfe597f9c3ba9"
+    },
+    {
+      "id": "specialization-talent-flamethrower-taclink",
+      "kind": "assets",
+      "source": "assets/talents/TD2-Talent-Specialization-FlamethrowerTaclink-Icon.png",
+      "title": "File:TD2-Talent-Specialization-FlamethrowerTaclink-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "专长天赋树原生图标。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Talent",
+        "subtype": "Specialization",
+        "english_label": "flamethrower_taclink",
+        "evidence": [
+          "hunter/ui/spritesheets/ui_specialization_tree_spritesheet_2.spritesheet#-360946215",
+          "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet_2.png"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "e9933d37a17a286f5b7a11b8a4a9c4ecc729ec451a4b40124f23a80c8d390893"
+    },
+    {
+      "id": "specialization-talent-flamethrower-sustain",
+      "kind": "assets",
+      "source": "assets/talents/TD2-Talent-Specialization-FlamethrowerSustain-Icon.png",
+      "title": "File:TD2-Talent-Specialization-FlamethrowerSustain-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "专长天赋树原生图标。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Talent",
+        "subtype": "Specialization",
+        "english_label": "flamethrower_sustain",
+        "evidence": [
+          "hunter/ui/spritesheets/ui_specialization_tree_spritesheet_2.spritesheet#-1382025892",
+          "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet_2.png"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "3b6210910b04b365672991519f74d20a1e4f2e47908aa387b2b64286a31cc780"
+    },
+    {
+      "id": "specialization-talent-flamethrower-burn-duration",
+      "kind": "assets",
+      "source": "assets/talents/TD2-Talent-Specialization-FlamethrowerBurnDuration-Icon.png",
+      "title": "File:TD2-Talent-Specialization-FlamethrowerBurnDuration-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "专长天赋树原生图标。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Talent",
+        "subtype": "Specialization",
+        "english_label": "flamethrower_burn_duration",
+        "evidence": [
+          "hunter/ui/spritesheets/ui_specialization_tree_spritesheet_2.spritesheet#-1687466751",
+          "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet_2.png"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "d5e237d6e00f85775c6ba91706fa403e01043ea6f07f32772ddf9ffff80ba473"
+    },
+    {
+      "id": "specialization-talent-flamethrower-health-on-kill",
+      "kind": "assets",
+      "source": "assets/talents/TD2-Talent-Specialization-FlamethrowerHealthOnKill-Icon.png",
+      "title": "File:TD2-Talent-Specialization-FlamethrowerHealthOnKill-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "专长天赋树原生图标。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Talent",
+        "subtype": "Specialization",
+        "english_label": "flamethrower_health_on_kill",
+        "evidence": [
+          "hunter/ui/spritesheets/ui_specialization_tree_spritesheet_2.spritesheet#436026185",
+          "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet_2.png"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "1a7a0a5bad8f2d1ed7a7ffa2a2723a95dd323818911055430e8c1c111d8b0998"
+    },
+    {
+      "id": "specialization-talent-flamethrower-fiery-response",
+      "kind": "assets",
+      "source": "assets/talents/TD2-Talent-Specialization-FlamethrowerFieryResponse-Icon.png",
+      "title": "File:TD2-Talent-Specialization-FlamethrowerFieryResponse-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "专长天赋树原生图标。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Talent",
+        "subtype": "Specialization",
+        "english_label": "flamethrower_fiery_response",
+        "evidence": [
+          "hunter/ui/spritesheets/ui_specialization_tree_spritesheet_2.spritesheet#1335299007",
+          "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet_2.png"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "a15a55039a7f3a66c9712bc8da13f78aa03d7612c1c9da4bbd6481cfd9b5485f"
+    },
+    {
+      "id": "specialization-talent-demolitionist-ammo-talent",
+      "kind": "assets",
+      "source": "assets/talents/TD2-Talent-Specialization-DemolitionistAmmoTalent-Icon.png",
+      "title": "File:TD2-Talent-Specialization-DemolitionistAmmoTalent-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "专长天赋树原生图标。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Talent",
+        "subtype": "Specialization",
+        "english_label": "demolitionist_ammo_talent",
+        "evidence": [
+          "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#535370271",
+          "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "b5533aa1b2429cd283884b78e9ca3d9a5c3b98df4f1540ecb6b80545e363f090"
+    },
+    {
+      "id": "specialization-talent-demolitionist-medkit",
+      "kind": "assets",
+      "source": "assets/talents/TD2-Talent-Specialization-DemolitionistMedkit-Icon.png",
+      "title": "File:TD2-Talent-Specialization-DemolitionistMedkit-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "专长天赋树原生图标。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Talent",
+        "subtype": "Specialization",
+        "english_label": "demolitionist_medkit",
+        "evidence": [
+          "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#-1353328231",
+          "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "44656b6b8adbef46439d888d08fa7131af55b898dbb3d6b68d90ed1ad268d315"
+    },
+    {
+      "id": "specialization-talent-survivalist-ammo-talent",
+      "kind": "assets",
+      "source": "assets/talents/TD2-Talent-Specialization-SurvivalistAmmoTalent-Icon.png",
+      "title": "File:TD2-Talent-Specialization-SurvivalistAmmoTalent-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "专长天赋树原生图标。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Talent",
+        "subtype": "Specialization",
+        "english_label": "survivalist_ammo_talent",
+        "evidence": [
+          "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#1203538569",
+          "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "d0f4f38dbf15d6138d5e6c531e53416817fb7b5a25c4418bc62ac44d38c912b1"
+    },
+    {
+      "id": "specialization-talent-sharpshooter-one-in-the-head",
+      "kind": "assets",
+      "source": "assets/talents/TD2-Talent-Specialization-SharpshooterOneInTheHead-Icon.png",
+      "title": "File:TD2-Talent-Specialization-SharpshooterOneInTheHead-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "专长天赋树原生图标。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Talent",
+        "subtype": "Specialization",
+        "english_label": "sharpshooter_one_in_the_head",
+        "evidence": [
+          "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#1840993182",
+          "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "8e4dab9e1f36de35b01ad966edf2b96e944e82e0e84ad343d29a56e2502d3774"
+    },
+    {
+      "id": "specialization-talent-sharpshooter-ammo-talent",
+      "kind": "assets",
+      "source": "assets/talents/TD2-Talent-Specialization-SharpshooterAmmoTalent-Icon.png",
+      "title": "File:TD2-Talent-Specialization-SharpshooterAmmoTalent-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "专长天赋树原生图标。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Talent",
+        "subtype": "Specialization",
+        "english_label": "sharpshooter_ammo_talent",
+        "evidence": [
+          "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#1430835870",
+          "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "7bfffc5dbcdc8097039564ec3d4be86408c076343bdba391a1c94011ab9f917b"
+    },
+    {
+      "id": "specialization-talent-sharpshooter-this-is-my-rifle",
+      "kind": "assets",
+      "source": "assets/talents/TD2-Talent-Specialization-SharpshooterThisIsMyRifle-Icon.png",
+      "title": "File:TD2-Talent-Specialization-SharpshooterThisIsMyRifle-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "专长天赋树原生图标。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Talent",
+        "subtype": "Specialization",
+        "english_label": "sharpshooter_this_is_my_rifle",
+        "evidence": [
+          "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#1759919899",
+          "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "a5a1780f96726a8f105d0bb5b9a9a824ca2ac0c21abfa738bba1bb2292101293"
+    },
+    {
+      "id": "specialization-talent-sharpshooter-breath-control",
+      "kind": "assets",
+      "source": "assets/talents/TD2-Talent-Specialization-SharpshooterBreathControl-Icon.png",
+      "title": "File:TD2-Talent-Specialization-SharpshooterBreathControl-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "专长天赋树原生图标。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Talent",
+        "subtype": "Specialization",
+        "english_label": "sharpshooter_breath_control",
+        "evidence": [
+          "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#2092007568",
+          "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "08b68e7763e0979aa366c932b8352b9f25d7c319f014ad7b77df8757787f9d74"
+    },
+    {
+      "id": "specialization-talent-sharpshooter-taclink",
+      "kind": "assets",
+      "source": "assets/talents/TD2-Talent-Specialization-SharpshooterTaclink-Icon.png",
+      "title": "File:TD2-Talent-Specialization-SharpshooterTaclink-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "专长天赋树原生图标。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Talent",
+        "subtype": "Specialization",
+        "english_label": "sharpshooter_taclink",
+        "evidence": [
+          "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#1860086311",
+          "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "f7591ffd1b88e3955faf37991df052e4c463271ff3384e1abb54edc42b59c4e8"
+    },
+    {
+      "id": "specialization-talent-sharpshooter-home-castle",
+      "kind": "assets",
+      "source": "assets/talents/TD2-Talent-Specialization-SharpshooterHomeCastle-Icon.png",
+      "title": "File:TD2-Talent-Specialization-SharpshooterHomeCastle-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "专长天赋树原生图标。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Talent",
+        "subtype": "Specialization",
+        "english_label": "sharpshooter_home_castle",
+        "evidence": [
+          "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#-4788909",
+          "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "a07e98ac6948019090a41a6842371b9c3cf80e56326158ac8c166bfbcc0801bc"
+    },
+    {
+      "id": "specialization-talent-sharpshooter-round-after-round",
+      "kind": "assets",
+      "source": "assets/talents/TD2-Talent-Specialization-SharpshooterRoundAfterRound-Icon.png",
+      "title": "File:TD2-Talent-Specialization-SharpshooterRoundAfterRound-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "专长天赋树原生图标。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Talent",
+        "subtype": "Specialization",
+        "english_label": "sharpshooter_round_after_round",
+        "evidence": [
+          "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#563196659",
+          "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "99afbf5d9d5d4437256b429b132668313e251a0b1bdcc8b9eaf07178ee3cf280"
+    },
+    {
+      "id": "specialization-talent-demolitionist-explosive-ordnance",
+      "kind": "assets",
+      "source": "assets/talents/TD2-Talent-Specialization-DemolitionistExplosiveOrdnance-Icon.png",
+      "title": "File:TD2-Talent-Specialization-DemolitionistExplosiveOrdnance-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "专长天赋树原生图标。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Talent",
+        "subtype": "Specialization",
+        "english_label": "demolitionist_explosive_ordnance",
+        "evidence": [
+          "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#1866822055",
+          "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "b0c0dc6570efe08a0d64a39aaad2db3192ba473a3d90003edd6f5901e684228d"
+    },
+    {
+      "id": "specialization-talent-demolitionist-onslaught",
+      "kind": "assets",
+      "source": "assets/talents/TD2-Talent-Specialization-DemolitionistOnslaught-Icon.png",
+      "title": "File:TD2-Talent-Specialization-DemolitionistOnslaught-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "专长天赋树原生图标。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Talent",
+        "subtype": "Specialization",
+        "english_label": "demolitionist_onslaught",
+        "evidence": [
+          "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#1081727533",
+          "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "d37cf825da0f5645cfd3f2d2d6526c95047835deaae23f93760235113d32679b"
+    },
+    {
+      "id": "specialization-talent-demolitionist-taclink",
+      "kind": "assets",
+      "source": "assets/talents/TD2-Talent-Specialization-DemolitionistTaclink-Icon.png",
+      "title": "File:TD2-Talent-Specialization-DemolitionistTaclink-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "专长天赋树原生图标。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Talent",
+        "subtype": "Specialization",
+        "english_label": "demolitionist_taclink",
+        "evidence": [
+          "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#314792578",
+          "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "2ef991d7e6b7d551e4860664edf3c873b8e0e838cdca79379346f3b173088128"
+    },
+    {
+      "id": "specialization-talent-demolitionist-crisis-response",
+      "kind": "assets",
+      "source": "assets/talents/TD2-Talent-Specialization-DemolitionistCrisisResponse-Icon.png",
+      "title": "File:TD2-Talent-Specialization-DemolitionistCrisisResponse-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "专长天赋树原生图标。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Talent",
+        "subtype": "Specialization",
+        "english_label": "demolitionist_crisis_response",
+        "evidence": [
+          "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#577574095",
+          "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "bc4a8f260e383a2ce8ce9f54ed39bad6969cbad251bcc309207d256738bc2edc"
+    },
+    {
+      "id": "specialization-talent-demolitionist-braced-for-impact",
+      "kind": "assets",
+      "source": "assets/talents/TD2-Talent-Specialization-DemolitionistBracedForImpact-Icon.png",
+      "title": "File:TD2-Talent-Specialization-DemolitionistBracedForImpact-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "专长天赋树原生图标。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Talent",
+        "subtype": "Specialization",
+        "english_label": "demolitionist_braced_for_impact",
+        "evidence": [
+          "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#-1859637032",
+          "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "e7dc23b7e201a45946ceed23ef8d2fc853c97bb5ffd3837236c5be2172a021d7"
+    },
+    {
+      "id": "specialization-talent-demolitionist-spray-and-pray",
+      "kind": "assets",
+      "source": "assets/talents/TD2-Talent-Specialization-DemolitionistSprayAndPray-Icon.png",
+      "title": "File:TD2-Talent-Specialization-DemolitionistSprayAndPray-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "专长天赋树原生图标。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Talent",
+        "subtype": "Specialization",
+        "english_label": "demolitionist_spray_and_pray",
+        "evidence": [
+          "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#-629655185",
+          "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "8d2d49c98a15eee4a4f4ea4335a47adbb1747057c2c646fbf792e48331a35b29"
+    },
+    {
+      "id": "specialization-talent-demolitionist-incombustible",
+      "kind": "assets",
+      "source": "assets/talents/TD2-Talent-Specialization-DemolitionistIncombustible-Icon.png",
+      "title": "File:TD2-Talent-Specialization-DemolitionistIncombustible-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "专长天赋树原生图标。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Talent",
+        "subtype": "Specialization",
+        "english_label": "demolitionist_incombustible",
+        "evidence": [
+          "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#1206009058",
+          "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "72e56d943186b3ef0993fc36783d99548da6e88b10385c7820d5ddbbe6590063"
+    },
+    {
+      "id": "specialization-talent-demolitionist-group-ammo",
+      "kind": "assets",
+      "source": "assets/talents/TD2-Talent-Specialization-DemolitionistGroupAmmo-Icon.png",
+      "title": "File:TD2-Talent-Specialization-DemolitionistGroupAmmo-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "专长天赋树原生图标。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Talent",
+        "subtype": "Specialization",
+        "english_label": "demolitionist_group_ammo",
+        "evidence": [
+          "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#1592622093",
+          "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "75bf78f8bda05b3e323eae9382e1678d1ebca220784d8020fbb130d2775b553d"
+    },
+    {
+      "id": "specialization-talent-gunner-pistol-dmg",
+      "kind": "assets",
+      "source": "assets/talents/TD2-Talent-Specialization-GunnerPistolDmg-Icon.png",
+      "title": "File:TD2-Talent-Specialization-GunnerPistolDmg-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "专长天赋树原生图标。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Talent",
+        "subtype": "Specialization",
+        "english_label": "gunner_pistol_dmg",
+        "evidence": [
+          "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#544868803",
+          "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "4cc43abf2767c0b9b677027786dc4f91559f0bef7d1b55c9bf104f9057342872"
+    },
+    {
+      "id": "specialization-talent-survivalist-medkit",
+      "kind": "assets",
+      "source": "assets/talents/TD2-Talent-Specialization-SurvivalistMedkit-Icon.png",
+      "title": "File:TD2-Talent-Specialization-SurvivalistMedkit-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "专长天赋树原生图标。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Talent",
+        "subtype": "Specialization",
+        "english_label": "survivalist_medkit",
+        "evidence": [
+          "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#1067795931",
+          "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "02269eb5ba4625e01466b329629ea82af923325ac6de44dedbbc26b48502f178"
+    },
+    {
+      "id": "specialization-talent-survivalist-group-ammo",
+      "kind": "assets",
+      "source": "assets/talents/TD2-Talent-Specialization-SurvivalistGroupAmmo-Icon.png",
+      "title": "File:TD2-Talent-Specialization-SurvivalistGroupAmmo-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "专长天赋树原生图标。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Talent",
+        "subtype": "Specialization",
+        "english_label": "survivalist_group_ammo",
+        "evidence": [
+          "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#2132840839",
+          "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "a1b4fc8cd655bc83f0fdd70aac30f82f0619cd1b35d272e83df63c0c9d9c0aaa"
+    },
+    {
+      "id": "specialization-talent-survivalist-crunch-time",
+      "kind": "assets",
+      "source": "assets/talents/TD2-Talent-Specialization-SurvivalistCrunchTime-Icon.png",
+      "title": "File:TD2-Talent-Specialization-SurvivalistCrunchTime-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "专长天赋树原生图标。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Talent",
+        "subtype": "Specialization",
+        "english_label": "survivalist_crunch_time",
+        "evidence": [
+          "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#1168466543",
+          "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "bcffa05afe9c14d07dd74db71c7a7c2398127506bbc257f89ee5073abe52c61d"
+    },
+    {
+      "id": "specialization-talent-survivalist-emi",
+      "kind": "assets",
+      "source": "assets/talents/TD2-Talent-Specialization-SurvivalistEmi-Icon.png",
+      "title": "File:TD2-Talent-Specialization-SurvivalistEmi-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "专长天赋树原生图标。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Talent",
+        "subtype": "Specialization",
+        "english_label": "survivalist_emi",
+        "evidence": [
+          "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#-659509803",
+          "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "c953eaf148d64eb7000e43dab59ef80b14dd89dfcc14434e8115f02a54696f4e"
+    },
+    {
+      "id": "specialization-talent-survivalist-taclink",
+      "kind": "assets",
+      "source": "assets/talents/TD2-Talent-Specialization-SurvivalistTaclink-Icon.png",
+      "title": "File:TD2-Talent-Specialization-SurvivalistTaclink-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "专长天赋树原生图标。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Talent",
+        "subtype": "Specialization",
+        "english_label": "survivalist_taclink",
+        "evidence": [
+          "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#1495253836",
+          "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "e9338eb0ecda565b2d18151ee9e3719a763cadb6e1f013d025955bfe7da173ae"
+    },
+    {
+      "id": "specialization-talent-survivalist-run-the-gun",
+      "kind": "assets",
+      "source": "assets/talents/TD2-Talent-Specialization-SurvivalistRunTheGun-Icon.png",
+      "title": "File:TD2-Talent-Specialization-SurvivalistRunTheGun-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "专长天赋树原生图标。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Talent",
+        "subtype": "Specialization",
+        "english_label": "survivalist_run_the_gun",
+        "evidence": [
+          "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#-381267372",
+          "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "a4f4869c5089f66997a8a435b49ac39f69e09b6c4a46f99d3ba9c8817e18a0d6"
+    },
+    {
+      "id": "specialization-talent-survivalist-scraping-by",
+      "kind": "assets",
+      "source": "assets/talents/TD2-Talent-Specialization-SurvivalistScrapingBy-Icon.png",
+      "title": "File:TD2-Talent-Specialization-SurvivalistScrapingBy-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "专长天赋树原生图标。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Talent",
+        "subtype": "Specialization",
+        "english_label": "survivalist_scraping_by",
+        "evidence": [
+          "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#-1124459599",
+          "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "62229e4bc62779bb0fff109e7c3c72e17412abd414c4e1506527b3299f53f901"
+    },
+    {
+      "id": "specialization-skill-mod-skill-category-shield",
+      "kind": "assets",
+      "source": "assets/talents/TD2-Skill-SpecializationMod-SkillCategoryShield-Icon.png",
+      "title": "File:TD2-Skill-SpecializationMod-SkillCategoryShield-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "专长天赋树原生图标。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Skill",
+        "subtype": "SpecializationMod",
+        "english_label": "skill_category_shield",
+        "evidence": [
+          "hunter/ui/spritesheets/ui_skill_spritesheet.spritesheet#-442955519",
+          "images/hunter/baked/ui/spritesheets/ui_skill_spritesheet.png"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "caf6136ed73b1efe21c6138add645fe32048de0602739c377ab898e5d7846e34"
+    },
+    {
+      "id": "specialization-grenade-flamethrower-cluster-grenade",
+      "kind": "assets",
+      "source": "assets/talents/TD2-UI-Specialization-FlamethrowerClusterGrenade-Icon.png",
+      "title": "File:TD2-UI-Specialization-FlamethrowerClusterGrenade-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "专长天赋树原生图标。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "UI",
+        "subtype": "Specialization",
+        "english_label": "flamethrower_cluster_grenade",
+        "evidence": [
+          "hunter/ui/spritesheets/ui_specialization_tree_spritesheet_2.spritesheet#-541672130",
+          "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet_2.png"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "d7f518cf823f97d04a630598035b23f85302c9c1dd432600fbf86b8e012f54d4"
+    },
+    {
+      "id": "specialization-sidearm-flamethrower-double-barrel-sawn-off",
+      "kind": "assets",
+      "source": "assets/talents/TD2-Weapon-Specialization-FlamethrowerDoubleBarrelSawnOff-Icon.png",
+      "title": "File:TD2-Weapon-Specialization-FlamethrowerDoubleBarrelSawnOff-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "专长天赋树原生图标。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Weapon",
+        "subtype": "Specialization",
+        "english_label": "flamethrower_double_barrel_sawn_off",
+        "evidence": [
+          "hunter/ui/spritesheets/ui_specialization_tree_spritesheet_2.spritesheet#-463819290",
+          "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet_2.png"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "ea066f0c475c8032e086b7ad662914932f73be60493cf1a752ee551ced1b93fa"
+    },
+    {
+      "id": "specialization-weapon-mod-flamethrower-weapon-mod",
+      "kind": "assets",
+      "source": "assets/talents/TD2-Weapon-SpecializationMod-FlamethrowerWeaponMod-Icon.png",
+      "title": "File:TD2-Weapon-SpecializationMod-FlamethrowerWeaponMod-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "专长天赋树原生图标。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Weapon",
+        "subtype": "SpecializationMod",
+        "english_label": "flamethrower_weapon_mod",
+        "evidence": [
+          "hunter/ui/spritesheets/ui_specialization_tree_spritesheet_2.spritesheet#1979165305",
+          "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet_2.png"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "8a60a4307ea7b79832371f007ae6b25572dc665eecc0ee7bde84c66020c608ce"
+    },
+    {
+      "id": "specialization-grenade-grenade-foam",
+      "kind": "assets",
+      "source": "assets/talents/TD2-UI-Specialization-GrenadeFoam-Icon.png",
+      "title": "File:TD2-UI-Specialization-GrenadeFoam-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "专长天赋树原生图标。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "UI",
+        "subtype": "Specialization",
+        "english_label": "grenade_foam",
+        "evidence": [
+          "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#-1152242866",
+          "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "f61a4284cead65a7dbdf8319821c0ebf7f9c5aa65ac52541afb7d8a1edee5b86"
+    },
+    {
+      "id": "specialization-skill-mod-skill-category-pulse",
+      "kind": "assets",
+      "source": "assets/talents/TD2-Skill-SpecializationMod-SkillCategoryPulse-Icon.png",
+      "title": "File:TD2-Skill-SpecializationMod-SkillCategoryPulse-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "专长天赋树原生图标。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Skill",
+        "subtype": "SpecializationMod",
+        "english_label": "skill_category_pulse",
+        "evidence": [
+          "hunter/ui/spritesheets/ui_skill_spritesheet.spritesheet#-461732156",
+          "images/hunter/baked/ui/spritesheets/ui_skill_spritesheet.png"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "3fcad3a5c27fa6961b23ff3a226ff467da3a224002d32689a3dd0a6663013a31"
+    },
+    {
+      "id": "specialization-sidearm-gunner-sig-sauer",
+      "kind": "assets",
+      "source": "assets/talents/TD2-Weapon-Specialization-GunnerSigSauer-Icon.png",
+      "title": "File:TD2-Weapon-Specialization-GunnerSigSauer-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "专长天赋树原生图标。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Weapon",
+        "subtype": "Specialization",
+        "english_label": "gunner_sig_sauer",
+        "evidence": [
+          "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#-1470462826",
+          "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "31c9fe4f6c91f279175fc258730df302fe3185fc0d95a40f210fc76ce63c55d5"
+    },
+    {
+      "id": "specialization-weapon-mod-gunner-extended-mag",
+      "kind": "assets",
+      "source": "assets/talents/TD2-Weapon-SpecializationMod-GunnerExtendedMag-Icon.png",
+      "title": "File:TD2-Weapon-SpecializationMod-GunnerExtendedMag-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "专长天赋树原生图标。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Weapon",
+        "subtype": "SpecializationMod",
+        "english_label": "gunner_extended_mag",
+        "evidence": [
+          "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#667994944",
+          "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "158ff86f014df3553cc90bb282267ee0d5dc241c0190f40b96ac4e9899f271cb"
+    },
+    {
+      "id": "specialization-grenade-grenade-emp",
+      "kind": "assets",
+      "source": "assets/talents/TD2-UI-Specialization-GrenadeEmp-Icon.png",
+      "title": "File:TD2-UI-Specialization-GrenadeEmp-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "专长天赋树原生图标。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "UI",
+        "subtype": "Specialization",
+        "english_label": "grenade_emp",
+        "evidence": [
+          "hunter/ui/spritesheets/ui_loot_spritesheet.spritesheet#561515814",
+          "images/hunter/baked/ui/spritesheets/ui_loot_spritesheet.png"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "e3c50ebcf9d9159bd67520a6333680633edcd9186eaeb996c5cf8bd11ac7ea77"
+    },
+    {
+      "id": "specialization-weapon-mod-mod-underbarrel",
+      "kind": "assets",
+      "source": "assets/talents/TD2-Weapon-SpecializationMod-ModUnderbarrel-Icon.png",
+      "title": "File:TD2-Weapon-SpecializationMod-ModUnderbarrel-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "专长天赋树原生图标。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Weapon",
+        "subtype": "SpecializationMod",
+        "english_label": "mod_underbarrel",
+        "evidence": [
+          "hunter/ui/spritesheets/ui_loot_spritesheet.spritesheet#-148265444",
+          "images/hunter/baked/ui/spritesheets/ui_loot_spritesheet.png"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "79710eaf86a84c0aedfb1aa59b85ebdde0860fa85df14b59d8174b3c3a832de9"
+    },
+    {
+      "id": "specialization-sidearm-technician-silencerco",
+      "kind": "assets",
+      "source": "assets/talents/TD2-Weapon-Specialization-TechnicianSilencerco-Icon.png",
+      "title": "File:TD2-Weapon-Specialization-TechnicianSilencerco-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "专长天赋树原生图标。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Weapon",
+        "subtype": "Specialization",
+        "english_label": "technician_silencerco",
+        "evidence": [
+          "hunter/ui/spritesheets/ui_specialization_tree_spritesheet_2.spritesheet#-1558704167",
+          "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet_2.png"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "8ad7e12ec2b81ba16962511ee023e172010f21d3a0c0d543902f28673f80e076"
+    },
+    {
+      "id": "specialization-skill-mod-skill-category-hive",
+      "kind": "assets",
+      "source": "assets/talents/TD2-Skill-SpecializationMod-SkillCategoryHive-Icon.png",
+      "title": "File:TD2-Skill-SpecializationMod-SkillCategoryHive-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "专长天赋树原生图标。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Skill",
+        "subtype": "SpecializationMod",
+        "english_label": "skill_category_hive",
+        "evidence": [
+          "hunter/ui/spritesheets/ui_skill_spritesheet.spritesheet#1260245296",
+          "images/hunter/baked/ui/spritesheets/ui_skill_spritesheet.png"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "d71f707ac5a87f05431b0c37f79d08e3f64c3ab2956643582cebe921bfc1cf1f"
+    },
+    {
+      "id": "specialization-grenade-grenade-frag",
+      "kind": "assets",
+      "source": "assets/talents/TD2-UI-Specialization-GrenadeFrag-Icon.png",
+      "title": "File:TD2-UI-Specialization-GrenadeFrag-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "专长天赋树原生图标。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "UI",
+        "subtype": "Specialization",
+        "english_label": "grenade_frag",
+        "evidence": [
+          "hunter/ui/spritesheets/ui_loot_spritesheet.spritesheet#-1318532249",
+          "images/hunter/baked/ui/spritesheets/ui_loot_spritesheet.png"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "1b3aae9133c88273946aaf0aa19e2d1b47c36151437855873bc8ef4c611d3a6a"
+    },
+    {
+      "id": "specialization-weapon-mod-demolitionist-laser-pointer",
+      "kind": "assets",
+      "source": "assets/talents/TD2-Weapon-SpecializationMod-DemolitionistLaserPointer-Icon.png",
+      "title": "File:TD2-Weapon-SpecializationMod-DemolitionistLaserPointer-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "专长天赋树原生图标。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Weapon",
+        "subtype": "SpecializationMod",
+        "english_label": "demolitionist_laser_pointer",
+        "evidence": [
+          "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#1710406965",
+          "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "a5e881136a04fe3306a13836644bd4a1ef72b2515b4d03a39cb9ba3316bc4246"
+    },
+    {
+      "id": "specialization-skill-mod-skill-category-turret",
+      "kind": "assets",
+      "source": "assets/talents/TD2-Skill-SpecializationMod-SkillCategoryTurret-Icon.png",
+      "title": "File:TD2-Skill-SpecializationMod-SkillCategoryTurret-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "专长天赋树原生图标。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Skill",
+        "subtype": "SpecializationMod",
+        "english_label": "skill_category_turret",
+        "evidence": [
+          "hunter/ui/spritesheets/ui_skill_spritesheet.spritesheet#491948174",
+          "images/hunter/baked/ui/spritesheets/ui_skill_spritesheet.png"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "8172d6b5bae0e917ce35f02a38dd8f18b20951471a385128a623eb21f7f2b761"
+    },
+    {
+      "id": "specialization-sidearm-demolitionist-rhino",
+      "kind": "assets",
+      "source": "assets/talents/TD2-Weapon-Specialization-DemolitionistRhino-Icon.png",
+      "title": "File:TD2-Weapon-Specialization-DemolitionistRhino-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "专长天赋树原生图标。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Weapon",
+        "subtype": "Specialization",
+        "english_label": "demolitionist_rhino",
+        "evidence": [
+          "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#109740134",
+          "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "875f1f2cd0d38a080ff3d3b0fc639da06a8c3efa5d30bf3c8069952ecc42d629"
+    },
+    {
+      "id": "specialization-outfit-vanity-outfit",
+      "kind": "assets",
+      "source": "assets/talents/TD2-UI-Specialization-VanityOutfit-Icon.png",
+      "title": "File:TD2-UI-Specialization-VanityOutfit-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "专长天赋树原生图标。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "UI",
+        "subtype": "Specialization",
+        "english_label": "vanity_outfit",
+        "evidence": [
+          "hunter/ui/spritesheets/ui_loot_spritesheet_2.spritesheet#839602008",
+          "images/hunter/baked/ui/spritesheets/ui_loot_spritesheet_2.png"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "a68c265b05489f3e2549e8501a71538f92ee89f0ef62e27d433d49f307db1114"
+    },
+    {
+      "id": "specialization-grenade-grenade-incendiary",
+      "kind": "assets",
+      "source": "assets/talents/TD2-UI-Specialization-GrenadeIncendiary-Icon.png",
+      "title": "File:TD2-UI-Specialization-GrenadeIncendiary-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "专长天赋树原生图标。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "UI",
+        "subtype": "Specialization",
+        "english_label": "grenade_incendiary",
+        "evidence": [
+          "hunter/ui/spritesheets/ui_loot_spritesheet.spritesheet#-892841681",
+          "images/hunter/baked/ui/spritesheets/ui_loot_spritesheet.png"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "0a7fa7dfd4f8d4db00dc5192373b745625c1bde2d372b7cb96aeef8b18a5af1e"
+    },
+    {
+      "id": "specialization-weapon-mod-survivalist-infantry-mag",
+      "kind": "assets",
+      "source": "assets/talents/TD2-Weapon-SpecializationMod-SurvivalistInfantryMag-Icon.png",
+      "title": "File:TD2-Weapon-SpecializationMod-SurvivalistInfantryMag-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "专长天赋树原生图标。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Weapon",
+        "subtype": "SpecializationMod",
+        "english_label": "survivalist_infantry_mag",
+        "evidence": [
+          "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#-506184922",
+          "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "fc58aa143d26443b852f7af5e1b4a62ab299796f87e2a5b7ce12598e2ace38b6"
+    },
+    {
+      "id": "specialization-skill-mod-skill-category-seeker-mine",
+      "kind": "assets",
+      "source": "assets/talents/TD2-Skill-SpecializationMod-SkillCategorySeekerMine-Icon.png",
+      "title": "File:TD2-Skill-SpecializationMod-SkillCategorySeekerMine-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "专长天赋树原生图标。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Skill",
+        "subtype": "SpecializationMod",
+        "english_label": "skill_category_seeker_mine",
+        "evidence": [
+          "hunter/ui/spritesheets/ui_skill_spritesheet.spritesheet#2060105444",
+          "images/hunter/baked/ui/spritesheets/ui_skill_spritesheet.png"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "403faaf73b801f2b278aa003891fc0c684864f3d746c1632fc81fc16a899a096"
+    },
+    {
+      "id": "specialization-sidearm-survivalist-d50",
+      "kind": "assets",
+      "source": "assets/talents/TD2-Weapon-Specialization-SurvivalistD50-Icon.png",
+      "title": "File:TD2-Weapon-Specialization-SurvivalistD50-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "专长天赋树原生图标。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Weapon",
+        "subtype": "Specialization",
+        "english_label": "survivalist_d50",
+        "evidence": [
+          "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#-261123823",
+          "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "e880278d1b5588001dcc983a6851106b032d08adc034cafd6f90627fd3915f41"
+    },
+    {
+      "id": "specialization-weapon-mod-sharpshooter-digital-scope",
+      "kind": "assets",
+      "source": "assets/talents/TD2-Weapon-SpecializationMod-SharpshooterDigitalScope-Icon.png",
+      "title": "File:TD2-Weapon-SpecializationMod-SharpshooterDigitalScope-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "专长天赋树原生图标。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Weapon",
+        "subtype": "SpecializationMod",
+        "english_label": "sharpshooter_digital_scope",
+        "evidence": [
+          "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#934068178",
+          "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "ca084c0c576efd1c9061013553518b8825475994c4448b3d9eacba34a510a38c"
+    },
+    {
+      "id": "specialization-grenade-grenade-flash",
+      "kind": "assets",
+      "source": "assets/talents/TD2-UI-Specialization-GrenadeFlash-Icon.png",
+      "title": "File:TD2-UI-Specialization-GrenadeFlash-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "专长天赋树原生图标。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "UI",
+        "subtype": "Specialization",
+        "english_label": "grenade_flash",
+        "evidence": [
+          "hunter/ui/spritesheets/ui_loot_spritesheet.spritesheet#-2077077768",
+          "images/hunter/baked/ui/spritesheets/ui_loot_spritesheet.png"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "9e94fc7ff66d55e4c5b6cd90fa91c1ba1de1a7790640bcd68121ddf3e5bd20d3"
+    },
+    {
+      "id": "specialization-skill-mod-skill-category-drone",
+      "kind": "assets",
+      "source": "assets/talents/TD2-Skill-SpecializationMod-SkillCategoryDrone-Icon.png",
+      "title": "File:TD2-Skill-SpecializationMod-SkillCategoryDrone-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "专长天赋树原生图标。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Skill",
+        "subtype": "SpecializationMod",
+        "english_label": "skill_category_drone",
+        "evidence": [
+          "hunter/ui/spritesheets/ui_skill_spritesheet.spritesheet#28048087",
+          "images/hunter/baked/ui/spritesheets/ui_skill_spritesheet.png"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "5e8dbffd159ef5ac24738c09c3e05e00433953ff6f50e108c9c6843d444807b1"
+    },
+    {
+      "id": "specialization-sidearm-sharpshooter-93r",
+      "kind": "assets",
+      "source": "assets/talents/TD2-Weapon-Specialization-Sharpshooter93r-Icon.png",
+      "title": "File:TD2-Weapon-Specialization-Sharpshooter93r-Icon.png",
+      "namespace": 6,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "专长天赋树原生图标。",
+      "asset_relationships": [],
+      "naming": {
+        "scheme": "td2-en-v1",
+        "category": "Weapon",
+        "subtype": "Specialization",
+        "english_label": "sharpshooter_93r",
+        "evidence": [
+          "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#-1963112119",
+          "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png"
+        ],
+        "status": "ready"
+      },
+      "content_sha256": "0d159c6902b46644b8a3903622fc176606f4789329ecdc9b1356eab83a74dc65"
+    },
+    {
+      "id": "talents-style",
+      "kind": "pages",
+      "source": "wiki/pages/site/TD2成长资料样式.wiki",
+      "title": "Html:TD2成长资料样式",
+      "namespace": 274,
+      "related_entity": null,
+      "ownership": "generated",
+      "generator": "tools.talents",
+      "change_reason": "天赋、专长与专精页共用的按需样式。",
+      "asset_relationships": []
+    },
+    {
+      "id": "talents-reader",
+      "kind": "modules",
+      "source": "wiki/modules/TD2成长资料.lua",
+      "title": "Module:TD2成长资料",
+      "namespace": 828,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "按页面身份生成当前资料页的挂载点。",
+      "asset_relationships": []
+    },
+    {
+      "id": "template-td2-talents",
+      "kind": "templates",
+      "source": "wiki/templates/TD2成长资料.wiki",
+      "title": "模板:TD2成长资料",
+      "namespace": 10,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "天赋、专长与专精资料入口。",
+      "asset_relationships": []
+    },
+    {
+      "id": "talent-index",
+      "kind": "pages",
+      "source": "wiki/pages/site/天赋.wiki",
+      "title": "游戏资料/天赋",
+      "namespace": 0,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "装备和武器天赋检索与模式对照。",
+      "asset_relationships": []
+    },
+    {
+      "id": "specialization-index",
+      "kind": "pages",
+      "source": "wiki/pages/site/专长.wiki",
+      "title": "游戏资料/专长",
+      "namespace": 0,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "六棵专长天赋树与解锁关系。",
+      "asset_relationships": []
+    },
+    {
+      "id": "expertise-index",
+      "kind": "pages",
+      "source": "wiki/pages/site/专精.wiki",
+      "title": "游戏资料/专精",
+      "namespace": 0,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "逐级改良用量和精通经验。",
+      "asset_relationships": []
     }
   ]
 }

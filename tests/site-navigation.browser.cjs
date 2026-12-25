@@ -40,8 +40,8 @@ async function check() {
     assert.deepEqual(await nav.locator('button').allTextContents(), ['游戏资料', '游戏机制', '实用工具', '娱乐']);
     const wiki = 'https://td2.huijiwiki.com/wiki/';
     const groups = [
-      ['equipment-index.html','weapon-index.html','skill-index.html','prototype.html',wiki+'敌人图鉴','map.html',
-        'crafting-acquisition.html','hub-reference.html'],
+      ['equipment-index.html','weapon-index.html','skill-index.html','progress-index.html','map.html',wiki+'敌人图鉴',
+        'hub-reference.html'],
       ['threat.html','paradox.html','suppression.html','hub-mechanics.html'],
       ['../../sim/','../../threat/'],
       [wiki+'娱乐/从夯到拉',wiki+'娱乐/品阶靶场'],
@@ -65,6 +65,24 @@ async function check() {
       }
       await page.screenshot({path:path.join(shots, 'menu-' + i + '.png'),clip:{x:0,y:0,width:1000,height:430}});
     }
+    const reference = nav.locator('div').first();
+    assert.deepEqual(await reference.locator('a').allTextContents(),
+      ['装备', '武器', '技能', '进度', '地图', '敌人图鉴', '全部资料 →']);
+    for (const [width, height] of [[1280,480], [1280,400], [1024,360]]) {
+      await page.setViewportSize({width, height});
+      await reference.locator('button').hover();
+      const box = await reference.locator('ul').boundingBox();
+      // 灰机双层顶栏下的菜单起点为 95 px，本地预览只有一层顶栏。
+      assert(Math.max(95, box.y) + box.height <= height, 'Dropdown clipped at ' + width + 'x' + height);
+      assert(await reference.locator('a').last().evaluate(a => a.getBoundingClientRect().bottom <= innerHeight));
+    }
+    await page.screenshot({path:path.join(shots, 'menu-short.png')});
+    await page.setViewportSize({width:1440,height:960});
+    await reference.locator('button').hover();
+    await reference.getByRole('link', {name:'进度',exact:true}).click();
+    await page.waitForSelector('[data-progress="progress"] .pg-stage .pg-panel');
+    assert.equal(page.url().split('#')[0], articles+'progress-index.html');
+    await page.goto(articles + 'site.html');
     const topics = ['威胁度与索敌机制','悖论机制与特例','火力压制机制'];
     const menu = nav.locator('div').nth(1);
     assert.deepEqual(await menu.locator('a').allTextContents(), [...topics, '全部机制 →']);
@@ -96,7 +114,15 @@ async function check() {
     await card.locator('a').click();
     assert.equal(page.url(),articles+'suppression.html');
     await page.goto(articles + 'hub-reference.html');
-    assert.deepEqual((await hrefs('.td2-hub-list a')).map(decodeURI), [...groups[0].slice(0,5), 'progress-index.html', ...groups[0].slice(5,-1), 'resources.html', 'event-index.html']);
+    assert.deepEqual((await hrefs('.td2-hub-list a')).map(decodeURI), [
+      'equipment-index.html', 'weapon-index.html', 'talents.html', 'skill-index.html', 'specializations.html',
+      'expertise.html', 'prototype.html', wiki+'敌人图鉴', 'progress-index.html', 'map.html',
+      'crafting-acquisition.html', 'resources.html', 'event-index.html',
+    ]);
+    await page.locator('.td2-hub-list').getByRole('link', {name:'天赋',exact:true}).click();
+    await page.waitForSelector('.td2-growth .wall .tile[aria-current]');
+    assert.equal(page.url().split('#')[0], articles+'talents.html');
+    await page.goto(articles + 'hub-reference.html');
     await page.locator('.td2-hub-list a').last().click();
     assert.equal(page.url(), articles + 'event-index.html');
     // The server supplies the full title. Reader shortens it on DOMContentLoaded.

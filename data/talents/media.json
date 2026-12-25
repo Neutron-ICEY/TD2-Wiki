@@ -1,0 +1,951 @@
+{
+  "build": 27507516,
+  "sprites": {
+    "specialization-talent-sharpshooter-medkit": {
+      "sprite": "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#-1825908202",
+      "texture": "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png",
+      "bounds": [
+        256,
+        256,
+        384,
+        384
+      ],
+      "role": "talent"
+    },
+    "specialization-talent-survivalist-outgoing-healing": {
+      "sprite": "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#1346462832",
+      "texture": "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png",
+      "bounds": [
+        768,
+        128,
+        896,
+        256
+      ],
+      "role": "talent"
+    },
+    "specialization-talent-survivalist-protection-from-elites": {
+      "sprite": "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#-94439816",
+      "texture": "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png",
+      "bounds": [
+        640,
+        128,
+        768,
+        256
+      ],
+      "role": "talent"
+    },
+    "specialization-talent-demolitionist-signature": {
+      "sprite": "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#1070548214",
+      "texture": "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png",
+      "bounds": [
+        640,
+        512,
+        768,
+        640
+      ],
+      "role": "talent"
+    },
+    "specialization-talent-survivalist-signature": {
+      "sprite": "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#-54147700",
+      "texture": "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png",
+      "bounds": [
+        640,
+        0,
+        768,
+        128
+      ],
+      "role": "talent"
+    },
+    "specialization-talent-sharpshooter-signature": {
+      "sprite": "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#2108943787",
+      "texture": "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png",
+      "bounds": [
+        640,
+        256,
+        768,
+        384
+      ],
+      "role": "talent"
+    },
+    "specialization-talent-gunner-ammo-talent": {
+      "sprite": "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#-618542945",
+      "texture": "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png",
+      "bounds": [
+        0,
+        768,
+        128,
+        896
+      ],
+      "role": "talent"
+    },
+    "specialization-talent-gunner-marksman-dmg": {
+      "sprite": "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#1448009848",
+      "texture": "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png",
+      "bounds": [
+        256,
+        896,
+        384,
+        1024
+      ],
+      "role": "talent"
+    },
+    "specialization-talent-gunner-medkit": {
+      "sprite": "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#1868014105",
+      "texture": "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png",
+      "bounds": [
+        256,
+        768,
+        384,
+        896
+      ],
+      "role": "talent"
+    },
+    "specialization-talent-gunner-supply-line": {
+      "sprite": "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#-2038044460",
+      "texture": "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png",
+      "bounds": [
+        768,
+        768,
+        896,
+        896
+      ],
+      "role": "talent"
+    },
+    "specialization-talent-gunner-emplacement": {
+      "sprite": "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#-384491149",
+      "texture": "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png",
+      "bounds": [
+        896,
+        768,
+        1024,
+        896
+      ],
+      "role": "talent"
+    },
+    "specialization-talent-gunner-incessant": {
+      "sprite": "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#1150967434",
+      "texture": "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png",
+      "bounds": [
+        384,
+        768,
+        512,
+        896
+      ],
+      "role": "talent"
+    },
+    "specialization-talent-gunner-barrage": {
+      "sprite": "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#2017647178",
+      "texture": "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png",
+      "bounds": [
+        0,
+        896,
+        128,
+        1024
+      ],
+      "role": "talent"
+    },
+    "specialization-talent-gunner-signature": {
+      "sprite": "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#1913986934",
+      "texture": "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png",
+      "bounds": [
+        640,
+        768,
+        768,
+        896
+      ],
+      "role": "talent"
+    },
+    "specialization-talent-gunner-coupler": {
+      "sprite": "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#1516017380",
+      "texture": "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png",
+      "bounds": [
+        512,
+        768,
+        640,
+        896
+      ],
+      "role": "talent"
+    },
+    "specialization-talent-gunner-group-ammo": {
+      "sprite": "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#-442110835",
+      "texture": "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png",
+      "bounds": [
+        128,
+        768,
+        256,
+        896
+      ],
+      "role": "talent"
+    },
+    "specialization-talent-technician-amped": {
+      "sprite": "hunter/ui/spritesheets/ui_specialization_tree_spritesheet_2.spritesheet#1955956086",
+      "texture": "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet_2.png",
+      "bounds": [
+        384,
+        0,
+        512,
+        128
+      ],
+      "role": "talent"
+    },
+    "specialization-talent-technician-ammo-acquisition": {
+      "sprite": "hunter/ui/spritesheets/ui_specialization_tree_spritesheet_2.spritesheet#-1978666984",
+      "texture": "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet_2.png",
+      "bounds": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "role": "talent"
+    },
+    "specialization-talent-technician-signature": {
+      "sprite": "hunter/ui/spritesheets/ui_specialization_tree_spritesheet_2.spritesheet#1151655627",
+      "texture": "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet_2.png",
+      "bounds": [
+        128,
+        0,
+        256,
+        128
+      ],
+      "role": "talent"
+    },
+    "specialization-talent-technician-medkit": {
+      "sprite": "hunter/ui/spritesheets/ui_specialization_tree_spritesheet_2.spritesheet#1483275126",
+      "texture": "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet_2.png",
+      "bounds": [
+        256,
+        0,
+        384,
+        128
+      ],
+      "role": "talent"
+    },
+    "specialization-talent-technician-overclocked-cpu": {
+      "sprite": "hunter/ui/spritesheets/ui_specialization_tree_spritesheet_2.spritesheet#-320239845",
+      "texture": "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet_2.png",
+      "bounds": [
+        896,
+        0,
+        1024,
+        128
+      ],
+      "role": "talent"
+    },
+    "specialization-talent-technician-enhanced-diagnostics": {
+      "sprite": "hunter/ui/spritesheets/ui_specialization_tree_spritesheet_2.spritesheet#-1896111545",
+      "texture": "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet_2.png",
+      "bounds": [
+        0,
+        128,
+        128,
+        256
+      ],
+      "role": "talent"
+    },
+    "specialization-talent-technician-faraday-field": {
+      "sprite": "hunter/ui/spritesheets/ui_specialization_tree_spritesheet_2.spritesheet#-1380856604",
+      "texture": "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet_2.png",
+      "bounds": [
+        768,
+        0,
+        896,
+        128
+      ],
+      "role": "talent"
+    },
+    "specialization-talent-technician-technomancy": {
+      "sprite": "hunter/ui/spritesheets/ui_specialization_tree_spritesheet_2.spritesheet#993488366",
+      "texture": "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet_2.png",
+      "bounds": [
+        384,
+        128,
+        512,
+        256
+      ],
+      "role": "talent"
+    },
+    "specialization-talent-technician-dismantling": {
+      "sprite": "hunter/ui/spritesheets/ui_specialization_tree_spritesheet_2.spritesheet#2043231003",
+      "texture": "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet_2.png",
+      "bounds": [
+        512,
+        0,
+        640,
+        128
+      ],
+      "role": "talent"
+    },
+    "specialization-talent-vital-protection": {
+      "sprite": "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#1407389888",
+      "texture": "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png",
+      "bounds": [
+        128,
+        128,
+        256,
+        256
+      ],
+      "role": "talent"
+    },
+    "specialization-talent-flamethrower-ammo-aquisition": {
+      "sprite": "hunter/ui/spritesheets/ui_specialization_tree_spritesheet_2.spritesheet#-1201145224",
+      "texture": "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet_2.png",
+      "bounds": [
+        0,
+        256,
+        128,
+        384
+      ],
+      "role": "talent"
+    },
+    "specialization-talent-sharpshooter-group-ammo": {
+      "sprite": "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#941582834",
+      "texture": "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png",
+      "bounds": [
+        128,
+        256,
+        256,
+        384
+      ],
+      "role": "talent"
+    },
+    "specialization-talent-flamethrower-signature": {
+      "sprite": "hunter/ui/spritesheets/ui_specialization_tree_spritesheet_2.spritesheet#-1593242071",
+      "texture": "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet_2.png",
+      "bounds": [
+        128,
+        256,
+        256,
+        384
+      ],
+      "role": "talent"
+    },
+    "specialization-talent-flamethrower-medkit": {
+      "sprite": "hunter/ui/spritesheets/ui_specialization_tree_spritesheet_2.spritesheet#1061775416",
+      "texture": "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet_2.png",
+      "bounds": [
+        256,
+        256,
+        384,
+        384
+      ],
+      "role": "talent"
+    },
+    "specialization-talent-flamethrower-taclink": {
+      "sprite": "hunter/ui/spritesheets/ui_specialization_tree_spritesheet_2.spritesheet#-360946215",
+      "texture": "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet_2.png",
+      "bounds": [
+        384,
+        256,
+        512,
+        384
+      ],
+      "role": "talent"
+    },
+    "specialization-talent-flamethrower-sustain": {
+      "sprite": "hunter/ui/spritesheets/ui_specialization_tree_spritesheet_2.spritesheet#-1382025892",
+      "texture": "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet_2.png",
+      "bounds": [
+        896,
+        256,
+        1024,
+        384
+      ],
+      "role": "talent"
+    },
+    "specialization-talent-flamethrower-burn-duration": {
+      "sprite": "hunter/ui/spritesheets/ui_specialization_tree_spritesheet_2.spritesheet#-1687466751",
+      "texture": "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet_2.png",
+      "bounds": [
+        512,
+        256,
+        640,
+        384
+      ],
+      "role": "talent"
+    },
+    "specialization-talent-flamethrower-health-on-kill": {
+      "sprite": "hunter/ui/spritesheets/ui_specialization_tree_spritesheet_2.spritesheet#436026185",
+      "texture": "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet_2.png",
+      "bounds": [
+        0,
+        384,
+        128,
+        512
+      ],
+      "role": "talent"
+    },
+    "specialization-talent-flamethrower-fiery-response": {
+      "sprite": "hunter/ui/spritesheets/ui_specialization_tree_spritesheet_2.spritesheet#1335299007",
+      "texture": "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet_2.png",
+      "bounds": [
+        384,
+        384,
+        512,
+        512
+      ],
+      "role": "talent"
+    },
+    "specialization-talent-demolitionist-ammo-talent": {
+      "sprite": "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#535370271",
+      "texture": "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png",
+      "bounds": [
+        0,
+        512,
+        128,
+        640
+      ],
+      "role": "talent"
+    },
+    "specialization-talent-demolitionist-medkit": {
+      "sprite": "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#-1353328231",
+      "texture": "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png",
+      "bounds": [
+        256,
+        512,
+        384,
+        640
+      ],
+      "role": "talent"
+    },
+    "specialization-talent-survivalist-ammo-talent": {
+      "sprite": "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#1203538569",
+      "texture": "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png",
+      "bounds": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "role": "talent"
+    },
+    "specialization-talent-sharpshooter-one-in-the-head": {
+      "sprite": "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#1840993182",
+      "texture": "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png",
+      "bounds": [
+        384,
+        256,
+        512,
+        384
+      ],
+      "role": "talent"
+    },
+    "specialization-talent-sharpshooter-ammo-talent": {
+      "sprite": "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#1430835870",
+      "texture": "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png",
+      "bounds": [
+        0,
+        256,
+        128,
+        384
+      ],
+      "role": "talent"
+    },
+    "specialization-talent-sharpshooter-this-is-my-rifle": {
+      "sprite": "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#1759919899",
+      "texture": "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png",
+      "bounds": [
+        128,
+        384,
+        256,
+        512
+      ],
+      "role": "talent"
+    },
+    "specialization-talent-sharpshooter-breath-control": {
+      "sprite": "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#2092007568",
+      "texture": "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png",
+      "bounds": [
+        384,
+        384,
+        512,
+        512
+      ],
+      "role": "talent"
+    },
+    "specialization-talent-sharpshooter-taclink": {
+      "sprite": "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#1860086311",
+      "texture": "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png",
+      "bounds": [
+        768,
+        256,
+        896,
+        384
+      ],
+      "role": "talent"
+    },
+    "specialization-talent-sharpshooter-home-castle": {
+      "sprite": "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#-4788909",
+      "texture": "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png",
+      "bounds": [
+        896,
+        256,
+        1024,
+        384
+      ],
+      "role": "talent"
+    },
+    "specialization-talent-sharpshooter-round-after-round": {
+      "sprite": "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#563196659",
+      "texture": "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png",
+      "bounds": [
+        0,
+        384,
+        128,
+        512
+      ],
+      "role": "talent"
+    },
+    "specialization-talent-demolitionist-explosive-ordnance": {
+      "sprite": "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#1866822055",
+      "texture": "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png",
+      "bounds": [
+        512,
+        512,
+        640,
+        640
+      ],
+      "role": "talent"
+    },
+    "specialization-talent-demolitionist-onslaught": {
+      "sprite": "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#1081727533",
+      "texture": "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png",
+      "bounds": [
+        384,
+        512,
+        512,
+        640
+      ],
+      "role": "talent"
+    },
+    "specialization-talent-demolitionist-taclink": {
+      "sprite": "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#314792578",
+      "texture": "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png",
+      "bounds": [
+        768,
+        512,
+        896,
+        640
+      ],
+      "role": "talent"
+    },
+    "specialization-talent-demolitionist-crisis-response": {
+      "sprite": "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#577574095",
+      "texture": "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png",
+      "bounds": [
+        896,
+        512,
+        1024,
+        640
+      ],
+      "role": "talent"
+    },
+    "specialization-talent-demolitionist-braced-for-impact": {
+      "sprite": "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#-1859637032",
+      "texture": "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png",
+      "bounds": [
+        0,
+        640,
+        128,
+        768
+      ],
+      "role": "talent"
+    },
+    "specialization-talent-demolitionist-spray-and-pray": {
+      "sprite": "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#-629655185",
+      "texture": "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png",
+      "bounds": [
+        128,
+        640,
+        256,
+        768
+      ],
+      "role": "talent"
+    },
+    "specialization-talent-demolitionist-incombustible": {
+      "sprite": "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#1206009058",
+      "texture": "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png",
+      "bounds": [
+        256,
+        640,
+        384,
+        768
+      ],
+      "role": "talent"
+    },
+    "specialization-talent-demolitionist-group-ammo": {
+      "sprite": "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#1592622093",
+      "texture": "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png",
+      "bounds": [
+        128,
+        512,
+        256,
+        640
+      ],
+      "role": "talent"
+    },
+    "specialization-talent-gunner-pistol-dmg": {
+      "sprite": "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#544868803",
+      "texture": "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png",
+      "bounds": [
+        128,
+        896,
+        256,
+        1024
+      ],
+      "role": "talent"
+    },
+    "specialization-talent-survivalist-medkit": {
+      "sprite": "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#1067795931",
+      "texture": "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png",
+      "bounds": [
+        256,
+        0,
+        384,
+        128
+      ],
+      "role": "talent"
+    },
+    "specialization-talent-survivalist-group-ammo": {
+      "sprite": "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#2132840839",
+      "texture": "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png",
+      "bounds": [
+        128,
+        0,
+        256,
+        128
+      ],
+      "role": "talent"
+    },
+    "specialization-talent-survivalist-crunch-time": {
+      "sprite": "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#1168466543",
+      "texture": "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png",
+      "bounds": [
+        896,
+        0,
+        1024,
+        128
+      ],
+      "role": "talent"
+    },
+    "specialization-talent-survivalist-emi": {
+      "sprite": "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#-659509803",
+      "texture": "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png",
+      "bounds": [
+        384,
+        0,
+        512,
+        128
+      ],
+      "role": "talent"
+    },
+    "specialization-talent-survivalist-taclink": {
+      "sprite": "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#1495253836",
+      "texture": "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png",
+      "bounds": [
+        768,
+        0,
+        896,
+        128
+      ],
+      "role": "talent"
+    },
+    "specialization-talent-survivalist-run-the-gun": {
+      "sprite": "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#-381267372",
+      "texture": "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png",
+      "bounds": [
+        512,
+        0,
+        640,
+        128
+      ],
+      "role": "talent"
+    },
+    "specialization-talent-survivalist-scraping-by": {
+      "sprite": "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#-1124459599",
+      "texture": "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png",
+      "bounds": [
+        0,
+        128,
+        128,
+        256
+      ],
+      "role": "talent"
+    },
+    "specialization-skill-mod-skill-category-shield": {
+      "sprite": "hunter/ui/spritesheets/ui_skill_spritesheet.spritesheet#-442955519",
+      "texture": "images/hunter/baked/ui/spritesheets/ui_skill_spritesheet.png",
+      "bounds": [
+        128,
+        896,
+        256,
+        1024
+      ],
+      "role": "skill_mod"
+    },
+    "specialization-grenade-flamethrower-cluster-grenade": {
+      "sprite": "hunter/ui/spritesheets/ui_specialization_tree_spritesheet_2.spritesheet#-541672130",
+      "texture": "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet_2.png",
+      "bounds": [
+        512,
+        384,
+        640,
+        512
+      ],
+      "role": "grenade"
+    },
+    "specialization-sidearm-flamethrower-double-barrel-sawn-off": {
+      "sprite": "hunter/ui/spritesheets/ui_specialization_tree_spritesheet_2.spritesheet#-463819290",
+      "texture": "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet_2.png",
+      "bounds": [
+        640,
+        256,
+        768,
+        384
+      ],
+      "role": "sidearm"
+    },
+    "specialization-weapon-mod-flamethrower-weapon-mod": {
+      "sprite": "hunter/ui/spritesheets/ui_specialization_tree_spritesheet_2.spritesheet#1979165305",
+      "texture": "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet_2.png",
+      "bounds": [
+        128,
+        384,
+        256,
+        512
+      ],
+      "role": "weapon_mod"
+    },
+    "specialization-grenade-grenade-foam": {
+      "sprite": "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#-1152242866",
+      "texture": "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png",
+      "bounds": [
+        768,
+        896,
+        896,
+        1024
+      ],
+      "role": "grenade"
+    },
+    "specialization-skill-mod-skill-category-pulse": {
+      "sprite": "hunter/ui/spritesheets/ui_skill_spritesheet.spritesheet#-461732156",
+      "texture": "images/hunter/baked/ui/spritesheets/ui_skill_spritesheet.png",
+      "bounds": [
+        768,
+        896,
+        896,
+        1024
+      ],
+      "role": "skill_mod"
+    },
+    "specialization-sidearm-gunner-sig-sauer": {
+      "sprite": "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#-1470462826",
+      "texture": "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png",
+      "bounds": [
+        384,
+        896,
+        512,
+        1024
+      ],
+      "role": "sidearm"
+    },
+    "specialization-weapon-mod-gunner-extended-mag": {
+      "sprite": "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#667994944",
+      "texture": "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png",
+      "bounds": [
+        640,
+        896,
+        768,
+        1024
+      ],
+      "role": "weapon_mod"
+    },
+    "specialization-grenade-grenade-emp": {
+      "sprite": "hunter/ui/spritesheets/ui_loot_spritesheet.spritesheet#561515814",
+      "texture": "images/hunter/baked/ui/spritesheets/ui_loot_spritesheet.png",
+      "bounds": [
+        384,
+        768,
+        512,
+        896
+      ],
+      "role": "grenade"
+    },
+    "specialization-weapon-mod-mod-underbarrel": {
+      "sprite": "hunter/ui/spritesheets/ui_loot_spritesheet.spritesheet#-148265444",
+      "texture": "images/hunter/baked/ui/spritesheets/ui_loot_spritesheet.png",
+      "bounds": [
+        256,
+        256,
+        384,
+        384
+      ],
+      "role": "weapon_mod"
+    },
+    "specialization-sidearm-technician-silencerco": {
+      "sprite": "hunter/ui/spritesheets/ui_specialization_tree_spritesheet_2.spritesheet#-1558704167",
+      "texture": "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet_2.png",
+      "bounds": [
+        640,
+        0,
+        768,
+        128
+      ],
+      "role": "sidearm"
+    },
+    "specialization-skill-mod-skill-category-hive": {
+      "sprite": "hunter/ui/spritesheets/ui_skill_spritesheet.spritesheet#1260245296",
+      "texture": "images/hunter/baked/ui/spritesheets/ui_skill_spritesheet.png",
+      "bounds": [
+        384,
+        896,
+        512,
+        1024
+      ],
+      "role": "skill_mod"
+    },
+    "specialization-grenade-grenade-frag": {
+      "sprite": "hunter/ui/spritesheets/ui_loot_spritesheet.spritesheet#-1318532249",
+      "texture": "images/hunter/baked/ui/spritesheets/ui_loot_spritesheet.png",
+      "bounds": [
+        640,
+        768,
+        768,
+        896
+      ],
+      "role": "grenade"
+    },
+    "specialization-weapon-mod-demolitionist-laser-pointer": {
+      "sprite": "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#1710406965",
+      "texture": "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png",
+      "bounds": [
+        512,
+        640,
+        640,
+        768
+      ],
+      "role": "weapon_mod"
+    },
+    "specialization-skill-mod-skill-category-turret": {
+      "sprite": "hunter/ui/spritesheets/ui_skill_spritesheet.spritesheet#491948174",
+      "texture": "images/hunter/baked/ui/spritesheets/ui_skill_spritesheet.png",
+      "bounds": [
+        640,
+        896,
+        768,
+        1024
+      ],
+      "role": "skill_mod"
+    },
+    "specialization-sidearm-demolitionist-rhino": {
+      "sprite": "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#109740134",
+      "texture": "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png",
+      "bounds": [
+        384,
+        640,
+        512,
+        768
+      ],
+      "role": "sidearm"
+    },
+    "specialization-outfit-vanity-outfit": {
+      "sprite": "hunter/ui/spritesheets/ui_loot_spritesheet_2.spritesheet#839602008",
+      "texture": "images/hunter/baked/ui/spritesheets/ui_loot_spritesheet_2.png",
+      "bounds": [
+        128,
+        0,
+        256,
+        128
+      ],
+      "role": "outfit"
+    },
+    "specialization-grenade-grenade-incendiary": {
+      "sprite": "hunter/ui/spritesheets/ui_loot_spritesheet.spritesheet#-892841681",
+      "texture": "images/hunter/baked/ui/spritesheets/ui_loot_spritesheet.png",
+      "bounds": [
+        512,
+        768,
+        640,
+        896
+      ],
+      "role": "grenade"
+    },
+    "specialization-weapon-mod-survivalist-infantry-mag": {
+      "sprite": "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#-506184922",
+      "texture": "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png",
+      "bounds": [
+        512,
+        128,
+        640,
+        256
+      ],
+      "role": "weapon_mod"
+    },
+    "specialization-skill-mod-skill-category-seeker-mine": {
+      "sprite": "hunter/ui/spritesheets/ui_skill_spritesheet.spritesheet#2060105444",
+      "texture": "images/hunter/baked/ui/spritesheets/ui_skill_spritesheet.png",
+      "bounds": [
+        0,
+        896,
+        128,
+        1024
+      ],
+      "role": "skill_mod"
+    },
+    "specialization-sidearm-survivalist-d50": {
+      "sprite": "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#-261123823",
+      "texture": "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png",
+      "bounds": [
+        256,
+        128,
+        384,
+        256
+      ],
+      "role": "sidearm"
+    },
+    "specialization-weapon-mod-sharpshooter-digital-scope": {
+      "sprite": "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#934068178",
+      "texture": "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png",
+      "bounds": [
+        512,
+        384,
+        640,
+        512
+      ],
+      "role": "weapon_mod"
+    },
+    "specialization-grenade-grenade-flash": {
+      "sprite": "hunter/ui/spritesheets/ui_loot_spritesheet.spritesheet#-2077077768",
+      "texture": "images/hunter/baked/ui/spritesheets/ui_loot_spritesheet.png",
+      "bounds": [
+        768,
+        768,
+        896,
+        896
+      ],
+      "role": "grenade"
+    },
+    "specialization-skill-mod-skill-category-drone": {
+      "sprite": "hunter/ui/spritesheets/ui_skill_spritesheet.spritesheet#28048087",
+      "texture": "images/hunter/baked/ui/spritesheets/ui_skill_spritesheet.png",
+      "bounds": [
+        256,
+        896,
+        384,
+        1024
+      ],
+      "role": "skill_mod"
+    },
+    "specialization-sidearm-sharpshooter-93r": {
+      "sprite": "hunter/ui/spritesheets/ui_specialization_tree_spritesheet.spritesheet#-1963112119",
+      "texture": "images/hunter/baked/ui/spritesheets/ui_specialization_tree_spritesheet.png",
+      "bounds": [
+        256,
+        384,
+        384,
+        512
+      ],
+      "role": "sidearm"
+    }
+  }
+}

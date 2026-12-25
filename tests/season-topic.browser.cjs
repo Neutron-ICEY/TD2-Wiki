@@ -391,6 +391,15 @@ async function carousel(browser) {
     const dots = p.locator('.td2-home-event-pick');
     const caption = p.locator(activeEvent+' .td2-home-news-caption');
     await navigate(p,'index');
+    // The skin can keep a hidden card's link and its countdown visible after aria-hidden changes.
+    await p.addStyleTag({content:'a { transition: all .75s; }'});
+    const transitions = links => links.evaluateAll(nodes => nodes.map(a => getComputedStyle(a).transitionProperty));
+    const headings = p.locator('.td2-home-news h2 a');
+    assert.deepEqual(await transitions(headings),['none','none']);
+    const community = await transitions(p.locator('.td2-home-recent a'));
+    assert(community.length && community.every(property => property==='all'));
+    const visibleCountdowns = () => p.locator('.td2-home-event-status .td2-home-event-time:visible')
+      .evaluateAll(times => times.map(time => time.closest('.td2-home-story').ariaLabel));
     assert.equal(await dots.count(),2);
     assert.equal(await shown(p),'极光');
     await p.clock.runFor(11999);
@@ -412,6 +421,10 @@ async function carousel(browser) {
     for (const link of ['season-current', season, 'event-index', polar]) {
       await p.keyboard.press('Tab');
       assert.equal(await p.evaluate(() => document.activeElement.getAttribute('href')), link + '.html');
+      if (link==='season-current' || link==='event-index') {
+        const focused = p.locator('.td2-home-news h2 a:focus-visible');
+        assert.equal(await focused.evaluate(a=>getComputedStyle(a).textDecorationLine),'underline');
+      }
     }
     assert(await p.locator(activeEvent+cardLink).evaluate(el=>el.matches(':focus-visible')));
     await p.clock.runFor(13000);
@@ -425,13 +438,39 @@ async function carousel(browser) {
     await dots.nth(1).click();
     assert.equal(await shown(p),'优化涌动');
     await p.locator('[aria-keyshortcuts="Q"]').click();
+    assert.deepEqual(await visibleCountdowns(),['极光']);
     assert.equal(await shown(p),'极光');
     await p.locator('[aria-keyshortcuts="E"]').click();
+    assert.deepEqual(await visibleCountdowns(),['优化涌动']);
     assert.equal(await shown(p),'优化涌动');
+    checks.push('Q/E immediately show only the current countdown under the skin link transition');
     assert.equal(await p.evaluate(() => {
       document.body.dispatchEvent(new KeyboardEvent('keydown',{bubbles:true,key:'q'}));
       return document.querySelector('.td2-home-dissolve canvas').getAnimations()[0].effect.getTiming().duration;
     }),200);
+    for (const heading of await headings.all()) {
+      await heading.hover();
+      assert.equal(await heading.evaluate(a=>getComputedStyle(a).textDecorationLine),'underline');
+    }
+    // Manual cards with only 来源 put the external link in the title instead of covering the card.
+    await p.locator('.td2-home-story:not(.td2-home-event-off)').evaluateAll(cards => {
+      for (const card of cards) {
+        const title = card.querySelector('.td2-home-news-title');
+        const link = card.querySelector('.td2-home-card-link > a');
+        link.parentElement.replaceWith(card.querySelector('.td2-home-event-status'));
+        link.className = 'external text';
+        link.href = 'https://example.invalid/news';
+        link.textContent = title.textContent;
+        title.replaceChildren(link);
+      }
+    });
+    const titles = p.locator('.td2-home-news-title a.external');
+    assert.deepEqual(await transitions(titles),['none','none']);
+    for (const [key,name] of [['E','优化涌动'],['Q','极光']]) {
+      await p.locator('[aria-keyshortcuts="'+key+'"]').click();
+      assert.deepEqual(await p.locator('.td2-home-news-title a:visible').allTextContents(),[name]);
+    }
+    checks.push('Instant news headings and manual external titles on Q/E, unchanged community links');
     await p.emulateMedia({reducedMotion:'reduce'});
     await navigate(p,'index');
     await p.mouse.move(0,0);

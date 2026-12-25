@@ -8,6 +8,7 @@ from unittest.mock import patch
 
 from formal_candidate import ROOT, candidate
 from tools.brand_sets.production import assemble
+from tools.publish.batch import namespace_aliases, target_key
 from tools.publish.bundle import read_json, title_key
 
 
@@ -44,11 +45,13 @@ class FormalPlanTests(unittest.TestCase):
 
     def test_current_baseline_replaces_migration_revision_table(self):
         plan = json.loads((candidate() / 'resource-plan.json').read_text(encoding='utf8'))
-        baseline = json.loads((ROOT / 'publishing/baseline.json').read_text(encoding='utf8'))['entries']
+        aliases = namespace_aliases(read_json(ROOT / 'publishing/registry.json'))
+        baseline = {title_key(b['title'], b['namespace']): b
+                    for b in read_json(ROOT / 'publishing/baseline.json')['entries']}
         for row in plan:
             self.assertNotIn('observed_revision', row)
             if row['source'].startswith('wiki/'):
-                old = next((b for b in baseline if b['title'].split(':', 1)[-1] == row['title'].split(':', 1)[-1]), None)
+                old = baseline.get(target_key(row['title'], aliases))
                 if old is None:
                     self.assertIsNone(row['baseline_revision'])
                     continue

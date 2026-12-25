@@ -95,7 +95,7 @@
 .td2-home .td2-home-info h2 { text-align: center; }
 .td2-home .td2-home-news { padding: 0; }
 #wiki-body .td2-home .td2-home-news h2 { padding: .38rem var(--home-inset); }
-#wiki-body .td2-home .td2-home-news h2 a { color: inherit; text-decoration: none; }
+#wiki-body .td2-home .td2-home-news h2 a { color: inherit; text-decoration: none; transition: none; }
 #wiki-body .td2-home .td2-home-news h2 a:is(:hover, :focus-visible) { text-decoration: underline; }
 #wiki-body .td2-home .td2-home-news > .td2-home-empty {
   margin: 0; padding: .22rem var(--home-inset) .75rem;
@@ -117,7 +117,7 @@
 /* 链接与海报、底栏同级，避免下层容器查询和轮播控件裁切点击区。 */
 #wiki-body .td2-home .td2-home-card-link > a {
   position: absolute; inset: 0; z-index: 2; overflow: hidden; text-indent: -10000px;
-  padding: 0; white-space: nowrap; background: transparent;
+  padding: 0; white-space: nowrap; background: transparent; transition: none;
 }
 #wiki-body .td2-home .td2-home-card-link > a:focus-visible,
 #wiki-body .td2-home .td2-home-events :is(.td2-home-story, button):focus-visible {
@@ -190,7 +190,7 @@
 .td2-home .td2-home-event-icon { flex: 0 0 22%; max-width: 4.8rem; opacity: .42; }
 .td2-home .td2-home-event-icon img { display: block; width: 100%; height: auto; }
 #wiki-body .td2-home .td2-home-news-title a {
-  padding: 0; background: none; color: inherit; text-decoration: none;
+  padding: 0; background: none; color: inherit; text-decoration: none; transition: none;
 }
 #wiki-body .td2-home .td2-home-news-title a:is(:hover, :focus-visible) { text-decoration: underline; }
 .td2-home .td2-home-news-date { font-variant-numeric: tabular-nums; }

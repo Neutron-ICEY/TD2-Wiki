@@ -7,6 +7,19 @@ const {preview} = require('./preview.cjs');
 
 const root = path.resolve(__dirname, '../../..');
 
+async function offlinePage(browser, origin, options) {
+  const page = await browser.newPage(options);
+  await page.route(url => url.origin !== origin && !['data:', 'blob:'].includes(url.protocol), route => {
+    const request = route.request();
+    // Keep antivirus-injected scripts offline without logging per-session URLs.
+    if (request.resourceType() === 'script' && new URL(request.url()).hostname.endsWith('.scr.kaspersky-labs.com')) {
+      return route.fulfill({contentType: 'text/javascript', body: ''});
+    }
+    return route.abort();
+  });
+  return page;
+}
+
 async function checkOptionPalette(page) {
   const palette = option => option.evaluate(node => {
     const {color, backgroundColor} = getComputedStyle(node);
@@ -31,7 +44,7 @@ async function checkOptionPalette(page) {
 }
 
 async function checkSheriffCard(browser, origin) {
-  const page = await browser.newPage({viewport:{width:1440,height:900}});
+  const page = await offlinePage(browser, origin, {viewport:{width:1440,height:900}});
   try {
     await page.goto(origin+'/tool');
     await page.locator('[data-sim=buildTabs] [role=tab]').nth(1).click();
@@ -81,7 +94,7 @@ async function checkSheriffCard(browser, origin) {
 }
 
 async function firstCalculations(browser, origin) {
-  const page = await browser.newPage();
+  const page = await offlinePage(browser, origin);
   try {
     await page.addInitScript(() => {
       const send = Worker.prototype.postMessage;
@@ -139,7 +152,7 @@ async function check(candidate, baseline) {
   let browser;
   try {
     browser = await launchChrome({chromiumSandbox: true});
-    const page = await browser.newPage({viewport:{width:1440,height:960}});
+    const page = await offlinePage(browser, origin, {viewport:{width:1440,height:960}});
     const failures = [], workers = [];
     page.on('pageerror', e => failures.push(e.message));
     page.on('requestfailed', r => failures.push(r.url()+' '+r.failure()?.errorText));
@@ -156,6 +169,12 @@ async function check(candidate, baseline) {
     };
     await idle();
     assert.deepEqual(await page.locator('.kpi-title').allTextContents(),['常规突袭 · 雷神','原型突袭 · 压力莱克星顿']);
+    const categoryIcons = page.locator('.is-weapon-card .wiki-slot-icon');
+    assert(await categoryIcons.count() > 0);
+    for (const icon of await categoryIcons.all()) {
+      await icon.evaluate(img => img.decode());
+      assert.match(await icon.getAttribute('src'), /TD2-UI-WeaponClass\w+-Icon\.png/);
+    }
     await page.locator('[data-calculator][aria-busy="false"]').waitFor();
     const tags = await page.locator('.td2-calculator-tag:visible, .set-bonus-count:visible').evaluateAll(nodes=>nodes.map(el=>{
       const css = getComputedStyle(el);
@@ -272,7 +291,7 @@ async function check(candidate, baseline) {
     }
     assert.deepEqual(failures,[]);
     const sheriff = await checkSheriffCard(browser,origin);
-    const lifecycle = await require('./lifecycle.browser.cjs')(browser, origin, release);
+    const lifecycle = await require('./lifecycle.browser.cjs')(() => offlinePage(browser, origin), origin, release);
     let calculations;
     if (baseline) {
       const old = await preview(baseline);

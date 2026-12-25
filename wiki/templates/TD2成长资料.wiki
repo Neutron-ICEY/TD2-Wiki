@@ -1,0 +1,1 @@
+<includeonly>{{#invoke:TD2成长资料|render|{{{1}}}|{{#html:TD2成长资料样式|{} }}}}</includeonly>

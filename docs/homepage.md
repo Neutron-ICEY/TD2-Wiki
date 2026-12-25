@@ -24,7 +24,7 @@
 | 原型、资源 | 分别进入「游戏资料/原型」和「游戏资料/资源」。 |
 | 敌人图鉴 | 进入「敌人图鉴」，目标为 `enemy-atlas`。 |
 | 进度、地图 | 分别进入 `progress-index` 和 `map`。[游戏资料汇总页](../wiki/pages/site/hub-reference.wiki)另保留活动中心，顶栏的游戏资料菜单也有地图入口。 |
-| 天赋、专精 | 保留图标与名称。各总览页具备可读内容后，在对应行填写目标。 |
+| 天赋、专长、专精 | 分别进入 `talent-index`、`specialization-index` 和 `expertise-index`。三页共用[成长资料模板](../wiki/templates/TD2成长资料.wiki)。 |
 | 服务器状态 | 进入育碧服务器状态页。「彩蛋」参数指定首页可见停留满 60 秒后显示的名称，悬停或聚焦时恢复。 |
 
 「游戏机制」依次链接威胁度与索敌机制、悖论机制与特例、[火力压制机制](../wiki/pages/mechanics/火力压制机制.wiki)。首页、[机制汇总页](../wiki/pages/site/hub-mechanics.wiki)和[机制导航](../wiki/templates/机制导航.wiki)通过「TD2页面地址」解析稳定 ID，显示文章短名。火力压制机制使用轻机枪弹药图标。顶栏前三项与文章顺序一致，第 4 项为「全部机制 →」。「实用工具」通过「TD2页面地址」链接配装伤害模拟器和配装仇恨模拟器。[实用工具汇总页](../wiki/pages/site/hub-calculators.wiki)还提供两份使用指南。每份指南位于对应模拟器的「使用指南」子页。

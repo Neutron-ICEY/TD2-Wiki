@@ -1,7 +1,10 @@
 <div class="td2-hub-list">
 * [[{{TD2页面地址|equipment-index}}|装备]] · 品牌、装备组、具名与奇特装备
 * [[{{TD2页面地址|weapon-index}}|武器]] · 武器型号、具名、奇特与特有武器
+* [[{{TD2页面地址|talent-index}}|天赋]] · 武器、防具与装备组天赋
 * [[{{TD2页面地址|skill-index}}|技能]] · 技能家族及变体
+* [[{{TD2页面地址|specialization-index}}|专长]] · 特有武器与专长天赋树
+* [[{{TD2页面地址|expertise-index}}|专精]] · 改良消耗、精通与捐赠
 * [[{{TD2页面地址|prototype-index}}|原型]] · 原型装备的升级、强化与原型方案
 * [[{{TD2页面地址|enemy-atlas}}|敌人图鉴]] · 势力、兵种与品阶
 * [[{{TD2页面地址|progress-index}}|进度]] · 任务、收藏品与功勋

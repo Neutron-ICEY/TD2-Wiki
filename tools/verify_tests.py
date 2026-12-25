@@ -1,4 +1,4 @@
-"""Select fixed regression sentinels or their disjoint complement from unittest discovery."""
+"""Select regression sentinels, the remaining unit tests or explicit product checks."""
 import argparse
 from pathlib import Path
 import sys
@@ -23,11 +23,15 @@ def cases(suite):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('selection', choices=('smoke', 'remaining'))
+    parser.add_argument('selection', choices=('smoke', 'remaining', 'enemy-atlas-product'))
     args = parser.parse_args(argv)
     sys.path.insert(0, str(ROOT/'tests'))
     if args.selection == 'smoke':
         suite = unittest.defaultTestLoader.loadTestsFromNames(sorted(SMOKE))
+    elif args.selection == 'enemy-atlas-product':
+        suite = unittest.defaultTestLoader.loadTestsFromName('enemy_reader_product_checks')
+        if not suite.countTestCases():
+            parser.error('No enemy atlas product checks found')
     else:
         discovered = unittest.defaultTestLoader.discover(str(ROOT/'tests'))
         suite = unittest.TestSuite(test for test in cases(discovered) if test.id() not in SMOKE)

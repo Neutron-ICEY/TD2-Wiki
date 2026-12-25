@@ -612,7 +612,7 @@ html:has(body.ns-0.action-view, .td2-brand, [data-td2-js-editor]) { position:rel
 html:has(body.ns-0.action-view, .td2-brand, [data-td2-js-editor]) :is(body, #wiki-outer-body, #wiki-body) { background:transparent; }
 html:has(body.ns-0.action-view, .td2-brand, [data-td2-js-editor]) body { isolation:isolate; }
 html:has(body.ns-0.action-view, .td2-brand, [data-td2-js-editor]) body::before { content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; background:url("https://ubi-static-website-hosting-prod.ubisoft.com/division2/prod/f5ffcecf62deb64169a20a5f3c2dc35a.png") right top / auto max(100vh,1400px) no-repeat; filter:grayscale(1) invert(1) brightness(.7); mask-image:linear-gradient(to right,transparent 0%,#000 35%); }
-html body.ns-0.action-view:not(.simulator-preview):has(#td2-damage-simulator)::before { background-image:url("/wiki/Special:FilePath/TD2-UI-DamageSimulator-Background.png"); }
+html body.ns-0.action-view:not(.simulator-preview):has(#td2-damage-simulator, .td2-growth)::before { background-image:url("/wiki/Special:FilePath/TD2-UI-DamageSimulator-Background.png"); }
 
 .td2-brand .td2-attribute-grid { display: grid; grid-template-columns: var(--td2-heading-accent-width) 24px minmax(4em, 1fr) fit-content(65%); column-gap: 0; row-gap: 0; align-items: start; min-width: 0; }
 .td2-brand .td2-attribute-grid > .td2-equipment-row { display: contents; }
@@ -1234,7 +1234,7 @@ html body:has(#td2-damage-simulator, .td2-calculator, #td2-threat-content, #td2-
   color: rgb(255 255 255 / .8); font-size: 14px; line-height: 1.5; text-align: center; overflow-wrap: anywhere;
 }
 .td2-calculator[data-calculator="damage"] > .td2-calculator-status,
-:is(#td2-tier, #td2-tier-range) > .td2-calculator-status {
+:is(#td2-tier, #td2-tier-range, #td2-talents, #td2-specializations, #td2-expertise) > .td2-calculator-status {
   min-height: max(min(16rem, 60svh), calc(100svh - 2 * var(--td2-calculator-top, 20svh)));
 }
 /* 旧缓存页面里只有裸文字的占位 */

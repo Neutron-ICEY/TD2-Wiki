@@ -180,6 +180,26 @@
           }
         }
       }
+    ],
+    "talent_pages": [
+      {
+        "page": "talent-index",
+        "title": "Gadget:TD2Talents.js",
+        "file": "TD2Talents.js",
+        "source": "ui/talents/talents.js"
+      },
+      {
+        "page": "specialization-index",
+        "title": "Gadget:TD2Specializations.js",
+        "file": "TD2Specializations.js",
+        "source": "ui/talents/specializations.js"
+      },
+      {
+        "page": "expertise-index",
+        "title": "Gadget:TD2Expertise.js",
+        "file": "TD2Expertise.js",
+        "source": "ui/talents/expertise.js"
+      }
     ]
   },
   "content_ids": [
@@ -218,6 +238,12 @@
     "brand-reader-content",
     "brand-equipment-summary",
     "brand-named-content",
-    "gear-reader-content"
+    "gear-reader-content",
+    "talents-style",
+    "talents-reader",
+    "template-td2-talents",
+    "talent-index",
+    "specialization-index",
+    "expertise-index"
   ]
 }

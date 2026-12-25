@@ -8,7 +8,9 @@
 
 `TD2-Category[-Subtype][-Owner]-Name-Usage.ext`
 
-类别受控为 Brand、GearSet、Talent、Attribute、Weapon、Gear、Skill、Material、UI、Status、Enemy。当前已使用 Brand、GearSet、Talent、Gear、Material、UI；Talent 细分 Gear、GearSet、ExoticGear、Weapon、ExoticWeapon、Prototype。Prototype 仅表示已有来源明确为原型的资源，不表示玩家可获取。用途为 Logo、Icon、Background、Pattern、View、PartsAtlas；扩展名小写，与实际格式一致。
+类别受控为 Brand、GearSet、Talent、Attribute、Weapon、Gear、Skill、Material、UI、Status、Enemy。Talent 细分 Gear、GearSet、ExoticGear、Weapon、ExoticWeapon、Prototype、Specialization。Prototype 仅表示已有来源明确为原型的资源，不表示玩家可获取。用途为 Logo、Icon、Background、Pattern、View、PartsAtlas。扩展名小写，与实际格式一致。
+
+专长树的天赋、副武器、手雷与制服分别用 `Talent-Specialization`、`Weapon-Specialization`、`UI-Specialization`。插件和配件分别用 `Skill-SpecializationMod` 和 `Weapon-SpecializationMod`。按原生 Sprite 身份登记英文标识，同图的各阶节点共用一项，裁切信息见 [media.json](../data/talents/media.json)。
 
 | 资源 | 示例 |
 | --- | --- |
@@ -16,6 +18,7 @@
 | 装备组 | `TD2-GearSet-OngoingDirective-Logo.png` |
 | 单件防具 | `TD2-Gear-Mask-StrikersMask-Icon.png` |
 | 装备天赋 | `TD2-Talent-Gear-PerfectEnergize-Icon.png` |
+| 专长天赋 | `TD2-Talent-Specialization-SharpshooterMedkit-Icon.png` |
 | 装备组天赋 | `TD2-Talent-GearSet-Cavalier-Charging-Icon.png` |
 
 Name 优先采用已核实游戏英文名。来源为当前原生本地化 GUID、原生内部资源名或已核实 Name/Image 绑定。UI 技术用途和 `SharedEffects` 是 Wiki 资源角色词，不冒充游戏名称。无法核实英文或所属身份时保留待审，不自动翻译或覆盖。

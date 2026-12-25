@@ -17,7 +17,7 @@ from PIL import Image
 from tools.search_index import search_index
 from tools.asset_import.native_icons import CATALOG as NATIVE_ICONS
 from tools.equipment.native import parameter
-from tools.equipment.weapons_native import WeaponNative
+from tools.equipment.weapons_native import WEAPON_CLASS_ICONS, WeaponNative
 from .__main__ import ROOT, OUTPUT, SCOPE
 from .combat_catalog import COMBAT
 from .prototype_view import VIEW
@@ -63,13 +63,6 @@ UI_ICON_FILENAMES = {
     'mod:yellow': 'TD2-UI-ModUtility-Icon.png',
     'core:weapon': 'TD2-UI-CoreAttributeWeapon-Icon.png',
     'weapon:minor': 'TD2-UI-AttributeWeapon-Icon.png',
-    'ammo:AssaultRifle': 'TD2-UI-ARAmmo-Icon.png',
-    'ammo:Rifle': 'TD2-UI-RifleAmmo-Icon.png',
-    'ammo:SniperRifle': 'TD2-UI-MarksmanAmmo-Icon.png',
-    'ammo:SubMachinegun': 'TD2-UI-SMGAmmo-Icon.png',
-    'ammo:LightMachinegun': 'TD2-UI-LMGAmmo-Icon.png',
-    'ammo:Shotgun': 'TD2-UI-ShotgunAmmo-Icon.png',
-    'ammo:Pistol': 'TD2-UI-PistolAmmo-Icon.png',
     'wmod:OpticsSocket': 'TD2-UI-ModOptics-Icon.png',
     'wmod:MuzzleSocket': 'TD2-UI-ModMuzzle-Icon.png',
     'wmod:UnderbarrelSocket': 'TD2-UI-ModUnderbarrel-Icon.png',
@@ -79,6 +72,7 @@ UI_ICON_FILENAMES = {
     'proto:quality': 'TD2-UI-PrototypeQuality-Pattern.png',
 }
 UI_ICON_REFS = {
+    **{'weaponClass:' + group: ref for group, ref in WEAPON_CLASS_ICONS.items()},
     'star': 'td2-ui-damage-simulator-star-icon',
     'equipped:primary': 'td2-ui-damage-simulator-equipped-primary-icon',
     'equipped:secondary': 'td2-ui-damage-simulator-equipped-secondary-icon',

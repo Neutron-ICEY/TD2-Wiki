@@ -88,6 +88,8 @@ Reader 的默认样式模块使用 `type: styles`，默认启用并隐藏，脚�
 
 `resource_naming.tier_list` 和 `resource_naming.tier_range` 分别登记按需加载的 `Gadget:TD2TierList.js` 和 `Gadget:TD2TierRange.js`，默认 Reader 脚本列表只包含公共入口。`resource-plan.json` 在各脚本下列出图片依赖，在「娱乐/从夯到拉」和「娱乐/品阶靶场」页面下列出各自的脚本、局部样式与 Reader 资源。排名页另依赖边框模板。
 
+`resource_naming.talent_pages` 将三张[成长资料页](td2-reader-component-architecture.md#天赋专长与专精)分别绑定到 `Gadget:TD2Talents.js`、`Gadget:TD2Specializations.js`、`Gadget:TD2Expertise.js`。脚本各自声明图片依赖，正文依赖公共 Reader、`TD2成长资料` 模板、局部样式和对应脚本。专长树仍含已登记的 `pending` 奖励时，`resource-plan.json` 将专长脚本和正文标为 `BLOCKED_PENDING_ADMISSION`，脚本的 `pending_uids` 列出待核身份。此时仅用于离线核对，确认正式服证据并重新组装后才能发布相关资源与入口。
+
 敌人图鉴的正文只调用 `Module:TD2敌人图鉴` 输出静态封面。Reader 仅在有图鉴根节点且支持作用域样式、解压和摘要校验时并行读取独立脚本、样式和首屏数据。`resource_naming.enemy_atlas` 登记三类不可变资源，标题取构建正文 SHA-256 的前 20 位。灰机保存时可能移除一个末尾换行，回执分别记录候选与实存正文的摘要。Runtime 固定引用同一批次的索引、明细、搜索和标注数据。每个数据页的正文是 gzip 压缩后经 Base64 编码的 JSON 字符串，客户端解压后核对完整摘要、结构版本和游戏版本。切换配置时并行请求明细、所选阶级成长、模型标注与当前正面图。首屏复用 Lua 封面的原尺寸地址，文件名或解码尺寸不符时回退到登记的 `Special:FilePath`。其他视角、检索和透明部件图集仅按需加载。同名异文停止发布，保留旧代资源供缓存中的入口使用。
 
 切换入口前，逐页核实所有新发布或复用的 `Gadget:*.js`，包括 Reader、Editor、计算器入口、Shell、Runtime、Worker、数据分片和按需加载的娱乐页脚本。文件名含内容哈希、固定修订或正文未变均须核验。

@@ -349,7 +349,7 @@ def formal_resource_titles(root):
         return set()
     naming = read_json(path)["resource_naming"]
     titles = {title_key(row["title"], 2300) for row in naming["reader"]}
-    for group in ("topic_styles", "enhancements"):
+    for group in ("topic_styles", "enhancements", "talent_pages"):
         titles.update(title_key(row["title"], 2300) for row in naming.get(group, []))
     if "enemy_atlas" in naming and (root/'publishing/baseline.json').is_file():
         prefix = re.escape(naming['enemy_atlas']['prefix'])

@@ -1,0 +1,472 @@
+{
+  "build": 27507516,
+  "families": {
+    "skill_family:d165bd135b7557f20001cecd33a2a42b": {
+      "zh": "脉冲",
+      "variants": {
+        "F34855CA5AAA70ED000120F8775B28CF": {
+          "zh": "扫描",
+          "attribute": "持续时间",
+          "icon": "skill-symbol-skill-pulse"
+        },
+        "F34855CA5A9D663700006967E77B5A21": {
+          "zh": "遥控",
+          "attribute": "范围",
+          "icon": "skill-symbol-skill-pulse-thrown"
+        },
+        "F34855CA5AAA7015000120E2BEB7CC63": {
+          "zh": "干扰",
+          "attribute": "范围",
+          "icon": "skill-symbol-skill-pulse-emp"
+        },
+        "F34855CA5CC1641200032E52CFEAEFE0": {
+          "zh": "女妖",
+          "attribute": "混乱持续时间",
+          "icon": "skill-symbol-skill-pulse-banshee",
+          "en": "Banshee",
+          "spec": "346395BC5CC2B99600036014FF5641E9",
+          "description": [
+            [
+              "女妖脉冲",
+              "o"
+            ],
+            [
+              "会向前方弧形范围发射脉冲能量，对被脉冲波击中的敌人施加混乱效果。可穿透掩体。",
+              ""
+            ]
+          ]
+        },
+        "544DB9085E8C4A8B0003DB8225D6B18A": {
+          "zh": "阿基里斯",
+          "attribute": "伤害",
+          "icon": "skill-symbol-skill-pulse-achilles"
+        },
+        "9E75F5EF698D98E100056B98A46B6F46": {
+          "zh": "嚎叫",
+          "attribute": "装甲伤害",
+          "icon": "skill-symbol-skill-pulse-howl"
+        }
+      },
+      "mods": {
+        "346395BC5CE2BEF7000470605C5A0197": {
+          "zh": "指向型发射器",
+          "en": "Directional Transmitter",
+          "spec": "346395BC5CC2B99600036014FF5641E9"
+        },
+        "346395BC5CE2BF6100047110C586D680": {
+          "zh": "微波增幅器",
+          "en": "Microwave Amplifier",
+          "spec": "346395BC5CC2B99600036014FF5641E9"
+        }
+      }
+    },
+    "skill_family:d165bd135b75584e0001cecf0bbf2002": {
+      "zh": "无人机",
+      "variants": {
+        "F34855CA59C3821F0003441ED59D83CF": {
+          "zh": "前锋",
+          "attribute": "前锋伤害",
+          "icon": "skill-symbol-skill-drone-assault"
+        },
+        "F34855CA59A6B1090004F44A77997594": {
+          "zh": "守卫",
+          "attribute": "伤害减免",
+          "icon": "skill-symbol-skill-drone-guardian"
+        },
+        "5B17B22F5B484DAF0001975009FA6540": {
+          "zh": "轰击",
+          "attribute": "爆炸伤害",
+          "icon": "skill-symbol-skill-drone-bomb"
+        },
+        "5B17B22F5B44BF860001AE09F72EAAC7": {
+          "zh": "修补",
+          "attribute": "持续时间",
+          "icon": "skill-symbol-skill-drone-repair"
+        },
+        "F34855CA59A6AC530004F42C1E862815": {
+          "zh": "策士",
+          "attribute": "扫描范围",
+          "icon": "skill-symbol-skill-drone-surveyor",
+          "en": "Tactician",
+          "spec": "5D4179F15AFD2E67005F48A5D47C660F",
+          "description": [
+            [
+              "策士",
+              "o"
+            ],
+            [
+              "会侦察并标记敌方目标，让他们出现在特工与其他友军的抬头显示器上。",
+              ""
+            ]
+          ]
+        },
+        "9E75F5EF69E5E6AE000376CAF7FF2100": {
+          "zh": "战利品系统",
+          "attribute": "反弹范围",
+          "icon": "skill-symbol-skill-drone-trophy"
+        },
+        "CA8A359B69E9FE680003CCB7A239179F": {
+          "zh": "毒气轰炸机",
+          "attribute": "中毒持续时间",
+          "icon": "skill-symbol-skill-drone-gas"
+        }
+      },
+      "mods": {
+        "346395BC5C052B2900082FD047992207": {
+          "zh": "石墨烯电池",
+          "en": "Graphene Battery",
+          "spec": "5D4179F15AFD2E67005F48A5D47C660F"
+        },
+        "346395BC5C052B1500082EEC48CC8CC7": {
+          "zh": "碳纤维框架",
+          "en": "Carbon Fiber Frame",
+          "spec": "5D4179F15AFD2E67005F48A5D47C660F"
+        }
+      }
+    },
+    "skill_family:d165bd135b7558760001ced18be68ad9": {
+      "zh": "化学物质发射器",
+      "variants": {
+        "544DB9085A8531BB00005C645DC69752": {
+          "zh": "增强剂",
+          "attribute": "持续时间",
+          "icon": "skill-symbol-skill-chemlauncher-repair"
+        },
+        "544DB9085A8532B500005C8939D4E65A": {
+          "zh": "火种",
+          "attribute": "伤害",
+          "icon": "skill-symbol-skill-chemlauncher-explosive"
+        },
+        "544DB9085A85328A00005C7E3F0256F4": {
+          "zh": "镇暴泡沫",
+          "attribute": "诱捕生命值",
+          "icon": "skill-symbol-skill-chemlauncher-riotfoam"
+        },
+        "544DB9085A85324A00005C73140CAA30": {
+          "zh": "氧化剂",
+          "attribute": "伤害",
+          "icon": "skill-symbol-skill-chemlauncher-corrosive"
+        }
+      },
+      "mods": {}
+    },
+    "skill_family:d165bd135b7558880001ced3c626b1ff": {
+      "zh": "机枪塔",
+      "variants": {
+        "F34855CA59BB93570000368DBD92F285": {
+          "zh": "突击",
+          "attribute": "伤害",
+          "icon": "skill-symbol-skill-turret-assault"
+        },
+        "F34855CA59BA8C0E0000F8C6B20A5B2B": {
+          "zh": "焚烧",
+          "attribute": "伤害",
+          "icon": "skill-symbol-skill-turret-flamer"
+        },
+        "F34855CA598C475D000036726F2E2940": {
+          "zh": "狙击",
+          "attribute": "伤害",
+          "icon": "skill-symbol-skill-turret-sniper"
+        },
+        "5B17B22F5B33581A000A22055992A22E": {
+          "zh": "重炮",
+          "attribute": "伤害",
+          "icon": "skill-symbol-skill-turret-mortar",
+          "en": "Artillery",
+          "spec": "5D4179F15AB8BE5E000525BA4972A14E",
+          "description": [
+            [
+              "重炮",
+              "o"
+            ],
+            [
+              "机枪塔会对附近的标定地点发射炮火。",
+              ""
+            ]
+          ]
+        }
+      },
+      "mods": {
+        "346395BC5C45995C00053A1D4F20A875": {
+          "zh": "国土战略局 CPU V.2",
+          "en": "SHD CPU V.2",
+          "spec": "5D4179F15AB8BE5E000525BA4972A14E"
+        },
+        "346395BC5C4598D8000538394057674E": {
+          "zh": "暴风弹匣",
+          "en": "Cyclone Magazine",
+          "spec": "5D4179F15AB8BE5E000525BA4972A14E"
+        }
+      }
+    },
+    "skill_family:d165bd135b7558980001ced5cbddc34c": {
+      "zh": "蜂窝",
+      "variants": {
+        "6F1AA5285A1EB60C00001DC11D42709F": {
+          "zh": "恢复",
+          "attribute": "持续时间",
+          "icon": "skill-symbol-skill-hive-armor"
+        },
+        "6F1AA5285A86DDA1000061229878AD36": {
+          "zh": "刺针",
+          "attribute": "伤害",
+          "icon": "skill-symbol-skill-hive-nest"
+        },
+        "6F1AA5285A1EB536000426143721B135": {
+          "zh": "复苏",
+          "attribute": "范围",
+          "icon": "skill-symbol-skill-hive-revive"
+        },
+        "6F1AA5285A1EB5E800001DBE71EF515C": {
+          "zh": "强心",
+          "attribute": "兴奋性能",
+          "icon": "skill-symbol-skill-hive-stims"
+        },
+        "6F1AA5285D1472CF0003A1604D1BDF27": {
+          "zh": "巧匠",
+          "attribute": "科技性能",
+          "icon": "skill-symbol-skill-hive-tech",
+          "en": "Artificer",
+          "spec": "346395BC5D0A379900038CEFACEF046A",
+          "description": [
+            [
+              "巧匠会派出微型增电无人机，展开后可提升友军的技能效率，并重置技能持续时间。\n会在收起武器时定期释放一架无人机，此无人机只会影响你的技能。",
+              ""
+            ]
+          ]
+        },
+        "CA8A359B69F1C53700078333CA57DF33": {
+          "zh": "水蛭蜂窝",
+          "attribute": "范围",
+          "icon": "skill-symbol-skill-hive-leech"
+        }
+      },
+      "mods": {
+        "346395BC5D764FEA000CCB1C20783F5E": {
+          "zh": "升级感应包",
+          "en": "Upgraded Sensor Package",
+          "spec": "346395BC5D0A379900038CEFACEF046A"
+        },
+        "346395BC5D764E700009C90C6F33270B": {
+          "zh": "水冷",
+          "en": "Liquid Cooling",
+          "spec": "346395BC5D0A379900038CEFACEF046A"
+        }
+      }
+    },
+    "skill_family:d165bd135b7558a70001ced75543bf3a": {
+      "zh": "追踪地雷",
+      "variants": {
+        "F34855CA5A5E083D00016C202501466B": {
+          "zh": "爆破",
+          "attribute": "伤害",
+          "icon": "skill-symbol-skill-mine-explosive"
+        },
+        "F34855CA5A68905800014628AC540C1B": {
+          "zh": "空爆",
+          "attribute": "伤害",
+          "icon": "skill-symbol-skill-mine-airburst"
+        },
+        "F34855CA5A68909E0001463E4AFF06A2": {
+          "zh": "集束",
+          "attribute": "伤害",
+          "icon": "skill-symbol-skill-mine-cluster"
+        },
+        "F34855CA5A6890F1000146547410BF27": {
+          "zh": "修护",
+          "attribute": "治疗",
+          "icon": "skill-symbol-skill-mine-guardian",
+          "en": "Mender",
+          "spec": "5D4179F15ABB46D3000066CD81115529",
+          "description": [
+            [
+              "修护",
+              "o"
+            ],
+            [
+              "追踪地雷会跟随友军，维修他们的装甲。",
+              ""
+            ]
+          ]
+        },
+        "CA8A359B6A01BCB00005B22C81C594A2": {
+          "zh": "黑幕追踪雷",
+          "attribute": "致盲持续时间",
+          "icon": "skill-symbol-skill-mine-blackout"
+        }
+      },
+      "mods": {
+        "346395BC5C4597860005358053D3903E": {
+          "zh": "磁盘",
+          "en": "Magnetic Disc",
+          "spec": "5D4179F15ABB46D3000066CD81115529"
+        },
+        "346395BC5C4596A9000532C1B14AE1F5": {
+          "zh": "石炭酸灌木浸剂",
+          "en": "Larrea tridentata Infusion",
+          "spec": "5D4179F15ABB46D3000066CD81115529"
+        }
+      }
+    },
+    "skill_family:d165bd135b7558b60001ced9956cb876": {
+      "zh": "护盾",
+      "variants": {
+        "544DB9085A5E1B0B00015D5D950A7317": {
+          "zh": "堡垒",
+          "attribute": "主动回复",
+          "icon": "skill-symbol-skill-shield-ballistic"
+        },
+        "544DB9085A6997DF00005F8854C842CE": {
+          "zh": "十字军",
+          "attribute": "主动回复",
+          "icon": "skill-symbol-skill-shield-rifle"
+        },
+        "F34855CA5B3F556000018978261704BE": {
+          "zh": "偏移",
+          "attribute": "主动回复",
+          "icon": "skill-symbol-skill-shield-ricochet"
+        },
+        "544DB9085DA5AFF80003518FA0FC037E": {
+          "zh": "突袭者",
+          "attribute": "回复",
+          "icon": "skill-symbol-skill-shield-active-defense",
+          "en": "Striker",
+          "spec": "544DB9085D8B8C81000459B0CDBF54B1",
+          "description": [
+            [
+              "突袭者",
+              "o"
+            ],
+            [
+              "护盾是十字军护盾的改良版，能在装备时使用特有武器 ",
+              ""
+            ],
+            [
+              "K8 急流火焰喷射器",
+              "o"
+            ],
+            [
+              "。\n\n此外，",
+              ""
+            ],
+            [
+              "突袭者",
+              "o"
+            ],
+            [
+              "护盾还能根据护盾前方的敌人数量，为使用者和护盾后方所有友军提供伤害增益效果。\n\n护盾技能分阶会随着和核心属性增加。\n\n当护盾被敌人击破时，特工会短时间内陷入混乱状态。",
+              ""
+            ]
+          ]
+        }
+      },
+      "mods": {
+        "346395BC5DB6DED90006F18E249CBC75": {
+          "zh": "冲击强化框架",
+          "en": "Shock Hardened Frame",
+          "spec": "544DB9085D8B8C81000459B0CDBF54B1"
+        },
+        "346395BC5DB6DC850009BABD83591628": {
+          "zh": "高分子外层",
+          "en": "Macromolecular Coverings",
+          "spec": "544DB9085D8B8C81000459B0CDBF54B1"
+        }
+      }
+    },
+    "skill_family:d165bd135b7558c90001cedbb1b110da": {
+      "zh": "萤火虫",
+      "variants": {
+        "544DB9085BD050D9000448C5292FCE2A": {
+          "zh": "致盲",
+          "attribute": "致盲效果持续时间",
+          "icon": "skill-symbol-skill-firefly-blind"
+        },
+        "544DB9085BD05105000448CDC5DB4A8B": {
+          "zh": "瞬发",
+          "attribute": "伤害",
+          "icon": "skill-symbol-skill-firefly-shrapnel"
+        },
+        "544DB9085BD050F1000448C9C413444E": {
+          "zh": "破坏",
+          "attribute": "伤害",
+          "icon": "skill-symbol-skill-firefly-hardpoint"
+        }
+      },
+      "mods": {}
+    },
+    "skill_family:fe84e8db5db2bed80003d8ef13173325": {
+      "zh": "黏弹",
+      "variants": {
+        "F09921C85D77B23F00037508F29067A6": {
+          "zh": "炸药",
+          "attribute": "伤害",
+          "icon": "skill-symbol-skill-stickybomb-explosive"
+        },
+        "544DB9085DBAA8B500042FCFFD0C4247": {
+          "zh": "燃烧",
+          "attribute": "燃烧伤害",
+          "icon": "skill-symbol-skill-stickybomb-burn"
+        },
+        "F09921C85DD3C2430003BD6E162BC094": {
+          "zh": "电磁脉冲",
+          "attribute": "电磁脉冲爆炸范围",
+          "icon": "skill-symbol-skill-stickybomb-emp"
+        }
+      },
+      "mods": {}
+    },
+    "skill_family:fe84e8db5db2bef40003d9f28832522f": {
+      "zh": "陷阱",
+      "variants": {
+        "F09921C85DCC260F00036A89F2C9659D": {
+          "zh": "电击陷阱",
+          "attribute": "电击效果持续时间",
+          "icon": "skill-symbol-skill-trap-shock"
+        },
+        "F09921C85DCC266800036A8DA22EC1A9": {
+          "zh": "破片",
+          "attribute": "伤害",
+          "icon": "skill-symbol-skill-trap-explosive"
+        },
+        "F09921C85E5F777A000E96C49513BFD8": {
+          "zh": "修复",
+          "attribute": "修复",
+          "icon": "skill-symbol-skill-trap-heal"
+        },
+        "CA8A359B6A032E890005646ABA4E9A53": {
+          "zh": "腐蚀陷阱",
+          "attribute": "烟雾伤害",
+          "icon": "skill-symbol-skill-trap-corrosive"
+        }
+      },
+      "mods": {}
+    },
+    "skill_family:fe84e8db5db2bf060003daf36b70060b": {
+      "zh": "诱饵",
+      "variants": {
+        "D9F412CE5DA6C3EE0003629414A433FA": {
+          "zh": "全息干扰设备",
+          "attribute": "威胁",
+          "icon": "skill-symbol-skill-decoy"
+        }
+      },
+      "mods": {}
+    },
+    "skill_family:6cfec5e666913ab00003cb2d54081ba5": {
+      "zh": "智能掩护",
+      "variants": {
+        "6CFEC5E6668E99AA0003818CF15E2552": {
+          "zh": "精准",
+          "attribute": "持续时间",
+          "icon": "skill-symbol-skill-smart-cover-precision"
+        },
+        "6CFEC5E6668E9AD1000381B5A9806D8B": {
+          "zh": "防固",
+          "attribute": "加成护甲",
+          "icon": "skill-symbol-skill-smart-cover-fortified"
+        }
+      },
+      "mods": {}
+    }
+  }
+}

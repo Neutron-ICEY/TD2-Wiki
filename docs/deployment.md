@@ -68,6 +68,10 @@ Runtime 和 Entry 分别位于 `Gadget:TD2EditorRuntime.js`、`Gadget:TD2EditorE
 
 ## 敌人图鉴
 
+默认 `python -m tools.verify` 运行图鉴核心单测和正式分片检查，无需保留历史渲染目录。验收已有产物时，运行 `python -m tools.verify --enemy-atlas-work dist/enemy-reader-<批次>`。参数指向包含 `native.json` 和渲染输入的工作目录，成品子目录默认为 `d-review-01`，可用环境变量 `TD2_ATLAS_PRODUCT` 指定其他名称。
+
+完整工程显式指定工作目录会追加 `tests/enemy_reader_product_checks.py` 的投影与成品验收。缺少所需原生输入、渲染文件或成品时，验证失败，详情见结果目录中的 `enemy-atlas-product.log`。可与 `--preflight` 同用，不能与 `--public` 同用。
+
 在完整工程内核对外观映射和三张固定图表，运行 `python -m tools.enemy_reader.artwork check`。正式投影由 `python -m tools.enemy_reader.production <已复核产品目录>` 比对，经审核更新时加 `--write`。图片身份变更先核对命名和共用依据，再用 `python -m tools.enemy_reader.artwork register` 登记，执行 `node tools/equipment/catalog.cjs generate` 更新资产与地址模板。
 
 用 `python -m tools.enemy_reader.production --check` 核对分片，再按前端资源计划与内容包分别核对目标。依次确认图片、数据、脚本和样式、Lua 与模板、Reader 入口、正文。验收静态封面、深链接、筛选和部件交互后再开放导航。回退时先撤入口，按修订恢复受影响页面，不覆盖或移除已被引用的不可变资源。

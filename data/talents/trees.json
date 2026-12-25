@@ -1,0 +1,4618 @@
+{
+  "build": 27507516,
+  "trees": [
+    {
+      "uid": "544DB9085D8B8C81000459B0CDBF54B1",
+      "source": "hunter/game system data/juice/playerspecializations/playerspecialization_flamethrower.mplayerspecialization",
+      "elements_source": "hunter/game system data/juice/playerspecializations/flamethrower_elements.mplayerspecializationelement",
+      "name": {
+        "guid": "544DB9085D8B8C71000459AD1DFF5108",
+        "zh": "烈焰之墙",
+        "en": "Firewall"
+      },
+      "asset_ref": "skill-specialization-spec-06",
+      "cap": 165,
+      "slots": [
+        {
+          "index": 0,
+          "row": 0,
+          "column": 0,
+          "levels": [
+            {
+              "element": "544DB9085D8C763A00045A7EDF2B191B",
+              "requires": []
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "row": 2,
+          "column": 5,
+          "levels": [
+            {
+              "element": "346395BC5D949AD00003963FD8272600",
+              "requires": []
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "row": 2,
+          "column": 6,
+          "levels": [
+            {
+              "element": "346395BC5D949CF000039836D89D888D",
+              "requires": [
+                "346395BC5D949AD00003963FD8272600"
+              ]
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "row": 2,
+          "column": 7,
+          "levels": [
+            {
+              "element": "346395BC5D949CF0000398371654EC6E",
+              "requires": [
+                "346395BC5D949CF000039836D89D888D"
+              ]
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "row": 1,
+          "column": 3,
+          "levels": [
+            {
+              "element": "346395BC5D949CF00003983DC2EA6AFF",
+              "requires": []
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "row": 2,
+          "column": 2,
+          "levels": [
+            {
+              "element": "346395BC5D949CF0000398406EBD3B5E",
+              "requires": []
+            }
+          ]
+        },
+        {
+          "index": 6,
+          "row": 2,
+          "column": 1,
+          "levels": [
+            {
+              "element": "346395BC5D949CF000039841FF9119E4",
+              "requires": [
+                "346395BC5D949CF0000398406EBD3B5E"
+              ]
+            }
+          ]
+        },
+        {
+          "index": 7,
+          "row": 1,
+          "column": 2,
+          "levels": [
+            {
+              "element": "346395BC5D949CF000039842EBED120E",
+              "requires": [
+                "346395BC5D949CF0000398406EBD3B5E"
+              ]
+            },
+            {
+              "element": "346395BC5D949CF0000398430DEC26C5",
+              "requires": []
+            },
+            {
+              "element": "346395BC5D949CF0000398448A0C8BED",
+              "requires": []
+            },
+            {
+              "element": "346395BC5D949CF000039845FD25FD71",
+              "requires": []
+            }
+          ]
+        },
+        {
+          "index": 8,
+          "row": 0,
+          "column": 5,
+          "levels": [
+            {
+              "element": "346395BC5D949CF00003983E4E8B5C64",
+              "requires": [
+                "346395BC5D949CF000039874189A0FB9"
+              ]
+            }
+          ]
+        },
+        {
+          "index": 9,
+          "row": 4,
+          "column": 4,
+          "levels": [
+            {
+              "element": "346395BC5D949CF000039838F6AEFF70",
+              "requires": []
+            },
+            {
+              "element": "346395BC5DA0477A00188EEE4E2943BF",
+              "requires": []
+            },
+            {
+              "element": "346395BC5DA0477A00188EF03533E0B6",
+              "requires": []
+            },
+            {
+              "element": "346395BC5DA0477A00188EF27F4314EE",
+              "requires": []
+            },
+            {
+              "element": "346395BC5DA0477A00188EF4D9670C21",
+              "requires": []
+            },
+            {
+              "element": "346395BC5E16E7C5000E44F9629A6429",
+              "requires": []
+            }
+          ]
+        },
+        {
+          "index": 10,
+          "row": 5,
+          "column": 0,
+          "levels": [
+            {
+              "element": "346395BC5D949CF00003983F46940E78",
+              "requires": [
+                "346395BC5D949CF00003986421639B15"
+              ]
+            }
+          ]
+        },
+        {
+          "index": 11,
+          "row": 4,
+          "column": 5,
+          "levels": [
+            {
+              "element": "346395BC5D949CF00003987281DFC2B9",
+              "requires": []
+            }
+          ]
+        },
+        {
+          "index": 12,
+          "row": 5,
+          "column": 5,
+          "levels": [
+            {
+              "element": "346395BC5D949CF000039873AFDB4DCA",
+              "requires": [
+                "346395BC5D949CF00003987281DFC2B9"
+              ]
+            }
+          ]
+        },
+        {
+          "index": 13,
+          "row": 1,
+          "column": 4,
+          "levels": [
+            {
+              "element": "346395BC5D949CF000039874189A0FB9",
+              "requires": []
+            },
+            {
+              "element": "346395BC5DA854F5001C2D51A46CCF08",
+              "requires": []
+            },
+            {
+              "element": "346395BC5DA854F5001C2D5303C81FAA",
+              "requires": []
+            },
+            {
+              "element": "346395BC5DA854F5001C2D5524BE711D",
+              "requires": []
+            },
+            {
+              "element": "346395BC5DA854F5001C2D57B7BBC5D6",
+              "requires": []
+            }
+          ]
+        },
+        {
+          "index": 14,
+          "row": 0,
+          "column": 4,
+          "levels": [
+            {
+              "element": "346395BC5D949CF000039875468768CC",
+              "requires": [
+                "346395BC5D949CF000039874189A0FB9"
+              ]
+            },
+            {
+              "element": "346395BC5DA85FCC00048CD7A749805D",
+              "requires": []
+            },
+            {
+              "element": "346395BC5DA85FCC00048CD98CC64667",
+              "requires": []
+            }
+          ]
+        },
+        {
+          "index": 15,
+          "row": 4,
+          "column": 6,
+          "levels": [
+            {
+              "element": "346395BC5D949CF0000398763932A0AF",
+              "requires": [
+                "346395BC5D949CF00003987281DFC2B9"
+              ]
+            }
+          ]
+        },
+        {
+          "index": 16,
+          "row": 5,
+          "column": 6,
+          "levels": [
+            {
+              "element": "346395BC5D949CF0000398774CF20F5E",
+              "requires": [
+                "346395BC5D949CF00003987281DFC2B9"
+              ]
+            }
+          ]
+        },
+        {
+          "index": 17,
+          "row": 4,
+          "column": 2,
+          "levels": [
+            {
+              "element": "346395BC5D949D450003997B6D800959",
+              "requires": []
+            }
+          ]
+        },
+        {
+          "index": 18,
+          "row": 5,
+          "column": 2,
+          "levels": [
+            {
+              "element": "346395BC5D949CF000039848FCD094EA",
+              "requires": [
+                "346395BC5D949D450003997B6D800959"
+              ]
+            },
+            {
+              "element": "346395BC5D949CF00003984A8F5B3621",
+              "requires": []
+            },
+            {
+              "element": "346395BC5D949CF00003984C8C77BCAC",
+              "requires": []
+            }
+          ]
+        },
+        {
+          "index": 19,
+          "row": 5,
+          "column": 3,
+          "levels": [
+            {
+              "element": "346395BC5D949CF00003984E95CBBEB7",
+              "requires": [
+                "346395BC5D949D450003997B6D800959"
+              ]
+            },
+            {
+              "element": "346395BC5D949CF00003985090AC7F2B",
+              "requires": []
+            },
+            {
+              "element": "346395BC5D949CF00003985220C3EB0D",
+              "requires": []
+            }
+          ]
+        },
+        {
+          "index": 20,
+          "row": 3,
+          "column": 1,
+          "levels": [
+            {
+              "element": "346395BC5D949CF000039856723B1D7B",
+              "requires": [
+                "346395BC5D949D450003997B6D800959"
+              ]
+            },
+            {
+              "element": "346395BC5D949CF0000398540B995391",
+              "requires": []
+            },
+            {
+              "element": "346395BC5D949CF000039858B235E67C",
+              "requires": []
+            }
+          ]
+        },
+        {
+          "index": 21,
+          "row": 4,
+          "column": 3,
+          "levels": [
+            {
+              "element": "346395BC5D949CF00003985AAD072411",
+              "requires": [
+                "346395BC5D949D450003997B6D800959"
+              ]
+            },
+            {
+              "element": "346395BC5D949CF00003985C4AA50E02",
+              "requires": []
+            },
+            {
+              "element": "346395BC5D949CF00003985E300F5E0D",
+              "requires": []
+            }
+          ]
+        },
+        {
+          "index": 22,
+          "row": 5,
+          "column": 1,
+          "levels": [
+            {
+              "element": "346395BC5D949CF000039860F5856705",
+              "requires": [
+                "346395BC5D949D450003997B6D800959"
+              ]
+            },
+            {
+              "element": "346395BC5D949CF000039862FDC7EABE",
+              "requires": []
+            },
+            {
+              "element": "346395BC5D949CF00003986421639B15",
+              "requires": []
+            }
+          ]
+        },
+        {
+          "index": 23,
+          "row": 4,
+          "column": 1,
+          "levels": [
+            {
+              "element": "346395BC5D949CF000039866C5CCA368",
+              "requires": [
+                "346395BC5D949D450003997B6D800959"
+              ]
+            },
+            {
+              "element": "346395BC5D949CF00003986804030FF6",
+              "requires": []
+            },
+            {
+              "element": "346395BC5D949CF00003986A42573155",
+              "requires": []
+            }
+          ]
+        },
+        {
+          "index": 24,
+          "row": 3,
+          "column": 2,
+          "levels": [
+            {
+              "element": "346395BC5D949CF00003986C4BA0F2CE",
+              "requires": [
+                "346395BC5D949D450003997B6D800959"
+              ]
+            },
+            {
+              "element": "346395BC5D949CF00003986E52888F10",
+              "requires": []
+            },
+            {
+              "element": "346395BC5D949CF00003987048BFE929",
+              "requires": []
+            }
+          ]
+        }
+      ],
+      "elements": {
+        "544DB9085D8C763A00045A7EDF2B191B": {
+          "cost": 0,
+          "role": "signature",
+          "uid": "544DB9085D8B779E00034ACA31D68B6F"
+        },
+        "346395BC5D949AD00003963FD8272600": {
+          "cost": 5,
+          "role": "skill",
+          "uid": "544DB9085DA5AFF80003518FA0FC037E",
+          "family": "skill_family:d165bd135b7558b60001ced9956cb876"
+        },
+        "346395BC5D949CF000039836D89D888D": {
+          "cost": 3,
+          "role": "skill_mod",
+          "uid": "346395BC5DB6DED90006F18E249CBC75",
+          "description": "提升护盾技能生命值的改造模块",
+          "asset_ref": "specialization-skill-mod-skill-category-shield",
+          "family": "skill_family:d165bd135b7558b60001ced9956cb876"
+        },
+        "346395BC5D949CF0000398371654EC6E": {
+          "cost": 3,
+          "role": "skill_mod",
+          "uid": "346395BC5DB6DC850009BABD83591628",
+          "description": "提升护盾技能恢复率的改造模块（启用时）",
+          "asset_ref": "specialization-skill-mod-skill-category-shield",
+          "family": "skill_family:d165bd135b7558b60001ced9956cb876"
+        },
+        "346395BC5D949CF00003983DC2EA6AFF": {
+          "cost": 3,
+          "role": "grenade",
+          "uid": "346395BC5D9F14E5001C0358CD6F16C0",
+          "name": {
+            "guid": "346395BC5D9F14E5001C03569514B6EB",
+            "zh": "集束手雷",
+            "en": "Cluster Grenade"
+          },
+          "description": "集束手雷会发射小型手雷，造成大范围爆破。虽然遭《集束弹药公约》明确禁止，但美国并未签约。",
+          "asset_ref": "specialization-grenade-flamethrower-cluster-grenade"
+        },
+        "346395BC5D949CF0000398406EBD3B5E": {
+          "cost": 0,
+          "role": "talent",
+          "uid": "346395BC5D94AAA00003886D620512C6"
+        },
+        "346395BC5D949CF000039841FF9119E4": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "346395BC5D94AFC100038C7EAA3B0709"
+        },
+        "346395BC5D949CF000039842EBED120E": {
+          "cost": 10,
+          "role": "talent",
+          "uid": "346395BC5D94BA78000561AFD8DCC4AA"
+        },
+        "346395BC5D949CF0000398430DEC26C5": {
+          "cost": 10,
+          "role": "talent",
+          "uid": "346395BC5D94BA8F000562AEE37F4BE9"
+        },
+        "346395BC5D949CF0000398448A0C8BED": {
+          "cost": 10,
+          "role": "talent",
+          "uid": "346395BC5D94BAA4000563AD3BB522A0"
+        },
+        "346395BC5D949CF000039845FD25FD71": {
+          "cost": 10,
+          "role": "talent",
+          "uid": "346395BC5D94BABB000564AC1649722D"
+        },
+        "346395BC5D949CF00003983E4E8B5C64": {
+          "cost": 3,
+          "role": "talent",
+          "uid": "346395BC5DA431720009D81A6F5D48F5"
+        },
+        "346395BC5D949CF000039838F6AEFF70": {
+          "cost": 5,
+          "role": "sidearm",
+          "uid": "346395BC5DA043FA000BE3CFFB04E98A",
+          "description": "装填一种有着细粉末的子弹，能增加被霰弹枪击中目标的易燃性。",
+          "asset_ref": "specialization-sidearm-flamethrower-double-barrel-sawn-off"
+        },
+        "346395BC5DA0477A00188EEE4E2943BF": {
+          "cost": 1,
+          "role": "sidearm",
+          "uid": "346395BC5DA0466400142B8DD92488AE",
+          "level_text": "等级 32 升级"
+        },
+        "346395BC5DA0477A00188EF03533E0B6": {
+          "cost": 1,
+          "role": "sidearm",
+          "uid": "346395BC5DA046950014C3CE32577C69",
+          "level_text": "等级 34 升级"
+        },
+        "346395BC5DA0477A00188EF27F4314EE": {
+          "cost": 1,
+          "role": "sidearm",
+          "uid": "346395BC5DA046BE001535A5640E9A5C",
+          "level_text": "等级 36 升级"
+        },
+        "346395BC5DA0477A00188EF4D9670C21": {
+          "cost": 1,
+          "role": "sidearm",
+          "uid": "346395BC5DA046E000159CA993D8754C",
+          "level_text": "等级 38 升级"
+        },
+        "346395BC5E16E7C5000E44F9629A6429": {
+          "cost": 1,
+          "role": "sidearm",
+          "uid": "346395BC5E16E746000E41012AD4B07D",
+          "level_text": "等级 40 升级"
+        },
+        "346395BC5D949CF00003983F46940E78": {
+          "cost": 0,
+          "role": "weapon_mod",
+          "uid": "346395BC5DB1A8480003A31180E53CC0",
+          "name": {
+            "guid": "346395BC5DCC237500074F981A373BFA",
+            "zh": "战术短握把",
+            "en": "Tactical Short Grip "
+          },
+          "description": "适用于下枪管长导轨的轻型短握把",
+          "asset_ref": "specialization-weapon-mod-flamethrower-weapon-mod",
+          "bonuses": [
+            {
+              "name": "暴击伤害",
+              "native": "WeaponCriticalHitDamageFlatBonus",
+              "value": 0.15
+            }
+          ]
+        },
+        "346395BC5D949CF00003987281DFC2B9": {
+          "cost": 10,
+          "role": "talent",
+          "uid": "346395BC5DA482B60016110D225945B8"
+        },
+        "346395BC5D949CF000039873AFDB4DCA": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "346395BC5DA831A800038F950300C196"
+        },
+        "346395BC5D949CF000039874189A0FB9": {
+          "cost": 3,
+          "role": "talent",
+          "uid": "346395BC5DA853B20015BD9F3F200C94"
+        },
+        "346395BC5DA854F5001C2D51A46CCF08": {
+          "cost": 3,
+          "role": "talent",
+          "uid": "346395BC5DA853DD001682CAD889345E"
+        },
+        "346395BC5DA854F5001C2D5303C81FAA": {
+          "cost": 3,
+          "role": "talent",
+          "uid": "346395BC5DA8542E00180F76C1F261AB"
+        },
+        "346395BC5DA854F5001C2D5524BE711D": {
+          "cost": 3,
+          "role": "talent",
+          "uid": "346395BC5DA8544800185E9098BFE559"
+        },
+        "346395BC5DA854F5001C2D57B7BBC5D6": {
+          "cost": 3,
+          "role": "talent",
+          "uid": "346395BC5DA854610018ADAB76F86DF7"
+        },
+        "346395BC5D949CF000039875468768CC": {
+          "cost": 3,
+          "role": "talent",
+          "uid": "346395BC5DA85945000485E22BBD0EB5"
+        },
+        "346395BC5DA85FCC00048CD7A749805D": {
+          "cost": 3,
+          "role": "talent",
+          "uid": "346395BC5DA85D9F000489D6113EAD8E"
+        },
+        "346395BC5DA85FCC00048CD98CC64667": {
+          "cost": 2,
+          "role": "talent",
+          "uid": "346395BC5DA85DC400048BD2505A5686"
+        },
+        "346395BC5D949CF0000398763932A0AF": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "346395BC5DA8672C00049377AC7D946C"
+        },
+        "346395BC5D949CF0000398774CF20F5E": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "346395BC5D8A24370003878739B97D8F"
+        },
+        "346395BC5D949D450003997B6D800959": {
+          "cost": 0,
+          "role": "branch",
+          "cap": 45,
+          "name": {
+            "guid": "346395BC5D949D26000399791243286A",
+            "zh": "武器伤害分支",
+            "en": "Weapon Damage Branch"
+          },
+          "description": "升级你的武器，让你的装备配置完美符合需求。此分支节点与每种武器伤害的升级天赋有关。你可以花费在这些天赋上的点数是有限制的，点数限制会显示在此节点上。"
+        },
+        "346395BC5D949CF000039848FCD094EA": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC1E4DF0002E51A2D979CAA"
+        },
+        "346395BC5D949CF00003984A8F5B3621": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC1E57D0002E51DC528F62C"
+        },
+        "346395BC5D949CF00003984C8C77BCAC": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC1E5B60002E520255BFB86"
+        },
+        "346395BC5D949CF00003984E95CBBEB7": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC70182000305AB8A052B76"
+        },
+        "346395BC5D949CF00003985090AC7F2B": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC70234000305AE7B033781"
+        },
+        "346395BC5D949CF00003985220C3EB0D": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC7024C000305B158A375DB"
+        },
+        "346395BC5D949CF000039856723B1D7B": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BBCAC640002CFCFE23FA832"
+        },
+        "346395BC5D949CF0000398540B995391": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BBCAC720002CFD2BB2EC1B8"
+        },
+        "346395BC5D949CF000039858B235E67C": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BBCAC7E0002CFD5312CBB4E"
+        },
+        "346395BC5D949CF00003985AAD072411": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC7083A0002F9F8A9F99FA2"
+        },
+        "346395BC5D949CF00003985C4AA50E02": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC708720002F9FB8B789BEB"
+        },
+        "346395BC5D949CF00003985E300F5E0D": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC708820002F9FE566461D6"
+        },
+        "346395BC5D949CF000039860F5856705": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC87F8C0003062D351C8196"
+        },
+        "346395BC5D949CF000039862FDC7EABE": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC8816C0003063027AFAC18"
+        },
+        "346395BC5D949CF00003986421639B15": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC88186000306335014B1CA"
+        },
+        "346395BC5D949CF000039866C5CCA368": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC8392D0002FF79A11185B5"
+        },
+        "346395BC5D949CF00003986804030FF6": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC83D110003041D161B9CAE"
+        },
+        "346395BC5D949CF00003986A42573155": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC83D2600030420E23740B2"
+        },
+        "346395BC5D949CF00003986C4BA0F2CE": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "346395BC5CD3E82B00044641E42E0A9B"
+        },
+        "346395BC5D949CF00003986E52888F10": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "346395BC5CD3E9FB0003699EDD0B8090"
+        },
+        "346395BC5D949CF00003987048BFE929": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "346395BC5CD3EA4900036AF9AE5964C8"
+        }
+      }
+    },
+    {
+      "uid": "346395BC5CC2B99600036014FF5641E9",
+      "source": "hunter/game system data/juice/playerspecializations/playerspecialization_gunner.mplayerspecialization",
+      "elements_source": "hunter/game system data/juice/playerspecializations/gunner_elements.mplayerspecializationelement",
+      "name": {
+        "guid": "346395BC5CC2B99400036012D5FF0BA7",
+        "zh": "重机枪手",
+        "en": "Gunner"
+      },
+      "asset_ref": "skill-specialization-spec-03",
+      "cap": 165,
+      "slots": [
+        {
+          "index": 0,
+          "row": 0,
+          "column": 0,
+          "levels": [
+            {
+              "element": "346395BC5CC2C09F0003617687A67733",
+              "requires": []
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "row": 1,
+          "column": 3,
+          "levels": [
+            {
+              "element": "346395BC5CC2C22F000362D4DF12B092",
+              "requires": []
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "row": 2,
+          "column": 2,
+          "levels": [
+            {
+              "element": "346395BC5CD281720003728E803B0D04",
+              "requires": []
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "row": 2,
+          "column": 1,
+          "levels": [
+            {
+              "element": "346395BC5CE297D90003774B88D68AEE",
+              "requires": [
+                "346395BC5CD281720003728E803B0D04"
+              ]
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "row": 1,
+          "column": 2,
+          "levels": [
+            {
+              "element": "346395BC5CD28B22000374988F9DC688",
+              "requires": [
+                "346395BC5CD281720003728E803B0D04"
+              ]
+            },
+            {
+              "element": "346395BC5CD28B220003749A8CE64FF5",
+              "requires": [
+                "346395BC5CD28B22000374988F9DC688"
+              ]
+            },
+            {
+              "element": "346395BC5CD28B220003749CC6B68337",
+              "requires": [
+                "346395BC5CD28B220003749A8CE64FF5"
+              ]
+            },
+            {
+              "element": "346395BC5CD28B220003749E13B68F99",
+              "requires": [
+                "346395BC5CD28B220003749CC6B68337"
+              ]
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "row": 2,
+          "column": 5,
+          "levels": [
+            {
+              "element": "346395BC5CD3ECBB000446F79260D0DA",
+              "requires": []
+            }
+          ]
+        },
+        {
+          "index": 6,
+          "row": 2,
+          "column": 6,
+          "levels": [
+            {
+              "element": "346395BC5CE3AA2000036C3F68FCDB85",
+              "requires": [
+                "346395BC5CD3ECBB000446F79260D0DA"
+              ]
+            }
+          ]
+        },
+        {
+          "index": 7,
+          "row": 2,
+          "column": 7,
+          "levels": [
+            {
+              "element": "346395BC5CE3AA2000036C41399C14BE",
+              "requires": [
+                "346395BC5CE3AA2000036C3F68FCDB85"
+              ]
+            }
+          ]
+        },
+        {
+          "index": 8,
+          "row": 4,
+          "column": 4,
+          "levels": [
+            {
+              "element": "346395BC5CD5471B00036A08C4BEFB18",
+              "requires": []
+            },
+            {
+              "element": "346395BC5CE6566F000447439C0EE9B0",
+              "requires": [
+                "346395BC5CD5471B00036A08C4BEFB18"
+              ]
+            },
+            {
+              "element": "346395BC5CE6566F0004474517A88EEF",
+              "requires": [
+                "346395BC5CE6566F000447439C0EE9B0"
+              ]
+            },
+            {
+              "element": "346395BC5CE6566F000447479ABF06C0",
+              "requires": [
+                "346395BC5CE6566F0004474517A88EEF"
+              ]
+            },
+            {
+              "element": "346395BC5CE6566F00044749FC355D39",
+              "requires": [
+                "346395BC5CE6566F000447479ABF06C0"
+              ]
+            },
+            {
+              "element": "346395BC5E16E88A000FD909800789C3",
+              "requires": []
+            }
+          ]
+        },
+        {
+          "index": 9,
+          "row": 0,
+          "column": 5,
+          "levels": [
+            {
+              "element": "346395BC5CD560740004F31D12BEC6A5",
+              "requires": [
+                "346395BC5CDD431D00036802E4E0E5C2"
+              ]
+            }
+          ]
+        },
+        {
+          "index": 10,
+          "row": 5,
+          "column": 0,
+          "levels": [
+            {
+              "element": "346395BC5CD564B70006C87C9FC78EDA",
+              "requires": [
+                "346395BC5CD3DD2A000440CB2518E49E"
+              ]
+            }
+          ]
+        },
+        {
+          "index": 11,
+          "row": 4,
+          "column": 2,
+          "levels": [
+            {
+              "element": "346395BC5CDE710C000368D20F732AFB",
+              "requires": []
+            }
+          ]
+        },
+        {
+          "index": 12,
+          "row": 5,
+          "column": 1,
+          "levels": [
+            {
+              "element": "346395BC5CD3DD2A000440C75837D20A",
+              "requires": [
+                "346395BC5CDE710C000368D20F732AFB"
+              ]
+            },
+            {
+              "element": "346395BC5CD3DD2A000440C92B5E4F3E",
+              "requires": [
+                "346395BC5CD3DD2A000440C75837D20A"
+              ]
+            },
+            {
+              "element": "346395BC5CD3DD2A000440CB2518E49E",
+              "requires": [
+                "346395BC5CD3DD2A000440C92B5E4F3E"
+              ]
+            }
+          ]
+        },
+        {
+          "index": 13,
+          "row": 5,
+          "column": 3,
+          "levels": [
+            {
+              "element": "346395BC5CD3DD2A000440CDF3DB725E",
+              "requires": [
+                "346395BC5CDE710C000368D20F732AFB"
+              ]
+            },
+            {
+              "element": "346395BC5CD3DD2A000440CF1C9AF82B",
+              "requires": [
+                "346395BC5CD3DD2A000440CDF3DB725E"
+              ]
+            },
+            {
+              "element": "346395BC5CD3DD2A000440D131A75DF0",
+              "requires": [
+                "346395BC5CD3DD2A000440CF1C9AF82B"
+              ]
+            }
+          ]
+        },
+        {
+          "index": 14,
+          "row": 3,
+          "column": 1,
+          "levels": [
+            {
+              "element": "346395BC5CD3DD2A000440D322D00589",
+              "requires": [
+                "346395BC5CDE710C000368D20F732AFB"
+              ]
+            },
+            {
+              "element": "346395BC5CD3DD2A000440D504D0CE2D",
+              "requires": [
+                "346395BC5CD3DD2A000440D322D00589"
+              ]
+            },
+            {
+              "element": "346395BC5CD3DD2A000440D7483988A6",
+              "requires": [
+                "346395BC5CD3DD2A000440D504D0CE2D"
+              ]
+            }
+          ]
+        },
+        {
+          "index": 15,
+          "row": 5,
+          "column": 2,
+          "levels": [
+            {
+              "element": "346395BC5CD3DD2A000440DD92FEA282",
+              "requires": [
+                "346395BC5CDE710C000368D20F732AFB"
+              ]
+            },
+            {
+              "element": "346395BC5CD3DD2A000440DFD0E884E4",
+              "requires": [
+                "346395BC5CD3DD2A000440DD92FEA282"
+              ]
+            },
+            {
+              "element": "346395BC5CD3DD2A000440E15E4C1417",
+              "requires": [
+                "346395BC5CD3DD2A000440DFD0E884E4"
+              ]
+            }
+          ]
+        },
+        {
+          "index": 16,
+          "row": 4,
+          "column": 1,
+          "levels": [
+            {
+              "element": "346395BC5CD3DD2A000440E34AB643D5",
+              "requires": [
+                "346395BC5CDE710C000368D20F732AFB"
+              ]
+            },
+            {
+              "element": "346395BC5CD3DD2A000440E547CE2FB7",
+              "requires": [
+                "346395BC5CD3DD2A000440E34AB643D5"
+              ]
+            },
+            {
+              "element": "346395BC5CD3DD2A000440E7085E7E4A",
+              "requires": [
+                "346395BC5CD3DD2A000440E547CE2FB7"
+              ]
+            }
+          ]
+        },
+        {
+          "index": 17,
+          "row": 3,
+          "column": 2,
+          "levels": [
+            {
+              "element": "346395BC5CD3DE6800036864FBC9B32F",
+              "requires": [
+                "346395BC5CDE710C000368D20F732AFB"
+              ]
+            },
+            {
+              "element": "346395BC5CD3DE6800036865EF07474F",
+              "requires": [
+                "346395BC5CD3DE6800036864FBC9B32F"
+              ]
+            },
+            {
+              "element": "346395BC5CD3DE6800036866BB887284",
+              "requires": [
+                "346395BC5CD3DE6800036865EF07474F"
+              ]
+            }
+          ]
+        },
+        {
+          "index": 18,
+          "row": 4,
+          "column": 3,
+          "levels": [
+            {
+              "element": "346395BC5CD3DD2A000440D95FCB13AF",
+              "requires": [
+                "346395BC5CDE710C000368D20F732AFB"
+              ]
+            },
+            {
+              "element": "346395BC5CD3DD2A000440DB08A6DFB9",
+              "requires": [
+                "346395BC5CD3DD2A000440D95FCB13AF"
+              ]
+            },
+            {
+              "element": "346395BC5CE645FA00044A3468D8A294",
+              "requires": [
+                "346395BC5CD3DD2A000440DB08A6DFB9"
+              ]
+            }
+          ]
+        },
+        {
+          "index": 19,
+          "row": 4,
+          "column": 5,
+          "levels": [
+            {
+              "element": "346395BC5CDD431D00036800249DD5B3",
+              "requires": []
+            }
+          ]
+        },
+        {
+          "index": 20,
+          "row": 5,
+          "column": 5,
+          "levels": [
+            {
+              "element": "346395BC5CDD431D0003680115B9213A",
+              "requires": [
+                "346395BC5CDD431D00036800249DD5B3"
+              ]
+            }
+          ]
+        },
+        {
+          "index": 21,
+          "row": 1,
+          "column": 4,
+          "levels": [
+            {
+              "element": "346395BC5CDD431D00036802E4E0E5C2",
+              "requires": []
+            },
+            {
+              "element": "346395BC5CDD431D00036803A3367FAA",
+              "requires": []
+            },
+            {
+              "element": "346395BC5CDD431D0003680469CC1632",
+              "requires": []
+            }
+          ]
+        },
+        {
+          "index": 22,
+          "row": 4,
+          "column": 6,
+          "levels": [
+            {
+              "element": "346395BC5CDEBD3200085156091DAAC4",
+              "requires": [
+                "346395BC5CDD431D00036800249DD5B3"
+              ]
+            }
+          ]
+        },
+        {
+          "index": 23,
+          "row": 0,
+          "column": 4,
+          "levels": [
+            {
+              "element": "346395BC5CE2725A00047C39C4DFD58C",
+              "requires": [
+                "346395BC5CDD431D00036802E4E0E5C2"
+              ]
+            },
+            {
+              "element": "346395BC5CE2752C0004CEE7ACC25EDF",
+              "requires": [
+                "346395BC5CE2725A00047C39C4DFD58C"
+              ]
+            },
+            {
+              "element": "346395BC5CE2752C0004CEE9926A5CB3",
+              "requires": [
+                "346395BC5CE2752C0004CEE7ACC25EDF"
+              ]
+            }
+          ]
+        },
+        {
+          "index": 24,
+          "row": 5,
+          "column": 6,
+          "levels": [
+            {
+              "element": "346395BC5CE28E1F00036778605696A5",
+              "requires": [
+                "346395BC5CDD431D00036800249DD5B3"
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": {
+        "346395BC5CC2C09F0003617687A67733": {
+          "cost": 0,
+          "role": "signature",
+          "uid": "028DB20A5CA4B93C000352E84077D974"
+        },
+        "346395BC5CC2C22F000362D4DF12B092": {
+          "cost": 3,
+          "role": "grenade",
+          "uid": "346395BC5CCC091F00169FB76E502FBB",
+          "name": {
+            "guid": "346395BC5CCC091F00169FB5521AA8EE",
+            "zh": "镇暴泡沫手雷",
+            "en": "Riot Foam Grenade"
+          },
+          "description": "镇暴泡沫手雷可以诱捕敌人。",
+          "asset_ref": "specialization-grenade-grenade-foam"
+        },
+        "346395BC5CD281720003728E803B0D04": {
+          "cost": 0,
+          "role": "talent",
+          "uid": "346395BC5CD18C95000892890E97C744"
+        },
+        "346395BC5CE297D90003774B88D68AEE": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "346395BC5CE297B70003761AF5876351"
+        },
+        "346395BC5CD28B22000374988F9DC688": {
+          "cost": 10,
+          "role": "talent",
+          "uid": "346395BC5CE24FE700036A430D3AAC31"
+        },
+        "346395BC5CD28B220003749A8CE64FF5": {
+          "cost": 10,
+          "role": "talent",
+          "uid": "346395BC5CE2504800036B9EDBBA94A2"
+        },
+        "346395BC5CD28B220003749CC6B68337": {
+          "cost": 10,
+          "role": "talent",
+          "uid": "346395BC5CE2508B00036C4D70C8A7B1"
+        },
+        "346395BC5CD28B220003749E13B68F99": {
+          "cost": 10,
+          "role": "talent",
+          "uid": "346395BC5CE2509F00036CFC2F558144"
+        },
+        "346395BC5CD3ECBB000446F79260D0DA": {
+          "cost": 5,
+          "role": "skill",
+          "uid": "F34855CA5CC1641200032E52CFEAEFE0",
+          "family": "skill_family:d165bd135b7557f20001cecd33a2a42b"
+        },
+        "346395BC5CE3AA2000036C3F68FCDB85": {
+          "cost": 3,
+          "role": "skill_mod",
+          "uid": "346395BC5CE2BF6100047110C586D680",
+          "description": "提升女妖混乱效果持续时间的改造模块。",
+          "asset_ref": "specialization-skill-mod-skill-category-pulse",
+          "family": "skill_family:d165bd135b7557f20001cecd33a2a42b"
+        },
+        "346395BC5CE3AA2000036C41399C14BE": {
+          "cost": 3,
+          "role": "skill_mod",
+          "uid": "346395BC5CE2BEF7000470605C5A0197",
+          "description": "提升女妖效果范围的改造模块。",
+          "asset_ref": "specialization-skill-mod-skill-category-pulse",
+          "family": "skill_family:d165bd135b7557f20001cecd33a2a42b"
+        },
+        "346395BC5CD5471B00036A08C4BEFB18": {
+          "cost": 5,
+          "role": "sidearm",
+          "uid": "346395BC5CD5465C000367F05F9E8BDC",
+          "description": "9mm 美军标配手枪，其简约且符合人体工学的设计使它具有惊人的制止力。",
+          "asset_ref": "specialization-sidearm-gunner-sig-sauer"
+        },
+        "346395BC5CE6566F000447439C0EE9B0": {
+          "cost": 1,
+          "role": "sidearm",
+          "uid": "346395BC5CE65689000447F756103727",
+          "level_text": "等级 32 升级"
+        },
+        "346395BC5CE6566F0004474517A88EEF": {
+          "cost": 1,
+          "role": "sidearm",
+          "uid": "346395BC5CE65696000448A68DA856A6",
+          "level_text": "等级 34 升级"
+        },
+        "346395BC5CE6566F000447479ABF06C0": {
+          "cost": 1,
+          "role": "sidearm",
+          "uid": "346395BC5CE656A2000449555E27FE2E",
+          "level_text": "等级 36 升级"
+        },
+        "346395BC5CE6566F00044749FC355D39": {
+          "cost": 1,
+          "role": "sidearm",
+          "uid": "346395BC5CE656AE00044A041BEE8EBA",
+          "level_text": "等级 38 升级"
+        },
+        "346395BC5E16E88A000FD909800789C3": {
+          "cost": 1,
+          "role": "sidearm",
+          "uid": "346395BC5E16E838000FD60E1C504A61",
+          "level_text": "等级 40 升级"
+        },
+        "346395BC5CD560740004F31D12BEC6A5": {
+          "cost": 3,
+          "role": "talent",
+          "uid": "346395BC5CD55F190004E9D17F7CAB60"
+        },
+        "346395BC5CD564B70006C87C9FC78EDA": {
+          "cost": 0,
+          "role": "weapon_mod",
+          "uid": "346395BC5CE2B63F00046C5104B52C5B",
+          "name": {
+            "guid": "346395BC5CE2B63E00046C4FCF08643F",
+            "zh": "大型弹袋",
+            "en": "Large Pouch"
+          },
+          "description": "比标准弹袋还大，适用于任何弹链供弹的武器。",
+          "asset_ref": "specialization-weapon-mod-gunner-extended-mag",
+          "bonuses": [
+            {
+              "name": "子弹",
+              "native": "WeaponClipSizeFlatBonus",
+              "value": 50.0
+            }
+          ]
+        },
+        "346395BC5CDE710C000368D20F732AFB": {
+          "cost": 0,
+          "role": "branch",
+          "cap": 45,
+          "name": {
+            "guid": "346395BC5CE7CFF900044101FC774587",
+            "zh": "武器伤害分支",
+            "en": "Weapon Damage Branch"
+          },
+          "description": "升级你的武器，让你的装备配置完美符合需求。此分支节点与每种武器伤害的升级天赋有关。你可以花费在这些天赋上的点数是有限制的，点数限制会显示在此节点上。"
+        },
+        "346395BC5CD3DD2A000440C75837D20A": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC1E4DF0002E51A2D979CAA"
+        },
+        "346395BC5CD3DD2A000440C92B5E4F3E": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC1E57D0002E51DC528F62C"
+        },
+        "346395BC5CD3DD2A000440CB2518E49E": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC1E5B60002E520255BFB86"
+        },
+        "346395BC5CD3DD2A000440CDF3DB725E": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC70182000305AB8A052B76"
+        },
+        "346395BC5CD3DD2A000440CF1C9AF82B": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC70234000305AE7B033781"
+        },
+        "346395BC5CD3DD2A000440D131A75DF0": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC7024C000305B158A375DB"
+        },
+        "346395BC5CD3DD2A000440D322D00589": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BBCAC640002CFCFE23FA832"
+        },
+        "346395BC5CD3DD2A000440D504D0CE2D": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BBCAC720002CFD2BB2EC1B8"
+        },
+        "346395BC5CD3DD2A000440D7483988A6": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BBCAC7E0002CFD5312CBB4E"
+        },
+        "346395BC5CD3DD2A000440DD92FEA282": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC87F8C0003062D351C8196"
+        },
+        "346395BC5CD3DD2A000440DFD0E884E4": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC8816C0003063027AFAC18"
+        },
+        "346395BC5CD3DD2A000440E15E4C1417": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC88186000306335014B1CA"
+        },
+        "346395BC5CD3DD2A000440E34AB643D5": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC8392D0002FF79A11185B5"
+        },
+        "346395BC5CD3DD2A000440E547CE2FB7": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC83D110003041D161B9CAE"
+        },
+        "346395BC5CD3DD2A000440E7085E7E4A": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC83D2600030420E23740B2"
+        },
+        "346395BC5CD3DE6800036864FBC9B32F": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "346395BC5CD3E82B00044641E42E0A9B"
+        },
+        "346395BC5CD3DE6800036865EF07474F": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "346395BC5CD3E9FB0003699EDD0B8090"
+        },
+        "346395BC5CD3DE6800036866BB887284": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "346395BC5CD3EA4900036AF9AE5964C8"
+        },
+        "346395BC5CD3DD2A000440D95FCB13AF": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC7083A0002F9F8A9F99FA2"
+        },
+        "346395BC5CD3DD2A000440DB08A6DFB9": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC708720002F9FB8B789BEB"
+        },
+        "346395BC5CE645FA00044A3468D8A294": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC708820002F9FE566461D6"
+        },
+        "346395BC5CDD431D00036800249DD5B3": {
+          "cost": 10,
+          "role": "talent",
+          "uid": "346395BC5CDD445300036967374A9C84"
+        },
+        "346395BC5CDD431D0003680115B9213A": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "346395BC5CDD65F900027644CBCBEA7F"
+        },
+        "346395BC5CDD431D00036802E4E0E5C2": {
+          "cost": 3,
+          "role": "talent",
+          "uid": "346395BC5CDEAF730010E3F3F96026C6"
+        },
+        "346395BC5CDD431D00036803A3367FAA": {
+          "cost": 3,
+          "role": "talent",
+          "uid": "346395BC5CDEAFA70010E5503A4AF1B2"
+        },
+        "346395BC5CDD431D0003680469CC1632": {
+          "cost": 6,
+          "role": "talent",
+          "uid": "346395BC5CDEAFD40010E758AFE41DF6"
+        },
+        "346395BC5CDEBD3200085156091DAAC4": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "346395BC5CDEB84600084EA0A9F8B3B9"
+        },
+        "346395BC5CE2725A00047C39C4DFD58C": {
+          "cost": 3,
+          "role": "talent",
+          "uid": "346395BC5CE274BA0004CAD5AB051938"
+        },
+        "346395BC5CE2752C0004CEE7ACC25EDF": {
+          "cost": 3,
+          "role": "talent",
+          "uid": "346395BC5CE274CF0004CB85B365B5EE"
+        },
+        "346395BC5CE2752C0004CEE9926A5CB3": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "346395BC5CE274E60004CCE12597CBBE"
+        },
+        "346395BC5CE28E1F00036778605696A5": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "346395BC5D8A24370003878739B97D8F"
+        }
+      }
+    },
+    {
+      "uid": "346395BC5D0A379900038CEFACEF046A",
+      "source": "hunter/game system data/juice/playerspecializations/playerspecialization_technician.mplayerspecialization",
+      "elements_source": "hunter/game system data/juice/playerspecializations/technician_elements.mplayerspecializationelement",
+      "name": {
+        "guid": "346395BC5D0A379900038CECD9920F4C",
+        "zh": "技师",
+        "en": "Technician"
+      },
+      "asset_ref": "skill-specialization-spec-05",
+      "cap": 165,
+      "slots": [
+        {
+          "index": 0,
+          "row": 0,
+          "column": 0,
+          "levels": [
+            {
+              "element": "346395BC5D0A3BCE00038DF0722D2305",
+              "requires": []
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "row": 1,
+          "column": 3,
+          "levels": [
+            {
+              "element": "346395BC5D0A3BCE00038DF1394C5EE5",
+              "requires": []
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "row": 2,
+          "column": 2,
+          "levels": [
+            {
+              "element": "346395BC5D0A3BCE00038DF2EDBEC029",
+              "requires": []
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "row": 2,
+          "column": 1,
+          "levels": [
+            {
+              "element": "346395BC5D0A3BCE00038DF329B29C98",
+              "requires": [
+                "346395BC5D0A3BCE00038DF2EDBEC029"
+              ]
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "row": 1,
+          "column": 2,
+          "levels": [
+            {
+              "element": "346395BC5D0A3BCE00038DF4329CA7A0",
+              "requires": [
+                "346395BC5D0A3BCE00038DF2EDBEC029"
+              ]
+            },
+            {
+              "element": "346395BC5D0A3BCE00038DF5697C6C60",
+              "requires": []
+            },
+            {
+              "element": "346395BC5D0A3BCE00038DF672D856EE",
+              "requires": []
+            },
+            {
+              "element": "346395BC5D0A3BCE00038DF7CF335271",
+              "requires": []
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "row": 5,
+          "column": 6,
+          "levels": [
+            {
+              "element": "346395BC5D0A3D2200038F436A73D0FF",
+              "requires": [
+                "346395BC5D0A3BCE00038E02881BCDFD"
+              ]
+            }
+          ]
+        },
+        {
+          "index": 6,
+          "row": 4,
+          "column": 2,
+          "levels": [
+            {
+              "element": "346395BC5D0A3D2200038F451E16A07F",
+              "requires": []
+            }
+          ]
+        },
+        {
+          "index": 7,
+          "row": 5,
+          "column": 1,
+          "levels": [
+            {
+              "element": "346395BC5D0A3D2200038F46155C1DE1",
+              "requires": [
+                "346395BC5D0A3D2200038F451E16A07F"
+              ]
+            },
+            {
+              "element": "346395BC5D0A3D2200038F484A612978",
+              "requires": []
+            },
+            {
+              "element": "346395BC5D0A3D2200038F4A1499D7DC",
+              "requires": []
+            }
+          ]
+        },
+        {
+          "index": 8,
+          "row": 5,
+          "column": 3,
+          "levels": [
+            {
+              "element": "346395BC5D0A3D2200038F4C50B77F13",
+              "requires": [
+                "346395BC5D0A3D2200038F451E16A07F"
+              ]
+            },
+            {
+              "element": "346395BC5D0A3D2200038F4E90E72E4B",
+              "requires": []
+            },
+            {
+              "element": "346395BC5D0A3D2200038F509D8CC5E9",
+              "requires": []
+            }
+          ]
+        },
+        {
+          "index": 9,
+          "row": 3,
+          "column": 1,
+          "levels": [
+            {
+              "element": "346395BC5D0A3D2200038F52AF8EBF7F",
+              "requires": [
+                "346395BC5D0A3D2200038F451E16A07F"
+              ]
+            },
+            {
+              "element": "346395BC5D0A3D2200038F5461D502C0",
+              "requires": []
+            },
+            {
+              "element": "346395BC5D0A3D2200038F562FB88808",
+              "requires": []
+            }
+          ]
+        },
+        {
+          "index": 10,
+          "row": 5,
+          "column": 2,
+          "levels": [
+            {
+              "element": "346395BC5D0A3D2200038F5E5BA61CEC",
+              "requires": [
+                "346395BC5D0A3D2200038F451E16A07F"
+              ]
+            },
+            {
+              "element": "346395BC5D0A3D2200038F60BD718B87",
+              "requires": []
+            },
+            {
+              "element": "346395BC5D0A3D2200038F62760A4B62",
+              "requires": []
+            }
+          ]
+        },
+        {
+          "index": 11,
+          "row": 4,
+          "column": 1,
+          "levels": [
+            {
+              "element": "346395BC5D0A3D2200038F6404C60CCE",
+              "requires": [
+                "346395BC5D0A3D2200038F451E16A07F"
+              ]
+            },
+            {
+              "element": "346395BC5D0A3D2200038F663E274AB6",
+              "requires": []
+            },
+            {
+              "element": "346395BC5D0A3D2200038F68EB2A6EEA",
+              "requires": []
+            }
+          ]
+        },
+        {
+          "index": 12,
+          "row": 3,
+          "column": 2,
+          "levels": [
+            {
+              "element": "346395BC5D0A3D360003906EBD124C2C",
+              "requires": [
+                "346395BC5D0A3D2200038F451E16A07F"
+              ]
+            },
+            {
+              "element": "346395BC5D0A3D3600039070F879B1E4",
+              "requires": []
+            },
+            {
+              "element": "346395BC5D0A3D360003907219C5C043",
+              "requires": []
+            }
+          ]
+        },
+        {
+          "index": 13,
+          "row": 4,
+          "column": 3,
+          "levels": [
+            {
+              "element": "346395BC5D0A3D2200038F581533B2D8",
+              "requires": [
+                "346395BC5D0A3D2200038F451E16A07F"
+              ]
+            },
+            {
+              "element": "346395BC5D0A3D2200038F5AB65B8CB1",
+              "requires": []
+            },
+            {
+              "element": "346395BC5D0A3D2200038F5C291CA4EB",
+              "requires": []
+            }
+          ]
+        },
+        {
+          "index": 14,
+          "row": 1,
+          "column": 4,
+          "levels": [
+            {
+              "element": "346395BC5D0A3BCE00038E03B3F2EA09",
+              "requires": []
+            }
+          ]
+        },
+        {
+          "index": 15,
+          "row": 0,
+          "column": 5,
+          "levels": [
+            {
+              "element": "346395BC5D0A3BCE00038E00E20B98D9",
+              "requires": [
+                "346395BC5D0A3BCE00038E03B3F2EA09"
+              ]
+            }
+          ]
+        },
+        {
+          "index": 16,
+          "row": 4,
+          "column": 6,
+          "levels": [
+            {
+              "element": "346395BC5D2460BF00052C0599D0C13F",
+              "requires": [
+                "346395BC5D0A3BCE00038E02881BCDFD"
+              ]
+            }
+          ]
+        },
+        {
+          "index": 17,
+          "row": 4,
+          "column": 7,
+          "levels": [
+            {
+              "element": "346395BC5D0A3BCE00038E053B3EFFB8",
+              "requires": [
+                "346395BC5D2460BF00052C0599D0C13F"
+              ]
+            }
+          ]
+        },
+        {
+          "index": 18,
+          "row": 3,
+          "column": 6,
+          "levels": [
+            {
+              "element": "346395BC5D245D59000526FB884E8A01",
+              "requires": [
+                "346395BC5D2460BF00052C0599D0C13F"
+              ]
+            }
+          ]
+        },
+        {
+          "index": 19,
+          "row": 4,
+          "column": 5,
+          "levels": [
+            {
+              "element": "346395BC5D0A3BCE00038E02881BCDFD",
+              "requires": []
+            }
+          ]
+        },
+        {
+          "index": 20,
+          "row": 5,
+          "column": 5,
+          "levels": [
+            {
+              "element": "346395BC5D0A3E8C0003926E9577877B",
+              "requires": [
+                "346395BC5D0A3BCE00038E02881BCDFD"
+              ]
+            }
+          ]
+        },
+        {
+          "index": 21,
+          "row": 2,
+          "column": 5,
+          "levels": [
+            {
+              "element": "346395BC5D0A3BCE00038DF818454D90",
+              "requires": []
+            }
+          ]
+        },
+        {
+          "index": 22,
+          "row": 0,
+          "column": 4,
+          "levels": [
+            {
+              "element": "346395BC5D0A3BCE00038E040D8161FE",
+              "requires": [
+                "346395BC5D0A3BCE00038E03B3F2EA09"
+              ]
+            },
+            {
+              "element": "346395BC5D0B2A240003915CDB0FA6AA",
+              "requires": []
+            },
+            {
+              "element": "346395BC5D0B2A240003915D98BEE947",
+              "requires": []
+            },
+            {
+              "element": "346395BC5D0B2B70000393651818F257",
+              "requires": []
+            }
+          ]
+        },
+        {
+          "index": 23,
+          "row": 3,
+          "column": 0,
+          "levels": [
+            {
+              "element": "346395BC5D0A3BCE00038E01C63E16E0",
+              "requires": [
+                "346395BC5D0A3D2200038F562FB88808"
+              ]
+            }
+          ]
+        },
+        {
+          "index": 24,
+          "row": 4,
+          "column": 4,
+          "levels": [
+            {
+              "element": "346395BC5D0A3BCE00038DFB77FA18EC",
+              "requires": []
+            },
+            {
+              "element": "346395BC5D0A3BCE00038DFC45E1F24E",
+              "requires": []
+            },
+            {
+              "element": "346395BC5D0A3BCE00038DFD56CE5BFB",
+              "requires": []
+            },
+            {
+              "element": "346395BC5D0A3BCE00038DFE0FA83872",
+              "requires": []
+            },
+            {
+              "element": "346395BC5D0A3BCE00038DFFA8327C13",
+              "requires": []
+            },
+            {
+              "element": "346395BC5E16E702000E3F047CD92AF5",
+              "requires": []
+            }
+          ]
+        },
+        {
+          "index": 25,
+          "row": 2,
+          "column": 6,
+          "levels": [
+            {
+              "element": "346395BC5D0A3BCE00038DF992D03D94",
+              "requires": [
+                "346395BC5D0A3BCE00038DF818454D90"
+              ]
+            }
+          ]
+        },
+        {
+          "index": 26,
+          "row": 2,
+          "column": 7,
+          "levels": [
+            {
+              "element": "346395BC5D0A3BCE00038DFA220F6606",
+              "requires": [
+                "346395BC5D0A3BCE00038DF992D03D94"
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": {
+        "346395BC5D0A3BCE00038DF0722D2305": {
+          "cost": 0,
+          "role": "signature",
+          "uid": "48B41A535D1B250E0013B51CD3EA47E8"
+        },
+        "346395BC5D0A3BCE00038DF1394C5EE5": {
+          "cost": 3,
+          "role": "grenade",
+          "uid": "886631C55AA12F7A0000666D67BF9315",
+          "name": {
+            "guid": "886631C55AF97F91000BEBE4C566E197",
+            "zh": "电磁脉冲手雷",
+            "en": "EMP Grenade"
+          },
+          "description": "电磁脉冲手雷可对有效范围内的所有电子能力造成<color name=\"orange\">干扰</color>。",
+          "asset_ref": "specialization-grenade-grenade-emp"
+        },
+        "346395BC5D0A3BCE00038DF2EDBEC029": {
+          "cost": 0,
+          "role": "talent",
+          "uid": "346395BC5D0B2DE800039D6FAACAEB67"
+        },
+        "346395BC5D0A3BCE00038DF329B29C98": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "346395BC5D1C679700038FF4D1AE61D2"
+        },
+        "346395BC5D0A3BCE00038DF4329CA7A0": {
+          "cost": 10,
+          "role": "talent",
+          "uid": "346395BC5D19CCE700055160655C7BFF"
+        },
+        "346395BC5D0A3BCE00038DF5697C6C60": {
+          "cost": 10,
+          "role": "talent",
+          "uid": "346395BC5D19CD1D0005525FECE94B12"
+        },
+        "346395BC5D0A3BCE00038DF672D856EE": {
+          "cost": 10,
+          "role": "talent",
+          "uid": "346395BC5D19CD340005535ECB1C85AA"
+        },
+        "346395BC5D0A3BCE00038DF7CF335271": {
+          "cost": 10,
+          "role": "talent",
+          "uid": "346395BC5D19CD4B0005545DF16D23F3"
+        },
+        "346395BC5D0A3D2200038F436A73D0FF": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "346395BC5D8A24370003878739B97D8F"
+        },
+        "346395BC5D0A3D2200038F451E16A07F": {
+          "cost": 0,
+          "role": "branch",
+          "cap": 45,
+          "name": {
+            "guid": "346395BC5D0A3CC600038F1D8CE4B7BB",
+            "zh": "武器伤害分支",
+            "en": "Weapon Damage Branch"
+          },
+          "description": "升级你的武器，让你的装备配置完美符合需求。此分支节点与每种武器伤害的升级天赋有关。你可以花费在这些天赋上的点数有限，点数限制会显示在此节点上。"
+        },
+        "346395BC5D0A3D2200038F46155C1DE1": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC1E4DF0002E51A2D979CAA"
+        },
+        "346395BC5D0A3D2200038F484A612978": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC1E57D0002E51DC528F62C"
+        },
+        "346395BC5D0A3D2200038F4A1499D7DC": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC1E5B60002E520255BFB86"
+        },
+        "346395BC5D0A3D2200038F4C50B77F13": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC70182000305AB8A052B76"
+        },
+        "346395BC5D0A3D2200038F4E90E72E4B": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC70234000305AE7B033781"
+        },
+        "346395BC5D0A3D2200038F509D8CC5E9": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC7024C000305B158A375DB"
+        },
+        "346395BC5D0A3D2200038F52AF8EBF7F": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BBCAC640002CFCFE23FA832"
+        },
+        "346395BC5D0A3D2200038F5461D502C0": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BBCAC720002CFD2BB2EC1B8"
+        },
+        "346395BC5D0A3D2200038F562FB88808": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BBCAC7E0002CFD5312CBB4E"
+        },
+        "346395BC5D0A3D2200038F5E5BA61CEC": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC87F8C0003062D351C8196"
+        },
+        "346395BC5D0A3D2200038F60BD718B87": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC8816C0003063027AFAC18"
+        },
+        "346395BC5D0A3D2200038F62760A4B62": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC88186000306335014B1CA"
+        },
+        "346395BC5D0A3D2200038F6404C60CCE": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC8392D0002FF79A11185B5"
+        },
+        "346395BC5D0A3D2200038F663E274AB6": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC83D110003041D161B9CAE"
+        },
+        "346395BC5D0A3D2200038F68EB2A6EEA": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC83D2600030420E23740B2"
+        },
+        "346395BC5D0A3D360003906EBD124C2C": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "346395BC5CD3E82B00044641E42E0A9B"
+        },
+        "346395BC5D0A3D3600039070F879B1E4": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "346395BC5CD3E9FB0003699EDD0B8090"
+        },
+        "346395BC5D0A3D360003907219C5C043": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "346395BC5CD3EA4900036AF9AE5964C8"
+        },
+        "346395BC5D0A3D2200038F581533B2D8": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC7083A0002F9F8A9F99FA2"
+        },
+        "346395BC5D0A3D2200038F5AB65B8CB1": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC708720002F9FB8B789BEB"
+        },
+        "346395BC5D0A3D2200038F5C291CA4EB": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC708820002F9FE566461D6"
+        },
+        "346395BC5D0A3BCE00038E03B3F2EA09": {
+          "cost": 13,
+          "role": "talent",
+          "uid": "346395BC5D0B2CB9000395695AA13C6A"
+        },
+        "346395BC5D0A3BCE00038E00E20B98D9": {
+          "cost": 3,
+          "role": "talent",
+          "uid": "346395BC5D1C982D00077436C82DBB96"
+        },
+        "346395BC5D2460BF00052C0599D0C13F": {
+          "cost": 0,
+          "role": "branch",
+          "cap": 5,
+          "name": {
+            "guid": null,
+            "zh": null,
+            "en": null
+          },
+          "description": null
+        },
+        "346395BC5D0A3BCE00038E053B3EFFB8": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "346395BC5D24606000052907EEAF3157"
+        },
+        "346395BC5D245D59000526FB884E8A01": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "346395BC5D24604C0005280841702E4D"
+        },
+        "346395BC5D0A3BCE00038E02881BCDFD": {
+          "cost": 10,
+          "role": "talent",
+          "uid": "346395BC5D24796B00037A5E5039C54A"
+        },
+        "346395BC5D0A3E8C0003926E9577877B": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "346395BC5D25CCB200038064F34DAB42"
+        },
+        "346395BC5D0A3BCE00038DF818454D90": {
+          "cost": 5,
+          "role": "skill",
+          "uid": "6F1AA5285D1472CF0003A1604D1BDF27",
+          "family": "skill_family:d165bd135b7558980001ced5cbddc34c"
+        },
+        "346395BC5D0A3BCE00038E040D8161FE": {
+          "cost": 2,
+          "role": "talent",
+          "uid": "346395BC5D4C068C0004FD8DB38E6D9C"
+        },
+        "346395BC5D0B2A240003915CDB0FA6AA": {
+          "cost": 2,
+          "role": "talent",
+          "uid": "346395BC5D4C08A80005076B0281D799"
+        },
+        "346395BC5D0B2A240003915D98BEE947": {
+          "cost": 3,
+          "role": "talent",
+          "uid": "346395BC5D4C08C100050967C08B2F7F"
+        },
+        "346395BC5D0B2B70000393651818F257": {
+          "cost": 3,
+          "role": "talent",
+          "uid": "346395BC5D4C08E700050C5F6A19912E"
+        },
+        "346395BC5D0A3BCE00038E01C63E16E0": {
+          "cost": 0,
+          "role": "weapon_mod",
+          "uid": "346395BC5D4C0E18000536782439EDEF",
+          "name": {
+            "guid": "346395BC5D4C0E18000536768ACBDD21",
+            "zh": "连锁激光瞄准器",
+            "en": "Linked Laser Pointer"
+          },
+          "description": "可对瞄准目标发出脉冲的技师激光瞄准器。\n适用长型导轨的下枪管配件。",
+          "asset_ref": "specialization-weapon-mod-mod-underbarrel",
+          "bonuses": []
+        },
+        "346395BC5D0A3BCE00038DFB77FA18EC": {
+          "cost": 5,
+          "role": "sidearm",
+          "uid": "346395BC5D6633540003897CB8045913",
+          "description": "如果你不想在性能和抑制效果之间取舍，这把内置抑制器的 9mm 手枪就是你最好的选择。大型弹匣和因为内置抑制器而加重的枪管能将后座力最小化，使其成为一把精准的武器。",
+          "asset_ref": "specialization-sidearm-technician-silencerco"
+        },
+        "346395BC5D0A3BCE00038DFC45E1F24E": {
+          "cost": 1,
+          "role": "sidearm",
+          "uid": "346395BC5D66684F00038634B6E7DC1E",
+          "level_text": "等级 32 升级"
+        },
+        "346395BC5D0A3BCE00038DFD56CE5BFB": {
+          "cost": 1,
+          "role": "sidearm",
+          "uid": "346395BC5D66686500038750E9BB71D2",
+          "level_text": "等级 34 升级"
+        },
+        "346395BC5D0A3BCE00038DFE0FA83872": {
+          "cost": 1,
+          "role": "sidearm",
+          "uid": "346395BC5D666884000389847B46BC4B",
+          "level_text": "等级 36 升级"
+        },
+        "346395BC5D0A3BCE00038DFFA8327C13": {
+          "cost": 1,
+          "role": "sidearm",
+          "uid": "346395BC5D66689C00038AA024EEC217",
+          "level_text": "等级 38 升级"
+        },
+        "346395BC5E16E702000E3F047CD92AF5": {
+          "cost": 1,
+          "role": "sidearm",
+          "uid": "346395BC5E16E6A3000DF5763AA09C0D",
+          "level_text": "等级 40 升级"
+        },
+        "346395BC5D0A3BCE00038DF992D03D94": {
+          "cost": 3,
+          "role": "skill_mod",
+          "uid": "346395BC5D764FEA000CCB1C20783F5E",
+          "description": "提升蜂窝技能范围的改造模块。",
+          "asset_ref": "specialization-skill-mod-skill-category-hive",
+          "family": "skill_family:d165bd135b7558980001ced5cbddc34c"
+        },
+        "346395BC5D0A3BCE00038DFA220F6606": {
+          "cost": 3,
+          "role": "skill_mod",
+          "uid": "346395BC5D764E700009C90C6F33270B",
+          "description": "提升蜂窝技能恢复率的改造模块。",
+          "asset_ref": "specialization-skill-mod-skill-category-hive",
+          "family": "skill_family:d165bd135b7558980001ced5cbddc34c"
+        }
+      }
+    },
+    {
+      "uid": "5D4179F15AB8BE5E000525BA4972A14E",
+      "source": "hunter/game system data/juice/playerspecializations/playerspecialization_demolitionist.mplayerspecialization",
+      "elements_source": "hunter/game system data/juice/playerspecializations/demolistionist_elements.mplayerspecializationelement",
+      "name": {
+        "guid": "5D4179F15AB8BE5E000525B6EADE0AE2",
+        "zh": "爆破专家",
+        "en": "Demolitionist"
+      },
+      "asset_ref": "skill-specialization-spec-01",
+      "cap": 165,
+      "slots": [
+        {
+          "index": 0,
+          "row": 0,
+          "column": 0,
+          "levels": [
+            {
+              "element": "5348798C5B9A78790002A160F9FA3499",
+              "requires": []
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "row": 1,
+          "column": 3,
+          "levels": [
+            {
+              "element": "5348798C5B9A78900002A161A5E6DEA2",
+              "requires": []
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "row": 2,
+          "column": 2,
+          "levels": [
+            {
+              "element": "5348798C5B9A78C70002A1622747681A",
+              "requires": []
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "row": 2,
+          "column": 1,
+          "levels": [
+            {
+              "element": "5D4179F15BC7074E0002F9F029697480",
+              "requires": [
+                "5348798C5B9A78C70002A1622747681A"
+              ]
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "row": 0,
+          "column": 5,
+          "levels": [
+            {
+              "element": "5348798C5B9A792C0002A16A186DB5C4",
+              "requires": [
+                "5D4179F15BC1F2A80002E52DB6C06303"
+              ]
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "row": 2,
+          "column": 5,
+          "levels": [
+            {
+              "element": "5348798C5B9A78C70002A163E3E4801D",
+              "requires": []
+            }
+          ]
+        },
+        {
+          "index": 6,
+          "row": 1,
+          "column": 4,
+          "levels": [
+            {
+              "element": "5D4179F15BC1F2A80002E52DB6C06303",
+              "requires": []
+            },
+            {
+              "element": "5D4179F15BC1F2A80002E52FCA0506AB",
+              "requires": []
+            },
+            {
+              "element": "5D4179F15BC1F2A80002E531989DE748",
+              "requires": []
+            }
+          ]
+        },
+        {
+          "index": 7,
+          "row": 1,
+          "column": 2,
+          "levels": [
+            {
+              "element": "5D4179F15BC1FD110002E5206D483261",
+              "requires": [
+                "5348798C5B9A78C70002A1622747681A"
+              ]
+            },
+            {
+              "element": "5D4179F15BC1FD110002E522D38DFA76",
+              "requires": []
+            },
+            {
+              "element": "5D4179F15BC1FD110002E524FEB29DE1",
+              "requires": []
+            },
+            {
+              "element": "5D4179F15BC1FD110002E525857A08C2",
+              "requires": []
+            }
+          ]
+        },
+        {
+          "index": 8,
+          "row": 4,
+          "column": 5,
+          "levels": [
+            {
+              "element": "5D4179F15BC5B3D20002E62FE99B73D1",
+              "requires": []
+            }
+          ]
+        },
+        {
+          "index": 9,
+          "row": 5,
+          "column": 5,
+          "levels": [
+            {
+              "element": "5D4179F15BC6F4A00003059145B62E28",
+              "requires": [
+                "5D4179F15BC5B3D20002E62FE99B73D1"
+              ]
+            }
+          ]
+        },
+        {
+          "index": 10,
+          "row": 5,
+          "column": 6,
+          "levels": [
+            {
+              "element": "5D4179F15BC6FED10003059A23118092",
+              "requires": [
+                "5D4179F15BC5B3D20002E62FE99B73D1"
+              ]
+            }
+          ]
+        },
+        {
+          "index": 11,
+          "row": 4,
+          "column": 6,
+          "levels": [
+            {
+              "element": "5D4179F15BC700EA000305A67CBAEE27",
+              "requires": [
+                "5D4179F15BC5B3D20002E62FE99B73D1"
+              ]
+            }
+          ]
+        },
+        {
+          "index": 12,
+          "row": 0,
+          "column": 3,
+          "levels": [
+            {
+              "element": "5D4179F15BC706630002F9E7728EDF05",
+              "requires": [
+                "5D4179F15BC1F2A80002E52DB6C06303"
+              ]
+            }
+          ]
+        },
+        {
+          "index": 13,
+          "row": 5,
+          "column": 4,
+          "levels": [
+            {
+              "element": "5D4179F15BC709920002FA08D1BCE5D8",
+              "requires": [
+                "5D4179F15BC7028D000305B8345683CC"
+              ]
+            }
+          ]
+        },
+        {
+          "index": 14,
+          "row": 2,
+          "column": 6,
+          "levels": [
+            {
+              "element": "346395BC5C459A68000540708637A4FF",
+              "requires": [
+                "5348798C5B9A78C70002A163E3E4801D"
+              ]
+            }
+          ]
+        },
+        {
+          "index": 15,
+          "row": 2,
+          "column": 7,
+          "levels": [
+            {
+              "element": "346395BC5C459A680005407258C91EE4",
+              "requires": [
+                "346395BC5C459A68000540708637A4FF"
+              ]
+            }
+          ]
+        },
+        {
+          "index": 16,
+          "row": 4,
+          "column": 4,
+          "levels": [
+            {
+              "element": "5D4179F15BC707EB0002F9F48DCD1721",
+              "requires": []
+            },
+            {
+              "element": "346395BC5CE667C100036EAEB6113EF4",
+              "requires": []
+            },
+            {
+              "element": "346395BC5CE667C100036EB02F3DB72C",
+              "requires": []
+            },
+            {
+              "element": "346395BC5CE667C100036EB2D753C6B8",
+              "requires": []
+            },
+            {
+              "element": "346395BC5CE667C100036EB4B62DCCC3",
+              "requires": []
+            },
+            {
+              "element": "346395BC5E16E1110003A8603ECBDD0F",
+              "requires": []
+            }
+          ]
+        },
+        {
+          "index": 17,
+          "row": 3,
+          "column": 5,
+          "levels": [
+            {
+              "element": "346395BC5C5D7A41000351BF75761611",
+              "requires": []
+            }
+          ]
+        },
+        {
+          "index": 18,
+          "row": 4,
+          "column": 2,
+          "levels": [
+            {
+              "element": "346395BC5CE3E4D6000468FE547E06DE",
+              "requires": []
+            }
+          ]
+        },
+        {
+          "index": 19,
+          "row": 4,
+          "column": 3,
+          "levels": [
+            {
+              "element": "5D4179F15BC709120002FA01B6878F63",
+              "requires": [
+                "346395BC5CE3E4D6000468FE547E06DE"
+              ]
+            },
+            {
+              "element": "5D4179F15BC709120002FA03BA14506A",
+              "requires": []
+            },
+            {
+              "element": "346395BC5CE648F100044CBF53B0CC13",
+              "requires": [
+                "5D4179F15BC709120002FA03BA14506A"
+              ]
+            }
+          ]
+        },
+        {
+          "index": 20,
+          "row": 5,
+          "column": 3,
+          "levels": [
+            {
+              "element": "5D4179F15BC7026E000305B3154772AF",
+              "requires": [
+                "346395BC5CE3E4D6000468FE547E06DE"
+              ]
+            },
+            {
+              "element": "5D4179F15BC7028D000305B6891CD5FD",
+              "requires": [
+                "5D4179F15BC7026E000305B3154772AF"
+              ]
+            },
+            {
+              "element": "5D4179F15BC7028D000305B8345683CC",
+              "requires": [
+                "5D4179F15BC7028D000305B6891CD5FD"
+              ]
+            }
+          ]
+        },
+        {
+          "index": 21,
+          "row": 5,
+          "column": 1,
+          "levels": [
+            {
+              "element": "5D4179F15BC1F18E0002E523AADBE5CB",
+              "requires": [
+                "346395BC5CE3E4D6000468FE547E06DE"
+              ]
+            },
+            {
+              "element": "5D4179F15BC1F18E0002E525F0C23A16",
+              "requires": [
+                "5D4179F15BC1F18E0002E523AADBE5CB"
+              ]
+            },
+            {
+              "element": "5D4179F15BC1F2A80002E52BCBD7B413",
+              "requires": [
+                "5D4179F15BC1F18E0002E525F0C23A16"
+              ]
+            }
+          ]
+        },
+        {
+          "index": 22,
+          "row": 4,
+          "column": 1,
+          "levels": [
+            {
+              "element": "346395BC5CE3E4D6000468FFAE078375",
+              "requires": [
+                "346395BC5CE3E4D6000468FE547E06DE"
+              ]
+            },
+            {
+              "element": "346395BC5CE3E4D6000469003F87C77B",
+              "requires": [
+                "346395BC5CE3E4D6000468FFAE078375"
+              ]
+            },
+            {
+              "element": "346395BC5CE3E4D6000469014158C50A",
+              "requires": [
+                "346395BC5CE3E4D6000469003F87C77B"
+              ]
+            }
+          ]
+        },
+        {
+          "index": 23,
+          "row": 5,
+          "column": 2,
+          "levels": [
+            {
+              "element": "346395BC5CE3E4D600046902E5B47309",
+              "requires": [
+                "346395BC5CE3E4D6000468FE547E06DE"
+              ]
+            },
+            {
+              "element": "346395BC5CE3E4D600046903773A58E1",
+              "requires": [
+                "346395BC5CE3E4D600046902E5B47309"
+              ]
+            },
+            {
+              "element": "346395BC5CE3E4D6000469047687F562",
+              "requires": [
+                "346395BC5CE3E4D600046903773A58E1"
+              ]
+            }
+          ]
+        },
+        {
+          "index": 24,
+          "row": 3,
+          "column": 1,
+          "levels": [
+            {
+              "element": "346395BC5CE3E5A3000469CD2A4F2AFF",
+              "requires": [
+                "346395BC5CE3E4D6000468FE547E06DE"
+              ]
+            },
+            {
+              "element": "346395BC5CE3E5A3000469CEBCD22726",
+              "requires": [
+                "346395BC5CE3E5A3000469CD2A4F2AFF"
+              ]
+            },
+            {
+              "element": "346395BC5CE3E5A3000469CF6C02AA41",
+              "requires": [
+                "346395BC5CE3E5A3000469CEBCD22726"
+              ]
+            }
+          ]
+        },
+        {
+          "index": 25,
+          "row": 3,
+          "column": 2,
+          "levels": [
+            {
+              "element": "346395BC5CE3E5A3000469D08F24CC7D",
+              "requires": [
+                "346395BC5CE3E4D6000468FE547E06DE"
+              ]
+            },
+            {
+              "element": "346395BC5CE3E5A3000469D1DC6F17B4",
+              "requires": [
+                "346395BC5CE3E5A3000469D08F24CC7D"
+              ]
+            },
+            {
+              "element": "346395BC5CE3E5A3000469D2F1A9F008",
+              "requires": [
+                "346395BC5CE3E5A3000469D1DC6F17B4"
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": {
+        "5348798C5B9A78790002A160F9FA3499": {
+          "cost": 0,
+          "role": "signature",
+          "uid": "5D4179F15A01A5AF0001DE8980D6ADD7"
+        },
+        "5348798C5B9A78900002A161A5E6DEA2": {
+          "cost": 3,
+          "role": "grenade",
+          "uid": "657B159558D3A04F000038A4610135A5",
+          "name": {
+            "guid": "886631C55AF989BE00145E06BDD0970D",
+            "zh": "破片手雷",
+            "en": "Fragmentation Grenade"
+          },
+          "description": "破片手雷能对目标造成伤害，并使目标<color name=\"orange\">出血</color>。",
+          "asset_ref": "specialization-grenade-grenade-frag"
+        },
+        "5348798C5B9A78C70002A1622747681A": {
+          "cost": 0,
+          "role": "talent",
+          "uid": "5D4179F15AB8C079000525D85D2F4862"
+        },
+        "5D4179F15BC7074E0002F9F029697480": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC7074A0002F9EE645E7B8E"
+        },
+        "5348798C5B9A792C0002A16A186DB5C4": {
+          "cost": 3,
+          "role": "talent",
+          "uid": "5D4179F15AB8DC8C000525EEAB7B7FA5"
+        },
+        "5348798C5B9A78C70002A163E3E4801D": {
+          "cost": 5,
+          "role": "skill",
+          "uid": "5B17B22F5B33581A000A22055992A22E",
+          "family": "skill_family:d165bd135b7558880001ced3c626b1ff"
+        },
+        "5D4179F15BC1F2A80002E52DB6C06303": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC1DF0D0002E50E927F6996"
+        },
+        "5D4179F15BC1F2A80002E52FCA0506AB": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC1E0060002E511BC802778"
+        },
+        "5D4179F15BC1F2A80002E531989DE748": {
+          "cost": 8,
+          "role": "talent",
+          "uid": "5D4179F15BC1E1FF0002E5151E4BDA41"
+        },
+        "5D4179F15BC1FD110002E5206D483261": {
+          "cost": 10,
+          "role": "talent",
+          "uid": "346395BC5C6BC7BD000357D231DAFEB3"
+        },
+        "5D4179F15BC1FD110002E522D38DFA76": {
+          "cost": 10,
+          "role": "talent",
+          "uid": "346395BC5C6BC7D2000358B5FFB88AA7"
+        },
+        "5D4179F15BC1FD110002E524FEB29DE1": {
+          "cost": 10,
+          "role": "talent",
+          "uid": "346395BC5C6BC7E100035998C7C10EEC"
+        },
+        "5D4179F15BC1FD110002E525857A08C2": {
+          "cost": 10,
+          "role": "talent",
+          "uid": "346395BC5C6BC7F900035A7B1AD135F2"
+        },
+        "5D4179F15BC5B3D20002E62FE99B73D1": {
+          "cost": 10,
+          "role": "talent",
+          "uid": "5D4179F15BC5B3330002E62C66BABB65"
+        },
+        "5D4179F15BC6F4A00003059145B62E28": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "346395BC5D8A24370003878739B97D8F"
+        },
+        "5D4179F15BC6FED10003059A23118092": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC6F54E0003059806D774E9"
+        },
+        "5D4179F15BC700EA000305A67CBAEE27": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC70057000305A2D006838B"
+        },
+        "5D4179F15BC706630002F9E7728EDF05": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC704660002F9E4D23910A8"
+        },
+        "5D4179F15BC709920002FA08D1BCE5D8": {
+          "cost": 0,
+          "role": "weapon_mod",
+          "uid": "4CDCE5B25B7D7E3C0001EC03D6ECAB73",
+          "name": {
+            "guid": "4CDCE5B25B7E80950001ECC12D816B51",
+            "zh": "小型激光瞄准器",
+            "en": "Small Laser Pointer"
+          },
+          "description": "适用于短型与长型导轨的下枪管配件。",
+          "asset_ref": "specialization-weapon-mod-demolitionist-laser-pointer",
+          "bonuses": [
+            {
+              "name": "暴击机率",
+              "native": "WeaponCriticalHitChanceFlatBonus",
+              "value": 0.07
+            }
+          ]
+        },
+        "346395BC5C459A68000540708637A4FF": {
+          "cost": 3,
+          "role": "skill_mod",
+          "uid": "346395BC5C4598D8000538394057674E",
+          "description": "提升机枪塔弹药数的改造模块。",
+          "asset_ref": "specialization-skill-mod-skill-category-turret",
+          "family": "skill_family:d165bd135b7558880001ced3c626b1ff"
+        },
+        "346395BC5C459A680005407258C91EE4": {
+          "cost": 3,
+          "role": "skill_mod",
+          "uid": "346395BC5C45995C00053A1D4F20A875",
+          "description": "提升机枪塔伤害的改造模块。",
+          "asset_ref": "specialization-skill-mod-skill-category-turret",
+          "family": "skill_family:d165bd135b7558880001ced3c626b1ff"
+        },
+        "5D4179F15BC707EB0002F9F48DCD1721": {
+          "cost": 5,
+          "role": "sidearm",
+          "uid": "5D4179F1577CE6400001444E51AC864D",
+          "description": "一把火力强大的 .357 麦格农左轮手枪。独特的低枪管设计，使子弹从旋转弹巢底部击发，使它拥有这类武器中鲜少具备的平衡性。",
+          "asset_ref": "specialization-sidearm-demolitionist-rhino"
+        },
+        "346395BC5CE667C100036EAEB6113EF4": {
+          "cost": 1,
+          "role": "sidearm",
+          "uid": "346395BC5CE6668C00036938B8209749",
+          "level_text": "等级 32 升级"
+        },
+        "346395BC5CE667C100036EB02F3DB72C": {
+          "cost": 1,
+          "role": "sidearm",
+          "uid": "346395BC5CE6671100036A953C055E19",
+          "level_text": "等级 34 升级"
+        },
+        "346395BC5CE667C100036EB2D753C6B8": {
+          "cost": 1,
+          "role": "sidearm",
+          "uid": "346395BC5CE6673600036BF260F2BC6E",
+          "level_text": "等级 36 升级"
+        },
+        "346395BC5CE667C100036EB4B62DCCC3": {
+          "cost": 1,
+          "role": "sidearm",
+          "uid": "346395BC5CE6675300036D4F82D77E91",
+          "level_text": "等级 38 升级"
+        },
+        "346395BC5E16E1110003A8603ECBDD0F": {
+          "cost": 1,
+          "role": "sidearm",
+          "uid": "346395BC5E16DF2E0003A658EE2BB80C",
+          "level_text": "等级 40 升级"
+        },
+        "346395BC5C5D7A41000351BF75761611": {
+          "cost": 0,
+          "role": "outfit",
+          "uid": "341E860F5BF8164400033B820D58A448",
+          "name": {
+            "guid": "341E860F5BF8164400033B817D124DFD",
+            "zh": "爆破专家制服",
+            "en": "Demolitionist Uniform"
+          },
+          "asset_ref": "specialization-outfit-vanity-outfit"
+        },
+        "346395BC5CE3E4D6000468FE547E06DE": {
+          "cost": 0,
+          "role": "branch",
+          "cap": 45,
+          "name": {
+            "guid": "346395BC5CE7CFE7000440F87ACB9787",
+            "zh": "武器伤害分支",
+            "en": "Weapon Damage Branch"
+          },
+          "description": "升级你的武器，让你的装备配置完美符合需求。此分支节点与每种武器伤害的升级天赋有关。你可以花费在这些天赋上的点数是有限制的，点数限制会显示在此节点上。"
+        },
+        "5D4179F15BC709120002FA01B6878F63": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC7083A0002F9F8A9F99FA2"
+        },
+        "5D4179F15BC709120002FA03BA14506A": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC708720002F9FB8B789BEB"
+        },
+        "346395BC5CE648F100044CBF53B0CC13": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC708820002F9FE566461D6"
+        },
+        "5D4179F15BC7026E000305B3154772AF": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC70182000305AB8A052B76"
+        },
+        "5D4179F15BC7028D000305B6891CD5FD": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC70234000305AE7B033781"
+        },
+        "5D4179F15BC7028D000305B8345683CC": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC7024C000305B158A375DB"
+        },
+        "5D4179F15BC1F18E0002E523AADBE5CB": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC1E4DF0002E51A2D979CAA"
+        },
+        "5D4179F15BC1F18E0002E525F0C23A16": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC1E57D0002E51DC528F62C"
+        },
+        "5D4179F15BC1F2A80002E52BCBD7B413": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC1E5B60002E520255BFB86"
+        },
+        "346395BC5CE3E4D6000468FFAE078375": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC8392D0002FF79A11185B5"
+        },
+        "346395BC5CE3E4D6000469003F87C77B": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC83D110003041D161B9CAE"
+        },
+        "346395BC5CE3E4D6000469014158C50A": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC83D2600030420E23740B2"
+        },
+        "346395BC5CE3E4D600046902E5B47309": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC87F8C0003062D351C8196"
+        },
+        "346395BC5CE3E4D600046903773A58E1": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC8816C0003063027AFAC18"
+        },
+        "346395BC5CE3E4D6000469047687F562": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC88186000306335014B1CA"
+        },
+        "346395BC5CE3E5A3000469CD2A4F2AFF": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BBCAC640002CFCFE23FA832"
+        },
+        "346395BC5CE3E5A3000469CEBCD22726": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BBCAC720002CFD2BB2EC1B8"
+        },
+        "346395BC5CE3E5A3000469CF6C02AA41": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BBCAC7E0002CFD5312CBB4E"
+        },
+        "346395BC5CE3E5A3000469D08F24CC7D": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "346395BC5CD3E82B00044641E42E0A9B"
+        },
+        "346395BC5CE3E5A3000469D1DC6F17B4": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "346395BC5CD3E9FB0003699EDD0B8090"
+        },
+        "346395BC5CE3E5A3000469D2F1A9F008": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "346395BC5CD3EA4900036AF9AE5964C8"
+        }
+      }
+    },
+    {
+      "uid": "5D4179F15ABB46D3000066CD81115529",
+      "source": "hunter/game system data/juice/playerspecializations/playerspecialization_survivalist.mplayerspecialization",
+      "elements_source": "hunter/game system data/juice/playerspecializations/survivalist_elements.mplayerspecializationelement",
+      "name": {
+        "guid": "5D4179F15ABB46D3000066C9472667C5",
+        "zh": "生存专家",
+        "en": "Survivalist"
+      },
+      "asset_ref": "skill-specialization-spec-02",
+      "cap": 165,
+      "slots": [
+        {
+          "index": 0,
+          "row": 0,
+          "column": 0,
+          "levels": [
+            {
+              "element": "5348798C5B9A8AE40002A16B10C45395",
+              "requires": []
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "row": 1,
+          "column": 3,
+          "levels": [
+            {
+              "element": "5348798C5B9A8AE40002A16DF44C968A",
+              "requires": []
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "row": 2,
+          "column": 2,
+          "levels": [
+            {
+              "element": "5348798C5B9A8C460002A18C24A512DF",
+              "requires": []
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "row": 2,
+          "column": 1,
+          "levels": [
+            {
+              "element": "5D4179F15BC8310A0002FF5A985FBCA0",
+              "requires": [
+                "5348798C5B9A8C460002A18C24A512DF"
+              ]
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "row": 2,
+          "column": 5,
+          "levels": [
+            {
+              "element": "5348798C5B9A8C460002A18E92BA2491",
+              "requires": []
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "row": 0,
+          "column": 5,
+          "levels": [
+            {
+              "element": "5348798C5B9A8C460002A18F907F878E",
+              "requires": [
+                "346395BC5C46E48A00036336087CCCB1"
+              ]
+            }
+          ]
+        },
+        {
+          "index": 6,
+          "row": 1,
+          "column": 2,
+          "levels": [
+            {
+              "element": "5D4179F15BC831F00002FF60111A8373",
+              "requires": [
+                "5348798C5B9A8C460002A18C24A512DF"
+              ]
+            },
+            {
+              "element": "5D4179F15BC831F00002FF628C44E39D",
+              "requires": []
+            },
+            {
+              "element": "5D4179F15BC8321C0002FF640D5B855B",
+              "requires": []
+            },
+            {
+              "element": "5D4179F15BC8321C0002FF6609C6D921",
+              "requires": []
+            }
+          ]
+        },
+        {
+          "index": 7,
+          "row": 4,
+          "column": 2,
+          "levels": [
+            {
+              "element": "5D4179F15BC83D6E000304245E6341A8",
+              "requires": []
+            },
+            {
+              "element": "5D4179F15BC83D6E00030426F1283C40",
+              "requires": []
+            },
+            {
+              "element": "5D4179F15BC83D6E00030428FE58B072",
+              "requires": []
+            }
+          ]
+        },
+        {
+          "index": 8,
+          "row": 4,
+          "column": 5,
+          "levels": [
+            {
+              "element": "5D4179F15BC8543D0002FF7C61D57933",
+              "requires": []
+            }
+          ]
+        },
+        {
+          "index": 9,
+          "row": 4,
+          "column": 0,
+          "levels": [
+            {
+              "element": "5D4179F15BC852BD0002FF47C57B24D1",
+              "requires": [
+                "5D4179F15BC83D6E00030428FE58B072"
+              ]
+            }
+          ]
+        },
+        {
+          "index": 10,
+          "row": 5,
+          "column": 5,
+          "levels": [
+            {
+              "element": "5D4179F15BC853240002FF603BE04B47",
+              "requires": [
+                "5D4179F15BC8543D0002FF7C61D57933"
+              ]
+            }
+          ]
+        },
+        {
+          "index": 11,
+          "row": 4,
+          "column": 6,
+          "levels": [
+            {
+              "element": "5D4179F15BC8866E00030645EAA5F7AF",
+              "requires": [
+                "5D4179F15BC8543D0002FF7C61D57933"
+              ]
+            }
+          ]
+        },
+        {
+          "index": 12,
+          "row": 5,
+          "column": 6,
+          "levels": [
+            {
+              "element": "5D4179F15BC838810002FF70CD9BD909",
+              "requires": [
+                "5D4179F15BC8543D0002FF7C61D57933"
+              ]
+            }
+          ]
+        },
+        {
+          "index": 13,
+          "row": 2,
+          "column": 6,
+          "levels": [
+            {
+              "element": "346395BC5C459A1600053CE5C7AACC55",
+              "requires": [
+                "5348798C5B9A8C460002A18E92BA2491"
+              ]
+            }
+          ]
+        },
+        {
+          "index": 14,
+          "row": 2,
+          "column": 7,
+          "levels": [
+            {
+              "element": "346395BC5C459A1600053CE7C6595A60",
+              "requires": [
+                "346395BC5C459A1600053CE5C7AACC55"
+              ]
+            }
+          ]
+        },
+        {
+          "index": 15,
+          "row": 1,
+          "column": 4,
+          "levels": [
+            {
+              "element": "346395BC5C46E48A00036336087CCCB1",
+              "requires": []
+            },
+            {
+              "element": "346395BC5C46E48A00036338A22BB7E0",
+              "requires": []
+            },
+            {
+              "element": "346395BC5C46E48A0003633A4BD99B97",
+              "requires": []
+            }
+          ]
+        },
+        {
+          "index": 16,
+          "row": 0,
+          "column": 4,
+          "levels": [
+            {
+              "element": "346395BC5C46E48A0003633C6C574D61",
+              "requires": [
+                "346395BC5C46E48A00036336087CCCB1"
+              ]
+            },
+            {
+              "element": "346395BC5C46E48A0003633E38BE2395",
+              "requires": []
+            },
+            {
+              "element": "346395BC5C46E48A000363409EFA7E01",
+              "requires": []
+            }
+          ]
+        },
+        {
+          "index": 17,
+          "row": 4,
+          "column": 4,
+          "levels": [
+            {
+              "element": "5D4179F15BC83E2D0003042E6CBE279D",
+              "requires": []
+            },
+            {
+              "element": "346395BC5CE67E9200045201B98F495C",
+              "requires": []
+            },
+            {
+              "element": "346395BC5CE67E92000452035A0A5797",
+              "requires": []
+            },
+            {
+              "element": "346395BC5CE67E92000452059D447A90",
+              "requires": []
+            },
+            {
+              "element": "346395BC5CE67E9200045207C9AA90BF",
+              "requires": []
+            },
+            {
+              "element": "346395BC5E16E972000FE5E98123546F",
+              "requires": []
+            }
+          ]
+        },
+        {
+          "index": 18,
+          "row": 3,
+          "column": 5,
+          "levels": [
+            {
+              "element": "346395BC5C5D7E80000442C71C693D0E",
+              "requires": []
+            }
+          ]
+        },
+        {
+          "index": 19,
+          "row": 4,
+          "column": 2,
+          "levels": [
+            {
+              "element": "346395BC5CE4076200046BFD0761B481",
+              "requires": []
+            }
+          ]
+        },
+        {
+          "index": 20,
+          "row": 4,
+          "column": 3,
+          "levels": [
+            {
+              "element": "5D4179F15BC854ED0002FF91C2B36E03",
+              "requires": [
+                "346395BC5CE4076200046BFD0761B481"
+              ]
+            },
+            {
+              "element": "5D4179F15BC854ED0002FF93BFE9456B",
+              "requires": [
+                "5D4179F15BC854ED0002FF91C2B36E03"
+              ]
+            },
+            {
+              "element": "346395BC5CE64A3D00045454FEE9F681",
+              "requires": [
+                "5D4179F15BC854ED0002FF93BFE9456B"
+              ]
+            }
+          ]
+        },
+        {
+          "index": 21,
+          "row": 5,
+          "column": 2,
+          "levels": [
+            {
+              "element": "5D4179F15BC881BD0003063769A76F3F",
+              "requires": [
+                "346395BC5CE4076200046BFD0761B481"
+              ]
+            },
+            {
+              "element": "5D4179F15BC881BD00030639DC52CB50",
+              "requires": [
+                "5D4179F15BC881BD0003063769A76F3F"
+              ]
+            },
+            {
+              "element": "5D4179F15BC881BD0003063B52F6029F",
+              "requires": [
+                "5D4179F15BC881BD00030639DC52CB50"
+              ]
+            }
+          ]
+        },
+        {
+          "index": 22,
+          "row": 5,
+          "column": 1,
+          "levels": [
+            {
+              "element": "346395BC5CE4076200046C043BB77594",
+              "requires": [
+                "346395BC5CE4076200046BFD0761B481"
+              ]
+            },
+            {
+              "element": "346395BC5CE4076200046C06F58ACCEE",
+              "requires": [
+                "346395BC5CE4076200046C043BB77594"
+              ]
+            },
+            {
+              "element": "346395BC5CE4076200046C08C3DF30D9",
+              "requires": [
+                "346395BC5CE4076200046C06F58ACCEE"
+              ]
+            }
+          ]
+        },
+        {
+          "index": 23,
+          "row": 5,
+          "column": 3,
+          "levels": [
+            {
+              "element": "346395BC5CE4076200046C0AD2283FDA",
+              "requires": [
+                "346395BC5CE4076200046BFD0761B481"
+              ]
+            },
+            {
+              "element": "346395BC5CE4076200046C0C8CDC17EF",
+              "requires": [
+                "346395BC5CE4076200046C0AD2283FDA"
+              ]
+            },
+            {
+              "element": "346395BC5CE4076200046C0E5DB8057A",
+              "requires": [
+                "346395BC5CE4076200046C0C8CDC17EF"
+              ]
+            }
+          ]
+        },
+        {
+          "index": 24,
+          "row": 4,
+          "column": 1,
+          "levels": [
+            {
+              "element": "5D4179F15BC83D6E000304245E6341A8",
+              "requires": [
+                "346395BC5CE4076200046BFD0761B481"
+              ]
+            },
+            {
+              "element": "5D4179F15BC83D6E00030426F1283C40",
+              "requires": [
+                "5D4179F15BC83D6E000304245E6341A8"
+              ]
+            },
+            {
+              "element": "5D4179F15BC83D6E00030428FE58B072",
+              "requires": [
+                "5D4179F15BC83D6E00030426F1283C40"
+              ]
+            }
+          ]
+        },
+        {
+          "index": 25,
+          "row": 3,
+          "column": 2,
+          "levels": [
+            {
+              "element": "346395BC5CE4092A00056613113CEA36",
+              "requires": [
+                "346395BC5CE4076200046BFD0761B481"
+              ]
+            },
+            {
+              "element": "346395BC5CE4092A00056615BCBAE767",
+              "requires": [
+                "346395BC5CE4092A00056613113CEA36"
+              ]
+            },
+            {
+              "element": "346395BC5CE4092A0005661731F2BB7D",
+              "requires": [
+                "346395BC5CE4092A00056615BCBAE767"
+              ]
+            }
+          ]
+        },
+        {
+          "index": 26,
+          "row": 3,
+          "column": 1,
+          "levels": [
+            {
+              "element": "346395BC5CE4076200046BFE60B5FB56",
+              "requires": [
+                "346395BC5CE4076200046BFD0761B481"
+              ]
+            },
+            {
+              "element": "346395BC5CE4076200046C0079415B4F",
+              "requires": [
+                "346395BC5CE4076200046BFE60B5FB56"
+              ]
+            },
+            {
+              "element": "346395BC5CE4076200046C02BC2E0736",
+              "requires": [
+                "346395BC5CE4076200046C0079415B4F"
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": {
+        "5348798C5B9A8AE40002A16B10C45395": {
+          "cost": 0,
+          "role": "signature",
+          "uid": "5D4179F15A141F2B00001CADF3643AF3"
+        },
+        "5348798C5B9A8AE40002A16DF44C968A": {
+          "cost": 3,
+          "role": "grenade",
+          "uid": "886631C55AA12F9A0000667342418ADE",
+          "name": {
+            "guid": "886631C55AF9A1ED001485541413E649",
+            "zh": "燃烧手雷",
+            "en": "Incendiary Grenade"
+          },
+          "description": "燃烧手雷可用来使范围内的目标<color name=\"orange\">燃烧</color>。",
+          "asset_ref": "specialization-grenade-grenade-incendiary"
+        },
+        "5348798C5B9A8C460002A18C24A512DF": {
+          "cost": 0,
+          "role": "talent",
+          "uid": "5D4179F15ABB487D000066DC1AE992E4"
+        },
+        "5D4179F15BC8310A0002FF5A985FBCA0": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC82FF00002FF58D68D2DC7"
+        },
+        "5348798C5B9A8C460002A18E92BA2491": {
+          "cost": 5,
+          "role": "skill",
+          "uid": "F34855CA5A6890F1000146547410BF27",
+          "family": "skill_family:d165bd135b7558a70001ced75543bf3a"
+        },
+        "5348798C5B9A8C460002A18F907F878E": {
+          "cost": 3,
+          "role": "talent",
+          "uid": "5D4179F15BC82EA50002FF53CFE13F0C"
+        },
+        "5D4179F15BC831F00002FF60111A8373": {
+          "cost": 10,
+          "role": "talent",
+          "uid": "346395BC5C6BC81300035B5E51D9F5FC"
+        },
+        "5D4179F15BC831F00002FF628C44E39D": {
+          "cost": 10,
+          "role": "talent",
+          "uid": "346395BC5C6BC82100035C414C84A480"
+        },
+        "5D4179F15BC8321C0002FF640D5B855B": {
+          "cost": 10,
+          "role": "talent",
+          "uid": "346395BC5C6BC83200035D241B1098AA"
+        },
+        "5D4179F15BC8321C0002FF6609C6D921": {
+          "cost": 10,
+          "role": "talent",
+          "uid": "346395BC5C6BC84200035E078C27EF66"
+        },
+        "5D4179F15BC83D6E000304245E6341A8": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC8392D0002FF79A11185B5"
+        },
+        "5D4179F15BC83D6E00030426F1283C40": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC83D110003041D161B9CAE"
+        },
+        "5D4179F15BC83D6E00030428FE58B072": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC83D2600030420E23740B2"
+        },
+        "5D4179F15BC8543D0002FF7C61D57933": {
+          "cost": 10,
+          "role": "talent",
+          "uid": "5D4179F15BC853CD0002FF6F3C6EF436"
+        },
+        "5D4179F15BC852BD0002FF47C57B24D1": {
+          "cost": 0,
+          "role": "weapon_mod",
+          "uid": "4CDCE5B25B7D68560001E83EE014AF17",
+          "name": {
+            "guid": "4CDCE5B25B7E69D90001EC0953A23F4B",
+            "zh": "步兵 5.56 弹匣",
+            "en": "Infantry 5.56 Mag"
+          },
+          "description": "适用于 5.56 突击型武器的定制弹匣。",
+          "asset_ref": "specialization-weapon-mod-survivalist-infantry-mag",
+          "bonuses": [
+            {
+              "name": "有效射程",
+              "native": "WeaponRangeOptimalModBonus",
+              "value": 0.7
+            }
+          ]
+        },
+        "5D4179F15BC853240002FF603BE04B47": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "346395BC5D8A24370003878739B97D8F"
+        },
+        "5D4179F15BC8866E00030645EAA5F7AF": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC882310003064220FEF481"
+        },
+        "5D4179F15BC838810002FF70CD9BD909": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC833610002FF6EB4B12EEE"
+        },
+        "346395BC5C459A1600053CE5C7AACC55": {
+          "cost": 3,
+          "role": "skill_mod",
+          "uid": "346395BC5C4597860005358053D3903E",
+          "description": "增加追踪地雷生命值的改造模块。",
+          "asset_ref": "specialization-skill-mod-skill-category-seeker-mine",
+          "family": "skill_family:d165bd135b7558a70001ced75543bf3a"
+        },
+        "346395BC5C459A1600053CE7C6595A60": {
+          "cost": 3,
+          "role": "skill_mod",
+          "uid": "346395BC5C4596A9000532C1B14AE1F5",
+          "description": "提升追踪地雷治疗的改造模块。",
+          "asset_ref": "specialization-skill-mod-skill-category-seeker-mine",
+          "family": "skill_family:d165bd135b7558a70001ced75543bf3a"
+        },
+        "346395BC5C46E48A00036336087CCCB1": {
+          "cost": 3,
+          "role": "talent",
+          "uid": "346395BC5C46DEBD0003535857E81D9A"
+        },
+        "346395BC5C46E48A00036338A22BB7E0": {
+          "cost": 3,
+          "role": "talent",
+          "uid": "346395BC5C46DEE4000355FCFA2C89C6"
+        },
+        "346395BC5C46E48A0003633A4BD99B97": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "346395BC5C46DEF3000356E032E07661"
+        },
+        "346395BC5C46E48A0003633C6C574D61": {
+          "cost": 3,
+          "role": "talent",
+          "uid": "346395BC5C46DF94000359856EAECE14"
+        },
+        "346395BC5C46E48A0003633E38BE2395": {
+          "cost": 3,
+          "role": "talent",
+          "uid": "346395BC5C46E1E400035EC88062C8F8"
+        },
+        "346395BC5C46E48A000363409EFA7E01": {
+          "cost": 6,
+          "role": "talent",
+          "uid": "346395BC5C46E20A0003616B7ACB01E3"
+        },
+        "5D4179F15BC83E2D0003042E6CBE279D": {
+          "cost": 5,
+          "role": "sidearm",
+          "uid": "5D4179F15BF7FE01000D6F587295DDE1",
+          "description": "D50 是一款火力强大但不失精确度的手枪，使用 .44 麦格农子弹并具备一个光学仪器插槽，可供额外改造。",
+          "asset_ref": "specialization-sidearm-survivalist-d50"
+        },
+        "346395BC5CE67E9200045201B98F495C": {
+          "cost": 1,
+          "role": "sidearm",
+          "uid": "346395BC5CE67DDF00044C84ECC27B81",
+          "level_text": "等级 32 升级"
+        },
+        "346395BC5CE67E92000452035A0A5797": {
+          "cost": 1,
+          "role": "sidearm",
+          "uid": "346395BC5CE67E0000044DE1AE95949A",
+          "level_text": "等级 34 升级"
+        },
+        "346395BC5CE67E92000452059D447A90": {
+          "cost": 1,
+          "role": "sidearm",
+          "uid": "346395BC5CE67E1300044F3E14285BE7",
+          "level_text": "等级 36 升级"
+        },
+        "346395BC5CE67E9200045207C9AA90BF": {
+          "cost": 1,
+          "role": "sidearm",
+          "uid": "346395BC5CE67E290004509BCD23A6A4",
+          "level_text": "等级 38 升级"
+        },
+        "346395BC5E16E972000FE5E98123546F": {
+          "cost": 1,
+          "role": "sidearm",
+          "uid": "346395BC5E16E93B000FE2EEBEB33788",
+          "level_text": "等级 40 升级"
+        },
+        "346395BC5C5D7E80000442C71C693D0E": {
+          "cost": 0,
+          "role": "outfit",
+          "uid": "341E860F5BF8162800033B7F1C0ED30A",
+          "name": {
+            "guid": "341E860F5BF8162800033B7E941C84CB",
+            "zh": "生存专家制服",
+            "en": "Survivalist Uniform"
+          },
+          "asset_ref": "specialization-outfit-vanity-outfit"
+        },
+        "346395BC5CE4076200046BFD0761B481": {
+          "cost": 0,
+          "role": "branch",
+          "cap": 45,
+          "name": {
+            "guid": "346395BC5CE7B202000440B9D8AA3FA1",
+            "zh": "武器伤害分支",
+            "en": "Weapon Damage Branch"
+          },
+          "description": "升级你的武器，让你的装备配置完美符合需求。此分支节点与每种武器伤害的升级天赋有关。你可以花费在这些天赋上的点数是有限制的，点数限制会显示在此节点上。"
+        },
+        "5D4179F15BC854ED0002FF91C2B36E03": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC7083A0002F9F8A9F99FA2"
+        },
+        "5D4179F15BC854ED0002FF93BFE9456B": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC708720002F9FB8B789BEB"
+        },
+        "346395BC5CE64A3D00045454FEE9F681": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC708820002F9FE566461D6"
+        },
+        "5D4179F15BC881BD0003063769A76F3F": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC87F8C0003062D351C8196"
+        },
+        "5D4179F15BC881BD00030639DC52CB50": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC8816C0003063027AFAC18"
+        },
+        "5D4179F15BC881BD0003063B52F6029F": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC88186000306335014B1CA"
+        },
+        "346395BC5CE4076200046C043BB77594": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC1E4DF0002E51A2D979CAA"
+        },
+        "346395BC5CE4076200046C06F58ACCEE": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC1E57D0002E51DC528F62C"
+        },
+        "346395BC5CE4076200046C08C3DF30D9": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC1E5B60002E520255BFB86"
+        },
+        "346395BC5CE4076200046C0AD2283FDA": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC70182000305AB8A052B76"
+        },
+        "346395BC5CE4076200046C0C8CDC17EF": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC70234000305AE7B033781"
+        },
+        "346395BC5CE4076200046C0E5DB8057A": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC7024C000305B158A375DB"
+        },
+        "346395BC5CE4092A00056613113CEA36": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "346395BC5CD3E82B00044641E42E0A9B"
+        },
+        "346395BC5CE4092A00056615BCBAE767": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "346395BC5CD3E9FB0003699EDD0B8090"
+        },
+        "346395BC5CE4092A0005661731F2BB7D": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "346395BC5CD3EA4900036AF9AE5964C8"
+        },
+        "346395BC5CE4076200046BFE60B5FB56": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BBCAC640002CFCFE23FA832"
+        },
+        "346395BC5CE4076200046C0079415B4F": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BBCAC720002CFD2BB2EC1B8"
+        },
+        "346395BC5CE4076200046C02BC2E0736": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BBCAC7E0002CFD5312CBB4E"
+        }
+      }
+    },
+    {
+      "uid": "5D4179F15AFD2E67005F48A5D47C660F",
+      "source": "hunter/game system data/juice/playerspecializations/playerspecialization_sharpshooter.mplayerspecialization",
+      "elements_source": "hunter/game system data/juice/playerspecializations/sharpshooter_elements.mplayerspecializationelement",
+      "name": {
+        "guid": "5D4179F15AFD2E67005F48A1F2EFF04D",
+        "zh": "精准射手",
+        "en": "Sharpshooter"
+      },
+      "asset_ref": "skill-specialization-spec-04",
+      "cap": 165,
+      "slots": [
+        {
+          "index": 0,
+          "row": 0,
+          "column": 0,
+          "levels": [
+            {
+              "element": "5348798C5B9A8B3B0002A17613C47DEA",
+              "requires": []
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "row": 3,
+          "column": 0,
+          "levels": [
+            {
+              "element": "5D4179F15BBDDEB70002D78282043AC9",
+              "requires": [
+                "5D4179F15BBCACC80002CFDDD6565CE5"
+              ]
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "row": 1,
+          "column": 3,
+          "levels": [
+            {
+              "element": "5348798C5B9A8B3B0002A178333DF9C9",
+              "requires": []
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "row": 2,
+          "column": 1,
+          "levels": [
+            {
+              "element": "5D4179F15BBC8A8B0002CF9DCD3DC2F2",
+              "requires": [
+                "5348798C5B9A8C460002A18441DEC192"
+              ]
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "row": 2,
+          "column": 2,
+          "levels": [
+            {
+              "element": "5348798C5B9A8C460002A18441DEC192",
+              "requires": []
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "row": 2,
+          "column": 5,
+          "levels": [
+            {
+              "element": "5348798C5B9A8C460002A1869077ED7A",
+              "requires": []
+            }
+          ]
+        },
+        {
+          "index": 6,
+          "row": 0,
+          "column": 5,
+          "levels": [
+            {
+              "element": "5348798C5B9A8C460002A187F0BF3EA8",
+              "requires": [
+                "5348798C5B9A8C460002A18990869649"
+              ]
+            }
+          ]
+        },
+        {
+          "index": 7,
+          "row": 1,
+          "column": 4,
+          "levels": [
+            {
+              "element": "5348798C5B9A8C460002A18990869649",
+              "requires": []
+            },
+            {
+              "element": "5D4179F15BBC744800038E2DAF3A4DCA",
+              "requires": []
+            },
+            {
+              "element": "5D4179F15BBC744800038E2F7B120458",
+              "requires": []
+            },
+            {
+              "element": "5D4179F15BBC744800038E3151D70828",
+              "requires": []
+            },
+            {
+              "element": "5D4179F15BBC744800038E331237E0B4",
+              "requires": []
+            }
+          ]
+        },
+        {
+          "index": 8,
+          "row": 0,
+          "column": 4,
+          "levels": [
+            {
+              "element": "5D4179F15BBDDE690002D77BBF44AF30",
+              "requires": [
+                "5348798C5B9A8C460002A18990869649"
+              ]
+            },
+            {
+              "element": "5D4179F15BBDDE690002D77D5AA6D92F",
+              "requires": []
+            },
+            {
+              "element": "5D4179F15BBDDE690002D77F68693DDA",
+              "requires": []
+            }
+          ]
+        },
+        {
+          "index": 9,
+          "row": 2,
+          "column": 6,
+          "levels": [
+            {
+              "element": "5D4179F15BBDE6370002D7E4619E2CF4",
+              "requires": [
+                "5348798C5B9A8C460002A1869077ED7A"
+              ]
+            }
+          ]
+        },
+        {
+          "index": 10,
+          "row": 2,
+          "column": 7,
+          "levels": [
+            {
+              "element": "5D4179F15BBDE64B0002D7E69B5433BC",
+              "requires": [
+                "5D4179F15BBDE6370002D7E4619E2CF4"
+              ]
+            }
+          ]
+        },
+        {
+          "index": 11,
+          "row": 4,
+          "column": 5,
+          "levels": [
+            {
+              "element": "5D4179F15BBDEBC00002F3FEEEA7B350",
+              "requires": []
+            }
+          ]
+        },
+        {
+          "index": 12,
+          "row": 4,
+          "column": 6,
+          "levels": [
+            {
+              "element": "5D4179F15BBDEE5F0002F40A5819F72C",
+              "requires": [
+                "5D4179F15BBDEBC00002F3FEEEA7B350"
+              ]
+            }
+          ]
+        },
+        {
+          "index": 13,
+          "row": 5,
+          "column": 5,
+          "levels": [
+            {
+              "element": "5D4179F15BBDEE480002F4076EA4CD92",
+              "requires": [
+                "5D4179F15BBDEBC00002F3FEEEA7B350"
+              ]
+            }
+          ]
+        },
+        {
+          "index": 14,
+          "row": 1,
+          "column": 2,
+          "levels": [
+            {
+              "element": "5D4179F15BC1FDDF0002E53018FE4004",
+              "requires": [
+                "5348798C5B9A8C460002A18441DEC192"
+              ]
+            },
+            {
+              "element": "5D4179F15BC1FDDF0002E53243C76583",
+              "requires": []
+            },
+            {
+              "element": "5D4179F15BC1FDDF0002E534BCF037C3",
+              "requires": []
+            },
+            {
+              "element": "5D4179F15BC1FDDF0002E536DAE30E66",
+              "requires": []
+            }
+          ]
+        },
+        {
+          "index": 15,
+          "row": 5,
+          "column": 6,
+          "levels": [
+            {
+              "element": "346395BC5C42F38A000431BE5D70E443",
+              "requires": [
+                "5D4179F15BBDEBC00002F3FEEEA7B350"
+              ]
+            }
+          ]
+        },
+        {
+          "index": 16,
+          "row": 4,
+          "column": 4,
+          "levels": [
+            {
+              "element": "5D4179F15BBDE8420002ED25595BA218",
+              "requires": []
+            },
+            {
+              "element": "346395BC5CE679C10003758E530F0139",
+              "requires": []
+            },
+            {
+              "element": "346395BC5CE679C100037590A3175977",
+              "requires": []
+            },
+            {
+              "element": "346395BC5CE679C10003759205DC5BBF",
+              "requires": []
+            },
+            {
+              "element": "346395BC5CE679C100037594A04B117D",
+              "requires": []
+            },
+            {
+              "element": "346395BC5E16E8F0000FDFF4FD420DD0",
+              "requires": []
+            }
+          ]
+        },
+        {
+          "index": 17,
+          "row": 3,
+          "column": 5,
+          "levels": [
+            {
+              "element": "346395BC5C5D7E2700043D8324B983CB",
+              "requires": []
+            }
+          ]
+        },
+        {
+          "index": 18,
+          "row": 4,
+          "column": 2,
+          "levels": [
+            {
+              "element": "346395BC5CE3F8F900056E463AE481A3",
+              "requires": []
+            }
+          ]
+        },
+        {
+          "index": 19,
+          "row": 3,
+          "column": 1,
+          "levels": [
+            {
+              "element": "5D4179F15BBCACC80002CFD9C4786C4F",
+              "requires": [
+                "346395BC5CE3F8F900056E463AE481A3"
+              ]
+            },
+            {
+              "element": "5D4179F15BBCACC80002CFDB93CD55F4",
+              "requires": [
+                "5D4179F15BBCACC80002CFD9C4786C4F"
+              ]
+            },
+            {
+              "element": "5D4179F15BBCACC80002CFDDD6565CE5",
+              "requires": [
+                "5D4179F15BBCACC80002CFDB93CD55F4"
+              ]
+            }
+          ]
+        },
+        {
+          "index": 20,
+          "row": 5,
+          "column": 1,
+          "levels": [
+            {
+              "element": "346395BC5CE3F7B200056C2E1CE9AEDD",
+              "requires": [
+                "346395BC5CE3F8F900056E463AE481A3"
+              ]
+            },
+            {
+              "element": "346395BC5CE3F7B200056C30BC9AF968",
+              "requires": [
+                "346395BC5CE3F7B200056C2E1CE9AEDD"
+              ]
+            },
+            {
+              "element": "346395BC5CE3F7B200056C321D3F39EE",
+              "requires": [
+                "346395BC5CE3F7B200056C30BC9AF968"
+              ]
+            }
+          ]
+        },
+        {
+          "index": 21,
+          "row": 5,
+          "column": 3,
+          "levels": [
+            {
+              "element": "346395BC5CE3F7B200056C3477FB540D",
+              "requires": [
+                "346395BC5CE3F8F900056E463AE481A3"
+              ]
+            },
+            {
+              "element": "346395BC5CE3F7B200056C365092FA9F",
+              "requires": [
+                "346395BC5CE3F7B200056C3477FB540D"
+              ]
+            },
+            {
+              "element": "346395BC5CE3F7B200056C38EC4E3B50",
+              "requires": [
+                "346395BC5CE3F7B200056C365092FA9F"
+              ]
+            }
+          ]
+        },
+        {
+          "index": 22,
+          "row": 4,
+          "column": 3,
+          "levels": [
+            {
+              "element": "346395BC5CE3F82000056D90AD6251A5",
+              "requires": [
+                "346395BC5CE3F8F900056E463AE481A3"
+              ]
+            },
+            {
+              "element": "346395BC5CE3F82000056D92B3F2908F",
+              "requires": [
+                "346395BC5CE3F82000056D90AD6251A5"
+              ]
+            },
+            {
+              "element": "346395BC5CE649D4000450F424F3024E",
+              "requires": [
+                "346395BC5CE3F82000056D92B3F2908F"
+              ]
+            }
+          ]
+        },
+        {
+          "index": 23,
+          "row": 5,
+          "column": 2,
+          "levels": [
+            {
+              "element": "346395BC5CE3F82000056D947EF01045",
+              "requires": [
+                "346395BC5CE3F8F900056E463AE481A3"
+              ]
+            },
+            {
+              "element": "346395BC5CE3F82000056D96AA7CDC80",
+              "requires": [
+                "346395BC5CE3F82000056D947EF01045"
+              ]
+            },
+            {
+              "element": "346395BC5CE3F82000056D9891602D14",
+              "requires": [
+                "346395BC5CE3F82000056D96AA7CDC80"
+              ]
+            }
+          ]
+        },
+        {
+          "index": 24,
+          "row": 4,
+          "column": 1,
+          "levels": [
+            {
+              "element": "346395BC5CE3F8F900056E473650F4A1",
+              "requires": [
+                "346395BC5CE3F8F900056E463AE481A3"
+              ]
+            },
+            {
+              "element": "346395BC5CE3F8F900056E4956510911",
+              "requires": [
+                "346395BC5CE3F8F900056E473650F4A1"
+              ]
+            },
+            {
+              "element": "346395BC5CE3F8F900056E4BF9E273A8",
+              "requires": [
+                "346395BC5CE3F8F900056E4956510911"
+              ]
+            }
+          ]
+        },
+        {
+          "index": 25,
+          "row": 3,
+          "column": 2,
+          "levels": [
+            {
+              "element": "346395BC5CE3F8F900056E4DC2B7679F",
+              "requires": [
+                "346395BC5CE3F8F900056E463AE481A3"
+              ]
+            },
+            {
+              "element": "346395BC5CE3F8F900056E4F536066F6",
+              "requires": [
+                "346395BC5CE3F8F900056E4DC2B7679F"
+              ]
+            },
+            {
+              "element": "346395BC5CE3F8F900056E51B19D01E2",
+              "requires": [
+                "346395BC5CE3F8F900056E4F536066F6"
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": {
+        "5348798C5B9A8B3B0002A17613C47DEA": {
+          "cost": 0,
+          "role": "signature",
+          "uid": "5D4179F15AD5F40900006E66C5E6EC16"
+        },
+        "5D4179F15BBDDEB70002D78282043AC9": {
+          "cost": 0,
+          "role": "weapon_mod",
+          "uid": "4CDCE5B25B7D7DC40001EBEFCA6C78C5",
+          "name": {
+            "guid": "4CDCE5B25B7E7FBE0001EC9FBD18ED38",
+            "zh": "数码瞄准镜",
+            "en": "Digital Scope"
+          },
+          "description": "适用于长型顶部导轨的数码瞄准设备。",
+          "asset_ref": "specialization-weapon-mod-sharpshooter-digital-scope",
+          "bonuses": [
+            {
+              "name": "爆头伤害",
+              "native": "WeaponDamageMultiplierHeadFlatBonus",
+              "value": 0.45
+            },
+            {
+              "name": "暴击伤害",
+              "native": "WeaponCriticalHitDamageFlatBonus",
+              "value": -0.05
+            }
+          ]
+        },
+        "5348798C5B9A8B3B0002A178333DF9C9": {
+          "cost": 3,
+          "role": "grenade",
+          "uid": "886631C55AA12F8E000066704FFDB2BD",
+          "name": {
+            "guid": "886631C55AF98022000BF90CA53D061B",
+            "zh": "闪光手雷",
+            "en": "Flashbang Grenade"
+          },
+          "description": "闪光手雷可用来<color name=\"orange\">致盲</color>广大效果范围内的所有目标。",
+          "asset_ref": "specialization-grenade-grenade-flash"
+        },
+        "5D4179F15BBC8A8B0002CF9DCD3DC2F2": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BBC77310003BB2EEF30B603"
+        },
+        "5348798C5B9A8C460002A18441DEC192": {
+          "cost": 0,
+          "role": "talent",
+          "uid": "5D4179F15BBC93070002CFA21EBE6907"
+        },
+        "5348798C5B9A8C460002A1869077ED7A": {
+          "cost": 5,
+          "role": "skill",
+          "uid": "F34855CA59A6AC530004F42C1E862815",
+          "family": "skill_family:d165bd135b75584e0001cecf0bbf2002"
+        },
+        "5348798C5B9A8C460002A187F0BF3EA8": {
+          "cost": 3,
+          "role": "talent",
+          "uid": "346395BC5BD1B52C000EEA4E0A07F52D"
+        },
+        "5348798C5B9A8C460002A18990869649": {
+          "cost": 3,
+          "role": "talent",
+          "uid": "5D4179F15BBC723C00038E1F07DE9C52"
+        },
+        "5D4179F15BBC744800038E2DAF3A4DCA": {
+          "cost": 3,
+          "role": "talent",
+          "uid": "5D4179F15BBC724E00038E224AC1E36B"
+        },
+        "5D4179F15BBC744800038E2F7B120458": {
+          "cost": 3,
+          "role": "talent",
+          "uid": "5D4179F15BBC726400038E25C2F70FC9"
+        },
+        "5D4179F15BBC744800038E3151D70828": {
+          "cost": 3,
+          "role": "talent",
+          "uid": "5D4179F15BBC72D600038E286D70A642"
+        },
+        "5D4179F15BBC744800038E331237E0B4": {
+          "cost": 3,
+          "role": "talent",
+          "uid": "5D4179F15BBC72E100038E2B4B34793C"
+        },
+        "5D4179F15BBDDE690002D77BBF44AF30": {
+          "cost": 3,
+          "role": "talent",
+          "uid": "5D4179F15BBDDD4D0002D77160E399C6"
+        },
+        "5D4179F15BBDDE690002D77D5AA6D92F": {
+          "cost": 3,
+          "role": "talent",
+          "uid": "5D4179F15BBDDE140002D7746464C951"
+        },
+        "5D4179F15BBDDE690002D77F68693DDA": {
+          "cost": 3,
+          "role": "talent",
+          "uid": "5D4179F15BBDDE260002D77784EC7235"
+        },
+        "5D4179F15BBDE6370002D7E4619E2CF4": {
+          "cost": 3,
+          "role": "skill_mod",
+          "uid": "346395BC5C052B2900082FD047992207",
+          "description": "提升无人机持续时间的改造模块。",
+          "asset_ref": "specialization-skill-mod-skill-category-drone",
+          "family": "skill_family:d165bd135b75584e0001cecf0bbf2002"
+        },
+        "5D4179F15BBDE64B0002D7E69B5433BC": {
+          "cost": 3,
+          "role": "skill_mod",
+          "uid": "346395BC5C052B1500082EEC48CC8CC7",
+          "description": "提升无人机扫描范围的改造模块。",
+          "asset_ref": "specialization-skill-mod-skill-category-drone",
+          "family": "skill_family:d165bd135b75584e0001cecf0bbf2002"
+        },
+        "5D4179F15BBDEBC00002F3FEEEA7B350": {
+          "cost": 10,
+          "role": "talent",
+          "uid": "5D4179F15BBDEB440002F3FC8A23FB8C"
+        },
+        "5D4179F15BBDEE5F0002F40A5819F72C": {
+          "cost": 4,
+          "role": "talent",
+          "uid": "5D4179F15BBDEBE60002F402706B7FF6"
+        },
+        "5D4179F15BBDEE480002F4076EA4CD92": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BBDEC660002F4053EC8D64C"
+        },
+        "5D4179F15BC1FDDF0002E53018FE4004": {
+          "cost": 10,
+          "role": "talent",
+          "uid": "346395BC5C6BC85A00035EEADF93F5C4"
+        },
+        "5D4179F15BC1FDDF0002E53243C76583": {
+          "cost": 10,
+          "role": "talent",
+          "uid": "346395BC5C6BC86B00035FCD14470A5B"
+        },
+        "5D4179F15BC1FDDF0002E534BCF037C3": {
+          "cost": 10,
+          "role": "talent",
+          "uid": "346395BC5C6BC87E000360B044D8FC22"
+        },
+        "5D4179F15BC1FDDF0002E536DAE30E66": {
+          "cost": 10,
+          "role": "talent",
+          "uid": "346395BC5C6BC88F000361931F7123BD"
+        },
+        "346395BC5C42F38A000431BE5D70E443": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "346395BC5D8A24370003878739B97D8F"
+        },
+        "5D4179F15BBDE8420002ED25595BA218": {
+          "cost": 5,
+          "role": "sidearm",
+          "uid": "5D4179F15BBDE8F70002ED2E05516D1D",
+          "description": "一种 3 连发武器，用于近距离冲突。 当需要快速火力和高机动性时，这是理想的伙伴。",
+          "asset_ref": "specialization-sidearm-sharpshooter-93r"
+        },
+        "346395BC5CE679C10003758E530F0139": {
+          "cost": 1,
+          "role": "sidearm",
+          "uid": "346395BC5CE669A000037014C420A76B",
+          "level_text": "等级 32 升级"
+        },
+        "346395BC5CE679C100037590A3175977": {
+          "cost": 1,
+          "role": "sidearm",
+          "uid": "346395BC5CE669D00003717131F7B0B6",
+          "level_text": "等级 34 升级"
+        },
+        "346395BC5CE679C10003759205DC5BBF": {
+          "cost": 1,
+          "role": "sidearm",
+          "uid": "346395BC5CE669E9000372CE6FDA8E4A",
+          "level_text": "等级 36 升级"
+        },
+        "346395BC5CE679C100037594A04B117D": {
+          "cost": 1,
+          "role": "sidearm",
+          "uid": "346395BC5CE669FC0003742B9CC459C9",
+          "level_text": "等级 38 升级"
+        },
+        "346395BC5E16E8F0000FDFF4FD420DD0": {
+          "cost": 1,
+          "role": "sidearm",
+          "uid": "346395BC5E16E8B0000FDC00AB5A593A",
+          "level_text": "等级 40 升级"
+        },
+        "346395BC5C5D7E2700043D8324B983CB": {
+          "cost": 0,
+          "role": "outfit",
+          "uid": "341E860F5BF8160700033B7C17E86A1C",
+          "name": {
+            "guid": "341E860F5BF8160700033B7BB926379D",
+            "zh": "精准射手制服",
+            "en": "Sharpshooter Uniform"
+          },
+          "asset_ref": "specialization-outfit-vanity-outfit"
+        },
+        "346395BC5CE3F8F900056E463AE481A3": {
+          "cost": 0,
+          "role": "branch",
+          "cap": 45,
+          "name": {
+            "guid": "346395BC5CE7D00B000441093510CE24",
+            "zh": "武器伤害分支",
+            "en": "Weapon Damage Branch"
+          },
+          "description": "升级你的武器，让你的装备配置完美符合需求。此分支节点与每种武器伤害的升级天赋有关。你可以花费在这些天赋上的点数是有限制的，点数限制会显示在此节点上。"
+        },
+        "5D4179F15BBCACC80002CFD9C4786C4F": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BBCAC640002CFCFE23FA832"
+        },
+        "5D4179F15BBCACC80002CFDB93CD55F4": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BBCAC720002CFD2BB2EC1B8"
+        },
+        "5D4179F15BBCACC80002CFDDD6565CE5": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BBCAC7E0002CFD5312CBB4E"
+        },
+        "346395BC5CE3F7B200056C2E1CE9AEDD": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC1E4DF0002E51A2D979CAA"
+        },
+        "346395BC5CE3F7B200056C30BC9AF968": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC1E57D0002E51DC528F62C"
+        },
+        "346395BC5CE3F7B200056C321D3F39EE": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC1E5B60002E520255BFB86"
+        },
+        "346395BC5CE3F7B200056C3477FB540D": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC70182000305AB8A052B76"
+        },
+        "346395BC5CE3F7B200056C365092FA9F": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC70234000305AE7B033781"
+        },
+        "346395BC5CE3F7B200056C38EC4E3B50": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC7024C000305B158A375DB"
+        },
+        "346395BC5CE3F82000056D90AD6251A5": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC7083A0002F9F8A9F99FA2"
+        },
+        "346395BC5CE3F82000056D92B3F2908F": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC708720002F9FB8B789BEB"
+        },
+        "346395BC5CE649D4000450F424F3024E": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC708820002F9FE566461D6"
+        },
+        "346395BC5CE3F82000056D947EF01045": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC87F8C0003062D351C8196"
+        },
+        "346395BC5CE3F82000056D96AA7CDC80": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC8816C0003063027AFAC18"
+        },
+        "346395BC5CE3F82000056D9891602D14": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC88186000306335014B1CA"
+        },
+        "346395BC5CE3F8F900056E473650F4A1": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC8392D0002FF79A11185B5"
+        },
+        "346395BC5CE3F8F900056E4956510911": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC83D110003041D161B9CAE"
+        },
+        "346395BC5CE3F8F900056E4BF9E273A8": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "5D4179F15BC83D2600030420E23740B2"
+        },
+        "346395BC5CE3F8F900056E4DC2B7679F": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "346395BC5CD3E82B00044641E42E0A9B"
+        },
+        "346395BC5CE3F8F900056E4F536066F6": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "346395BC5CD3E9FB0003699EDD0B8090"
+        },
+        "346395BC5CE3F8F900056E51B19D01E2": {
+          "cost": 5,
+          "role": "talent",
+          "uid": "346395BC5CD3EA4900036AF9AE5964C8"
+        }
+      }
+    }
+  ]
+}

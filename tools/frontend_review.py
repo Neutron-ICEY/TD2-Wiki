@@ -14,6 +14,7 @@ from tools.brand_sets.production import reader_styles
 from tools.equipment.preview import render, relative_images, write_reader_css
 from tools.identity import registry
 from tools.skills.preview import render_citations
+from tools.talents import preview as growth
 
 ROOT = Path(__file__).resolve().parents[1]
 PREVIEW_DATE = datetime(2026, 12, 9, 4, tzinfo=timezone.utc)
@@ -36,6 +37,7 @@ REWARD_SAMPLES = {
 }
 ARTICLES = {
     **TOPICS,
+    **growth.SLUGS,
     'td2-home': 'home', 'weapon-index': 'weapon-index', 'equipment-index': 'equipment-index',
     'hub-reference': 'hub-reference', 'hub-mechanics': 'hub-mechanics',
     'hub-calculators': 'hub-calculators', 'hub-versions': 'hub-versions',
@@ -285,6 +287,7 @@ def offline_skin(pages, without_assets, images='images'):
     background = 'none' if without_assets else f'url("{images}/TD2-UI-DamageSimulator-Background.png")'
     sheet = re.sub(r'url\("https://ubi-static-website-hosting-prod\.ubisoft\.com/division2/prod/[^"]+\.png"\)',
                    background, css.read_text('utf8'))
+    sheet = sheet.replace('url("/wiki/Special:FilePath/TD2-UI-DamageSimulator-Background.png")', background)
     css.write_text(sheet, encoding='utf8')
     css = pages / 'common.css'
     sheet = css.read_text('utf8').replace('url("https://fs.huijiwiki.com/www/resources/font/Sansation_Regular.ttf") format("truetype")',
@@ -325,7 +328,8 @@ def site_preview(home, entries, output, urls):
 .preview-subnav button {background:none;border:none;cursor:pointer}
 .preview-subnav button::after {content:"▾"}
 .preview-subnav div {position:relative}
-.preview-subnav ul {display:none;position:absolute;list-style:none;min-width:100%;background:#282828;margin:0;padding:0}
+.preview-subnav ul {display:none;position:absolute;list-style:none;min-width:100%;background:#282828;margin:0;padding:4px 0}
+.preview-subnav li a {box-sizing:border-box;height:34px;padding-block:0}
 .preview-subnav div:is(:hover,:focus-within) ul {display:block}
 .preview-subnav :is(button,a):is(:hover,:focus-visible) {background:#393939;color:#ffaf10}
 </style>"""
@@ -366,6 +370,7 @@ def build(output, *, as_of=None, without_assets=False):
     reward_redirects(entries, urls)
     urls[entries['site-damage-simulator']['title']] = '../../sim/'
     urls[entries['site-threat-calculator']['title']] = '../../threat/'
+    growth.install(ROOT, list(entries.values()), pages, urls, images='../images', without_assets=without_assets)
     for key, slug in ids.items():
         row = entries[key]
         home = key == 'td2-home'
@@ -380,11 +385,15 @@ def build(output, *, as_of=None, without_assets=False):
         body = footnotes(MAGIC_WORDS.sub('', render(thumbs(source), output, urls, today=date, page_title=row['title'])))
         if key in TOPICS:
             body, css = topic_styles(body, entries)
-        if key in ARTICLES and slug not in {'home','weapon-index','skill-index','equipment-index'}:
+        if key in growth.SLUGS:
+            body = growth.mount(body, (ROOT / entries['talents-style']['source']).read_text('utf8'))
+        elif key in ARTICLES and slug not in {'home','weapon-index','skill-index','equipment-index'}:
             body = article_markup(body)
         body = review_images(body)
         rendered = document(row['title'], body, styles=site_css + css, home=home,
                             instant=date if as_of else None, without_assets=without_assets)
+        if key in growth.SLUGS:
+            rendered = rendered.replace('</body>', '<script src="growth-preview.js"></script></body>')
         (pages / (slug + '.html')).write_text(rendered, encoding='utf-8')
         if home:
             (pages / 'site.html').write_text(site_preview(rendered, entries, output, urls), encoding='utf8')

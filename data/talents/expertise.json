@@ -1,0 +1,356 @@
+{
+  "build": 27507516,
+  "source": "hunter/game system data/juice/shdresearch/shdresearch.juice",
+  "xp_source": "hunter/game system data/juice/class/xpsystem.rejuice",
+  "rounding": "floor",
+  "points_per_rank": 1,
+  "rank_xp": 88000,
+  "ranks": 10,
+  "points": [
+    100,
+    100,
+    100,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    140,
+    140,
+    140,
+    140,
+    140,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90
+  ],
+  "base_xp_40": [
+    1600,
+    1920,
+    2400
+  ],
+  "kill": {
+    "Gear": [
+      13.75,
+      0.0
+    ],
+    "Weapon": [
+      11.0,
+      11.0
+    ],
+    "Skill": [
+      13.75,
+      0.0
+    ],
+    "SignatureWeapon": [
+      2.75,
+      11.0
+    ]
+  },
+  "brand_gearset_bonus": [
+    0.0,
+    0.0,
+    2.5,
+    5.0,
+    7.5,
+    10.0,
+    12.5
+  ],
+  "items": {
+    "Brand/Gearset": 10,
+    "Others": 50
+  },
+  "materials": {
+    "4CDCE5B25A9EBF6200007DC7B6A7FD24": {
+      "asset_ref": "material-image-ed131bf2541f1d25",
+      "batch": 400,
+      "rank_pct": 10
+    },
+    "4CDCE5B25A9EBF6200007DC6E7B57AA3": {
+      "asset_ref": "material-icon-4cdce5b25a9ebf6200007dc6e7b57aa3",
+      "batch": 400,
+      "rank_pct": 10
+    },
+    "4CDCE5B25A9EC03E000066549581AEC0": {
+      "asset_ref": "material-image-38f52279b0830f0b",
+      "batch": 200,
+      "rank_pct": 10
+    },
+    "4CDCE5B25A9EC14A000066765D5BBCA1": {
+      "asset_ref": "material-image-5af0929638fa1155",
+      "batch": 200,
+      "rank_pct": 10
+    },
+    "4CDCE5B25A9EC03E00006652A563DEF7": {
+      "asset_ref": "material-icon-4cdce5b25a9ec03e00006652a563def7",
+      "batch": 200,
+      "rank_pct": 10
+    },
+    "4CDCE5B25A9EC14A00006671F9C06EB9": {
+      "asset_ref": "material-image-47763a3708388f75",
+      "batch": 150,
+      "rank_pct": 10
+    },
+    "4CDCE5B25A9EC14A000066726C6579B8": {
+      "asset_ref": "material-image-dd005be6ca955acf",
+      "batch": 150,
+      "rank_pct": 10
+    },
+    "4CDCE5B25A9EC14A000066733B15C6A3": {
+      "asset_ref": "material-titanium-icon",
+      "batch": 150,
+      "rank_pct": 10
+    },
+    "4CDCE5B25BD6DC5F0003127772EA6621": {
+      "asset_ref": "material-icon-4cdce5b25bd6dc5f0003127772ea6621",
+      "batch": 30,
+      "rank_pct": 10
+    },
+    "1EAD7986699F023A012EB0D92EA62DD7": {
+      "asset_ref": "prototype-sprite-1986265405",
+      "batch": 10,
+      "rank_pct": 10
+    },
+    "B3CF2E925F72FA310003783B0C07983E": {
+      "asset_ref": "material-icon-b3cf2e925f72fa310003783b0c07983e"
+    },
+    "B3CF2E925F72FA310003783C7B241D22": {
+      "asset_ref": "material-icon-b3cf2e925f72fa310003783c7b241d22"
+    },
+    "4CDCE5B25C45CE7F0003FD348154686B": {
+      "asset_ref": "material-icon-4cdce5b25c45ce7f0003fd348154686b"
+    }
+  },
+  "costs": {
+    "Gear": [
+      {
+        "first": 1,
+        "last": 5,
+        "formulas": {
+          "4CDCE5B25A9EC14A000066765D5BBCA1": [
+            0,
+            7,
+            40
+          ],
+          "4CDCE5B25A9EC14A00006671F9C06EB9": [
+            0,
+            3,
+            32
+          ],
+          "4CDCE5B25A9EBF6200007DC7B6A7FD24": [
+            0,
+            9,
+            40
+          ]
+        }
+      },
+      {
+        "first": 6,
+        "last": 10,
+        "formulas": {
+          "4CDCE5B25A9EC14A00006671F9C06EB9": [
+            0,
+            4,
+            34
+          ],
+          "4CDCE5B25A9EBF6200007DC7B6A7FD24": [
+            0,
+            7.8,
+            46
+          ],
+          "B3CF2E925F72FA310003783B0C07983E": [
+            0,
+            0.7,
+            -4
+          ]
+        }
+      },
+      {
+        "first": 11,
+        "last": 30,
+        "formulas": {
+          "B3CF2E925F72FA310003783B0C07983E": [
+            0,
+            0.5,
+            -2
+          ],
+          "B3CF2E925F72FA310003783C7B241D22": [
+            0,
+            0.4,
+            -4
+          ],
+          "4CDCE5B25C45CE7F0003FD348154686B": [
+            0,
+            0.25,
+            -2.5
+          ]
+        }
+      }
+    ],
+    "Weapons": [
+      {
+        "first": 1,
+        "last": 5,
+        "formulas": {
+          "4CDCE5B25A9EC03E00006652A563DEF7": [
+            6,
+            12,
+            20
+          ],
+          "4CDCE5B25A9EC14A000066733B15C6A3": [
+            1,
+            4,
+            40
+          ],
+          "4CDCE5B25A9EBF6200007DC6E7B57AA3": [
+            1.3,
+            10,
+            65
+          ]
+        }
+      },
+      {
+        "first": 6,
+        "last": 10,
+        "formulas": {
+          "4CDCE5B25A9EC14A000066733B15C6A3": [
+            1,
+            4,
+            45
+          ],
+          "4CDCE5B25A9EBF6200007DC6E7B57AA3": [
+            2,
+            10,
+            30
+          ],
+          "B3CF2E925F72FA310003783B0C07983E": [
+            0,
+            0.7,
+            -4
+          ]
+        }
+      },
+      {
+        "first": 11,
+        "last": 30,
+        "formulas": {
+          "B3CF2E925F72FA310003783B0C07983E": [
+            0,
+            0.5,
+            -2
+          ],
+          "B3CF2E925F72FA310003783C7B241D22": [
+            0,
+            0.4,
+            -4
+          ],
+          "4CDCE5B25C45CE7F0003FD348154686B": [
+            0,
+            0.25,
+            -2.5
+          ]
+        }
+      }
+    ],
+    "Skills": [
+      {
+        "first": 1,
+        "last": 5,
+        "formulas": {
+          "4CDCE5B25A9EC03E000066549581AEC0": [
+            0,
+            16,
+            106
+          ],
+          "4CDCE5B25A9EC14A000066726C6579B8": [
+            0,
+            12,
+            64
+          ],
+          "4CDCE5B25BD6DC5F0003127772EA6621": [
+            0,
+            20,
+            110
+          ]
+        }
+      },
+      {
+        "first": 6,
+        "last": 10,
+        "formulas": {
+          "4CDCE5B25A9EC14A000066726C6579B8": [
+            0,
+            12,
+            64
+          ],
+          "4CDCE5B25BD6DC5F0003127772EA6621": [
+            0,
+            20,
+            110
+          ],
+          "B3CF2E925F72FA310003783B0C07983E": [
+            0,
+            0.7,
+            -4
+          ]
+        }
+      },
+      {
+        "first": 11,
+        "last": 20,
+        "formulas": {
+          "B3CF2E925F72FA310003783B0C07983E": [
+            0,
+            0.7,
+            -4
+          ],
+          "B3CF2E925F72FA310003783C7B241D22": [
+            0,
+            0.5,
+            -5.5
+          ],
+          "4CDCE5B25C45CE7F0003FD348154686B": [
+            0,
+            0.25,
+            -2.5
+          ]
+        }
+      },
+      {
+        "first": 21,
+        "last": -1,
+        "formulas": {
+          "B3CF2E925F72FA310003783B0C07983E": [
+            0,
+            0.7,
+            -4
+          ],
+          "B3CF2E925F72FA310003783C7B241D22": [
+            0,
+            0.5,
+            -5.5
+          ],
+          "4CDCE5B25C45CE7F0003FD348154686B": [
+            0,
+            0.25,
+            -2.5
+          ]
+        }
+      }
+    ]
+  }
+}

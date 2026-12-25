@@ -82,12 +82,14 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', help='Fresh directory inside dist')
     parser.add_argument('--resources', action='store_true', help='Also test the installed game export, its manifest and registered resource inputs')
+    parser.add_argument('--enemy-atlas-work', type=Path, metavar='DIR',
+                        help='Also check the native, rendered and built products in dist/enemy-reader-<batch>')
     parser.add_argument('--preflight', action='store_true', help='Check generated inputs and assemble the offline release, skipping the remaining test suites')
     parser.add_argument('--simulator', type=Path, help='Include this Huiji simulator package in the same offline preflight')
     parser.add_argument('--public', action='store_true', help='Run the checks supported by the public checkout')
     args = parser.parse_args(argv)
-    if args.public and (args.resources or args.preflight or args.simulator):
-        parser.error('--public cannot be combined with --resources, --preflight or --simulator')
+    if args.public and (args.resources or args.preflight or args.simulator or args.enemy_atlas_work):
+        parser.error('--public cannot be combined with --resources, --preflight, --simulator or --enemy-atlas-work')
     output = output_directory(ROOT, args.output)
     temporary = output / 'tmp'
     temporary.mkdir()
@@ -109,12 +111,15 @@ def main(argv=None):
     integration = ("from tools.asset_import.text_library import TextLibrary; from tools.asset_import.library import Library; "
                    "t=TextLibrary().query(limit=1); a=Library(); assert not t['issues'],t['issues']; "
                    "assert not a.issues,a.issues; print('Registered sources',len(t['sources']),len(a.records))")
-    steps = [
-        ('dependencies', python + ['-c', dependency_check]),
+    steps = [('dependencies', python + ['-c', dependency_check])]
+    if args.enemy_atlas_work:
+        steps.append(('enemy-atlas-product', python + ['-m', 'tools.verify_tests', 'enemy-atlas-product']))
+    steps += [
         ('identity', python + ['-m', 'tools.identity']),
         ('version-smoke', python + ['-m', 'tools.verify_tests', 'smoke']),
         ('enemy-atlas', python + ['-m', 'tools.enemy_reader.production', '--check']),
         ('tier-range', python + ['-m', 'tools.tier_range', 'check']),
+        ('talents', python + ['-m', 'tools.talents', 'check']),
         ('player-catalog', python + ['-m', 'tools.equipment.admission', '--default-inputs']),
         ('brand-generation', python + ['-m', 'tools.brand_sets', 'check']),
         ('gear-generation', [node, 'tools/gear_sets/generate.cjs', 'check']),
@@ -150,7 +155,14 @@ def main(argv=None):
                   ('python-tests', python + ['-m', 'tools.verify_tests', 'remaining'])]
     checks = []
     for name, command in steps:
-        row = run_step(ROOT, output, env, name, command)
+        step_env = env
+        if name == 'enemy-atlas-product':
+            step_env = dict(env, TD2_ATLAS_WORK=str(ROOT / args.enemy_atlas_work))
+        row = run_step(ROOT, output, step_env, name, command)
+        if name == 'enemy-atlas-product':
+            row['work'] = step_env['TD2_ATLAS_WORK']
+            if 'TD2_ATLAS_PRODUCT' in step_env:
+                row['product'] = step_env['TD2_ATLAS_PRODUCT']
         checks.append(row)
         if row['exit_code'] or row['skipped']:
             break

@@ -10,6 +10,12 @@ from tools.asset_import.text_evidence import native_references, metadata_literal
 GROUPS = {'AssaultRifle':'突击步枪','Rifle':'步枪','SniperRifle':'射手步枪',
           'SubMachinegun':'冲锋枪','LightMachinegun':'轻机枪','Shotgun':'霰弹枪','Pistol':'手枪',
           'SignatureWeapon':'特有武器'}
+WEAPON_CLASS_ICONS = {
+    'AssaultRifle': 'weapon-ui-class-ar', 'SubMachinegun': 'weapon-ui-class-smg',
+    'LightMachinegun': 'weapon-ui-class-lmg', 'Rifle': 'weapon-ui-class-rifle',
+    'SniperRifle': 'weapon-ui-class-marksman', 'Shotgun': 'weapon-ui-class-shotgun',
+    'Pistol': 'weapon-ui-class-pistol',
+}
 ROOT = Path(__file__).resolve().parents[2]
 # These reviewed menu references have a usable embedded name when a locale is missing.
 EMBEDDED_NAMES = {

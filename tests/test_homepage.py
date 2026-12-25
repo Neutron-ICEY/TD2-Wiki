@@ -265,10 +265,12 @@ class HomepageIndexTests(unittest.TestCase):
         rows = {row["id"]: row for row in registry(ROOT)}
         navigation = wiki.template("TD2首页导航", {})
         labels = [n.text for n in nodes(navigation, "td2-home-label")]
-        self.assertEqual(labels, ["[[游戏资料/装备|装备]]", "[[游戏资料/武器|武器]]", "天赋", "[[游戏资料/技能|技能]]", "[[游戏资料/制作与获取|制作与获取]]",
-                                  "[[游戏资料/资源|资源]]", "专精", "[[游戏资料/原型|原型]]", "[[进度|进度]]", "[[地图|地图]]", "[[敌人图鉴|敌人图鉴]]",
+        self.assertEqual(labels, ["[[游戏资料/装备|装备]]", "[[游戏资料/武器|武器]]", "[[游戏资料/天赋|天赋]]", "[[游戏资料/技能|技能]]", "[[游戏资料/制作与获取|制作与获取]]",
+                                  "[[游戏资料/资源|资源]]", "[[游戏资料/专长|专长]]", "[[游戏资料/专精|专精]]", "[[游戏资料/原型|原型]]", "[[进度|进度]]", "[[地图|地图]]", "[[敌人图鉴|敌人图鉴]]",
                                   "[https://www.ubisoft.com/zh-cn/game/the-division/the-division-2/status 服务器状态]"])
-        self.assertEqual(len(nodes(navigation, "td2-home-link")), 10)
+        self.assertEqual(len(nodes(navigation, "td2-home-link")), 13)
+        self.assertIn(rows["ui-home-specializations"]["title"].split(":", 1)[1], navigation)
+        self.assertNotIn("TD2-Skill-Specialization-Firewall-Icon.png", navigation)
         self.assertIn("TD2-UI-Progress-Icon.png", navigation)
         self.assertIn("TD2-UI-Map-Icon.png", navigation)
         server, = nodes(navigation, "plainlinks")

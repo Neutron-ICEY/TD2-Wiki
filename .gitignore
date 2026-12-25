@@ -49,6 +49,11 @@
 !/data/events/rules.json
 !/data/events/y8s4-polar-light.json
 !/data/events/y8s4-winter.json
+!/data/talents/definitions.json
+!/data/talents/expertise.json
+!/data/talents/media.json
+!/data/talents/skill-display.json
+!/data/talents/trees.json
 !/data/map/atlas.json
 !/data/map/evidence.json
 !/data/map/layers.json

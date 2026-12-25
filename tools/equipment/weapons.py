@@ -1,15 +1,12 @@
 """Weapon templates/navigation; content remains owned by the equipment importer."""
 import argparse,json
 from .weapon_chart_study import SIGNATURE_CHART_UIDS, SIGNATURE_RECOIL_UID
-from .weapons_native import ROOT,GROUPS
+from .weapons_native import ROOT, GROUPS, WEAPON_CLASS_ICONS
 from tools.identity import read_json,raw_json,asset
 from tools.brand_sets.navbox import index_title, markup
 from tools.brand_sets.icons import weapon_talent_icons
 from tools.generation import plan,apply
 from .admission import Admission, fragment
-
-AMMO_ICONS={'AssaultRifle':'ammo_ar','Rifle':'ammo_rifle','SniperRifle':'ammo_marksman',
-            'SubMachinegun':'ammo_smg','LightMachinegun':'ammo_lmg','Shotgun':'ammo_shotgun','Pistol':'ammo_pistol'}
 
 PAGE_PREFIX = {'normal': '常规武器', 'exotic': '奇特武器', 'signature': GROUPS['SignatureWeapon']}
 
@@ -64,7 +61,7 @@ def named_redirects(entities, registry, admission=None):
 def navigation():
     sections={'normal':[],'named':[],'exotics':[],'signature':[]}
     admission=Admission.load(ROOT)
-    ammo=read_json(ROOT/'data/brand-sets/equipment-ui.json')['weapon_icons']
+    classes = {group: asset(ref)['title'].split(':', 1)[1] for group, ref in WEAPON_CLASS_ICONS.items()}
     talents=weapon_talent_icons(ROOT)
     for entity in read_json(ROOT/'data/equipment/records.json')['entities'].values():
         if entity['template']!='武器信息':continue
@@ -78,7 +75,7 @@ def navigation():
             if kind=='named':
                 row['target']+='#'+row['name']
             if kind in ('named','exotic'):
-                row['slot_icon']=ammo[AMMO_ICONS[r['group']]]['wiki_file']
+                row['slot_icon']=classes[r['group']]
                 for effect in entity['effects']:
                     if effect['所属装备']!=r['stable_id'] or effect['模式']!='PvE':continue
                     uid=effect['效果ID'].removeprefix(r['stable_id']+'_')

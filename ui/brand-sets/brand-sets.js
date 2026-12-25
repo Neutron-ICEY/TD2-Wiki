@@ -446,8 +446,8 @@
   // 检视器复用页头操作栏，其他 Reader 保留原有浮动挂载方式。
   function placeModeControls(scope) {
     if (!modeControls) return;
-    var anchor = scope.querySelector(".td2-brand");
-    var inline = anchor && anchor.hasAttribute('data-td2-inspector') && scope.getElementById('td2-page-actions');
+    var anchor = scope.querySelector(".td2-brand, [data-td2-growth-mode]");
+    var inline = anchor && anchor.matches('[data-td2-inspector], [data-td2-growth-mode]') && scope.getElementById('td2-page-actions');
     modeControls.classList.toggle('td2-inspector-mode', !!inline);
     var track = modeControls.querySelector('.td2-inspector-mode-track');
     if (inline && !track) {
@@ -479,7 +479,7 @@
     var destination = inline || (anchor ? scope.body : null);
     if (destination && modeControls.parentElement !== destination) destination.appendChild(modeControls);
     else if (!destination && modeControls.parentElement) modeControls.parentElement.removeChild(modeControls);
-    if (inline) updateInspectorMode(anchor);
+    if (inline && anchor.hasAttribute('data-td2-inspector')) updateInspectorMode(anchor);
     else if (modeControls.hasAttribute('aria-disabled')) {
       modeControls.removeAttribute('aria-disabled');
       modeControls.querySelectorAll('button').forEach(function (button) {
@@ -619,7 +619,7 @@
       row.setAttribute('aria-label', '页面操作');
       var copy = readerElement('button', '', '复制链接');
       copy.type = 'button';
-      bindCopyButton(copy, function () { return pageShareURL(scope) + (scope.querySelector('[data-map]') ? location.hash : ''); });
+      bindCopyButton(copy, function () { return pageShareURL(scope) + (scope.querySelector('[data-map], .td2-growth') ? location.hash : ''); });
       row.appendChild(copy);
       heading.appendChild(row);
       if (!heading.querySelector('.td2-page-heading-rule')) {
@@ -1881,14 +1881,17 @@
     mountPageActions(scope);
     loadPageTool(scope, '#td2-tier', 'Gadget:TD2TierList.js', 'mountTierList', '排名');
     loadPageTool(scope, '#td2-tier-range', 'Gadget:TD2TierRange.js', 'mountTierRange', '靶场');
+    loadPageTool(scope, '#td2-talents', 'Gadget:TD2Talents.js', 'mountTalents', '天赋');
+    loadPageTool(scope, '#td2-specializations', 'Gadget:TD2Specializations.js', 'mountSpecializations', '专长');
+    loadPageTool(scope, '#td2-expertise', 'Gadget:TD2Expertise.js', 'mountExpertise', '专精');
     if (document._td2BrandSetsRuntime.initThreatVision) document._td2BrandSetsRuntime.initThreatVision(scope);
     if (document._td2BrandSetsRuntime.initWeaponCharts) document._td2BrandSetsRuntime.initWeaponCharts(scope);
     if (document._td2BrandSetsRuntime.initArticleKit) document._td2BrandSetsRuntime.initArticleKit(scope);
-    var anchor = scope.querySelector(".td2-brand");
+    var anchor = scope.querySelector(".td2-brand, [data-td2-growth-mode]");
     var panels = Array.from(scope.querySelectorAll(".td2-brand-panel"));
     var previous = modeControls || scope.querySelector(".td2-brand-mode-controls");
     if (previous && previous.choose) previous.choose(previous.getAttribute("data-mode") || "PvE");
-    if (anchor && (panels.length || anchor.hasAttribute('data-td2-inspector')) && !previous) {
+    if (anchor && (panels.length || anchor.matches('[data-td2-inspector], [data-td2-growth-mode]')) && !previous) {
       var controls = document.createElement("div");
       controls.className = "td2-brand-mode-controls";
       controls.setAttribute("role", "group");
@@ -1896,6 +1899,11 @@
       var buttons = [];
       function choose(mode) {
         controls.setAttribute("data-mode", mode);
+        var growth = scope.querySelector('[data-td2-growth-mode]');
+        if (growth && growth.dataset.td2GrowthMode !== mode) {
+          growth.dataset.td2GrowthMode = mode;
+          growth.dispatchEvent(new Event('td2-mode-change'));
+        }
         Array.from(scope.querySelectorAll(".td2-brand-panel")).forEach(function (panel) {
           var active = panel.classList.contains("td2-brand-" + mode.toLowerCase());
           panel.hidden = !active;
@@ -2226,8 +2234,11 @@
     // 复用原观察器，覆盖晚到的 Reader、编辑入口和异步目录。
     var tocChanged = false;
     if (changes.some(function (m) {
-      if (m.type === 'attributes') return m.target.matches('.td2-brand h2');
       if (m.target && m.target.nodeType === 1) {
+        // 工具重绘时旧面板可能已脱离文档。只跳过当前记录，整块替换仍由外层父节点上报。
+        if (!m.target.isConnected ||
+            m.target.closest('.td2-growth, #td2-damage-simulator, #td2-threat-calculator, #td2-tier, #td2-tier-range')) return false;
+        if (m.type === 'attributes') return m.target.matches('.td2-brand h2');
         if (m.target.closest('.td2-radio .sd-player')) return true;
         if (m.addedNodes.length && m.target.closest('#toc')) tocChanged = true;
       }

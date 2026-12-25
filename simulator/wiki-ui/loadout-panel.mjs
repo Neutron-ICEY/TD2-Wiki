@@ -579,7 +579,7 @@ function renderWeaponCard(ctx, slot, main) {
   card.append(el('img', {className: 'weapon-slot-number', src: uiIconUrl(manifest, 'equipped:' + slot), alt: ''}),
     el('div', {className: 'inventory-card weapon-card'},
     el('div', {className: 'card-identity'},
-      itemHeading(w.name, qLabel, uiIconUrl(manifest, 'ammo:' + w.category), CATEGORY_NAMES[w.category], w.kind === 'named'),
+      itemHeading(w.name, qLabel, uiIconUrl(manifest, 'weaponClass:' + w.category), CATEGORY_NAMES[w.category], w.kind === 'named'),
       inventoryArt(manifest, art, null, 'weapon-art'), augmentFooter(protoSum)),
     el('div', {className: 'card-item-details'},
       el('div', {className: 'card-attr-list'}, ...attrRows),

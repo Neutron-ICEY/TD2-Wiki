@@ -1,6 +1,6 @@
 import re
 import unittest
-from tools.equipment.weapons_native import ROOT
+from tools.equipment.weapons_native import ROOT, WEAPON_CLASS_ICONS
 from tools.equipment.weapons import check_title, named_entry_id, named_redirects, navigation
 from tools.equipment.lua import LuaBoundary
 from tools.equipment.wikitext import WikiSubset
@@ -141,8 +141,12 @@ class WeaponsTests(unittest.TestCase):
         report=identity.validate(check_bytes=False)
         self.assertEqual(report['entities'],len(self.database))
 
-    def test_navigation_uses_talent_and_ammo_icons(self):
+    def test_navigation_uses_talents_and_weapon_classes(self):
         text=navigation()
+        self.assertEqual(len(WEAPON_CLASS_ICONS), 7)
+        self.assertNotIn('Ammo-Icon.png', text)
+        for ref in WEAPON_CLASS_ICONS.values():
+            self.assertIn(asset(ref)['title'], text)
         def card(target):
             return text.split('data-target="'+target+'"',1)[1].split('</div>',1)[0]
         self.assertNotIn('td2-navbox-parent',text)
@@ -159,6 +163,7 @@ class WeaponsTests(unittest.TestCase):
             self.assertIn('td2-navbox-talent',item)
             self.assertIn('TD2-Talent-Weapon-'+icon+'-Icon.png',item)
         item=card('常规武器/ACS-12#印花代理人')
+        self.assertIn('TD2-UI-WeaponClassShotgun-Icon.png', item)
         self.assertNotIn('td2-navbox-talent',item)
         self.assertIn('td2-navbox-slot-watermark',item)
         for name,talent in [('圣艾尔莫引擎','ActumEst'),('天蝎座','SepticShock')]:
@@ -172,6 +177,7 @@ class WeaponsTests(unittest.TestCase):
         raw=(ROOT/e['source']).read_text('utf8');text=self.wiki.expand(raw,{})
         self.assertEqual(weapon_headlines(text).count('id="左边"'),1)
         self.assertEqual(weapon_headlines(text).count('id="印花代理人"'),1)
+        self.assertIn('weapon/ammo_shotgun', weapon_unit(text, '印花代理人'))
         self.assertEqual(text.count('>武器属性<'),1)
         self.assertNotRegex(text, r'</?(?:article|section)\b')
         self.assertIn('aria-level="4">核心数值<',weapon_unit(text,'左边'))

@@ -9783,6 +9783,506 @@
       "english": "Walker Gloves",
       "name_evidence": "hunter/game system data/juice/item/player_gear_mtx_ghost_recon_walker_gloves.mitem · myUIName · english / simplifiedchinese menus.locpack",
       "chinese": "沃克手套"
+    },
+    "346395BC5DB6DED90006F18E249CBC75": {
+      "status": "live",
+      "version": "Steam 27507516",
+      "release_evidence": "2026-12-25 维护者确认正式服已实装；data/talents/trees.json 烈焰之墙 #n=firewall,2 第 1 阶 346395BC5D949CF000039836D89D888D → 346395BC5DB6DED90006F18E249CBC75",
+      "name_status": "official",
+      "name_guid": "346395BC5DCC231800074BA42C4DAC95",
+      "english": "Shock Hardened Frame",
+      "name_evidence": "hunter/game system data/juice/item/s_mod_attachment_shield_flame_health.mitem: myUIName; hunter/localization/packages/{simplifiedchinese,english}/menus.locpack",
+      "chinese": "冲击强化框架"
+    },
+    "346395BC5DB6DC850009BABD83591628": {
+      "status": "live",
+      "version": "Steam 27507516",
+      "release_evidence": "2026-12-25 维护者确认正式服已实装；data/talents/trees.json 烈焰之墙 #n=firewall,3 第 1 阶 346395BC5D949CF0000398371654EC6E → 346395BC5DB6DC850009BABD83591628",
+      "name_status": "official",
+      "name_guid": "346395BC5DCC22C8000746B2DEBD1E38",
+      "english": "Macromolecular Coverings",
+      "name_evidence": "hunter/game system data/juice/item/s_mod_attachment_shield_flame_regen.mitem: myUIName; hunter/localization/packages/{simplifiedchinese,english}/menus.locpack",
+      "chinese": "高分子外层"
+    },
+    "346395BC5D9F14E5001C0358CD6F16C0": {
+      "status": "live",
+      "version": "Steam 27507516",
+      "release_evidence": "2026-12-25 维护者确认正式服已实装；data/talents/trees.json 烈焰之墙 #n=firewall,4 第 1 阶 346395BC5D949CF00003983DC2EA6AFF → 346395BC5D9F14E5001C0358CD6F16C0",
+      "name_status": "official",
+      "name_guid": "346395BC5D9F14E5001C03569514B6EB",
+      "english": "Cluster Grenade",
+      "name_evidence": "hunter/game system data/juice/item/player_weapon_grenade_cluster.mitem: myUIName; hunter/localization/packages/{simplifiedchinese,english}/menus.locpack",
+      "chinese": "集束手雷"
+    },
+    "346395BC5DA043FA000BE3CFFB04E98A": {
+      "status": "live",
+      "version": "Steam 27507516",
+      "release_evidence": "2026-12-25 维护者确认正式服已实装；data/talents/trees.json 烈焰之墙 #n=firewall,9 第 1 阶 346395BC5D949CF000039838F6AEFF70 → 346395BC5DA043FA000BE3CFFB04E98A",
+      "name_status": "official",
+      "name_guid": "346395BC5DA043FA000BE3CD1C4F4529",
+      "english": "Firestarter",
+      "name_evidence": "hunter/game system data/juice/item/player_weapon_shotgun_doublebarrel_sig_v1_wt1.mitem: myUIName; hunter/localization/packages/{simplifiedchinese,english}/menus.locpack",
+      "chinese": "火种"
+    },
+    "346395BC5DA0466400142B8DD92488AE": {
+      "status": "live",
+      "version": "Steam 27507516",
+      "release_evidence": "2026-12-25 维护者确认正式服已实装；data/talents/trees.json 烈焰之墙 #n=firewall,9 第 2 阶 346395BC5DA0477A00188EEE4E2943BF → 346395BC5DA0466400142B8DD92488AE",
+      "name_status": "official",
+      "name_guid": "346395BC5DA0466400142B8B4A66924F",
+      "english": "Firestarter",
+      "name_evidence": "hunter/game system data/juice/item/player_weapon_shotgun_doublebarrel_sig_v1_wt2.mitem: myUIName; hunter/localization/packages/{simplifiedchinese,english}/menus.locpack",
+      "chinese": "火种"
+    },
+    "346395BC5DA046950014C3CE32577C69": {
+      "status": "live",
+      "version": "Steam 27507516",
+      "release_evidence": "2026-12-25 维护者确认正式服已实装；data/talents/trees.json 烈焰之墙 #n=firewall,9 第 3 阶 346395BC5DA0477A00188EF03533E0B6 → 346395BC5DA046950014C3CE32577C69",
+      "name_status": "official",
+      "name_guid": "346395BC5DA046950014C3CC1CD565F1",
+      "english": "Firestarter",
+      "name_evidence": "hunter/game system data/juice/item/player_weapon_shotgun_doublebarrel_sig_v1_wt3.mitem: myUIName; hunter/localization/packages/{simplifiedchinese,english}/menus.locpack",
+      "chinese": "火种"
+    },
+    "346395BC5DA046BE001535A5640E9A5C": {
+      "status": "live",
+      "version": "Steam 27507516",
+      "release_evidence": "2026-12-25 维护者确认正式服已实装；data/talents/trees.json 烈焰之墙 #n=firewall,9 第 4 阶 346395BC5DA0477A00188EF27F4314EE → 346395BC5DA046BE001535A5640E9A5C",
+      "name_status": "official",
+      "name_guid": "346395BC5DA046BE001535A3BBB8A0B4",
+      "english": "Firestarter",
+      "name_evidence": "hunter/game system data/juice/item/player_weapon_shotgun_doublebarrel_sig_v1_wt4.mitem: myUIName; hunter/localization/packages/{simplifiedchinese,english}/menus.locpack",
+      "chinese": "火种"
+    },
+    "346395BC5DA046E000159CA993D8754C": {
+      "status": "live",
+      "version": "Steam 27507516",
+      "release_evidence": "2026-12-25 维护者确认正式服已实装；data/talents/trees.json 烈焰之墙 #n=firewall,9 第 5 阶 346395BC5DA0477A00188EF4D9670C21 → 346395BC5DA046E000159CA993D8754C",
+      "name_status": "official",
+      "name_guid": "346395BC5DA046E000159CA7F0EA9C88",
+      "english": "Firestarter",
+      "name_evidence": "hunter/game system data/juice/item/player_weapon_shotgun_doublebarrel_sig_v1_wt5.mitem: myUIName; hunter/localization/packages/{simplifiedchinese,english}/menus.locpack",
+      "chinese": "火种"
+    },
+    "346395BC5CCC091F00169FB76E502FBB": {
+      "status": "live",
+      "version": "Steam 27507516",
+      "release_evidence": "2026-12-25 维护者确认正式服已实装；data/talents/trees.json 重机枪手 #n=gunner,1 第 1 阶 346395BC5CC2C22F000362D4DF12B092 → 346395BC5CCC091F00169FB76E502FBB",
+      "name_status": "official",
+      "name_guid": "346395BC5CCC091F00169FB5521AA8EE",
+      "english": "Riot Foam Grenade",
+      "name_evidence": "hunter/game system data/juice/item/player_weapon_grenade_riotfoam.mitem: myUIName; hunter/localization/packages/{simplifiedchinese,english}/menus.locpack",
+      "chinese": "镇暴泡沫手雷"
+    },
+    "346395BC5CE2BF6100047110C586D680": {
+      "status": "live",
+      "version": "Steam 27507516",
+      "release_evidence": "2026-12-25 维护者确认正式服已实装；data/talents/trees.json 重机枪手 #n=gunner,6 第 1 阶 346395BC5CE3AA2000036C3F68FCDB85 → 346395BC5CE2BF6100047110C586D680",
+      "name_status": "official",
+      "name_guid": "346395BC5CE2BF600004710F495C3085",
+      "english": "Microwave Amplifier",
+      "name_evidence": "hunter/game system data/juice/item/s_mod_attachment_pulse_coil_confusedduration.mitem: myUIName; hunter/localization/packages/{simplifiedchinese,english}/menus.locpack",
+      "chinese": "微波增幅器"
+    },
+    "346395BC5CE2BEF7000470605C5A0197": {
+      "status": "live",
+      "version": "Steam 27507516",
+      "release_evidence": "2026-12-25 维护者确认正式服已实装；data/talents/trees.json 重机枪手 #n=gunner,7 第 1 阶 346395BC5CE3AA2000036C41399C14BE → 346395BC5CE2BEF7000470605C5A0197",
+      "name_status": "official",
+      "name_guid": "346395BC5CE2BEF70004705F9BC94D25",
+      "english": "Directional Transmitter",
+      "name_evidence": "hunter/game system data/juice/item/s_mod_attachment_pulse_housing_radius_gunner.mitem: myUIName; hunter/localization/packages/{simplifiedchinese,english}/menus.locpack",
+      "chinese": "指向型发射器"
+    },
+    "346395BC5CD5465C000367F05F9E8BDC": {
+      "status": "live",
+      "version": "Steam 27507516",
+      "release_evidence": "2026-12-25 维护者确认正式服已实装；data/talents/trees.json 重机枪手 #n=gunner,8 第 1 阶 346395BC5CD5471B00036A08C4BEFB18 → 346395BC5CD5465C000367F05F9E8BDC",
+      "name_status": "native-english",
+      "name_guid": "346395BC5CEE8F3D000367CF3C260BD3",
+      "english": "P320 XCompact",
+      "name_evidence": "hunter/game system data/juice/item/player_weapon_pistol_sig_p320_t1_v1.mitem: myUIName; hunter/localization/packages/{simplifiedchinese,english}/menus.locpack"
+    },
+    "346395BC5CE65689000447F756103727": {
+      "status": "live",
+      "version": "Steam 27507516",
+      "release_evidence": "2026-12-25 维护者确认正式服已实装；data/talents/trees.json 重机枪手 #n=gunner,8 第 2 阶 346395BC5CE6566F000447439C0EE9B0 → 346395BC5CE65689000447F756103727",
+      "name_status": "native-english",
+      "name_guid": "346395BC5CEE8F3D000367CF3C260BD3",
+      "english": "P320 XCompact",
+      "name_evidence": "hunter/game system data/juice/item/player_weapon_pistol_sig_p320_t1_v1.mitem: myUIName; hunter/localization/packages/{simplifiedchinese,english}/menus.locpack"
+    },
+    "346395BC5CE65696000448A68DA856A6": {
+      "status": "live",
+      "version": "Steam 27507516",
+      "release_evidence": "2026-12-25 维护者确认正式服已实装；data/talents/trees.json 重机枪手 #n=gunner,8 第 3 阶 346395BC5CE6566F0004474517A88EEF → 346395BC5CE65696000448A68DA856A6",
+      "name_status": "native-english",
+      "name_guid": "346395BC5CEE8F3D000367CF3C260BD3",
+      "english": "P320 XCompact",
+      "name_evidence": "hunter/game system data/juice/item/player_weapon_pistol_sig_p320_t1_v1.mitem: myUIName; hunter/localization/packages/{simplifiedchinese,english}/menus.locpack"
+    },
+    "346395BC5CE656A2000449555E27FE2E": {
+      "status": "live",
+      "version": "Steam 27507516",
+      "release_evidence": "2026-12-25 维护者确认正式服已实装；data/talents/trees.json 重机枪手 #n=gunner,8 第 4 阶 346395BC5CE6566F000447479ABF06C0 → 346395BC5CE656A2000449555E27FE2E",
+      "name_status": "native-english",
+      "name_guid": "346395BC5CEE8F3D000367CF3C260BD3",
+      "english": "P320 XCompact",
+      "name_evidence": "hunter/game system data/juice/item/player_weapon_pistol_sig_p320_t1_v1.mitem: myUIName; hunter/localization/packages/{simplifiedchinese,english}/menus.locpack"
+    },
+    "346395BC5CE656AE00044A041BEE8EBA": {
+      "status": "live",
+      "version": "Steam 27507516",
+      "release_evidence": "2026-12-25 维护者确认正式服已实装；data/talents/trees.json 重机枪手 #n=gunner,8 第 5 阶 346395BC5CE6566F00044749FC355D39 → 346395BC5CE656AE00044A041BEE8EBA",
+      "name_status": "native-english",
+      "name_guid": "346395BC5CEE8F3D000367CF3C260BD3",
+      "english": "P320 XCompact",
+      "name_evidence": "hunter/game system data/juice/item/player_weapon_pistol_sig_p320_t1_v1.mitem: myUIName; hunter/localization/packages/{simplifiedchinese,english}/menus.locpack"
+    },
+    "886631C55AA12F7A0000666D67BF9315": {
+      "status": "live",
+      "version": "Steam 27507516",
+      "release_evidence": "2026-12-25 维护者确认正式服已实装；data/talents/trees.json 技师 #n=technician,1 第 1 阶 346395BC5D0A3BCE00038DF1394C5EE5 → 886631C55AA12F7A0000666D67BF9315",
+      "name_status": "official",
+      "name_guid": "886631C55AF97F91000BEBE4C566E197",
+      "english": "EMP Grenade",
+      "name_evidence": "rogue/game system data/juice/item/player_weapon_grenade_emp.mitem: myUIName; hunter/localization/packages/{simplifiedchinese,english}/menus.locpack",
+      "chinese": "电磁脉冲手雷"
+    },
+    "346395BC5D6633540003897CB8045913": {
+      "status": "live",
+      "version": "Steam 27507516",
+      "release_evidence": "2026-12-25 维护者确认正式服已实装；data/talents/trees.json 技师 #n=technician,24 第 1 阶 346395BC5D0A3BCE00038DFB77FA18EC → 346395BC5D6633540003897CB8045913",
+      "name_status": "native-english",
+      "name_guid": "346395BC5D65211000038303A37BAB23",
+      "english": "Maxim 9",
+      "name_evidence": "hunter/game system data/juice/item/weapon_pistol_maxim9_item_template.mitem: myUIName; hunter/localization/packages/{simplifiedchinese,english}/menus.locpack"
+    },
+    "346395BC5D66684F00038634B6E7DC1E": {
+      "status": "live",
+      "version": "Steam 27507516",
+      "release_evidence": "2026-12-25 维护者确认正式服已实装；data/talents/trees.json 技师 #n=technician,24 第 2 阶 346395BC5D0A3BCE00038DFC45E1F24E → 346395BC5D66684F00038634B6E7DC1E",
+      "name_status": "native-english",
+      "name_guid": "346395BC5D65211000038303A37BAB23",
+      "english": "Maxim 9",
+      "name_evidence": "hunter/game system data/juice/item/weapon_pistol_maxim9_item_template.mitem: myUIName; hunter/localization/packages/{simplifiedchinese,english}/menus.locpack"
+    },
+    "346395BC5D66686500038750E9BB71D2": {
+      "status": "live",
+      "version": "Steam 27507516",
+      "release_evidence": "2026-12-25 维护者确认正式服已实装；data/talents/trees.json 技师 #n=technician,24 第 3 阶 346395BC5D0A3BCE00038DFD56CE5BFB → 346395BC5D66686500038750E9BB71D2",
+      "name_status": "native-english",
+      "name_guid": "346395BC5D65211000038303A37BAB23",
+      "english": "Maxim 9",
+      "name_evidence": "hunter/game system data/juice/item/weapon_pistol_maxim9_item_template.mitem: myUIName; hunter/localization/packages/{simplifiedchinese,english}/menus.locpack"
+    },
+    "346395BC5D666884000389847B46BC4B": {
+      "status": "live",
+      "version": "Steam 27507516",
+      "release_evidence": "2026-12-25 维护者确认正式服已实装；data/talents/trees.json 技师 #n=technician,24 第 4 阶 346395BC5D0A3BCE00038DFE0FA83872 → 346395BC5D666884000389847B46BC4B",
+      "name_status": "native-english",
+      "name_guid": "346395BC5D65211000038303A37BAB23",
+      "english": "Maxim 9",
+      "name_evidence": "hunter/game system data/juice/item/weapon_pistol_maxim9_item_template.mitem: myUIName; hunter/localization/packages/{simplifiedchinese,english}/menus.locpack"
+    },
+    "346395BC5D66689C00038AA024EEC217": {
+      "status": "live",
+      "version": "Steam 27507516",
+      "release_evidence": "2026-12-25 维护者确认正式服已实装；data/talents/trees.json 技师 #n=technician,24 第 5 阶 346395BC5D0A3BCE00038DFFA8327C13 → 346395BC5D66689C00038AA024EEC217",
+      "name_status": "native-english",
+      "name_guid": "346395BC5D65211000038303A37BAB23",
+      "english": "Maxim 9",
+      "name_evidence": "hunter/game system data/juice/item/weapon_pistol_maxim9_item_template.mitem: myUIName; hunter/localization/packages/{simplifiedchinese,english}/menus.locpack"
+    },
+    "346395BC5D764FEA000CCB1C20783F5E": {
+      "status": "live",
+      "version": "Steam 27507516",
+      "release_evidence": "2026-12-25 维护者确认正式服已实装；data/talents/trees.json 技师 #n=technician,25 第 1 阶 346395BC5D0A3BCE00038DF992D03D94 → 346395BC5D764FEA000CCB1C20783F5E",
+      "name_status": "official",
+      "name_guid": "346395BC5D764FEA000CCB1ABCDE2E79",
+      "english": "Upgraded Sensor Package",
+      "name_evidence": "hunter/game system data/juice/item/s_mod_attachment_hive_tech_radius.mitem: myUIName; hunter/localization/packages/{simplifiedchinese,english}/menus.locpack",
+      "chinese": "升级感应包"
+    },
+    "346395BC5D764E700009C90C6F33270B": {
+      "status": "live",
+      "version": "Steam 27507516",
+      "release_evidence": "2026-12-25 维护者确认正式服已实装；data/talents/trees.json 技师 #n=technician,26 第 1 阶 346395BC5D0A3BCE00038DFA220F6606 → 346395BC5D764E700009C90C6F33270B",
+      "name_status": "official",
+      "name_guid": "346395BC5D764E6F0009C90AA0C2662B",
+      "english": "Liquid Cooling",
+      "name_evidence": "hunter/game system data/juice/item/s_mod_attachment_hive_tech_haste.mitem: myUIName; hunter/localization/packages/{simplifiedchinese,english}/menus.locpack",
+      "chinese": "水冷"
+    },
+    "657B159558D3A04F000038A4610135A5": {
+      "status": "live",
+      "version": "Steam 27507516",
+      "release_evidence": "2026-12-25 维护者确认正式服已实装；data/talents/trees.json 爆破专家 #n=demolitionist,1 第 1 阶 5348798C5B9A78900002A161A5E6DEA2 → 657B159558D3A04F000038A4610135A5",
+      "name_status": "official",
+      "name_guid": "886631C55AF989BE00145E06BDD0970D",
+      "english": "Fragmentation Grenade",
+      "name_evidence": "rogue/game system data/juice/item/player_weapon_grenade_frag.mitem: myUIName; hunter/localization/packages/{simplifiedchinese,english}/menus.locpack",
+      "chinese": "破片手雷"
+    },
+    "346395BC5C4598D8000538394057674E": {
+      "status": "live",
+      "version": "Steam 27507516",
+      "release_evidence": "2026-12-25 维护者确认正式服已实装；data/talents/trees.json 爆破专家 #n=demolitionist,14 第 1 阶 346395BC5C459A68000540708637A4FF → 346395BC5C4598D8000538394057674E",
+      "name_status": "official",
+      "name_guid": "346395BC5C4598D80005383863CD2686",
+      "english": "Cyclone Magazine",
+      "name_evidence": "hunter/game system data/juice/item/s_mod_attachment_turret_firing_mechanism_ammo_demolitionist.mitem: myUIName; hunter/localization/packages/{simplifiedchinese,english}/menus.locpack",
+      "chinese": "暴风弹匣"
+    },
+    "346395BC5C45995C00053A1D4F20A875": {
+      "status": "live",
+      "version": "Steam 27507516",
+      "release_evidence": "2026-12-25 维护者确认正式服已实装；data/talents/trees.json 爆破专家 #n=demolitionist,15 第 1 阶 346395BC5C459A680005407258C91EE4 → 346395BC5C45995C00053A1D4F20A875",
+      "name_status": "official",
+      "name_guid": "346395BC5C45995C00053A1C36DF5250",
+      "english": "SHD CPU V.2",
+      "name_evidence": "hunter/game system data/juice/item/s_mod_attachment_turret_targeting_damage_demolitionist.mitem: myUIName; hunter/localization/packages/{simplifiedchinese,english}/menus.locpack",
+      "chinese": "国土战略局 CPU V.2"
+    },
+    "5D4179F1577CE6400001444E51AC864D": {
+      "status": "live",
+      "version": "Steam 27507516",
+      "release_evidence": "2026-12-25 维护者确认正式服已实装；data/talents/trees.json 爆破专家 #n=demolitionist,16 第 1 阶 5D4179F15BC707EB0002F9F48DCD1721 → 5D4179F1577CE6400001444E51AC864D",
+      "name_status": "official",
+      "name_guid": "5D4179F158060C60000012340313F654",
+      "english": "Diceros Special",
+      "name_evidence": "rogue/game system data/juice/item/player_weapon_pistol_rhino_t3_v1.mitem: myUIName; hunter/localization/packages/{simplifiedchinese,english}/menus.locpack",
+      "chinese": "犀牛左轮手枪特殊版"
+    },
+    "346395BC5CE6668C00036938B8209749": {
+      "status": "live",
+      "version": "Steam 27507516",
+      "release_evidence": "2026-12-25 维护者确认正式服已实装；data/talents/trees.json 爆破专家 #n=demolitionist,16 第 2 阶 346395BC5CE667C100036EAEB6113EF4 → 346395BC5CE6668C00036938B8209749",
+      "name_status": "official",
+      "name_guid": "346395BC5CE6668C00036936AE503144",
+      "english": "Diceros Special",
+      "name_evidence": "hunter/game system data/juice/item/player_weapon_pistol_rhino_t3_v1_tier2.mitem: myUIName; hunter/localization/packages/{simplifiedchinese,english}/menus.locpack",
+      "chinese": "犀牛左轮手枪特殊版"
+    },
+    "346395BC5CE6671100036A953C055E19": {
+      "status": "live",
+      "version": "Steam 27507516",
+      "release_evidence": "2026-12-25 维护者确认正式服已实装；data/talents/trees.json 爆破专家 #n=demolitionist,16 第 3 阶 346395BC5CE667C100036EB02F3DB72C → 346395BC5CE6671100036A953C055E19",
+      "name_status": "official",
+      "name_guid": "346395BC5CE6671100036A9370B5E990",
+      "english": "Diceros Special",
+      "name_evidence": "hunter/game system data/juice/item/player_weapon_pistol_rhino_t3_v1_tier3.mitem: myUIName; hunter/localization/packages/{simplifiedchinese,english}/menus.locpack",
+      "chinese": "犀牛左轮手枪特殊版"
+    },
+    "346395BC5CE6673600036BF260F2BC6E": {
+      "status": "live",
+      "version": "Steam 27507516",
+      "release_evidence": "2026-12-25 维护者确认正式服已实装；data/talents/trees.json 爆破专家 #n=demolitionist,16 第 4 阶 346395BC5CE667C100036EB2D753C6B8 → 346395BC5CE6673600036BF260F2BC6E",
+      "name_status": "official",
+      "name_guid": "346395BC5CE6673600036BF0C34B202C",
+      "english": "Diceros Special",
+      "name_evidence": "hunter/game system data/juice/item/player_weapon_pistol_rhino_t3_v1_tier4.mitem: myUIName; hunter/localization/packages/{simplifiedchinese,english}/menus.locpack",
+      "chinese": "犀牛左轮手枪特殊版"
+    },
+    "346395BC5CE6675300036D4F82D77E91": {
+      "status": "live",
+      "version": "Steam 27507516",
+      "release_evidence": "2026-12-25 维护者确认正式服已实装；data/talents/trees.json 爆破专家 #n=demolitionist,16 第 5 阶 346395BC5CE667C100036EB4B62DCCC3 → 346395BC5CE6675300036D4F82D77E91",
+      "name_status": "official",
+      "name_guid": "346395BC5CE6675300036D4D339E2C31",
+      "english": "Diceros Special",
+      "name_evidence": "hunter/game system data/juice/item/player_weapon_pistol_rhino_t3_v1_tier5.mitem: myUIName; hunter/localization/packages/{simplifiedchinese,english}/menus.locpack",
+      "chinese": "犀牛左轮手枪特殊版"
+    },
+    "341E860F5BF8164400033B820D58A448": {
+      "status": "live",
+      "version": "Steam 27507516",
+      "release_evidence": "2026-12-25 维护者确认正式服已实装；data/talents/trees.json 爆破专家 #n=demolitionist,17 第 1 阶 346395BC5C5D7A41000351BF75761611 → 341E860F5BF8164400033B820D58A448",
+      "name_status": "official",
+      "name_guid": "341E860F5BF8164400033B817D124DFD",
+      "english": "Demolitionist Uniform",
+      "name_evidence": "hunter/game system data/juice/item/player_outfit_mtx_demo.mitem: myUIName; hunter/localization/packages/{simplifiedchinese,english}/menus.locpack",
+      "chinese": "爆破专家制服"
+    },
+    "886631C55AA12F9A0000667342418ADE": {
+      "status": "live",
+      "version": "Steam 27507516",
+      "release_evidence": "2026-12-25 维护者确认正式服已实装；data/talents/trees.json 生存专家 #n=survivalist,1 第 1 阶 5348798C5B9A8AE40002A16DF44C968A → 886631C55AA12F9A0000667342418ADE",
+      "name_status": "official",
+      "name_guid": "886631C55AF9A1ED001485541413E649",
+      "english": "Incendiary Grenade",
+      "name_evidence": "rogue/game system data/juice/item/player_weapon_grenade_incendiary.mitem: myUIName; hunter/localization/packages/{simplifiedchinese,english}/menus.locpack",
+      "chinese": "燃烧手雷"
+    },
+    "346395BC5C4597860005358053D3903E": {
+      "status": "live",
+      "version": "Steam 27507516",
+      "release_evidence": "2026-12-25 维护者确认正式服已实装；data/talents/trees.json 生存专家 #n=survivalist,13 第 1 阶 346395BC5C459A1600053CE5C7AACC55 → 346395BC5C4597860005358053D3903E",
+      "name_status": "official",
+      "name_guid": "346395BC5C4597860005357FEB7FE3DF",
+      "english": "Magnetic Disc",
+      "name_evidence": "hunter/game system data/juice/item/s_mod_attachment_seekermine_targeting_cooldown_survivalist.mitem: myUIName; hunter/localization/packages/{simplifiedchinese,english}/menus.locpack",
+      "chinese": "磁盘"
+    },
+    "346395BC5C4596A9000532C1B14AE1F5": {
+      "status": "live",
+      "version": "Steam 27507516",
+      "release_evidence": "2026-12-25 维护者确认正式服已实装；data/talents/trees.json 生存专家 #n=survivalist,14 第 1 阶 346395BC5C459A1600053CE7C6595A60 → 346395BC5C4596A9000532C1B14AE1F5",
+      "name_status": "official",
+      "name_guid": "346395BC5C4596A9000532C011974D0B",
+      "english": "Larrea tridentata Infusion",
+      "name_evidence": "hunter/game system data/juice/item/s_mod_attachment_seekermine_payload_healing_amount_survivalist.mitem: myUIName; hunter/localization/packages/{simplifiedchinese,english}/menus.locpack",
+      "chinese": "石炭酸灌木浸剂"
+    },
+    "5D4179F15BF7FE01000D6F587295DDE1": {
+      "status": "live",
+      "version": "Steam 27507516",
+      "release_evidence": "2026-12-25 维护者确认正式服已实装；data/talents/trees.json 生存专家 #n=survivalist,17 第 1 阶 5D4179F15BC83E2D0003042E6CBE279D → 5D4179F15BF7FE01000D6F587295DDE1",
+      "name_status": "official",
+      "name_guid": "5D4179F15BF7FE4E000D6F7C54FE3D88",
+      "english": "Survivalist D50",
+      "name_evidence": "rogue/game system data/juice/item/player_weapon_pistol_deserteagle_survivalist_v1.mitem: myUIName; hunter/localization/packages/{simplifiedchinese,english}/menus.locpack",
+      "chinese": "生存专家 D50"
+    },
+    "346395BC5CE67DDF00044C84ECC27B81": {
+      "status": "live",
+      "version": "Steam 27507516",
+      "release_evidence": "2026-12-25 维护者确认正式服已实装；data/talents/trees.json 生存专家 #n=survivalist,17 第 2 阶 346395BC5CE67E9200045201B98F495C → 346395BC5CE67DDF00044C84ECC27B81",
+      "name_status": "official",
+      "name_guid": "346395BC5CE67DDF00044C825DABB56B",
+      "english": "Survivalist D50",
+      "name_evidence": "hunter/game system data/juice/item/player_weapon_pistol_deserteagle_survivalist_v1_tier2.mitem: myUIName; hunter/localization/packages/{simplifiedchinese,english}/menus.locpack",
+      "chinese": "生存专家 D50"
+    },
+    "346395BC5CE67E0000044DE1AE95949A": {
+      "status": "live",
+      "version": "Steam 27507516",
+      "release_evidence": "2026-12-25 维护者确认正式服已实装；data/talents/trees.json 生存专家 #n=survivalist,17 第 3 阶 346395BC5CE67E92000452035A0A5797 → 346395BC5CE67E0000044DE1AE95949A",
+      "name_status": "official",
+      "name_guid": "346395BC5CE67E0000044DDF7B711E0D",
+      "english": "Survivalist D50",
+      "name_evidence": "hunter/game system data/juice/item/player_weapon_pistol_deserteagle_survivalist_v1_tier3.mitem: myUIName; hunter/localization/packages/{simplifiedchinese,english}/menus.locpack",
+      "chinese": "生存专家 D50"
+    },
+    "346395BC5CE67E1300044F3E14285BE7": {
+      "status": "live",
+      "version": "Steam 27507516",
+      "release_evidence": "2026-12-25 维护者确认正式服已实装；data/talents/trees.json 生存专家 #n=survivalist,17 第 4 阶 346395BC5CE67E92000452059D447A90 → 346395BC5CE67E1300044F3E14285BE7",
+      "name_status": "official",
+      "name_guid": "346395BC5CE67E1300044F3C777D2618",
+      "english": "Survivalist D50",
+      "name_evidence": "hunter/game system data/juice/item/player_weapon_pistol_deserteagle_survivalist_v1_tier4.mitem: myUIName; hunter/localization/packages/{simplifiedchinese,english}/menus.locpack",
+      "chinese": "生存专家 D50"
+    },
+    "346395BC5CE67E290004509BCD23A6A4": {
+      "status": "live",
+      "version": "Steam 27507516",
+      "release_evidence": "2026-12-25 维护者确认正式服已实装；data/talents/trees.json 生存专家 #n=survivalist,17 第 5 阶 346395BC5CE67E9200045207C9AA90BF → 346395BC5CE67E290004509BCD23A6A4",
+      "name_status": "official",
+      "name_guid": "346395BC5CE67E29000450998813564E",
+      "english": "Survivalist D50",
+      "name_evidence": "hunter/game system data/juice/item/player_weapon_pistol_deserteagle_survivalist_v1_tier5.mitem: myUIName; hunter/localization/packages/{simplifiedchinese,english}/menus.locpack",
+      "chinese": "生存专家 D50"
+    },
+    "341E860F5BF8162800033B7F1C0ED30A": {
+      "status": "live",
+      "version": "Steam 27507516",
+      "release_evidence": "2026-12-25 维护者确认正式服已实装；data/talents/trees.json 生存专家 #n=survivalist,18 第 1 阶 346395BC5C5D7E80000442C71C693D0E → 341E860F5BF8162800033B7F1C0ED30A",
+      "name_status": "official",
+      "name_guid": "341E860F5BF8162800033B7E941C84CB",
+      "english": "Survivalist Uniform",
+      "name_evidence": "hunter/game system data/juice/item/player_outfit_mtx_surv.mitem: myUIName; hunter/localization/packages/{simplifiedchinese,english}/menus.locpack",
+      "chinese": "生存专家制服"
+    },
+    "886631C55AA12F8E000066704FFDB2BD": {
+      "status": "live",
+      "version": "Steam 27507516",
+      "release_evidence": "2026-12-25 维护者确认正式服已实装；data/talents/trees.json 精准射手 #n=sharpshooter,2 第 1 阶 5348798C5B9A8B3B0002A178333DF9C9 → 886631C55AA12F8E000066704FFDB2BD",
+      "name_status": "official",
+      "name_guid": "886631C55AF98022000BF90CA53D061B",
+      "english": "Flashbang Grenade",
+      "name_evidence": "rogue/game system data/juice/item/player_weapon_grenade_flashbang.mitem: myUIName; hunter/localization/packages/{simplifiedchinese,english}/menus.locpack",
+      "chinese": "闪光手雷"
+    },
+    "346395BC5C052B2900082FD047992207": {
+      "status": "live",
+      "version": "Steam 27507516",
+      "release_evidence": "2026-12-25 维护者确认正式服已实装；data/talents/trees.json 精准射手 #n=sharpshooter,9 第 1 阶 5D4179F15BBDE6370002D7E4619E2CF4 → 346395BC5C052B2900082FD047992207",
+      "name_status": "official",
+      "name_guid": "346395BC5C052B2900082FCF6B1F3117",
+      "english": "Graphene Battery",
+      "name_evidence": "hunter/game system data/juice/item/s_mod_attachment_drone_battery_duration_sharpshooter.mitem: myUIName; hunter/localization/packages/{simplifiedchinese,english}/menus.locpack",
+      "chinese": "石墨烯电池"
+    },
+    "346395BC5C052B1500082EEC48CC8CC7": {
+      "status": "live",
+      "version": "Steam 27507516",
+      "release_evidence": "2026-12-25 维护者确认正式服已实装；data/talents/trees.json 精准射手 #n=sharpshooter,10 第 1 阶 5D4179F15BBDE64B0002D7E69B5433BC → 346395BC5C052B1500082EEC48CC8CC7",
+      "name_status": "official",
+      "name_guid": "346395BC5C052B1500082EEB7050E838",
+      "english": "Carbon Fiber Frame",
+      "name_evidence": "hunter/game system data/juice/item/s_mod_attachment_drone_hull_cooldown_sharpshooter.mitem: myUIName; hunter/localization/packages/{simplifiedchinese,english}/menus.locpack",
+      "chinese": "碳纤维框架"
+    },
+    "5D4179F15BBDE8F70002ED2E05516D1D": {
+      "status": "live",
+      "version": "Steam 27507516",
+      "release_evidence": "2026-12-25 维护者确认正式服已实装；data/talents/trees.json 精准射手 #n=sharpshooter,16 第 1 阶 5D4179F15BBDE8420002ED25595BA218 → 5D4179F15BBDE8F70002ED2E05516D1D",
+      "name_status": "official",
+      "name_guid": "5D4179F15BBDE91C0002ED3283BAF66B",
+      "english": "Sharpshooters 93R",
+      "name_evidence": "hunter/game system data/juice/item/player_weapon_pistol_93r_spec_sharpshooter.mitem: myUIName; hunter/localization/packages/{simplifiedchinese,english}/menus.locpack",
+      "chinese": "精准射手 93R"
+    },
+    "346395BC5CE669A000037014C420A76B": {
+      "status": "live",
+      "version": "Steam 27507516",
+      "release_evidence": "2026-12-25 维护者确认正式服已实装；data/talents/trees.json 精准射手 #n=sharpshooter,16 第 2 阶 346395BC5CE679C10003758E530F0139 → 346395BC5CE669A000037014C420A76B",
+      "name_status": "official",
+      "name_guid": "346395BC5CE669A000037012806564FD",
+      "english": "Sharpshooters 93R",
+      "name_evidence": "hunter/game system data/juice/item/player_weapon_pistol_93r_spec_sharpshooter_tier2.mitem: myUIName; hunter/localization/packages/{simplifiedchinese,english}/menus.locpack",
+      "chinese": "精准射手 93R"
+    },
+    "346395BC5CE669D00003717131F7B0B6": {
+      "status": "live",
+      "version": "Steam 27507516",
+      "release_evidence": "2026-12-25 维护者确认正式服已实装；data/talents/trees.json 精准射手 #n=sharpshooter,16 第 3 阶 346395BC5CE679C100037590A3175977 → 346395BC5CE669D00003717131F7B0B6",
+      "name_status": "official",
+      "name_guid": "346395BC5CE669D00003716F46AAE2AB",
+      "english": "Sharpshooters 93R",
+      "name_evidence": "hunter/game system data/juice/item/player_weapon_pistol_93r_spec_sharpshooter_tier3.mitem: myUIName; hunter/localization/packages/{simplifiedchinese,english}/menus.locpack",
+      "chinese": "精准射手 93R"
+    },
+    "346395BC5CE669E9000372CE6FDA8E4A": {
+      "status": "live",
+      "version": "Steam 27507516",
+      "release_evidence": "2026-12-25 维护者确认正式服已实装；data/talents/trees.json 精准射手 #n=sharpshooter,16 第 4 阶 346395BC5CE679C10003759205DC5BBF → 346395BC5CE669E9000372CE6FDA8E4A",
+      "name_status": "official",
+      "name_guid": "346395BC5CE669E9000372CC7450FD3A",
+      "english": "Sharpshooters 93R",
+      "name_evidence": "hunter/game system data/juice/item/player_weapon_pistol_93r_spec_sharpshooter_tier4.mitem: myUIName; hunter/localization/packages/{simplifiedchinese,english}/menus.locpack",
+      "chinese": "精准射手 93R"
+    },
+    "346395BC5CE669FC0003742B9CC459C9": {
+      "status": "live",
+      "version": "Steam 27507516",
+      "release_evidence": "2026-12-25 维护者确认正式服已实装；data/talents/trees.json 精准射手 #n=sharpshooter,16 第 5 阶 346395BC5CE679C100037594A04B117D → 346395BC5CE669FC0003742B9CC459C9",
+      "name_status": "official",
+      "name_guid": "346395BC5CE669FC00037429E64B9316",
+      "english": "Sharpshooters 93R",
+      "name_evidence": "hunter/game system data/juice/item/player_weapon_pistol_93r_spec_sharpshooter_tier5.mitem: myUIName; hunter/localization/packages/{simplifiedchinese,english}/menus.locpack",
+      "chinese": "精准射手 93R"
+    },
+    "341E860F5BF8160700033B7C17E86A1C": {
+      "status": "live",
+      "version": "Steam 27507516",
+      "release_evidence": "2026-12-25 维护者确认正式服已实装；data/talents/trees.json 精准射手 #n=sharpshooter,17 第 1 阶 346395BC5C5D7E2700043D8324B983CB → 341E860F5BF8160700033B7C17E86A1C",
+      "name_status": "official",
+      "name_guid": "341E860F5BF8160700033B7BB926379D",
+      "english": "Sharpshooter Uniform",
+      "name_evidence": "hunter/game system data/juice/item/player_outfit_mtx_marks.mitem: myUIName; hunter/localization/packages/{simplifiedchinese,english}/menus.locpack",
+      "chinese": "精准射手制服"
     }
   }
 }

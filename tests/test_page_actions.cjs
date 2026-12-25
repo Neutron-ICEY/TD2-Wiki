@@ -71,10 +71,41 @@ function setup(options = {}) {
     navigator:{clipboard:options.noClipboard?undefined:{writeText:options.writeText||(text=>{copied.push(text);return Promise.resolve();})}},
     setTimeout:fn=>timers.push(fn),clearTimeout:()=>{}};
   env.window=env;
+  if (options.MutationObserver) env.MutationObserver = options.MutationObserver;
   vm.runInNewContext(reader,env);
   return {doc,mw,env,values,response,calls,copied,timers,native,h1,text,extra,init:()=>doc._td2BrandSetsRuntime.init(doc),
     row:()=>doc.getElementById('td2-page-actions'),labels:()=>doc.getElementById('td2-page-actions')?.children.filter(n=>!n.hidden).map(n=>n.textContent||n.querySelector('a')?.textContent)};
 }
+
+test('Reader skips redraws inside tools and still handles adjacent page changes in the same batch', () => {
+  let notify, scans = 0, mounts = 0;
+  class Observer {
+    constructor(callback) { notify = callback; }
+    observe() {}
+  }
+  const {doc} = setup({MutationObserver: Observer});
+  doc._td2BrandSetsRuntime.initWeaponCharts = () => { mounts++; };
+  const connected = () => Object.assign(new Element(), {isConnected:true});
+  const article = connected();
+  const part = new Element();
+  part.querySelector = () => { scans++; return null; };
+  const changes = [];
+  for (const props of [{className:'td2-growth'}, {id:'td2-damage-simulator'}, {id:'td2-threat-calculator'},
+                       {id:'td2-tier'}, {id:'td2-tier-range'}]) {
+    const root = Object.assign(connected(), props);
+    changes.push({target:root, addedNodes:[part]}, {target:root.appendChild(connected()), addedNodes:[], removedNodes:[part]});
+  }
+  const replaced = Object.assign(new Element(), {isConnected:false});
+  changes.push({target:replaced, addedNodes:[], removedNodes:[part]});
+  notify(changes);
+  assert.equal(scans, 0);
+  const heading = new Element('h2');
+  notify([...changes, {target:article, addedNodes:[heading]}]);
+  assert.equal(scans, 0);
+  assert.equal(mounts, 1);
+  notify([{target:article, addedNodes:[], removedNodes:[heading]}]);
+  assert.equal(mounts, 2);
+});
 
 test('entertainment articles use the same heading and page link as skill articles', async()=>{
   for (const title of ['技能/护盾', '娱乐/从夯到拉', '娱乐/品阶靶场']) {

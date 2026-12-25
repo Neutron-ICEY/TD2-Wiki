@@ -1,7 +1,7 @@
 const assert = require('node:assert/strict');
 
-module.exports = async function checkLifecycle(browser, origin, release) {
-  const page = await browser.newPage();
+module.exports = async function checkLifecycle(newPage, origin, release) {
+  const page = await newPage();
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   const urlFor = title => url => url.searchParams.get('title') === title;

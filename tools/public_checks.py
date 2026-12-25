@@ -13,6 +13,9 @@ IMPORT_INPUTS = {
     'test_text_extract': 'tests/fixtures/resource-corpus.zip',
 }
 PRIVATE_TESTS = {
+    'full atlas renderer and product checks': (
+        'test_verify.EnemyAtlasVerification.test_all_product_cases_are_opt_in_and_missing_files_fail',
+    ),
     'private skill-native catalog data/skills/records.json': (
         'test_skills.SkillPagesTests',
         'test_damage_simulator_data.ThreatProjectionTests.test_threat_device_tiers_match_skill_records',
@@ -117,6 +120,7 @@ def run(root, output, python, node, dependency_check, run_step):
         ('dependencies', python + ['-c', dependency_check]),
         ('public-documents', python + ['-m', 'tools.public_docs']),
         ('enemy-atlas', python + ['-m', 'tools.enemy_reader.production', '--public-check']),
+        ('talents', python + ['-m', 'tools.talents', 'check']),
         ('brand-generation', python + ['-m', 'tools.brand_sets', 'check']),
         ('gear-generation', [node, 'tools/gear_sets/generate.cjs', 'check']),
         ('editor-data', [node, 'tools/equipment/catalog.cjs', 'check']),

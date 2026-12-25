@@ -55,6 +55,11 @@ class ThreatProjectionTests(unittest.TestCase):
     def test_preview_includes_deployment_files(self):
         from tools.damage_simulator import wiki_ui
         manifest, files, _ = wiki_ui.build_asset_manifest()
+        for group, ref in wiki_ui.WEAPON_CLASS_ICONS.items():
+            source = manifest['ui']['weaponClass:' + group]
+            self.assertIn(source, files)
+            self.assertIn('TD2-UI-WeaponClass', source)
+            self.assertNotIn('ammo:' + group, manifest['ui'])
         expected = self.deployment_icons()
         self.assertEqual(manifest['deployments'], expected)
         self.assertTrue(set(expected.values()) <= files)

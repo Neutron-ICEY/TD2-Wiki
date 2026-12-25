@@ -102,6 +102,22 @@ Reader 使用[发布配置](../publishing/reader-editor-production.json)中的�
 - `node tests/page-layout.browser.cjs dist/<预览目录>/pages dist/<灰机模拟器包> [dist/<截图目录>]` 检查 1920、1440、970、390 像素视口下正文和两款配装模拟器的首块顶距、角点中线、分割线端点及横向滚动边界，覆盖带目录占位与章节外壳的技能页。
 - `node tests/icon-alignment.browser.cjs dist/<预览目录>/pages dist/<灰机模拟器包> dist/<报告名>.json` 检查 1280、970、375 像素视口的可见图片、分节标题和属性标签。同行图标与文字的垂直中心差不得超过 2px，水平间隙不得小于 3px。双语名称按整个名称块测量，独立插图、水印与上下布局另计。报告按页面、视口和交互状态记录，同一图片可能多次出现。
 
+## 天赋、专长与专精
+
+`游戏资料/天赋`、`游戏资料/专长`、`游戏资料/专精` 分别登记为 `talent-index`、`specialization-index`、`expertise-index`。首页和游戏资料汇总页分别提供三个独立入口。三页调用 [TD2成长资料](../wiki/templates/TD2成长资料.wiki)，由 [Lua](../wiki/modules/TD2成长资料.lua) 按稳定 ID 输出当前页容器。Reader 按容器加载一个含该页数据的 [Gadget](../ui/talents/)，复制链接时保留片段。天赋和专长复用页头的 PvE / PvP 控件，底色只作用于检视窗。天赋搜索框挂载在 `#td2-page-actions` 最右侧，随天赋组件卸载。
+
+[生成器](../tools/talents/) 从 [成长资料源](../data/talents/) 和已有目录按原生 UID 组装数据。更新时核对下列关联。
+
+- `definitions.json` 保存分类、配对依据、图标、占位符与参数 UID 的对应关系、显示精度和 PvP 差异。归属、适用范围、默认说明及参数来自 `data/damage-simulator/combat.json`，固定天赋按 `native-map.json` 与 `records.json` 读取同一份装备效果。按同一模式对齐普通和完美说明中的数字。`#t=<GUID>` 定位天赋，多个奇特型号共用同一天赋时可附加 `&i=<装备 UID>`。
+- `trees.json` 保存槽位、元素、前置、点数和专属奖励。`media.json` 保留图集、裁切范围与 Registry 引用。检查各元素恰好出现一次、位置互斥、前置无环和各树的分支点数。`#n=<专长英文小写>,<槽位>` 定位节点，也可从 `#t=` 进入。奖励收录遵循[收录审核](equipment-maintenance.md#新收录物品与名称)。
+- `expertise.json` 保存分段公式、精通与捐赠比例、击杀分配和全局点数。`rounding` 控制逐级取整，`brand_gearset_bonus` 按穿戴件数索引。生成时先求各等级的整数用量，跳过零值，前端只累加区间内的整数。部位装甲、材料和技能分支分别读取 `equipment-base-rules.json`、`data/materials/catalog.json` 和 `data/skills/records.json`。`#e=<对象>,<起>,<止>` 保存改良区间，可附加 `&s=rank&m=<起>,<止>` 或 `&s=kill&n=<品阶序号>`。
+
+在完整工程运行 `python -B -X utf8 -m tools.talents skill-display` 输出技能展示字段，核对后更新 [skill-display.json](../data/talents/skill-display.json)。`python -B -m tools.talents check` 会核对技能原表、展示顺序和图档。协作副本使用同一份展示数据和 Registry 图名组装三页脚本，无需原图和技能原表。无图预览使用 `--without-assets`。
+
+修改 [局部样式](../ui/talents/style.css) 后用 `python -B -m tools.talents --write` 更新登记的样式页。脚本随 [Reader 组装](publishing-contract.md#reader--editor) 生成。
+
+用 `python -B -m tools.homepage_preview dist/<新目录> --catalog-links` 生成首页、三页和全部引用目标并核对锚点。追加 `--frontend dist/<候选目录>/frontend` 可校验三个脚本与候选内容一致。运行 `node tests/talents.browser.cjs dist/<新目录> dist/<新截图目录>` 检查控件、模式、链接、历史记录和窄屏视图。
+
 ## 从夯到拉
 
 [娱乐/从夯到拉](../wiki/pages/site/从夯到拉.wiki) 引入 [局部样式](../wiki/pages/site/TD2排名样式.wiki) 和公共边框。Reader 检测到 `#td2-tier` 时才加载 `Gadget:TD2TierList.js`。脚本由 [tools.tier_list](../tools/tier_list.py) 组装，包含 [布局与交互](../ui/tier-list/)、共享拼音搜索和卡片数据。每个类别按稳定 ID 独立保存在浏览器中。

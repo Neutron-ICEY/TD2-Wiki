@@ -9,7 +9,7 @@ from tools.publish.bundle import json_bytes, read_json, require, safe_path, load
 from tools.publish.batch import namespace_aliases, target_key
 from tools.publish.asset_dependencies import AssetDependencies
 from tools.publish import distribution
-from tools import tier_range, tier_list
+from tools import talents, tier_range, tier_list
 from .dependencies import dependencies
 
 
@@ -96,6 +96,15 @@ def assemble(root, output, resources_only=False):
         script, images = module.bundle(root, registry['entries'], safe_path(root, item['source']))
         add(item['title'], item['file'], script, item['source'], image_titles(images))
         styles[page+'-style'] = module
+    growth = {item['page']: item for item in migration['talent_pages']}
+    scripts = talents.bundles(root, registry['entries'], migration['talent_pages'])
+    for page, (script, images, pending) in scripts.items():
+        item = growth[page]
+        add(item['title'], item['file'], script, item['source'], image_titles(images),
+            'BLOCKED_PENDING_ADMISSION' if pending else 'LOCAL_CANDIDATE')
+        if pending:
+            rows[-1]['pending_uids'] = pending
+    styles['talents-style'] = talents
     atlas_entry = None
     if 'enemy_atlas' in migration:
         from tools.enemy_reader import production as atlas
@@ -163,7 +172,14 @@ def assemble(root, output, resources_only=False):
             if entry_id in games:
                 deps.extend([registered[entry_id+'-style']['title'], games[entry_id][1]['title']])
                 deps.extend(item['title'] for item in migration['reader'])
+            if entry_id in growth:
+                deps.extend([registered['talents-style']['title'], growth[entry_id]['title']])
+                deps.extend(item['title'] for item in migration['reader'])
+            if entry_id == 'template-td2-talents':
+                deps.append(registered['talents-style']['title'])
             add(row['title'], entry_id + '.wiki', text.encode('utf8'), row['source'], deps)
+            if entry_id in growth and scripts[entry_id][2]:
+                rows[-1]['status'] = 'BLOCKED_PENDING_ADMISSION'
     limits_hash = next(i['sha256'] for i in manifest['inputs'] if i['source'] == 'tools/publish/wiki-text-limits.json')
     destination.mkdir()
     for filename, content in payloads.items():
