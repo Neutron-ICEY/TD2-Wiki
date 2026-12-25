@@ -1,4 +1,5 @@
 __NOTOC__
+{{TD2页面简介|site-threat-calculator}}
 <div id="td2-threat-calculator" class="td2-simulator td2-control-palette">
 {{TD2计算器|threat}}
 </div>

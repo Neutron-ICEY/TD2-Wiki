@@ -4,6 +4,8 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const {launchChrome} = require('../tools/chrome.cjs');
+const {expandPageSummary} = require('../tools/page-summary.cjs');
+const {watchSummary, checkSummary} = require('./page-summary.cjs');
 const dir = path.resolve(process.argv[2]);
 const shots = process.argv[3];
 const read = name => fs.readFileSync(path.join(dir, name), 'utf8');
@@ -15,12 +17,13 @@ const resources = new Map(plan.filter(e => e.title.startsWith('Gadget:TD2Reader'
   .map(e => [e.title, read('frontend/' + e.file)]));
 const title = entries.find(e => e.id === 'site-tier-list').title;
 assert.equal(title, '娱乐/从夯到拉');
-const body = source(title).replace(/__[A-Z_]+__/g, '')
+const body = expandPageSummary(source(title), source).replace(/__[A-Z_]+__/g, '')
   .replace('{{#html:TD2排名样式|{} }}', source('Html:TD2排名样式'))
   .replace('{{TD2边框角节点}}', source('模板:TD2边框角节点').split('<includeonly>')[1].split('</includeonly>')[0]);
 const skin = fs.readFileSync(path.join(__dirname, '../tools/equipment/preview-skin.css'), 'utf8');
 const origin = 'http://127.0.0.1';
 const pageHtml = show => `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <script>document.documentElement.classList.add('client-js')</script>
   <style>${skin}\n${source('MediaWiki:Common.css')}\n${resources.get('Gadget:TD2Reader.css')}
   body{background:#191919;margin:0;color:white}main{margin:auto;width:94%;padding-top:24px}</style>
   <body class="ns-0 ns-subject action-view">
@@ -128,6 +131,7 @@ async function run() {
   const browser = await launchChrome({chromiumSandbox: true});
   try {
     const page = await browser.newPage({viewport:{width:1440,height:1080}, hasTouch:true, serviceWorkers:'block'});
+    await watchSummary(page);
     page.setDefaultTimeout(6000);
     const errors = [];
     let loads = 0;
@@ -193,6 +197,7 @@ async function run() {
     await page.goto(origin+'/wiki/'+title);
     const tile = page.locator('.shelf .tile').first();
     await tile.waitFor();
+    await checkSummary(page, '#td2-tier', pageHtml(true));
     assert.deepEqual(await page.evaluate(()=>window.loadingEvents),[]);
     assert.deepEqual(await page.locator('h1').allTextContents(), ['从夯到拉']);
     await page.evaluate(() => document._td2BrandSetsRuntime.init(document));

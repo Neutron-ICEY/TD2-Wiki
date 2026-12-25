@@ -179,6 +179,7 @@ def build(output, skin_snapshot=None, as_of=None, *, without_assets=False, porta
         tab_title = "全境封锁2" if key == "td2-home" else escape(row["title"]) + " · 全境封锁2"
         shell = f"""<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add('client-js')</script>
 <title>{tab_title}</title>
 <link rel="stylesheet" href="skin.css"><link rel="stylesheet" href="common.css"><link rel="stylesheet" href="reader.css">
 <style>

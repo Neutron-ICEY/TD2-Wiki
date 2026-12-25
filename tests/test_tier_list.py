@@ -23,7 +23,7 @@ class TierListTests(unittest.TestCase):
         self.assertEqual((ROOT/'wiki/pages/site/TD2排名样式.wiki').read_text('utf8'), style_page(ROOT))
         deps = self.plan['娱乐/从夯到拉']['dependencies']
         self.assertTrue({'Gadget:TD2TierList.js', 'Gadget:TD2Reader.js', 'Gadget:TD2Reader.css',
-                         'Html:TD2排名样式', '模板:TD2边框角节点'} <= set(deps))
+                         'Html:TD2排名样式', '模板:TD2边框角节点', '模板:TD2页面简介'} <= set(deps))
         images = {self.data['logo']} | {c['icon'] for t in self.data['tabs'] for c in t['cards']}
         files = {'File:' + name for name in images}
         self.assertEqual(files, set(self.plan['Gadget:TD2TierList.js']['dependencies']))

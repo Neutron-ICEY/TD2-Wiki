@@ -1360,6 +1360,17 @@
       "content_sha256": "32716de598a9f29927f5d10ddfe88adf169546a1d5d8d2aedfc329b3c1b398e0"
     },
     {
+      "id": "template-td2-page-summary",
+      "kind": "templates",
+      "source": "wiki/templates/TD2页面简介.wiki",
+      "title": "模板:TD2页面简介",
+      "namespace": 10,
+      "related_entity": null,
+      "ownership": "manual",
+      "change_reason": "按页面稳定 ID 提供成长资料、配装模拟器和娱乐工具的简介。",
+      "asset_relationships": []
+    },
+    {
       "id": "site-tier-list",
       "kind": "pages",
       "source": "wiki/pages/site/从夯到拉.wiki",

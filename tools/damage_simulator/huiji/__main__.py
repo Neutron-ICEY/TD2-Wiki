@@ -138,7 +138,7 @@ def build(out):
     pages['MediaWiki:Gadget-TD2DamageSimulator'] = '配装伤害模拟器与配装仇恨模拟器'.encode()
     # Both guides are ordinary Reader pages in the general publishing batch.
     articles = {}
-    for key in ('template-td2-calculator', 'site-damage-simulator', 'site-threat-calculator'):
+    for key in ('template-td2-page-summary', 'template-td2-calculator', 'site-damage-simulator', 'site-threat-calculator'):
         entry = next(row for row in entries if row['id'] == key)
         articles[key] = entry['title']
         pages[entry['title']] = (ROOT / entry['source']).read_bytes()

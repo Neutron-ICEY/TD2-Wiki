@@ -4,6 +4,8 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const {launchChrome} = require('../tools/chrome.cjs');
+const {expandPageSummary} = require('../tools/page-summary.cjs');
+const {watchSummary, checkSummary} = require('./page-summary.cjs');
 const [dir, shots] = process.argv.slice(2);
 const read = file => fs.readFileSync(path.join(dir, file), 'utf8');
 const plan = new Map(JSON.parse(read('frontend/resource-plan.json')).map(r => [r.title,r]));
@@ -11,10 +13,11 @@ const files = new Map(JSON.parse(read('publish/manifest.json')).entries.map(r =>
 const resource = title => read('frontend/'+plan.get(title).file);
 const article = title => read('publish/'+files.get(title));
 const title = '娱乐/品阶靶场', script = 'Gadget:TD2TierRange.js', base = 'http://127.0.0.1';
-const body = article(title).replace(/__[A-Z_]+__/g, '')
+const body = expandPageSummary(article(title), article).replace(/__[A-Z_]+__/g, '')
   .replace('{{#html:TD2品阶靶场样式|{} }}', article('Html:TD2品阶靶场样式'));
 const skin = fs.readFileSync(path.join(__dirname, '../tools/equipment/preview-skin.css'), 'utf8');
-const html = show => '<!doctype html><meta charset="utf-8"><style>' + skin + article('MediaWiki:Common.css') +
+const html = show => '<!doctype html><meta charset="utf-8"><script>document.documentElement.classList.add("client-js")</script>' +
+  '<style>' + skin + article('MediaWiki:Common.css') +
   resource('Gadget:TD2Reader.css') + 'body{background:#181a1c;margin:0;color:white}main{width:94%;margin:auto;padding-top:24px}</style>' +
   '<body class="ns-0 ns-subject action-view"><main id="wiki-body">' +
   '<header id="firstHeading" class="page-header"><h1>'+title+'</h1></header>' +
@@ -26,6 +29,7 @@ async function run() {
   const browser = await launchChrome({chromiumSandbox: true});
   try {
     const page = await browser.newPage({viewport:{width:1360,height:840}, deviceScaleFactor:2.5});
+    await watchSummary(page);
     page.setDefaultTimeout(6000);
     const errors = [], requested = new Set(), gadgets = new Set();
     let loads = 0, release, delivery = 'failure';
@@ -120,6 +124,7 @@ async function run() {
     delivery = 'fast';
     release();
     await state('ready');
+    await checkSummary(page, '#td2-tier-range', html(true));
     const first = await page.evaluate(()=>trace.first);
     assert.ok(first.loading && !first.visible && first.boards >= 6*6, JSON.stringify(first));
     assert.equal(await loading.count(),0);

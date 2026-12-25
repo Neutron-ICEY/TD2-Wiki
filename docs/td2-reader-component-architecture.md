@@ -102,6 +102,10 @@ Reader 使用[发布配置](../publishing/reader-editor-production.json)中的�
 - `node tests/page-layout.browser.cjs dist/<预览目录>/pages dist/<灰机模拟器包> [dist/<截图目录>]` 检查 1920、1440、970、390 像素视口下正文和两款配装模拟器的首块顶距、角点中线、分割线端点及横向滚动边界，覆盖带目录占位与章节外壳的技能页。
 - `node tests/icon-alignment.browser.cjs dist/<预览目录>/pages dist/<灰机模拟器包> dist/<报告名>.json` 检查 1280、970、375 像素视口的可见图片、分节标题和属性标签。同行图标与文字的垂直中心差不得超过 2px，水平间隙不得小于 3px。双语名称按整个名称块测量，独立插图、水印与上下布局另计。报告按页面、视口和交互状态记录，同一图片可能多次出现。
 
+## 交互页简介
+
+三张成长资料页、两款配装模拟器和两张娱乐页在挂载容器前调用 [TD2页面简介](../wiki/templates/TD2页面简介.wiki)，参数为页面的 Registry ID。每页只输出一个 `p.td2-static-summary`。默认 Reader 样式在 `.client-js` 下隐藏该段落，未运行脚本时保留正文。简介放在页面层，避免重复嵌入计算器时出现多份，工具重绘也不会覆盖它。
+
 ## 天赋、专长与专精
 
 `游戏资料/天赋`、`游戏资料/专长`、`游戏资料/专精` 分别登记为 `talent-index`、`specialization-index`、`expertise-index`。首页和游戏资料汇总页分别提供三个独立入口。三页调用 [TD2成长资料](../wiki/templates/TD2成长资料.wiki)，由 [Lua](../wiki/modules/TD2成长资料.lua) 按稳定 ID 输出当前页容器。Reader 按容器加载一个含该页数据的 [Gadget](../ui/talents/)，复制链接时保留片段。天赋和专长复用页头的 PvE / PvP 控件，底色只作用于检视窗。天赋搜索框挂载在 `#td2-page-actions` 最右侧，随天赋组件卸载。

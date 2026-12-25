@@ -1,0 +1,9 @@
+<includeonly><p class="td2-static-summary">{{#switch:{{{1|}}}
+|talent-index=按枪种或防具部位查找天赋，对比普通与完美天赋的效果，查看奇特装备和装备组的专属天赋。
+|specialization-index=查看六个专长的天赋树，了解特有武器、各阶天赋效果、解锁条件和所需点数。
+|expertise-index=按等级区间计算武器、防具和技能的改良消耗，查询精通经验、捐赠折算和专精升级所需点数。
+|site-damage-simulator=在相同战斗条件下对比多套配装的爆发伤害和持续输出，查看更换武器、装备或天赋带来的变化。
+|site-threat-calculator=在战场沙盘上调整站位、开火时机和诱饵部署，模拟敌人如何选择目标和转火。
+|site-tier-list=给装备、武器、敌方势力和兵种分档排名，自定义档名并复制排名图片。
+|site-tier-range=在一分钟内辨认敌人品阶，按「制胜」或「裹尸布」要求的顺序击杀目标。
+}}</p></includeonly>

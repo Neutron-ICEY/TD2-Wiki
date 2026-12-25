@@ -1087,6 +1087,7 @@ body:has([data-td2-js-editor]) #td2-page-actions :is(a#td2-js-edit-entry, #td2-j
 .ns-subject:not(.ns-2) #wiki-body :is(.mw-parser-output, .td2-article, :where(#td2-threat-content)) > h4 {
   margin: var(--td2-heading-gap, 1.2rem) 0 .4rem; padding: 0; font-size: 15px; font-weight: 700; color: #e6e6e6;
 }
+.client-js .td2-static-summary { display: none; }
 #wiki-body .mw-parser-output > p, #wiki-body .mw-parser-output > :is(ul, ol), #td2-threat-content > :is(ul, ol) { line-height: 1.8; }
 #wiki-body .mw-parser-output > ul, #td2-threat-content > ul, .td2-threat-entry-body > ul { list-style: square; }
 #wiki-body .mw-parser-output > ul > li::marker, #td2-threat-content > ul > li::marker, .td2-threat-entry-body > ul > li::marker { color: var(--a-l-heavy); }

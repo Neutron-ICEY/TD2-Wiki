@@ -8,6 +8,7 @@ import time
 
 from tools.brand_sets.page_tools import tool_style_page
 from tools.enemy_reader import artwork
+from tools.equipment.wikitext import WikiSubset
 from tools.identity import ROOT, raw_json, registry
 from tools.publish import require
 from tools.publish.bundle import safe_path
@@ -109,9 +110,11 @@ def style_page(root):
 def preview_files(root, entries, groups, files, icons):
     """Assemble only the public page and its exact image dependencies."""
     page = (root/'wiki/pages/site/品阶靶场.wiki').read_text('utf8')
-    body = re.sub(r'__[A-Z_]+__', '', page).replace('{{#html:TD2品阶靶场样式|{} }}', style_page(root))
+    body = WikiSubset(root).expand(re.sub(r'__[A-Z_]+__', '', page), {})
+    body = body.replace('{{#html:TD2品阶靶场样式|{} }}', style_page(root))
     config = raw_json(root/'publishing/reader-editor-production.json')['resource_naming']['tier_range']
     html = f"""<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<script>document.documentElement.classList.add('client-js')</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>品阶靶场</title><link rel="icon" href="data:,"><link rel="stylesheet" href="TD2Reader.css">
 <style>body{{background:#161616;margin:0;color:#fff}}

@@ -5,6 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const {fileURLToPath, pathToFileURL} = require('node:url');
 const {launchChrome} = require('../tools/chrome.cjs');
+const {watchSummary, checkSummary} = require('./page-summary.cjs');
 
 const dist = fs.realpathSync(path.resolve(__dirname, '../dist')) + path.sep;
 const root = fs.realpathSync(process.argv[2]);
@@ -111,6 +112,7 @@ async function checkSelectedHover(button) {
 
 async function talents(p) {
   await open(p, 'talents');
+  await checkSummary(p, '.td2-growth');
   const q = selector => p.locator(selector);
   const box = q('#td2-page-actions > .td2-talent-search'), tile = q('.tile[data-id="3797E3755BA16EFE0004B3FE2B22938E"]');
   const search = await box.boundingBox();
@@ -225,6 +227,7 @@ async function talents(p) {
 
 async function specializations(p) {
   await open(p, 'specializations');
+  await checkSummary(p, '.td2-growth');
   const q = selector => p.locator(selector);
   assert.deepEqual(await q('.specs button').allTextContents(), ['烈焰之墙','重机枪手','技师','爆破专家','精准射手','生存专家']);
   const gap = await p.evaluate(() => {
@@ -299,6 +302,7 @@ async function drag(p, id, handle, level) {
 
 async function expertise(p) {
   await open(p, 'expertise');
+  await checkSummary(p, '.td2-growth');
   const q = selector => p.locator(selector);
   await checkSelectedHover(q('.cats [aria-pressed=true]'));
   const jump = async (name, value) => {
@@ -487,6 +491,7 @@ async function narrow(p) {
       });
       context.on('page', p => p.on('pageerror', ex => errors.push(ex.message)));
       const p = await context.newPage();
+      await watchSummary(p);
       p.setDefaultTimeout(6000);
       for (const test of [navigation, weaponIcons, talents, specializations, expertise, inspectAll, narrow]) {
         await test(p);

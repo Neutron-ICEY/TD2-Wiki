@@ -1,4 +1,4 @@
-.simulator-preview { margin: 0; background: #191919; }
+.simulator-preview { margin: 0; background: #191919; color: #f5f5f5; }
 html:has(body.wiki-width-preview) body.simulator-preview.wiki-width-preview::before {
   background-image: url("wiki-background.png");
 }
