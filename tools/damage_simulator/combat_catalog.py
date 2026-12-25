@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import re
 
+from tools.enemies import catalog
 from tools.enemies.mechanics import definitions, dictionaries, evaluate, progression
 from tools.equipment.weapons_native import WeaponNative
 from tools.equipment.native import richtext
@@ -261,13 +262,14 @@ def roll_options(weapons):
 
 
 def enemy_batch():
-    return ROOT / 'dist' / read(ROOT/'data/enemies/atlas.json')['catalog_batch']
+    return catalog.batch_path(read(ROOT/'data/enemies/atlas.json'))
 
 
 def npc_catalog(basis, enemies=None):
     from tools.equipment.admission import Admission
     if enemies is None:
         enemies = enemy_batch()
+        catalog.batch_origin(enemies)
     blocked = Admission.load(ROOT).blocked()
     inventory={r['path']:r for r in lines(enemies/'inventory.jsonl.gz') if r['path'].endswith('.mnpc')}
     dictionary=dictionaries()
@@ -425,6 +427,7 @@ def target_scaling(files, npcs, presets):
 def collect_combat(prototypes=None, view_bytes=None):
     basis=read(BASIS)
     enemies = enemy_batch()
+    origin = catalog.batch_origin(enemies)
     envelope=read(OUTPUT)
     base=envelope['data']
     binding = ROOT / 'evidence/damage-simulator' / ('talent-bindings-'+basis['build']+'.json')
@@ -474,7 +477,9 @@ def collect_combat(prototypes=None, view_bytes=None):
     if models-weapons.keys():
         raise ValueError('Unresolved Prototype weapon models: '+str(sorted(models-weapons.keys())))
     files.append(PROTOTYPES)
-    hashes = {p.relative_to(ROOT).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in files}
+    # The published combat revision includes the original NPC export keys, independent of storage.
+    hashes = {(f'{origin}/{p.name}' if p.parent == enemies else p.relative_to(ROOT).as_posix()):
+              hashlib.sha256(p.read_bytes()).hexdigest() for p in files}
     view_path = VIEW.relative_to(ROOT).as_posix()
     hashes[view_path] = hashlib.sha256(view_bytes).hexdigest()
     return dict(schema=2,build=base['build'],baseRevision=envelope['sha256'],items=items,sets=sets,rollRules=rules,

@@ -11,10 +11,11 @@ import re
 
 from tools.equipment import native_tree as tree
 from tools.equipment.native import Native
-from tools.identity import ROOT
+from tools.identity import ROOT, raw_json
 
 GAME = ROOT / "resources/game"
 RAW = GAME / "current/raw_files"
+CATALOGS = ROOT / "evidence/enemies/catalogs"
 DOC = ROOT / "docs/research/enemies"
 LAB = ROOT / "dist/enemies-lab"
 BUILD = os.getenv("TD2_ENEMIES_BUILD", "27507516")
@@ -29,6 +30,28 @@ PATH = re.compile(r'"((?:hunter|rogue|snowdrop)/[^"]+\.[a-z0-9_]+)"|(?<![\w/])((
 RELATIVE_PATH = re.compile(r'"((?:\.{1,2}/)[^"]+\.[a-z0-9_]+)"|(?<![\w/])((?:\.{1,2}/)[^\s"<>]+\.[a-z0-9_]+)',re.I)
 GUID = re.compile(r'guid = #([0-9a-f]{32})', re.I)
 LOC = Native(RAW)
+
+
+def batch_path(plan):
+    build, name = plan["build"], plan["catalog_batch"]
+    if not re.fullmatch(r"[0-9]+", build) or not re.fullmatch(f"enemies-catalog-{build}-[0-9]{{8}}-[0-9]{{3}}", name):
+        raise ValueError("Expected a separate catalog batch for this build")
+    return CATALOGS / name
+
+
+def batch_origin(batch):
+    """Check the frozen bytes. The original export name is provenance, never a read path."""
+    names = ("coverage.json", "inventory.jsonl.gz", "npcs.jsonl.gz")
+    for name in ("origin.json", *names):
+        path = batch / name
+        if path.resolve() != path or not path.is_file():
+            raise ValueError(f"Missing or linked catalog input: {path}")
+    origin = raw_json(batch / "origin.json")
+    if origin["sha256"] != {name: hashlib.sha256((batch / name).read_bytes()).hexdigest() for name in names}:
+        raise ValueError(f"Catalog input digest mismatch: {batch.name}")
+    if origin["source"] != "dist/" + batch.name:
+        raise ValueError(f"Unexpected catalog origin: {batch.name}")
+    return origin["source"]
 
 
 def save(path, obj):
@@ -135,6 +158,8 @@ def included_symbol(owner, name, kind):
 
 
 def run(out):
+    if out.resolve().is_relative_to(CATALOGS.resolve()):
+        raise ValueError("Generate a separate working catalog outside the frozen inputs")
     out.mkdir(parents=True, exist_ok=True)
     files = sorted(p for ns in ("hunter", "rogue") for p in (RAW / ns / "game system data/juice/ai/npc").glob("*.mnpc"))
     sources = {p.relative_to(RAW).as_posix().lower() for p in files}

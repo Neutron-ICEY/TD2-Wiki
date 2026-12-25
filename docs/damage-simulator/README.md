@@ -8,7 +8,7 @@
 
 在仓库根目录运行 `python -m tools.damage_simulator.lab serve --open` 打开功能工作台。Wiki 版运行 `python -m tools.damage_simulator.wiki_ui serve --open` 打开伤害模拟器，追加 `--calculator threat` 可打开[配装仇恨模拟器](配装仇恨模拟器.md)。两个入口共用配装编辑与交换格式，各自持有场景、Worker 和结果。
 
-在仓库根使用项目指定的 Python 3.12+ 和 Node。已生成投影可直接用于 Node 或浏览器 ES 模块。重建投影才需要本地原件。完整工作台使用基础与战斗两份投影。下列 CLI 保留基础投影的普通射击调用。以下 PowerShell 示例中的 `$py` 指向项目解释器。
+在仓库根使用项目指定的 Python 3.12+ 和 Node。已生成投影可直接用于 Node 或浏览器 ES 模块。重建投影才需要本地原件。NPC 重建从完整维护环境的固定批次读取并核对摘要。`combat.json` 的 `inputs` 中两条 NPC 导出名保留原始来源标识，不要求原导出目录存在。完整工作台使用基础与战斗两份投影。下列 CLI 保留基础投影的普通射击调用。以下 PowerShell 示例中的 `$py` 指向项目解释器。
 
 ```powershell
 & $py -B -m tools.damage_simulator generate

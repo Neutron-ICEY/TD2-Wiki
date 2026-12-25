@@ -52,10 +52,79 @@ class CheckoutSyncTests(unittest.TestCase):
             {'schema_version': 1, 'asset_holds': [], 'local_only_paths': []}), encoding='utf8')
         self.run_sync('checkpoint')
 
-    def run_sync(self, action, *paths):
+    def run_sync(self, action, *paths, discover=False):
         with contextlib.redirect_stdout(io.StringIO()) as output:
-            sync(self.repo, self.full, action, list(paths))
+            sync(self.repo, self.full, action, list(paths), discover=discover)
         return output.getvalue()
+
+    def test_discovery_is_read_only_and_survives_a_real_checkpoint_advance(self):
+        for name in ('approved.py', 'later.py', 'draft.py'):
+            (self.full / name).write_text('pass\n')
+        git(self.full, 'add', 'later.py', 'approved.py')
+        start = git(self.repo, 'rev-parse', BASE_REF)
+        argv = ['github_sync', 'status', '--discover', '--repo', str(self.repo), '--full', str(self.full)]
+        with patch('sys.argv', argv), contextlib.redirect_stdout(io.StringIO()) as out:
+            main()
+        self.assertIn('0 differed.', out.getvalue())
+        self.assertEqual([s for s in out.getvalue().splitlines() if s.startswith('review-new ')],
+                         ['review-new approved.py', 'review-new later.py'])
+        self.assertNotIn('draft.py', out.getvalue())
+        self.assertEqual(git(self.repo, 'rev-parse', BASE_REF), start)
+        self.assertEqual(git(self.repo, 'status', '--porcelain'), b'')
+        self.run_sync('export')
+        self.assertFalse((self.repo / 'approved.py').exists())
+        self.assertFalse((self.repo / 'later.py').exists())
+        self.assertIn('export approved.py', self.run_sync('export', 'approved.py'))
+        self.assertEqual((self.repo / 'approved.py').read_bytes(), (self.full / 'approved.py').read_bytes())
+        git(self.repo, 'add', 'approved.py')
+        git(self.repo, 'commit', '-qm', 'reviewed addition')
+        self.run_sync('checkpoint')
+        self.assertNotEqual(git(self.repo, 'rev-parse', BASE_REF), start)
+        report = self.run_sync('status', discover=True)
+        self.assertIn('0 differed.', report)
+        self.assertIn('review-new later.py', report)
+        self.assertNotIn('approved.py', report)
+        self.assertFalse((self.repo / 'later.py').exists())
+
+    def test_discovery_filters_paths_assets_digests_and_missing_files(self):
+        (self.repo / '.gitattributes').write_text((self.repo / '.gitattributes').read_text() +
+                                                   '/manual.py td2-manual\n')
+        (self.repo / '.gitignore').write_text('private/\nignored.py\n')
+        names = ['ignored.py', 'manual.py', 'Internal/notes.py', 'art.bin', 'renamed.py', 'gone.py', 'useful.py']
+        for name in names:
+            path = self.full / name
+            path.parent.mkdir(exist_ok=True)
+            path.write_text(name)
+        git(self.full, 'add', *names)
+        (self.full / 'gone.py').unlink()
+        digest = hashlib.sha256(b'renamed.py').hexdigest()
+        publishing = self.full / 'publishing'
+        (publishing / 'distribution-holds.json').write_text(json.dumps({
+            'schema_version': 1, 'local_only_paths': ['internal'],
+            'asset_holds': [{'reason': 'test', 'assets': {'held': digest}}]}))
+        (publishing / 'registry.json').write_text(json.dumps(
+            {'entries': [{'kind': 'assets', 'source': 'ART.bin'}]}))
+        report = self.run_sync('status', discover=True)
+        self.assertIn('review-new useful.py', report)
+        for name in names[:-1]:
+            self.assertNotIn(name, report)
+        self.assertIn('distribution-hold renamed.py', self.run_sync('status', 'renamed.py'))
+
+    def test_discovery_never_reclassifies_existing_changes_or_deletions(self):
+        self.assertIn('0 new candidates', self.run_sync('status', discover=True))
+        git(self.repo, 'rm', 'article.txt')
+        (self.repo / 'image.bin').write_bytes(b'outside')
+        (self.full / 'image.bin').write_bytes(b'inside')
+        report = self.run_sync('status', discover=True)
+        self.assertIn('review-deletion article.txt', report)
+        self.assertIn('conflict image.bin', report)
+        self.assertIn('0 new candidates', report)
+        self.assertNotIn('review-new ', report)
+
+    def test_discovery_rejects_transfers_checkpoint_and_partial_status(self):
+        for args in [('import',), ('export',), ('checkpoint',), ('status', 'article.txt')]:
+            with self.subTest(args=args), self.assertRaisesRegex(ValueError, '--discover requires status'):
+                self.run_sync(*args, discover=True)
 
     def test_cli_resolves_configured_full_from_repo_and_explicit_full_from_cwd(self):
         git(self.repo, 'config', '--local', 'td2sync.full', '../full')

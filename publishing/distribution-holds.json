@@ -20,6 +20,7 @@
     "evidence/asset-import/inputs",
     "evidence/asset-import/native",
     "evidence/asset-import/records/asset-import",
+    "evidence/enemies/catalogs",
     "evidence/research/community-source-closeout-20261203",
     "evidence/research/native-provenance-20261203",
     "incoming",
