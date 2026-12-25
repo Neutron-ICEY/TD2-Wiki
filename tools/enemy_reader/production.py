@@ -199,7 +199,7 @@ if __name__=='__main__':
         print('Atlas transport checked',entry)
         raise SystemExit
     require(args.product is not None,'Provide a reviewed product')
-    from .browser import workspace
+    from . import workspace
     product=ROOT/args.product
     workspace(product.parent)
     require(product.name!='complete' and product.resolve()==product,'Use an isolated candidate')

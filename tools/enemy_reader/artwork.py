@@ -9,10 +9,9 @@ from tools.brand_sets.equipment import asset_image_name
 from tools.identity import ROOT, raw_json
 from tools.publish.bundle import require, title_key
 from tools.publish.distribution import asset_reasons, load
-from . import DEFAULT_WORK
+from . import add_work_argument
 
 FRAME = (1080,768)
-WORK = ROOT/DEFAULT_WORK
 SOURCE = 'data/enemies/appearances.json'
 GEN = 'tools.enemy_reader.artwork@v1'
 SHEETS = {'initial.png':'ui-enemy-navigation', 'classes.png':'ui-enemy-classes',
@@ -110,11 +109,12 @@ def render(root, work):
     return files
 
 
-def main():
+def main(argv=None):
     cli=argparse.ArgumentParser()
     cli.add_argument('action',choices=['register','check'])
-    args=cli.parse_args()
-    files=render(ROOT,WORK)
+    add_work_argument(cli)
+    args=cli.parse_args(argv)
+    files=render(ROOT,args.work)
     for name, body in files.items():
         path=ROOT/name
         if path.is_file() and path.read_bytes()==body:
