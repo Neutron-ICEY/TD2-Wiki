@@ -89,6 +89,29 @@ def restricted_paths(names, local_only):
     return restricted
 
 
+def held_content(path, held):
+    if not held:
+        return False
+    with path.open('rb') as stream:
+        return hashlib.file_digest(stream, 'sha256').hexdigest() in held
+
+
+def new_candidates(repo, full, known, private, held):
+    """Report tracked files outside the shared set without expanding transfer scope."""
+    unseen = set()
+    for entry in fields(git(full, 'ls-files', '--stage', '-z')):
+        meta, name = entry.split('\t', 1)
+        mode, _, stage = meta.split()
+        if stage != '0':
+            raise ValueError('Resolve the full index conflicts before discovery.')
+        if name not in known and mode in ('100644', '100755'):
+            unseen.add(name)
+    # Avoid passing thousands of private assets to Git's ignore and attribute checks.
+    unseen -= restricted_paths(unseen, private)
+    return [name for name in shared_names(repo, unseen, ())
+            if regular(full, name) and not held_content(full / name, held)]
+
+
 def transfer(src, dst, name, original, target):
     source, dest = src / name, dst / name
     dest.parent.mkdir(parents=True, exist_ok=True)
@@ -105,7 +128,9 @@ def transfer(src, dst, name, original, target):
         temp_path.unlink(missing_ok=True)
 
 
-def sync(repo, full, action, selected):
+def sync(repo, full, action, selected, *, discover=False):
+    if discover and (action != 'status' or selected):
+        raise ValueError('--discover requires status without path arguments.')
     for root in (repo, full):
         actual = Path(git(root, 'rev-parse', '--show-toplevel').decode().strip()).resolve()
         if actual != root:
@@ -126,7 +151,8 @@ def sync(repo, full, action, selected):
         git(repo, 'merge-base', '--is-ancestor', base, head)
     old = baseline_files(repo, base or head)
     indexed = fields(git(repo, 'ls-files', '--cached', '-z'))
-    candidates = selected or sorted(set(indexed) | old.keys())
+    known = set(indexed) | old.keys()
+    candidates = selected or sorted(known)
     from tools.publish import distribution
     from tools.identity import registry
     _, held, local = distribution.load(full)
@@ -156,11 +182,8 @@ def sync(repo, full, action, selected):
             direction = 'conflict'
         if direction != 'conflict' and (a if direction == 'export' else b) is None:
             direction = 'review-deletion'
-        if direction == 'export' and held:
-            with (full / name).open('rb') as stream:
-                digest = hashlib.file_digest(stream, 'sha256').hexdigest()
-            if digest in held:
-                direction = 'distribution-hold'
+        if direction == 'export' and held_content(full / name, held):
+            direction = 'distribution-hold'
         changes.append((direction, name))
         print(direction, name)
     if action == 'checkpoint':
@@ -184,12 +207,19 @@ def sync(repo, full, action, selected):
                 else:
                     transfer(repo, full, name, right[name], left.get(name))
     print(f'{len(names)} shared paths checked, {len(changes)} differed.')
+    if discover:
+        additions = new_candidates(repo, full, known, private, held)
+        for name in additions:
+            print('review-new', name)
+        print(f'{len(additions)} new candidates for review (excluded from default transfers).')
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action', choices=('status', 'export', 'import', 'checkpoint'), default='status', nargs='?')
     parser.add_argument('paths', nargs='*', help='Exact reviewed relative paths, including new files')
+    parser.add_argument('--discover', action='store_true',
+                        help='Also list full-checkout additions for review (unfiltered status only)')
     parser.add_argument('--repo', type=Path, default=Path.cwd(),
                         help='Collaboration checkout (default: current directory)')
     parser.add_argument('--full', type=Path, help='Full checkout (or configure git config td2sync.full)')
@@ -199,7 +229,7 @@ def main():
     if not args.full and not configured:
         parser.error('Set --full or git config --local td2sync.full.')
     try:
-        sync(repo, (args.full or (repo / configured)).resolve(), args.action, args.paths)
+        sync(repo, (args.full or (repo / configured)).resolve(), args.action, args.paths, discover=args.discover)
     except (OSError, ValueError) as error:
         sys.exit(str(error))
 
