@@ -78,8 +78,15 @@ def shared_names(repo, candidates, explicit, local_only=()):
 
 
 def restricted_paths(names, local_only):
-    boundaries = tuple(PurePosixPath(path.as_posix().casefold()) for path in local_only)
-    return {name for name in names if any(PurePosixPath(name.casefold()).is_relative_to(path) for path in boundaries)}
+    boundaries = {PurePosixPath(path.as_posix().casefold()) for path in local_only}
+    if not boundaries:
+        return set()
+    restricted = set()
+    for name in names:
+        path = PurePosixPath(name.casefold())
+        if path in boundaries or any(parent in boundaries for parent in path.parents):
+            restricted.add(name)
+    return restricted
 
 
 def transfer(src, dst, name, original, target):

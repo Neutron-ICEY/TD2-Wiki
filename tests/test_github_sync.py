@@ -1,12 +1,32 @@
 import contextlib
+import hashlib
 import io
 import json
 import tempfile
 import unittest
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from unittest.mock import patch
 
-from tools.github_sync import BASE_REF, git, main, sync
+from tools.github_sync import BASE_REF, git, main, restricted_paths, sync
+from tools.public_docs import public_tree
+
+
+class RestrictedPathsTests(unittest.TestCase):
+    def test_casefolded_boundaries_match_self_and_descendants_only(self):
+        boundaries = ['Data/Straße', 'data/STRASSE', 'assets/徽标.png']
+        blocked = {'DATA/STRASSE', 'data/Straße', 'data/strasse/a/b.txt', 'Assets/徽标.PNG'}
+        allowed = {'data', 'data/Strasse2/a', 'other/data/strasse', 'assets/徽标.png.bak'}
+        self.assertEqual(restricted_paths(iter(blocked | allowed), map(PurePosixPath, boundaries)), blocked)
+
+    def test_matches_pathlib_for_empty_nested_and_overlapping_boundaries(self):
+        names = ['a', 'a/b', 'A/B/c', 'a/bb', 'b/a', 'b', 'a//./b/c', '/a/b', 'a/b']
+        for roots in [(), ('a/b',), ('A', 'a/b', 'b/a'), ('.',), ('/',)]:
+            with self.subTest(roots=roots):
+                boundaries = [PurePosixPath(root) for root in roots]
+                expected = {name for name in names if any(
+                    PurePosixPath(name.casefold()).is_relative_to(root.as_posix().casefold())
+                    for root in boundaries)}
+                self.assertEqual(restricted_paths(names, boundaries), expected)
 
 
 class CheckoutSyncTests(unittest.TestCase):
@@ -93,6 +113,42 @@ class CheckoutSyncTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.run_sync('import')
         self.assertTrue((self.full / 'article.txt').exists())
+
+    def test_private_directory_and_registered_asset_cannot_cross_checkouts(self):
+        publishing = self.full / 'publishing'
+        (publishing / 'registry.json').write_text(json.dumps(
+            {'entries': [{'kind': 'assets', 'source': 'IMAGE.bin'}]}), encoding='utf8')
+        (publishing / 'distribution-holds.json').write_text(json.dumps(
+            {'schema_version': 1, 'asset_holds': [], 'local_only_paths': ['Internal']}), encoding='utf8')
+        (self.full / 'internal').mkdir()
+        (self.full / 'internal/notes.txt').write_bytes(b'private')
+        (self.full / 'image.bin').write_bytes(b'original')
+        (self.full / 'article.txt').write_bytes(b'public\n')
+        self.assertIn('distribution-hold image.bin', self.run_sync('status'))
+        tree = public_tree(self.repo, {}, [PurePosixPath('IMAGE.bin')])
+        self.assertNotIn('image.bin', tree)
+        self.assertIn('article.txt', tree)
+        for action in ('export', 'import'):
+            for name in ('internal/notes.txt', 'image.bin'):
+                with self.subTest(action=action, name=name), self.assertRaisesRegex(ValueError, 'Local or manually'):
+                    self.run_sync(action, 'article.txt', name)
+        self.assertEqual((self.repo / 'article.txt').read_bytes(), b'first\n')
+        self.assertFalse((self.repo / 'internal/notes.txt').exists())
+        self.assertEqual((self.repo / 'image.bin').read_bytes(), b'\0\r\n')
+        self.assertEqual((self.full / 'image.bin').read_bytes(), b'original')
+        with self.assertRaisesRegex(ValueError, 'still tracks distribution holds'):
+            self.run_sync('checkpoint')
+
+    def test_renaming_held_bytes_cannot_bypass_the_digest_check(self):
+        content = b'held asset'
+        holds = {'schema_version': 1, 'local_only_paths': [], 'asset_holds': [
+            {'reason': 'test', 'assets': {'original': hashlib.sha256(content).hexdigest()}}]}
+        (self.full / 'publishing/distribution-holds.json').write_text(json.dumps(holds), encoding='utf8')
+        (self.full / 'renamed.bin').write_bytes(content)
+        self.assertIn('distribution-hold renamed.bin', self.run_sync('status', 'renamed.bin'))
+        with self.assertRaisesRegex(ValueError, 'Resolve the listed paths'):
+            self.run_sync('export', 'renamed.bin')
+        self.assertFalse((self.repo / 'renamed.bin').exists())
 
     def test_public_docs_gate_checks_complete_proposed_tree_before_writing(self):
         (self.full / 'article.txt').write_text('updated')
