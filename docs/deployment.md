@@ -72,7 +72,7 @@ Runtime 和 Entry 分别位于 `Gadget:TD2EditorRuntime.js`、`Gadget:TD2EditorE
 
 完整工程显式指定工作目录会追加 `tests/enemy_reader_product_checks.py` 的投影与成品验收。缺少所需原生输入、渲染文件或成品时，验证失败，详情见结果目录中的 `enemy-atlas-product.log`。可与 `--preflight` 同用，不能与 `--public` 同用。
 
-在完整工程内核对外观映射和三张固定图表，运行 `python -m tools.enemy_reader.artwork check`。正式投影由 `python -m tools.enemy_reader.production <已复核产品目录>` 比对，经审核更新时加 `--write`。图片身份变更先核对命名和共用依据，再用 `python -m tools.enemy_reader.artwork register` 登记，执行 `node tools/equipment/catalog.cjs generate` 更新资产与地址模板。
+核对外观映射和三张固定图表时，指定含 `hd/manifest.json` 和配套渲染图的工作目录，运行 `python -m tools.enemy_reader.artwork check --work dist/enemy-reader-<批次>`。正式投影由 `python -m tools.enemy_reader.production <已复核产品目录>` 比对，经审核更新时加 `--write`。图片身份变更先核对命名和共用依据，再用 `python -m tools.enemy_reader.artwork register --work dist/enemy-reader-<批次>` 登记，执行 `node tools/equipment/catalog.cjs generate` 更新资产与地址模板。
 
 用 `python -m tools.enemy_reader.production --check` 核对分片，再按前端资源计划与内容包分别核对目标。依次确认图片、数据、脚本和样式、Lua 与模板、Reader 入口、正文。验收静态封面、深链接、筛选和部件交互后再开放导航。回退时先撤入口，按修订恢复受影响页面，不覆盖或移除已被引用的不可变资源。
 
