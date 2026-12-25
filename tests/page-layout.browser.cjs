@@ -6,6 +6,7 @@ const path = require('node:path');
 const {pathToFileURL} = require('node:url');
 const {launchChrome} = require('../tools/chrome.cjs');
 const {preview} = require('../tools/damage_simulator/huiji/preview.cjs');
+const {watchSummary, checkSummary} = require('./page-summary.cjs');
 
 const pulse = 'skill-family-d165bd135b7557f20001cecd33a2a42b';
 const calculators = {simulator: '/tool', 'threat-calculator': '/threat'};
@@ -119,6 +120,7 @@ async function run() {
   try {
     browser=await launchChrome();
     const page=await browser.newPage({reducedMotion:'reduce'});
+    await watchSummary(page);
     page.on('request',r=>{
       if(decodeURIComponent(r.url()).includes('TD2EnemyAtlas'))errors.push('Unexpected atlas request '+r.url());
     });
@@ -150,6 +152,7 @@ async function run() {
         const route=calculators[slug];
         await page.goto(route?sim.origin+route:pathToFileURL(path.join(dir,slug+'.html')).href);
         if (route) await page.locator('[data-calculator][aria-busy=false] .hud-header').waitFor();
+        if (route && width===1440) await checkSummary(page, '.td2-simulator');
         async function record(label) {
           const result=await page.evaluate(measure,first);
           count++;

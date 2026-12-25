@@ -19,7 +19,7 @@ class TierRangeTests(unittest.TestCase):
 
     def test_on_demand_page_has_only_its_own_gadget_and_style(self):
         page = self.plan['娱乐/品阶靶场']
-        self.assertEqual(set(page['dependencies']), {'Html:TD2品阶靶场样式', 'Gadget:TD2TierRange.js',
+        self.assertEqual(set(page['dependencies']), {'模板:TD2页面简介', 'Html:TD2品阶靶场样式', 'Gadget:TD2TierRange.js',
                                                     'Gadget:TD2Reader.css', 'Gadget:TD2Reader.js'})
         self.assertIn(title_key(self.gadget['title'], 2300), formal_resource_titles(ROOT))
         self.assertEqual((ROOT/game.STYLE).read_text('utf8'), game.style_page(ROOT))

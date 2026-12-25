@@ -299,6 +299,7 @@ def document(title, body, styles='', home=False, instant=None, without_assets=Fa
     heading = '' if home else '<header id="firstHeading" class="page-header"><h1>' + html.escape(title) + '</h1></header>'
     background = 'none' if without_assets else 'url("../images/TD2-UI-DamageSimulator-Background.png")'
     return f"""<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<script>document.documentElement.classList.add('client-js')</script>
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>{html.escape(title)}</title>
 <link rel="stylesheet" href="skin.css"><link rel="stylesheet" href="common.css"><link rel="stylesheet" href="reader.css">
 <style>
@@ -364,7 +365,8 @@ def build(output, *, as_of=None, without_assets=False):
     offline_skin(pages, without_assets, '../images')
     snapshot = None if without_assets else json.loads((ROOT/'tools/homepage-preview-snapshot.json').read_bytes())
     skills = {key: INSPECTOR_SAMPLES.get(key, key) for key in entries if key.startswith('skill-family-')}
-    ids = ARTICLES | INSPECTOR_SAMPLES | reward_samples(entries, without_assets=without_assets) | skills
+    # A historical reward can also be a named layout sample. Keep the sample's stable URL.
+    ids = reward_samples(entries, without_assets=without_assets) | ARTICLES | INSPECTOR_SAMPLES | skills
     (pages/'skills.json').write_text(json.dumps(list(skills.values())), encoding='utf-8')
     urls = {entries[key]['title']: f'{name}.html' for key,name in ids.items()}
     reward_redirects(entries, urls)

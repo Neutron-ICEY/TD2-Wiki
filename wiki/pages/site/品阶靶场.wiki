@@ -1,4 +1,5 @@
 __NOTOC____NOEDITSECTION____NOCOMMENT____NOREC__
+{{TD2页面简介|site-tier-range}}
 <div id="td2-tier-range" class="td2-control-palette">
 {{#html:TD2品阶靶场样式|{} }}
 </div>

@@ -18,6 +18,7 @@ from tools.search_index import search_index
 from tools.asset_import.native_icons import CATALOG as NATIVE_ICONS
 from tools.equipment.native import parameter
 from tools.equipment.weapons_native import WEAPON_CLASS_ICONS, WeaponNative
+from tools.equipment.wikitext import WikiSubset
 from .__main__ import ROOT, OUTPUT, SCOPE
 from .combat_catalog import COMBAT
 from .prototype_view import VIEW
@@ -407,7 +408,6 @@ def build():
             raise ValueError(f'Invalid simulator input or destination: {rel}')
 
     # Keep the public mount URL while preserving the runtime module tree used by the optional importer.
-    template = (ROOT/'wiki/templates/TD2计算器.wiki').read_text('utf8').split('<includeonly>')[1].split('</includeonly>')[0]
     html = (UI_DIR / 'index.html').read_text('utf8')
     payloads = {
         'data/picker-search.json': json.dumps(search, ensure_ascii=False, separators=(',', ':')).encode(),
@@ -421,7 +421,7 @@ def build():
         tag = '{{TD2计算器|' + tool + '}}'
         if article.count(tag) != 1:
             raise ValueError('Invalid calculator mount: ' + tool)
-        page = html.replace('<!-- calculator -->', article.replace(tag, template.replace('{{{1}}}', tool)))
+        page = html.replace('<!-- calculator -->', WikiSubset(ROOT, page_title=title).expand(article, {}))
         payloads[path + '/index.html'] = page.replace('{{title}}', title).replace('{{style}}', style).encode()
         payloads[path + '/app.mjs'] = f"""import {{mount}} from '../ui/calculators/host.js';
 for (const root of document.querySelectorAll('[data-calculator="{tool}"]')) {{

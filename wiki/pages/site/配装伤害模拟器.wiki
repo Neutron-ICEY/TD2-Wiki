@@ -1,4 +1,5 @@
 __NOTOC__
+{{TD2页面简介|site-damage-simulator}}
 <div id="td2-damage-simulator" class="td2-simulator td2-control-palette">
 {{TD2计算器|damage}}
 </div>

@@ -1,4 +1,5 @@
 __NOTOC____NOEDITSECTION____NOCOMMENT____NOREC__
+{{TD2页面简介|site-tier-list}}
 <div id="td2-tier" class="td2-control-palette">
 {{#html:TD2排名样式|{} }}
 <div class="frame-source" hidden>{{TD2边框角节点}}</div>

@@ -3,6 +3,7 @@ const fs = require('node:fs/promises');
 const http = require('node:http');
 const path = require('node:path');
 const {createHash} = require('node:crypto');
+const {expandPageSummary} = require('../../page-summary.cjs');
 
 const root = path.resolve(__dirname, '../../..');
 async function preview(candidate, port = 0) {
@@ -28,7 +29,7 @@ async function preview(candidate, port = 0) {
   const threatTitle = release.articles?.['site-threat-calculator'] ?? '配装仇恨模拟器';
   const template = release.articles?.['template-td2-calculator'] ?? '模板:TD2计算器';
   function mount(title, key) {
-    const body = source(title).replace('__NOTOC__','');
+    const body = expandPageSummary(source(title), source).replace('__NOTOC__','');
     // Archived releases used a literal mount in the article and have no template target.
     const tag = '{{TD2计算器|' + key + '}}';
     const embed = body.includes(tag)
@@ -57,7 +58,8 @@ async function preview(candidate, port = 0) {
       hook,
       loader:{getScript,load,using:async ids=>{
         if(ids.join()!=='ext.gadget.TD2P16SandboxStyle,ext.gadget.TD2P16SandboxScripts')throw Error(ids);
-        load(getUrl('Gadget:TD2Reader.css'));await getScript(getUrl('Gadget:TD2Reader.js'));
+        if (!document.getElementById('reader-style')) load(getUrl('Gadget:TD2Reader.css'));
+        await getScript(getUrl('Gadget:TD2Reader.js'));
       }}};
     getScript(getUrl('Gadget:TD2DamageSimulator.js'));
   `;
@@ -78,6 +80,7 @@ async function preview(candidate, port = 0) {
         res.end(body);
       };
       if (url.pathname === '/favicon.ico') {res.writeHead(204); res.end(); return}
+      if (url.pathname === '/client-js.js') return send('text/javascript', "document.documentElement.classList.add('client-js')");
       if (url.pathname === '/mock-mediawiki.js') return send('text/javascript',bootstrap);
       if (url.pathname === '/wiki-skin.css') return send('text/css',skin);
       if (url.pathname === '/loaders') return send('text/html; charset=utf-8',gallery);
@@ -95,7 +98,16 @@ async function preview(candidate, port = 0) {
       if (threat) Object.assign(articles, {'/threat': threat.article, '/both': article + threat.article});
       if (Object.hasOwn(articles, url.pathname)) {
         const markup = articles[url.pathname], title = url.pathname === '/threat' ? threatTitle : damageTitle;
-        return send('text/html; charset=utf-8','<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+'</title><link rel="stylesheet" href="/wiki-skin.css"><body class="ns-0 ns-subject action-view" style="margin:0;background:#191919"><div id="wiki-body"><div id="content"><div id="mw-content-text" class="mw-parser-output" style="width:calc(100% - 30px);max-width:1330px;margin:auto">'+markup+'</div></div></div><script src="/mock-mediawiki.js"></script>');
+        const head = markup.includes('td2-static-summary')
+          ? '<script src="/client-js.js"></script><link id="reader-style" rel="stylesheet" href="'+raw('Gadget:TD2Reader.css')+'">'
+          : '';
+        return send('text/html; charset=utf-8', '<!doctype html><html lang="zh-CN"><meta charset=utf-8>' +
+          '<meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+'</title>' +
+          '<link rel="stylesheet" href="/wiki-skin.css">'+head+
+          '<body class="ns-0 ns-subject action-view" style="margin:0;background:#191919;color:#f5f5f5">' +
+          '<div id="wiki-body"><div id="content"><div id="mw-content-text" class="mw-parser-output" ' +
+          'style="width:calc(100% - 30px);max-width:1330px;margin:auto">'+markup+
+          '</div></div></div><script src="/mock-mediawiki.js"></script>');
       }
       const filePath = '/wiki/Special:FilePath/';
       const title = url.pathname.startsWith(filePath) ? 'File:'+decodeURIComponent(url.pathname.slice(filePath.length))
