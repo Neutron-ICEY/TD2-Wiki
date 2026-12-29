@@ -29,7 +29,8 @@
         "art": "seasons/reward-art.json",
         "catalog": "seasons/catalog.json",
         "winter": "events/y8s4-winter.json",
-        "handbook": "events/handbook.json"
+        "handbook": "events/handbook.json",
+        "updates": "seasons/updates.json"
       }
     }
   ],
@@ -63,6 +64,7 @@
     "seasons/reward-art.json": "694e182f5960d0aa7a6890bf20c6ec12b14edcdc67061e0b5a8fb6f49125dd2b",
     "seasons/catalog.json": "b0b8a9a36f643d109918d4e7df1d15ba7b9a54bf1329f65b7f19e947e60f81da",
     "events/y8s4-winter.json": "afd843c2acdef568f91c80f8a360835795386b9072eeda7a78a24b16d5ac81fa",
-    "events/handbook.json": "db3ccc89064970769954e50c28588c5331cd6d48bd1285f80aa10f5bea84400c"
+    "events/handbook.json": "db3ccc89064970769954e50c28588c5331cd6d48bd1285f80aa10f5bea84400c",
+    "seasons/updates.json": "eb638cbdd8db7a05eab6c88c0ceb85cf23b7e15d4f190ef18138a6fb186177c8"
   }
 }

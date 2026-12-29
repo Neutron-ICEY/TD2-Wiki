@@ -31,7 +31,7 @@
 .td2-season-topic .td2-st-header:not(.td2-st-hero) .td2-st-keyart:has(+ .td2-st-band) { left: 42%; -webkit-mask-image: linear-gradient(to right, transparent 5%, #000 55%); mask-image: linear-gradient(to right, transparent 5%, #000 55%); }
 .td2-season-topic .td2-st-hero > .td2-st-stage { display: grid; grid-template-rows: minmax(22rem, 1fr) auto; }
 .td2-season-topic .td2-st-hero .td2-st-keyart { left: 24%; -webkit-mask-image: linear-gradient(to right, transparent, #000 42%); mask-image: linear-gradient(to right, transparent, #000 42%); }
-.td2-season-topic .td2-st-hero .td2-st-band { align-items: end; padding-block: 1.75rem; }
+.td2-season-topic .td2-st-hero .td2-st-band { align-self: end; padding-block: 1.75rem; }
 .td2-season-topic .td2-st-hero .td2-st-band > .td2-st-emblem { width: 5.5rem; }
 .td2-season-topic .td2-st-hero .td2-st-season strong { display: block; font-size: 2.75rem; line-height: 1.2; }
 .td2-season-topic .td2-st-hero .td2-st-code { margin: 0; font-size: 1.0625rem; }
@@ -68,7 +68,6 @@
 .td2-season-topic .td2-st-year { display: grid; grid-template-columns: 8rem minmax(0, 1fr); }
 .td2-season-topic .td2-st-year:not(:has(.td2-st-era:not(.td2-st-hidden))) { display: none; }
 #wiki-body .td2-season-topic .td2-st-year h3 { position: sticky; top: var(--st-top); align-self: start; margin: 0; padding: 1.1rem 0; color: var(--st-muted); font-size: 1rem; font-weight: 400; line-height: 1; }
-#wiki-body .td2-season-topic .td2-st-year:has(> div > .td2-st-brief:first-child) h3 { padding-top: .45rem; }
 .td2-season-topic .td2-st-year h3 b { margin: 0 .15rem; color: #fff; font: 400 2.5rem/1 var(--st-num); }
 .td2-season-topic .td2-st-year > div { position: relative; padding: .25rem 0 .25rem 2rem; border-left: 1px solid var(--a-l-med, rgb(255 255 255 / .298)); }
 .td2-season-topic .td2-st-era {
@@ -130,7 +129,7 @@
   .td2-season-topic .td2-st-banner { width: 60%; opacity: .7; }
   .td2-season-topic .td2-st-brief::before { left: calc(-.9rem - 2.5px); }
   .td2-season-topic .td2-st-brief { grid-template-columns: minmax(0, 1fr) auto; gap: 0 .8rem; }
-  .td2-season-topic .td2-st-brief .td2-st-dates { order: 3; font-size: .8125rem; }
+  .td2-season-topic .td2-st-brief .td2-st-dates { grid-column: 1 / -1; order: 3; font-size: .8125rem; }
   .td2-season-topic .td2-st-brief .td2-st-prime { font-size: .875rem; justify-self: end; }
 }
 @media print {
@@ -139,5 +138,85 @@
     print-color-adjust: exact;
     background-color: #191919;
   }
+}
+/* 更新内容由 Lua 完整输出，Reader 载入后再折叠。 */
+.td2-season-topic .td2-st-updates:has(> .td2-st-hidden) { display: none; }
+#wiki-body .td2-season-topic .td2-st-year:has(> div > .td2-st-updates:first-child) h3 { padding-top: .45rem; }
+.td2-season-topic .td2-st-year .td2-st-sheet { margin-bottom: 1.25rem; }
+.td2-season-topic .td2-st-year .td2-st-sheet[hidden] { display: none; }
+.td2-season-topic .td2-st-notes { position: relative; display: grid; grid-template-columns: 15.5rem minmax(0, 1fr); gap: 1.25rem; align-items: start; padding: 1.1rem 1.25rem 1.5rem 5.75rem; background: rgb(0 0 0 / .42); }
+.td2-season-topic .td2-st-new ul, .td2-season-topic .td2-st-log ol { margin: .15rem 0 0; padding: 0; list-style: none; }
+.td2-season-topic .td2-st-new li { margin: 0; padding: .1rem 0; font-size: 1rem; line-height: 1.6; }
+.td2-season-topic .td2-st-new > :is(ul, p) + .td2-st-label { margin-top: .85rem; }
+.td2-season-topic .td2-st-new p { display: flex; flex-wrap: wrap; gap: .1rem 1rem; margin: .1rem 0 0; line-height: 1.7; }
+.td2-season-topic .td2-st-log li { position: static; margin: 0; }
+.td2-season-topic .td2-st-log li > div { position: relative; display: grid; grid-template-columns: 6.25rem 6rem minmax(0, 1fr) 1rem; gap: 0 .75rem; align-items: baseline; margin: 0 -.75rem; padding: .4rem .75rem; line-height: 1.55; transition: background-color 140ms ease; }
+.td2-season-topic .td2-st-log li + li > div { box-shadow: 0 -1px var(--st-line); }
+#wiki-body .td2-season-topic .td2-st-log li:hover > div { color: #fff; background: var(--st-hover); }
+.td2-season-topic .td2-st-log li > div::after { content: ""; align-self: center; width: .8rem; height: .8rem; background: var(--st-muted); -webkit-mask: var(--sd-out) center / contain no-repeat; mask: var(--sd-out) center / contain no-repeat; grid-column: 4; }
+#wiki-body .td2-season-topic .td2-st-log a { position: static; color: inherit; background: none; text-decoration: none; padding: 0; }
+#wiki-body .td2-season-topic .td2-st-log a::after { content: ""; position: absolute; inset: 0; width: auto; height: auto; margin: 0; background: none; }
+#wiki-body .td2-season-topic .td2-st-log li:has(a:focus-visible) { outline: 2px solid #fff; }
+.td2-season-topic { --sd-out: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.6'%3E%3Cpath d='M6 3H3v10h10v-3M9 2.8h4.2V7M13 3 7.5 8.500'/%3E%3C/svg%3E"); }
+.td2-season-topic .td2-st-log time { color: var(--st-muted); font-size: .9375rem; }
+.td2-season-topic .td2-st-log b { font-weight: 600; }
+.td2-season-topic .td2-st-log span { color: var(--st-soft); }
+
+/* 列表内展开：记录在左侧年份线上各有一个小点 */
+.td2-season-topic .td2-st-year .td2-st-log li::before { content: ""; position: absolute; left: calc(-2rem - 2.5px); width: 4px; height: 4px; margin-top: 1.05rem; background: var(--st-soft); }
+
+/* 页头底部：本季最近一次更新 */
+.td2-season-topic .td2-st-latest { position: relative; display: flex; align-items: center; gap: 1.5rem; min-height: 4.75rem; box-sizing: border-box; padding: .7rem 9rem .8rem 1.5rem; background: #0b0d10; border-top: 1px solid var(--st-line); cursor: pointer; transition: background-color 140ms ease; }
+.td2-season-topic .td2-st-latest:hover { background: #1b1d20; }
+.td2-season-topic .td2-st-latest strong { font-size: 1.375rem; font-weight: 600; line-height: 1.4; white-space: nowrap; }
+.td2-season-topic .td2-st-latest p { flex: 1; min-width: 0; margin: 0; line-height: 1.5; }
+.td2-season-topic .td2-st-latest time { color: var(--st-soft); font-size: .9375rem; white-space: nowrap; }
+.td2-season-topic .td2-st-latest + .td2-st-sheet .td2-st-notes { padding-left: 1.5rem; background: #08090b; }
+
+/* 展开按钮与卡片主体用短竖线分开，指向和按下都只点亮自己 */
+#wiki-body .td2-season-topic .td2-st-toggle { position: absolute; z-index: 2; inset: 0 0 0 auto; display: flex; align-items: center; justify-content: center; gap: .55rem; width: 6rem; margin: 0; padding: 0; border: 0; border-radius: 0; color: #fff; background: linear-gradient(var(--a-l-med, rgb(255 255 255 / .298)), var(--a-l-med, rgb(255 255 255 / .298))) left center / 1px 56% no-repeat, rgb(8 9 11 / .66); box-shadow: none; font: inherit; font-size: .9375rem; line-height: 1.5; cursor: pointer; transition: background-color 140ms ease; }
+#wiki-body .td2-season-topic .td2-st-latest .td2-st-toggle { width: 7.5rem; }
+#wiki-body .td2-season-topic .td2-st-latest .td2-st-toggle:not([aria-expanded=true], :hover) { background-color: transparent; }
+.td2-season-topic .td2-st-toggle::after { content: ""; width: .45rem; height: .45rem; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-.15rem) rotate(45deg); transition: transform 200ms ease; }
+#wiki-body .td2-season-topic .td2-st-toggle:not([aria-expanded=true]):hover { background: rgb(70 72 75 / .95); }
+#wiki-body .td2-season-topic .td2-st-toggle[aria-expanded=true] { color: #000; font-weight: 600; background: var(--td2-navbox-selected); }
+.td2-season-topic .td2-st-toggle[aria-expanded=true]::after { transform: translateY(.1rem) rotate(225deg); }
+#wiki-body .td2-season-topic .td2-st-toggle:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+
+@container topic (max-width: 62rem) {
+  .td2-season-topic .td2-st-notes { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; padding-left: 5.75rem; }
+}
+@container topic (max-width: 46rem) {
+  .td2-season-topic .td2-st-year .td2-st-log li::before { left: calc(-.9rem - 2.5px); }
+  .td2-season-topic .td2-st-notes, .td2-season-topic .td2-st-latest + .td2-st-sheet .td2-st-notes { padding: .9rem 1rem 1.2rem; }
+  .td2-season-topic .td2-st-log li > div { grid-template-columns: auto minmax(0, 1fr) 1rem; }
+  .td2-season-topic .td2-st-log b { grid-area: 1 / 1; }
+  .td2-season-topic .td2-st-log time { grid-area: 1 / 2; }
+  .td2-season-topic .td2-st-log span { grid-area: 2 / 1 / 3 / 3; font-size: .9375rem; }
+  .td2-season-topic .td2-st-log li > div::after { grid-area: 1 / 3; }
+  .td2-season-topic .td2-st-latest { flex-wrap: wrap; gap: .1rem .9rem; padding: .8rem 4.25rem .8rem 1rem; }
+  .td2-season-topic .td2-st-latest > div { display: contents; }
+  .td2-season-topic .td2-st-latest .td2-st-label { flex-basis: 100%; }
+  .td2-season-topic .td2-st-latest strong { font-size: 1.1875rem; white-space: normal; }
+  .td2-season-topic .td2-st-latest time { align-self: center; font-size: .875rem; }
+  .td2-season-topic .td2-st-latest p { order: 3; flex: 1 0 100%; font-size: .9375rem; }
+  #wiki-body .td2-season-topic .td2-st-toggle, #wiki-body .td2-season-topic .td2-st-latest .td2-st-toggle { width: 3.25rem; }
+  .td2-season-topic .td2-st-toggle > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+/* 赛季卡片沿用正式样式；没有专题的早期赛季整行展开，右端只写「详情」和小箭头 */
+.td2-season-topic .td2-st-brief { padding-right: 5.5rem; cursor: pointer; transition: background-color 140ms ease; }
+.td2-season-topic .td2-st-brief:target { outline: 0; }
+.td2-season-topic .td2-st-brief:hover, .td2-season-topic .td2-st-brief:has(> [aria-expanded=true]) { background: rgb(255 255 255 / .12); }
+#wiki-body .td2-season-topic .td2-st-brief > .td2-st-toggle { inset: 0; justify-content: flex-end; width: auto; padding-right: 1.25rem; color: var(--st-muted); background: none !important; }
+#wiki-body .td2-season-topic .td2-st-brief:hover > .td2-st-toggle { color: #fff; }
+#wiki-body .td2-season-topic .td2-st-brief > .td2-st-toggle[aria-expanded=true] { color: var(--td2-navbox-selected); font-weight: 400; }
+@container topic (max-width: 46rem) {
+  .td2-season-topic .td2-st-brief { padding-right: 4.25rem; }
+  #wiki-body .td2-season-topic .td2-st-brief > .td2-st-toggle { width: auto; padding-right: .5rem; font-size: .875rem; }
+  .td2-season-topic .td2-st-brief > .td2-st-toggle > span { position: static; width: auto; height: auto; clip-path: none; }
+}
+@media print {
+  .td2-season-topic .td2-st-updates > .td2-st-sheet { display: block !important; height: auto !important; overflow: visible !important; opacity: 1 !important; }
+  #wiki-body .td2-season-topic .td2-st-toggle { display: none; }
 }
 </style>

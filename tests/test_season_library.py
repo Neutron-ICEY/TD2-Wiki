@@ -3,7 +3,7 @@ from copy import deepcopy
 import unittest
 
 from tools.identity import ROOT, registry
-from tools.season_topic.library import event_handbook, validate_archive
+from tools.season_topic.library import event_handbook, updates, validate_archive
 from tools.season_topic.projection import EVENTS, projections
 from tools.season_topic.snapshots import load
 
@@ -41,6 +41,52 @@ class SeasonLibraryTests(unittest.TestCase):
             for field in ('rate', 'whole'):
                 self.assertEqual(book[key]['yields'][0][field], sealed[key]['yields'][0][field])
 
+    def test_rotation_materials_link_to_resource_cards_while_the_archive_stays_sealed(self):
+        from tools.equipment.lua import LuaBoundary
+        from tools.equipment.wikitext import WikiSubset
+        markup = LuaBoundary(WikiSubset(ROOT)).invoke('TD2赛季活动', 'rotation', {'时刻': '1797811200'})
+        linked = [mat for group in self.saved['handbook']['rotation']['groups']
+                  for event in group['events'] for increase in event.get('yields') or []
+                  for mat in increase['items'] or [] if mat['target']]
+        self.assertEqual(len(linked), 11)
+        for mat in linked:
+            self.assertTrue(mat['target'].startswith('reader-material-page-'))
+            self.assertIn('[[游戏资料/资源#material-' + mat['uid'].lower() + '|' + mat['name'] + ']]', markup)
+        self.assertNotIn('[[材料-', markup)
+        self.assertNotIn('[[材料/', markup)
+
+    def test_announcements_use_registered_gear_and_leave_native_dates_unchanged(self):
+        data = {s['id']: s for s in self.data['season-catalog']}
+        historical = {s['id']: s for s in self.saved['catalog']}
+        self.assertEqual(set(data), set(self.saved['updates']))
+        self.assertEqual((1, '发售与章节更新'), (data['launch']['year'], data['launch']['name']))
+        self.assertNotIn('scheduled', data['launch'])
+        self.assertEqual(historical['y2s1']['start'], 1574755200)
+        self.assertEqual(historical['y2s2']['start'], 1592294400)
+        self.assertEqual(data['y2s1']['start'], 1583827200)
+        self.assertEqual(data['y2s1']['finish'], data['y2s2']['start'])
+        self.assertEqual(data['y2s2']['start'], 1592899200)
+        self.assertEqual(data['y2s2']['finish'], historical['y2s2']['finish'])
+        self.assertEqual(data['y3s8']['updates']['notices'], [])
+        notices = [item for row in data.values() for item in row['updates']['notices']]
+        self.assertEqual(len(notices), 76)
+        self.assertEqual(len({n['url'] for n in notices}), 76)
+        self.assertEqual(sum(bool(n.get('patch')) for n in notices), 42)
+        items = [item for row in data.values() for group in row['updates']['gear'] for item in group['items']]
+        self.assertEqual(len(items), 88)
+        for item in items:
+            self.assertIn(item['page'], self.refs.pages)
+            self.assertEqual(self.refs.by_id[item['page']]['kind'], 'pages')
+        for bad in ('https://www.ubisoft.com.evil.test/news', 'https://steamcommunity.com/games/2221490/announcements/detail/12]'):
+            source = deepcopy(self.saved['updates']['launch'])
+            source['notices'][0]['url'] = bad
+            with self.assertRaisesRegex(ValueError, 'Invalid or duplicate announcement'):
+                updates(self.refs, {}, {'launch': source})
+        source = deepcopy(self.saved['updates']['launch'])
+        source['gear']['exotic'][0]['page'] = 'season-current'
+        with self.assertRaisesRegex(ValueError, 'Wrong internal page identity'):
+            updates(self.refs, {}, {'launch': source})
+
     def test_only_documented_seasons_have_tabs(self):
         # Stages, objectives, modifiers, scouts, other recordings and playable recordings.
         expected = {
@@ -55,7 +101,7 @@ class SeasonLibraryTests(unittest.TestCase):
             'y8s4': (7, 54, 19, 13, 0, 10),
         }
         catalog = self.data['season-catalog']
-        self.assertEqual(25, len(catalog))
+        self.assertEqual(26, len(catalog))
         self.assertEqual(set(expected) | {'10yearanniversary'}, {s['id'] for s in catalog if s.get('target')})
         for s in catalog:
             if not s.get('target'):
