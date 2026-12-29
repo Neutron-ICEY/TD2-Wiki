@@ -29,7 +29,7 @@
 
 「游戏机制」依次链接威胁度与索敌机制、悖论机制与特例、[火力压制机制](../wiki/pages/mechanics/火力压制机制.wiki)。首页、[机制汇总页](../wiki/pages/site/hub-mechanics.wiki)和[机制导航](../wiki/templates/机制导航.wiki)通过「TD2页面地址」解析稳定 ID，显示文章短名。火力压制机制使用轻机枪弹药图标。顶栏前三项与文章顺序一致，第 4 项为「全部机制 →」。「实用工具」通过「TD2页面地址」链接配装伤害模拟器和配装仇恨模拟器。[实用工具汇总页](../wiki/pages/site/hub-calculators.wiki)还提供两份使用指南。每份指南位于对应模拟器的「使用指南」子页。
 
-灰机[站点顶栏](../wiki/pages/system/Subnav.wiki)按游戏资料、游戏机制、实用工具、娱乐分组。「从夯到拉」与「品阶靶场」只在顶栏「娱乐」菜单提供入口。站标和站名由皮肤提供。下拉菜单的「页面名称」填写 Registry 中的实际标题，保留站点导航表单声明。资料与机制菜单末项分别链接[游戏资料](../wiki/pages/site/hub-reference.wiki)和[游戏机制](../wiki/pages/site/hub-mechanics.wiki)。站点[自定义页脚](../wiki/pages/system/Footer.wiki)在通用页脚之前显示授权、致谢及协作入口。
+灰机[站点顶栏](../wiki/pages/system/Subnav.wiki)按游戏资料、游戏机制、实用工具、娱乐分组。「装备与武器查询」从「实用工具」或游戏资料汇总页进入。「从夯到拉」与「品阶靶场」只在顶栏「娱乐」菜单提供入口。站标和站名由皮肤提供。下拉菜单的「页面名称」填写 Registry 中的实际标题，保留站点导航表单声明。资料与机制菜单末项分别链接[游戏资料](../wiki/pages/site/hub-reference.wiki)和[游戏机制](../wiki/pages/site/hub-mechanics.wiki)。站点[自定义页脚](../wiki/pages/system/Footer.wiki)在通用页脚之前显示授权、致谢及协作入口。
 
 ## 赛季与当日活动
 

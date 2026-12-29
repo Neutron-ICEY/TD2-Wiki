@@ -1,0 +1,443 @@
+#td2-equipment-query {
+  --num:Bahnschrift,"DIN Alternate","Roboto Condensed",sans-serif;
+  --line:var(--a-l-light); --dim:#c6c6c6; --faint:#a9abae; --orange:var(--a-orange); --lane:14px;
+  color:#f5f5f5; font-size:16px; line-height:1.5;
+  display:flex; flex-direction:column; max-width:1104px; margin:auto;
+  height:max(420px,calc(100dvh - var(--td2-calculator-top, 20svh) - 24px));
+}
+#td2-equipment-query *, #td2-equipment-query *::before, #td2-equipment-query *::after { box-sizing:border-box; }
+#td2-equipment-query * { scrollbar-width:thin; scrollbar-color:#5a6064 transparent; }
+#td2-equipment-query [hidden] { display:none!important; }
+#wiki-body #td2-equipment-query :is(h2,h3,h4) { border:none; }
+#wiki-body #td2-equipment-query .identity h2 { margin:0; padding:0; }
+#td2-equipment-query .identity p, #td2-equipment-query .sources li, #td2-equipment-query .lines dd, #td2-equipment-query .lines dt { margin:0; line-height:inherit; }
+:where(#td2-equipment-query) button { font:inherit; color:inherit; border:0; border-radius:0; background:none; margin:0; min-width:0; cursor:pointer; padding:0; }
+:where(#td2-equipment-query) a { color:inherit; text-decoration:none; }
+:where(#td2-equipment-query) :is(button,a):hover { color:#ffad70; }
+:where(#td2-equipment-query) :is(input,button,a,[tabindex]):focus-visible { outline:2px solid var(--orange); outline-offset:-2px; }
+:where(#td2-equipment-query) button:disabled { cursor:default; opacity:.5; }
+#td2-equipment-query img { object-fit:contain; }
+#td2-equipment-query small { font-size:14px; color:var(--dim); }
+
+/* 已选条件列在操作栏里，与旁边的按钮同高。放不下时缩短文字，不挤动搜索框。 */
+#td2-page-actions #conditions{overflow:auto;scrollbar-width:thin;display:flex;flex:1 1 0;gap:8px;min-width:0;align-self:stretch}
+#td2-page-actions #conditions[hidden], #td2-page-actions #conditions:empty{display:none}
+#td2-page-actions #conditions .chip{display:flex;flex:0 1 auto;box-sizing:border-box;align-items:center;gap:9px;min-width:0;min-height:34px;padding:0 11px 0 13px;font-size:14px;color:#fff;background:rgb(255 106 19 / .24);border:1px solid rgb(255 106 19 / .6)}
+#td2-page-actions #conditions .chip span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#td2-page-actions #conditions .chip i{flex:none;font:400 18px/1 Bahnschrift,sans-serif;color:#ffb27a}
+#td2-page-actions #conditions .chip:hover{box-shadow:inset 0 0 0 999px rgb(255 255 255 / .12)}
+
+/* 页面与三栏。宽度、标题与搜索框同正式站的地图页、天赋页。 */
+#td2-equipment-query .bench { display:grid;grid-template-columns:168px 344px minmax(0,1fr);gap:16px;flex:1;min-height:0 }
+#td2-equipment-query .filters, #td2-equipment-query .left, #td2-equipment-query .right { display:flex;flex-direction:column;min-width:0;min-height:0 }
+#td2-equipment-query #mobile { display:none }
+/* 滚动条固定放在栏外的空隙里，不压在内容上。占位的滚动条自带宽度，其余由内边距补足。 */
+#td2-equipment-query #boxes, #td2-equipment-query #list, #td2-equipment-query #detail { flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable }
+#td2-equipment-query #boxes, #td2-equipment-query #detail { margin-right:calc(0px - var(--lane));padding-right:max(0px,calc(var(--lane) - var(--gut,0px))) }
+#td2-equipment-query #tip { position:fixed;z-index:100;max-width:min(320px,calc(100vw - 16px));padding:7px 11px;background:#0b0b0c;border:1px solid #5c5e62;font-size:14px;line-height:1.55;color:#e9e9ea;pointer-events:none;white-space:pre-line }
+#td2-equipment-query .empty button { min-height:34px;margin-top:14px;padding:0 16px;color:#fff;background:var(--a-tab-bg);border:1px solid var(--a-l-heavy) }
+#td2-equipment-query .empty button:hover { color:#fff;box-shadow:inset 0 0 0 999px rgb(255 255 255 / .2) }
+#td2-equipment-query .empty { display:grid;place-items:center;color:#cad0d3;padding:46px 18px;text-align:center }
+#td2-equipment-query .up { color:#63e8ab }
+#td2-equipment-query .down { color:#ff9284 }
+#td2-equipment-query .talent:hover { color:#ffa46d }
+#td2-equipment-query .ammo { width:18px;height:18px;flex:none }
+/* 分类。三行写全名称，右侧为搜索时的结果数。 */
+#td2-equipment-query #scope { display:flex;flex-direction:column;flex:none;border:1px solid var(--a-l-light) }
+#td2-equipment-query #scope button { display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:36px;padding:0 12px;font-size:15px;font-weight:600;text-align:left;white-space:nowrap;background:var(--a-tab-bg) }
+#td2-equipment-query #scope button+button { border-top:1px solid var(--a-l-light) }
+#td2-equipment-query #scope button:not([aria-pressed=true]):hover { box-shadow:inset 0 0 0 999px rgb(255 255 255 / .12);color:#fff }
+#td2-equipment-query #scope button[aria-pressed=true] { color:#140b04;background:var(--orange);font-weight:700 }
+#td2-equipment-query #scope small { font:400 15px/1 var(--num);color:inherit }
+#td2-equipment-query #scope small:empty { display:none }
+/* 筛选。不选时整组亮着，选了其中几项，其余的变暗，与游戏内一致。数字为只选该项时的数量。 */
+#td2-equipment-query #facetbar { display:flex;align-items:center;justify-content:space-between;flex:none;min-height:38px;font-size:14px;border-bottom:1px solid var(--line) }
+#td2-equipment-query #facetbar button { min-height:36px;background:none }
+#td2-equipment-query #more:disabled { font-weight:600;pointer-events:none;opacity:1 }
+#td2-equipment-query #facetbar #reset { color:#ffad70 }
+#td2-equipment-query #facetbar #reset:disabled { color:inherit;opacity:.4 }
+#td2-equipment-query #facetbar #reset:not(:disabled):hover { color:#fff;text-decoration:underline;text-underline-offset:3px }
+#td2-equipment-query #boxes .group { padding:8px 0;border-bottom:1px solid var(--line) }
+#td2-equipment-query #boxes .group:last-child { border-bottom:0 }
+#td2-equipment-query #boxes :is(h3,h4) { margin:0;padding:0 10px;font-size:14px;font-weight:600;line-height:26px;color:#fff }
+#td2-equipment-query #boxes h4 { padding-top:4px;font-size:13px;font-weight:400;color:var(--faint) }
+#td2-equipment-query #boxes .opt { display:flex;align-items:center;gap:10px;width:100%;min-height:28px;margin:0;padding:0 10px;font-size:15px;line-height:1.3;text-align:left;color:#fff;background:none;transition:opacity .12s }
+#td2-equipment-query #boxes .opt+.opt { margin-top:1px }
+#td2-equipment-query #boxes .opt span { flex:1;min-width:0;white-space:nowrap }
+#td2-equipment-query #boxes .opt small { font:400 15px/1 var(--num);color:#c0c3c6 }
+#td2-equipment-query #boxes .narrowed .opt[aria-pressed=false] { opacity:.42 }
+#td2-equipment-query #boxes .opt[aria-pressed=true] { background:rgb(255 106 19 / .24);box-shadow:inset 3px 0 0 var(--orange);font-weight:600 }
+#td2-equipment-query #boxes .opt[aria-pressed=true] small { color:#fff }
+#td2-equipment-query #boxes .opt:not(:disabled):hover { opacity:1;background-color:rgb(255 255 255 / .1) }
+#td2-equipment-query #boxes .opt[aria-pressed=true]:hover { background-color:rgb(255 106 19 / .36) }
+#td2-equipment-query #boxes .group .opt:disabled { opacity:.24 }
+#td2-equipment-query #boxes :is([data-value=exotic]) span { color:#ff8a66 }
+#td2-equipment-query #boxes :is([data-value=named]) span { color:var(--a-q-named) }
+/* 数量独立显示，排序与对照共用 Reader 操作按钮的边框和底纹。交换只分配对照组内部的空间。 */
+#td2-equipment-query #sorting { display:grid;grid-template-columns:clamp(50px,16.5%,58px) minmax(0,1fr) clamp(108px,36%,124px);gap:8px;align-items:stretch;flex:none;min-height:38px;margin-bottom:8px;font-size:14px }
+#td2-equipment-query #total { align-self:center;white-space:nowrap;line-height:1;padding-left:2px }
+#td2-equipment-query #total b { font:600 17px/1 var(--num);font-variant-numeric:tabular-nums }
+#td2-equipment-query #total small { color:var(--dim);font-size:13px }
+#td2-equipment-query .bar-group { display:flex;position:relative;min-width:0;padding:0;margin:0;background:var(--a-tab-bg);border:var(--td2-frame-width) solid var(--a-l-light) }
+#td2-equipment-query .bar-group::after { content:"";position:absolute;inset:-1px;pointer-events:none;background:var(--a-corners) }
+#td2-equipment-query #sorting button { position:relative;color:#fff;white-space:nowrap;font-size:14px;font-weight:700;line-height:1;background:none }
+#td2-equipment-query #sorting button:focus-visible { outline:2px solid #fff;outline-offset:-2px }
+#td2-equipment-query #sorting :is(#sort,#direction,#hold,#swap,#sortmenu button:not([aria-selected=true])):enabled:hover { box-shadow:inset 0 0 0 999px rgb(255 255 255 / .2) }
+#td2-equipment-query #sorting :is(#direction,#swap:not([hidden])+#hold)::before { content:"";position:absolute;left:0;top:25%;bottom:25%;width:1px;background:var(--a-l-med) }
+#td2-equipment-query #sortwrap, #td2-equipment-query #hold { flex:1;min-width:0 }
+#td2-equipment-query #direction { flex:0 0 clamp(40px,34%,50px) }
+#td2-equipment-query #swap { flex:0 0 39% }
+#td2-equipment-query #sorting.comparing #hold { color:#ff914c }
+#td2-equipment-query #sorting #sort { display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:100% }
+#td2-equipment-query #sort::after { content:"";flex:none;width:7px;height:11px;background:var(--sort-arrow) center /contain no-repeat;transform:rotate(90deg) }
+#td2-equipment-query #sort[aria-expanded=true]::after { transform:rotate(-90deg) }
+#td2-equipment-query #sorting #sort[aria-expanded=true] { background:var(--a-sh-bg) }
+#td2-equipment-query #sortmenu { position:absolute;inset:calc(100% + 5px) -1px auto;z-index:6;background:#191919;border:1px solid var(--a-l-med);box-shadow:0 12px 30px #0009 }
+#td2-equipment-query #sorting #sortmenu button { display:block;width:100%;padding:10px 14px;text-align:left;font-weight:500 }
+#td2-equipment-query #sorting #sortmenu button[aria-selected=true] { background:var(--orange);color:#140b04;font-weight:700 }
+#td2-equipment-query #sorting:has(#ranking[hidden]) { border-block-end:1px solid var(--line) }
+#td2-equipment-query #by, #td2-equipment-query #columnHint { align-self:center;white-space:nowrap }
+#td2-equipment-query #by { grid-column:2;font-size:15px;font-weight:600;color:#ff9a5c }
+#td2-equipment-query #columnHint { grid-column:3;text-align:right;padding-right:14px;color:var(--dim) }
+#td2-equipment-query #by:empty, #td2-equipment-query #columnHint:empty { display:none }
+/* 结果列表。Reader 的卡片提供品质条、选中层与节点，这里只增加排名与当前数值。 */
+#td2-equipment-query .q-exotic { --q:var(--a-q-exotic) }
+#td2-equipment-query .q-brand, #td2-equipment-query .q-high { --q:var(--a-q-high-end) }
+#td2-equipment-query .q-named { --q:var(--a-q-named) }
+#td2-equipment-query .q-gearset { --q:var(--a-q-gear-set) }
+#td2-equipment-query #list.td2-navbox { margin:0 calc(0px - max(3px,var(--lane))) 0 -3px;overflow-x:hidden;padding:0 max(3px,calc(var(--lane) - var(--gut,0px))) 4px 3px }
+#td2-equipment-query #list .td2-navbox-panel { margin:4px 0 }
+#td2-equipment-query #list>.td2-navbox-panel:first-child { margin-top:0 }
+#td2-equipment-query :is(#list,#reference) .td2-navbox-card { position:relative;display:flex;align-items:center;gap:8px;width:100%;min-height:58px;height:auto;padding:5px 14px 5px 12px;text-align:left }
+#td2-equipment-query :is(#list,#reference).ranked .td2-navbox-card { gap:7px }
+#td2-equipment-query :is(#list,#reference) .td2-navbox-card.q-high { --a-bar:10px;--a-bar-line:var(--a-l-med);--a-q:var(--a-q-high-end) }
+#td2-equipment-query :is(#list,#reference) .td2-navbox-card>*:not(.td2-frame-corners) { position:relative;z-index:1 }
+#td2-equipment-query :is(#list,#reference) .td2-navbox-card>img { width:66px;height:46px;filter:none }
+#td2-equipment-query :is(#list,#reference).ranked .td2-navbox-card>img { width:58px }
+#td2-equipment-query .rowtitle { flex:1;min-width:0 }
+#td2-equipment-query .rowtitle :is(strong,small) { display:block }
+#td2-equipment-query .rowtitle small { margin-top:3px;font-size:13px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis }
+#td2-equipment-query :is(#list,#reference) .td2-navbox-name { font-size:15px;font-weight:700;line-height:1.34;overflow-wrap:anywhere }
+#td2-equipment-query :is(#list,#reference) .td2-navbox-card:not(.td2-navbox-current) .rowtitle small { color:#e2e2e2 }
+#td2-equipment-query :is(#list,#reference) .td2-navbox-card.td2-navbox-current :is(.td2-navbox-name,small,.value,.value em,.trait) { color:#000 }
+/* 基准和当前项共用白色双边框。只有当前项叠加橙色，悬停仍用白色滤镜。 */
+#td2-equipment-query .grip { position:absolute!important;z-index:3!important;inset:-1px;opacity:0;pointer-events:none;--w:linear-gradient(#fff,#fff);background:var(--w) left/3px 100%,var(--w) right/3px 100%,var(--w) left top/16px 3px,var(--w) right top/16px 3px,var(--w) left bottom/16px 3px,var(--w) right bottom/16px 3px;background-repeat:no-repeat }
+#td2-equipment-query #reference .grip, #td2-equipment-query #list .td2-navbox-current .grip { opacity:1 }
+#td2-equipment-query #list .td2-navbox-card:not(.td2-navbox-current):hover { color:#fff }
+#td2-equipment-query :is(#list,#reference) .td2-navbox-card.td2-navbox-current::after { left:var(--a-bar);background:var(--orange);mix-blend-mode:normal }
+#td2-equipment-query :is(#list,#reference) .td2-navbox-card.td2-navbox-current:is(.q-gearset,.q-brand) img, #td2-equipment-query :is(#list,#reference) .td2-navbox-card.td2-navbox-current .ammo { filter:brightness(0) }
+#td2-equipment-query #list .rowtitle .ammo { display:inline-block;width:16px;height:16px;margin-right:6px;vertical-align:-3px }
+#td2-equipment-query .rank { min-width:24px;font-size:14px;text-align:center;white-space:nowrap }
+#td2-equipment-query #list.counted .rank { min-width:32px;font-weight:600 }
+#td2-equipment-query .value { text-align:right;font-size:16px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap }
+#td2-equipment-query .trait { flex:none;max-width:42%;overflow:hidden;font-size:13px;white-space:nowrap;text-overflow:ellipsis;color:#e2e2e2 }
+#td2-equipment-query .value em { display:block;margin-top:5px;font-size:13px;font-style:normal;font-weight:600 }
+/* 基准独占滚动区上方一行，卡片和滚动条都在它下方裁切。 */
+#td2-equipment-query #reference { position:relative;flex:none;margin:0 0 9px;padding:0 }
+#td2-equipment-query #reference::after { content:"";position:absolute;inset:auto 0 -5px;height:1px;background:var(--a-l-med) }
+#td2-equipment-query #reference .pinned { pointer-events:none }
+#td2-equipment-query #reference .td2-resource-tag { margin-right:7px }
+#td2-equipment-query #reference .td2-resource-tag, #td2-equipment-query .side[data-side=pin] .td2-resource-tag { border-color:rgb(255 157 87 / .65);color:#ffbd89 }
+/* 滚动停下时对齐整行，由浏览器处理。 */
+#td2-equipment-query #list { scroll-snap-type:y proximity;overflow-anchor:none }
+#td2-equipment-query #list>:is(.facets,.td2-navbox-panel) { scroll-snap-align:start }
+/* 搜索命中的途径、材料与加成。 */
+#td2-equipment-query .facets { display:grid;gap:4px;padding:0 0 10px }
+#td2-equipment-query .facet { display:flex;align-items:center;gap:10px;width:100%;min-height:42px;padding:4px 14px 4px 12px;text-align:left;background:var(--a-tab-bg);border:1px solid var(--a-l-light);font-size:15px }
+#td2-equipment-query .facet small { flex:none;color:#ffb077 }
+#td2-equipment-query .facet span { flex:1;font-weight:600 }
+#td2-equipment-query .facet b { font-variant-numeric:tabular-nums }
+#td2-equipment-query .facet img:not(.mark) { width:32px;height:32px;flex:none }
+#td2-equipment-query .facet:not([aria-pressed=true]):hover { color:#fff;box-shadow:inset 0 0 0 999px rgb(255 255 255 / .2) }
+/* 正在生效的条件与左栏选中的选项同色，整块橙色只留给选中的物品。 */
+#td2-equipment-query .facet[aria-pressed=true] { background:rgb(255 106 19 / .24);border-color:rgb(255 106 19 / .6);box-shadow:inset 3px 0 0 var(--orange) }
+#td2-equipment-query .mark { display:block;flex:none;width:24px;height:24px }
+/* 右侧标题。名称、英文名、类型、天赋各占一行，图片按原始大小显示在右边，不放大。 */
+#td2-equipment-query #detail { overflow-anchor:none;container-type:inline-size;font-size:15px;line-height:1.5 }
+#td2-equipment-query #detail.td2-brand { padding-block:0;padding-left:0 }
+#td2-equipment-query #detail .hero { position:relative;display:block;width:auto;max-width:none;height:auto;min-height:134px;margin:0 0 8px;padding:12px 18px 10px 26px;border:1px solid var(--a-l-light);--td2-brand-card-accent:var(--q);background:linear-gradient(to right,color-mix(in srgb,var(--q) 38%,transparent),rgb(0 0 0 / .44) 95%),var(--a-panel);background-origin:border-box;isolation:isolate }
+#td2-equipment-query #detail .hero:has(+.blocks) { margin-bottom:0 }
+#td2-equipment-query #detail .hero::after { content:"";position:absolute;inset:-1px;background:var(--a-corners);pointer-events:none }
+#td2-equipment-query .identity { position:relative;z-index:1;width:fit-content;max-width:100%;overflow-wrap:anywhere }
+#td2-equipment-query .identity h2 { font-size:clamp(23px,3.6cqw,28px);line-height:36px;font-weight:700 }
+#td2-equipment-query #detail .identity .td2-brand-name-zh { margin:0;padding:0 }
+#td2-equipment-query #detail .q-named .td2-brand-name-zh { color:var(--a-q-named) }
+/* 名称就是链接，下划线写法同正式站的来源标题。 */
+#td2-equipment-query .identity h2 a { text-decoration:underline 1px rgb(255 255 255 / .55);text-underline-offset:.24em }
+#td2-equipment-query .q-named .identity h2 a { text-decoration-color:color-mix(in srgb,var(--a-q-named) 60%,transparent) }
+#td2-equipment-query .identity h2 a:hover { color:inherit;text-decoration-color:currentColor;text-decoration-thickness:2px }
+#td2-equipment-query .identity p { display:flex;flex-wrap:wrap;align-items:center;gap:0 5px;min-height:26px;color:#dfe2e4 }
+#td2-equipment-query .identity .en { min-height:22px;font-size:14px;line-height:20px;color:#c3c7ca }
+#td2-equipment-query .identity p>span { white-space:nowrap }
+#td2-equipment-query .identity .ammo { width:20px;height:20px;margin-right:3px }
+#td2-equipment-query .talent { display:inline-flex;align-items:center;gap:8px;color:#fff }
+#td2-equipment-query .talent span { text-decoration:underline;text-underline-offset:3px }
+#td2-equipment-query span.talent span { text-decoration:none }
+#td2-equipment-query .talent img { width:20px;height:20px;flex:none }
+#td2-equipment-query #detail .hero .art { position:absolute;inset:0 6px 0 auto;width:min(256px,46cqw) }
+#td2-equipment-query #detail .hero.set .art { right:18px;width:104px }
+#td2-equipment-query #detail .art img { display:block;width:100%;height:100%;max-width:none;object-fit:scale-down;filter:none }
+/* 数值。六项分格，准确度与稳定度各占一行。 */
+#td2-equipment-query #detail .stats { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin:0;overflow:hidden;background:#161616;border:1px solid var(--a-l-light) }
+#td2-equipment-query #detail .stat { box-shadow:0 0 0 1px var(--a-l-light);display:flex;flex-direction:column;gap:2px;padding:9px 16px 10px;background:#161616 }
+#td2-equipment-query #detail :is(.stat,.meter)>span { font-size:14px;color:var(--dim) }
+#td2-equipment-query #detail :is(.stat,.meter) b { font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums;color:#fff }
+#td2-equipment-query #detail .stat>b { font-size:21px;line-height:1.25 }
+#td2-equipment-query #detail .stat.on { box-shadow:0 0 0 1px var(--a-l-light),inset 3px 0 0 var(--orange) }
+#td2-equipment-query #detail .meter.on { box-shadow:inset 3px 0 0 var(--orange) }
+#td2-equipment-query #detail :is(.stat,.meter).on>:is(span,b) { color:#ff8a45 }
+#td2-equipment-query .meters { padding:6px 0;background:#161616;border:1px solid var(--a-l-light);border-top:0 }
+#td2-equipment-query .meter { display:grid;grid-template-columns:4em minmax(0,1fr) 3.6rem;align-items:center;gap:0 14px;min-height:34px;padding:0 16px }
+#td2-equipment-query #detail .meter>b { font-size:18px;text-align:right }
+#td2-equipment-query .track { position:relative;display:block;height:14px;border-bottom:1px solid var(--a-l-med) }
+#td2-equipment-query .track::before, #td2-equipment-query .track::after { content:"";position:absolute;bottom:0;width:2px;height:14px;background:var(--a-l-heavy) }
+#td2-equipment-query .track::before { left:0 }
+#td2-equipment-query .track::after { right:0 }
+#td2-equipment-query .track>i { position:absolute;left:0;bottom:0;height:7px;background:#fff }
+#td2-equipment-query .on .track>i:first-child { background:var(--orange) }
+#td2-equipment-query .track>.gain { height:11px;background:#58d49b }
+#td2-equipment-query .track>.loss { height:11px;background:#d9534a }
+/* 套装加成沿用数值的格子，件数在上。 */
+#td2-equipment-query #detail .bonuses:has(.stat:nth-child(4):last-child) { grid-template-columns:repeat(4,minmax(0,1fr)) }
+#td2-equipment-query #detail .bonuses .stat { min-height:68px;padding-inline:14px }
+#td2-equipment-query #detail .bonuses .stat>div { display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 10px;font-size:16px;font-weight:600 }
+#td2-equipment-query #detail .bonuses b { font-size:18px;color:#ffb875 }
+/* 并排对照。两张卡同样的版式，逐行对齐，后选的在右边，每项下面写差值。 */
+#td2-equipment-query .versus { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,auto);gap:0 10px }
+#td2-equipment-query .side { display:grid;grid-row:1/-1;grid-template-columns:minmax(0,1fr);grid-template-rows:subgrid;min-width:0 }
+#td2-equipment-query .who { display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:26px 32px 26px;align-items:center;align-content:start;column-gap:4px;position:relative;padding:9px 12px 9px 22px;border:1px solid var(--a-l-light);background:linear-gradient(to right,var(--q) 0 9px,transparent 9px),linear-gradient(to right,color-mix(in srgb,var(--q) 38%,transparent),rgb(0 0 0 / .44) 95%),var(--a-panel);background-origin:border-box }
+#td2-equipment-query .who::after { content:"";position:absolute;inset:-1px;background:var(--a-corners);pointer-events:none }
+#td2-equipment-query .who>.td2-resource-tag { grid-area:1/2;justify-self:end;margin:0;white-space:nowrap }
+#td2-equipment-query .who .identity { display:contents }
+#td2-equipment-query .who .category { grid-area:1/1;min-width:0 }
+#td2-equipment-query .who .identity h2, #td2-equipment-query .who .identity p:not(.category) { grid-column:1/-1;min-width:0 }
+#td2-equipment-query .side .identity h2 { font-size:22px;line-height:30px }
+#td2-equipment-query #detail .side .stats { grid-template-columns:repeat(2,minmax(0,1fr));margin-top:8px }
+#td2-equipment-query #detail .side .stat { padding-block:8px 6px }
+#td2-equipment-query #detail .side .stat>b { font-size:22px }
+#td2-equipment-query .gap { min-height:22px;font-size:15px;line-height:22px;font-variant-numeric:tabular-nums }
+#td2-equipment-query .gap em { font-style:normal;font-weight:600;white-space:nowrap }
+#td2-equipment-query .side .meters { padding:6px 0 10px }
+#td2-equipment-query .side .meter { grid-template-columns:auto minmax(0,1fr) auto;gap:0 10px;padding-block:3px }
+#td2-equipment-query .side .meter .gap { grid-area:1/2;min-height:0;text-align:right }
+#td2-equipment-query .side .meter>b { grid-area:1/3 }
+#td2-equipment-query .side .meter .track { grid-column:1/-1 }
+/* 搜索命中的型号，写在标题卡与数值下面，样式同列表里命中的途径。 */
+#td2-equipment-query .found { margin-top:8px;border:1px solid var(--a-l-light) }
+#td2-equipment-query .found>div { display:flex;flex-wrap:wrap;align-items:center;gap:0 14px;min-height:44px;padding:6px 16px;background:rgb(255 106 19 / .2);box-shadow:inset 3px 0 0 var(--orange) }
+#td2-equipment-query .found>div+div { border-top:1px solid var(--a-l-light) }
+#td2-equipment-query .found b { display:flex;align-items:center;gap:10px;font-size:15px }
+#td2-equipment-query .found .td2-resource-tag+.td2-resource-tag { margin-left:-6px }
+/* 共用武器页的靶图与图例，每组只保留一个标题、距离与姿态选择。 */
+#td2-equipment-query .paired-plots { padding:4px 0 20px }
+#td2-equipment-query #detail .paired-plots .td2-chart-panels { column-gap:10px;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto auto auto auto;align-items:stretch;margin-top:18px }
+#td2-equipment-query #detail .paired-plots .td2-chart-panels>figcaption { grid-area:1/1/2/-1;margin:0 0 6px;align-items:center }
+#td2-equipment-query #detail .paired-plots .td2-chart-panels>figure { grid-row:2/6;grid-template-rows:subgrid;grid-column:1;min-width:0;margin:0 }
+#td2-equipment-query #detail .paired-plots .td2-chart-panels>figure+figure { grid-column:2 }
+#td2-equipment-query .paired-plots .recoil-stage { grid-row:1;align-self:start }
+#td2-equipment-query .paired-plots .td2-chart-distance { grid-area:3/1/4/-1;margin:0 }
+#td2-equipment-query .paired-plots .td2-recoil-key { grid-row:3 }
+#td2-equipment-query .paired-plots .modes { grid-area:4/1/5/-1;margin:0;z-index:1 }
+#td2-equipment-query .paired-plots .td2-chart-readouts { display:grid;grid-template-columns:1fr 1fr;grid-row:4;margin:0;padding:0;gap:1px }
+#td2-equipment-query .paired-plots .td2-weapon-stat { min-width:0;padding:8px 10px 9px }
+#td2-equipment-query .paired-plots .angle-gap { display:block;min-height:21px;font-size:15px;font-weight:600;line-height:21px;white-space:nowrap;font-variant-numeric:tabular-nums }
+#td2-equipment-query .paired-plots .td2-weapon-stat dt { margin:0; font-size:14px;line-height:1.5 }
+#td2-equipment-query #detail .paired-plots .td2-weapon-stat dd { margin:2px 0 0;color:#fff;font-size:21px;font-weight:700 }
+#td2-equipment-query .paired-plots .unavailable { color:var(--dim);padding:16px 6px;text-align:center;align-self:center;grid-row:1 }
+#td2-equipment-query .paired-plots .both { grid-column:1/-1;grid-row:2 }
+/* 分节标题只有一级，节内的小标题不加底色。 */
+#td2-equipment-query .blocks { display:grid;gap:22px;padding:22px 0 20px }
+#td2-equipment-query .blocks section { min-width:0 }
+#wiki-body #td2-equipment-query .blocks h3 { position:relative;margin:0 0 8px;padding:6px 16px;font-size:16px;font-weight:700;line-height:1.5;color:#fff;background:var(--a-sh-bg);border:1px solid var(--a-l-light) }
+/* 来源与条件并排。箱子的领取条件用同一行内的细分隔线，概率仍按难度分格。 */
+#td2-equipment-query .sources { --label:clamp(161px,32%,180px);margin:0;padding:0;list-style:none;background:#161616;border:1px solid var(--a-l-light) }
+#td2-equipment-query .sources li { display:grid;grid-template-columns:var(--label) minmax(0,1fr);align-items:start;min-width:0;margin:0;padding:0 }
+#td2-equipment-query .sources li+li { border-top:1px solid var(--line) }
+#td2-equipment-query .sources .what { display:flex;align-items:flex-start;gap:10px;min-width:0;padding:10px 8px 10px 16px;color:#fff }
+#td2-equipment-query .sources .what b { font-size:15px;font-weight:600;line-height:24px }
+#td2-equipment-query .sources .reason { min-width:0;text-wrap:pretty;align-self:stretch;line-height:24px;color:#dedfe1;padding:10px 14px;border-left:1px solid var(--line);overflow-wrap:anywhere }
+#td2-equipment-query .sources .td2-resource-tag { margin-left:8px;vertical-align:1px }
+#td2-equipment-query .sources .requires { color:#ffb27a;font-weight:600 }
+#td2-equipment-query .sources .reason .way+.way { margin-top:7px;padding-top:7px;border-top:1px solid var(--line) }
+#td2-equipment-query .sources .paths { grid-column:1/-1;background:rgb(255 255 255 / .035);font-size:14px;line-height:22px;color:#dedfe1 }
+#td2-equipment-query .paths .way { display:grid;grid-template-columns:var(--label) minmax(0,1fr);border-top:1px solid rgb(255 255 255 / .09) }
+#td2-equipment-query .paths .way span { padding:6px 14px;text-wrap:pretty }
+#td2-equipment-query .paths .way .via { padding-left:50px;color:#c6c6c6;border-right:1px solid var(--line) }
+#td2-equipment-query .paths .matched, #td2-equipment-query .paths .matched .via { color:#ffb27a;font-weight:600 }
+#td2-equipment-query .sources a { text-decoration:underline 1px rgb(255 255 255 / .55);text-underline-offset:.24em }
+#td2-equipment-query .sources a:hover { color:#ffa46d;text-decoration-color:currentColor }
+#td2-equipment-query .sources .hit { background:rgb(255 106 19 / .14);box-shadow:inset 3px 0 0 var(--orange) }
+#td2-equipment-query .sources .one { grid-template-columns:minmax(0,2fr) minmax(0,1fr);align-items:center }
+#td2-equipment-query .sources .single { padding-block:8px }
+#td2-equipment-query .sources .single .what { padding-block:0 }
+#td2-equipment-query .sources .single .reason { padding:1px 12px 0 50px;border-left:0 }
+#td2-equipment-query .rate { align-self:stretch;display:flex;align-items:center;padding:7px 8px 8px 16px;box-shadow:-1px 0 0 var(--a-l-light) }
+#td2-equipment-query .rate>div { display:grid;gap:1px }
+#td2-equipment-query .rates { grid-column:1/-1;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:1px;border-top:1px solid var(--a-l-light) }
+#td2-equipment-query .rates>div { display:flex;flex-direction:column;justify-content:space-between;gap:1px;padding:7px 8px 8px 16px;background:#161616 }
+#td2-equipment-query .rates>div+div { box-shadow:-1px 0 0 var(--a-l-light) }
+#td2-equipment-query #detail :is(.rate,.rates) span { font-size:14px;line-height:1.45;color:var(--dim) }
+#td2-equipment-query #detail :is(.rate,.rates) b { font-size:19px;font-weight:700;line-height:1.3;font-variant-numeric:tabular-nums;color:var(--a-q-high-end) }
+/* 合计几率不强调：数字用普通字号与灰白色，第一格写明是合计。 */
+#td2-equipment-query .rates.total { grid-template-columns:auto repeat(var(--n),minmax(0,1fr)) }
+#td2-equipment-query .total>div:first-child { padding-right:16px }
+#td2-equipment-query #detail .total span { font-size:13px }
+#td2-equipment-query #detail .total b { font-size:15px;font-weight:600;line-height:1.45;color:#e2e4e6 }
+#td2-equipment-query #detail .total>div:first-child span { color:#ffb27a }
+#td2-equipment-query .lines { display:grid;gap:5px;margin:0 }
+#td2-equipment-query .lines>div { display:grid;grid-template-columns:6.4em minmax(0,1fr);gap:0 14px }
+#td2-equipment-query .lines dt { display:flex;align-items:flex-start;gap:10px;margin:0;font-weight:600;line-height:24px;color:#fff }
+#td2-equipment-query .lines dd { margin:0;color:#c9cdd0;overflow-wrap:anywhere }
+#td2-equipment-query .models { padding:4px 16px }
+#td2-equipment-query .models>div+div { margin-top:3px;padding-top:8px;border-top:1px solid var(--line) }
+#td2-equipment-query .model+.model { margin-top:3px }
+#td2-equipment-query .model { display:flex;flex-wrap:wrap;align-items:center;gap:0 12px;min-height:24px;color:#fff }
+#td2-equipment-query .model.hit { color:#ffb27a }
+#td2-equipment-query #detail .unknown { margin:0;padding:6px 16px;color:#c9cdd0 }
+#td2-equipment-query .plan { background:#161616;border:1px solid var(--line) }
+#td2-equipment-query .plan+.plan { margin-top:16px }
+#td2-equipment-query .plan>h4 { margin:0;padding:6px 16px;font-size:14px;font-weight:600;line-height:1.5;color:#ebebeb;background:#252525;border-bottom:1px solid var(--line) }
+#td2-equipment-query .plan>*+h4 { border-top:1px solid var(--line) }
+#td2-equipment-query .plan>.sources { border:0 }
+#td2-equipment-query .plan>.tablewrap { margin-top:0 }
+#td2-equipment-query .plan.hit>h4 { color:#ffb27a }
+#td2-equipment-query #detail .plan>.iq-used { margin:0 }
+/* 材料行与分格表左右齐平，图标、文字、数量也落在同一条线上。 */
+#td2-equipment-query .plan>.iq-bill { grid-template-columns:minmax(0,1fr);gap:1px }
+#td2-equipment-query #detail .iq-bill .td2-material-row { padding-inline-end:17px }
+#td2-equipment-query .blocks .td2-material-row.hit { outline:2px solid var(--orange);outline-offset:-2px }
+#td2-equipment-query .tablewrap { margin-top:4px;overflow-x:auto }
+#td2-equipment-query #detail .matrix { width:100%;margin:0;border-collapse:collapse;background:transparent;font-size:15px;font-variant-numeric:tabular-nums }
+#td2-equipment-query #detail .matrix :is(th,td) { padding:7px 8px;border:0;border-bottom:1px solid var(--line);background:transparent;font-weight:400;color:#eceff0;text-align:right;white-space:nowrap }
+#td2-equipment-query #detail .matrix tr:last-child :is(th,td) { border-bottom:0 }
+#td2-equipment-query #detail .matrix thead th { font-size:14px;color:var(--faint) }
+#td2-equipment-query #detail .matrix :is(th,td):first-child { padding-left:16px;text-align:left }
+#td2-equipment-query #detail .matrix :is(th,td):last-child { padding-right:16px }
+#td2-equipment-query #detail .matrix tbody th { box-shadow:inset 4px 0 0 var(--td2-material-accent,#777) }
+#td2-equipment-query #detail .matrix tbody :is(a,th>span) { display:flex;align-items:center;gap:10px }
+#td2-equipment-query #detail .matrix tbody a:hover { text-decoration:underline;text-underline-offset:3px }
+#td2-equipment-query #detail .matrix img { width:24px;height:24px;flex:none }
+#td2-equipment-query #detail .matrix i { font-style:normal;color:#7b8185 }
+#td2-equipment-query #detail .matrix .td2-material-exotic { --td2-material-accent:var(--a-q-exotic) }
+#td2-equipment-query #detail .matrix tr.hit :is(th,td) { background:rgb(255 106 19 / .16) }
+#td2-equipment-query #detail .matrix th.hit { color:#ff9a5c;font-weight:700 }
+#td2-equipment-query #detail .matrix .column { background:rgb(255 106 19 / .2) }
+@container(max-width:660px){
+ #td2-equipment-query #detail .bonuses:has(.stat:nth-child(4):last-child) { grid-template-columns:repeat(2,minmax(0,1fr)) }
+}
+@container(max-width:520px){
+ #td2-equipment-query #detail .stat { padding:8px 12px 9px }
+ #td2-equipment-query #detail .stat>b { font-size:18px }
+ #td2-equipment-query .meter { padding:0 12px }
+ #td2-equipment-query .side .identity h2 { font-size:clamp(16px,4cqw,18px) }
+ #td2-equipment-query .who { padding-inline:18px 8px }
+ #td2-equipment-query #detail .side .stat { padding-inline:9px }
+ #td2-equipment-query .side .gap { font-size:14px }
+ #td2-equipment-query #detail .side .stat>b { font-size:17px }
+ #td2-equipment-query .models { padding-inline:12px }
+ #td2-equipment-query #detail .matrix :is(th,td) { padding-inline:4px }
+ #td2-equipment-query #detail .matrix tbody th { white-space:normal;overflow-wrap:anywhere }
+ #td2-equipment-query #detail .matrix tbody :is(a,th>span) { gap:6px }
+ #td2-equipment-query .sources { --label:146px }
+ #td2-equipment-query .sources .what { padding-inline:11px 6px;gap:6px }
+ #td2-equipment-query .sources .what b { font-size:14px }
+ #td2-equipment-query .sources .reason { font-size:14px;padding-inline:10px }
+ #td2-equipment-query .sources .single .reason, #td2-equipment-query .paths .way .via { padding-left:41px }
+ #td2-equipment-query .paths .way span { padding-inline:10px }
+ #td2-equipment-query .rates.total:has(>div:nth-child(5):last-child) { grid-template-columns:auto repeat(3,minmax(0,1fr)) minmax(84px,1fr) }
+ #td2-equipment-query #detail .total>div:not(:first-child) { padding-inline:6px 4px }
+ #td2-equipment-query .total>div:first-child { padding-inline:10px }
+ #td2-equipment-query .who .category { font-size:14px;gap:0 3px }
+ #td2-equipment-query :is(.rate,.rates>div) { padding-inline:12px 6px }
+}
+@media(max-width:1100px){
+ #td2-equipment-query .bench { grid-template-columns:160px 310px minmax(0,1fr) }
+ #td2-equipment-query :is(#list,#reference) .td2-navbox-card>img { width:58px }
+ #td2-equipment-query :is(#list,#reference).ranked .td2-navbox-card>img { width:46px }
+ #td2-equipment-query #boxes .opt { gap:7px;padding-inline:6px }
+ #td2-equipment-query #boxes :is(h3,h4) { padding-inline:6px }
+}
+@media(max-width:940px){
+ #td2-equipment-query #sorting { gap:6px }
+ #td2-equipment-query #sorting #sort { gap:6px }
+ #td2-equipment-query .bench { grid-template-columns:150px 290px minmax(0,1fr) }
+ #td2-equipment-query :is(#list,#reference) .td2-navbox-card>img { width:50px }
+ #td2-equipment-query :is(#list,#reference).ranked .td2-navbox-card>img { width:40px }
+}
+
+/* 窄卡片仍保留左右对照。两侧读数有各自的换行空间，不改变靶纸比例。 */
+@container td2-inspector (max-width:405px) {
+  #td2-equipment-query .who { grid-template-columns:1fr; grid-template-rows:auto auto 40px auto; row-gap:3px; padding-inline:14px 5px; }
+  #td2-equipment-query .who .category { grid-area:2/1; }
+  #td2-equipment-query .who > .td2-resource-tag { grid-area:1/1; }
+  #td2-equipment-query .who .identity h2 { font-size:16px; line-height:20px; }
+  #td2-equipment-query .who .talent { gap:3px; font-size:13px; }
+  #td2-equipment-query .who .talent img { width:16px; height:16px; }
+  #td2-equipment-query #detail .side .stats { grid-template-columns:1fr; grid-auto-rows:1fr; }
+  #td2-equipment-query .side .meter { padding-inline:6px; column-gap:4px; grid-template-columns:1fr auto; }
+  #td2-equipment-query #detail .side .meter>b { font-size:16px; grid-area:1/2; }
+  #td2-equipment-query .side .meter .gap { grid-area:3/1/4/-1; min-height:22px; }
+  #td2-equipment-query .paired-plots .td2-chart-readouts { grid-template-columns:minmax(0,1fr); grid-auto-rows:1fr; }
+  #td2-equipment-query .paired-plots .td2-weapon-stat { padding-inline:4px; }
+  #td2-equipment-query .paired-plots .td2-recoil-key { flex-wrap:wrap; }
+  #td2-equipment-query #detail .hero { padding-inline:18px 8px; }
+  #td2-equipment-query #detail .hero .art { opacity:.65; right:0; }
+  #td2-equipment-query #detail .stat { padding-inline:6px; }
+  #td2-equipment-query #detail .stat>b { font-size:16px; }
+  #td2-equipment-query #detail > .stats:not(.bonuses) { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  #td2-equipment-query .sources { --label:39%; }
+  #td2-equipment-query .sources .what { padding-inline:6px; gap:4px; }
+  #td2-equipment-query .sources .what .mark { width:18px; height:18px; }
+  #td2-equipment-query .sources .single .reason, #td2-equipment-query .paths .way .via { padding-left:28px; }
+  #td2-equipment-query #detail .rates { display:flex; flex-wrap:wrap; }
+  #td2-equipment-query #detail .rates>div { flex:1 1 auto; }
+  #td2-equipment-query #detail .rates.total>div:first-child { flex-basis:100%; }
+  #td2-equipment-query #detail :is(.rate,.rates) b { font-size:16px; }
+  #td2-equipment-query .lines>div { grid-template-columns:5.2em minmax(0,1fr); }
+}
+@media(max-width:780px) {
+  #td2-equipment-query { height:max(360px,calc(100dvh - var(--td2-calculator-top,20svh) - 10px)); }
+  #td2-page-actions #conditions { order:2; flex-basis:100%; }
+  #td2-page-actions #conditions .chip { min-height:40px; flex:none; }
+  #td2-page-actions #q { width:min(18rem,60%); font-size:16px; }
+  #td2-equipment-query .bench { display:flex; flex-direction:column; gap:6px; }
+  #td2-equipment-query :is(.left,.right) { flex:1; }
+  #td2-equipment-query .filters { flex:none; }
+  #td2-equipment-query .right, #td2-equipment-query.show :is(.left,.filters), #td2-equipment-query.filtering .left { display:none; }
+  #td2-equipment-query.show .right { display:flex; }
+  #td2-equipment-query :is(#boxes,#detail,#list.td2-navbox) { margin-inline:0; padding-right:0; scrollbar-gutter:auto; }
+  #td2-equipment-query #scope { flex-direction:row; }
+  #td2-equipment-query #scope button { flex:auto; min-height:44px; justify-content:center; gap:3px; padding:0 4px; font-size:14px; flex-wrap:wrap; }
+  #td2-equipment-query #scope button+button { border:0; border-left:1px solid var(--a-l-light); }
+  #td2-equipment-query #scope button small { font-size:13px; }
+  #td2-equipment-query #scope button small:not(:empty) { flex-basis:100%; text-align:center; }
+  #td2-equipment-query #boxes { display:none; }
+  #td2-equipment-query.filtering .filters { flex:1; }
+  #td2-equipment-query.filtering #boxes { display:block; }
+  #td2-equipment-query #boxes .group { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,148px),1fr)); }
+  #td2-equipment-query #boxes .opt { min-height:40px; }
+  #td2-equipment-query #boxes :is(h3,h4) { grid-column:1/-1; }
+  #td2-equipment-query #more { color:#ffad70; }
+  #td2-equipment-query #mobile { display:flex; align-items:center; min-height:44px; gap:10px; flex-wrap:wrap; font-size:14px; color:#e0e3e5; }
+  #td2-equipment-query #mobile button { height:44px; }
+  #td2-equipment-query #back, #td2-equipment-query #mobile-hold { color:#ffaf69; }
+  #td2-equipment-query #mobile span { flex:1; color:var(--dim); }
+  #td2-equipment-query #mobile-swap { margin-right:10px; }
+  #td2-equipment-query #list .td2-navbox-card>img { width:72px; }
+  #td2-equipment-query #list.ranked .td2-navbox-card>img { width:55px; }
+}
+@media(max-width:465px) {
+  #content #firstHeading:has(.td2-query-search) h1 { font-size:min(3em,12vw); }
+  #td2-equipment-query #list .td2-navbox-card>img { width:62px; }
+  #td2-equipment-query #list.ranked .td2-navbox-card>img { width:43px; }
+  #td2-equipment-query .rank { min-width:21px; font-size:13px; }
+  #td2-equipment-query .value { font-size:15px; }
+  #td2-equipment-query #mobile { gap:0 10px; }
+  #td2-equipment-query #mobile-compare { margin-left:auto; }
+}
+@media(max-width:358px) {
+  #td2-equipment-query #list.ranked .td2-navbox-card>img { display:none; }
+  #td2-equipment-query #sorting { grid-template-columns:42px minmax(0,1fr) 102px; gap:4px; }
+  #td2-equipment-query #sorting button { font-size:13px; }
+  #td2-equipment-query #sorting #sort { gap:3px; }
+}

@@ -67,11 +67,13 @@ local function sourceLine(s, byKey)
   return '<div class="td2-resource-line">' .. table.concat(parts, ' ') .. '</div>'
 end
 
-local function card(frame, parent, item, group, readings, byKey)
+local function card(frame, parent, item, group, readings, byKey, queryPage)
   local node = parent:tag('div'):addClass('td2-resource-card'):addClass('td2-material-' .. item.quality)
     :attr('id', item.id)
   query.row(node, {group = group, use = item.facets})
-  query.readings(node, readings, {item.name})
+  local labels = {item.name}
+  for _, alias in ipairs(item.aliases or {}) do labels[#labels + 1] = alias end
+  query.readings(node, readings, labels)
   node:tag('div'):addClass('td2-resource-icon'):wikitext(icon(item.icon))
   local main = node:tag('div'):addClass('td2-resource-main')
   local head = main:tag('div'):addClass('td2-resource-head')
@@ -79,6 +81,9 @@ local function card(frame, parent, item, group, readings, byKey)
   names:tag('span'):addClass('td2-resource-name'):wikitext(item.name)
   if item.nameEn then names:tag('span'):addClass('td2-query-sub'):attr('lang', 'en'):wikitext(item.nameEn) end
   local chips = head:tag('span'):addClass('td2-resource-chips')
+  if item.usedInRecipes then
+    chips:wikitext('[[' .. queryPage .. '#material=' .. item.uid .. '|制作用量]]')
+  end
   -- 卡片只写全部适用升级完成后的最高持有上限；基础值与升级规则集中在 p.capacity。
   if item.cap then chips:tag('span'):addClass('td2-resource-tag'):wikitext('上限 ' .. item.cap.text) end
   if item.account then chips:tag('span'):addClass('td2-resource-tag'):wikitext('账号共享') end
@@ -92,6 +97,10 @@ local function card(frame, parent, item, group, readings, byKey)
     end
   end
   local facts = main:tag('dl'):addClass('td2-resource-facts')
+  if item.aliases then
+    facts:tag('dt'):wikitext('别名')
+    facts:tag('dd'):wikitext(table.concat(copy(item.aliases), '、'))
+  end
   if size(item.uses) > 0 then
     facts:tag('dt'):wikitext('用途')
     facts:tag('dd'):wikitext(table.concat(copy(item.uses), '、'))
@@ -136,12 +145,13 @@ function p.catalog(frame)
     },
   }
   root:addClass('td2-brand'):addClass('td2-resource')
+  local queryPage = frame:expandTemplate{title = 'TD2页面地址', args = {'site-equipment-query'}}
   for _, g in ipairs(d.groups) do
     local section = root:tag('div'):addClass('td2-resource-group'):addClass('td2-material-' .. groupQuality(g))
       :attr('data-query-group', g.key)
     section:wikitext('\n=== ' .. g.label .. ' ===\n')
     local list = section:tag('div'):addClass('td2-resource-list')
-    for _, item in ipairs(g.items) do card(frame, list, item, g.key, d.readings, byKey) end
+    for _, item in ipairs(g.items) do card(frame, list, item, g.key, d.readings, byKey, queryPage) end
   end
   return tostring(root)
 end

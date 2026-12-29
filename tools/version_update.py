@@ -193,6 +193,8 @@ def review(root, output, previous_ids=None, previous_review=None, resource_build
                 for r in projection['pages'] if r['fields'] or r.get('initialized')]
         prior = json.loads(previous_review.read_bytes()) if previous_review else None
         unavailable = projection['unavailable']
+        format_errors = [item for item in unavailable if item.get('code') == 'NATIVE_FORMAT_ERROR']
+        initial = projection.get('initialDifferences', [])
         old_unknowns = None if prior is None else prior.get('unavailable_after',prior.get('unavailable'))
         migration = json.loads(binding_review.read_bytes()) if binding_review else None
         if migration and 'binding_migration' in migration:
@@ -208,6 +210,7 @@ def review(root, output, previous_ids=None, previous_review=None, resource_build
                       identity_delta=version_review.changes(json.loads(previous_ids.read_bytes()),ids) if previous_ids else None,
                       indexed_definitions=native_index['parsed_definition_files'], changed_equipment_pages=rows,
                       changed_catalog_fields=projection['catalogs'], skills=skills, prototypes=prototypes, native_icons=icons, unavailable=unavailable,
+                      format_errors=format_errors, initial_differences=initial,
                       unavailable_comparison=version_review.unknowns(old_unknowns,unavailable) if old_unknowns is not None else None,
                       chart_evidence=version_review.chart_evidence(root,resource_build))
     result['timings'] = timing.result()
@@ -219,6 +222,13 @@ def review(root, output, previous_ids=None, previous_review=None, resource_build
         lines.append('| ['+row['title']+']('+url+') | '+'、'.join(dict.fromkeys(f['field'] if isinstance(f, dict) else str(f) for f in row['fields']))+' |')
     if not rows:
         lines.append('| 本次投影无页面字段变化 | 0 |')
+    if format_errors or initial:
+        lines += ['', '### 原生显示字段待核对', '',
+                  f'格式错误 {len(format_errors)} 项，首次建立指纹但保留不同现值 {len(initial)} 项。详见 [导入比较](equipment-import/result.json)。']
+        for issue in format_errors + initial:
+            subject = issue.get('entity') or issue.get('uid')
+            field = json.dumps(issue.get('target', issue.get('field')), ensure_ascii=False)
+            lines.append(f"- {subject} · {field} · {issue.get('reason', '首次绑定差异')}")
     delta=result['identity_delta']
     if delta:
         lines += ['', '### 原生身份', '', f'新增 {len(delta["added"])}，来源或名称改变 {len(delta["modified"])}，本次输入未出现 {len(delta["removed"])}。']
@@ -254,6 +264,8 @@ def prepare(root, output, generate=False, full=False):
             ('catalog',[node,'tools/equipment/catalog.cjs']),
             ('exotics',[node,'tools/exotic_gear/generate.cjs','generate']),
             ('weapons',python+['-m','tools.equipment.weapons','generate']),
+            ('resources',python+['-m','tools.resource_topic','generate']),
+            ('equipment-query',python+['-m','tools.equipment_query','generate']),
             ('skills',python+['-m','tools.skills','generate']),
             ('seasons-and-events',python+['-m','tools.season_topic','generate']),
         ]
@@ -330,7 +342,11 @@ def main(argv=None):
                               resource_build,args.binding_review,discovery_raw,args.index_output)
             state['review_items']=dict(pages=len(candidate['changed_equipment_pages']),
                   catalog_fields=len(candidate['changed_catalog_fields']),unavailable=len(candidate['unavailable']),
+                  format_errors=len(candidate['format_errors']),initial_differences=len(candidate['initial_differences']),
                   identities={k:len(v) for k,v in (candidate['identity_delta'] or {}).items()})
+            if candidate['format_errors']:
+                state['status']='review_required'
+                return 2
 
         if args.stage in ('run','prepare'):
             execute('prepare',prepare,root,output,args.generate,args.full)

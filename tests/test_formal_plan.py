@@ -56,7 +56,13 @@ class FormalPlanTests(unittest.TestCase):
                     self.assertIsNone(row['baseline_revision'])
                     continue
                 self.assertEqual(row['baseline_revision'], old['revision_id'])
-                self.assertEqual(row['operation'], 'unchanged' if old['content_hash'] == row['sha256'] else 'update')
+                body = (candidate() / row['file']).read_bytes()
+                self.assertEqual(row['sha256'], hashlib.sha256(body).hexdigest(), row['title'])
+                stored = {row['sha256']}
+                if body.endswith(b'\n') and not body.endswith(b'\n\n'):
+                    stored.add(hashlib.sha256(body[:-1]).hexdigest())
+                expected = 'unchanged' if old['content_hash'] in stored else 'update'
+                self.assertEqual(row['operation'], expected, row['title'])
 
     def test_create_update_unchanged_use_alias_normalized_baseline(self):
         css = (ROOT / 'ui/brand-sets/brand-sets.css').read_bytes()

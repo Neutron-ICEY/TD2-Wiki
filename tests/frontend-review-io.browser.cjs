@@ -136,6 +136,8 @@ async function reachable(page, scope) {
 const SCENARIOS = {
   default: async () => 'loaded with defaults',
   scenario_inputs: async page => {
+    const distance = page.getByRole('spinbutton',{name:'交战距离（米）',exact:true});
+    assert.deepEqual(await distance.evaluate(el=>[el.min,el.max]), ['0','100']);
     const changed = await page.evaluate(() => {
       const box = [...document.querySelectorAll('#td2-damage-simulator .hud-section')].find(s => /战斗场景|交战/.test(s.textContent));
       if (!box) return [];
@@ -143,7 +145,9 @@ const SCENARIOS = {
       for (const input of box.querySelectorAll('input[type="number"]')) {
         if (input.disabled || input.closest('[hidden]')) continue;
         const min = input.min === '' ? 0 : Number(input.min), max = input.max === '' ? 100 : Number(input.max);
-        const next = Math.round((min + (max - min) * 0.37) * 100) / 100;
+        // Replay the archived 74 m input even after the common distance limit changed.
+        const next = input.getAttribute('aria-label') === '交战距离（米）' ? 74 :
+          Math.round((min + (max - min) * 0.37) * 100) / 100;
         rows.push([input.closest('label, .hud-field, div')?.textContent.trim().slice(0, 20) || input.name, input.value, String(next)]);
         input.value = String(next);
         input.dispatchEvent(new Event('input', {bubbles: true}));
@@ -350,7 +354,8 @@ async function compareSimulator(browser, report) {
       !r.path.startsWith('/resources/') && !r.path.startsWith('/assets/')).map(r => [r.path, r.a]));
     assert(loaded.has(new URL('/assets/ui/information.png', preview).href));
     resources.set('/assets/ui/information.png', expected.sim_resources.find(r => r.path === '/assets/ui/information.png').a);
-    for (const resource of ['/ui/calculators/artwork-ready.mjs', '/team-effects.mjs', '/wiki-ui/team-panel.mjs']) {
+    for (const resource of ['/ui/calculators/artwork-ready.mjs', '/team-effects.mjs', '/wiki-ui/team-panel.mjs',
+      '/numeric.mjs', '/presets.mjs', '/wiki-ui/loadout-jobs.mjs', '/wiki-ui/workbench.mjs', '/wiki-ui/npc-controls.mjs']) {
       resources.set(resource, null);
     }
     for (const [resource, acceptedDigest] of resources) {
@@ -366,10 +371,17 @@ async function compareSimulator(browser, report) {
         const manifest = JSON.parse(body);
         const normalized = JSON.stringify(canonical(manifest));
         const digest = crypto.createHash('sha256').update(normalized).digest('hex');
-        assert.equal(digest,'142149e27af255b33c2ecb7f082d952cf85f418ad368aa4269c0b6002044bb29', 'Equivalent asset manifest');
+        assert.equal(manifest.ui.note,'assets/progress/TD2-UI-ProgressColReports-Icon.png');
+        assert(!Object.hasOwn(manifest.gear,'40EFA9D56A9ECB1E000395BAEE0D0B53'));
+        assert.equal(digest,'e3920fac71ffca5d27a97cded4ba5be960d47f92abf62f9b816bb52bab2a41c0', 'Equivalent asset manifest');
         report.registeredImages = await checkArtwork(manifest);
       } else if (resource === '/data/talent-display.json') {
         assert.equal(fingerprint, 'edff147ef55503c9', resource);
+      } else if (resource === '/sim/app.mjs') {
+        // The preview now enables the same client-js styles as MediaWiki before mounting.
+        const lines = body.toString().split('\n');
+        assert.deepEqual(lines.splice(1,1), ["document.documentElement.classList.add('client-js');"]);
+        assert.equal(sha(lines.join('\n')), acceptedDigest, resource);
       } else assert.equal(fingerprint, acceptedDigest, resource);
       report.resources.push({resource, sha256Prefix: fingerprint});
     }
@@ -395,14 +407,19 @@ async function compareSimulator(browser, report) {
             details.querySelector(':scope > summary')?.click();
           }
         });
+        const noteInput = page.locator(scope + ' .build-note-input');
+        assert(await noteInput.isHidden(), kind + ' collapsed note');
+        await page.locator(scope + ' .build-note-trigger').click();
+        assert(await noteInput.isVisible(), kind + ' expanded note');
       }
       const rows = state === 'main' ? await reachable(page,scope) : initial;
       const ok = rows.filter(r => r[1] === 'ok').length;
       report.reachability.push({kind,state,initialOk,ok,total:rows.length});
       // The 11 new team groups have 24 buttons inside the collapsed section.
       // Four further presets each expose one add and one replace button in the modal.
-      const initialDelta = state === 'main' ? 1 - 3 : state === 'modal' ? 4 * 2 : 0;
-      const controlDelta = initialDelta + (state === 'main' ? 2 * 3 + 9 * 2 : 0);
+      // One note button and one initially hidden field belong to the selected build.
+      const initialDelta = state === 'main' ? 1 - 3 + 1 : state === 'modal' ? 4 * 2 : 0;
+      const controlDelta = initialDelta + (state === 'main' ? 2 * 3 + 9 * 2 + 1 : 0);
       // The former run button is now a retry button, hidden until failure.
       const retry = state === 'main' ? 1 : 0;
       const label = kind + '/' + state;
@@ -419,11 +436,13 @@ async function compareSimulator(browser, report) {
 
 // The frozen report records only link counts, so pin the expected preview hrefs to the current hub pages.
 const hubLinks = {
-  'hub-reference': ['equipment-index.html', 'weapon-index.html', 'skill-index.html', 'prototype.html',
-    'https://td2.huijiwiki.com/wiki/' + encodeURIComponent('敌人图鉴'), 'crafting-acquisition.html', 'resources.html', 'event-index.html'],
+  'hub-reference': ['equipment-index.html', 'weapon-index.html', 'talents.html', 'skill-index.html',
+    'specializations.html', 'expertise.html', 'prototype.html', 'https://td2.huijiwiki.com/wiki/' + encodeURIComponent('敌人图鉴'),
+    'progress-index.html', 'map.html', 'equipment-query.html', 'crafting-acquisition.html', 'resources.html', 'event-index.html'],
   'hub-mechanics': ['threat.html', 'paradox.html', 'suppression.html'],
-  'hub-calculators': ['../../sim/', 'guide.html', '../../threat/', 'threat-guide.html'],
-  'hub-versions': ['https://www.ubisoft.com/en-us/game/the-division/the-division-2/news-updates/3PTrbamgqs4rzoxSJ3bKQd/the-division-2-spearfall']
+  'hub-calculators': ['../../sim/', 'guide.html', '../../threat/', 'threat-guide.html', 'equipment-query.html'],
+  'hub-versions': ['season-current.html',
+    'https://www.ubisoft.com/en-us/game/the-division/the-division-2/news-updates/3PTrbamgqs4rzoxSJ3bKQd/the-division-2-spearfall']
 };
 
 async function checkHub(page, target, kind) {
@@ -436,8 +455,17 @@ async function checkHub(page, target, kind) {
   assert.equal(await article.locator('.td2-hub-list').count(), versions ? 0 : 1, label);
   assert.equal(await rows.count(), hrefs.length, label);
   assert.deepEqual(await links.evaluateAll(list => list.map(a => a.getAttribute('href'))), hrefs, label);
+  if (versions || hrefs.includes('equipment-query.html')) {
+    const [name, href, body] = versions ? ['赛季总览', 'season-current.html', 'td2-st-overview'] :
+      ['装备与武器查询', 'equipment-query.html', 'id="td2-equipment-query"'];
+    assert.equal(await article.getByRole('link',{name,exact:true}).getAttribute('href'),href,label);
+    const response = await page.request.get(new URL(href,page.url()).href,{maxRedirects:0});
+    assert(response.ok() && (await response.text()).includes(body), label + ' destination');
+  }
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), label + ' page overflow');
   const boxes = await rows.evaluateAll(items => items.map(li => {
+    // The full reference list spans several screens. Test each row in the viewport.
+    li.scrollIntoView({block:'center',behavior:'instant'});
     const rect = li.getBoundingClientRect();
     const text = document.createRange();
     text.selectNodeContents(li);
@@ -451,8 +479,7 @@ async function checkHub(page, target, kind) {
         bounds.top >= rect.top && bounds.bottom <= rect.bottom,
       wrapped: bounds.height > parseFloat(getComputedStyle(li).lineHeight) * 1.5,
       titleHit: hit(title.left + title.width / 2, title.top + title.height / 2),
-      rowHit: [rect.left + 6, rect.left + rect.width / 2, rect.right - 12].every(x => hit(x, y)),
-      right: rect.right - 12, y
+      rowHit: [rect.left + 6, rect.left + rect.width / 2, rect.right - 12].every(x => hit(x, y))
     };
   }));
   assert(boxes.every(b => b.fits), label + ' clipped row');
@@ -479,14 +506,18 @@ async function checkHub(page, target, kind) {
   }
   assert.deepEqual(await clicks.jsonValue(), hrefs, label + ' keyboard');
   if (versions) {
+    await rows.first().locator('a').click();
     await rows.locator('b').click();
     await rows.locator('a.external').click();
-    assert.deepEqual(await clicks.jsonValue(), [...hrefs, null, ...hrefs], label + ' independent external link');
+    assert.deepEqual(await clicks.jsonValue(), [...hrefs, hrefs[0], null, hrefs[1]], label + ' independent external link');
   } else {
-    for (const box of boxes) {
+    for (const [i,box] of boxes.entries()) {
       assert(box.rowHit, label + ' row hit area');
-      if (kind === 'mobile') await page.touchscreen.tap(box.right, box.y);
-      else await page.mouse.click(box.right, box.y);
+      const row = rows.nth(i);
+      await row.scrollIntoViewIfNeeded();
+      const {x,y,width,height} = await row.boundingBox();
+      if (kind === 'mobile') await page.touchscreen.tap(x+width-12, y+height/2);
+      else await page.mouse.click(x+width-12, y+height/2);
     }
     assert.deepEqual(await clicks.jsonValue(), [...hrefs, ...hrefs], label + ' right edge');
   }

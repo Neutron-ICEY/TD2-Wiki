@@ -36,7 +36,7 @@
 .td2-weapon-attribute { padding:.3rem .5rem; }
 .td2-weapon-attribute + .td2-weapon-attribute { border-block-start:var(--td2-content-divider); }
 .td2-weapon-control { max-width:600px; margin:.65rem 0 1rem; }
-.td2-weapon-bar { position:relative; height:12px; margin-top:.2rem; border:1px solid #777; border-top:0; transform:skewX(-3deg); }
+.td2-weapon-bar { position:relative; height:12px; margin-top:.2rem; border:1px solid #777; border-top:0; }
 .td2-weapon-bar > span { position:absolute; left:0; bottom:0; height:5px; background:#eee; }
 .td2-weapon-range { max-width:600px; padding-top:.25rem; }
 .td2-weapon-range-plot { position:relative; height:100px; overflow:visible; }
@@ -275,8 +275,6 @@
 .td2-brand:not(.td2-gear-set) .td2-brand-bonuses .td2-bonus-line { padding-inline-start: 1.5rem; }
 .td2-brand .td2-bonus-text { display: block; min-width: 0; }
 .td2-brand .td2-brand-effect > p { margin-block: 0; }
-.td2-brand-category, .td2-brand-state { font-size: .875em; margin-inline-start: .4rem; }
-.td2-brand-category img { max-width: var(--td2-icon-size, 24px); max-height: var(--td2-icon-size, 24px); width: auto; height: auto; vertical-align: middle; }
 /* controls 直接挂 body；不受 Reader/TOC 的变换、模糊或高度影响。
    模式橙色集中在此；为界面审核值，不宣称游戏取样色。 */
 .td2-brand-mode-controls {
@@ -629,18 +627,6 @@ html body.ns-0.action-view:not(.simulator-preview):has(#td2-damage-simulator, .t
 .td2-brand .td2-attribute-grid > .td2-equipment-row:has(.td2-major-value) + .td2-equipment-row:has(> [data-icon-key="equipment_row/mod_slot"]) > :is(.td2-icon, .td2-row-label, .td2-row-value),
 .td2-brand .td2-attribute-grid > .td2-equipment-row:has(> [data-icon-key="equipment_row/minor_attribute"]) + .td2-equipment-row:has(> [data-icon-key="equipment_row/mod_slot"]) > :is(.td2-icon, .td2-row-label, .td2-row-value) { margin-block-start: 0; }
 .td2-brand .td2-attribute-grid > .td2-equipment-row:has(> [data-icon-key="equipment_row/minor_attribute"]) + .td2-equipment-row:has(> [data-icon-key="equipment_row/mod_slot"])::before { margin-block-start: .25rem; }
-.td2-gear-set .td2-gear-set-field { margin: .6rem 0; }
-.td2-gear-set .td2-gear-set-field > div,
-.td2-gear-set .td2-gear-set-effect > div,
-.td2-gear-set .td2-gear-set-equipment .td2-brand-panel > div { white-space: pre-wrap; }
-.td2-gear-set .td2-gear-core-list { white-space: normal; }
-.td2-gear-set .td2-gear-core-line + .td2-gear-core-line { margin-block-start: .25rem; }
-.td2-gear-set .td2-gear-core-line > .td2-major-option { white-space: nowrap; }
-.td2-gear-set .td2-gear-set-effect { margin-block: .5rem; }
-.td2-gear-set .td2-gear-set-effect h4 { margin-block: .45rem .3rem; }
-.td2-gear-set .td2-talent:empty { display:none; }
-.td2-gear-set .td2-gear-set-equipment > .td2-talent:not(:empty) { border-block-start:var(--td2-content-divider); margin-block-start:.5rem; padding-block-start:.5rem; }
-.td2-gear-set .td2-gear-set-field { overflow-wrap:anywhere; }
 :is(.td2-gear-set, .td2-exotic-gear) .td2-gear-talent-name { display:inline-flex; align-items:center; }
 :is(.td2-gear-set, .td2-exotic-gear) .td2-row-value > .td2-brand-panel { padding:0; }
 :is(.td2-gear-set, .td2-exotic-gear) .td2-gear-talent-name a { color:inherit; }
@@ -655,7 +641,6 @@ html body.ns-0.action-view:not(.simulator-preview):has(#td2-damage-simulator, .t
 .td2-gear-set .td2-brand-bonuses .td2-talent-description:empty { display: none; }
 
 .td2-gear-set .td2-gear-effect-title { font-size: 24px; font-weight: 500; line-height: 1.1; padding-inline-start: var(--td2-heading-accent-width); margin-block: .4rem; }
-.td2-gear-set .td2-gear-small-title { font-size: 14px; font-weight: 500; line-height: 1.1; margin-block: .625rem; }
 .td2-gear-set div.td2-equipment-heading-card { font-size: 24px; font-weight: 500; margin-block: .15rem .55rem; }
 
 
@@ -1235,7 +1220,7 @@ html body:has(#td2-damage-simulator, .td2-calculator, #td2-threat-content, #td2-
   color: rgb(255 255 255 / .8); font-size: 14px; line-height: 1.5; text-align: center; overflow-wrap: anywhere;
 }
 .td2-calculator[data-calculator="damage"] > .td2-calculator-status,
-:is(#td2-tier, #td2-tier-range, #td2-talents, #td2-specializations, #td2-expertise) > .td2-calculator-status {
+:is(#td2-tier, #td2-tier-range, #td2-equipment-query, #td2-talents, #td2-specializations, #td2-expertise) > .td2-calculator-status {
   min-height: max(min(16rem, 60svh), calc(100svh - 2 * var(--td2-calculator-top, 20svh)));
 }
 /* 旧缓存页面里只有裸文字的占位 */
@@ -1593,6 +1578,7 @@ html body:has(#td2-damage-simulator, .td2-calculator, #td2-threat-content, #td2-
 :is(.td2-inspector, .td2-gear-footer) .td2-equipment-row > .td2-row-label { color: var(--a-muted); font-size: 14px; line-height: 24px; white-space: nowrap; }
 .td2-inspector .a-bonus-row .cnt { margin-block: 0; align-self: start; }
 .td2-inspector .a-bonus-row:has(> .val > :first-child > .td2-talent-detail) .cnt { margin-block-start: 12px; }
+.td2-inspector .a-bonus-row > .val > :first-child > .td2-talent-detail > .td2-talent-copy { align-self: flex-start; }
 @media (max-width: 520px) {
   .td2-inspector .a-bonus-row:has(.td2-talent-detail) { grid-template-columns: minmax(0, 1fr); gap: 4px; padding-inline-start: 6px; }
   .td2-inspector .a-bonus-row:has(> .val > :first-child > .td2-talent-detail) .cnt { margin-block-start: 0; }
@@ -2239,3 +2225,23 @@ html body:has(#td2-damage-simulator, .td2-calculator, #td2-threat-content, #td2-
   .mk-th .mk-model { display: block; }
   .mk-tbl > .mk-td.mk-end, .mk-dv { font-size: .86em; }
 }
+
+/* 材料行的外观来自正式样式，这里只排列。每行宽度一致，不出现单独拉满的一行。 */
+.iq-bill{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:4px 12px;margin:0;font-size:14px;line-height:1.4;font-variant-numeric:tabular-nums}
+.td2-brand .iq-bill .td2-material-row{min-height:34px;padding-inline-end:12px;gap:8px}
+.iq-bill .td2-material-exotic{--td2-material-accent:var(--a-q-exotic)}
+.iq-bill .td2-icon{display:flex;align-items:center;justify-content:center;width:24px;height:24px}
+.iq-bill .td2-icon img{width:24px;height:24px;max-width:none;object-fit:contain}
+.iq-bill .td2-material-quantity{font-weight:700}
+.iq-bill .iq-more{margin-left:12px;color:#fff;text-decoration:underline;text-underline-offset:3px}
+/* 要交出的装备单独提醒。 */
+.iq-used{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;margin:0 0 8px;padding:9px 16px;font-size:15px;line-height:24px;color:#fff;background:rgb(255 106 19 / .1)}
+.iq-used b{font-weight:700;color:#ff9a5c}
+.iq-used span{display:inline-flex;align-items:center;gap:8px}
+.iq-used img{width:42px;height:24px;object-fit:contain}
+.iq-article{background:var(--a-panel);border:1px solid var(--a-l-light);padding:0 10px;margin:12px 0;color:#ebedef;font-size:15px;line-height:1.55;container-type:inline-size}
+.iq-article details{border-bottom:1px solid var(--a-l-light)}
+.iq-article details:last-child{border-bottom:0}
+.iq-article summary{display:list-item;padding:10px 0;color:#fff;list-style:disclosure-closed;cursor:pointer}
+.iq-article details[open]>summary{list-style:disclosure-open}
+.iq-article details[open]{padding-bottom:14px}

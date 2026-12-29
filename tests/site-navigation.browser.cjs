@@ -43,7 +43,7 @@ async function check() {
       ['equipment-index.html','weapon-index.html','skill-index.html','progress-index.html','map.html',wiki+'敌人图鉴',
         'hub-reference.html'],
       ['threat.html','paradox.html','suppression.html','hub-mechanics.html'],
-      ['../../sim/','../../threat/'],
+      ['../../sim/','../../threat/','equipment-query.html'],
       [wiki+'娱乐/从夯到拉',wiki+'娱乐/品阶靶场'],
     ];
     const registry = require('../publishing/registry.json').entries;
@@ -68,6 +68,8 @@ async function check() {
     const reference = nav.locator('div').first();
     assert.deepEqual(await reference.locator('a').allTextContents(),
       ['装备', '武器', '技能', '进度', '地图', '敌人图鉴', '全部资料 →']);
+    assert.deepEqual(await nav.locator('div').nth(2).locator('a').allTextContents(),
+      ['配装伤害模拟器', '配装仇恨模拟器', '装备与武器查询']);
     for (const [width, height] of [[1280,480], [1280,400], [1024,360]]) {
       await page.setViewportSize({width, height});
       await reference.locator('button').hover();
@@ -117,7 +119,7 @@ async function check() {
     assert.deepEqual((await hrefs('.td2-hub-list a')).map(decodeURI), [
       'equipment-index.html', 'weapon-index.html', 'talents.html', 'skill-index.html', 'specializations.html',
       'expertise.html', 'prototype.html', wiki+'敌人图鉴', 'progress-index.html', 'map.html',
-      'crafting-acquisition.html', 'resources.html', 'event-index.html',
+      'equipment-query.html', 'crafting-acquisition.html', 'resources.html', 'event-index.html',
     ]);
     await page.locator('.td2-hub-list').getByRole('link', {name:'天赋',exact:true}).click();
     await page.waitForSelector('.td2-growth .wall .tile[aria-current]');
@@ -136,7 +138,10 @@ async function check() {
     assert.equal(page.url(),articles+'suppression.html');
     await page.goto(articles + 'hub-calculators.html');
     assert.equal(await page.title(), '实用工具');
-    assert.deepEqual(await hrefs('.td2-hub-list a'), ['../../sim/', 'guide.html', '../../threat/', 'threat-guide.html']);
+    assert.deepEqual(await hrefs('.td2-hub-list a'), ['../../sim/', 'guide.html', '../../threat/', 'threat-guide.html','equipment-query.html']);
+    await page.locator('.td2-hub-list a').last().click();
+    await page.waitForSelector('#td2-equipment-query #list button.row');
+    assert.equal(page.url().split('#')[0], articles+'equipment-query.html');
     for (const [index, title, guide] of [[0, '实用工具/配装伤害模拟器', 'guide.html'], [1, '实用工具/配装仇恨模拟器', 'threat-guide.html']]) {
       await page.goto(articles + 'site.html');
       await page.locator('#实用工具 + ul a').nth(index).click();

@@ -8,8 +8,9 @@ import json
 from pathlib import Path
 import re
 import shutil
-from urllib.parse import quote
+from urllib.parse import quote, unquote
 
+from tools import equipment_query
 from tools.brand_sets.production import reader_styles
 from tools.equipment.preview import render, relative_images, write_reader_css
 from tools.identity import registry
@@ -44,6 +45,7 @@ ARTICLES = {
     'skill-index': 'skill-index', 'mechanic-threat': 'threat', 'mechanic-suppression': 'suppression',
     'site-damage-simulator-guide': 'guide', 'site-threat-calculator-guide': 'threat-guide',
     'crafting-acquisition-guide': 'crafting-acquisition',
+    equipment_query.PAGE: 'equipment-query',
     'prototype-index': 'prototype', 'mechanic-paradox-detail': 'paradox', 'resource-index': 'resources',
     'site-copyright': 'copyright',
 }
@@ -54,6 +56,7 @@ STYLE_PAGES = {
 INSPECTOR_SAMPLES = {'brand-page-4cdce5b25aabebbd00006a514df570bd': 'brand-wyvern',
                      'exotic-page-b005013568ff53c70003883405545ff8': 'exotic-beacon',
                      'weapon-page-346395bc5e68b0350003a5187759c9d8': 'weapon-scorpio',
+                     'weapon-page-66db06045347bd7e00001eb56094f70b': 'weapon-double-barrel',
                      'brand-page-4cdce5b25aabbc1600068ab00551e451': 'brand-china',
                      'brand-page-4cdce5b25aabec8a00006a6a9626da64': 'brand-hana',
                      'brand-page-4cdce5b25aabeb2300006a49ceb05462': 'brand-grupo', 'brand-511-tactical': 'brand-511-tactical', 'brand-page-4cdce5b25aaa433f0004b8cee95d08ec': 'brand-providence', 'exotic-page-coyote': 'exotic-coyote', 'exotic-page-investor': 'exotic-investor', 'exotic-page-f58bdd56639c3065000c8c94b6c52400': 'exotic-ninjabike', 'gear-set-a1': 'gearset-ortiz', 'gear-set-z': 'gearset-hardwired', 'gear-set-j': 'gearset-striker', 'skill-family-fe84e8db5db2bf060003daf36b70060b': 'skill-decoy', 'skill-family-d165bd135b75584e0001cecf0bbf2002': 'skill-drone', 'skill-family-d165bd135b7558b60001ced9956cb876': 'skill-shield', 'weapon-page-5d4179f1569771580000db08f5a8cf47': 'weapon-acs12', 'weapon-page-b00501356785344d000383ab4f58da24': 'weapon-oxpecker', 'weapon-page-5d4179f15ad5f40900006e66c5e6ec16': 'weapon-tac50'}
@@ -338,6 +341,24 @@ def site_preview(home, entries, output, urls):
             .replace('</main>', slot('site-footer') + '</main>'))
 
 
+def query_preview(entries, pages, urls, catalog):
+    """Route the same query payload to this preview's local Reader samples."""
+    naming = json.loads((ROOT/'publishing/reader-editor-production.json').read_bytes())['resource_naming']
+    routes = dict(urls)
+    local = {name.replace(' ', '_'): path for name, path in urls.items()}
+
+    def link(match):
+        name = unquote(match[1])
+        return '"' + local.get(name, 'https://td2.huijiwiki.com/wiki/' + match[1])
+
+    for key, (body, _) in equipment_query.bundles(ROOT, entries, naming, catalog).items():
+        row = naming[key]
+        routes[row['title']] = row['file']
+        text = re.sub(r'"/wiki/([^"#?]+)', link, body.decode('utf8'))
+        (pages / row['file']).write_text(text, encoding='utf8', newline='\n')
+    return routes
+
+
 def build(output, *, as_of=None, without_assets=False):
     from tools.homepage_preview import huiji_snapshot
 
@@ -372,14 +393,17 @@ def build(output, *, as_of=None, without_assets=False):
     reward_redirects(entries, urls)
     urls[entries['site-damage-simulator']['title']] = '../../sim/'
     urls[entries['site-threat-calculator']['title']] = '../../threat/'
-    growth.install(ROOT, list(entries.values()), pages, urls, images='../images', without_assets=without_assets)
+    rows = list(entries.values())
+    catalog = growth.project(ROOT, rows)
+    routes = query_preview(rows, pages, urls, catalog)
+    growth.install(ROOT, rows, pages, routes, images='../images', without_assets=without_assets, catalog=catalog)
     for key, slug in ids.items():
         row = entries[key]
         home = key == 'td2-home'
         source = (ROOT / row['source']).read_text(encoding='utf-8')
         source = MAGIC_WORDS.sub('', source)
         css = (ROOT / styles[STYLE_PAGES[key]]['source']).read_text(encoding='utf-8') if key in STYLE_PAGES else ''
-        if key not in TOPICS:
+        if key not in TOPICS and key != equipment_query.PAGE:
             source = re.sub(r'\{\{#html:[^|{}]+\|\{\}\s*\}\}', '', source)
         if home:
             source = huiji_snapshot(source, snapshot)
@@ -387,14 +411,21 @@ def build(output, *, as_of=None, without_assets=False):
         body = footnotes(MAGIC_WORDS.sub('', render(thumbs(source), output, urls, today=date, page_title=row['title'])))
         if key in TOPICS:
             body, css = topic_styles(body, entries)
-        if key in growth.SLUGS:
+        elif key == equipment_query.PAGE:
+            # This Html page also contains the loader, which must stay inside the tool.
+            style = entries[key + '-style']
+            tag = '{{#html:' + style['title'].split(':', 1)[1] + '|{} }}'
+            if body.count(tag) != 1:
+                raise ValueError('Missing equipment query loader')
+            body = body.replace(tag, (ROOT / style['source']).read_text('utf8'))
+        elif key in growth.SLUGS:
             body = growth.mount(body, (ROOT / entries['talents-style']['source']).read_text('utf8'))
         elif key in ARTICLES and slug not in {'home','weapon-index','skill-index','equipment-index'}:
             body = article_markup(body)
         body = review_images(body)
         rendered = document(row['title'], body, styles=site_css + css, home=home,
                             instant=date if as_of else None, without_assets=without_assets)
-        if key in growth.SLUGS:
+        if key in growth.SLUGS or key == equipment_query.PAGE or 'td2-source-heading' in body:
             rendered = rendered.replace('</body>', '<script src="growth-preview.js"></script></body>')
         (pages / (slug + '.html')).write_text(rendered, encoding='utf-8')
         if home:

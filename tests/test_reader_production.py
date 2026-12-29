@@ -92,14 +92,22 @@ class ProductionReaderTests(unittest.TestCase):
         self.assertIn('ui/editor/production/build.cjs', {r['source'] for r in manifest['inputs']})
         self.assertTrue(all(not r['source'].endswith('/mvp/index.html') for r in manifest['inputs']))
 
-    def test_formal_materials_use_the_shared_canonical_row(self):
-        ui=identity_catalog.raw_json(ROOT/'data/brand-sets/equipment-ui.json')
-        refs={row['page_ref'] for row in ui['material_display'].values() if row.get('page_ref')}
-        materials=[ROOT/row['source'] for row in identity_catalog.registry(ROOT) if row['id'] in refs]
-        self.assertEqual(len(materials), 12)
-        for page in materials:
-            text = page.read_text(encoding='utf8')
-            self.assertIn('{{TD2材料行|', text)
+    def test_material_redirects_are_separate_from_shared_equipment_rows(self):
+        registry = {row['id']: row for row in identity_catalog.registry(ROOT)}
+        ids = identity_catalog.raw_json(ROOT / 'publishing/reader-editor-production.json')['content_ids']
+        redirects = {row['id'] for row in registry.values() if any(
+            target['page'] == 'resource-index' and target.get('fragment', '').startswith('material-')
+            for target in row.get('search_targets', []))}
+        self.assertTrue({f'reader-material-page-{n:02}' for n in range(1, 13)} <= redirects)
+        self.assertTrue(redirects.isdisjoint(ids))
+        plan = json.loads((candidate() / 'resource-plan.json').read_text('utf8'))
+        sources = {row['source'] for row in plan}
+        self.assertIn(registry['gear-reader-content']['source'], sources)
+        self.assertTrue(sources.isdisjoint(registry[key]['source'] for key in redirects))
+        self.assertEqual(registry['material-row']['title'], '模板:TD2材料行')
+        for key in ('equipment-dismantle', 'gear-reader-content'):
+            text = (ROOT / registry[key]['source']).read_text('utf8')
+            self.assertIn(('template', 'TD2材料行'), dependencies(text, source_id=key))
 
     def test_editor_build_records_shared_equipment_ui_and_exact_input_hashes(self):
         manifest = json.loads((candidate() / 'editor/manifest.json').read_text(encoding='utf8'))

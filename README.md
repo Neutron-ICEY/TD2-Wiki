@@ -42,8 +42,8 @@
 
 | 目录 | 职责与文档入口 |
 | --- | --- |
-| `data/` | 装备与武器记录、制作关系、原生基准与武器图表<br>[装备维护](docs/equipment-maintenance.md) |
-| `data/seasons/`、`data/events/` | [赛季、季票与活动日程](docs/seasons-and-events.md) |
+| `data/` | 装备与武器记录、制作关系、原生基准与武器图表<br>[装备与武器查询](docs/td2-reader-component-architecture.md#装备与武器查询)<br>[装备维护](docs/equipment-maintenance.md) |
+| `data/seasons/`、`data/events/` | [赛季、版本记录、季票与活动日程](docs/seasons-and-events.md) |
 | `data/progress/`、`data/map/` | [进度、收藏品、功勋与地图](docs/progress-and-map.md) |
 | `wiki/` | 首页、各类词条、重定向、模板、Lua 与站点样式<br>[首页维护](docs/homepage.md) · [技能维护](docs/skills-maintenance.md) · [组件关系](docs/td2-reader-component-architecture.md) |
 | `simulator/` | [配装伤害模拟器](https://td2.huijiwiki.com/p/2346) · [伤害指南](https://td2.huijiwiki.com/p/2344) · [维护说明](docs/damage-simulator/README.md) |
@@ -76,7 +76,7 @@ npm ci --prefix tools/damage_simulator/huiji --ignore-scripts
 & $py -B -m tools.verify --public
 ```
 
-该命令运行公开源码适用的 Python、Node 测试、生成一致性检查和 Reader / Editor 离线组装。结果写入 `dist/verify-*/result.json`。需要私有夹具、登记图片或历史回执的检查列入 `not_applicable`。实际失败或意外跳过会返回非零退出码。
+该命令运行公开源码适用的 Python、Node 测试、生成一致性检查和 Reader / Editor 离线组装。结果写入 `dist/verify-*/result.json`。需要私有样本、登记图片或历史回执的检查列入 `not_applicable`。配装导入兼容测试由完整工程执行。测试套件出现零用例、TODO、失败、跳过、取消或统计不完整时，验证返回非零退出码。
 
 敌人图鉴的公开校验可单独运行 `python -m tools.enemy_reader.production --public-check`。公开版的 [图鉴数据](data/enemies/reader.json) 保留条目、标注及图集坐标，图标通过登记的文件名引用。更新公开投影时去除内嵌图标带及配套的 `.ea-kind` 定位规则，保留原有图集规则。公开版生成的样式与正式发布包的摘要会有差异。模型、贴图、视角图和部件图集保留在完整工程。
 

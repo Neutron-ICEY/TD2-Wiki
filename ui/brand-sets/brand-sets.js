@@ -158,10 +158,15 @@
   }
 
   function revealSectionTarget(target) {
-    var fold = target && target.closest('.td2-st-fold');
+    var fold = target && target.closest('.td2-st-fold, .td2-st-updates');
     if (fold && fold._td2Expand) return fold._td2Expand();
+    // 共用一次片段解析，只有目标所在的查询表需要撤销筛选。
+    var query = target && target.matches('[data-query-row][hidden]') && target.closest('.td2-query');
+    var reset = query && query.querySelector('.td2-query-reset:not([hidden])');
+    if (reset) reset.click();
     var progress = target && target.closest('[data-progress]');
-    if (progress && progress._td2ProgressReveal) return progress._td2ProgressReveal(target);
+    if (progress && progress._td2ProgressReveal) return progress._td2ProgressReveal(target) || !!reset;
+    if (reset) return true;
     var season = target && target.closest('[data-season-section]');
     if (season && season._td2SeasonReveal) return season._td2SeasonReveal(target);
     var inspector = target && target.closest('[data-td2-inspector]');
@@ -216,11 +221,29 @@
     }
     if (revealSectionTarget(target) || (initial === true && target && target.closest('.td2-brand'))) scrollSectionTarget(target);
   }
+  function openUpdate(root) {
+    return root.querySelector('.td2-st-toggle[aria-expanded="true"]');
+  }
+  var mountSeasonUpdates = mountTopic('.td2-st-overview', function (root, life) {
+    life.on(document, 'keydown', function (event) {
+      if (event.key !== 'Escape') return;
+      var button = openUpdate(root);
+      if (!button) return;
+      button._td2ShowUpdate(false, true);
+      button.focus({preventScroll: true});
+    });
+    life.on(document, 'click', function (event) {
+      if (!event.target.closest || event.target.closest('a, .td2-st-updates')) return;
+      var button = openUpdate(root);
+      if (button && !String(window.getSelection())) button._td2ShowUpdate(false, true);
+    });
+  });
   function mountEquipmentNavigation(scope) {
+    mountSeasonUpdates(scope);
     navboxAnimations.forEach(function (finish, panel) { if (!panel.isConnected) finish(); });
     var content = scope.querySelector('#mw-content-text > .mw-parser-output') || scope.querySelector('#mw-content-text .mw-parser-output');
     if (!content) return;
-    var boxes = Array.from(content.querySelectorAll('.td2-navbox'));
+    var boxes = Array.from(content.querySelectorAll('.td2-navbox:not(#td2-equipment-query *)'));
     var box = boxes[0];
     if (box) {
       boxes.slice(1).forEach(function (duplicate) { duplicate.remove(); });
@@ -228,17 +251,24 @@
       var gearFooter = content.querySelector('.td2-gear-footer');
       if (gearFooter && gearFooter.nextElementSibling !== box) content.insertBefore(gearFooter, box);
     }
-    Array.from(content.querySelectorAll('.td2-navbox-panel, .td2-st-fold')).forEach(function (panel) {
-      var fold = panel.classList.contains('td2-st-fold');
+    var initialUpdate;
+    Array.from(content.querySelectorAll('.td2-navbox-panel:not(#td2-equipment-query *), .td2-st-fold, .td2-st-updates')).forEach(function (panel) {
+      var update = panel.classList.contains('td2-st-updates');
+      var fold = update || panel.classList.contains('td2-st-fold');
       var heading = panel.firstElementChild;
       if (heading.querySelector('button')) return;
       var label = heading.querySelector('.mw-headline') || heading;
       var body = heading.nextElementSibling;
       var button = scope.createElement('button');
       button.type = 'button';
-      if (fold) button.className = 'sd-fold';
+      if (fold) button.className = update ? 'td2-st-toggle' : 'sd-fold';
       var destination = label.querySelector('a[href]');
-      if (destination) button.setAttribute('aria-label', '展开或收起' + destination.textContent);
+      if (update) {
+        var caption = scope.createElement('span');
+        caption.textContent = heading.classList.contains('td2-st-brief') ? '详情' : '更新记录';
+        button.appendChild(caption);
+        button.setAttribute('aria-label', heading.querySelector('strong').textContent + ' ' + caption.textContent);
+      } else if (destination) button.setAttribute('aria-label', '展开或收起' + destination.textContent);
       else button.textContent = label.textContent;
       body.id = (fold ? 'td2-st-' : 'td2-navbox-') + panel.getAttribute('data-section');
       button.setAttribute('aria-controls', body.id);
@@ -321,6 +351,38 @@
         navboxAnimations.set(panel, finish);
         reduced.addEventListener('change', finish);
       }
+      if (update) {
+        // 展开另一季时先结算旧面板高度，保持新行在视口内的位置。
+        button._td2ShowUpdate = function (open, clicked) {
+          var previous = open && openUpdate(panel.closest('.td2-st-overview'));
+          if (previous && previous !== button) {
+            var top = heading.getBoundingClientRect().top;
+            previous._td2ShowUpdate(false, false);
+            window.scrollBy(0, heading.getBoundingClientRect().top - top);
+          }
+          if (clicked && (open || sectionTarget(location.hash) === heading)) {
+            history.replaceState(history.state, '', location.pathname + location.search + (open ? '#' + heading.id : ''));
+          }
+          setOpen(open, clicked);
+        };
+        panel._td2Expand = function () {
+          if (button.getAttribute('aria-expanded') === 'true') return false;
+          button._td2ShowUpdate(true, false);
+          return true;
+        };
+        label.appendChild(button);
+        heading.addEventListener('click', function () {
+          button._td2ShowUpdate(button.getAttribute('aria-expanded') !== 'true', true);
+        });
+        body.querySelectorAll('.td2-st-log a').forEach(function (link) {
+          link.target = '_blank';
+          link.relList.add('noopener');
+        });
+        var initial = sectionTarget(location.hash) === heading;
+        if (initial) initialUpdate = heading;
+        setOpen(false, false);
+        return;
+      }
       if (fold) {
         panel._td2Expand = function () {
           if (button.getAttribute('aria-expanded') === 'true') return false;
@@ -335,6 +397,7 @@
         label.appendChild(button);
       } else label.replaceChildren(button);
     });
+    if (initialUpdate && initialUpdate.parentNode._td2Expand()) scrollSectionTarget(initialUpdate);
     if (!box) return;
     var reader = content.querySelector('.td2-brand');
     var title = typeof mw !== 'undefined' && mw.config ? mw.config.get('wgPageName') : reader && reader.getAttribute('data-brand');
@@ -619,7 +682,7 @@
       row.setAttribute('aria-label', '页面操作');
       var copy = readerElement('button', '', '复制链接');
       copy.type = 'button';
-      bindCopyButton(copy, function () { return pageShareURL(scope) + (scope.querySelector('[data-map], .td2-growth') ? location.hash : ''); });
+      bindCopyButton(copy, function () { return pageShareURL(scope) + (scope.querySelector('[data-map], .td2-growth, #td2-equipment-query') ? location.hash : ''); });
       row.appendChild(copy);
       heading.appendChild(row);
       if (!heading.querySelector('.td2-page-heading-rule')) {
@@ -676,13 +739,9 @@
       });
   }
 
-  function mountHomeServerStatus(scope) {
-    var tile = scope.querySelector('.td2-home [data-td2-server-status]');
-    if (!tile || tile.hasAttribute('data-td2-potato-bound')) return;
-    var link = tile.querySelector('.td2-home-label a');
-    if (!link) return;
-    tile.setAttribute('data-td2-potato-bound', '1');
-
+  var mountHomeServerStatus = mountTopic('.td2-home [data-td2-server-status] .td2-home-label a', function (link, life) {
+    var tile = link.closest('[data-td2-server-status]');
+    var scope = link.ownerDocument;
     var defaultLabel = link.textContent;
     var potatoLabel = tile.getAttribute('data-potato-label') || '土豆熟度';
     var delay = 60000;
@@ -698,11 +757,11 @@
     }
 
     function resume() {
-      if (scope.hidden || timer !== null || tile.matches(':hover, :focus-within') ||
+      if (life.signal.aborted || !link.isConnected || scope.hidden || timer !== null || tile.matches(':hover, :focus-within') ||
           tile.classList.contains('td2-home-tile-potato')) return;
       started = performance.now();
       timer = window.setTimeout(function () {
-        if (scope.hidden) {
+        if (!link.isConnected || scope.hidden) {
           pause();
           return;
         }
@@ -719,16 +778,17 @@
       remaining = delay;
     }
 
-    scope.addEventListener('visibilitychange', function () {
+    life.cleanup(reset);
+    life.on(scope, 'visibilitychange', function () {
       if (scope.hidden) pause();
       else resume();
     });
-    tile.addEventListener('mouseenter', reset);
-    tile.addEventListener('focusin', reset);
-    tile.addEventListener('mouseleave', resume);
-    tile.addEventListener('focusout', function () { window.setTimeout(resume, 0); });
+    life.on(tile, 'mouseenter', reset);
+    life.on(tile, 'focusin', reset);
+    life.on(tile, 'mouseleave', resume);
+    life.on(tile, 'focusout', function () { queueMicrotask(resume); });
     resume();
-  }
+  });
 
   function homeRemaining(seconds) {
     var days = Math.floor(seconds / 86400);
@@ -1756,6 +1816,7 @@
 
   function sizePageTool(scope, root) {
     function measure() {
+      if (!root.isConnected) return;
       var top = root.getBoundingClientRect().top + window.scrollY;
       var height = Math.max(0, Math.ceil(top)) + 'px';
       if (root.style.getPropertyValue('--td2-calculator-top') !== height) {
@@ -1827,9 +1888,10 @@
     }
   }
 
-  function loadPageTool(scope, selector, title, mount, label) {
+  function loadPageTool(scope, selector, title, mount, label, life) {
     var root = scope.querySelector(selector);
     if (!root) return;
+    var signal = life && life.signal;
     sizePageTool(scope, root);
     if (root.hasAttribute('data-mounted')) return;
     root.setAttribute('data-mounted', '');
@@ -1837,7 +1899,7 @@
     var initial = Array.from(root.childNodes);
     function fail(reason) {
       root.removeEventListener('td2-tool-error', fail);
-      if (!root.isConnected) return;
+      if (!root.isConnected || signal && signal.aborted) return;
       root.removeAttribute('data-state');
       root.replaceChildren.apply(root, initial);
       var message = label + '加载失败，请稍后再试一次。';
@@ -1846,19 +1908,40 @@
       var error = pageToolFailure(message, function () {
         error.replaceWith(loading);
         root.removeAttribute('data-mounted');
-        loadPageTool(scope, selector, title, mount, label);
+        loadPageTool(scope, selector, title, mount, label, life);
       });
       loading.replaceWith(error);
       if (scope.activeElement === scope.body) error.querySelector('button').focus({preventScroll: true});
     }
-    root.addEventListener('td2-tool-error', fail);
-    pageScript(title, mount).then(function (start) {
-      if (root.isConnected) return start(root);
+    root.addEventListener('td2-tool-error', fail, {signal: signal});
+    var ready = pageScript(title, mount);
+    if (mount === 'mountEquipmentQuery') {
+      ready = Promise.all([ready, pageScript('Gadget:TD2WeaponPlots.js', 'weaponPlots')]).then(function (pair) {
+        return function () { return pair[0](root, life); };
+      });
+    }
+    ready.then(function (start) {
+      if (root.isConnected && !(signal && signal.aborted)) return start(root, signal);
     }).then(function () {
-      if (!root.isConnected) return;
+      if (!root.isConnected || signal && signal.aborted) return;
       loading.remove();
     }).catch(fail);
   }
+
+  function pageTool(selector, title, mount, label) {
+    return mountTopic(selector, function (root, life) {
+      var initial = Array.from(root.childNodes);
+      life.cleanup(function () {
+        if (root._td2HeadingObserver) root._td2HeadingObserver.disconnect();
+        root._td2Heading = null;
+        root.removeAttribute('data-mounted');
+        root.replaceChildren.apply(root, initial);
+      });
+      loadPageTool(root.ownerDocument, selector, title, mount, label, life);
+    });
+  }
+  var mountRanking = pageTool('#td2-tier', 'Gadget:TD2TierList.js', 'mountTierList', '排名');
+  var mountQueryPage = pageTool('#td2-equipment-query', 'Gadget:TD2EquipmentQuery.js', 'mountEquipmentQuery', '装备与武器查询');
 
   function initBrandSets(root) {
     // 内容钩子、观察器和重复加载都可能早于解析结束。等 DOMContentLoaded 再采集整页的面板与表格行。
@@ -1870,6 +1953,7 @@
     var article = scope.querySelector('#mw-content-text');
     if (article) unwrapSkinSections(article);
     mountInspectors(scope);
+    enhancePage(scope, '.td2-inspector .td2-source-heading a[href*="#item"]', 'Gadget:TD2EquipmentRecipes.js', 'initEquipmentRecipes');
     mountSkills(scope);
     enhancePage(scope, '[data-season-section] :is(.sd-rail, .sd-all, .sd-tiers, [data-levels])', 'Gadget:TD2Season.js', 'initSeasonDetails');
     enhancePage(scope, '[data-progress]', 'Gadget:TD2Progress.js', 'initProgress');
@@ -1879,7 +1963,8 @@
     mountEquipmentNavigation(scope);
     if (document._td2NavboxMotion) document._td2NavboxMotion();
     mountPageActions(scope);
-    loadPageTool(scope, '#td2-tier', 'Gadget:TD2TierList.js', 'mountTierList', '排名');
+    mountRanking(scope);
+    mountQueryPage(scope);
     loadPageTool(scope, '#td2-tier-range', 'Gadget:TD2TierRange.js', 'mountTierRange', '靶场');
     loadPageTool(scope, '#td2-talents', 'Gadget:TD2Talents.js', 'mountTalents', '天赋');
     loadPageTool(scope, '#td2-specializations', 'Gadget:TD2Specializations.js', 'mountSpecializations', '专长');
@@ -2200,7 +2285,7 @@
     life.on(root, 'td2-section', function (event) {
       groups.forEach(function (list) {
         list.forEach(function (item) {
-          if (decodeURIComponent(item.querySelector('a[href]').hash.slice(1)) === event.detail.section.id) current = item;
+          if (sectionTarget(item.querySelector('a[href]').hash) === event.detail.section) current = item;
         });
       });
       open(false);
@@ -2237,7 +2322,7 @@
       if (m.target && m.target.nodeType === 1) {
         // 工具重绘时旧面板可能已脱离文档。只跳过当前记录，整块替换仍由外层父节点上报。
         if (!m.target.isConnected ||
-            m.target.closest('.td2-growth, #td2-damage-simulator, #td2-threat-calculator, #td2-tier, #td2-tier-range')) return false;
+            m.target.closest('.td2-growth, #td2-damage-simulator, #td2-threat-calculator, #td2-tier, #td2-tier-range, #td2-equipment-query')) return false;
         if (m.type === 'attributes') return m.target.matches('.td2-brand h2');
         if (m.target.closest('.td2-radio .sd-player')) return true;
         if (m.addedNodes.length && m.target.closest('#toc')) tocChanged = true;
@@ -2245,8 +2330,8 @@
       return Array.from(m.addedNodes).concat(Array.from(m.removedNodes || [])).some(function (n) {
       return n.nodeType===1 && n.querySelector && (
         n.matches("#firstHeading, #td2-js-edit-entry, #ca-edit, #toc") || n.querySelector("#firstHeading, #td2-js-edit-entry, #ca-edit, #toc") ||
-        n.matches(".td2-navbox, .td2-atlas, .td2-topic, .td2-home, .td2-radio, .td2-radio audio, [data-season-section], [data-progress], [data-map]") ||
-        n.querySelector(".td2-navbox, .td2-atlas, .td2-topic, .td2-home, .td2-radio, [data-season-section], [data-progress], [data-map]") ||
+        n.matches(".td2-navbox, .td2-atlas, .td2-topic, .td2-home, [data-td2-server-status], .td2-query, #td2-tier, #td2-equipment-query, .td2-radio, .td2-radio audio, [data-season-section], [data-progress], [data-map]") ||
+        n.querySelector(".td2-navbox, .td2-atlas, .td2-topic, .td2-home, [data-td2-server-status], .td2-query, #td2-tier, #td2-equipment-query, .td2-radio, [data-season-section], [data-progress], [data-map]") ||
         n.matches(".td2-brand, .td2-brand-panel, .mw-references-wrap, .td2-threat-vision, h2") ||
         n.querySelector(".td2-brand, .td2-brand-panel, .td2-threat-vision"));
     });})) initBrandSets(document);
@@ -2546,6 +2631,20 @@ function weaponChartSpan(horizontalReach, upperReach, bottomOrigin) {
   return weaponMinSpanCm + steps * weaponSpanStepCm;
 }
 
+// Collect the extents of one comparison before starting either chart's animation.
+var pairedAxes;
+function drawTogether(render) {
+  var queue = [];
+  pairedAxes = queue;
+  try { render(); } finally { pairedAxes = null; }
+  var x = 0, y = 0, start = performance.now();
+  queue.forEach(function (entry) {
+    x = Math.max(x, entry.x);
+    y = Math.max(y, entry.y);
+  });
+  queue.forEach(function (entry) { entry.draw(x, y, entry.paint, start); });
+}
+
 function mountWeaponAxes(section, bottomOrigin) {
   var stage = section.querySelector(".recoil-stage");
   var chart = stage.querySelector("svg"), field = chart.querySelector("svg");
@@ -2652,7 +2751,11 @@ function mountWeaponAxes(section, bottomOrigin) {
   resize();
   new ResizeObserver(resize).observe(stage);
 
-  return function show(horizontalReach, upperReach, paintData) {
+  return function show(horizontalReach, upperReach, paintData, clock) {
+    if (pairedAxes) {
+      pairedAxes.push({draw: show, x: horizontalReach, y: upperReach, paint: paintData});
+      return;
+    }
     var next = weaponChartSpan(horizontalReach, upperReach, bottomOrigin);
     var from = span, zoom = next !== from;
     var updateScale = zoom || next !== targetSpan;
@@ -2679,7 +2782,7 @@ function mountWeaponAxes(section, bottomOrigin) {
       paint(1);
       return;
     }
-    var start = performance.now(), duration = zoom ? 240 : 200;
+    var start = clock === undefined ? performance.now() : clock, duration = zoom ? 240 : 200;
     function tick(now) {
       var p = reduced.matches || !section.isConnected ? 1 : chartProgress(start, now, duration);
       paint(p);
@@ -2834,7 +2937,7 @@ function mountRecoil(section, trace) {
   });
   section.querySelector(".recoil-series").replaceChildren(cloud);
   setExtent(Math.max(-minX, maxX), upperReach);
-  section.querySelector(".recoil-graphic title").textContent = section.closest(".td2-weapon-charts").dataset.name +
+  section.querySelector(".recoil-graphic title").textContent = (section.dataset.name || section.closest(".td2-weapon-charts").dataset.name) +
     "，" + projectionMetres + " 米后坐力轨迹";
   if (section.closest('.td2-inspector')) {
     // The traces are in centimetres on the existing 10 m projection plane.
@@ -2908,6 +3011,29 @@ function mountRangeAxis(axis) {
   }
 }
 
+function accuracyLegend(caption) {
+  var legend = document.createElement('span');
+  legend.className = 'td2-accuracy-legend';
+  legend.innerHTML = '<span class="td2-chart-ring"></span>初始 <span class="td2-chart-ring end"></span>极限';
+  caption.appendChild(legend);
+}
+
+function recoilKey(recoil, trace) {
+  var key = document.createElement('div');
+  key.className = 'td2-recoil-key';
+  key.appendChild(document.createTextNode('第 1 发'));
+  var scale = document.createElement('span');
+  scale.className = 'td2-recoil-key-scale';
+  scale.setAttribute('aria-hidden', 'true');
+  for (var step = 0; step < 5; step++) {
+    var segment = document.createElement('i');
+    segment.style.backgroundColor = shotColor(Math.round(step * (trace.shots - 1) / 4), trace.shots);
+    scale.appendChild(segment);
+  }
+  key.append(scale, document.createTextNode('第 ' + trace.shots + ' 发'));
+  recoil.querySelector('.td2-chart-readouts').before(key);
+}
+
 function initCharts(scope) {
   scope.querySelectorAll(".td2-weapon-range-axis:not([data-mounted])").forEach(mountRangeAxis);
   scope.querySelectorAll(".td2-weapon-charts:not([data-mounted])").forEach(function (root) {
@@ -2944,10 +3070,7 @@ function initCharts(scope) {
       select(modes.firstElementChild);
       if (inspected) {
         var caption = accuracy.querySelector('figcaption');
-        var legend = document.createElement('span');
-        legend.className = 'td2-accuracy-legend';
-        legend.innerHTML = '<span class="td2-chart-ring"></span>初始 <span class="td2-chart-ring end"></span>极限';
-        caption.appendChild(legend);
+        accuracyLegend(caption);
         modes.before(accuracy.querySelector('.td2-chart-distance'));
       }
     } else accuracy.remove();
@@ -2957,24 +3080,16 @@ function initCharts(scope) {
       var trace = JSON.parse(root.dataset.recoil);
       mountRecoil(recoil, trace);
       if (inspected) {
-        var key = document.createElement('div');
-        key.className = 'td2-recoil-key';
-        key.appendChild(document.createTextNode('第 1 发'));
-        var scale = document.createElement('span');
-        scale.className = 'td2-recoil-key-scale';
-        scale.setAttribute('aria-hidden', 'true');
-        for (var step = 0; step < 5; step++) {
-          var segment = document.createElement('i');
-          segment.style.backgroundColor = shotColor(Math.round(step * (trace.shots - 1) / 4), trace.shots);
-          scale.appendChild(segment);
-        }
-        key.append(scale, document.createTextNode('第 ' + trace.shots + ' 发'));
-        recoil.querySelector('.td2-chart-readouts').before(key);
+        recoilKey(recoil, trace);
       }
     } else recoil.remove();
   });
 }
 if (!document._td2BrandSetsRuntime.initWeaponCharts) {
+  document._td2BrandSetsRuntime.weaponChartTools = {
+    stances: stances, panelMarkup: panelMarkup, legend: accuracyLegend, key: recoilKey,
+    mountAccuracy: mountAccuracy, mountRecoil: mountRecoil, drawTarget: drawTarget, together: drawTogether
+  };
   document._td2BrandSetsRuntime.initWeaponCharts = initCharts;
   if (document.readyState !== "loading") initCharts(document);
 }
@@ -3215,17 +3330,7 @@ if (!document._td2BrandSetsRuntime.initWeaponCharts) {
       empty.hidden = shown > 0;
     }
 
-    // A shared link to one row must land on it even if earlier filters hid it.
-    function reveal() {
-      var id = decodeURIComponent(location.hash.slice(1));
-      var target = id && document.getElementById(id);
-      if (!target || rows.indexOf(target) < 0 || !target.hidden) return;
-      reset.click();
-      target.scrollIntoView();
-    }
-    window.addEventListener('hashchange', reveal);
     update();
-    reveal();
   }
 
   /* ---- Table-driven charts ---- */

@@ -1,0 +1,36 @@
+<input class="td2-query-search" id="q" type="search" autocomplete="off" placeholder="物品、天赋、途径或材料 · 可用拼音" aria-label="搜索名称、型号、天赋、途径、材料或加成">
+<div id="conditions" role="group" aria-label="已选条件"></div>
+<div class="bench">
+ <aside class="filters" aria-label="筛选">
+  <div id="scope"><button type="button" data-type="weapon">武器<small></small></button><button type="button" data-type="set">品牌套装与装备组<small></small></button><button type="button" data-type="piece">具名与奇特装备<small></small></button></div>
+  <div id="facetbar"><button type="button" id="more" aria-controls="boxes" aria-expanded="false">筛选</button><button type="button" id="reset" disabled title="取消全部选择，恢复成全部显示">全部取消</button></div>
+  <div id="boxes"></div>
+ </aside>
+ <section class="left" aria-label="排序与结果">
+  <div id="sorting">
+   <span id="total" role="status" aria-atomic="true"></span>
+   <fieldset id="ranking" class="bar-group" aria-label="武器排序">
+    <div id="sortwrap">
+     <button type="button" id="sort" aria-haspopup="listbox" aria-controls="sortmenu" aria-expanded="false"></button>
+     <div id="sortmenu" role="listbox" aria-label="排序指标" hidden></div>
+    </div>
+    <button type="button" id="direction"></button>
+   </fieldset>
+   <fieldset id="comparison" class="bar-group" aria-label="武器对照">
+    <button type="button" id="swap" hidden>交换</button>
+    <button type="button" id="hold">固定对照</button>
+   </fieldset>
+   <span id="by"></span><span id="columnHint"></span>
+  </div>
+  <div class="fixed td2-navbox ranked" id="reference" hidden></div>
+  <div class="td2-navbox" id="list" tabindex="0" aria-label="查询结果"></div>
+ </section>
+ <section class="right" aria-label="选中物品"><div id="mobile">
+    <button type="button" id="back">‹ 返回列表</button><span></span>
+    <button type="button" data-step="-1">上一件</button><button type="button" data-step="1">下一件</button>
+    <div id="mobile-compare"><button type="button" id="mobile-swap" hidden>交换</button><button type="button" id="mobile-hold">固定对照</button></div>
+  </div>
+  <div id="detail" class="td2-brand td2-inspector"></div>
+ </section>
+</div>
+<div id="tip" role="tooltip" hidden></div>

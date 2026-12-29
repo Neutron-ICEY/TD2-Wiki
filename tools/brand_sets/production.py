@@ -5,11 +5,11 @@ import re
 import subprocess
 from pathlib import Path
 
-from tools.publish.bundle import json_bytes, read_json, require, safe_path, load_state, wiki_text
+from tools.publish.bundle import baseline_operation, json_bytes, read_json, require, safe_path, load_state, wiki_text
 from tools.publish.batch import namespace_aliases, target_key
 from tools.publish.asset_dependencies import AssetDependencies
 from tools.publish import distribution
-from tools import talents, tier_range, tier_list
+from tools import equipment_query, talents, tier_range, tier_list
 from .dependencies import dependencies
 
 
@@ -70,7 +70,7 @@ def assemble(root, output, resources_only=False):
         require(filename.casefold() not in {'manifest.json', *(name.casefold() for name in payloads)}, 'Duplicate formal artifact path')
         previous = baseline.get(key)
         digest = hashlib.sha256(content).hexdigest()
-        operation = 'create' if previous is None else 'unchanged' if digest == previous['content_hash'] else 'update'
+        operation = baseline_operation(previous, 'frontend', content, digest)
         payloads[filename] = content
         rows.append(dict(title=title, file='resources/' + filename, source=source, bytes=len(content),
                          operation=operation, dependencies=list(deps), status=status,
@@ -97,7 +97,15 @@ def assemble(root, output, resources_only=False):
         add(item['title'], item['file'], script, item['source'], image_titles(images))
         styles[page+'-style'] = module
     growth = {item['page']: item for item in migration['talent_pages']}
-    scripts = talents.bundles(root, registry['entries'], migration['talent_pages'])
+    shared = talents.project(root, registry['entries'])
+    for key, (script, images) in equipment_query.bundles(root, registry['entries'], migration, shared).items():
+        item = migration[key]
+        deps = image_titles(images)
+        if key == 'equipment_query':
+            deps.append(migration['weapon_plots']['title'])
+        add(item['title'], item['file'], script, item['source'], deps)
+    styles[equipment_query.PAGE + '-style'] = equipment_query
+    scripts = talents.bundles(root, registry['entries'], migration['talent_pages'], shared)
     for page, (script, images, pending) in scripts.items():
         item = growth[page]
         add(item['title'], item['file'], script, item['source'], image_titles(images),
@@ -121,6 +129,8 @@ def assemble(root, output, resources_only=False):
         deps = []
         if row['file'].endswith('.css'):
             deps = image_titles(re.findall(r'''url\(\s*["']?/wiki/Special:FilePath/([^"'?#)]+)''', content.decode('utf8')))
+        if row['file'] == 'TD2Reader.js':
+            deps.append(migration['equipment_recipes']['title'])
         if atlas_entry and row['file']=='TD2Reader.js':
             content=atlas.bind(content,atlas_entry)
             deps.extend(atlas_entry.values())
@@ -172,6 +182,9 @@ def assemble(root, output, resources_only=False):
             if entry_id in games:
                 deps.extend([registered[entry_id+'-style']['title'], games[entry_id][1]['title']])
                 deps.extend(item['title'] for item in migration['reader'])
+            if entry_id == equipment_query.PAGE:
+                deps.extend([registered[entry_id+'-style']['title'], migration['equipment_query']['title']])
+                deps.extend(item['title'] for item in migration['reader'] + migration['topic_styles'])
             if entry_id in growth:
                 deps.extend([registered['talents-style']['title'], growth[entry_id]['title']])
                 deps.extend(item['title'] for item in migration['reader'])
@@ -191,11 +204,6 @@ def assemble(root, output, resources_only=False):
     )))
     (output / 'resource-plan.json').write_bytes(json_bytes(rows))
     return rows
-
-
-def assemble_resources(root, output):
-    """Prepare only formal resources and the existing Gadget registrations."""
-    return assemble(root, output, resources_only=True)
 
 
 if __name__ == '__main__':

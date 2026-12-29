@@ -68,7 +68,12 @@ assert.equal(reader.mw.td2EditorEntryPolicy.forms[0].runtime.exportName,'td2Edit
         self.assertIn('File:TD2-UI-DamageSimulator-Background.png', by_title['Gadget:TD2Reader.css']['dependencies'])
         self.assertNotIn('模板:TD2页面地址', by_title['Module:TD2成长资料']['dependencies'])
         self.assertIn('Html:TD2成长资料样式', by_title['模板:TD2成长资料']['dependencies'])
-        self.assertEqual(len(resources)-len(atlas), 11 + len(growth) + len(enhancements) + len(config['resource_naming']['gadgets']) * 2)
+        query = [config['resource_naming'][key] for key in ('equipment_query','weapon_plots','equipment_recipes')]
+        for item in query:
+            self.assertIn(title_key(item['title'], 2300), titles)
+            self.assertIn(item['title'], by_title)
+            self.assertNotIn(item['file'], json.dumps(config['resource_naming']['gadgets']))
+        self.assertEqual(len(resources)-len(atlas), 11 + len(query) + len(growth) + len(enhancements) + len(config['resource_naming']['gadgets']) * 2)
         for row in enhancements + sheets:
             self.assertIn(row['title'], [r['title'] for r in resources])
             self.assertEqual((output / 'resources' / row['file']).read_bytes(), (ROOT / row['source']).read_bytes())

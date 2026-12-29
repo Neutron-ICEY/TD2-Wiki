@@ -3,4 +3,5 @@
 * [[{{TD2页面地址|site-damage-simulator-guide}}|配装伤害模拟器使用指南]]
 * [[{{TD2页面地址|site-threat-calculator}}|配装仇恨模拟器]] · 按实验性模型推演敌人的仇恨变化与转火
 * [[{{TD2页面地址|site-threat-calculator-guide}}|配装仇恨模拟器使用指南]]
+* [[{{TD2页面地址|site-equipment-query}}|装备与武器查询]] · 筛选装备、对照武器与查询图纸用量
 </div>

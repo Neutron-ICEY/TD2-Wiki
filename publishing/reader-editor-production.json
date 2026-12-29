@@ -77,6 +77,21 @@
     "enemy_atlas": {
       "prefix": "TD2EnemyAtlas"
     },
+    "equipment_query": {
+      "title": "Gadget:TD2EquipmentQuery.js",
+      "file": "TD2EquipmentQuery.js",
+      "source": "ui/equipment-query/app.js"
+    },
+    "weapon_plots": {
+      "title": "Gadget:TD2WeaponPlots.js",
+      "file": "TD2WeaponPlots.js",
+      "source": "data/equipment/weapon-charts.json"
+    },
+    "equipment_recipes": {
+      "title": "Gadget:TD2EquipmentRecipes.js",
+      "file": "TD2EquipmentRecipes.js",
+      "source": "ui/equipment-query/article.js"
+    },
     "tier_list": {
       "title": "Gadget:TD2TierList.js",
       "file": "TD2TierList.js",
@@ -204,22 +219,12 @@
   },
   "content_ids": [
     "template-td2-page-summary",
+    "site-equipment-query-style",
+    "site-equipment-query",
     "site-tier-list-style",
     "site-tier-list",
     "site-tier-range-style",
     "site-tier-range",
-    "reader-material-page-01",
-    "reader-material-page-02",
-    "reader-material-page-03",
-    "reader-material-page-04",
-    "reader-material-page-05",
-    "reader-material-page-06",
-    "reader-material-page-07",
-    "reader-material-page-08",
-    "reader-material-page-09",
-    "reader-material-page-10",
-    "reader-material-page-11",
-    "reader-material-page-12",
     "gear-set-info",
     "gear-set-equipment",
     "gear-set-projection",

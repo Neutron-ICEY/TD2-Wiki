@@ -13,6 +13,7 @@ class PageSummaryTests(unittest.TestCase):
         'expertise-index': ('td2-expertise', '改良消耗'),
         'site-damage-simulator': ('td2-damage-simulator', '伤害'),
         'site-threat-calculator': ('td2-threat-calculator', '转火'),
+        'site-equipment-query': ('td2-equipment-query', '精准度'),
         'site-tier-list': ('td2-tier', '排名'),
         'site-tier-range': ('td2-tier-range', '品阶'),
     }
@@ -49,6 +50,7 @@ class PageSummaryTests(unittest.TestCase):
         template = plan['模板:TD2页面简介']
         self.assertEqual((out / template['file']).read_bytes(), (ROOT / template['source']).read_bytes())
         self.assertCountEqual([row['title'] for row in plan.values() if template['title'] in row['dependencies']],
-                              ['游戏资料/天赋', '游戏资料/专长', '游戏资料/专精', '娱乐/从夯到拉', '娱乐/品阶靶场'])
+                              ['游戏资料/天赋', '游戏资料/专长', '游戏资料/专精', '游戏资料/装备与武器查询',
+                               '娱乐/从夯到拉', '娱乐/品阶靶场'])
         css = (out / plan['Gadget:TD2Reader.css']['file']).read_text('utf8')
         self.assertRegex(css, r'\.client-js\s+\.td2-static-summary\s*\{\s*display:\s*none;?\s*\}')

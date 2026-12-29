@@ -54,7 +54,7 @@
 </div>
 }}
 == 制作与获取 ==
-<h3 class="td2-source-heading">[[{{TD2页面地址|crafting-acquisition-guide}}|装备图纸]]</h3>
+<h3 class="td2-source-heading">{{#invoke:TD2品牌投影|planHeading|source_subject={{{资料ID|}}}}}</h3>
 <dl class="td2-ordinary-blueprints">
 <dt>{{TD2图标|类别=equipment_slot|键=mask}}面具图纸</dt><dd>{{#if:{{{mask图纸|}}}|{{品牌图纸列表|列表={{{mask图纸}}}}}|<span class="td2-blueprint-none">{{TD2图标|类别=state|键=none}}无制作图纸</span>}}{{#invoke:TD2品牌投影|randomCrafting|brand={{{映射名称|}}}|kind={{{资料类型|}}}|slot=mask}}</dd>
 <dt>{{TD2图标|类别=equipment_slot|键=backpack}}背包图纸</dt><dd>{{#if:{{{backpack图纸|}}}|{{品牌图纸列表|列表={{{backpack图纸}}}}}|<span class="td2-blueprint-none">{{TD2图标|类别=state|键=none}}无制作图纸</span>}}{{#invoke:TD2品牌投影|randomCrafting|brand={{{映射名称|}}}|kind={{{资料类型|}}}|slot=backpack}}</dd>
@@ -64,10 +64,10 @@
 <dt>{{TD2图标|类别=equipment_slot|键=kneepads}}护膝图纸</dt><dd>{{#if:{{{kneepads图纸|}}}|{{品牌图纸列表|列表={{{kneepads图纸}}}}}|<span class="td2-blueprint-none">{{TD2图标|类别=state|键=none}}无制作图纸</span>}}{{#invoke:TD2品牌投影|randomCrafting|brand={{{映射名称|}}}|kind={{{资料类型|}}}|slot=kneepads}}</dd>
 </dl>
 <div class="td2-divider-soft" aria-hidden="true"></div>
-<h3 class="td2-source-heading">{{#invoke:TD2品牌投影|blueprintHeading}}</h3>
+<h3 class="td2-source-heading">{{#invoke:TD2品牌投影|blueprintHeading|source_subject={{{资料ID|}}}}}</h3>
 <div class="td2-acquisition-result">{{#invoke:TD2品牌投影|ordinaryBlueprintSource|source_subject={{{资料ID|}}}}}</div>
 <div class="td2-divider-soft" aria-hidden="true"></div>
-<h3 class="td2-source-heading">{{#invoke:TD2品牌投影|acquisitionHeading}}</h3>
+<h3 class="td2-source-heading">{{#invoke:TD2品牌投影|acquisitionHeading|source_subject={{{资料ID|}}}}}</h3>
 {{#invoke:TD2品牌投影|acquisition|source_subject={{{资料ID|}}}}}
 
 == 分解产物 ==

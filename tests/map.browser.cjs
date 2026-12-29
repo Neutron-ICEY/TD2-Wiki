@@ -260,7 +260,9 @@ const t = (name, value, note) => value ? passed++ : failed.push(name + ' → ' +
     const p = await open('index'), home = await p.evaluate(() => { const a = [...document.querySelectorAll('.td2-home a')].find(a => a.textContent === '地图'), i = a?.closest('.td2-home-tile, .td2-home-label')?.parentNode.querySelector('img') || [...document.querySelectorAll('.td2-home img')].find(i => /UI-Map-Icon/.test(i.src)); return {to: a?.getAttribute('href'), icon: i?.src.split('/').pop(), ready: !!i?.naturalWidth, globe: [...document.images].some(i => /WorldBracket/.test(i.src))}; });
     t('首页的地图入口', home.to === 'map.html' && home.icon === 'TD2-UI-Map-Icon.png' && home.ready && !home.globe, home);
     const text = name => fs.readFileSync(path.join(__dirname, '../wiki/pages', name), 'utf8'), menu = text('system/Subnav.wiki').split('{{下拉菜单')[1];
-    t('顶部导航的地图入口', /\|按钮文字6=地图\n\|页面名称6=地图\n/.test(menu) && (menu.match(/页面名称\d=/g) || []).length === 8 && !/按钮文字9/.test(menu) && text('site/hub-reference.wiki').includes('{{TD2页面地址|map}}|地图]]'), menu);
+    t('顶部导航的地图入口', /\|按钮文字5=地图\r?\n\|页面名称5=地图\r?\n/.test(menu) &&
+      (menu.match(/页面名称\d+=/g) || []).length === 7 && (menu.match(/按钮文字\d+=/g) || []).length === 7 &&
+      !/按钮文字8=/.test(menu) && text('site/hub-reference.wiki').includes('{{TD2页面地址|map}}|地图]]'), menu);
     await p.goto(url('event-y8s4-polar-light')); await p.waitForTimeout(400); const link = p.locator('.td2-st-where a'), to = decodeURIComponent(await link.getAttribute('href'));
     await link.click(); await p.waitForURL(/map\.html#/); await p.waitForTimeout(600); const s = await state(p), on = Object.values(s.layers).filter(x => x.on && !x.hidden).map(x => x.name.split('\n')[0]);
     t('极光页的地图入口', to === 'map.html#layer=events,bounties' && s.region === 'manhattan' && s.total === 23 && on.join() === '极光,极光', [to, s.region, s.total, on]);
