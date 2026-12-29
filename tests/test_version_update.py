@@ -124,6 +124,8 @@ class VersionUpdateTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
             (root/'dist').mkdir()
+            (root/'tests').mkdir()
+            (root/'tests/test_one.cjs').touch()
             def fail(_root,_out,_env,name,cmd):
                 return {'name':name,'skipped':0,'exit_code':int(name=='version-smoke')}
             with patch.object(verify,'ROOT',root), patch.object(verify,'run_step',side_effect=fail):

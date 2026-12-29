@@ -393,20 +393,20 @@ test('calibration uses the selected native interval regardless of the previous r
   }
   const validate=edit=>api.resolveFighter(combat,applyPrototypeEditors(structuredClone(edit),edit._prototype));
   const doc=encodeNativeLoadout(restorePrototypeEditors(structuredClone(b)));
-  assert.deepEqual(encodeNativeLoadout(readNativeLoadout(doc,validate).build),doc);
+  assert.deepEqual(encodeNativeLoadout(readNativeLoadout(doc,validate,combat).build),doc);
   const layout=doc.gear.chest.prototype.layout;
   layout.uid=identify(db.layouts,'Mechanism');
   layout.targets['replaceValues:1']=1;
-  assert.throws(()=>readNativeLoadout(doc,validate),/槽位/);
+  assert.throws(()=>readNativeLoadout(doc,validate,combat),/槽位/);
   assert.throws(()=>encodeNativeLoadout(doc),/槽位/);
   assert.throws(()=>api.resolveFighter(combat,doc),/Invalid schematic target/);
   layout.targets['replaceValues:1']='skip';
   layout.mode='default';
-  assert.throws(()=>readNativeLoadout(doc,validate),/示意图/);
+  assert.throws(()=>readNativeLoadout(doc,validate,combat),/示意图/);
   layout.mode='PvE';
   doc.weapons.secondary={...structuredClone(doc.weapons.primary),holstered:true};
   doc.weapons.secondary.prototype.layout={uid:identify(db.layouts,'Reliant'),targets:{'replace:0':0}};
-  assert.throws(()=>readNativeLoadout(doc,validate),/Invalid schematic target/);
+  assert.throws(()=>readNativeLoadout(doc,validate,combat),/Invalid schematic target/);
 });
 
 test('every schematic resolves in both modes in the full catalog and its compact loadout view',async()=>{
@@ -785,6 +785,73 @@ test('augment levels, mode overrides and panel efficiency have separate values',
   assert.equal(api.prototypeAugmentParameters(db,uid,10,'Augments_DZBlackoutHardcore')[0].display,'1');
   assert.throws(() => api.prototypeAugmentParameters(db,uid,10,'PvP'));
   assert.throws(() => api.prototypeAugmentParameters(db,uid,0));
+});
+
+test('ordinary and Prototype editors follow the display increments, including half and ceiling', async () => {
+  const {inputValue,rollLimits,percent}=await import('../simulator/numeric.mjs');
+  const {prototypeRollValues,formatEquipmentAttribute}=await import('../simulator/wiki-ui/ui-helpers.mjs');
+  const view=await api.readPrototypeCatalog(catalog,await read(catalog.combat.prototypeView));
+  assert.equal(percent(.29),29);
+  assert.equal(percent(28.35,-2),.2835);
+  assert.equal(inputValue(1.15,{step:.1}),1.2);
+  assert.equal(inputValue(1.125,{step:.25}),1.25);
+  const seen=new Set(),steps=new Set();
+  const rows=[...Object.values(catalog.combat.rollRules),...loadout.gearModOptions(catalog),
+    ...catalog.weapons.flatMap(w=>loadout.weaponRollSlots(catalog,w).flat())];
+  for(const row of rows){
+    const uid=row.uid??row.id,limits=rollLimits(row,view);
+    const key=JSON.stringify([uid,limits]);
+    if(seen.has(key))continue;
+    seen.add(key);
+    const {min,max,step,fixed}=limits;
+    assert.equal(inputValue(min-1,limits),min);
+    assert.equal(inputValue(max+1,limits),max);
+    if(fixed){assert.equal(min,max);continue;}
+    steps.add(step);
+    if(!view.attributes[uid])continue;
+    for(const n of [min,min+step,max-step,max].filter(x=>x<=max && x>=min)){
+      const value=inputValue(n,limits);
+      const display=formatEquipmentAttribute(view,uid,['%','percent'].includes(row.unit)?value/100:value);
+      const suffix=['%','percent'].includes(row.unit)?'%':view.attributes[uid].unit==='HPPerSecond'?'/s':'';
+      const digits=view.attributes[uid].key==='SkillPowerFlatBonus'?1:0;
+      assert.equal(display,value.toLocaleString('zh-CN',{minimumFractionDigits:digits})+suffix,row.name);
+    }
+  }
+  assert.deepEqual(steps,new Set([1,.5,.1]));
+  const ranges=new Set();
+  for(const uid of Object.keys(view.items)){
+    const options=api.prototypeOptions(view,uid,{recalibration:true});
+    for(const slot of options.attributes.filter(s=>s.status==='generated'))for(const {attribute,pool} of slot.choices){
+      const args=[view,uid,slot.index,attribute,pool];
+      const range=api.prototypeAttributeRange(...args,options.quality,{recalibration:true});
+      const key=JSON.stringify([attribute,range.min,range.max]);
+      if(!range.requiresInstance || ranges.has(key))continue;
+      ranges.add(key);
+      const {min,max,step,percentile,display}=prototypeRollValues(view,attribute,range);
+      const ticks=Math.round(1/step);
+      for(let i=Math.round(min*ticks);i<=Math.round(max*ticks);i++){
+        const v=i/ticks;
+        const raw=api.prototypeAttributeRoll(...args,percentile(v),options.quality,{recalibration:true});
+        assert.equal(display(raw),v,view.attributes[attribute].key);
+      }
+    }
+  }
+  assert.ok(ranges.size>0);
+});
+
+test('manual headshot reduction keeps the actual Prototype rifle core after interpolation',async()=>{
+  const b=buildFor('经典 M44 卡宾枪');
+  const primary=b.weapons.primary;
+  const slot=api.prototypeOptions(db,primary.uid).attributes.find(s=>s.isCoreAttribute &&
+    db.attributes[primary.prototype.attributes[s.index]?.attribute]?.key==='WeaponDamageMultiplierHeadDefaultFlatBonus');
+  const pick=primary.prototype.attributes[slot.index];
+  pick.percentile=.3125;
+  const head=api.prototypeAttributeRoll(db,primary.uid,slot.index,pick.attribute,pick.pool,pick.percentile);
+  b.modifiers=[{stat:'headFlat',scope:'weapon',op:'add',source:'补正 · 爆头伤害 (%)',value:-5}];
+  const w=loadout.resolveFighter(combat,b);
+  near(w.panel.headshotDamage,head);
+  near((await import('../simulator/battle.mjs')).currentPanel(w,{headFlat:.5}).headshotDamage,head);
+  assert.equal(pick.percentile,.3125);
 });
 
 test('Wiki and browser use the same source-bound text and loadout data', async () => {

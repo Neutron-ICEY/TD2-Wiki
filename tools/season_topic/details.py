@@ -9,6 +9,13 @@ from .rewards import Rewards, season_pass
 from .native import JUICE, one, valid_uid
 
 
+def weapon_binding(entity, uid, model):
+    link = dict(entity=entity, kind={'named': '具名武器', 'exotic': '奇特武器'}[model['kind']])
+    if model['kind'] == 'named' and model['base_uid']:
+        link['redirect'] = 'weapon-named-' + uid.lower()
+    return link
+
+
 def equipment_links(items, mapping):
     """Bind historical items by UID and native path at review, without copying current display names."""
     result = {}
@@ -20,12 +27,11 @@ def equipment_links(items, mapping):
                     continue
                 if identity in result or ref['source'].lower() != JUICE + items[identity]['path']:
                     raise ValueError('Ambiguous equipment binding: ' + identity)
-                row = result[identity] = dict(entity=page['id'])
                 if field == 'items':
-                    row['kind'] = {'named': '具名武器', 'exotic': '奇特武器'}[ref['kind']]
-                    if ref['kind'] == 'named':
-                        row['redirect'] = 'weapon-named-' + identity.lower()
-                elif page['id'].startswith('exotic:'):
+                    result[identity] = weapon_binding(page['id'], identity, ref)
+                    continue
+                row = result[identity] = dict(entity=page['id'])
+                if page['id'].startswith('exotic:'):
                     row['kind'] = '奇特装备'
                 else:
                     record = one(ref['records'], identity)['id']
@@ -77,9 +83,16 @@ def check_bindings(sections):
         raise ValueError('Missing or mismatched season reward binding')
     for key, link in bindings.items():
         kind = link['kind']
+        if kind == '具名武器':
+            # Only a model on another weapon's page needs a redirect to its section.
+            entity = link['entity']
+            expected = dict(entity=entity, kind=kind)
+            if entity != 'weapon:' + key.lower():
+                expected['redirect'] = 'weapon-named-' + key.lower()
+            if not re.fullmatch('weapon:[a-f0-9]{32}', entity) or link != expected:
+                raise ValueError('Wrong season equipment identity: ' + key)
         if (items[key]['type'] != ('WeaponItem' if kind.endswith('武器') else 'ArmorItem')
                 or kind == '具名装备' and link.get('anchor') != 'named-gear_' + key.lower()
-                or kind == '具名武器' and link.get('redirect') != 'weapon-named-' + key.lower()
                 or kind == '奇特装备' and link['entity'] != 'exotic:' + key.lower()
                 or kind == '奇特武器' and link['entity'] != 'weapon:' + key.lower()):
             raise ValueError('Wrong season equipment identity: ' + key)

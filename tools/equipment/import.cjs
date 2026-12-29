@@ -67,6 +67,7 @@ function validateAdmission(root, staged){
 }
 function plan(input,baseline,read,records=database.load(),currentCatalogs=catalogs.load(projectRoot)){
   assert.equal(input.schema_version,1);assert(Array.isArray(input.entities));
+  const initialDifferences=[];
   const next=structuredClone(baseline||{schema_version:1,projection_version:1,entities:{}}),db=structuredClone(records),seen=new Set(),sources=new Set(),changes=[],unavailable=[...(input.unavailable||[])];
   assert.equal(next.schema_version,1);assert([1,2].includes(next.projection_version),'Unsupported native baseline projection version');
   for(const entity of input.entities){
@@ -100,8 +101,11 @@ function plan(input,baseline,read,records=database.load(),currentCatalogs=catalo
       const key=merge.key(unit.target);
       if(!database.owned(record,unit.target)){pageUnits.push(unit);continue;}
       const digest=merge.fingerprint(unit.semantic),current=database.value(record,unit.target),changed=(!existing||current===undefined||previous&&units[key]!==undefined)&&units[key]!==digest;
-      if(changed){
-        if((typeof current==='object'?JSON.stringify(current):String(current))!==unit.value){database.write(record,unit.target,unit.value);fields.push(unit.target);}
+      if((typeof current==='object'?JSON.stringify(current):String(current))!==unit.value){
+        if(changed){database.write(record,unit.target,unit.value);fields.push(unit.target);}
+        else if(units[key]===undefined){
+          initialDifferences.push({entity:entity.id,target:unit.target,current,projected:unit.value});
+        }
       }
       units[key]=digest;
     }
@@ -123,7 +127,7 @@ function plan(input,baseline,read,records=database.load(),currentCatalogs=catalo
     exotic.blueprintData(require('./crafting.cjs').exotic(shared.catalogs['data/equipment/crafting.json'],db,acquisition));
   }
   if(input.catalogs)next.catalogs=shared.hashes;
-  return {baseline:next,database:db,pages:changes,catalogs:shared.catalogs,catalogChanges:shared.changes,unavailable};
+  return {baseline:next,database:db,pages:changes,catalogs:shared.catalogs,catalogChanges:shared.changes,unavailable,initialDifferences};
 }
 function validatePage(row,inputs){
   const local=require('../../ui/editor/src/local-session.js');
@@ -193,8 +197,12 @@ function main(args,root=projectRoot){
   fs.writeFileSync(path.join(outputPath,'native-baseline.json'),baselineText);
   const catalogPayloads=new Map();
   for(const file of new Set(result.catalogChanges.map(c=>c.file))){const dest=path.join(outputPath,file);fs.mkdirSync(path.dirname(dest),{recursive:true});catalogPayloads.set(file,json(result.catalogs[file]));fs.writeFileSync(dest,catalogPayloads.get(file));}
-  fs.writeFileSync(path.join(outputPath,'result.json'),JSON.stringify({pages:result.pages.map(({before,raw,...r})=>r),catalogs:result.catalogChanges,unavailable:result.unavailable},null,2)+'\n');
+  fs.writeFileSync(path.join(outputPath,'result.json'),JSON.stringify({pages:result.pages.map(({before,raw,...r})=>r),catalogs:result.catalogChanges,unavailable:result.unavailable,initialDifferences:result.initialDifferences},null,2)+'\n');
+  for(const issue of result.initialDifferences)console.warn('Preserved first binding with different value:',issue.entity,merge.key(issue.target));
+  const errors=result.unavailable.filter(row=>row.code==='NATIVE_FORMAT_ERROR');
+  for(const issue of errors)console.warn(JSON.stringify(issue));
   if(writeMode){
+    assert(!errors.length,'Unresolved native display format errors. Review result.json before importing.');
     const entry=(target,before,after,artifact)=>({target,before:hash(before),after:hash(after),artifact});
     const entries=result.pages.map(row=>entry(row.source,row.before,row.raw,filenames.get(row.source)));
     entries.push(entry(database.file,beforeDatabase,recordsText,'records.json'));

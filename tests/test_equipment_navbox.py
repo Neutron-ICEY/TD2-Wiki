@@ -2,9 +2,11 @@ from tools import identity as identity_catalog
 import json
 import re
 import shutil
+import sys
 import tempfile
 from pathlib import Path
 import unittest
+from unittest.mock import patch
 from current_identity import source_for
 
 from tools.brand_sets.navbox import CONFIG, SOURCE, generate, markup, project, exotic_rows
@@ -74,6 +76,7 @@ class EquipmentNavboxTests(unittest.TestCase):
             for relative in ('publishing/registry.json', 'publishing/pending-moves.json',
                              'ui/editor/src/parser.js', CONFIG, 'data/equipment/records.json',
                              'data/equipment/admission.json', 'data/equipment/crafting.json',
+                             'data/brand-sets/acquisition-methods.json',
                              'data/brand-sets/brands.json', 'data/brand-sets/equipment-ui.json',
                              'data/brand-sets/talents.json', 'data/gear-sets/sets.json',
                              'data/exotic-gear/talents.json'):
@@ -103,7 +106,9 @@ class EquipmentNavboxTests(unittest.TestCase):
         order = ['mask', 'backpack', 'chest', 'gloves', 'holster', 'kneepads']
         slots = [r['slot'] for r in self.data['named']]
         self.assertEqual(slots, sorted(slots, key=order.index))
-        self.assertEqual([slots.count(slot) for slot in order], [5, 23, 25, 7, 8, 7])
+        self.assertEqual([slots.count(slot) for slot in order], [5, 23, 24, 7, 8, 7])
+        self.assertNotIn('40efa9d56a9ecb1e000395baee0d0b53', str(self.data['named']).lower())
+        self.assertIn('破门提醒', {r['name'] for r in self.data['named'] if r['slot'] == 'chest'})
         self.assertEqual([r['name'] for r in self.data['named'][:5]], ['放轻松', '昏头胀脑', '空心人', '守夜者', '远见'])
         text = markup(self.data)
         panel = next(n for n in nodes(text, 'td2-navbox-panel') if n.attrs['data-section'] == 'named')
@@ -112,6 +117,16 @@ class EquipmentNavboxTests(unittest.TestCase):
         self.assertEqual(len(panel.find_all('td2-navbox-card')), len(self.data['named']))
         self.assertEqual(text.count('class="td2-navbox-panel"'), 5)
         self.assertEqual(text.count('class="td2-navbox-card"'), sum(len(rows) for rows in self.data.values()))
+
+    def test_standalone_packager_passes_its_interpreter_to_the_editor(self):
+        # Replacing this mapping keeps empty environment variables intact on Windows.
+        inherited = {'TD2_PYTHON': 'invalid-inherited-python', 'INHERITED_SETTING': 'keep'}
+        with patch('tools.brand_sets.navbox.os.environ', inherited):
+            with patch('tools.brand_sets.navbox.subprocess.check_output', side_effect=RuntimeError('captured')) as child:
+                with self.assertRaisesRegex(RuntimeError, 'captured'):
+                    project(ROOT)
+                self.assertEqual(child.call_args.kwargs['env']['TD2_PYTHON'], sys.executable)
+                self.assertEqual(child.call_args.kwargs['env']['INHERITED_SETTING'], 'keep')
 
     def test_missing_image_keeps_name_and_link(self):
         sample = {key: [] for key in self.data}

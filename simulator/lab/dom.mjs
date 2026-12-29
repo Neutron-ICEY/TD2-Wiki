@@ -1,3 +1,5 @@
+import {inputValue} from '../numeric.mjs';
+
 export function el(tag,text,cls) {
   const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e;
 }
@@ -14,7 +16,16 @@ export function select(parent,label,entries,current,change) {
 export function input(parent,label,value,change,opts={}) {
   const i=el('input');i.type=opts.text?'text':'number';if(!opts.text)i.step=opts.step??'any';
   if(opts.min!=null)i.min=opts.min;if(opts.max!=null)i.max=opts.max;i.value=value??'';
-  i.onchange=()=>{if(!i.reportValidity())return;change(opts.text?i.value:i.value===''?null:i.valueAsNumber);};return field(parent,label,i);
+  i.disabled=!!opts.fixed;
+  i.onchange=()=>{
+    if(opts.text){change(i.value);return;}
+    const empty=opts.optional && i.value==='' && !i.validity.badInput;
+    const next=empty?null:Number.isFinite(i.valueAsNumber)?inputValue(i.valueAsNumber,opts):value;
+    i.value=next??'';
+    if(next===value)return;
+    value=next;change(next);
+  };
+  return field(parent,label,i);
 }
 export function button(parent,label,fn) {const b=el('button',label);b.type='button';b.onclick=fn;parent.append(b);return b;}
 export function jsonField(parent,label,value,assign,notify) {

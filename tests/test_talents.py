@@ -141,7 +141,8 @@ class TalentPages(unittest.TestCase):
                     if color == 'g':
                         self.assertRegex(value, r'^[-+]?\d[\d,.]*%?$')
         for label, mode, values in (('迷惑', 'p', ('50%',)), ('完美防窜改', 'p', ('3 米', '电击', '8 秒')),
-                                    ('内部核心', 'b', ('40% 提高至 75%',))):
+                                    ('内部核心', 'b', ('50% 提高至 80%',)),
+                                    ('内部核心', 'p', ('15% 提高至 25%',))):
             record = self.t[label]
             body = ''.join(part for part, _ in record.get(mode, record['b']))
             for text in values:
@@ -168,11 +169,16 @@ class TalentPages(unittest.TestCase):
     def test_targets_and_anchors(self):
         links = preview.destinations(self.catalog)
         targets = preview.targets(self.by_id, links)
-        self.assertEqual(len(targets), 298)
-        self.assertEqual(len(links), 492)
-        self.assertEqual(sum('#named-' in link for link in links), 75)
+        self.assertEqual(len(targets), 297)
+        self.assertEqual(len(links), 491)
+        self.assertEqual(sum('#named-' in link for link in links), 74)
+        self.assertNotIn('40EFA9D56A9ECB1E000395BAEE0D0B53', self.catalog.items)
+        other = self.catalog.items['BFAAA1FC5E2073C30006D283723D0A21']
+        self.assertEqual(other['n'], '破门提醒')
+        self.assertIn(other['l'], links)
+        self.assertIn('完美火花', self.t)
         self.assertEqual(sum('#' in link and link.startswith('技能/') for link in links), 6)
-        self.assertEqual(sum('#' in link and link.startswith('常规武器/') for link in links), 113)
+        self.assertEqual(sum('#' in link and link.startswith('常规武器/') for link in links), 114)
         self.assertTrue(all((ROOT / r['source']).is_file() for r in targets.values()))
         with self.assertRaisesRegex(PublishError, 'Missing local'):
             preview.targets(self.by_id, links + ['游戏资料/无此条目'])

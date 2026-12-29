@@ -267,16 +267,12 @@
       "source_sha256": "483da3ed99a1c508d7943f95d98571940473e7d1def3f391db6a017bb0be7eec"
     }
   ],
-  "visual_reference": "User game screenshots 190b21d2-7375-4941-b1b3-8700ff34906a and e97740b8-cc17-4f95-be7e-1a223cdd05c6; white masks visually matched to each role.",
+  "visual_reference": "Game screenshots confirm that each white mask matches its role.",
   "weapon_category_ui": {
     "selection_source": "resources/game/current/raw_files/hunter/ui/compounds/item_getweaponammoicon.mcompoundnode.decompiled",
     "ordinary_source": "resources/game/current/raw_files/hunter/nodes/compounds/item_getweapongroupicon.mcompoundnode.decompiled",
     "signature_source": "resources/game/current/raw_files/hunter/game system data/juice/currencies/currencies.rejuice",
-    "selection": "Ordinary: WeaponGroup. Signature: WeaponAmmoType -> CurrencyDefinition icon. Sprite masks selected by their native names and cross-checked against user screenshots; numeric sprite hash algorithm is not asserted.",
-    "visual_reference": [
-      "codex-clipboard-5f115962-ac40-43cf-a33d-1028b95f06cf.png",
-      "codex-clipboard-9f07ed96-d66e-4695-b85d-158e909b20b5.png"
-    ],
+    "selection": "Ordinary: WeaponGroup. Signature: WeaponAmmoType -> CurrencyDefinition icon. Sprite masks selected by their native names and cross-checked against game screenshots; numeric sprite hash algorithm is not asserted.",
     "signature_bindings": [
       {
         "item_uid": "5D4179F15A01A5AF0001DE8980D6ADD7",

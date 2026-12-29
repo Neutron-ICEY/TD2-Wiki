@@ -10,7 +10,8 @@ import re
 from tools.enemies import catalog
 from tools.enemies.mechanics import definitions, dictionaries, evaluate, progression
 from tools.equipment.weapons_native import WeaponNative
-from tools.equipment.native import richtext
+from tools.equipment.native import display_markup, richtext
+from tools.equipment.admission import Admission, check_combat_npcs
 from tools.equipment import native_tree
 from tools.equipment.native_attributes import AttributeRolls, roll_value, display_roll
 from tools.equipment.rules import EquipmentRules
@@ -59,7 +60,7 @@ def talent_catalog(base, bindings):
                 except (ValueError,KeyError):
                     continue
                 if text:
-                    return text
+                    return display_markup(text) if field=='myToolTipText' else text
         params = default_parameters(talent)
         for param in params:
             try:
@@ -69,7 +70,10 @@ def talent_catalog(base, bindings):
         result[uid] = dict(bindings['talents'][uid], name=re.sub(r'</?color\b[^>]*>', '', label('myUIName') or talent['name']).strip(),
                            native=talent['name'], params=params, tooltip=label('myToolTipText'),
                            source=talent['source'], line=talent['layers'][0]['line'])
-    grants = bindings['grants']
+    # The frozen native census includes unreleased hosts. A shared talent can
+    # still be granted by another item, so filter the host, not its effects.
+    blocked = Admission.load(ROOT).blocked()
+    grants = {uid: group for uid, group in bindings['grants'].items() if uid not in blocked}
     if any(uid not in result for group in grants.values() for choices in group.values() for uid in choices):
         raise ValueError('Unreviewed talent in grants')
     return result, grants
@@ -266,7 +270,6 @@ def enemy_batch():
 
 
 def npc_catalog(basis, enemies=None):
-    from tools.equipment.admission import Admission
     if enemies is None:
         enemies = enemy_batch()
         catalog.batch_origin(enemies)
@@ -314,7 +317,7 @@ def npc_catalog(basis, enemies=None):
         name=r['name']
         role=f.get('myMinRole') or 'None'
         category='ordinary'
-        if r['kind']=='alias' or re.search(r'(?:^|_)(?:legacy|test|old|debug|template|unused|prototype|default)(?:_|$)',name):
+        if r['kind']=='alias' or re.search(r'(?:^|_)(?:legacy|test|old|debug|template|unused|prototype|default)(?:_|$)',name,re.I):
             category='alias-or-template'
         elif r['filter_evidence']=='art_prefixed_ui_and_vision_disabled' or f.get('myIsPlotNPC')=='TRUE':
             category='noncombat'
@@ -463,6 +466,8 @@ def collect_combat(prototypes=None, view_bytes=None):
     weapons=weapon_catalog(base,records)
     options,gear_pools=roll_options(weapons)
     npcs,profiles,presets=npc_catalog(basis,enemies)
+    check_combat_npcs(Admission.load(ROOT), npcs)
+    files.append(ROOT/'data/equipment/admission.json')
     scaling=target_scaling(files,npcs,presets)
     complete_armor_grants(items, grants, prototypes, talents)
     if view_bytes is None:

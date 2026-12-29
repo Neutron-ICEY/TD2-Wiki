@@ -367,6 +367,7 @@ async function main() {
     async function deviceChecks() {
       await page.goto(packed ? url.href + '?view=wiki' : url.href);
       await idle();
+      if (!packed) assert.ok(await page.locator('html').evaluate(n => n.classList.contains('client-js')));
       await dimensions(1440,'deployment defaults');
       for (const [i,doc] of threatDefaults.entries()) {
         await at('.build-tab-main').nth(i).click();
@@ -411,8 +412,13 @@ async function main() {
       await choose('技能分阶','7');
       assert.match(await tc('device-stats').innerText(),/20,738/);
       await choose('攻击目标','e4');
-      await set('部署 / s',2.5);
+      await set('部署 / s',0.2);
+      await set('结束 / s',0.1);
+      await set('部署 / s',0.4);
+      assert.deepEqual(await field('部署 / s').evaluate(n => [n.value,n.max,n.validity.valid]), ['0.2','0.2',true]);
+      assert.deepEqual(await field('结束 / s').evaluate(n => [n.value,n.min,n.validity.valid]), ['0.3','0.3',true]);
       await set('结束 / s',18);
+      await set('部署 / s',2.5);
       await time(1);
       assert.ok(await at('[data-node=u1].inactive').count());
       await time(3);
@@ -595,8 +601,8 @@ async function main() {
       assert.ok(await dps() > prior);
       assert.match(await teamHeading.innerText(), /已启用 1 项/);
       const buffed = await exportBuild(page);
-      assert.equal(buffed.team[0].recipient,'target');
-      assert.ok(!('startUs' in buffed.team[0]));
+      assert.ok(!('team' in buffed) && !('_team' in buffed));
+      assert.match(await teamHeading.innerText(), /已启用 1 项/);
       await detailsHeading.click();
       const groups = at('[data-sim=statsPanel] .attr-summary');
       assert.ok(await groups.count() >= 5);
@@ -1538,7 +1544,7 @@ async function main() {
       await other.locator('.build-tab-main').first().click();
       await importBuild(other, buffed); await damageReady();
       assert.deepEqual(await exportBuild(other),buffed);
-      assert.match(await other.locator('[data-sim=teamPanel] summary').innerText(),/队友增益与敌方减益 · 已启用 1 项/);
+      assert.equal(await other.locator('[data-sim=teamPanel] summary').innerText(),'队友增益与敌方减益');
       await importBuild(other, nativeBuild); await damageReady();
       assert.deepEqual(await exportBuild(other), nativeBuild);
       assert.equal(await other.locator('[data-sim=teamPanel]').count(), 1);

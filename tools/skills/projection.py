@@ -236,6 +236,9 @@ def projection(records, entries, expertise_cap, *, admission=None):
         for slot in f['sockets']:
             if slot['slot']=='SkillSkin':
                 continue
+            models = [m for m in slot['mods'] if m.get('availability') not in ('developer_item','developer_cache')]
+            for model in models:
+                admission.check(model['uid'], label(model['name']), scope='skill_mods')
             family['mods'].append(dict(name=' / '.join(label(t) for t in slot['names']),
                 attributes=[dict(name=label(attrs[u]['label']).rstrip('：: '), variants=[v.lower() for v in linked],
                                  **({'inactive':True,'note_id':u.lower()} if u in slot.get('inactive_attributes',[]) else {}))
@@ -244,7 +247,9 @@ def projection(records, entries, expertise_cap, *, admission=None):
                              availability=m.get('availability',''),
                              spec=label(m['specialization']['name']) if m['specialization'] else '',
                              spec_icon=assets[m['specialization']['asset_ref']] if m['specialization'] else '')
-                        for m in slot['mods'] if m.get('availability') not in ('developer_item','developer_cache')]))
+                        for m in models]))
+        for skin in f['skins']:
+            admission.check(skin['uid'], label(skin['name']), scope='skill_skins')
         family['skins'] = [dict(name=label(s['name']),image=assets[s['asset_ref']]) for s in f['skins']]
     nav = markup(sections, section_labels=nav_labels, grouped=(), label='技能导航', image_size=None, watermark_size=None,
                  index=index_title(entries, 'skill-index'))

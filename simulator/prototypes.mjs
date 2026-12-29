@@ -302,7 +302,7 @@ export function prototypeAugmentParameters(db, uid, level, mode = 'default', eff
   check(db.client.status === 'verified-client' && talent && Object.hasOwn(talent.branches,mode),
     'Unknown or unverified Prototype augment mode');
   check(Number.isInteger(level) && level >= 1 && level <= db.system.xp.myPrototypeMaxLevel, 'Invalid augment level');
-  check(efficiency === undefined || Number.isFinite(efficiency), 'Invalid final augment efficiency');
+  check(efficiency === undefined || Number.isFinite(efficiency) && efficiency >= 0, 'Invalid final augment efficiency');
   return talent.branches[mode].parameters.map(p => {
     const raw = p.levelValues[level-1];
     const panelAttribute = db.system.panelOverrides[p.attribute] ?? null;

@@ -194,7 +194,11 @@ async function talents(p) {
   assert.match(await q('.view').innerText(), /3 米[^]*电击[^]*8 秒/);
   await q('.td2-inspector-mode button').last().press('ArrowLeft');
   await box.fill('内部核心');
-  assert.match(await q('.view').innerText(), /40% 提高至 75%/);
+  assert.match(await q('.view').innerText(), /内部核心[^]*50% 提高至 80%/);
+  await q('.td2-inspector-mode button').last().click();
+  assert.match(await q('.view').innerText(), /内部核心[^]*15% 提高至 25%/);
+  await q('.td2-inspector-mode button').first().click();
+  assert.match(await q('.view').innerText(), /内部核心[^]*50% 提高至 80%/);
   assert.equal(await q('.view section h3').count(), 3);
   assert(await q('.applies').isHidden());
   await box.fill('头牌明星');
@@ -422,7 +426,10 @@ async function inspectAll(p) {
     }
     result.links.forEach(link => links.add(link));
   }
-  assert.equal(links.size, 287);
+  assert.equal(links.size, 286);
+  const anchors = new Set([...links].map(address => new URL(address).hash));
+  assert.ok(anchors.has('#named-gear_bfaaa1fc5e2073c30006d283723d0a21'), '完美火花 · 破门提醒');
+  assert.ok(!anchors.has('#named-gear_40efa9d56a9ecb1e000395baee0d0b53'));
   for (const address of links) {
     const url = new URL(address);
     assert.equal(url.protocol, 'file:');
@@ -430,7 +437,7 @@ async function inspectAll(p) {
     assert(fs.realpathSync(file).startsWith(root + path.sep));
     if (url.hash) assert(fs.readFileSync(file, 'utf8').includes('id="' + decodeURIComponent(url.hash.slice(1)) + '"'), address);
   }
-  checks.push('233 tiles, 30 set logos and headers, 90 talent sections, 155 tree nodes, 287 distinct visible destinations and fragments');
+  checks.push('233 tiles, 30 set logos and headers, 90 talent sections, 155 tree nodes, ' + links.size + ' distinct visible destinations and fragments');
 }
 
 async function narrow(p) {

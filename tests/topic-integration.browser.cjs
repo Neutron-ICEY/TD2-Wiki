@@ -505,10 +505,12 @@ async function calendar(p) {
   }
   await page(p,'index');
   const tiles=p.locator('.td2-home-matrix .td2-home-tile:not(.td2-home-spare)');
-  assert.equal(await tiles.count(),12);
+  assert.equal(await tiles.count(),13);
+  assert.equal(await tiles.locator('.td2-home-label a[href]').count(),13);
   assert.equal(await p.locator('.td2-home-spare[aria-hidden=true]:not(:has(a))').count(),3);
   const matrix = await tiles.evaluateAll(rows=>rows.map(row=>[row.querySelector('a')?.getAttribute('href'),row.querySelector('img')?.src]));
-  for (const [key, icon] of [['progress-index','Progress'],['map','Map']]) {
+  for (const [key, icon] of [['talents','TalentSlot'],['specializations','Specializations'],['expertise','Research'],
+    ['progress-index','Progress'],['map','Map']]) {
     assert(matrix.some(([dest,src])=>dest===key+'.html' && src.includes('TD2-UI-'+icon+'-Icon.png')));
   }
   assert(!matrix.some(([href])=>href==='event-index.html'));
@@ -540,7 +542,7 @@ async function calendar(p) {
       assert.deepEqual(misses,[],width+' '+selector);
     }
   }
-  ok('12 tiles, two linked headings, 1,452 card hit tests, calendar parity and all article destinations');
+  ok('13 linked tiles, two linked headings, 1,452 card hit tests, calendar parity and all article destinations');
 }
 
 async function missionRoutes(p) {

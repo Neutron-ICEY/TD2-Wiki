@@ -359,7 +359,10 @@ async function layout(page, slug, facts, viewport) {
     assert.equal(await article.locator('h2').count(),5);
     assert.equal(await article.locator('ol li').count(),3);
     assert.deepEqual(await article.locator('a').evaluateAll(links=>links.map(a=>decodeURIComponent(a.getAttribute('href')).replace('https://td2.huijiwiki.com/wiki/',''))),
-      ['奇特武器/变色龙','凉爽者','threat.html','无声怒吼','奇特武器/目眩','装备组/倾斜天平']);
+      ['奇特武器/变色龙','凉爽者','threat.html','无声怒吼','奇特武器/目眩','gear-set-x.html']);
+    const gear = await page.request.get(articleUrl('gear-set-x'),{maxRedirects:0});
+    assert(gear.ok());
+    assert((await gear.text()).includes('<title>装备组/倾斜天平</title>'));
     const tables = article.locator('.td2-article-table-wrap[tabindex="0"] table');
     assert.deepEqual(await tables.evaluateAll(nodes=>nodes.map(t=>[t.rows.length,t.rows[0].cells.length])),[[9,3],[4,5],[7,5]]);
     const enemies = article.getByRole('region',{name:'压制门槛、衰减与持续时间'});
@@ -560,7 +563,9 @@ async function checkAppearances(page, viewport) {
     assert.equal(await sources.evaluate(n=>getComputedStyle(n).gridTemplateColumns.split(' ').length),sourceCount);
     assert.equal(await page.locator('.a-detail .td2-inspector-sources').count(),0);
     assert.deepEqual(await sources.locator('.td2-source-heading').allTextContents(),['装备图纸','图纸获取','装备获取']);
-    return sources.locator('.td2-inspector-source > :is(.td2-ordinary-blueprints,.td2-acquisition-result)').allInnerTexts();
+    const base = sources.locator('.td2-inspector-source > :is(.td2-ordinary-blueprints,.td2-acquisition-result:not(.iq-article))');
+    assert.equal(await base.count(),3);
+    return base.allInnerTexts();
   }
   async function screenshot(slug) {
     await gallery.locator('img').evaluateAll(ims=>Promise.all(ims.map(i=>i.decode())));
@@ -580,6 +585,7 @@ async function checkAppearances(page, viewport) {
   assert.equal(none[1].trim(),'—');
   assert.equal(none[2].trim(),'暂无获取资料');
   assert.equal(await sources.locator('[data-icon-key="state/none"]').count(),1);
+  assert.equal(await sources.locator('.iq-article').count(),0);
   await screenshot('festive');
 
   await select('破门提醒');
@@ -591,6 +597,22 @@ async function checkAppearances(page, viewport) {
   const door=await columns();
   assert.match(door[0],/胸甲图纸\s*破门提醒/);
   assert.match(door[1],/重建贮藏箱/);
+  const queryLink = 'equipment-query.html#item=gear_bfaaa1fc5e2073c30006d283723d0a21';
+  assert.deepEqual(await sources.locator('.td2-source-heading a').evaluateAll(links=>links.map(a=>a.getAttribute('href'))),
+    [queryLink,queryLink,queryLink]);
+  const cost = sources.locator('.iq-article details[data-plan="B00501356464CC3C00036751D9AE6E59"]');
+  const summary = cost.locator('summary');
+  assert.equal(await summary.innerText(),'胸甲 · 定向制作 · 单件用量');
+  await summary.click();
+  const bill = cost.locator('.iq-bill');
+  await bill.waitFor({state:'visible'});
+  assert(await bill.locator('[data-m]').evaluateAll(rows=>rows.length>0 && rows.every(row=>{
+    const id = row.dataset.m;
+    return row.querySelector('a:not(.iq-more)').getAttribute('href') === 'resources.html#material-'+id.toLowerCase() &&
+      row.querySelector('a.iq-more').getAttribute('href') === 'equipment-query.html#material='+id;
+  })), 'ingredient and usage links');
+  await summary.click();
+  assert(await bill.isHidden());
   assert.equal(await sources.locator('[data-icon-key="state/craft"]').count(),1);
   const bounds=await page.locator('.td2-equipment .td2-talent-detail:visible').evaluate(t=>
     [t.offsetWidth,t.closest('.td2-equipment').querySelector('.td2-talent-section-title').offsetWidth,t.querySelector('img').width]);

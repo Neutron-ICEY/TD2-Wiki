@@ -106,6 +106,14 @@ Reader 使用[发布配置](../publishing/reader-editor-production.json)中的�
 
 三张成长资料页、两款配装模拟器和两张娱乐页在挂载容器前调用 [TD2页面简介](../wiki/templates/TD2页面简介.wiki)，参数为页面的 Registry ID。每页只输出一个 `p.td2-static-summary`。默认 Reader 样式在 `.client-js` 下隐藏该段落，未运行脚本时保留正文。简介放在页面层，避免重复嵌入计算器时出现多份，工具重绘也不会覆盖它。
 
+## 装备与武器查询
+
+「游戏资料/装备与武器查询」使用 [查询投影](../tools/equipment_query/catalog.py) 读取现行装备记录、图纸、材料、天赋、赛季与准入资料。查询复用图鉴的型号归属、面板值和正式拼音索引。轻量索引仍负责浏览图鉴。图鉴以 `#item=<稳定身份>` 定位物品，资源页以 `#material=<原生 UID>` 反查用量。返回图鉴时，附属型号直达宿主页锚点，独立具名型号直达自身页面。
+
+更新时按游戏版本复核 [来源补充表](../data/equipment/query-sources.json) 的 `build`、`season`、`event_cache`、任务、箱子和几率。按原生身份核对同名的制作与掉落版本，玩法开放情况仍按[收录审核](equipment-maintenance.md#新收录物品与名称)处理。修改图纸后运行 `python -m tools.resource_topic generate` 更新材料反查入口。修改 [样式源](../ui/equipment-query/style.css) 后运行 `python -m tools.equipment_query generate`。查询数据和脚本由 Reader 组装时生成。
+
+查询与图鉴共用单件用量组件、散布与后坐力图表。两把武器分别绘图，同一指标共用标尺和姿态，四项角度差取当前与基准的显示读数之差。缺值仅隐藏相应比较。运行 `node tests/equipment-query.browser.cjs dist/<完整验证目录>` 和 `node tests/equipment-query.firefox.cjs dist/<完整验证目录>` 检查本地成包页面。
+
 ## 天赋、专长与专精
 
 `游戏资料/天赋`、`游戏资料/专长`、`游戏资料/专精` 分别登记为 `talent-index`、`specialization-index`、`expertise-index`。首页和游戏资料汇总页分别提供三个独立入口。三页调用 [TD2成长资料](../wiki/templates/TD2成长资料.wiki)，由 [Lua](../wiki/modules/TD2成长资料.lua) 按稳定 ID 输出当前页容器。Reader 按容器加载一个含该页数据的 [Gadget](../ui/talents/)，复制链接时保留片段。天赋和专长复用页头的 PvE / PvP 控件，底色只作用于检视窗。天赋搜索框挂载在 `#td2-page-actions` 最右侧，随天赋组件卸载。

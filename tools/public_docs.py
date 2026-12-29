@@ -1,4 +1,4 @@
-"""Validate documentation against the files in a proposed public checkout."""
+"""Check documentation and JSON in a proposed public checkout."""
 import argparse
 import html
 from html.parser import HTMLParser
@@ -10,6 +10,7 @@ import subprocess
 import sys
 from urllib.parse import unquote, urlsplit
 
+from tools import public_data
 from tools.github_sync import check_name, fields, git, names_input, regular, restricted_paths, shared_names
 from tools.publish import distribution
 
@@ -17,8 +18,8 @@ from tools.publish import distribution
 RENDERER = Path(__file__).with_name('doc_markup') / 'render.cjs'
 RULES = {
     'private path': r'\.codex-tasks(?:/|\b)|publishing/history(?:/|\b)|docs/(?:research|audit)(?:/|\b)|compat/d2bt\b|(?:\.\./)+workspace/|启动功能工作台\.cmd|(?<![a-z0-9])[a-z]:/',
-    'agent or private baseline': (r'codex|候选\s*8776(?![0-9])|(?<![0-9])8776\s*候选|6d09c64|'
-                                 r'(?:内部候选号?|私有基线|完整工程提交)\s*[:：`# ]*\s*[a-f0-9]{3,}'),
+    'agent or private baseline': (public_data.PROCESS + r'|(?<![\w/])(?=[a-f0-9]{0,6}[a-f])'
+                                 r'(?=[a-f0-9]{0,6}\d)[a-f0-9]{7}(?![\w/])'),
     'personal procedure': (r'无需(?:再|另行)?(?:询问|调查选装来源)|(?:回执|验收)[^。\n]{0,60}'
                            r'(?:禁填|不填|不标注|不设(?:置)?字段|均不记录|不为排除项|排除普通入口|不使用独立未登录会话)|'
                            r'(?:禁止|不得)在回执|任务授权按当前会话|各自(?:获得明确|独立)授权|'
@@ -73,6 +74,10 @@ def is_document(name):
             any(word in name.lower() for word in ('template', 'guide', 'acceptance', '模板', '指南', '验收')))
 
 
+def checked_source(name):
+    return is_document(name) or name.lower().endswith('.json')
+
+
 def public_tree(repo, overrides, private):
     """Only indexed targets and actual transfer entries can satisfy a repository link."""
     indexed = fields(git(repo, 'ls-files', '--cached', '-z'))
@@ -85,7 +90,7 @@ def public_tree(repo, overrides, private):
         check_name(name)
         root = overrides.get(name, repo)
         if name in excluded:
-            if is_document(name) and regular(root, name):
+            if checked_source(name) and regular(root, name):
                 raise ValueError(f'Document outside public policy: {name}')
             continue
         if regular(root, name):
@@ -93,12 +98,18 @@ def public_tree(repo, overrides, private):
     return tree
 
 
-def inspect(tree, extra_docs=None):
+def inspect(tree, extra_docs=None, *, from_full=()):
     sources_by_name = tree | (extra_docs or {})
     documents = {name: path.read_text('utf-8-sig') for name, path in sources_by_name.items() if is_document(name)}
     sources = []
     owners = []
     violations = []
+    for name, path in sources_by_name.items():
+        if name.lower().endswith('.json'):
+            try:
+                public_data.validate(name, path, from_full=name in from_full)
+            except ValueError as error:
+                violations.append(str(error))
     parsers = {name: Links() for name in documents}
     for name, source in documents.items():
         for i, line in enumerate(source.splitlines(), 1):
@@ -155,7 +166,10 @@ def inspect(tree, extra_docs=None):
                     anchor_page = posixpath.normpath(posixpath.join(target, 'README.md'))
                 if target in tree and re.fullmatch(r'L\d+(?:-L\d+)?', anchor):
                     first, *last = map(int, re.findall(r'\d+', anchor))
-                    length = len(tree[target].read_bytes().splitlines())
+                    if target in from_full and target.casefold() in public_data.PROJECTIONS:
+                        length = len(public_data.export_bytes(target, tree[target]).splitlines())
+                    else:
+                        length = len(tree[target].read_bytes().splitlines())
                     end = last[0] if last else first
                     if not 1 <= first <= end <= length:
                         broken.append(f'{name}: missing lines: {href}')
@@ -166,13 +180,14 @@ def inspect(tree, extra_docs=None):
 
 def check(repo, overrides, private):
     tree = public_tree(repo, overrides, private)
-    # A previous partial export can leave untracked documents. Check them without
+    # A previous partial export can leave untracked sources. Check them without
     # treating unrelated untracked files as committed link targets.
     others = fields(git(repo, 'ls-files', '--others', '--exclude-standard', '-z'))
     extra = {name: repo / name for name in others
-             if name not in overrides and is_document(name) and regular(repo, check_name(name))}
-    count, broken, violations = inspect(tree, extra)
-    summary = f'{count} public documents; dead links: {len(broken)}; policy hits: {len(violations)}'
+             if name not in overrides and checked_source(name) and regular(repo, check_name(name))}
+    count, broken, violations = inspect(tree, extra, from_full={name for name, root in overrides.items() if root != repo})
+    json_count = sum(name.lower().endswith('.json') for name in tree.keys() | extra.keys())
+    summary = f'{count} public documents; {json_count} JSON files; dead links: {len(broken)}; policy hits: {len(violations)}'
     if broken or violations:
         raise ValueError('\n'.join([*broken, *violations, summary]))
     print(summary)

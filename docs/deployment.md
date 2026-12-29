@@ -4,6 +4,8 @@ Wiki 页面、模板、Lua、图片以 `publishing/registry.json` 登记；前�
 
 ## 内容与前端
 
+更新[装备与武器查询](td2-reader-component-architecture.md#装备与武器查询)时，先核对图标、局部样式与 `Gadget:TD2WeaponPlots.js`，再准备 `Gadget:TD2EquipmentQuery.js`、`Gadget:TD2EquipmentRecipes.js` 和公共 Reader。确认查询页可打开、装备与武器可往返、材料可反查后，再切换入口。变更武器所在页面时先确认新宿主页锚点，再改旧标题的重定向。
+
 [进度与地图](progress-and-map.md)使用按需加载的 `Gadget:TD2Progress.js`、`Gadget:TD2Map.js` 与共用的 `Gadget:TD2Comms.js`。先核对[Reader 默认纯样式模块](publishing-contract.md#reader--editor)的全部 CSS 和定义依赖，确认禁用脚本后仍有完整样式，再切换引用它们的模板。另核对站内地址、英文媒体和图像清单，再检查模块与页面。上传前在[目标站点配置](https://td2.huijiwiki.com/api.php?action=query&meta=siteinfo&siprop=fileextensions%7Cgeneral&format=json)复核格式与大小。寻获视频使用 WebM，单文件控制在 9.5 MiB 以内。原生 Bink 和本地 MP4 母版不列入发布清单。
 
 灰机 Wiki（huijiwiki）的上传表单未开放 SVG。发布清单应排除 SVG 文件。威胁度的距离图与视野图由 Reader 在页面内绘制，静态 SVG 仅作本地研究资料保留。
@@ -62,6 +64,8 @@ Runtime 和 Entry 分别位于 `Gadget:TD2EditorRuntime.js`、`Gadget:TD2EditorE
 - 修改发布工具或契约，涉及清单字段、包内报告的生成、资产依赖排序、地址冲突判定或回执校验时，运行对应专项测试，并用当前候选在新目录执行一次离线 `build` 和 `prepare`。
 - 生成器、Reader / Editor 或发布工具共用的接口发生跨模块变化，或排查后仍难以限定受影响的离线路径时，运行完整 `tools.verify`。它已包含离线 `build` 和 `prepare`。
 
+完整验证会在当次输出目录生成 `assets-manifest.json`，用它检验配装导入和兼容转换。公开协作副本缺少这组样本和原始图片，使用 `--public` 对分发范围做验证。每个测试套件都必须有可读的非空统计且全部通过。零用例、跳过、TODO、取消、统计缺失或矛盾均视为验证未完成。单独运行 Python 打包时，装备导航会把当前解释器路径传给 Node 子进程。
+
 ## 线上即时验收
 
 发布后统一使用已登录会话的 `?debug=1` 页面核对保存的修订、实际加载的资源和页面交互。权限负例由本地自动化测试覆盖。报告性能观测时请注明登录状态与缓存条件。
@@ -86,7 +90,7 @@ Runtime 和 Entry 分别位于 `Gadget:TD2EditorRuntime.js`、`Gadget:TD2EditorE
 
 回退时按本批回执和切换前快照恢复工具页正文及稳定 Gadget 入口，如改动过 Reader 或 Gadget 定义，逐项核对后恢复。保留两侧已被缓存引用的哈希资源。只有实际保存及回读后才更新发布基线与回执。
 
-专用候选清单的 `baseline_matches` 比较本地文件与站点存储正文的原始字节。上版 Worker、指南等页面在灰机保存时去掉了一个末尾换行，回执同时记录了 `candidate_sha256` 和 `storage_normalization`。遇到这类差异，核对同一修订的候选哈希及实际存储内容，避免重复保存同一版本。
+专用候选清单的 `baseline_matches` 表示候选是否匹配已确认的发布基准。正文沿用内容包和前端计划的[比较规则](publishing-contract.md#输出契约)。原始字节相同，或本地正文末尾只有一个 LF 且去掉它后与灰机存储正文一致，均视为匹配。File 资产、包内摘要和远端漂移仍按精确字节核对。
 
 本地验收可运行 `node tools/damage_simulator/huiji/preview.cjs dist/<候选目录> 8767`。该服务只绑定回环地址，启动时按清单核实候选及登记图片，按标题供应已校验的字节。`/tool` 运行正式包，`/multi` 嵌入两份实例，`/loaders` 可单独查看和暂停三种动效，`/ordinary` 用于检查无挂载页。浏览器专项为同目录下的 `browser-check.cjs`，首个参数为候选目录。可追加最近正式版的本地候选目录，逐次比较两套预设 60 秒实战和 1.5 秒爆发的完整 Worker 请求及返回值摘要。服务模拟 ResourceLoader 接口与当前模板的单参数展开。
 

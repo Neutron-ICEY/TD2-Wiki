@@ -21,6 +21,22 @@ def cases(suite):
             yield test
 
 
+def node_test_files(root):
+    files = [str(p.relative_to(root)) for p in sorted((root/'tests').glob('test_*.cjs')) if p.is_file()]
+    if not files:
+        raise ValueError('No Node.js test files found')
+    return files
+
+
+def run_suite(suite):
+    if not suite.countTestCases():
+        print('No applicable tests found', file=sys.stderr)
+        return 1
+    result = unittest.TextTestRunner(verbosity=2).run(suite)
+    return 0 if (result.wasSuccessful() and result.testsRun and not result.skipped
+                 and not result.expectedFailures) else 1
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('selection', choices=('smoke', 'remaining', 'enemy-atlas-product'))
@@ -30,12 +46,10 @@ def main(argv=None):
         suite = unittest.defaultTestLoader.loadTestsFromNames(sorted(SMOKE))
     elif args.selection == 'enemy-atlas-product':
         suite = unittest.defaultTestLoader.loadTestsFromName('enemy_reader_product_checks')
-        if not suite.countTestCases():
-            parser.error('No enemy atlas product checks found')
     else:
         discovered = unittest.defaultTestLoader.discover(str(ROOT/'tests'))
         suite = unittest.TestSuite(test for test in cases(discovered) if test.id() not in SMOKE)
-    return 0 if unittest.TextTestRunner(verbosity=2).run(suite).wasSuccessful() else 1
+    return run_suite(suite)
 
 
 if __name__ == '__main__':

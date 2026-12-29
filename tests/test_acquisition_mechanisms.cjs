@@ -334,7 +334,7 @@ test('native ordering and editor labels do not change classification output',()=
 });
 
 test('a settlement completion grants the blueprint and the specialization grid grants the weapon',()=>{
-  const m4=facts[identity('警用 M4')],pistol=facts[identity('P320 XCompact')];
+  const m4=facts[identity('警用 M4')],pistol=facts['weapon_346395bc5e16e838000fd60e1c504a61'];
   assert(m4.blueprint.some(r=>r.text==='戏院聚落计划「冷冻贮存建设」'));
   assert(!m4.equipment.some(r=>r.text.includes('冷冻贮存建设')));
   assert(pistol.equipment.some(r=>r.text.includes('重机枪手专长解锁配枪')));

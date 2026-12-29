@@ -1,4 +1,5 @@
 """Build lightweight calendar summaries and isolated detail modules, without raw files or baseline."""
+from functools import cached_property
 from hashlib import sha256
 import json
 import re
@@ -8,6 +9,7 @@ from tools.generation import apply, plan
 from tools.identity import ROOT, raw_json, registry
 from tools.publish.bundle import safe_path, validate_asset_digest, wiki_text
 from . import library
+from .details import weapon_binding
 from .sections import ITEMS, plain, section_data
 from .snapshots import PRIORITY, admission, approved, load, priority, unique
 
@@ -61,6 +63,19 @@ class Resolver:
         if not redirect:
             self.pages.add(identity)
         return identity
+
+    @cached_property
+    def weapons(self):
+        rewards = {}
+        for entity, page in raw_json(self.root / 'data/equipment/records.json')['entities'].items():
+            if page['template'] != '武器信息':
+                continue
+            for row in page['collections']['武器型号资料']['rows']:
+                model = row['data']
+                if model['kind'] in ('named', 'exotic'):
+                    uid = model['装备UID']
+                    unique(rewards, uid, weapon_binding(entity, uid, model))
+        return rewards
 
     def asset(self, key, *, media=None, slot=None, item=None):
         if not key:
@@ -143,15 +158,16 @@ class Resolver:
         self.policy.check(identity)
         links = self.routes['items'].get(identity, {})
         page = links.get('page')
-        if page:
-            if not page.endswith('-' + identity.lower()):
-                raise ValueError('Reward target UID mismatch')
-            named = page.startswith('weapon-named-')
-            self.page(page, redirect=named, entity=None if named else 'weapon:' + identity.lower())
+        if page and (record['type'] != 'WeaponItem' or not page.endswith('-' + identity.lower())):
+            raise ValueError('Reward target UID mismatch')
         if record['type'] == 'WeaponItem':
-            if not page:
+            binding = self.weapons.get(identity)
+            if not page or not binding:
                 raise ValueError('Unreviewed weapon identity')
-            label = '具名武器' if page.startswith('weapon-named-') else '奇特武器'
+            if page != binding.get('redirect', 'weapon-page-' + identity.lower()):
+                raise ValueError('Reward target UID mismatch')
+            self.page(page, redirect='redirect' in binding, entity=binding['entity'])
+            label = binding['kind']
         elif record['slot'] == 'BackpackTrophy':
             label = '背包挂饰'
         else:
@@ -246,6 +262,12 @@ def projections(root, entries):
     seasons, rules, openings = approved(facts, admission(root))
     routes = raw_json(root / 'data/events/presentation.json')
     refs = Resolver(root, entries, routes)
+    # Historical labels stay sealed. Only the weapon's UID, type and page binding must agree.
+    archives = (row['source'] for row in facts['supplements'].values() if 'identity' in row)
+    for section in (*facts['sections'].values(), *archives):
+        for uid, link in section['observations']['equipment'].items():
+            if link['kind'].endswith('武器') and refs.weapons.get(uid) != link:
+                raise ValueError('Wrong season equipment identity: ' + uid)
     summaries = [refs.season(r) for r in seasons]
     events = [refs.event(o, rules[o['rule']]) for o in openings]
     results = {SEASONS: summaries, EVENTS: sorted(events, key=priority)}

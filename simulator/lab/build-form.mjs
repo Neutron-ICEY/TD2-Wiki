@@ -1,6 +1,7 @@
 import {el,block,grid,field,select,input,button,jsonField,table,fmt} from './dom.mjs';
+import {MAX_EXPERTISE, modifierMinimum, percent, rollLimits} from '../numeric.mjs';
 import {slotNames,slots,weaponSlots,grantOptions} from '../catalog.mjs';
-import {resolveFighter,defaultGear,defaultWeapon,gearRollSlots,weaponRollSlots,gearModOptions,fittingMods} from '../loadout.mjs';
+import {resolveFighter,defaultGear,defaultWeapon,gearRollSlots,weaponExpertise,weaponRollSlots,gearModOptions,fittingMods} from '../loadout.mjs';
 import {describeTalent,weaponSupport} from '../mechanisms.mjs';
 import {makePreset} from '../presets.mjs';
 
@@ -24,15 +25,18 @@ export function renderBuild(parent,ctx) {
     for(const [key,name,scale] of [['volley','近端齐射伤害',1],['farVolley','远端齐射伤害',1],['rpm','射速（RPM）',1],['magazine','弹匣容量',1],
       ['reloadMs','装填（秒）',.001],['emptyReloadMs','空匣装填（秒）',.001],['autoDelayMs','自动装填延迟（秒）',.001],['pellets','每发弹丸数',1],
       ['criticalChance','暴击率（%）',100],['criticalDamage','额外暴伤（%）',100],['headshotDamage','额外头伤（%）',100]]) {
-      input(fields,name,(p[key]??(key==='emptyReloadMs'?p.reloadMs:key==='pellets'?1:0))*scale,v=>modified(p,key,v/scale),{min:0});
+      const range=['magazine','pellets'].includes(key)?{min:1,step:1}:key==='rpm'?{min:1,max:60000000}:
+        key==='criticalChance'?{min:0,max:100}:key==='headshotDamage'?{min:-100}:{min:0};
+      const start=p[key]??(key==='emptyReloadMs'?p.reloadMs:key==='pellets'?1:0);
+      input(fields,name,scale===100?percent(start):start*scale,v=>modified(p,key,scale===100?percent(v,-2):v/scale),range);
     }
     select(fields,'开火方式',[['FullAutoFireEvent','全自动'],['SemiAutoFireEvent','半自动']],p.mode??'FullAutoFireEvent',v=>modified(p,'mode',v));
     const existing=block('面板已计入的加成');box.append(existing);
     existing.append(el('small','有动态加成时按既有乘区折算增量。空值按 0% 计算。'));
     for(const [key,label] of Object.entries({weapon:'武器伤害',gear:'总武器伤害',reload:'装填速度',rpm:'射速',range:'有效射程'})){
-      input(existing,label+'既有加成（%）',(b.panelGroups?.[key]??0)*100,v=>{
-        b.panelGroups??={};modified(b.panelGroups,key,v/100);
-      });
+      input(existing,label+'既有加成（%）',percent(b.panelGroups?.[key]??0),v=>{
+        b.panelGroups??={};modified(b.panelGroups,key,percent(v??0,-2));
+      },{min:-99.9999,optional:true});
     }
     for(const [key,name] of [['optimal','最佳距离'],['long','远端距离'],['limit','最大距离']])input(fields,name+'（米）',p.range?.[key],v=>{
       p.range??={optimal:0,long:0,limit:0};modified(p.range,key,v);
@@ -52,14 +56,15 @@ export function renderBuild(parent,ctx) {
       }));
       if(!w)continue;
       const f=grid();box.append(f);field(f,'品质',el('span',w.quality,'readonly'));
-      input(f,'精通等级',entry.expertise??0,v=>modified(entry,'expertise',v),{min:0,step:1});
+      const max=weaponExpertise(c,w.uid)?MAX_EXPERTISE:0;
+      input(f,'精通等级',entry.expertise??0,v=>modified(entry,'expertise',v),{min:0,max,step:1,fixed:!max});
       weaponRollSlots(c,w).forEach((options,i)=>{
         const value=entry.rolls[i];if(!options.length||!value){f.append(el('span','该槽缺少已核实的生成范围','error'));return;}
         const row=options.find(v=>v.id===value.id);
         select(f,'武器词条 '+(i+1),options.map(v=>[v.id,v.name]),value.id,id=>update(()=>{
           const r=options.find(v=>v.id===id);entry.rolls[i]={id,value:r.granted??r.maximum};
         }));
-        input(f,(row?.name??'数值')+'（'+(row?.unit||'点')+'）',value.value,v=>modified(value,'value',v),{min:row?.minimum??0});
+        input(f,(row?.name??'数值')+'（'+(row?.unit||'点')+'）',value.value,v=>modified(value,'value',v),rollLimits(row,ctx.protoDb));
       });
       for(const s of db.weapons[w.uid].sockets){
         if(s.fixed){field(f,s.name??s.slot,el('span',s.mods.map(m=>m.name).join('、')+' · 固定','readonly'));continue;}
@@ -78,9 +83,9 @@ export function renderBuild(parent,ctx) {
       const f=grid();box.append(f);
       gearRollSlots(c,item).forEach((options,i)=>{
         const v=piece.rolls[i];if(!v)return;
-        select(f,'属性槽 '+(i+1),options.map(k=>[k,db.rollRules[k]?.name??k]),v.rule,k=>update(()=>piece.rolls[i]={rule:k,value:db.rollRules[k].maximum}));
+        select(f,'属性槽 '+(i+1),options.map(k=>[k,db.rollRules[k]?.name??k]),v.rule,k=>update(()=>piece.rolls[i]={rule:k,value:db.rollRules[k].granted??db.rollRules[k].maximum}));
         const r=db.rollRules[v.rule];
-        input(f,(r?.name??v.rule)+' · 数值',v.value,n=>modified(v,'value',n),{min:r?.minimum??0,max:r?.maximum});
+        input(f,(r?.name??v.rule)+' · 数值',v.value,n=>modified(v,'value',n),rollLimits(r,ctx.protoDb));
       });
       const opts=gearModOptions(c);
       for(let i=0;i<item.mods;i++){
@@ -88,7 +93,7 @@ export function renderBuild(parent,ctx) {
         select(f,'防具插件 '+(i+1),choices(opts.map(o=>[o.id,o.name])),mod?.id,id=>update(()=>{
           piece.mods??=[];if(!id)piece.mods.splice(i,1);else piece.mods[i]={id,value:opts.find(o=>o.id===id).maximum};
         }));
-        if(r)input(f,r.name+'（'+(r.unit||'点')+'）',mod.value,n=>modified(mod,'value',n),{min:r.minimum,max:r.maximum});
+        if(r)input(f,r.name+'（'+(r.unit||'点')+'）',mod.value,n=>modified(mod,'value',n),rollLimits(r,ctx.protoDb));
       }
       talentSlot(box,c,piece,{...item,uid:piece.uid},change,refresh);
     }
@@ -112,10 +117,11 @@ export function renderBuild(parent,ctx) {
       const isTarget=['healthDamage','armorDamage','outOfCoverDamage'].includes(key);
       if(b.kind==='panel' && !isTarget) continue;
       const source='手填 · '+name,old=b.modifiers?.find(m=>m.source===source && m.stat===key);
-      input(f,name+'增量（%）',(old?.value??0)*100,v=>{
+      const min=modifierMinimum(key);
+      input(f,name+'增量（%）',percent(old?.value??0),v=>{
         b.modifiers=(b.modifiers??[]).filter(m=>m!==old && !(m.source===source && m.stat===key));
-        if(v)b.modifiers.push({stat:key,value:v/100,source,scope:['healthDamage','armorDamage','outOfCoverDamage'].includes(key)?'target':'weapon',op:'add'});change();sourceView();
-      });
+        if(v)b.modifiers.push({stat:key,value:percent(v,-2),source,scope:['healthDamage','armorDamage','outOfCoverDamage'].includes(key)?'target':'weapon',op:'add'});change();sourceView();
+      },{min:min==null?undefined:percent(min)});
     }
   }
   const states=block('天赋与动态状态',true);parent.append(states);
@@ -138,11 +144,11 @@ export function renderBuild(parent,ctx) {
     }));
     if('stacks' in v)input(f,'层数',v.stacks,x=>modified(v,'stacks',x),{min:0,step:1});
     if(v.mode==='coverage'){
-      input(f,'占全程时间（%）',v.fraction*100,x=>modified(v,'fraction',x/100),{min:0,max:100});
+      input(f,'占全程时间（%）',percent(v.fraction),x=>modified(v,'fraction',percent(x,-2)),{min:0,max:100});
       select(f,'时段分布',[['front','前段'],['back','后段'],['periodic','均匀周期']],v.distribution,x=>update(()=>v.distribution=x));
       if(v.distribution==='periodic')input(f,'周期（秒）',(v.periodUs??1e6)/1e6,x=>modified(v,'periodUs',Math.round(x*1e6)),{min:.001});
     }
-    if(v.mode==='start')input(f,'开始（秒）',v.timeUs/1e6,x=>modified(v,'timeUs',Math.round(x*1e6)));
+    if(v.mode==='start')input(f,'开始（秒）',v.timeUs/1e6,x=>modified(v,'timeUs',Math.round(x*1e6)),{min:0,step:.000001});
     if(v.mode==='manual')jsonField(line,'生效区间（秒）',v.intervals.map(pair=>pair.map(t=>t/1e6)),arr=>update(()=>v.intervals=arr.map(p=>p.map(t=>Math.round(t*1e6)))),fail);
     button(line,'移除策略',()=>update(()=>b.talents=b.talents.filter(x=>x!==v)));
     line.append(el('small',def.reason));

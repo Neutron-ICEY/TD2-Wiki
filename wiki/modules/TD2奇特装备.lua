@@ -155,9 +155,13 @@ function p.render(frame)
     end
 
     local acquisitionReader = require('Module:TD2品牌投影')
-    out[#out+1] = '<h2>制作与获取</h2><h3 class="td2-source-heading">装备图纸</h3><dl class="td2-ordinary-blueprints"><dt>制作图纸</dt><dd>' .. crafting .. '</dd><dt>重新配置图纸</dt><dd>' .. reconfigure .. '</dd></dl>'
-    out[#out+1] = '<div class="td2-divider-soft" aria-hidden="true"></div><h3 class="td2-source-heading">图纸获取</h3><div class="td2-acquisition-result">' .. acquisitionReader.blueprintSource({args={source_subject=id},expandTemplate=function(_,spec)return frame:expandTemplate(spec) end}) .. '</div>'
-    out[#out+1] = '<div class="td2-divider-soft" aria-hidden="true"></div><h3 class="td2-source-heading">' .. frame:preprocess(acquisitionReader.acquisitionHeading(frame)) .. '</h3>'
+    local function heading(label)
+        return '<h3 class="td2-source-heading">' .. acquisitionReader.queryLink(frame,id,label) .. '</h3>'
+    end
+    local divider = '<div class="td2-divider-soft" aria-hidden="true"></div>'
+    out[#out+1] = '<h2>制作与获取</h2>' .. heading('装备图纸') .. '<dl class="td2-ordinary-blueprints"><dt>制作图纸</dt><dd>' .. crafting .. '</dd><dt>重新配置图纸</dt><dd>' .. reconfigure .. '</dd></dl>'
+    out[#out+1] = divider .. heading('图纸获取') .. '<div class="td2-acquisition-result">' .. acquisitionReader.blueprintSource({args={source_subject=id},expandTemplate=function(_,spec)return frame:expandTemplate(spec) end}) .. '</div>'
+    out[#out+1] = divider .. heading('装备获取')
     out[#out+1] = acquisitionReader.acquisition({args={source_subject=id}})
     if trim(a['其他机制']) ~= '' then out[#out+1] = '<h2>其他资料</h2>' .. frame:preprocess(a['其他机制']) end
     out[#out+1] = call(frame,'TD2普通装备规则',{'expertise'}) .. records.references(frame)

@@ -1,5 +1,9 @@
 import {readCombatCatalog} from '../catalog.mjs';
-import {readConfiguration,writeConfiguration} from '../configuration.mjs';
+import {integer,number} from '../contracts.mjs';
+import {MAX_DISTANCE_M,MAX_RELOAD_ENEMIES,inputValue} from '../numeric.mjs';
+import {checkEditorRolls} from '../loadout.mjs';
+import {readPrototypeCatalog} from '../prototypes.mjs';
+import {readConfiguration} from '../configuration.mjs';
 import {describeTalent,weaponSupport} from '../mechanisms.mjs';
 import {exportEvents,readEventExport} from '../events.mjs';
 import {makePreset,validationPresets} from '../presets.mjs';
@@ -10,6 +14,7 @@ import {showResults} from './results.mjs';
 import {el,input,select,button,block,table,download,grid,fmt} from './dom.mjs';
 
 const $=id=>document.getElementById(id);
+let protoDb;
 let catalog,scope,baseBytes,combatBytes,config,active=0,worker,requestId=0,lastResult,lastScan,metric;
 let buildStatuses,talentStatuses,liveJob=null;
 const status=(s,error=false)=>{$('status').textContent=s;$('status').dataset.error=String(error);};
@@ -36,11 +41,32 @@ function changed() {
   lastResult=null;lastScan=null;metric=undefined;$('resultView').textContent='配置已更改，运行后查看结果。';
   $('scanView').replaceChildren();status('配置已更改');storage();
 }
+function scanLimits(param) {
+  if(param==='distanceM')return {min:0,max:MAX_DISTANCE_M};
+  if(['hitChance','headGivenHit','mixShare','coverage'].includes(param))return {min:0,max:1};
+  if(param==='initialStacks'||param?.endsWith('Us'))return {min:['durationUs','killIntervalUs'].includes(param)?1:0,step:1};
+  return {};
+}
+function editable(input) {
+  const data=readConfiguration(catalog,input),{scenario:s,scan}=data;
+  number(s.distanceM,'交战距离',0,MAX_DISTANCE_M);
+  for(const a of s.actions??[])if(a.type==='distance')number(a.value,'交战距离',0,MAX_DISTANCE_M);
+  if(s.conditions?.nearbyEnemies!==undefined)integer(s.conditions.nearbyEnemies,'装填时附近敌人数',0,MAX_RELOAD_ENEMIES);
+  if(scan?.param){
+    const {min,max,step}=scanLimits(scan.param),validate=step?integer:number;
+    const lo=validate(scan.min??0,'扫描最小值',min,max);
+    validate(scan.max??lo,'扫描最大值',lo,max);
+    validate(scan.step??1,'扫描步长',step??Number.EPSILON);
+    integer(scan.samples??1,'种子样本数',1,128);
+  }
+  for(const build of data.builds)if(build.kind==='loadout')checkEditorRolls({...catalog,prototypes:protoDb},build);
+  return data;
+}
 function render() {
   const b=config.builds[active];$('builds').replaceChildren(...config.builds.map((x,i)=>new Option(x.id,i)));$('builds').value=active;
-  const ctx={catalog,b,scene:config.scenario,change:changed,refresh:render,fail,weaponStatus:buildStatuses,talentStatus:talentStatuses,
-    replaceBuild:v=>{const next=structuredClone(config);next.builds[active]=v;config=readConfiguration(catalog,next);changed();render();},
-    replaceScene:v=>{config=readConfiguration(catalog,{...config,scenario:v});changed();render();}};
+  const ctx={catalog,protoDb,b,scene:config.scenario,change:changed,refresh:render,fail,weaponStatus:buildStatuses,talentStatus:talentStatuses,
+    replaceBuild:v=>{const next=structuredClone(config);next.builds[active]=v;config=editable(next);changed();render();},
+    replaceScene:v=>{config=editable({...config,scenario:v});changed();render();}};
   renderBuild($('buildForm'),ctx);renderScene($('sceneForm'),ctx);scanForm();storage();
   $('remove').disabled=config.builds.length<2;
 }
@@ -51,7 +77,7 @@ function load(id) {
 }
 async function run(runScan=false) {
   if(liveJob)throw new Error('已有计算任务');
-  const data=readConfiguration(catalog,config);
+  const data=editable(config);
   busy(true);status(runScan?'正在 Worker 中批量采样…':'正在 Worker 中运行模拟…');
   try {
     await readyWorker();
@@ -72,8 +98,21 @@ function scanForm() {
   const o=config.scan??{param:'hitChance',min:.5,max:1,step:.1,samples:8};
   const g=grid();box.append(g);
   const update=(k,v)=>{config.scan??={...o};config.scan[k]=v;lastScan=null;$('scanView').replaceChildren();};
-  select(g,'扫描参数',[['','只重复随机种子'],...Object.entries(scanNames)],o.param??'',v=>{update('param',v||null);scanForm();});
-  if(o.param)for(const [k,label] of [['min','最小值'],['max','最大值'],['step','步长']])input(g,label,o[k],v=>update(k,v));
+  select(g,'扫描参数',[['','只重复随机种子'],...Object.entries(scanNames)],o.param??'',v=>{
+    const limits=scanLimits(v);
+    update('param',v||null);
+    update('min',inputValue(o.min??0,limits));update('max',inputValue(o.max??o.min??0,limits));
+    if(limits.step)update('step',Math.max(1,Math.round(o.step??1)));
+    scanForm();
+  });
+  if(o.param){
+    const limits=scanLimits(o.param);
+    for(const [k,label] of [['min','最小值'],['max','最大值']])input(g,label,o[k]??o.min??0,v=>{
+      update(k,v);
+      if(config.scan.min>config.scan.max){update(k==='min'?'max':'min',v);scanForm();}
+    },limits);
+    input(g,'步长',o.step??1,v=>update('step',v),{min:limits.step??Number.EPSILON,step:limits.step});
+  }
   input(g,'样本数',o.samples??8,v=>update('samples',v),{min:1,max:128,step:1});
   if(['coverage','initialStacks'].includes(o.param)){
     const ts=config.builds[active].talents??[];select(g,'天赋策略',ts.map(t=>[t.uid,talentStatuses.get(t.uid)?.name]),o.uid??'',v=>update('uid',v));
@@ -98,12 +137,12 @@ function storage() {
       if(!k)return;try{const record=items[type][k];if(record.revision!==catalog.combat.revision)throw new Error('该存档数据版本不同');
         const next=structuredClone(config);
         if(type==='builds')next.builds[active]=record.value;else next.scenario=record.value;
-        config=readConfiguration(catalog,next);changed();render();status('已载入 · '+k);
+        config=editable(next);changed();render();status('已载入 · '+k);
       }catch(e){fail(e);}
     });
   }
   const exp=el('div',null,'row');box.append(exp);
-  button(exp,'导出配置 JSON',guarded(()=>download('td2-config.json',JSON.parse(writeConfiguration(catalog,config)))));
+  button(exp,'导出配置 JSON',guarded(()=>download('td2-config.json',editable(config))));
   button(exp,'导出计算结果',()=>download('td2-results.json',{simulation:lastResult,scan:lastScan})).disabled=!lastResult&&!lastScan;
   button(exp,'导出威胁度事件',guarded(()=>{
     const bundle=exportEvents(lastResult.runs[active]);readEventExport(bundle);download('td2-threat-events.json',bundle);
@@ -113,7 +152,7 @@ function storage() {
   const label=el('label','导入配装与场景 JSON','file');label.append(file);box.append(label);
   file.onchange=guarded(async()=>{
     if(!file.files[0])return;
-    const next=readConfiguration(catalog,await file.files[0].text());
+    const next=editable(await file.files[0].text());
     config=next;active=0;changed();render();$('purpose').textContent='已导入的本地配置';status('配置导入成功');
   });
 }
@@ -167,6 +206,7 @@ async function init(){
   async function file(name){const res=await fetch('../data/'+name);if(!res.ok)throw new Error('无法读取 '+name);return res;}
   [baseBytes,combatBytes,scope]=await Promise.all([file('projection.json').then(r=>r.arrayBuffer()),file('combat.json').then(r=>r.arrayBuffer()),file('scope.json').then(r=>r.json())]);
   catalog=await readCombatCatalog(baseBytes,combatBytes);
+  protoDb=await readPrototypeCatalog(catalog,await (await file('prototypes.json')).arrayBuffer());
   buildStatuses=new Map(catalog.weapons.map(w=>[w.uid,weaponSupport(catalog,w)]));
   talentStatuses=new Map(Object.keys(catalog.combat.talents).map(u=>[u,describeTalent(catalog,u)]));
   $('version').textContent='Steam '+catalog.build+' · 生成 '+catalog.generation.code+' / '+catalog.generation.data+' · 修订 '+catalog.combat.revision.slice(0,12);

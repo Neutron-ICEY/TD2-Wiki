@@ -6,6 +6,11 @@ from datetime import date, datetime, timezone
 from html import escape
 
 
+# ParserFunctions trims the expanded result using PHP trim(), preserving non-breaking spaces.
+def trim_branch(value):
+    return value.strip(" \t\n\r\0\v")
+
+
 @lru_cache(maxsize=4096)
 def named_argument(part):
     # 只有参数顶层的=才分隔name/value。嵌套#switch/#if的=不把
@@ -139,7 +144,7 @@ class WikiSubset:
 
         def evaluate(parts, width):
             expand = lambda x: self.expand(x, params)
-            head = expand(parts[0]).strip()
+            head = trim_branch(expand(parts[0]))
             branch = lambda n: expand(parts[n]) if len(parts) > n else ""
             if width == 3:
                 return params[head] if head in params else branch(1)
@@ -176,22 +181,24 @@ class WikiSubset:
                 name = ' name="' + escape(attributes['name'], quote=True) + '"' if attributes.get('name') else ''
                 return '<ref' + name + '>' + body + '</ref>'
             if head.startswith("#if:"):
-                return branch(1 if head[4:].strip() else 2)
+                return trim_branch(branch(1 if trim_branch(head[4:]) else 2))
             if head.startswith("#ifeq:"):
-                return branch(2 if head[6:].strip() == branch(1).strip() else 3)
+                equal = trim_branch(head[6:]) == trim_branch(branch(1))
+                return trim_branch(branch(2 if equal else 3))
             if head.startswith("#ifexist:"):
-                return branch(1 if head[9:] in self.existing_files else 2)
+                return trim_branch(branch(1 if trim_branch(head[9:]) in self.existing_files else 2))
             if head.startswith("#switch:"):
+                subject = trim_branch(head[8:])
                 matched, fallback = False, ''
                 for part in parts[1:]:
                     case = named_argument(part)
                     if case:
                         key, value = case
-                        if matched or expand(key).strip() == head[8:].strip(): return expand(value).strip()
-                        if key.strip() == '#default': fallback = value
+                        if matched or trim_branch(expand(key)) == subject: return trim_branch(expand(value))
+                        if trim_branch(key) == '#default': fallback = value
                     else:
-                        matched = matched or expand(part).strip() == head[8:].strip()
-                return expand(fallback).strip()
+                        matched = matched or trim_branch(expand(part)) == subject
+                return trim_branch(expand(fallback))
             if head.startswith("#arraymap:"):
                 return (branch(4) if len(parts) > 4 else ", ").join(expand(parts[3].replace(parts[2], v.strip())) for v in head[10:].split(branch(1)) if v.strip())
             if head.startswith("#expr:"):
@@ -200,7 +207,7 @@ class WikiSubset:
                 return str(eval(expression, {"__builtins__": {}}, {}))
             if head.startswith("#ifexpr:"):
                 left, right = head[8:].split(">")
-                return branch(1 if int(left) > int(right) else 2)
+                return trim_branch(branch(1 if int(left) > int(right) else 2))
             if head.startswith("padleft:"):
                 text, size, pad = head[8:], min(500, int(branch(1))), branch(2) or "0"
                 return (pad * (size // len(pad) + 1))[:max(0, size-len(text))] + text

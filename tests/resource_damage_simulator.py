@@ -32,8 +32,10 @@ class InstalledCombatDataTests(unittest.TestCase):
         self.assertEqual({entry['source'] for entry in files.values()}, referenced)
         self.assertFalse(any('Atlas' in name for name in files))
         gear = json.loads((wiki_ui.ROOT / 'data/equipment/gear-art.json').read_bytes())
-        self.assertEqual(len(gear), 572)
-        self.assertEqual(len({manifest['gear'][uid] for uid in gear}), 531)
+        self.assertEqual(len(gear), 571)
+        self.assertEqual(len({manifest['gear'][uid] for uid in gear}), 530)
+        self.assertNotIn('40EFA9D56A9ECB1E000395BAEE0D0B53', manifest['gear'])
+        self.assertNotIn('TD2-Gear-Chest-WizardsVest-Icon.png', files)
         for uid, art in gear.items():
             path = manifest['gear'][uid]
             self.assertEqual(files[Path(path).name]['id'], art['asset_ref'])

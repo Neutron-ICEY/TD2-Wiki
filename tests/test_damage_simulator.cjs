@@ -35,13 +35,13 @@ test('projection verifies exact bytes, rejects corruption and cannot share mutab
   assert.throws(()=>run({...model('GR9'),datasetRevision:'stale'}),/revision/);
 });
 
-test('all 301 native items join to the 188 formal entities and 49 skill identities',async () => {
+test('all 301 native items join to the 187 formal entities and 49 skill identities',async () => {
   const formal = JSON.parse(await read('data/equipment/native-map.json'));
   const ids = new Map(formal.weapons.flatMap(g=>g.items.map(i=>[i.uid,[g.id,i.source]])));
   assert.equal(ids.size,301);
   assert.equal(dataset.weapons.length,ids.size);
   for (const w of dataset.weapons) assert.deepEqual(ids.get(w.uid),[w.wikiId,w.source]);
-  assert.equal(new Set(dataset.weapons.map(w=>w.wikiId)).size,188);
+  assert.equal(new Set(dataset.weapons.map(w=>w.wikiId)).size,187);
   assert.equal(dataset.talents.length,546);
   assert.equal(dataset.skills.length,49);
   assert.equal(dataset.talents.every(t=>t.execution==='unimplemented'),true);
@@ -127,6 +127,10 @@ test('physical group order, ammunition and reload formula boundaries match nativ
   assert.equal(attributes.clipSize(10,2,-0.001),11);
   assert.equal(attributes.clipSize(2,40,0.5),2);
   assert.equal(attributes.clipSize(1,40,0.5),1);
+  assert.equal(attributes.clipSize(30,0,-0.5),15);
+  assert.equal(attributes.clipSize(30,0,-5),1);
+  assert.equal(attributes.clipSize(2,40,-5),2);
+  assert.equal(attributes.clipSize(1,40,-5),1);
 });
 
 test('fixed-distance curves handle both endpoints, clipping, zero width and limit before long',() => {
@@ -274,6 +278,10 @@ test('seed and state are private to each run; raw and final notifications never 
   assert.deepEqual(run(b,s),first);
   const bundle=JSON.parse(JSON.stringify(api.exportEvents(first)));
   const readback=api.readEventExport(bundle);
+  assert.equal(bundle.ruleset,'ordinary-pve-2');
+  const legacy=JSON.parse(JSON.stringify(bundle).replaceAll(bundle.ruleset,'ordinary-pve-1'));
+  assert.equal(api.readEventExport(legacy).bundle.ruleset,'ordinary-pve-1');
+  assert.throws(()=>api.readEventExport({...bundle,ruleset:'unknown'}),/Unknown event version/);
   assert.deepEqual(readback.totals,first.totals);
   assert.deepEqual(readback.stats,first.stats);
   assert.equal(bundle.events.some(e=>e.type.endsWith('_notice')),false);

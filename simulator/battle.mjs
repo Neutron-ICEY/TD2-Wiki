@@ -33,7 +33,7 @@ export function currentPanel(w,changes) {
   if (w.native) {
     const sums={...w.sums};
     for (const [key,v] of Object.entries(changes)) if(key!=='forcedCrit')add(sums,key,v);
-    const panel=modelAttributes({...w.native,fixedMods:[]},sums,w.headCap,w.criticalOverride);
+    const panel=modelAttributes({...w.native,fixedMods:[]},sums,w.headCap,w.criticalOverride,w.headFloor);
     if(changes.forcedCrit)panel.criticalChance=1;
     return panel;
   }
@@ -42,7 +42,7 @@ export function currentPanel(w,changes) {
   const mul=relative('weapon',changes.talentDamage)*relative('gear',changes.gearTalentDamage);
   return {...p,volley:p.volley*mul,farVolley:p.farVolley==null?null:p.farVolley*mul,
     range:p.range&&{...p.range,optimal:p.range.optimal*relative('range',changes.rangeBonus),long:p.range.long*relative('range',changes.rangeBonus)},
-    rpm:p.rpm*relative('rpm',changes.rpmBonus),criticalChance:changes.forcedCrit?1:critChance(p.criticalChance+(changes.criticalChance??0),w.criticalCap),
+    rpm:Math.max(1,p.rpm*relative('rpm',changes.rpmBonus)),criticalChance:changes.forcedCrit?1:critChance(p.criticalChance+(changes.criticalChance??0),w.criticalCap),
     criticalDamage:Math.max(0,p.criticalDamage+(changes.criticalDamage??0)),headshotDamage:p.headshotDamage+(changes.headFlat??0),
     reloadMs:p.reloadMs/Math.max(0.00001,relative('reload',changes.reloadSpeed)),emptyReloadMs:p.emptyReloadMs/Math.max(0.00001,relative('reload',changes.reloadSpeed))};
 }

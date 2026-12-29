@@ -50,7 +50,7 @@ let prevented = false;
 controls.children[1].events.keydown({ key: "ArrowLeft", preventDefault() { prevented = true; } });
 assert.equal(prevented, true); assert.equal(controls.children[0].focused, true);
 for (const panel of document.querySelectorAll(".td2-brand-panel")) assert.equal(panel.hidden, panel.classList.contains("td2-brand-pvp"));
-// Sandbox-015：直接挂 body，不读取 TOC；退出/返回Reader保留单一状态。
+// 直接挂 body，不读取 TOC；退出/返回Reader保留单一状态。
 const sideDoc=new Element();sideDoc.readyState="complete";sideDoc.documentElement=sideDoc;
 sideDoc.createElement=tag=>new Element("",tag);
 const sideBrand=new Element("td2-brand");sideDoc.appendChild(sideBrand);
@@ -90,13 +90,13 @@ assert.equal(bar.getAttribute("data-mode"),"PvP");
 assert.equal(sideBrand.querySelector(".td2-brand-pve").hidden,true);
 assert.equal(bar.parentElement, sideDoc.body);
 assert.equal(toc.querySelectorAll(".td2-brand-mode-controls").length, 0);
-console.log("Sandbox-015：body宿主、无目录依赖、8个共享角点、SPA单状态与监听幂等通过。");
+console.log("body宿主、无目录依赖、8个共享角点、SPA单状态与监听幂等通过。");
 
 // 主属性的父上下文现由服务端投影；客户端不再复制隐藏的类别正文。
 assert.equal(source.includes("td2-brand-major-source"),false);
 assert.doesNotMatch(source,/td2-brand-major-source[^\n]*cloneNode/);
 
-// Sandbox-009：真实脚本在 ResourceLoader 相同的早/晚时机执行；不模拟站点联网。
+// 真实脚本在 ResourceLoader 相同的早/晚时机执行；不模拟站点联网。
 let lifecycleChecks = 0;
 for (const readyState of ["loading", "interactive", "complete"]) {
  const doc = new Element(); doc.readyState = readyState; doc.documentElement = doc;
@@ -161,9 +161,9 @@ lateNotify([{addedNodes:[lateBrand]}]);
 assert.equal(lateDoc.querySelector(".td2-brand-mode-controls").getAttribute("data-mode"),"PvE");
 assert.equal(lateDoc.querySelectorAll(".td2-brand-mode-controls").length,1);
 lifecycleChecks++;
-console.log("Sandbox-009 Reader 生命周期场景通过："+lifecycleChecks+"（早加载、interactive晚加载、complete晚加载、晚到Reader）；hook/观察器/控件/监听幂等。");
+console.log("Reader 生命周期场景通过："+lifecycleChecks+"（早加载、interactive晚加载、complete晚加载、晚到Reader）；hook/观察器/控件/监听幂等。");
 
-// 已批准的正文左侧定位：宽屏靠近正文，窄屏回退；重复初始化不重绑。
+// 正文左侧定位：宽屏靠近正文，窄屏回退；重复初始化不重绑。
 let resizeCallback, observeCallback, resizeBindings=0, hashBindings=0, popstateBindings=0;
 const positioned=new Element(); positioned.readyState="complete"; positioned.documentElement=positioned;
 positioned.clientWidth=1440; positioned.createElement=()=>new Element();

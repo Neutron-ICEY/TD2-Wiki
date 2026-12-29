@@ -1,4 +1,4 @@
-import {el, assetUrl, buildColorValue} from './ui-helpers.mjs';
+import {el, numberInput, assetUrl, buildColorValue} from './ui-helpers.mjs';
 import {enemyProjection} from '../threat/attributes.mjs';
 import {difficulties} from './npc-controls.mjs';
 
@@ -41,19 +41,7 @@ export function field(label, control) {
 }
 
 export function numeric(label, value, min, max, change, step = .1) {
-  // A drag can move a coordinate before the next worker reply replaces its editor.
-  const current = typeof value === 'function' ? value : () => value;
-  const input = el('input', {type: 'number', value: current(), min, max, step, 'aria-label': label,
-    onChange() {
-      if (!Number.isFinite(input.valueAsNumber)) { input.value = current(); return; }
-      const v = clamp(Math.round(input.valueAsNumber / step) * step, min, max);
-      input.value = Number(v.toFixed(3));
-      // Replacing a focused number input can commit a second change on blur.
-      if (input.valueAsNumber === current()) return;
-      value = input.valueAsNumber;
-      change(value);
-    }});
-  return field(label, input);
+  return field(label, numberInput({'aria-label': label, value, min, max, step}, change));
 }
 
 export function select(label, value, choices, change, props = {}) {

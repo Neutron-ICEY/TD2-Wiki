@@ -17,6 +17,7 @@ const pages = fs.readdirSync(root).filter(file => /^(?:season|event)-.+\.html$/.
 const hunts = pages.filter(file=>file.endsWith('-manhunt.html'));
 const inventory = {pages:[], recordings:[], unavailable:[]};
 const errors = [];
+const notices = new Set(Object.values(require('../data/seasons/updates.json')).flatMap(row=>row.notices.map(n=>n.url)));
 function local(href) {
   const u = new URL(href);
   assert.equal(u.protocol,'file:',href);
@@ -27,6 +28,7 @@ function local(href) {
 
 async function links(p) {
   const targets = new Map();
+  const published = new Set();
   for (const file of pages) {
     await p.goto(pathToFileURL(root+file).href);
     const row = await p.evaluate(()=>{
@@ -48,6 +50,11 @@ async function links(p) {
     assert.equal(row.ids.length,new Set(row.ids).size,'Duplicate anchors on '+file);
     assert(row.links.length>0);
     for (const href of row.links) {
+      if (href.startsWith('https://')) {
+        assert(notices.has(href), href);
+        published.add(href);
+        continue;
+      }
       const target=local(href);
       const hash=decodeURIComponent(new URL(href).hash.slice(1));
       if (hash) {
@@ -170,6 +177,8 @@ async function links(p) {
       }
     }
   }
+  assert.deepEqual(published, notices);
+  inventory.announcements = published.size;
   for (const [file,hashes] of targets) {
     const destinations = new Set(hashes);
     if (path.basename(file) === 'map.html') {

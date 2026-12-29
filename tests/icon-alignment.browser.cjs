@@ -13,6 +13,7 @@ function measure(scope) {
   const visible = e => e.checkVisibility({opacityProperty:true, visibilityProperty:true}) &&
     e.getBoundingClientRect().width > 0 && e.getBoundingClientRect().height > 0;
   const center = r => (r.top + r.bottom) / 2;
+  const midX = r => (r.left + r.right) / 2;
   const round = n => Math.round(n * 100) / 100;
   const count = (map,key) => { map[key] = (map[key] || 0) + 1; };
   const result = {images:0, paired:0, unpaired:{}, components:{}, failures:[], broken:[], boxes:[], maxDelta:0, minGap:null};
@@ -38,17 +39,42 @@ function measure(scope) {
       ['.mk-head','.mk-title','.mk-head-ico'],
       ['.mk-row.mk-roll',':scope > .mk-select','.mk-ico'],
       ['.media','.media-body','.media-left'],
+      ['.td2-growth .vh',':scope > div','.vh > img'],
+      ['.td2-growth .items > a',':scope > span','.items > a > img'],
+      ['.td2-growth .view h3',':scope > span','h3 > img'],
+      ['.td2-growth .lane .nm',':scope > :is(span,b)','.nm > img'],
+      ['.pg-main',':scope > .pg-text','.pg-patch'],
+      ['[data-kind="text"] .pg-main',':scope > :is(h4,p)','.pg-cue'],
+      ['.td2-st-band',':scope > .td2-st-season','.td2-st-emblem'],
+      ['.td2-st-promo,.td2-st-lead,.td2-st-caption',':scope > div','.td2-st-emblem,.td2-st-card-icon'],
+      ['.td2-st-era',':scope > :is(.td2-st-name,.td2-st-remaining,.td2-st-prime,.td2-st-dates)','.td2-st-emblem'],
+      ['.sd-group > div',':scope > a','.sd-icon'],
+      ['.sd-mod-head',':scope > div','.sd-icon'],
+      ['.sd-kind',':scope > span:not(.sd-icon)','.sd-icon'],
+      ['#td2-equipment-query .td2-navbox-card',':scope > .rowtitle','#td2-equipment-query .td2-navbox-card > img'],
       ['.td2-navbox-card','.td2-navbox-name','.td2-navbox-icon']
     ];
     for (const [container,target,icon] of blocks) {
       const group = img.closest(container);
       if (!group || (icon && !img.closest(icon))) continue;
-      const label = group.querySelector(target);
-      if (!label || !visible(label) || !label.textContent.trim()) break;
-      const r = label.getBoundingClientRect();
+      const labels = [...group.querySelectorAll(target)].filter(el=>visible(el) && el.textContent.trim());
+      if (!labels.length) break;
+      const rects = labels.map(e=>e.getBoundingClientRect());
+      const r = {top:Math.min(...rects.map(x=>x.top)),bottom:Math.max(...rects.map(x=>x.bottom)),
+        left:Math.min(...rects.map(x=>x.left)),right:Math.max(...rects.map(x=>x.right))};
+      const text = labels.map(e=>e.textContent.trim()).join('').slice(0,32);
+      if (group.matches('.sd-group > div')) r.left += parseFloat(getComputedStyle(labels[0]).paddingLeft);
+      // Skill tabs and stacked modifiers put the label below the icon.
+      const tab = group.matches('.td2-inspector .td2-skill-tabs > .td2-skill-tab');
+      if (tab || (group.matches('.sd-kind,.sd-mod-head') && getComputedStyle(group).flexDirection==='column')) {
+        const gap = r.top-box.bottom;
+        const expected = tab ? 6 : parseFloat(getComputedStyle(group).rowGap);
+        if (gap+.1<expected) result.boxes.push(['stack',text,gap,expected]);
+        return {text,gap:round(gap),dy:round(midX(box)-midX(r)),row:group.classList[0]+'/stack'};
+      }
       const gap = Math.max(r.left-box.right,box.left-r.right);
-      if (gap < -3 || r.top>=box.bottom || r.bottom<=box.top) break;
-      return {text:label.textContent.trim().slice(0,32),gap:round(gap),dy:round(center(box)-center(r)),row:group.classList[0]};
+      const delta = center(box)-center(r);
+      return {text,gap:round(gap),dy:round(delta),row:group.classList[0]||group.localName};
     }
     // The closest labelled unit wins. Do not pair an icon across cells or unrelated cards.
     for(let el=img.parentElement; el && el!==document.body && el!==root; el=el.parentElement) {
@@ -76,7 +102,8 @@ function measure(scope) {
   }
   for (const img of root.querySelectorAll('img')) {
     if (!visible(img)) continue;
-    const box = img.getBoundingClientRect();
+    // The underlying sprite sheet extends beyond this icon's clipped viewport.
+    const box = (img.closest('.sd-art')||img).getBoundingClientRect();
     const name = img.closest('[class]:not(.mw-file-element)')?.classList[0] || img.parentElement.localName;
     result.images++;
     if (!img.naturalWidth) result.broken.push(img.getAttribute('src')?.slice(-96));
@@ -87,7 +114,31 @@ function measure(scope) {
       count(result.unpaired,'weapon-slot-number');
       continue;
     }
-    const art = img.closest('.td2-navbox-slot-watermark,.g-pic,.td2-weapon-art-image,.td2-weapon-skin-art,.td2-home-scene,.td2-home-season-art,.td2-home-news-art,.td2-skill-banner,.td2-talent-icon,.inventory-emblem');
+    // Controls and centered overlays have no adjacent name, even if the card has a caption.
+    const button = img.closest('.td2-growth .tree .node,.sd-play:has(.sd-badge)') ||
+      img.closest('[data-kind="photo"] .pg-main > .pg-cue')?.parentElement;
+    const cell = img.closest('.td2-st-core-icon')?.parentElement;
+    if (button || cell) {
+      const group = (button || cell).getBoundingClientRect();
+      const caption = button?.querySelector(':scope.core > span')?.getBoundingClientRect();
+      const dy = center(group)-(box.top+(caption||box).bottom)/2;
+      if (cell) {
+        const glyphs = [...cell.querySelectorAll(':scope > :is(.td2-st-label,strong)')].flatMap(e=>{
+          const range=document.createRange();
+          range.selectNodeContents(e);
+          return [...range.getClientRects()].filter(r=>r.width && r.height);
+        });
+        const gap = box.left-Math.max(...glyphs.map(r=>r.right));
+        if (!glyphs.length || gap<3) result.boxes.push(['cell',name,gap]);
+      }
+      if (Math.abs(dy)>2 || button && Math.abs(midX(group)-midX(box))>2 ||
+          caption && (Math.abs(midX(caption)-midX(box))>2 || caption.top-box.bottom<3))
+        result.boxes.push(['center',name,dy,midX(group)-midX(box)]);
+      count(result.components, name+'/center');
+      continue;
+    }
+    const art = img.closest('.td2-navbox-slot-watermark,.g-pic,.td2-weapon-art-image,.td2-weapon-skin-art,.td2-home-scene,.td2-home-season-art,.td2-home-news-art,.td2-skill-banner,.td2-talent-icon,.inventory-emblem,' +
+      '.td2-st-keyart,.td2-st-poster,.td2-st-banner,.sd-dossier,.pg-photo,.sd-face :is(.sd-single,.sd-picture)');
     if (art) { count(result.unpaired,art.matches('.g-pic')?'g-pic':art.classList[0]); continue; }
     const pair = adjacent(img,box);
     if (!pair) { count(result.unpaired,name+'/'+(img.closest('.'+name)?.parentElement?.classList[0] || '-')); continue; }
@@ -124,6 +175,13 @@ function measure(scope) {
   for (const e of root.querySelectorAll('.td2-inspector .td2-row-label,.a-bonus-row .cnt')) {
     if (!visible(e)) continue;
     const value = e.nextElementSibling;
+    if (e.matches('.a-bonus-row .cnt') && value.querySelector('.td2-talent-detail') && matchMedia('(max-width:520px)').matches) {
+      const a = e.getBoundingClientRect(), b = value.getBoundingClientRect();
+      if (getComputedStyle(e).fontSize!=='14px' || Math.abs(a.left-b.left)>1 ||
+          Math.abs(a.width-b.width)>1 || Math.abs(b.top-a.bottom-10)>1)
+        result.boxes.push(['stacked label',e.textContent,b.left-a.left,b.top-a.bottom]);
+      continue;
+    }
     const walker = document.createTreeWalker(value,NodeFilter.SHOW_TEXT);
     const first = node => node?.nodeType===3 && node.data.trim() && rects(node)[0];
     let line;
@@ -154,6 +212,34 @@ async function run() {
       '<div class="td2-item" style="gap:0"><img alt="">贴字</div>');
     const check = await control.evaluate(measure,'body');
     assert.deepEqual(check.failures.map(x=>x.text),['偏移','贴字']);
+    await control.setContent('<style>.td2-navbox-card{display:flex;align-items:center;gap:7px}img{width:58px;height:46px}' +
+      'strong,small{display:block;line-height:20px}</style><div id="td2-equipment-query">' +
+      [0,6].map(y=>'<div class="td2-navbox-card"><img style="transform:translateY('+y+'px)">' +
+        '<span class="rowtitle"><strong>火种</strong><small>霰弹枪</small></span></div>').join('')+'</div>');
+    const stacked = await control.evaluate(measure,'body');
+    assert.equal(stacked.paired,2);
+    assert.deepEqual(stacked.failures.map(x=>[x.text,x.dy]),[['火种霰弹枪',6]]);
+    await control.setContent('<style>.td2-skill-tab{display:grid;justify-items:center;gap:6px}img{display:block;width:40px;height:40px}</style>' +
+      '<div class="td2-inspector"><div class="td2-skill-tabs">' +
+      ['none','translateX(5px)','translateY(2px)'].map(transform=>
+        '<div class="td2-navbox-card td2-skill-tab"><span class="td2-navbox-icon"><img style="transform:'+transform+'"></span>' +
+        '<span class="td2-navbox-name">前锋</span></div>').join('')+'</div></div>');
+    const tabs = await control.evaluate(measure,'body');
+    assert.equal(tabs.paired,3);
+    assert.deepEqual(tabs.failures.map(x=>[x.text,x.dy]),[['前锋',5]]);
+    assert.deepEqual(tabs.boxes,[['stack','前锋',4,6]]);
+    await control.setContent('<style>.node{width:80px;height:80px;display:grid;place-items:center;position:relative}' +
+      'img{width:54px;height:54px}small{position:absolute;bottom:-4px}</style><div class="td2-growth"><div class="tree">' +
+      [0,7].map(x=>'<button class="node"><img style="transform:translateX('+x+'px)"><small>3 阶</small></button>').join('')+'</div></div>');
+    const nodes = await control.evaluate(measure,'body');
+    assert.equal(nodes.boxes.length,1);
+    assert.equal(nodes.boxes[0][3],-7);
+    await control.setViewportSize({width:375,height:750});
+    await control.setContent('<style>.a-bonus-row{display:grid;gap:10px}.cnt{font-size:14px}</style>' +
+      [0,6].map(x=>'<div class="a-bonus-row"><div class="cnt">4+ 件</div><div style="transform:translateX('+x+'px)">' +
+        '<div class="td2-talent-detail">间接传播</div></div></div>').join(''));
+    const narrow = await control.evaluate(measure,'body');
+    assert.deepEqual(narrow.boxes,[['stacked label','4+ 件',6,10]]);
     await control.close();
     const sim = await preview(path.resolve(simulator));
     server = sim.server;

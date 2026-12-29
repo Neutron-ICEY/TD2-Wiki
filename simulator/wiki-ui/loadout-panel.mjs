@@ -1,8 +1,9 @@
 import {buildEquippedPrototype, equippedTalentUids, linkedWhiplash, weaponDestination, slotGearItem, slotWeaponModel} from './prototype-state.mjs';
 import {grantOptions, slotNames, weaponSlots} from '../catalog.mjs';
+import {inputValue, MAX_EXPERTISE, modifierMinimum, percent, rollLimits} from '../numeric.mjs';
 import {
   defaultGear, defaultWeapon, equippedModel, fittingMods, gearModOptions,
-  gearRollSlots, negotiatorMarkCap, resolveFighter, weaponRollSlots,
+  gearRollSlots, negotiatorMarkCap, resolveFighter, weaponExpertise, weaponRollSlots,
 } from '../loadout.mjs';
 import {pickerArt} from '../../ui/calculators/picker-art.mjs';
 import {fetchData} from './platform.mjs';
@@ -18,7 +19,7 @@ import {
   QUALITY_NAMES, STAT_LABELS, TALENT_INLINE_PARAMS, WEAPON_SOCKET_NAMES, assetUrl, attributeColor, badge, buildColorValue, editorChoice, editorRow, equipmentRollEditor, el, rollIconKey, socketField, talentSlot, findSpecWeaponTier3,
   fmt, fmtPct, formatEquipmentAttribute, gearIconUrl, gearQualityKey, isNamedItemTalent,
   isSpecWeaponDamageNode, renderTalentTooltip, specDisplayName, syncSpecWeaponNode, talentIconUrl,
-  rangeControl, setRangeValue, stripHtml, uiIconUrl, weaponQualityKey,
+  numberInput, numberRange, stripHtml, uiIconUrl, weaponQualityKey,
 } from './ui-helpers.mjs';
 import {fullWatch} from './presets-loadout.mjs';
 import {
@@ -125,9 +126,7 @@ function smartSwapGear(catalog, oldPiece, newUid) {
     if (match) {
       const r = db.rollRules[match.rule];
       usedIds.add(r.id);
-      const val = r.constant || r.granted != null
-        ? (r.granted ?? r.maximum)
-        : clamp(match.value, r.minimum ?? 0, Math.max(r.maximum, r.granted ?? 0));
+      const val = inputValue(match.value, rollLimits(r, catalog.prototypes));
       assigned[i] = {rule: match.rule, value: val};
     } else {
       const fallback = options.find(k => !usedIds.has(db.rollRules[k]?.id)) ?? options[0];
@@ -145,7 +144,7 @@ function smartSwapGear(catalog, oldPiece, newUid) {
 
 function smartSwapWeapon(catalog, oldWeapon, newWeaponDef, specUid = null) {
   const next = defaultWeapon(catalog, newWeaponDef);
-  next.expertise = oldWeapon ? (oldWeapon.expertise ?? 30) : 30;
+  if (weaponExpertise(catalog, newWeaponDef.uid)) next.expertise = oldWeapon?.expertise ?? MAX_EXPERTISE;
   if (!oldWeapon) return next;
   const rollSlots = weaponRollSlots(catalog, newWeaponDef);
   if (rollSlots.length >= 3 && oldWeapon.rolls?.[2]) {
@@ -155,7 +154,7 @@ function smartSwapWeapon(catalog, oldWeapon, newWeaponDef, specUid = null) {
     if (match) {
       next.rolls[2] = {
         id: match.id,
-        value: match.constant || match.granted != null ? (match.granted ?? match.maximum) : clamp(oldThird.value, match.minimum ?? 0, match.maximum),
+        value: inputValue(oldThird.value, rollLimits(match, catalog.prototypes)),
       };
     }
   }
@@ -194,6 +193,55 @@ export function resolveBuildSafe(catalog, build, slot = build.active ?? 'primary
   return resolveFighter(catalog, prepared, slot);
 }
 
+function noteEditor({build, manifest, onNoteChange}) {
+  let initial;
+  const input = el('input', {
+    type: 'text', className: 'build-note-input', hidden: true, 'aria-label': '配装备注',
+    placeholder: '填写备注，留空时显示当前武器名称',
+    onBlur: () => close(true, true),
+    onKeydown: event => {
+      if (event.isComposing || !['Enter', 'Escape'].includes(event.key)) return;
+      event.preventDefault();
+      event.stopPropagation();
+      close(event.key === 'Enter');
+      button.focus({preventScroll: true});
+    },
+  });
+  const button = el('button', {
+    type: 'button', className: 'build-note-trigger' + (build.note?.trim() ? ' has-note' : ''),
+    title: '编辑配装备注', 'aria-label': '编辑配装备注', 'aria-expanded': 'false',
+    style: {'--note-icon': 'url("' + uiIconUrl(manifest, 'note') + '")'},
+    onPointerdown: event => { if (!input.hidden) event.preventDefault(); },
+    onClick: () => {
+      if (!input.hidden) { close(true); return; }
+      input.value = (build.note ?? '').replace(/[\r\n]+/g, ' ');
+      initial = input.value;
+      input.hidden = false;
+      button.setAttribute('aria-expanded', 'true');
+      input.focus({preventScroll: true});
+    },
+  });
+  function collapse() {
+    if (button.getAttribute('aria-expanded') === 'true') return;
+    // Keep the pressed control below the editor under the pointer until release.
+    if (input.isConnected && input.parentElement.matches(':active')) requestAnimationFrame(collapse);
+    else input.hidden = true;
+  }
+  function close(save, blur = false) {
+    if (button.getAttribute('aria-expanded') !== 'true') return;
+    button.setAttribute('aria-expanded', 'false');
+    if (blur) collapse();
+    else input.hidden = true;
+    const note = input.value.trim();
+    if (!save || input.value === initial || note === (build.note ?? '')) return;
+    if (note) build.note = note;
+    else delete build.note;
+    button.classList.toggle('has-note', !!note);
+    onNoteChange(build);
+  }
+  return [button, input];
+}
+
 export function renderLoadoutPanel(container, ctx) {
   const {catalog, manifest, build, prepareBuild, onMutate, openDrawer} = ctx;
   const frag = document.createDocumentFragment();
@@ -213,7 +261,7 @@ export function renderLoadoutPanel(container, ctx) {
     onChange: () => {
       const next = nameInput.value.trim();
       if (next && next !== build.id) ctx.onRename(next);
-      else nameInput.value = build.id;
+      nameInput.value = build.id;
     },
   });
 
@@ -231,7 +279,7 @@ export function renderLoadoutPanel(container, ctx) {
         colorPopover.hidden = true;
         colorBtn.setAttribute('aria-expanded', 'false');
         ctx.onColorChange?.(preset.key);
-        colorBtn.style.setProperty('--swatch-color', preset.value);
+        identity.style.setProperty('--swatch-color', preset.value);
         colorPopover.querySelectorAll('.build-color-swatch').forEach((btn, i) => {
           const active = BUILD_COLOR_PRESETS[i].key === preset.key;
           btn.classList.toggle('active', active);
@@ -250,7 +298,6 @@ export function renderLoadoutPanel(container, ctx) {
     'aria-label': '选择配装主题色',
     'aria-haspopup': 'menu',
     'aria-expanded': 'false',
-    style: {'--swatch-color': curColor},
     onClick: ev => {
       ev.stopPropagation();
       const opening = colorPopover.hidden;
@@ -269,12 +316,15 @@ export function renderLoadoutPanel(container, ctx) {
     },
   });
   const colorWrap = el('div', {className: 'build-color-picker'}, colorBtn, colorPopover);
+  const [noteButton, noteInput] = noteEditor(ctx);
+  const identity = el('div', {className: 'build-identity-bar', style: {'--swatch-color': curColor}},
+    nameInput, noteButton, colorWrap);
 
   const equipmentSec = el('section', {className: 'hud-section'},
     el('div', {className: 'hud-sec-head'},
       el('h2', {className: 'hud-sec-title'}, '装备配置'),
     ),
-    el('div', {className: 'build-identity-bar'}, nameInput, colorWrap),
+    identity, noteInput,
   );
 
   if (resolveErr) {
@@ -859,13 +909,13 @@ function renderBonusesAndTalentsSection(container, ctx, fighter) {
       const paramCfg = TALENT_INLINE_PARAMS[def.adapter];
       if (paramCfg && isEnabled) {
         const curV = build.talentParameters?.[def.adapter] ?? paramCfg.defaultVal;
-        const num = el('input', {
-          type: 'number', min: paramCfg.min, max: paramCfg.max, step: paramCfg.step, value: curV,
+        const {label, min, max, step} = paramCfg;
+        const num = numberInput({
+          'aria-label': label, min, max, step, value: curV,
           style: {width: '62px', minHeight: '24px', fontSize: '12px'},
-          onChange: () => {
-            (build.talentParameters ??= {})[def.adapter] = clamp(Number(num.value) || 0, paramCfg.min, paramCfg.max);
-            onTalentChange();
-          },
+        }, next => {
+          (build.talentParameters ??= {})[def.adapter] = next;
+          onTalentChange();
         });
         ctrlNodes.push(el('span', {className: 'muted'}, paramCfg.label), num);
       }
@@ -961,25 +1011,17 @@ function renderExtraOverridesSection(container, ctx) {
   for (const def of EXTRA_OVERRIDE_DEFS) {
     const source = '补正 · ' + def.label;
     const existing = (build.modifiers ?? []).find(m => m.source === source && m.stat === def.stat);
-    const valPct = existing ? Number((existing.value * 100).toFixed(2)) : 0;
-    const inp = el('input', {
-      type: 'number',
-      step: 1,
-      min: def.stat === 'rpmBonus' ? -90 : -100,
-      'aria-label': def.label,
-      value: valPct,
+    const valPct = percent(existing?.value ?? 0);
+    const min = modifierMinimum(def.stat);
+    const inp = numberInput({
+      'aria-label': def.label, min: min == null ? undefined : percent(min), value: valPct,
       className: valPct !== 0 ? 'is-nonzero' : '',
-      onChange: () => {
-        const raw = Number(inp.value) || 0;
-        const clamped = def.stat === 'rpmBonus' ? Math.max(-90, raw)
-          : def.stat === 'augmentEfficiency' ? Math.max(-100, raw) : raw;
-        if (clamped === valPct) return;
-        build.modifiers = (build.modifiers ?? []).filter(m => !(m.source === source && m.stat === def.stat));
-        if (clamped !== 0) {
-          build.modifiers.push({source, stat: def.stat, scope: def.scope, op: 'add', value: clamped / 100});
-        }
-        onMutate(true);
-      },
+    }, next => {
+      build.modifiers = (build.modifiers ?? []).filter(m => !(m.source === source && m.stat === def.stat));
+      if (next !== 0) {
+        build.modifiers.push({source, stat: def.stat, scope: def.scope, op: 'add', value: percent(next, -2)});
+      }
+      onMutate(true);
     });
     fGrid.append(el('div', {className: 'field' + (def.highlight ? ' field-highlight' : '')},
       el('label', {}, def.label),
@@ -1011,7 +1053,7 @@ function renderStatSummarySection(container, ctx, fighter) {
   }
   const grants = ctx.teamPanel ? collectTeamContributions(build, ctx.talentStatus, fighter.controls) : [];
   const changes = {};
-  let amp = 1 + (fighter.sums?.amplifiedDamage ?? 0);
+  let amp = Math.max(0, 1 + (fighter.sums?.amplifiedDamage ?? 0));
   for (const {stat, value} of grants) {
     if (stat === 'amplifiedDamage') amp *= 1 + value;
     else changes[stat] = (changes[stat] ?? 0) + value;
@@ -1058,8 +1100,8 @@ function renderStatSummarySection(container, ctx, fighter) {
     headshotDamage: ['爆头伤害', fmtPct(p.headshotDamage), ''],
     range: ['有效射程', p.range ? `${fmt(p.range.optimal, 0)}m / ${fmt(p.range.long, 0)}m` : '—', ''],
     outOfCover: ['对离开掩体目标的伤害', fmtPct(tb.outOfCover + (changes.outOfCoverDamage ?? 0)), ''],
-    armor: ['对装甲的伤害', fmtPct(tb.ordinaryArmor), ''],
-    health: ['生命值伤害', fmtPct(tb.health), ''],
+    armor: ['对装甲的伤害', fmtPct(Math.max(-1, tb.ordinaryArmor)), ''],
+    health: ['生命值伤害', fmtPct(Math.max(-1, tb.health)), ''],
     amplifier: ['独立增伤补正', `${ampExtra >= 0 ? '+' : ''}${fmtPct(ampExtra)}`, ampExtra !== 0 ? 'accent' : ''],
   };
 
@@ -1360,22 +1402,18 @@ function renderWeaponAttributesEditor(body, ctx, slot, entry, w, redraw, proto) 
     ),
   );
 
-  // Expertise
-  const expNum = el('input', {
-    type: 'number', 'aria-label': '武器专精等级数值', min: 0, max: 30, step: 1, value: entry.expertise ?? 0,
-    onChange: () => { entry.expertise = clamp(Math.round(Number(expNum.value) || 0), 0, 99); expNum.value = entry.expertise; setRangeValue(expRange, entry.expertise); onMutate(true); },
-  });
-  const expRange = rangeControl({
-    'aria-label': '武器专精等级', min: 0, max: 30, step: 1, value: Math.min(30, entry.expertise ?? 0),
-    onInput: () => { entry.expertise = Number(expRange.value); expNum.value = entry.expertise; onMutate(true); },
-  });
+  const maxExpertise = weaponExpertise(catalog, w.uid) ? MAX_EXPERTISE : 0;
+  const [expNum, expRange] = numberRange({
+    label: '武器专精等级', min: 0, max: maxExpertise, step: 1, value: entry.expertise ?? 0, disabled: !maxExpertise,
+  }, next => { entry.expertise = next; onMutate(true); });
   attrSec.append(el('div', {className: 'roll-editor-row'},
     el('div', {className: 'roll-editor-top'},
       el('span', {}, '武器专精等级'),
       expNum,
     ),
     expRange,
-    el('div', {className: 'roll-range-meta'}, el('span', {}, '专精等级'), el('span', {}, '范围：0 – 30')),
+    el('div', {className: 'roll-range-meta'}, el('span', {}, '专精等级'),
+      el('span', {}, maxExpertise ? '范围：0 – ' + maxExpertise : '无对应精通数据')),
   ));
 
   // Weapon rolls
@@ -1384,10 +1422,7 @@ function renderWeaponAttributesEditor(body, ctx, slot, entry, w, redraw, proto) 
     const cur = entry.rolls?.[i];
     if (!options.length || !cur) return;
     const rowDef = options.find(o => o.id === cur.id) ?? options[0];
-    const isFixed = Boolean(rowDef.constant || rowDef.granted != null);
-    const minV = rowDef.minimum ?? 0;
-    const maxV = Math.max(rowDef.maximum ?? 0, rowDef.granted ?? 0);
-    const stepV = maxV > 20 ? 1 : 0.1;
+    const limits = rollLimits(rowDef, ctx.protoDb);
 
     const sel = el('select', {
       disabled: options.length <= 1,
@@ -1397,8 +1432,8 @@ function renderWeaponAttributesEditor(body, ctx, slot, entry, w, redraw, proto) 
       },
     }, ...options.map(o => el('option', {value: o.id, selected: o.id === cur.id}, o.name)));
     const icon = uiIconUrl(ctx.manifest, rollIconKey(true, db.weapons[w.uid].rolls[i].core));
-    attrSec.append(equipmentRollEditor({select: sel, icon, label: '武器词条 ' + (i + 1), min: minV, max: maxV, step: stepV,
-      range: `范围：${minV} – ${maxV}${rowDef.unit || ''}`, value: cur.value, fixed: isFixed, refresh: redraw,
+    attrSec.append(equipmentRollEditor({select: sel, icon, label: '武器词条 ' + (i + 1), ...limits,
+      range: `范围：${limits.min} – ${limits.max}${rowDef.unit || ''}`, value: cur.value,
       setValue: value => { cur.value = value; onMutate(true); }}));
   });
 
@@ -1576,10 +1611,7 @@ function renderGearAttributesEditor(body, ctx, slot, piece, item, redraw, proto)
     .filter(x => x.cur && x.rule)
     .sort((a, b) => (a.rule.core ? 0 : 1) - (b.rule.core ? 0 : 1) || a.i - b.i)
     .forEach(({options, i, cur, rule}) => {
-    const isFixed = Boolean(rule.constant || rule.granted != null);
-    const minV = rule.minimum ?? 0;
-    const maxV = Math.max(rule.maximum ?? 0, rule.granted ?? 0);
-    const stepV = rule.unit === 'number' ? 1 : 0.1;
+    const limits = rollLimits(rule, ctx.protoDb);
 
     const sel = el('select', {
       disabled: options.length <= 1,
@@ -1591,9 +1623,9 @@ function renderGearAttributesEditor(body, ctx, slot, piece, item, redraw, proto)
 
     const label = rule.core ? '主要属性' : '次要属性';
     const icon = uiIconUrl(ctx.manifest, rollIconKey(false, Boolean(rule.core), rule.core || attributeColor(ctx.protoDb, rule.uid)));
-    sec.append(equipmentRollEditor({select: sel, icon, label, min: minV, max: maxV, step: stepV, fixed: isFixed, refresh: redraw,
-      value: isFixed && rule.core === 'yellow' ? formatRoll(ctx.protoDb, rule.uid, cur.value, rule.unit) : cur.value,
-      range: `范围：${formatRoll(ctx.protoDb, rule.uid, minV, rule.unit)} – ${formatRoll(ctx.protoDb, rule.uid, maxV, rule.unit)}`,
+    sec.append(equipmentRollEditor({select: sel, icon, label, ...limits,
+      value: limits.fixed && rule.core === 'yellow' ? formatRoll(ctx.protoDb, rule.uid, cur.value, rule.unit) : cur.value,
+      range: `范围：${formatRoll(ctx.protoDb, rule.uid, limits.min, rule.unit)} – ${formatRoll(ctx.protoDb, rule.uid, limits.max, rule.unit)}`,
       setValue: value => { cur.value = value; onMutate(true); }}));
   });
 
@@ -1622,15 +1654,10 @@ function renderGearAttributesEditor(body, ctx, slot, piece, item, redraw, proto)
       );
       let numInp = null, slider = null;
       if (opt && mod) {
-        const stepV = opt.maximum > 100 ? 1 : 0.1;
-        numInp = el('input', {
-          type: 'number', 'aria-label': `插件 ${i + 1} 数值`, min: opt.minimum, max: opt.maximum, step: stepV, value: mod.value,
-          onChange: () => { mod.value = clamp(Number(numInp.value) || opt.minimum, opt.minimum, opt.maximum); numInp.value = mod.value; setRangeValue(slider, mod.value); onMutate(true); },
-        });
-        slider = rangeControl({
-          'aria-label': `插件 ${i + 1} · ${opt.name}`, min: opt.minimum, max: opt.maximum, step: stepV, value: mod.value,
-          onInput: () => { mod.value = Number(slider.value); numInp.value = mod.value; onMutate(true); },
-        });
+        [numInp, slider] = numberRange({
+          label: `插件 ${i + 1} · ${opt.name}`, numberLabel: `插件 ${i + 1} 数值`,
+          ...rollLimits(opt, ctx.protoDb), value: mod.value,
+        }, next => { mod.value = next; onMutate(true); });
       }
       const pool = opt && db.gearModPools.find(key => db.rollOptions[key + '/Orange'].some(row => row.id === opt.id));
       const rangeText = opt
@@ -1667,22 +1694,13 @@ function renderWatchDrawer(body, ctx) {
       const perPoint = def.writes?.[0]?.value ?? 0;
       const describe = points => `${def.name}（当前 +${(perPoint * points * 100).toFixed(1)}%）`;
       const caption = el('span', {}, describe(val));
-      const setRank = raw => {
-        const rank = clamp(Math.round(Number(raw) || 0), 0, 50);
+      const [numInp, slider] = numberRange({
+        label: def.name, numberLabel: def.name + '点数', min: 0, max: 50, step: 1, value: val,
+      }, rank => {
         build.watch ??= {};
         build.watch[uid] = rank;
-        numInp.value = rank;
-        setRangeValue(slider, rank);
         caption.textContent = describe(rank);
         onMutate(true);
-      };
-      const numInp = el('input', {
-        type: 'number', 'aria-label': def.name + '点数', min: 0, max: 50, step: 1, value: val,
-        onChange: () => setRank(numInp.value),
-      });
-      const slider = rangeControl({
-        'aria-label': def.name, min: 0, max: 50, step: 1, value: val,
-        onInput: () => setRank(slider.value),
       });
       body.append(el('div', {className: 'roll-editor-row'},
         el('div', {className: 'roll-editor-top'}, caption, numInp),
@@ -1980,15 +1998,16 @@ function renderQuickBatchTools(container, ctx) {
 
   const setAllExpertise = lv => {
     for (const slot of weaponSlots) {
-      if (build.weapons?.[slot]) build.weapons[slot].expertise = clamp(lv, 0, 30);
+      const model = slotWeaponModel(catalog, build, slot);
+      if (model && weaponExpertise(catalog, model.uid)) build.weapons[slot].expertise = clamp(lv, 0, MAX_EXPERTISE);
     }
     onMutate(true);
   };
 
   const setAllRollRatio = ratio => {
-    const scaleVal = (minV, maxV, isInt) => {
-      const raw = minV + (maxV - minV) * ratio;
-      return isInt ? Math.round(raw) : Number(raw.toFixed(1));
+    const scaleVal = row => {
+      const limits = rollLimits(row, protoDb);
+      return inputValue(limits.min + (limits.max - limits.min) * ratio, limits);
     };
     for (const slot of weaponSlots) {
       const entry = build.weapons?.[slot];
@@ -2008,7 +2027,7 @@ function renderQuickBatchTools(container, ctx) {
           const cur = entry.rolls?.[i];
           const def = cur && options.find(o => o.id === cur.id);
           if (!def || def.constant || def.granted != null) return;
-          cur.value = scaleVal(def.minimum ?? 0, def.maximum ?? 0, (def.maximum ?? 0) > 20);
+          cur.value = scaleVal(def);
         });
       }
     }
@@ -2028,12 +2047,12 @@ function renderQuickBatchTools(container, ctx) {
         for (const cur of piece.rolls ?? []) {
           const rule = cur && db.rollRules[cur.rule];
           if (!rule || rule.constant || rule.granted != null) continue;
-          cur.value = scaleVal(rule.minimum ?? 0, rule.maximum ?? 0, rule.unit === 'number');
+          cur.value = scaleVal(rule);
         }
       }
       for (const m of piece.mods ?? []) {
         const opt = m && modOpts.find(o => o.id === m.id);
-        if (opt) m.value = scaleVal(opt.minimum ?? 0, opt.maximum ?? 0, (opt.maximum ?? 0) > 100);
+        if (opt) m.value = scaleVal(opt);
       }
     }
     onMutate(true);
@@ -2133,7 +2152,7 @@ function renderQuickBatchTools(container, ctx) {
     el('div', {className: 'batch-tool-row'},
       el('span', {className: 'batch-tool-label'}, '武器专精'),
       el('div', {className: 'batch-tool-actions'},
-        ...[0, 15, 25, 30].map(lv => el('button', {
+        ...[0, 15, 25, MAX_EXPERTISE].map(lv => el('button', {
           type: 'button', className: 'hud-btn hud-btn-xs', onClick: () => setAllExpertise(lv),
         }, `${lv}级`)),
       ),

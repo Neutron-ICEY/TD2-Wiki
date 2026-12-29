@@ -126,6 +126,110 @@ async function checkPng(page) {
   for (const [width,height] of squares) assert.ok(width>0 && width===height,JSON.stringify(squares));
 }
 
+async function checkDragLifecycle(page,shot) {
+  const weapons = page.locator('.category', {hasText:'常规武器'});
+  await weapons.click();
+  await page.locator('.shelf .tile').evaluateAll(tiles => {
+    localStorage.setItem('td2-tier:v1:武器-normal',JSON.stringify([tiles.slice(0,80).map(t=>t.dataset.id)]));
+  });
+  await page.reload();
+  await weapons.click();
+  const cards = page.locator('.board .tile');
+  assert.equal(await cards.count(),80);
+  await page.evaluate(() => {
+    window.painted=[];
+    const draw=CanvasRenderingContext2D.prototype.drawImage;
+    CanvasRenderingContext2D.prototype.drawImage=function (image,...args) {
+      if (args.length===8) window.painted.push(image.src);
+      return draw.call(this,image,...args);
+    };
+  });
+  await page.locator('.preview').click();
+  await page.locator('dialog[open] img').evaluate(img=>img.decode());
+  assert.deepEqual(await page.evaluate(()=>window.painted),await cards.locator('img').evaluateAll(images=>images.map(img=>img.src)));
+  assert(await page.locator('dialog[open] img').evaluate(async img=>{
+    const root=img.closest('#td2-tier'), mark=document.createComment('');
+    const url=img.src, revoke=URL.revokeObjectURL;
+    let released=false;
+    URL.revokeObjectURL=value=>{ if (value===url) released=true; revoke(value); };
+    root.replaceWith(mark);
+    await new Promise(requestAnimationFrame);
+    URL.revokeObjectURL=revoke;
+    mark.replaceWith(root);
+    return released && !img.hasAttribute('src');
+  }));
+  await weapons.click();
+
+  await page.evaluate(()=>{
+    window.scrollTo(0,0);
+    document.addEventListener('pointerdown',e=>{window.testPointer=e.pointerId;},{once:true});
+  });
+  await cards.first().hover();
+  await page.mouse.down();
+  await cards.nth(2).hover();
+  const reads=await cards.nth(5).evaluate(async tile=>{
+    const rect=tile.getBoundingClientRect();
+    const target={pointerId:window.testPointer,clientX:rect.left+3,clientY:rect.top+15};
+    let total=0;
+    const measure=Element.prototype.getBoundingClientRect;
+    Element.prototype.getBoundingClientRect=function() {
+      if (this.matches('.slots .tile')) total++;
+      return measure.call(this);
+    };
+    for(let i=0;i<100;i++) dispatchEvent(new PointerEvent('pointermove',target));
+    const immediate=total;
+    await new Promise(requestAnimationFrame);
+    Element.prototype.getBoundingClientRect=measure;
+    return [immediate,total];
+  });
+  assert.deepEqual(reads,[0,6]);
+  await shot('drag');
+  await page.evaluate(()=>{
+    const scroll=window.scrollBy;
+    window.scrollCalls=0;
+    window.scrollBy=(...args)=>{ window.scrollCalls++; scroll(...args); };
+  });
+  await page.mouse.move(600, page.viewportSize().height-2);
+  await page.waitForFunction(()=>window.scrollCalls>2 && scrollY>0);
+  const stopped=await page.locator('#td2-tier').evaluate(async (old,html)=>{
+    const markup=document.createElement('template');
+    markup.innerHTML=html;
+    old.replaceWith(markup.content.querySelector('#td2-tier'));
+    const calls=window.scrollCalls;
+    for (let i=0;i<5;i++) await new Promise(requestAnimationFrame);
+    return calls===window.scrollCalls && !old.querySelector('.moving,.ghost,.cursor,.over');
+  },body);
+  assert(stopped);
+  await page.mouse.up();
+  await page.locator('.shelf .tile').first().waitFor();
+  const timers=await page.locator('#td2-tier').evaluate(async root=>{
+    const pending=new Map(), start=window.setTimeout, stop=window.clearTimeout;
+    window.setTimeout=(fn,ms,...rest)=>{
+      const id=start(fn,ms,...rest);
+      if (ms===2300 || ms===260) pending.set(id,ms);
+      return id;
+    };
+    window.clearTimeout=id=>{ pending.delete(id); stop(id); };
+    root.querySelector('.reset').click();
+    root.querySelector('.shelf .tile').dispatchEvent(new PointerEvent('pointerdown',{
+      pointerType:'touch',pointerId:42,isPrimary:true,bubbles:true
+    }));
+    const before=[...pending.values()];
+    const mark=document.createComment('');
+    root.replaceWith(mark);
+    await new Promise(requestAnimationFrame);
+    window.setTimeout=start;
+    window.clearTimeout=stop;
+    mark.replaceWith(root);
+    return [before,[...pending.values()]];
+  });
+  assert.deepEqual(timers,[[2300,260],[]]);
+  await page.locator('.shelf').waitFor();
+  assert.equal(await page.locator('.category').count(),9);
+  await page.locator('.shelf .tile').first().dragTo(page.locator('.lane .slots').nth(1));
+  assert.equal(await page.locator('.lane').nth(1).locator('.tile').count(),1);
+}
+
 async function run() {
   if (shots) fs.mkdirSync(shots);
   const browser = await launchChrome({chromiumSandbox: true});
@@ -230,7 +334,13 @@ async function run() {
     for (const category of await categories.all()) {
       await category.click();
       const images = page.locator('.shelf .tile img');
-      await images.evaluateAll(list => Promise.all(list.map(img => img.decode())));
+      assert(await images.evaluateAll(list => list.every(img => img.loading==='lazy')));
+      await images.evaluateAll(async list => {
+        for (let i=0;i<list.length;i+=5) {
+          list[i].scrollIntoView({block:'center'});
+          await Promise.all(list.slice(i,i+5).map(img=>img.decode()));
+        }
+      });
       counts.push(await images.count());
       assert.ok(counts.at(-1) > 0);
       const box = await tile.boundingBox();
@@ -321,6 +431,7 @@ async function run() {
     await tile.hover();
     await page.mouse.down();
     await first.hover();
+    await page.locator('.guide', {hasText:'我的排名'}).waitFor();
     assert.match(await page.locator('.guide').innerText(), /我的排名/);
     await page.keyboard.press('Escape');
     await page.mouse.up();
@@ -398,6 +509,7 @@ async function run() {
         return button.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2));
       }));
     }
+    await checkDragLifecycle(page,shot);
     assert.deepEqual(errors, []);
     console.log('Tier list passed', browser.version());
   } finally { await browser.close(); }

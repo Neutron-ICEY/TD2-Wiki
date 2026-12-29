@@ -277,7 +277,7 @@ local function mods(frame,r,level,entities)
         local uid=r.base_uid:lower()
         local entity=entities['weapon:'..uid]
         local base=entity and entity.weapons[1]
-        if base and base.kind=='normal' and base.image then
+        if base and (base.kind=='normal' or base.kind=='named') and base.image then
             local target=frame:expandTemplate{title='TD2页面地址',args={[1]='weapon-page-'..uid}}
             galleries=galleries..weaponGallery(frame,'武器原型',{base},galleryLevel,target)
         end
@@ -285,13 +285,14 @@ local function mods(frame,r,level,entities)
     if #out==0 then return galleries end
     return section('改造模块','<div class="td2-weapon-mods">'..table.concat(out)..'</div>'..galleries,level)
 end
-local function sources(frame,r,subject,data)
-    local headingTag=r.kind=='named' and 'h5' or 'h3'
+local function sources(frame,r,subject,data,queryId)
+    local shared=require('Module:TD2品牌投影')
+    local headingTag=r.kind=='named' and r.base_uid and 'h5' or 'h3'
     local function heading(label)
+        if r.kind~='signature' then label=shared.queryLink(frame,queryId,label) end
         return '<'..headingTag..' class="td2-source-heading">'..label..'</'..headingTag..'>'
     end
     local fact=data.acquisition[subject]
-    local shared=require('Module:TD2品牌投影')
     local equipment=heading('武器获取')..shared.acquisition({args={source_subject=subject}})
     if r.kind=='signature' then return equipment end
     local out={};local blueprintRows={}
@@ -402,7 +403,7 @@ function p.render(frame)
             end
         end
         local quality=(r.kind=='exotic' or r.kind=='signature') and 'exotic' or 'high_end'
-        local qualityName=r.kind=='signature' and '特有武器' or r.kind=='exotic' and '奇特' or named and '具名' or '顶级'
+        local qualityName=r.kind=='signature' and '特有武器' or r.kind=='exotic' and '奇特' or r.kind=='named' and '具名' or '顶级'
         local iconKey=r.kind=='signature' and signatureIcons[r.specialization.uid] or groupIcons[r.group]
         local typeIcon=frame:expandTemplate{title='TD2图标',args={['类别']='weapon',['键']=iconKey}}
         local english=mapping.english(r['装备名称'],r['英文原名'])
@@ -413,7 +414,7 @@ function p.render(frame)
         local sublevel=named and level or level+1
         local properties=section('核心数值',stats(r,entity.weapons[1])..namedStats(r,entity.weapons[1]),sublevel)..attributes(frame,r,sublevel)..section('天赋',talents(frame,r,effects,args),sublevel)..section('武器控制力',controls(frame,r)..charts(r),sublevel)..section('伤害递减',range(r),sublevel)..mods(frame,r,sublevel,data.entities)
         out[#out+1]=named and properties or section('武器属性',properties,level)
-        out[#out+1]=section('制作与获取',sources(frame,r,named and r.stable_id or id,data),level)
+        out[#out+1]=section('制作与获取',sources(frame,r,r.kind=='named' and r.stable_id or id,data,named and r.stable_id or id),level)
         out[#out+1]=section('分解产物',dismantling(frame,r),level)
         if not sharedExpertise then out[#out+1]=section('专精',expertise(frame,r),level) end
         out[#out+1]='</div>'

@@ -361,7 +361,7 @@ def formal_resource_titles(root):
                         row.get('candidate_sha256',row['content_hash']).startswith(match[2]),
                         'Invalid immutable atlas baseline: '+name)
                 titles.add(title_key(row['title'],2300))
-    for key in ("tier_list", "tier_range"):
+    for key in ("tier_list", "tier_range", "equipment_query", "weapon_plots", "equipment_recipes"):
         if key in naming:
             titles.add(title_key(naming[key]["title"], 2300))
     titles.update(title_key(naming[role + "_title"], 2300) for role in ("runtime", "entry"))

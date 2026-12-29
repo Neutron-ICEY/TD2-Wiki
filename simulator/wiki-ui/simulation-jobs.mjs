@@ -1,4 +1,6 @@
 import {readConfiguration} from '../configuration.mjs';
+import {MAX_DISTANCE_M} from '../numeric.mjs';
+import {number} from '../contracts.mjs';
 import {createLoadoutJobs, normalizeTeam, standardTalentModes} from './loadout-jobs.mjs';
 import {CONDITIONAL_TALENT_ENV, FIXED_DURATION_US, FIXED_SEED, isNonDpsTalent} from './ui-helpers.mjs';
 
@@ -23,6 +25,7 @@ export function createSimulationJobs(catalog, talentStatus) {
   /** Build effective scenario applying fixed 60s duration, deterministic expected mode, permanent team buffs, and enabled conditional talent env. */
   function prepareScenario(rawScenario, build, talentParameters, team) {
     const s = structuredClone(rawScenario);
+    number(s.distanceM, '交战距离', 0, MAX_DISTANCE_M);
     s.durationUs = FIXED_DURATION_US;
     s.seed = FIXED_SEED;
     s.autoReload = true;

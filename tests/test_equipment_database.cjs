@@ -56,8 +56,10 @@ test('new field baseline preserves existing corrections; genuinely new records i
   const extra={target:{field:'英文原名'},value:'Native English',semantic:'Native English'};incoming.units.push(extra);
   const result=plan({schema_version:1,entities:[incoming]},first.baseline,()=>raw,first.database);
   assert.equal(result.database.entities[id].fields.英文原名,db.entities[id].fields.英文原名);
+  assert.deepEqual(result.initialDifferences,[{entity:id,target:extra.target,current:db.entities[id].fields.英文原名,projected:extra.value}]);
   incoming.units.at(-1).value='Changed English';incoming.units.at(-1).semantic='Changed English';
   const changed=plan({schema_version:1,entities:[incoming]},result.baseline,()=>raw,result.database);assert.equal(changed.database.entities[id].fields.英文原名,'Changed English');
+  assert.deepEqual(changed.initialDifferences,[]);
   const added=structuredClone(incoming.units[0]);added.target.records[0].id.效果ID='new_effect';incoming.units.push(added);
   const next=plan({schema_version:1,entities:[incoming]},changed.baseline,()=>raw,changed.database);
   assert.equal(next.pages[0].raw,raw);assert(next.database.entities[id].effects.some(r=>r.效果ID==='new_effect'));assert.deepEqual(next.database.entities[id].slots,db.entities[id].slots);

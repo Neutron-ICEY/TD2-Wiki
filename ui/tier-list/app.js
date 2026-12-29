@@ -1,8 +1,9 @@
 let listeners;
-document._td2BrandSetsRuntime.mountTierList = function (root) {
-  if (listeners) listeners.abort();
-  listeners = new AbortController();
-  const {signal} = listeners;
+document._td2BrandSetsRuntime.mountTierList = function (root, lifetime) {
+  listeners?.abort();
+  const controller = listeners = new AbortController();
+  const {signal} = controller;
+  lifetime?.addEventListener('abort', () => controller.abort(), {once:true});
   const {tabs, fit, logo, index: searchIndex} = catalog;
   const imageUrl = name => mw.util.getUrl('Special:FilePath/' + name);
   root.insertAdjacentHTML('beforeend', layout);
@@ -44,6 +45,7 @@ document._td2BrandSetsRuntime.mountTierList = function (root) {
   }
 
   function status(text) {
+    if (signal.aborted || !root.isConnected) return;
     const toast = $('.tl-toast');
     toast.textContent = text;
     toast.hidden = false;
@@ -113,7 +115,7 @@ document._td2BrandSetsRuntime.mountTierList = function (root) {
     render();
   }
 
-  function tile(card) {
+  function tile(card, lazy = false) {
     const btn = el('button', 'tile g-tile');
     if (tab.weapon) btn.classList.add('weapon');
     if (tab.named) btn.classList.add('named');
@@ -124,6 +126,7 @@ document._td2BrandSetsRuntime.mountTierList = function (root) {
     const img = el('img', '');
     img.alt = '';
     img.draggable = false;
+    if (lazy) img.loading = 'lazy';
     img.src = imageUrl(card.icon);
     const name = displayName(card);
     if (name.replace(/[^\x00-\xff]/g, 'xx').length > 12) btn.classList.add('long');
@@ -154,7 +157,7 @@ document._td2BrandSetsRuntime.mountTierList = function (root) {
       const cards = matches.filter(c => c.slot === slot);
       if (!cards.length) continue;
       const grid = el('div', 'td2-navbox-grid');
-      grid.append(...cards.map(tile));
+      grid.append(...cards.map(card => tile(card, true)));
       if (slot) {
         const section = el('section', 'td2-navbox-slot-group');
         section.append(el('h3', 'td2-navbox-slot-label', slot), grid);
@@ -281,7 +284,7 @@ document._td2BrandSetsRuntime.mountTierList = function (root) {
     if (draft.history.length) commit(draft.history.pop(), true);
   };
 
-  let blockClick = false;
+  let blockClick = false, clickTimer;
   $('.workspace').addEventListener('click', e => {
     if (blockClick) { e.preventDefault(); return; }
     const tile = e.target.closest('.tile');
@@ -318,19 +321,34 @@ document._td2BrandSetsRuntime.mountTierList = function (root) {
     if (!zone) return {};
     if (zone.dataset.zone === 'pool') return {zone};
     const slots = zone.querySelector('.slots');
-    const tiles = [...slots.children];
-    if (!tiles.length) return {zone};
-    const line = tiles.map(t => ({t, box:t.getBoundingClientRect()}));
-    const next = line.find(({box:b}) => y < b.top - 4 || (y <= b.bottom + 4 && x < b.left + b.width/2));
-    const {box} = next || line.at(-1);
-    return {zone, before:next?.t.dataset.id, left:(next ? box.left : box.right + 8) - 5, top:box.top, height:box.height};
+    let box;
+    for (const tile of slots.children) {
+      box = tile.getBoundingClientRect();
+      if (y < box.top - 4 || (y <= box.bottom + 4 && x < box.left + box.width/2)) {
+        return {zone, before:tile.dataset.id, left:box.left - 5, top:box.top, height:box.height};
+      }
+    }
+    return box ? {zone, left:box.right + 3, top:box.top, height:box.height} : {zone};
+  }
+
+  function queuePoint() {
+    if (drag?.ghost && drag.frame == null) drag.frame = requestAnimationFrame(point);
   }
 
   function point() {
+    if (!drag?.ghost) return;
+    if (!root.isConnected || !drag.tile.isConnected) return cancelDrag();
+    drag.frame = null;
     const {x, y, ghost, cursor} = drag;
+    const dy = y < 50 ? -Math.min(18,(50-y)/3) : y > innerHeight-50 ? Math.min(18,(y-innerHeight+50)/3) : 0;
+    if (dy) {
+      const previous = window.scrollY;
+      window.scrollBy(0, dy);
+      if (window.scrollY !== previous) queuePoint();
+    }
+    const place = hit(x, y);
     ghost.style.left = x + 'px';
     ghost.style.top = y + 'px';
-    const place = hit(x, y);
     if (drag.zone !== place.zone || drag.before !== place.before) {
       dragGuide(place.zone?.dataset.zone, place.before);
       drag.before = place.before;
@@ -344,15 +362,8 @@ document._td2BrandSetsRuntime.mountTierList = function (root) {
     if (place.height) Object.assign(cursor.style, {left:place.left+'px', top:place.top+'px', height:place.height+'px'});
   }
 
-  function edgeScroll() {
-    if (!drag?.ghost) return;
-    const {y} = drag;
-    const dy = y < 50 ? -Math.min(18,(50-y)/3) : y > innerHeight-50 ? Math.min(18,(y-innerHeight+50)/3) : 0;
-    if (dy) { window.scrollBy(0, dy); point(); }
-    drag.frame = requestAnimationFrame(edgeScroll);
-  }
-
   function begin() {
+    if (!root.isConnected || !drag?.tile.isConnected) return cancelDrag();
     const {tile, pointer} = drag;
     try { tile.setPointerCapture(pointer); } catch { cancelDrag(); return; }
     const ghost = tile.cloneNode(true);
@@ -366,8 +377,7 @@ document._td2BrandSetsRuntime.mountTierList = function (root) {
     drag.zone = null;
     drag.cursor = el('div', 'cursor');
     $('.td2-inspector').append(ghost, drag.cursor);
-    point();
-    edgeScroll();
+    queuePoint();
   }
 
   function cancelDrag() {
@@ -375,13 +385,13 @@ document._td2BrandSetsRuntime.mountTierList = function (root) {
     const active = drag;
     drag = null;
     clearTimeout(active.timer);
-    cancelAnimationFrame(active.frame);
+    if (active.frame != null) cancelAnimationFrame(active.frame);
     active.tile.classList.remove('moving');
     if (active.tile.hasPointerCapture(active.pointer)) active.tile.releasePointerCapture(active.pointer);
     active.ghost?.remove();
     active.cursor?.remove();
     active.zone?.classList.remove('over');
-    if (active.ghost) selectionGuide();
+    if (active.ghost && root.isConnected && !signal.aborted) selectionGuide();
   }
 
   $('.workspace').addEventListener('pointerdown', e => {
@@ -389,11 +399,13 @@ document._td2BrandSetsRuntime.mountTierList = function (root) {
     if (!tile || !e.isPrimary || e.button !== 0 || drag) return;
     drag = {tile, pointer:e.pointerId, x:e.clientX, y:e.clientY, touch:e.pointerType === 'touch'};
     if (drag.touch) drag.timer = setTimeout(begin, 260);
-  });
+  }, {signal});
   root.addEventListener('touchmove', e => {
     if (drag?.ghost && e.cancelable) e.preventDefault();
-  }, {passive:false});
-  root.addEventListener('contextmenu', e => { if (drag?.touch) e.preventDefault(); });
+  }, {passive:false, signal});
+  root.addEventListener('contextmenu', e => { if (drag?.touch) e.preventDefault(); }, {signal});
+  window.addEventListener('scroll', queuePoint, {passive:true, signal});
+  window.addEventListener('resize', queuePoint, {signal});
   window.addEventListener('pointermove', e => {
     if (e.pointerId !== drag?.pointer) return;
     if (!drag.ghost) {
@@ -403,7 +415,7 @@ document._td2BrandSetsRuntime.mountTierList = function (root) {
     }
     if (!drag) return;
     drag.x = e.clientX; drag.y = e.clientY;
-    point();
+    queuePoint();
   }, {signal});
   window.addEventListener('pointerup', e => {
     if (e.pointerId !== drag?.pointer) return;
@@ -412,7 +424,8 @@ document._td2BrandSetsRuntime.mountTierList = function (root) {
     const {zone, before} = hit(e.clientX, e.clientY);
     cancelDrag();
     blockClick = true;
-    setTimeout(() => { blockClick = false; }, 0);
+    clearTimeout(clickTimer);
+    clickTimer = setTimeout(() => { blockClick = false; }, 0);
     if (zone) move(tile.dataset.id, zone.dataset.zone, before);
   }, {signal});
   window.addEventListener('pointercancel', e => { if (e.pointerId === drag?.pointer) cancelDrag(); }, {signal});
@@ -528,23 +541,34 @@ document._td2BrandSetsRuntime.mountTierList = function (root) {
   }
 
   const snapshot = () => imageOf({tab, rows:draft.rows, items, labels:labels.slice()});
+  const previewImage = $('.paper img');
   let currentBlob, currentUrl;
   function preview(blob, fallback = false) {
+    if (signal.aborted || !root.isConnected) return;
     if (!dialog.open) {
       currentBlob = blob;
       currentUrl = URL.createObjectURL(blob);
-      $('.paper img').src = currentUrl;
+      previewImage.src = currentUrl;
       dialog.showModal();
       $('.paper').scrollTop = 0;
     }
     $('.fallback').hidden = !fallback;
     if (fallback) $('.fallback').textContent = '浏览器未允许直接复制。请右键或长按下图，选择“复制图片”。';
   }
-  dialog.addEventListener('close', () => {
-    $('.paper img').removeAttribute('src');
+  function clearPreview() {
+    if (!currentUrl) return;
+    previewImage.removeAttribute('src');
     URL.revokeObjectURL(currentUrl);
     currentUrl = currentBlob = null;
-  });
+  }
+  dialog.addEventListener('close', clearPreview, {signal});
+  signal.addEventListener('abort', () => {
+    cancelDrag();
+    clearTimeout(toastTimer);
+    clearTimeout(clickTimer);
+    if (dialog.open) dialog.close();
+    clearPreview();
+  }, {once:true});
   $('.tl-close').onclick = () => dialog.close();
   $('.preview').onclick = async () => {
     try { preview(await snapshot()); }

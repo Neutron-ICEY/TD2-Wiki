@@ -353,6 +353,22 @@ class SkillPagesTests(unittest.TestCase):
                     self.assertTrue(e['title'].startswith('技能/护盾/'))
             self.assertIn('反弹护盾',{e['title'] for e in entrances})
 
+    def test_skill_models_and_effects_require_their_own_admission(self):
+        for kind in ('mod','skin'):
+            data=copy.deepcopy(self.data)
+            families=data['families'].values()
+            row=(next(s for f in families for s in f['skins']) if kind=='skin' else
+                 next(m for f in families for slot in f['sockets'] for m in slot['mods'] if not m.get('availability')))
+            uid=row['uid']
+            policy=Admission.load(ROOT)
+            policy.reviews[uid]={'status':'excluded'}
+            with self.subTest(kind=kind),self.assertRaisesRegex(ValueError,'excluded: '+uid):
+                projection(data,self.registry['entries'],30,admission=policy)
+            row['uid']='A'*32
+            policy.legacy.add(row['uid'])
+            with self.subTest(kind=kind),self.assertRaisesRegex(ValueError,'pending: '+row['uid']):
+                projection(data,self.registry['entries'],30,admission=policy)
+
     def test_untranslated_skill_marker_and_historical_variant_anchor_follow_the_same_uid(self):
         data=copy.deepcopy(self.data)
         fkey='skill_family:'+self.families['护盾']['uid'].lower()
@@ -363,11 +379,12 @@ class SkillPagesTests(unittest.TestCase):
         old_fragment=old_english.replace(' ','_')
         review={'status':'live','version':'Y8S2','release_evidence':'正式服库存样本','name_status':'untranslated',
                 'name_guid':'A'*32,'english':old_english,'name_evidence':'原件对照'}
-        legacy=Admission.load(ROOT).legacy
+        policy=Admission.load(ROOT)
+        policy.reviews[v['uid']]=review
         v['name']['zh']=''
         registry=copy.deepcopy(self.registry)
         data_source=next(r['source'] for r in registry['entries'] if r['id']=='skill-data')
-        with patch('tools.skills.projection.Admission.load',return_value=Admission(legacy,{v['uid']:review})):
+        with patch('tools.skills.projection.Admission.load',return_value=policy):
             projected=generated(ROOT,data,registry)
         html=WikiSubset(ROOT,sources=projected).expand('{{技能信息|资料ID='+fkey+'}}',{})
         self.assertIn('id="'+old_fragment+'"',html)
@@ -377,7 +394,7 @@ class SkillPagesTests(unittest.TestCase):
         self.assertIn('暂用英文名的页面',html)
         v['name']['zh']=zh
         review.update(name_status='official',chinese=zh,legacy_anchors=[old_english])
-        with patch('tools.skills.projection.Admission.load',return_value=Admission(legacy,{v['uid']:review})):
+        with patch('tools.skills.projection.Admission.load',return_value=policy):
             corrected=generated(ROOT,data,registry)
         self.assertNotEqual(corrected[data_source],projected[data_source])
         html=WikiSubset(ROOT,sources=corrected).expand('{{技能信息|资料ID='+fkey+'}}',{})
@@ -387,7 +404,7 @@ class SkillPagesTests(unittest.TestCase):
         self.assertNotIn('暂用英文名的页面',html)
         review.update(status='pending')
         with self.assertRaisesRegex(ValueError,'Player catalog pending'):
-            projection(data,registry['entries'],30,admission=Admission(legacy,{v['uid']:review}))
+            projection(data,registry['entries'],30,admission=policy)
 
     def test_specialization_icon_sits_on_the_variant_head_card_and_navbox_links_the_index(self):
         fkey='skill_family:'+self.families['脉冲']['uid'].lower()

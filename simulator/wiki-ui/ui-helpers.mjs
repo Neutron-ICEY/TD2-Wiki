@@ -1,6 +1,7 @@
 import {slotWeaponModel} from './prototype-state.mjs';
 import {grantOptions} from '../catalog.mjs';
 import {describeTalent, weaponSupport} from '../mechanisms.mjs';
+import {attributeStep, inputValue, MAX_RELOAD_ENEMIES} from '../numeric.mjs';
 
 export const FIXED_SEED = 91;
 export const FIXED_DURATION_US = 60_000_000;
@@ -156,7 +157,7 @@ export const CONDITIONAL_TALENT_ENV = {
 
 /** Numeric-parameter DPS talents (shown alongside their single enable toggle). */
 export const TALENT_INLINE_PARAMS = {
-  chatterbox: {label: '装填时附近敌人数', condKey: 'nearbyEnemies', min: 0, max: 5, step: 1, defaultVal: 3},
+  chatterbox: {label: '装填时附近敌人数', condKey: 'nearbyEnemies', min: 0, max: MAX_RELOAD_ENEMIES, step: 1, defaultVal: 3},
   charge:     {label: '蓄力时间（秒）', condKey: 'chargeSeconds', min: 0, max: 3, step: 0.25, defaultVal: 2},
 };
 
@@ -290,6 +291,46 @@ export function rangeControl(props) {
   return slider;
 }
 
+// Only commit completed edits. A paired slider or map drag may change the fallback during focus.
+export function numberInput({value, min, max, step, ...props}, change) {
+  const current = typeof value === 'function' ? value : () => value;
+  const input = el('input', {type: 'number', min, max, step, value: current(), ...props});
+  // Free decimal fields retain their precision and still support native arrow keys.
+  function updateStep() {
+    const [mantissa, exponent = 0] = input.value.split(/e/i);
+    const digits = (mantissa.split('.')[1]?.length ?? 0) - Number(exponent);
+    input.step = digits > 0 ? '1e-' + digits : '1';
+  }
+  if (!step) {
+    updateStep();
+    input.addEventListener('input', updateStep);
+  }
+  input.addEventListener('change', () => {
+    const previous = current();
+    const next = Number.isFinite(input.valueAsNumber)
+      ? inputValue(input.valueAsNumber, {min, max, step}) : previous;
+    input.value = next;
+    if (!step) updateStep();
+    if (next === previous) return;
+    if (typeof value !== 'function') value = next;
+    change(next);
+  });
+  return input;
+}
+
+export function numberRange({label, numberLabel = label + '数值', value, min, max, step, disabled, style}, change) {
+  const number = numberInput({'aria-label': numberLabel, min, max, step, value: () => value, disabled, style},
+    next => { setRangeValue(slider, next); update(next); });
+  function update(next) {
+    value = next;
+    number.value = next;
+    change(next);
+  }
+  const slider = rangeControl({'aria-label': label, min, max, step, value, disabled,
+    onInput: () => update(slider.valueAsNumber)});
+  return [number, slider];
+}
+
 export function editorChoice(control, icon) {
   return el('div', {className: 'editor-choice'},
     icon ? el('img', {src: icon, alt: ''}) : null, control);
@@ -305,15 +346,7 @@ export function editorRow(controls, ...details) {
 }
 
 export function equipmentRollEditor({select, icon, label, range, min, max, value, step, fixed, setValue}) {
-  const number = el('input', {type: 'number', 'aria-label': label + '数值', min, max, step: 'any', value, disabled: fixed,
-    onChange: () => {
-      const next = Math.min(max, Math.max(min, Number(number.value) || 0));
-      number.value = next;
-      setRangeValue(slider, next);
-      setValue(next);
-    }});
-  const slider = rangeControl({'aria-label': label, min, max, step, value, disabled: fixed,
-    onInput: () => { number.value = slider.value; setValue(Number(slider.value)); }});
+  const [number, slider] = numberRange({label, min, max, value, step, disabled: fixed}, setValue);
   return editorRow([editorChoice(select, icon), number],
     fixed ? null : slider,
     el('div', {className: 'roll-range-meta'},
@@ -358,6 +391,23 @@ export function formatEquipmentAttribute(db, uid, raw) {
     return raw.toLocaleString('zh-CN', {maximumSignificantDigits: 7}) + unitSuffix.Seconds;
   }
   return value.toLocaleString('zh-CN', {minimumFractionDigits: key === 'SkillPowerFlatBonus' ? decimals : 0, maximumFractionDigits: decimals}) + (bonus === 'Percentage' ? '%' : unitSuffix[unit] ?? '');
+}
+
+export function prototypeRollValues(db, uid, range) {
+  const def = db.attributes[uid];
+  const display = raw => Number(formatEquipmentAttribute(db, uid, raw).replaceAll(',', '').replace(/[^0-9.+-]/g, ''));
+  const min = display(range.min), max = display(range.max), step = attributeStep(def);
+  function percentile(requested) {
+    const value = inputValue(requested, {min, max, step});
+    if (value >= max) return 1;
+    if (value <= min) return 0;
+    // Interpolation rounds to float32. Stay inside a one-sided display interval
+    // so e.g. an entered 12% cannot reopen as ceil(12.000001) = 13%.
+    const bias = def.rounding === 'Ceiling' ? -1 : def.rounding === 'Floor' ? 1 : 0;
+    const raw = (value + bias * Math.abs(value) * 2 ** -22) / (def.bonus === 'Percentage' ? 100 : 1);
+    return Math.max(0, Math.min(1, (raw - range.min) / (range.max - range.min)));
+  }
+  return {min, max, step, display, percentile};
 }
 
 export function fmt(n, digits = 0) {

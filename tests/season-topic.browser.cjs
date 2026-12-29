@@ -20,6 +20,7 @@ const details = {modifiers:'赛季改装',journey:'旅程任务',pass:'季票',m
 for (const [key,title] of Object.entries(details)) pages['season-y8s4-'+key]='Y8S4 锋矛覆灭 · '+title;
 const errors = [];
 const checks = [];
+const notices = new Set(Object.values(require('../data/seasons/updates.json')).flatMap(row=>row.notices.map(n=>n.url)));
 const activeSeason = '.td2-home-season-card:not(.td2-home-season-off)';
 const activeEvent = '.td2-home-story:not(.td2-home-event-off):not([aria-hidden=true])';
 const cardLink = ' .td2-home-card-link > a';
@@ -61,11 +62,11 @@ async function shot(page, name, fullPage=false) {
 async function shown(page) {
   return page.locator(activeEvent).getAttribute('aria-label');
 }
-async function linked(page, card, expected) {
+async function linked(page, card, expected, fragment='') {
   const node = page.locator(card);
   assert.equal(await node.locator('a').count(),1);
   assert.equal(await node.getAttribute('tabindex'),null);
-  assert.equal(await node.locator('a').getAttribute('href'), expected + '.html');
+  assert.equal(await node.locator('a').getAttribute('href'), expected + '.html' + fragment);
   await node.scrollIntoViewIfNeeded();
   const hit = await node.evaluate(el => {
     const bounds = el.getBoundingClientRect(), a = el.querySelector('a');
@@ -73,6 +74,60 @@ async function linked(page, card, expected) {
       a.contains(document.elementFromPoint(bounds.x + x*bounds.width, bounds.y + y*bounds.height)));
   });
   assert.deepEqual(hit,[true,true,true,true],card);
+}
+
+async function calendarLayout(browser) {
+  const context = await open(browser);
+  try {
+    const p = await context.newPage();
+    const columns = locator => locator.evaluate(node => {
+      const style = getComputedStyle(node);
+      return style.display === 'grid' ? style.gridTemplateColumns.split(' ').length : 0;
+    });
+    for (const [width,height] of [[1440,900],[390,844]]) {
+      await p.setViewportSize({width,height});
+      for (const name of ['event-index','season-y8s4-calendar','season-y8s3-calendar']) {
+        await p.mouse.move(0,0);
+        await navigate(p,name,'holiday');
+        assert.equal(await p.locator('.td2-season-topic.td2-control-palette.td2-event-topic').count(),1,name);
+        if (name==='season-y8s3-calendar') {
+          await p.locator('.sd-fold').click();
+          assert.equal(await p.locator('.td2-st-list .td2-st-entry:visible').count(),22);
+        } else {
+          assert.deepEqual(await currentCards(p),['极光','圣诞计划','x3 经验值活动']);
+          assert(await columns(p.locator('.td2-st-cards')) >= (width===1440 ? 3 : 2));
+          assert.equal(await columns(p.locator('.td2-st-month:visible').first()),width===1440 ? 2 : 1);
+          assert.equal(await columns(p.locator('.td2-st-day:visible').first()),2);
+          const polarCard = '.td2-st-card:visible:has(a[href="'+polar+'.html"])';
+          await linked(p,'.td2-st-card:visible:has(a[href$="#project"])',polar,'#project');
+          await linked(p,'.td2-st-card:visible:has(a[href$="#rotation-xp-x3"])','event-rotation','#rotation-xp-x3');
+          await linked(p,polarCard,polar);
+          const ratios=await p.locator('.td2-st-card:visible .td2-st-poster img').evaluateAll(images=>images.map(img=>{
+            const {width,height}=img.getBoundingClientRect();
+            return img.naturalWidth>0 && height>0 && Math.abs(width-.75*height)<1;
+          }));
+          assert.deepEqual(ratios,[true,true,true]);
+          const caption = p.locator(polarCard+' .td2-st-caption');
+          const before = await caption.boundingBox();
+          await p.locator(polarCard+' .td2-st-poster').evaluate(img => img.scrollIntoView({block:'center'}));
+          const poster = await p.locator(polarCard+' .td2-st-poster img').boundingBox();
+          await p.mouse.move(poster.x+poster.width/2, poster.y+poster.height/2);
+          await p.waitForFunction(el=>getComputedStyle(el).getPropertyValue('--rise').trim()==='1',
+            await p.locator(polarCard).elementHandle());
+          assert.equal(await caption.evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(255, 106, 19)');
+          if (width===1440) assert((await caption.boundingBox()).height>before.height);
+          if (name==='event-index') await shot(p,'event-hover-'+width);
+        }
+        const entry=p.locator('.td2-st-entry:visible').first();
+        assert.equal(await columns(entry),width===1440 ? 4 : 2);
+        if (name!=='event-index') {
+          await entry.evaluate(el=>el.scrollIntoView({block:'center'}));
+          await shot(p,'schedule-'+name+'-'+width);
+        }
+      }
+    }
+    checks.push('Calendar classes, live card grid, 3:4 posters, full-card links, hover and both seasons’ schedules at 1440 and 390 pixels');
+  } finally { await context.close(); }
 }
 
 async function navigation(browser) {
@@ -167,7 +222,7 @@ async function navigation(browser) {
     assert.equal(await q('.td2-st-hero .td2-st-season strong').innerText(),'沉重真相');
     const anniversary = 'season-10yearanniversary';
     const era = q('.td2-st-year .td2-st-era[id="10yearanniversary"]');
-    assert.equal(await q('.td2-st-year .td2-st-brief').count(),15);
+    assert.equal(await q('.td2-st-year .td2-st-brief').count(),16);
     assert.equal(await q('.td2-st-year .td2-st-brief :is(a,img)').count(),0);
     assert.equal(await era.evaluate(e=>e.closest('.td2-st-year').querySelector('h3 b').innerText),'7');
     assert.equal(await era.locator('a').innerText(),'周年纪念活动');
@@ -192,6 +247,64 @@ async function navigation(browser) {
     await q('.td2-st-tabs a[href="season-y8s4-calendar.html"]').click();
     await p.waitForURL(url(season+'-calendar'));
     checks.push('Real links, hit areas, keyboard, new tabs, named models, timeline, current switcher and season tabs');
+  } finally { await context.close(); }
+}
+
+async function seasonUpdates(browser) {
+  const context = await open(browser);
+  try {
+    const p = await context.newPage();
+    const q = s => p.locator(s);
+    const expanded = '.td2-st-toggle[aria-expanded=true]';
+    for (const width of [1440, 973, 390, 320]) {
+      await p.setViewportSize({width,height:850});
+      await p.goto(url('season-current')+'#y3s9');
+      await q('#y3s9 + .td2-st-sheet').waitFor();
+      assert.equal(await q('#y3s9 button').getAttribute('aria-expanded'),'true');
+      assert.equal(await q('#y3s9 + .td2-st-sheet .td2-st-new a').count(),5);
+      assert.equal(await q('#y3s8 + .td2-st-sheet .td2-st-log').count(),0);
+      assert.equal(await q('#y7s2 button').count(),0);
+      assert.equal(await q('#launch .td2-st-dates').innerText(),'2019.03.15 至 2020.03.03');
+      assert.equal(await q('#y2s1 .td2-st-dates').innerText(),'2020.03.10 至 06.23');
+      assert.equal(await q('#y2s2 .td2-st-dates').innerText(),'2020.06.23 至 09.22');
+      await p.evaluate(async()=>{
+        const topic=document.querySelector('.td2-season-topic'), marker=document.createComment('mount');
+        topic.replaceWith(marker);
+        await Promise.resolve();
+        marker.replaceWith(topic);
+        await Promise.resolve();
+        for(let i=0;i<3;i++) document._td2BrandSetsRuntime.init(document);
+      });
+      assert.equal(await q('.td2-st-toggle').count(),17);
+      await q('#y3s8').click({position:{x:10,y:13}});
+      assert.equal(await q(expanded).count(),1);
+      assert.match(p.url(),/#y3s8$/);
+      await p.keyboard.press('Escape');
+      assert.equal(await q(expanded).count(),0);
+      assert.equal(await q('#y3s8 button:focus').count(),1);
+      assert.equal(new URL(p.url()).hash,'');
+      await q('#y3s8 button').press('Enter');
+      assert.equal(await q('#y3s8 button').getAttribute('aria-expanded'),'true');
+      await q('#updates-y8s4 button').press('Space');
+      assert.match(p.url(),/#updates-y8s4$/);
+      assert.equal(await q(expanded).count(),1);
+      assert.equal(await q('#updates-y8s4 strong').innerText(),'Y8S4.1');
+      assert.equal(await q('#updates-y8s4 time').innerText(),'2026.12.16');
+      assert.equal(await q('#updates-y8s4 + .td2-st-sheet .td2-st-log a[target="_blank"][rel~="noopener"]').count(),2);
+      await p.reload();
+      await q('#updates-y8s4 + .td2-st-sheet').waitFor();
+      assert.equal(await q('#updates-y8s4 .td2-st-label').innerText(),'最近更新');
+      assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth===innerWidth),true);
+      await shot(p,'updates-'+width);
+      await p.goto(url('season-y7s2')+'#updates-y7s2');
+      assert.equal(await q('#updates-y7s2 .td2-st-label').innerText(),'最终版本');
+      assert.equal(await q('#updates-y7s2 + .td2-st-sheet .td2-st-log a:visible').count(),4);
+      await p.goto(url('season-10yearanniversary')+'#updates-10yearanniversary');
+      assert.equal(await q('.td2-st-latest .td2-st-label').innerText(),'活动内容');
+      assert.equal(await q('.td2-st-latest strong').innerText(),'写实模式、周年纪念通行证');
+      assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth===innerWidth),true);
+    }
+    checks.push('Announcement links, launch and first two seasons, deep links, exclusive folds, repeated hooks, Escape/Enter/Space and anniversary at 1440, 973, 390, 320');
   } finally { await context.close(); }
 }
 
@@ -250,7 +363,8 @@ async function layout(browser) {
           assert.equal(await p.locator('.td2-icon-placeholder').count(),0);
           const hrefs = await p.locator('.mw-parser-output a').evaluateAll(nodes=>nodes.map(a=>a.getAttribute('href')));
           for (const href of hrefs) {
-            if (href.startsWith('#')) assert.equal(await p.locator(href).count(),1,href);
+            if (href.startsWith('https://')) assert(notices.has(href), href);
+            else if (href.startsWith('#')) assert.equal(await p.locator(href).count(),1,href);
             else assert(fs.existsSync(path.join(root,'active',href.split('#')[0])),href);
           }
         }
@@ -558,7 +672,10 @@ async function timeline(browser) {
           rs=>rs.filter(r=>r.dataset.state==='active').map(r=>r.closest('.td2-st-rotation').id))).sort(),
           (await center.locator('.td2-st-card[data-category="rotation"]:visible a').evaluateAll(
             links=>links.map(a=>a.hash.slice(1)))).sort(),label);
-        assert.equal(await pastSeasons.count(),ended?25:active==='y8s3'?23:24);
+        assert.equal(await pastSeasons.count(),ended?26:active==='y8s3'?24:25);
+        assert.equal(await fixed.locator('.td2-st-latest [data-show]:visible').count(),Number(active!=='y8s3'),label);
+        if(active!=='y8s3') assert.equal(await fixed.locator('.td2-st-latest [data-show]:visible').innerText(),
+          ended?'最终版本':'最近更新',label);
         assert(await pastSeasons.evaluateAll(rows=>rows.every(el=>el.dataset.state==='archived')));
         assert.equal(await fixed.locator('.td2-st-hero .td2-st-status').textContent(),fixedLabel,label);
         assert.equal(await event.locator('.td2-st-event .td2-st-status').textContent(),eventLabel,label);
@@ -638,7 +755,10 @@ async function fallbacks(browser) {
       }
       await navigate(p,'season-current',scene);
       assert.equal(await p.locator('.td2-st-hero:visible').count(),Number(active));
-      assert.equal(await p.locator('.td2-st-era:visible').count(),active?24:25);
+      assert.equal(await p.locator('.td2-st-era:visible').count(),active?25:26);
+      assert.equal(await p.locator('.td2-st-sheet:visible').count(),active?17:16);
+      assert.equal(await p.locator('.td2-st-sheet button').count(),0);
+      assert.equal(await p.locator('#launch + .td2-st-sheet .td2-st-log a:visible').count(),6);
       assert.equal(await p.locator('#y8s3 a').getAttribute('href'),'season-y8s3.html');
       if(active) {
         await navigate(p,'season-current',scene);
@@ -756,17 +876,25 @@ async function lifecycle(browser) {
     await installClock(context);
     const p=await context.newPage();
     await p.addInitScript(()=>{
-      const add=window.addEventListener, remove=window.removeEventListener;
-      const callbacks = new Set();
-      window.addEventListener = function(type,fn,...rest) {
-        if (type==='pageshow') callbacks.add(fn);
-        return add.call(this,type,fn,...rest);
-      };
-      window.removeEventListener = function(type,fn,...rest) {
-        if (type==='pageshow') callbacks.delete(fn);
-        return remove.call(this,type,fn,...rest);
-      };
-      window.pageShowCount=()=>callbacks.size;
+      function count(target, event) {
+        const add=target.addEventListener, remove=target.removeEventListener;
+        const callbacks = new Set();
+        target.addEventListener = function(type,fn,...rest) {
+          if (type===event) {
+            callbacks.add(fn);
+            rest[0]?.signal?.addEventListener('abort',()=>callbacks.delete(fn),{once:true});
+          }
+          return add.call(this,type,fn,...rest);
+        };
+        target.removeEventListener = function(type,fn,...rest) {
+          if (type===event) callbacks.delete(fn);
+          return remove.call(this,type,fn,...rest);
+        };
+        return ()=>callbacks.size;
+      }
+      window.pageShowCount=count(window,'pageshow');
+      window.hashCount=count(window,'hashchange');
+      window.visibilityCount=count(document,'visibilitychange');
     });
     for (const [key,root] of [['index','.td2-home'],[polar,'.td2-season-topic']]) {
       await navigate(p,key);
@@ -785,24 +913,74 @@ async function lifecycle(browser) {
       },root);
       assert.deepEqual(counts,[1,0,1]);
       if (key==='index') {
+        const status=await p.evaluate(async ()=>{
+          const baseline=window.visibilityCount();
+          let tile=document.querySelector('[data-td2-server-status]');
+          window.previousTiles=[];
+          for (let i=0;i<8;i++) {
+            const copy=tile.cloneNode(true);
+            window.previousTiles.push(tile);
+            tile.replaceWith(copy);
+            tile=copy;
+            await Promise.resolve();
+            document._td2BrandSetsRuntime.init(document);
+          }
+          document.dispatchEvent(new Event('visibilitychange'));
+          return [baseline,window.visibilityCount()];
+        });
+        assert(status[0]>0 && status[0]===status[1]);
         assert.equal(await p.locator('.td2-home-event-controls').count(),1);
         await p.keyboard.press('e');
         assert.equal(await shown(p),'优化涌动');
         await p.clock.runFor(12001);
         assert.equal(await shown(p),'极光');
+        await p.clock.runFor(48000);
+        assert.equal(await p.locator('[data-td2-server-status].td2-home-tile-potato').count(),1);
+        assert(await p.evaluate(()=>window.previousTiles.every(tile=>!tile.classList.contains('td2-home-tile-potato'))));
       } else {
         await resume(p,epoch('2027-01-07')-1000);
         await p.clock.runFor(1000);
         assert.equal(await p.locator('.td2-st-event .td2-st-status').textContent(),'已归档');
       }
     }
+    await navigate(p,'resources');
+    const queries=await p.evaluate(async ()=>{
+      const baseline=window.hashCount();
+      let query=document.querySelector('.td2-query');
+      for (let i=0;i<8;i++) {
+        const next=document.createElement('div');
+        next.className='td2-query';
+        next.innerHTML='<div data-query-row id="one">one</div><div data-query-row id="two">two</div>';
+        query.replaceWith(next);
+        query=next;
+        await Promise.resolve();
+        document._td2BrandSetsRuntime.init(document);
+      }
+      return [baseline,window.hashCount(),query.querySelectorAll('.td2-query-controls').length];
+    });
+    assert.deepEqual(queries,[1,1,1]);
+    const search=p.locator('.td2-query-search');
+    await search.fill('one');
+    await p.clock.runFor(32);
+    assert(await p.locator('#two').isHidden());
+    for (const hash of ['#%', '#%E0%A4%A', '#t%77o']) {
+      await p.evaluate(hash=>new Promise(resolve=>{
+        window.addEventListener('hashchange',()=>resolve(),{once:true});
+        location.hash=hash;
+      }),hash);
+      assert.equal(await p.locator('#two').isVisible(),hash==='#t%77o');
+    }
+    assert.equal(await search.inputValue(),'');
     checks.push('Removal, remount and repeated Reader initialization leave one active schedule listener and one carousel');
+    checks.push('Status timer and query cleanup across eight replacements, malformed fragments and filtered row deep links');
   } finally { await context.close(); }
 }
 
 (async () => {
   const browser = await launchChrome({chromiumSandbox:true, audioOutput:false});
   try {
+    await seasonUpdates(browser);
+    await calendarLayout(browser);
     await require('./season-details.cjs')(browser, {open,navigate,shot,url,checks,output,resume,installClock,epoch});
     await navigation(browser);
     await carousel(browser);

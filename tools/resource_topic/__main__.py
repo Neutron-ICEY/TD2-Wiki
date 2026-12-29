@@ -16,15 +16,17 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
+from tools import generation  # noqa: E402
+from tools.equipment.admission import Admission  # noqa: E402
 from tools.identity import registry  # noqa: E402
 from tools.prototype_topic.__main__ import lua  # noqa: E402
+from tools.resource_topic import material_names  # noqa: E402
 from tools.search_index import search_index  # noqa: E402
 
 CATALOG = ROOT / 'data/materials/catalog.json'
 TARGET = ROOT / 'wiki/modules/TD2资源数据.lua'
 UI = ROOT / 'data/brand-sets/equipment-ui.json'
 GEAR_SETS = ROOT / 'data/gear-sets/sets.json'
-PROTOTYPES = ROOT / 'data/equipment/prototypes.json'
 REGISTRY = ROOT / 'publishing/registry.json'
 # English labels the shared image namer refuses as-is; the reviewed label drops the quote marks only.
 NAME_REVIEW = {'83ED36DA5E8F07F0000360504E28813F': 'Walker, Harris & Co. RNGR Polymers'}
@@ -78,7 +80,8 @@ def extract():
     uids = {r['uid'] for r in catalog}
     refs = native.references(uids)
     yields = native.dismantle_yields(uids)
-    crafted = native.crafted_sources(uids)
+    paths = set()
+    crafted = native.crafted_sources(uids, paths)
     icons = native.icon_digests(catalog)
     for row in catalog:
         row['references'] = refs[row['uid']]
@@ -87,12 +90,12 @@ def extract():
         icon = icons.get(row['uid'])
         if icon:
             row['icon'] = {k: v for k, v in icon.items() if k != 'image'}
-    build = json.loads(PROTOTYPES.read_text(encoding='utf-8'))['build']
     zh = native.localization('simplifiedchinese')
     terms = {key: zh[guid] for key, guid in native.TERMS.items()}
     # Perk costs name their currency by the official UI name (SHD Tech is outside the catalogue).
     currency_names = {r['uid']: (r['name'] or {}).get('zh') for r in rows}
-    capacity = native.capacity()
+    capacity = native.capacity(paths)
+    build = native.catalog_build(paths, catalog, icons)
     for level in capacity['levels']:
         level['cost']['name'] = currency_names.get(level['cost']['currency'])
     return dict(build=build, terms=terms, groups=native.group_labels(),
@@ -201,11 +204,10 @@ def dismantle_sources(rows, terms):
     return out
 
 
-def owners():
+def owners(display):
     """Brand and gear-set entity IDs keyed by their material currency UID."""
-    ui = json.loads(UI.read_text(encoding='utf-8'))
     out = {}
-    for info in ui['material_display'].values():
+    for info in display.values():
         if info.get('brand_ref'):
             out[info['native']['currency_uid'].upper()] = info['brand_ref']
     for s in json.loads(GEAR_SETS.read_text(encoding='utf-8'))['sets']:
@@ -215,8 +217,9 @@ def owners():
     return out
 
 
-def project(catalog):
-    entries = registry(ROOT)
+def project(catalog, entries=None):
+    if entries is None:
+        entries = registry(ROOT)
     pages = {e['related_entity']: e['id'] for e in entries if e.get('kind') == 'pages' and e.get('related_entity')}
     files_by_sha, files_by_uid, asset_ids = {}, {}, {}
     for e in entries:
@@ -229,10 +232,12 @@ def project(catalog):
         for line in (e.get('naming') or {}).get('evidence', []):
             for uid in re.findall(r'\b([0-9A-F]{32})\b', line.upper()):
                 files_by_uid.setdefault(uid, title)
-    owner = owners()
+    display = json.loads(UI.read_text(encoding='utf-8'))['material_display']
+    owner = owners(display)
+    aliases = {row['native']['currency_uid']: row['aliases'] for row in display.values() if row.get('aliases')}
     groups = {g['key']: dict(key=g['key'], label=g['label'], items=[]) for g in catalog['groups']}
     labels = set()
-    names = {m['uid']: (m['name'] or {}).get('zh') or (m['name'] or {}).get('en') for m in catalog['materials']}
+    names = material_names(catalog, Admission.load(ROOT))
 
     def anchor(uid):
         return dict(id='material-' + uid.lower(), name=names[uid])
@@ -290,6 +295,9 @@ def project(catalog):
                     page=pages.get(entity) if entity else None)
         groups[m['group']]['items'].append(item)
         labels.add(item['name'])
+        if item['uid'] in aliases:
+            item['aliases'] = aliases[item['uid']]
+            labels.update(item['aliases'])
     readings = search_index({'materials': sorted(labels)})['readings']
     assets = sorted({asset_ids[i['icon']] for g in groups.values() for i in g['items'] if i.get('icon')})
     if any(not i['cap'] for g in groups.values() for i in g['items']):
@@ -356,6 +364,7 @@ def main():
     args = parser.parse_args()
     if args.mode in ('extract', 'icons'):
         catalog, icons = extract()
+        material_names(catalog, Admission.load(ROOT))
         if args.mode == 'extract':
             text = json.dumps(catalog, ensure_ascii=False, indent=1) + '\n'
             CATALOG.parent.mkdir(parents=True, exist_ok=True)
@@ -372,21 +381,32 @@ def main():
             print('  review', row['uid'], row['name'], row['reason'])
         return
     data, assets = project(json.loads(CATALOG.read_text(encoding='utf-8')))
+    from tools.equipment_query.recipes import materials_used
+    used = materials_used(ROOT)
+    for group in data['groups']:
+        for item in group['items']:
+            if item['uid'] in used:
+                item['usedInRecipes'] = True
+                used.remove(item['uid'])
+    if used:
+        raise ValueError('Recipe ingredients absent from the resource page: ' + str(sorted(used)))
     text = render(data)
 
     def relate(entries):
         entry = next(e for e in entries if e['id'] == 'resource-data')
         entry['asset_relationships'] = assets
     registry_after = registry_text(relate)
+    relative = TARGET.relative_to(ROOT).as_posix()
+    batch = generation.plan(ROOT, {relative: text}, json.loads(registry_after), {relative: 'tools.resource_topic'})
+    changed = REGISTRY.read_text(encoding='utf-8') != registry_after
+    generation.apply(batch, check=args.mode == 'check')
     if args.mode == 'check':
-        if not TARGET.exists() or TARGET.read_text(encoding='utf-8') != text:
-            raise SystemExit('TD2资源数据.lua is out of date')
-        if REGISTRY.read_text(encoding='utf-8') != registry_after:
+        if changed:
             raise SystemExit('resource-data asset relationships are out of date')
         print('up to date')
         return
-    TARGET.write_text(text, encoding='utf-8', newline='\n')
-    REGISTRY.write_text(registry_after, encoding='utf-8', newline='\n')
+    if changed:
+        REGISTRY.write_text(registry_after, encoding='utf-8', newline='\n')
     print(TARGET.relative_to(ROOT))
 
 

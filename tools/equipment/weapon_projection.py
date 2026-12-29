@@ -7,7 +7,7 @@ from ctypes import c_float
 from functools import cached_property
 from decimal import Decimal
 from .weapons_native import WeaponNative, GROUPS, ROOT
-from .native import richtext, number, parameter
+from .native import richtext, number, parameter, format_issue
 from .native_attributes import AttributeRolls, display_roll, roll_value
 from . import weapon_damage, weapon_range
 from .rules import EquipmentRules
@@ -223,7 +223,7 @@ class WeaponProjection:
         return out
 
     def unavailable(self,uid,field,error):
-        self.missing.append({'uid':uid,'field':field,'reason':str(error)})
+        self.missing.append({'uid':uid,'field':field,**format_issue(error)})
 
     @cached_property
     def damage_scales(self):
@@ -670,7 +670,7 @@ class WeaponProjection:
             for b in entity['items']:
                 start=len(self.missing)
                 row,effects=self.row(b)
-                if b['kind']!='named':
+                if b['kind']!='named' or not b.get('base_uid'):
                     if names is not None:raise ValueError('Ambiguous primary weapon: '+entity['id'])
                     names={field:row[field] for field in ('装备名称','英文原名') if field in row}
                 target={'field':'data','records':[{'field':COLLECTION,'template':'武器型号','id':{'stable_id':row['stable_id']}}]}

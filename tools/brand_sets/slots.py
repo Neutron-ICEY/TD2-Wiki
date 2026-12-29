@@ -4,9 +4,3 @@ SLOT_LABELS = {
 }
 SLOTS = tuple(SLOT_LABELS)
 CARD_ORDER = ("mask", "backpack", "chest", "gloves", "holster", "kneepads")
-
-
-def gear_anchor(slot):
-    if slot not in SLOT_LABELS:
-        raise ValueError("装备部位必须使用六个 canonical ID")
-    return "gear-" + slot

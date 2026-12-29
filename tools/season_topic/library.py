@@ -1,4 +1,8 @@
 """Project sealed historical records and event handbooks without reading a newer game build."""
+from copy import deepcopy
+from datetime import date, datetime
+import re
+
 from .details import check_bindings
 from .native import valid_uid
 from .sections import plain, reward_icon, season_label, section_data
@@ -32,8 +36,44 @@ def reward_art(refs, art):
                 icons=resolved)
 
 
+def updates(refs, records, sources):
+    """Join reviewed announcements to overview rows. Never change the game schedules."""
+    unique(records, 'launch', dict(id='launch', title='', name=plain(sources['launch']['name']), year=1))
+    seen = set()
+    for key, source in sources.items():
+        if key not in records:
+            raise ValueError('Unknown update season: ' + key)
+        row = records[key]
+        if 'start' in source or 'finish' in source:
+            if row.get('target'):
+                raise ValueError('Cannot override the schedule of a season page: ' + key)
+            for field in ('start', 'finish'):
+                row[field] = int(datetime.fromisoformat(source[field] + 'T08:00:00Z').timestamp())
+            check_period(row)
+        gear, notices = [], []
+        for kind, items in source['gear'].items():
+            group = dict(label={'gearset': '装备组', 'brand': '品牌套装', 'exotic': '奇特物品'}[kind], items=[])
+            for item in items:
+                page = refs.page(item['page'], entity=item['entity'])
+                refs.policy.check(item['entity'].split(':')[1])
+                group['items'].append(dict(page=page, name=plain(item['label'])))
+            gear.append(group)
+        for notice in source['notices']:
+            url = notice['url']
+            if url in seen or not re.fullmatch(
+                    r'https://(?:www\.ubisoft\.com/en-us/game/the-division/the-division-2/news-updates/[A-Za-z0-9/-]+'
+                    r'|steamcommunity\.com/games/2221490/announcements/detail/[0-9]+)', url):
+                raise ValueError('Invalid or duplicate announcement: ' + url)
+            seen.add(url)
+            when = date.fromisoformat(notice['date']).isoformat()
+            notices.append(dict(date=when, title=plain(notice['title']), url=url, patch=notice.get('patch'),
+                                summary=plain(notice['summary']) if notice.get('summary') else None))
+        notices.sort(key=lambda item: item['date'], reverse=True)
+        row['updates'] = dict(highlights=[plain(text) for text in source['highlights']], gear=gear, notices=notices)
+
+
 def catalog(refs, facts, results, summaries, events):
-    """Only small labels, destinations and release times are loaded for an overview."""
+    """Overview data includes the announcement history but not the detailed section contents."""
     library = facts['supplements']
     records, seen = {}, set()
     home = {s['id']: s for s in summaries}
@@ -94,6 +134,7 @@ def catalog(refs, facts, results, summaries, events):
             promotions.append(promotion)
         if promotions:
             row['events'] = promotions
+    updates(refs, records, library['updates'])
     results['season-catalog'] = sorted(records.values(), key=chronological)
     results['season-reward-look'] = reward_art(refs, library['art'])
 
@@ -170,7 +211,7 @@ def event_handbook(refs, results, rules, openings, library):
                 raise ValueError('Wrong event rule identity')
         elif not all(valid_uid(source[k]) for k in ('uid', 'group', 'wrapper', 'entry')):
             raise ValueError('Missing historical event evidence')
-        value = {k: v for k, v in row.items() if k not in ('source', 'target')}
+        value = {k: deepcopy(v) for k, v in row.items() if k not in ('source', 'target')}
         for slot in ('icon', 'art', 'image'):
             if slot in value:
                 value[slot] = refs.asset(value[slot])
@@ -227,9 +268,12 @@ def event_handbook(refs, results, rules, openings, library):
                     row['reward'] = dict(reward, image=image)
             for increase in row.get('yields') or []:
                 for mat in increase['items'] or []:
-                    refs.policy.check(mat['uid'])
                     if mat['target']:
-                        refs.page(mat['target'])
+                        # Keep the sealed label and link selection, resolve the destination by currency UID.
+                        refs.policy.check_material(mat['uid'], mat['name'])
+                        mat.update(target=refs.page('resource-index'), anchor='material-' + mat['uid'].lower())
+                    else:
+                        refs.policy.check(mat['uid'])
         groups.append(dict(group, events=rows))
     sheet = book['rotation']['sheet']
     results['rotation-event-index'] = dict(groups=groups, sheet=dict(sheet, file=refs.asset(sheet['file'])))

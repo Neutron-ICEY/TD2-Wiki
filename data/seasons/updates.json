@@ -1,0 +1,1264 @@
+{
+  "launch": {
+    "name": "发售与章节更新",
+    "start": "2019-03-15",
+    "finish": "2020-03-03",
+    "highlights": [
+      "《全境封锁 2》发售",
+      "黑暗时刻行动，首个八人掠夺战",
+      "第 1 章：曼宁国家动物园、远征",
+      "第 2 章：五角大楼、技师专长",
+      "目标战利品上线",
+      "第 3 章：康尼岛、烈焰之墙专长"
+    ],
+    "gear": {
+      "exotic": [
+        {
+          "label": "响尾蛇",
+          "page": "weapon-page-3797e3755cf7fa2a00047b5a5600afd1",
+          "entity": "weapon:3797e3755cf7fa2a00047b5a5600afd1"
+        },
+        {
+          "label": "索耶的护膝",
+          "page": "exotic-page-4cdce5b25be1b297000371c4761afe9b",
+          "entity": "exotic:4cdce5b25be1b297000371c4761afe9b"
+        }
+      ]
+    },
+    "notices": [
+      {
+        "date": "2020-02-12",
+        "title": "第 3 章",
+        "url": "https://www.ubisoft.com/en-us/game/the-division/the-division-2/news-updates/sy3ieLK9G1lXpUtZQp2sh"
+      },
+      {
+        "date": "2019-10-15",
+        "title": "TU6 / 第 2 章",
+        "url": "https://www.ubisoft.com/en-us/game/the-division/the-division-2/news-updates/1RbrUG3ZcksWQrdcxeKZu1"
+      },
+      {
+        "date": "2019-07-23",
+        "title": "第 1 章",
+        "url": "https://www.ubisoft.com/en-us/game/the-division/the-division-2/news-updates/3pepSvWluJRxzkWZeEWv56"
+      },
+      {
+        "date": "2019-05-14",
+        "title": "黑暗时刻行动",
+        "url": "https://www.ubisoft.com/en-us/game/the-division/the-division-2/news-updates/6DcHUTXlFhvLh01wOgnbUP"
+      },
+      {
+        "date": "2019-04-17",
+        "title": "TU3 延期说明",
+        "url": "https://www.ubisoft.com/en-us/game/the-division/the-division-2/news-updates/62cLLYOBV2POvgo9ayAskq",
+        "summary": "黑暗时刻行动随 TU3 推迟至 5 月"
+      },
+      {
+        "date": "2019-03-08",
+        "title": "发售说明",
+        "url": "https://www.ubisoft.com/en-us/game/the-division/the-division-2/news-updates/1Bnj0XmfkZyEcGECNxpaXc"
+      }
+    ]
+  },
+  "y2s1": {
+    "start": "2020-03-10",
+    "finish": "2020-06-23",
+    "highlights": [
+      "纽约军阀资料片，等级上限提升至 40 级",
+      "赛季制与猎捕行动上线"
+    ],
+    "gear": {},
+    "notices": [
+      {
+        "date": "2020-03-06",
+        "title": "首周说明",
+        "url": "https://www.ubisoft.com/en-us/game/the-division/the-division-2/news-updates/28WZR5Bu09znDXjJTgXaTH"
+      },
+      {
+        "date": "2020-02-28",
+        "title": "纽约军阀",
+        "url": "https://www.ubisoft.com/en-us/game/the-division/the-division-2/news-updates/4EZpaM9lnnBtKGFjXmmB0G"
+      }
+    ]
+  },
+  "y2s2": {
+    "start": "2020-06-23",
+    "finish": "2020-09-22",
+    "highlights": [
+      "铁驹行动，第二个八人掠夺战"
+    ],
+    "gear": {
+      "exotic": [
+        {
+          "label": "螳螂",
+          "page": "weapon-page-346395bc5e60c6ab000735ae07e59887",
+          "entity": "weapon:346395bc5e60c6ab000735ae07e59887"
+        },
+        {
+          "label": "卑鄙之人",
+          "page": "exotic-page-346395bc5e830b360003a4a1bfa1571c",
+          "entity": "exotic:346395bc5e830b360003a4a1bfa1571c"
+        }
+      ],
+      "gearset": [
+        {
+          "label": "日蚀协定",
+          "page": "gear-set-k",
+          "entity": "set:346395bc5e8195cf000372c11310dcd6"
+        }
+      ]
+    },
+    "notices": [
+      {
+        "date": "2020-06-23",
+        "title": "赛季说明",
+        "url": "https://www.ubisoft.com/en-us/game/the-division/the-division-2/news-updates/4mxY9uY7vD99dLQ0Hj4pGl"
+      },
+      {
+        "date": "2020-06-10",
+        "title": "TU10",
+        "url": "https://www.ubisoft.com/en-us/game/the-division/the-division-2/news-updates/157QiTvKizohEweybOO8F9"
+      }
+    ]
+  },
+  "y2s3": {
+    "highlights": [
+      "高峰大厦上线"
+    ],
+    "gear": {
+      "exotic": [
+        {
+          "label": "逆火",
+          "page": "weapon-page-346395bc5e68aeb40003a41b86a865bf",
+          "entity": "weapon:346395bc5e68aeb40003a41b86a865bf"
+        },
+        {
+          "label": "追悼",
+          "page": "exotic-page-memento",
+          "entity": "exotic:346395bc5eff309f0003a7d41bab9c36"
+        },
+        {
+          "label": "瑞吉威的骄傲",
+          "page": "exotic-page-346395bc5f1a91fa0003aec685a49704",
+          "entity": "exotic:346395bc5f1a91fa0003aec685a49704"
+        }
+      ],
+      "gearset": [
+        {
+          "label": "猎人怒火",
+          "page": "gear-set-l",
+          "entity": "set:346395bc5e980eb10003a4f80543e41d"
+        }
+      ]
+    },
+    "notices": [
+      {
+        "date": "2020-09-22",
+        "title": "赛季说明",
+        "url": "https://www.ubisoft.com/en-us/game/the-division/the-division-2/news-updates/2behDV9JAUNWBcVaEg7E5o"
+      },
+      {
+        "date": "2020-09-17",
+        "title": "TU11",
+        "url": "https://www.ubisoft.com/en-us/game/the-division/the-division-2/news-updates/436fGLE8neAMJwDV2puNgl"
+      }
+    ]
+  },
+  "y2s4": {
+    "highlights": [
+      "优化站上线",
+      "高峰大厦加入挑战",
+      "配装栏位增至 16 个"
+    ],
+    "gear": {
+      "exotic": [
+        {
+          "label": "电容突击",
+          "page": "weapon-page-346395bc5f44c8090003a975adb87a3f",
+          "entity": "weapon:346395bc5f44c8090003a975adb87a3f"
+        },
+        {
+          "label": "天蝎座",
+          "page": "weapon-page-346395bc5e68b0350003a5187759c9d8",
+          "entity": "weapon:346395bc5e68b0350003a5187759c9d8"
+        },
+        {
+          "label": "波形",
+          "page": "exotic-page-346395bc5f44cde80003bf8e3a452a76",
+          "entity": "exotic:346395bc5f44cde80003bf8e3a452a76"
+        }
+      ],
+      "gearset": [
+        {
+          "label": "装配工",
+          "page": "gear-set-m",
+          "entity": "set:346395bc5e980ebc0003a5fc9cfc06d3"
+        }
+      ],
+      "brand": [
+        {
+          "label": "女皇国际",
+          "page": "brand-page-346395bc5f44fbdc000a79615efce9f0",
+          "entity": "set:346395bc5f44fbdc000a79615efce9f0"
+        }
+      ]
+    },
+    "notices": [
+      {
+        "date": "2020-12-08",
+        "title": "赛季说明",
+        "url": "https://www.ubisoft.com/en-us/game/the-division/the-division-2/news-updates/2pu3eAPSa84GEL93nOAOer"
+      },
+      {
+        "date": "2020-12-02",
+        "title": "TU12",
+        "url": "https://www.ubisoft.com/en-us/game/the-division/the-division-2/news-updates/1VuJ3vDasySofctzG8Tl2c"
+      }
+    ]
+  },
+  "y3s5": {
+    "highlights": [
+      "赛季重启，重播第 1 季内容"
+    ],
+    "gear": {},
+    "notices": [
+      {
+        "date": "2021-03-09",
+        "title": "重播说明",
+        "url": "https://www.ubisoft.com/en-us/game/the-division/the-division-2/news-updates/1qUt1Cy4ePzyZPyqAHhnhI"
+      }
+    ]
+  },
+  "y3s6": {
+    "highlights": [
+      "重播第 3 季内容"
+    ],
+    "gear": {},
+    "notices": [
+      {
+        "date": "2021-06-01",
+        "title": "赛季说明",
+        "url": "https://www.ubisoft.com/en-us/game/the-division/the-division-2/news-updates/27d98ROzZw7eGMaVjKELCq"
+      }
+    ]
+  },
+  "y3s7": {
+    "highlights": [
+      "重播第 4 季内容"
+    ],
+    "gear": {},
+    "notices": [
+      {
+        "date": "2021-08-31",
+        "title": "赛季说明",
+        "url": "https://www.ubisoft.com/en-us/game/the-division/the-division-2/news-updates/JEjmeuQwk3ojfIxEqAys6"
+      }
+    ]
+  },
+  "y3s8": {
+    "highlights": [
+      "重播第 2 季内容"
+    ],
+    "gear": {},
+    "notices": []
+  },
+  "y3s9": {
+    "highlights": [
+      "倒计时模式上线",
+      "专精系统上线"
+    ],
+    "gear": {
+      "exotic": [
+        {
+          "label": "恐惧宣告",
+          "page": "weapon-page-b3cf2e926155a51f000363989a280341",
+          "entity": "weapon:b3cf2e926155a51f000363989a280341"
+        },
+        {
+          "label": "蓝屏",
+          "page": "weapon-page-b3cf2e9261dbf9ad0003642f28a5b152",
+          "entity": "weapon:b3cf2e9261dbf9ad0003642f28a5b152"
+        },
+        {
+          "label": "净化",
+          "page": "exotic-page-b3cf2e92615ab3c60003639a6c96f424",
+          "entity": "exotic:b3cf2e92615ab3c60003639a6c96f424"
+        }
+      ],
+      "gearset": [
+        {
+          "label": "芳心终结者",
+          "page": "gear-set-n",
+          "entity": "set:b3cf2e926157016d000363abf08ab1d7"
+        }
+      ],
+      "brand": [
+        {
+          "label": "先驱工业",
+          "page": "brand-page-b3cf2e926156aec500036397475531db",
+          "entity": "set:b3cf2e926156aec500036397475531db"
+        }
+      ]
+    },
+    "notices": [
+      {
+        "date": "2022-05-11",
+        "title": "TU15",
+        "url": "https://www.ubisoft.com/en-us/game/the-division/the-division-2/news-updates/21eVYKAAC5FS0WzeNSOpAE"
+      }
+    ]
+  },
+  "y4s10": {
+    "highlights": [
+      "传奇据点",
+      "倒计时新增普通、困难、英雄难度"
+    ],
+    "gear": {
+      "exotic": [
+        {
+          "label": "医生霍姆",
+          "page": "weapon-page-f58bdd5662d6903700058e9e9c2f2a89",
+          "entity": "weapon:f58bdd5662d6903700058e9e9c2f2a89"
+        },
+        {
+          "label": "勤劳小蜜蜂",
+          "page": "weapon-page-e03ce5ea630dd71c000364f8abee046e",
+          "entity": "weapon:e03ce5ea630dd71c000364f8abee046e"
+        },
+        {
+          "label": "染血指节",
+          "page": "exotic-page-0af8f42d62cb001f00f6894424e9c653",
+          "entity": "exotic:0af8f42d62cb001f00f6894424e9c653"
+        }
+      ],
+      "gearset": [
+        {
+          "label": "“本影”倡议",
+          "page": "gear-set-o",
+          "entity": "set:f58bdd5662d1630100036a5ebf371c3a"
+        }
+      ],
+      "brand": [
+        {
+          "label": "火绳枪军火公司",
+          "page": "brand-page-f58bdd5662ce733300038099bb2c0c40",
+          "entity": "set:f58bdd5662ce733300038099bb2c0c40"
+        }
+      ]
+    },
+    "notices": [
+      {
+        "date": "2022-09-13",
+        "title": "赛季说明",
+        "url": "https://www.ubisoft.com/en-us/game/the-division/the-division-2/news-updates/5OjGH5Q7IlAQzZ9igKTWLW"
+      }
+    ]
+  },
+  "y4s11": {
+    "highlights": [],
+    "gear": {
+      "exotic": [
+        {
+          "label": "神圣裁决",
+          "page": "weapon-page-8a1d01b163513ac20007b58e983a15a5",
+          "entity": "weapon:8a1d01b163513ac20007b58e983a15a5"
+        },
+        {
+          "label": "忍者摩托车邮差包",
+          "page": "exotic-page-f58bdd56639c3065000c8c94b6c52400",
+          "entity": "exotic:f58bdd56639c3065000c8c94b6c52400"
+        }
+      ],
+      "gearset": [
+        {
+          "label": "烈焰大炮",
+          "page": "gear-set-p",
+          "entity": "set:f58bdd56638db2e1000381f5e2a7136c"
+        }
+      ],
+      "brand": [
+        {
+          "label": "哈布斯堡禁卫",
+          "page": "brand-page-f58bdd56638f121700052b2483c94339",
+          "entity": "set:f58bdd56638f121700052b2483c94339"
+        }
+      ]
+    },
+    "notices": [
+      {
+        "date": "2023-05-09",
+        "title": "TU17.3",
+        "url": "https://steamcommunity.com/games/2221490/announcements/detail/3731838891464024967",
+        "patch": true,
+        "summary": "恢复资源车队经验值"
+      },
+      {
+        "date": "2023-04-19",
+        "title": "TU17.2",
+        "url": "https://steamcommunity.com/games/2221490/announcements/detail/5388035914810579668",
+        "patch": true,
+        "summary": "DirectX 12 性能与稳定性改进；猎捕行动修复"
+      },
+      {
+        "date": "2023-03-14",
+        "title": "TU17.1",
+        "url": "https://steamcommunity.com/games/2221490/announcements/detail/3730708552270119424",
+        "patch": true,
+        "summary": "猎捕行动与装备天赋修复"
+      },
+      {
+        "date": "2023-02-28",
+        "title": "赛季说明",
+        "url": "https://steamcommunity.com/games/2221490/announcements/detail/3680041157501703281"
+      }
+    ]
+  },
+  "y5s1": {
+    "highlights": [
+      "逃出生天模式上线"
+    ],
+    "gear": {
+      "exotic": [
+        {
+          "label": "圣艾尔莫引擎",
+          "page": "weapon-page-f58bdd56642a763000036f1b3f08c4ae",
+          "entity": "weapon:f58bdd56642a763000036f1b3f08c4ae"
+        },
+        {
+          "label": "电拳",
+          "page": "exotic-page-f58bdd56642abe0900036f6d422a0fe6",
+          "entity": "exotic:f58bdd56642abe0900036f6d422a0fe6"
+        }
+      ],
+      "gearset": [
+        {
+          "label": "骑士",
+          "page": "gear-set-r",
+          "entity": "set:f58bdd5664198c8f00036ecccd6fffd2"
+        }
+      ],
+      "brand": [
+        {
+          "label": "电力",
+          "page": "brand-page-f58bdd56641c516b00036e80869c79b3",
+          "entity": "set:f58bdd56641c516b00036e80869c79b3"
+        }
+      ]
+    },
+    "notices": [
+      {
+        "date": "2023-08-22",
+        "title": "TU18.4",
+        "url": "https://steamcommunity.com/games/2221490/announcements/detail/3689064208256155515",
+        "patch": true,
+        "summary": "新增三场全域事件"
+      },
+      {
+        "date": "2023-06-07",
+        "title": "赛季说明",
+        "url": "https://www.ubisoft.com/en-us/game/the-division/the-division-2/news-updates/2ds4tuZY2fS5x4qSzfmqjX"
+      }
+    ]
+  },
+  "y5s2": {
+    "highlights": [
+      "失乐园，首个入侵行动"
+    ],
+    "gear": {
+      "exotic": [
+        {
+          "label": "铁肺",
+          "page": "weapon-page-b0050135649acab3000367e270be5d61",
+          "entity": "weapon:b0050135649acab3000367e270be5d61"
+        },
+        {
+          "label": "衔尾蛇",
+          "page": "weapon-page-b005013564ad4e55000526e47df382ab",
+          "entity": "weapon:b005013564ad4e55000526e47df382ab"
+        },
+        {
+          "label": "收集者",
+          "page": "exotic-page-b0050135649d7353000367e7fcc2c417",
+          "entity": "exotic:b0050135649d7353000367e7fcc2c417"
+        }
+      ],
+      "gearset": [
+        {
+          "label": "奥提兹：燃烬",
+          "page": "gear-set-q",
+          "entity": "set:b005013564a6affe0003680d4d5d5266"
+        }
+      ],
+      "brand": [
+        {
+          "label": "冷漠",
+          "page": "brand-page-b0050135649191c7000384fca9eb85a1",
+          "entity": "set:b0050135649191c7000384fca9eb85a1"
+        }
+      ]
+    },
+    "notices": [
+      {
+        "date": "2024-01-09",
+        "title": "TU19.4",
+        "url": "https://steamcommunity.com/games/2221490/announcements/detail/3909752009386849488",
+        "patch": true,
+        "summary": "冬日项目结束；猎捕行动修复"
+      },
+      {
+        "date": "2023-12-06",
+        "title": "TU19.3",
+        "url": "https://steamcommunity.com/games/2221490/announcements/detail/3893988141063127768",
+        "patch": true,
+        "summary": "失乐园调整；冬日项目"
+      },
+      {
+        "date": "2023-11-07",
+        "title": "TU19.2",
+        "url": "https://steamcommunity.com/games/2221490/announcements/detail/3800535274386796124",
+        "patch": true,
+        "summary": "失乐园与逃出生天调整"
+      },
+      {
+        "date": "2023-10-17",
+        "title": "TU19.1",
+        "url": "https://steamcommunity.com/games/2221490/announcements/detail/6716614221914212014",
+        "patch": true,
+        "summary": "失乐园修复与平衡调整"
+      },
+      {
+        "date": "2023-10-03",
+        "title": "赛季说明",
+        "url": "https://steamcommunity.com/games/2221490/announcements/detail/3739733509009821777"
+      }
+    ]
+  },
+  "y5s3": {
+    "highlights": [],
+    "gear": {
+      "exotic": [
+        {
+          "label": "蚊子",
+          "page": "weapon-page-b0050135656ff5bc0006a28c59a15616",
+          "entity": "weapon:b0050135656ff5bc0006a28c59a15616"
+        },
+        {
+          "label": "复仇者",
+          "page": "weapon-page-b0050135655e0bf2000ba91f19784f45",
+          "entity": "weapon:b0050135655e0bf2000ba91f19784f45"
+        },
+        {
+          "label": "粗犷手套",
+          "page": "exotic-page-b0050135657003bb0005244fcb670263",
+          "entity": "exotic:b0050135657003bb0005244fcb670263"
+        }
+      ],
+      "gearset": [
+        {
+          "label": "庇护",
+          "page": "gear-set-s",
+          "entity": "set:b0050135656eb1ba00061b9820450dfd"
+        }
+      ],
+      "brand": [
+        {
+          "label": "栅状钢铁",
+          "page": "brand-page-b0050135655387960007d89a8aeda2a1",
+          "entity": "set:b0050135655387960007d89a8aeda2a1"
+        }
+      ]
+    },
+    "notices": [
+      {
+        "date": "2024-05-15",
+        "title": "TU20.4",
+        "url": "https://steamcommunity.com/games/2221490/announcements/detail/4152959702327975361",
+        "patch": true,
+        "summary": "缩短启动时间；修复拍照模式"
+      },
+      {
+        "date": "2024-04-09",
+        "title": "TU20.3",
+        "url": "https://steamcommunity.com/games/2221490/announcements/detail/4186732894199559677",
+        "patch": true,
+        "summary": "逃出生天与武器装备调整"
+      },
+      {
+        "date": "2024-03-19",
+        "title": "TU20.2",
+        "url": "https://steamcommunity.com/games/2221490/announcements/detail/7279578129963698775",
+        "patch": true,
+        "summary": "逃出生天、倒计时与武器装备调整"
+      },
+      {
+        "date": "2024-02-19",
+        "title": "TU20.1",
+        "url": "https://steamcommunity.com/games/2221490/announcements/detail/7745698166033089359",
+        "patch": true,
+        "summary": "新商人织布鸟丹妮；储藏空间与冲突战调整"
+      },
+      {
+        "date": "2024-02-07",
+        "title": "赛季说明",
+        "url": "https://steamcommunity.com/games/2221490/announcements/detail/4023472338858270356"
+      }
+    ]
+  },
+  "y6s1": {
+    "highlights": [
+      "移除世界分阶，40 级内容统一难度"
+    ],
+    "gear": {
+      "exotic": [
+        {
+          "label": "霸主",
+          "page": "weapon-page-b005013565e83abd0005258478d4846d",
+          "entity": "weapon:b005013565e83abd0005258478d4846d"
+        },
+        {
+          "label": "阿科斯塔护膝",
+          "page": "exotic-page-b005013565e83fa600079a2bca93353e",
+          "entity": "exotic:b005013565e83fa600079a2bca93353e"
+        }
+      ],
+      "gearset": [
+        {
+          "label": "破碎点",
+          "page": "gear-set-t",
+          "entity": "set:b005013565e090440005250c6c1d2f7e"
+        }
+      ],
+      "brand": [
+        {
+          "label": "侦察兵 Sp. z o.o.",
+          "page": "brand-page-b005013565d5f400000371a8084283ca",
+          "entity": "set:b005013565d5f400000371a8084283ca"
+        }
+      ]
+    },
+    "notices": [
+      {
+        "date": "2024-10-01",
+        "title": "TU21.5",
+        "url": "https://steamcommunity.com/games/2221490/announcements/detail/4678767007609186866",
+        "patch": true,
+        "summary": "第 6 年第 1 季高潮任务"
+      },
+      {
+        "date": "2024-09-03",
+        "title": "TU21.4",
+        "url": "https://steamcommunity.com/games/2221490/announcements/detail/4584188879513888003",
+        "patch": true,
+        "summary": "武器与天赋修复；封堵经验值漏洞"
+      },
+      {
+        "date": "2024-08-06",
+        "title": "TU21.3",
+        "url": "https://steamcommunity.com/games/2221490/announcements/detail/4373643059875342464",
+        "patch": true,
+        "summary": "夏日活动"
+      },
+      {
+        "date": "2024-07-25",
+        "title": "TU21.2",
+        "url": "https://steamcommunity.com/games/2221490/announcements/detail/4373642425887034765",
+        "patch": true,
+        "summary": "猎捕行动与武器装备调整"
+      },
+      {
+        "date": "2024-06-25",
+        "title": "TU21.1",
+        "url": "https://steamcommunity.com/games/2221490/announcements/detail/4160844172278743052",
+        "patch": true,
+        "summary": "世界分阶移除后的调整；武器装备平衡"
+      },
+      {
+        "date": "2024-06-11",
+        "title": "赛季说明",
+        "url": "https://steamcommunity.com/games/2221490/announcements/detail/4151835704483478264"
+      }
+    ]
+  },
+  "y6s2": {
+    "highlights": [
+      "赛季改装与旅程上线",
+      "高潮任务新增大师难度"
+    ],
+    "gear": {
+      "exotic": [
+        {
+          "label": "女巫",
+          "page": "weapon-page-b0050135668d420e00069e4fc3e7493e",
+          "entity": "weapon:b0050135668d420e00069e4fc3e7493e"
+        },
+        {
+          "label": "百夫长剑鞘",
+          "page": "exotic-page-b0050135668e7acb000531b0577332b7",
+          "entity": "exotic:b0050135668e7acb000531b0577332b7"
+        },
+        {
+          "label": "煽动者",
+          "page": "exotic-page-b0050135668e79e60005319dc2f2754c",
+          "entity": "exotic:b0050135668e79e60005319dc2f2754c"
+        }
+      ],
+      "gearset": [
+        {
+          "label": "大师",
+          "page": "gear-set-u",
+          "entity": "set:b0050135668d2ea700052e9c9cb119d8"
+        }
+      ],
+      "brand": [
+        {
+          "label": "军团特攻",
+          "page": "brand-page-b0050135668ce45400056038ba898718",
+          "entity": "set:b0050135668ce45400056038ba898718"
+        }
+      ]
+    },
+    "notices": [
+      {
+        "date": "2025-02-04",
+        "title": "TU22.3",
+        "url": "https://steamcommunity.com/games/2221490/announcements/detail/506193372392722075",
+        "patch": true,
+        "summary": "情人节活动；武器装备调整"
+      },
+      {
+        "date": "2024-12-03",
+        "title": "TU22.2",
+        "url": "https://steamcommunity.com/games/2221490/announcements/detail/4446837338576782687",
+        "patch": true,
+        "summary": "老兵奖励；冬日活动"
+      },
+      {
+        "date": "2024-11-12",
+        "title": "TU22.1",
+        "url": "https://steamcommunity.com/games/2221490/announcements/detail/4446835435566531108",
+        "patch": true,
+        "summary": "头号目标、赛季改装与旅程调整"
+      },
+      {
+        "date": "2024-10-29",
+        "title": "赛季说明",
+        "url": "https://steamcommunity.com/games/2221490/announcements/detail/4551542855324140101"
+      }
+    ]
+  },
+  "y6s3": {
+    "highlights": [
+      "储藏空间扩容"
+    ],
+    "gear": {
+      "exotic": [
+        {
+          "label": "牛椋鸟",
+          "page": "weapon-page-b00501356785344d000383ab4f58da24",
+          "entity": "weapon:b00501356785344d000383ab4f58da24"
+        },
+        {
+          "label": "异境手套",
+          "page": "exotic-page-b0050135678534e6000383b43df25d3c",
+          "entity": "exotic:b0050135678534e6000383b43df25d3c"
+        },
+        {
+          "label": "小鸟应急包",
+          "page": "exotic-page-b0050135678535f3000383bd7b7ac839",
+          "entity": "exotic:b0050135678535f3000383bd7b7ac839"
+        }
+      ],
+      "gearset": [
+        {
+          "label": "再铸者",
+          "page": "gear-set-v",
+          "entity": "set:b0050135678532bb000383961abc5e01"
+        }
+      ],
+      "brand": [
+        {
+          "label": "闪亮猴子装备",
+          "page": "brand-page-b00501356785311b000383752fe59c4e",
+          "entity": "set:b00501356785311b000383752fe59c4e"
+        }
+      ]
+    },
+    "notices": [
+      {
+        "date": "2025-05-06",
+        "title": "Y6S3.3",
+        "url": "https://steamcommunity.com/games/2221490/announcements/detail/503949812947748544",
+        "patch": true,
+        "summary": "季票延长活动"
+      },
+      {
+        "date": "2025-04-08",
+        "title": "Y6S3.2",
+        "url": "https://steamcommunity.com/games/2221490/announcements/detail/503947276358517968",
+        "patch": true,
+        "summary": "好友招募；春季活动"
+      },
+      {
+        "date": "2025-03-18",
+        "title": "Y6S3.1",
+        "url": "https://steamcommunity.com/games/2221490/announcements/detail/658193748532922127",
+        "patch": true,
+        "summary": "赛季改装与旅程调整"
+      },
+      {
+        "date": "2025-02-25",
+        "title": "赛季说明",
+        "url": "https://steamcommunity.com/games/2221490/announcements/detail/500565775095958355"
+      }
+    ]
+  },
+  "y7s1": {
+    "highlights": [
+      "为布鲁克林而战 DLC"
+    ],
+    "gear": {
+      "exotic": [
+        {
+          "label": "帕坎",
+          "page": "weapon-page-b005013567f4d2e700124ee66cc82df7",
+          "entity": "weapon:b005013567f4d2e700124ee66cc82df7"
+        },
+        {
+          "label": "敏捷枪套",
+          "page": "exotic-page-b005013567f66e8400036fdab1f5520b",
+          "entity": "exotic:b005013567f66e8400036fdab1f5520b"
+        },
+        {
+          "label": "工匠",
+          "page": "exotic-page-b005013567f671c000036ff025b589bd",
+          "entity": "exotic:b005013567f671c000036ff025b589bd"
+        }
+      ],
+      "gearset": [
+        {
+          "label": "精密组件",
+          "page": "gear-set-w",
+          "entity": "set:b005013567f529a000152e7818db08e8"
+        }
+      ],
+      "brand": [
+        {
+          "label": "灾祸装备",
+          "page": "brand-page-e03ce5ea67f4d4ad000370239ab06c0d",
+          "entity": "set:e03ce5ea67f4d4ad000370239ab06c0d"
+        }
+      ]
+    },
+    "notices": [
+      {
+        "date": "2025-08-12",
+        "title": "Y7S1.3",
+        "url": "https://steamcommunity.com/games/2221490/announcements/detail/503958691377054768",
+        "patch": true,
+        "summary": "夏日恶党，季票延长活动"
+      },
+      {
+        "date": "2025-07-15",
+        "title": "Y7S1.2",
+        "url": "https://steamcommunity.com/games/2221490/announcements/detail/613168715156947368",
+        "patch": true,
+        "summary": "为布鲁克林而战调整"
+      },
+      {
+        "date": "2025-06-17",
+        "title": "Y7S1.1",
+        "url": "https://steamcommunity.com/games/2221490/announcements/detail/607536503880423484",
+        "patch": true,
+        "summary": "为布鲁克林而战与赛季改装调整"
+      },
+      {
+        "date": "2025-05-27",
+        "title": "赛季说明",
+        "url": "https://steamcommunity.com/games/2221490/announcements/detail/503951715622454989"
+      }
+    ]
+  },
+  "y7s2": {
+    "highlights": [
+      "报复行动上线"
+    ],
+    "gear": {
+      "exotic": [
+        {
+          "label": "裹尸布",
+          "page": "weapon-page-b0050135685387a20005b6d2f20cfff0",
+          "entity": "weapon:b0050135685387a20005b6d2f20cfff0"
+        },
+        {
+          "label": "暴风雨",
+          "page": "weapon-page-b0050135685a4c3c000fabc1b3fd0f2c",
+          "entity": "weapon:b0050135685a4c3c000fabc1b3fd0f2c"
+        },
+        {
+          "label": "制胜",
+          "page": "exotic-page-b005013568666bf80015ffee34c2e1e5",
+          "entity": "exotic:b005013568666bf80015ffee34c2e1e5"
+        }
+      ],
+      "gearset": [
+        {
+          "label": "倾斜天平",
+          "page": "gear-set-x",
+          "entity": "set:b005013568537cf1000370d898ee304a"
+        }
+      ],
+      "brand": [
+        {
+          "label": "市区前哨",
+          "page": "brand-page-b00501356852c8a100068ada8ebcd22c",
+          "entity": "set:b00501356852c8a100068ada8ebcd22c"
+        }
+      ]
+    },
+    "notices": [
+      {
+        "date": "2025-11-11",
+        "title": "Y7S2.3",
+        "url": "https://steamcommunity.com/games/2221490/announcements/detail/576024533258995607",
+        "patch": true,
+        "summary": "段位上升，季票延长活动；高潮任务"
+      },
+      {
+        "date": "2025-10-21",
+        "title": "Y7S2.2",
+        "url": "https://steamcommunity.com/games/2221490/announcements/detail/582778112589170780",
+        "patch": true,
+        "summary": "万圣节活动；报复行动调整"
+      },
+      {
+        "date": "2025-09-23",
+        "title": "Y7S2.1",
+        "url": "https://steamcommunity.com/games/2221490/announcements/detail/547872593745545470",
+        "patch": true,
+        "summary": "《彩虹六号：围攻》活动通行证；报复行动调整"
+      },
+      {
+        "date": "2025-09-09",
+        "title": "赛季说明",
+        "url": "https://steamcommunity.com/games/2221490/announcements/detail/503961227637032969"
+      }
+    ]
+  },
+  "y7s3": {
+    "highlights": [
+      "同伴系统上线"
+    ],
+    "gear": {
+      "exotic": [
+        {
+          "label": "苦乐参半",
+          "page": "weapon-page-b00501356904d4d1000372972a8fc128",
+          "entity": "weapon:b00501356904d4d1000372972a8fc128"
+        },
+        {
+          "label": "警长",
+          "page": "weapon-page-b005013568ff5a9000038847c1515e5e",
+          "entity": "weapon:b005013568ff5a9000038847c1515e5e"
+        },
+        {
+          "label": "信标",
+          "page": "exotic-page-b005013568ff53c70003883405545ff8",
+          "entity": "exotic:b005013568ff53c70003883405545ff8"
+        }
+      ],
+      "gearset": [
+        {
+          "label": "专注连队",
+          "page": "gear-set-y",
+          "entity": "set:e03ce5ea68fa84680003730daa25758c"
+        }
+      ],
+      "brand": [
+        {
+          "label": "战队合金",
+          "page": "brand-page-e03ce5ea68fa0501000371eebd094bf3",
+          "entity": "set:e03ce5ea68fa0501000371eebd094bf3"
+        }
+      ]
+    },
+    "notices": [
+      {
+        "date": "2026-02-12",
+        "title": "Y7S3.3",
+        "url": "https://steamcommunity.com/games/2221490/announcements/detail/516360716930777191",
+        "patch": true,
+        "summary": "情人节活动；季票延长活动；高潮任务"
+      },
+      {
+        "date": "2026-01-29",
+        "title": "Y7S3.2",
+        "url": "https://steamcommunity.com/games/2221490/announcements/detail/529870247508836447",
+        "patch": true,
+        "summary": "《刺客信条》活动；织布鸟丹妮新增加强版传承赛季贮藏箱"
+      },
+      {
+        "date": "2025-12-16",
+        "title": "Y7S3.1",
+        "url": "https://steamcommunity.com/games/2221490/announcements/detail/572650091439981614",
+        "patch": true,
+        "summary": "冬日活动；赛季改装与同伴调整"
+      },
+      {
+        "date": "2025-12-01",
+        "title": "赛季说明",
+        "url": "https://steamcommunity.com/games/2221490/announcements/detail/492709842851463468"
+      }
+    ]
+  },
+  "10yearanniversary": {
+    "highlights": [
+      "写实模式",
+      "周年纪念通行证"
+    ],
+    "gear": {},
+    "notices": [
+      {
+        "date": "2026-03-03",
+        "title": "赛季说明",
+        "url": "https://steamcommunity.com/games/2221490/announcements/detail/537754083480569094"
+      }
+    ]
+  },
+  "y8s1": {
+    "highlights": [
+      "恶化模式上线",
+      "原型装备上线"
+    ],
+    "gear": {
+      "exotic": [
+        {
+          "label": "煽动者",
+          "page": "weapon-page-b005013569a6abf100317bb7f32d5a19",
+          "entity": "weapon:b005013569a6abf100317bb7f32d5a19"
+        },
+        {
+          "label": "鞭挞",
+          "page": "weapon-page-b005013569a7cf8100056f48118e48cd",
+          "entity": "weapon:b005013569a7cf8100056f48118e48cd"
+        },
+        {
+          "label": "投资者",
+          "page": "exotic-page-investor",
+          "entity": "exotic:b005013569a53813000374f1f8bd55df"
+        }
+      ],
+      "gearset": [
+        {
+          "label": "核心力量",
+          "page": "gear-set-z",
+          "entity": "set:e03ce5ea699786a400037489952b4b7b"
+        }
+      ],
+      "brand": [
+        {
+          "label": "皇家工艺",
+          "page": "brand-page-e03ce5ea69979daa0003c64c8b8505eb",
+          "entity": "set:e03ce5ea69979daa0003c64c8b8505eb"
+        }
+      ]
+    },
+    "notices": [
+      {
+        "date": "2026-05-25",
+        "title": "Y8S1.3",
+        "url": "https://steamcommunity.com/games/2221490/announcements/detail/667240179261506052",
+        "patch": true,
+        "summary": "季票延长活动；高潮任务与鞭挞"
+      },
+      {
+        "date": "2026-05-12",
+        "title": "Y8S1.2",
+        "url": "https://steamcommunity.com/games/2221490/announcements/detail/687505108768916504",
+        "patch": true,
+        "summary": "原型征调商人；新机密任务"
+      },
+      {
+        "date": "2026-04-20",
+        "title": "Y8S1.1",
+        "url": "https://steamcommunity.com/games/2221490/announcements/detail/493848518157402336",
+        "patch": true,
+        "summary": "樱花节活动"
+      },
+      {
+        "date": "2026-04-01",
+        "title": "赛季说明",
+        "url": "https://steamcommunity.com/games/2221490/announcements/detail/500602100354384689"
+      }
+    ]
+  },
+  "y8s2": {
+    "highlights": [
+      "剧毒暗区",
+      "破雨行动，第二个入侵行动",
+      "暗区商人库存更新"
+    ],
+    "gear": {
+      "exotic": [
+        {
+          "label": "双蛇杖",
+          "page": "weapon-page-5d4179f155c21f2a0004aa3dee079870",
+          "entity": "weapon:5d4179f155c21f2a0004aa3dee079870"
+        },
+        {
+          "label": "副手",
+          "page": "weapon-page-b00501356a0a95ae0003786b1be333e7",
+          "entity": "weapon:b00501356a0a95ae0003786b1be333e7"
+        },
+        {
+          "label": "护士护膝",
+          "page": "exotic-page-b00501356a0a8f37000378608097741d",
+          "entity": "exotic:b00501356a0a8f37000378608097741d"
+        }
+      ],
+      "gearset": [
+        {
+          "label": "奥提兹：恢复",
+          "page": "gear-set-a1",
+          "entity": "set:e03ce5ea69fb012f000377f07b59b74a"
+        }
+      ],
+      "brand": [
+        {
+          "label": "雪绒花 GPz",
+          "page": "brand-page-b005013569f05ca00003775c83f69860",
+          "entity": "set:b005013569f05ca00003775c83f69860"
+        }
+      ]
+    },
+    "notices": [
+      {
+        "date": "2026-08-10",
+        "title": "Y8S2.3",
+        "url": "https://steamcommunity.com/games/2221490/announcements/detail/694268753040376317",
+        "patch": true,
+        "summary": "破雨行动；季票延长活动；玩家对战调整"
+      },
+      {
+        "date": "2026-07-20",
+        "title": "Y8S2.2",
+        "url": "https://steamcommunity.com/games/2221490/announcements/detail/681881951065342781",
+        "patch": true,
+        "summary": "沙尘暴活动"
+      },
+      {
+        "date": "2026-06-29",
+        "title": "Y8S2.1",
+        "url": "https://steamcommunity.com/games/2221490/announcements/detail/716782947012707185",
+        "patch": true,
+        "summary": "《黎明杀机》活动通行证；愤怒收获全域事件"
+      },
+      {
+        "date": "2026-06-15",
+        "title": "赛季说明",
+        "url": "https://steamcommunity.com/games/2221490/announcements/detail/677375180895421999"
+      }
+    ]
+  },
+  "y8s3": {
+    "highlights": [
+      "制作图纸加入常规奖励与依娜亚库存",
+      "中央公园残响 DLC",
+      "跨平台联机",
+      "两项新机密任务"
+    ],
+    "gear": {
+      "exotic": [
+        {
+          "label": "法夫纳",
+          "page": "weapon-page-b00501356a7052b000037d688fca90e0",
+          "entity": "weapon:b00501356a7052b000037d688fca90e0"
+        },
+        {
+          "label": "钢铁意志",
+          "page": "exotic-page-b00501356a70059d0006f6608bf523ea",
+          "entity": "exotic:b00501356a70059d0006f6608bf523ea"
+        }
+      ],
+      "gearset": [
+        {
+          "label": "余烬引擎",
+          "page": "gear-set-b1",
+          "entity": "set:b00501356a6bf5cb0006b7164c28eff7"
+        }
+      ]
+    },
+    "notices": [
+      {
+        "date": "2026-11-02",
+        "title": "Y8S3.3",
+        "url": "https://steamcommunity.com/games/2221490/announcements/detail/710038961706239946",
+        "patch": true,
+        "summary": "中央公园残响 DLC；跨平台联机；战队上限提升至 100 人"
+      },
+      {
+        "date": "2026-10-14",
+        "title": "Y8S3.2",
+        "url": "https://steamcommunity.com/games/2221490/announcements/detail/714541292743295305",
+        "patch": true,
+        "summary": "红月肆虐；恶化模式更新"
+      },
+      {
+        "date": "2026-09-23",
+        "title": "Y8S3.1",
+        "url": "https://steamcommunity.com/games/2221490/announcements/detail/669502759770260315",
+        "patch": true,
+        "summary": "红月升起；愤怒收获回归；玩家对战调整"
+      },
+      {
+        "date": "2026-08-26",
+        "title": "赛季说明",
+        "url": "https://steamcommunity.com/games/2221490/announcements/detail/704403754821091419"
+      }
+    ]
+  },
+  "y8s4": {
+    "highlights": [
+      "传奇难度新增 4 个任务",
+      "恶化模式更新"
+    ],
+    "gear": {
+      "exotic": [
+        {
+          "label": "奥古斯特",
+          "page": "weapon-page-b00501356ae87c95001d2fb67e23b83d",
+          "entity": "weapon:b00501356ae87c95001d2fb67e23b83d"
+        },
+        {
+          "label": "前线观察员",
+          "page": "exotic-page-b00501356ae8925f00038e3fa871dcd7",
+          "entity": "exotic:b00501356ae8925f00038e3fa871dcd7"
+        },
+        {
+          "label": "Sentinel",
+          "page": "weapon-page-b00501356b0f59d70003876b1bad019a",
+          "entity": "weapon:b00501356b0f59d70003876b1bad019a"
+        }
+      ],
+      "gearset": [
+        {
+          "label": "战地将军",
+          "page": "gear-set-d1",
+          "entity": "set:b00501356ae853db00038664b0d01099"
+        }
+      ]
+    },
+    "notices": [
+      {
+        "date": "2026-12-16",
+        "title": "Y8S4.1",
+        "url": "https://steamcommunity.com/games/2221490/announcements/detail/669510373894784723",
+        "patch": true,
+        "summary": "极光活动；中央公园更新"
+      },
+      {
+        "date": "2026-11-25",
+        "title": "赛季说明",
+        "url": "https://steamcommunity.com/games/2221490/announcements/detail/710041502255939635"
+      }
+    ]
+  }
+}

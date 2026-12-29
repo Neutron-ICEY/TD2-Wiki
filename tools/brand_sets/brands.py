@@ -83,12 +83,6 @@ def by_key(catalog):
     return {item['entity_key']: item for item in catalog['brands']}
 
 
-def image_reference(root, entity_key):
-    item = by_key(load_catalog(root))[entity_key]
-    return dict(entity_key=entity_key, filename=item['wiki_filename'], template='TD2品牌图片',
-                parameters={'品牌': item['entity_ref']}, confirmed_on_wiki=item['published_icon']['confirmed_on_wiki'])
-
-
 def native_binding(crafting, source, uid):
     from tools.equipment import native_tree as tree
     nodes = [n for n in crafting.document(source)['children'] if n['header'].startswith('GearSet ')

@@ -292,6 +292,7 @@ async function check(candidate, baseline) {
     assert.deepEqual(failures,[]);
     const sheriff = await checkSheriffCard(browser,origin);
     const lifecycle = await require('./lifecycle.browser.cjs')(() => offlinePage(browser, origin), origin, release);
+    const numeric = await require('./numeric.browser.cjs')(() => offlinePage(browser, origin, {viewport:{width:1440,height:960}}), origin);
     let calculations;
     if (baseline) {
       const old = await preview(baseline);
@@ -329,7 +330,7 @@ async function check(candidate, baseline) {
         }
       } finally { await new Promise(resolve=>old.server.close(resolve)); }
     }
-    console.log(JSON.stringify({dps:await numbers(),workers,requests:served.size,widths:[1440,390],sheriff,lifecycle,calculations,errors:failures}));
+    console.log(JSON.stringify({dps:await numbers(),workers,requests:served.size,widths:[1440,390],sheriff,lifecycle,numeric,calculations,errors:failures}));
   } finally {await browser?.close(); await new Promise(resolve=>server.close(resolve))}
 }
 check(path.resolve(process.argv[2]),process.argv[3] && path.resolve(process.argv[3]))

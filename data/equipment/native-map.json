@@ -5244,108 +5244,6 @@
               "language": "zh"
             }
           }
-        },
-        {
-          "source": "hunter/game system data/juice/item/player_gear_chest_q_01_named.mitem",
-          "uid": "40efa9d56a9ecb1e000395baee0d0b53",
-          "records": [
-            {
-              "field": "具名装备资料",
-              "id": {
-                "stable_id": "gear_40efa9d56a9ecb1e000395baee0d0b53"
-              },
-              "template": "品牌装备摘要"
-            }
-          ],
-          "fields": {
-            "装备名称": {
-              "kind": "text",
-              "property": "myUIName",
-              "language": "zh",
-              "fallback_language": "en"
-            },
-            "英文原名": {
-              "kind": "text",
-              "property": "myUIName",
-              "language": "en"
-            },
-            "简介": {
-              "kind": "text",
-              "property": "myDescription",
-              "language": "zh",
-              "fallback_language": "en"
-            }
-          }
-        },
-        {
-          "source": "hunter/game system data/juice/talent/talent_back_skill_damage_increases_weapon_damage_perfect.mtalent",
-          "uid": "5d4179f15d7a121100066ab52be20482",
-          "follow": [
-            {
-              "source": "hunter/game system data/juice/itemgeneration/configs/configs_gear_chest_code1_data24.mitemgenerationconfigs",
-              "reference_uid": "40EFA9D56ADF6009000385F806F0BF3D"
-            },
-            {
-              "source": "hunter/game system data/juice/itemgeneration/configs/configs_gear_chest_code1_data24.mitemgenerationconfigs",
-              "reference_uid": "B00501356AE8898400335BCA246441B7"
-            }
-          ],
-          "records": [
-            {
-              "field": "效果资料",
-              "id": {
-                "效果ID": "perfect_spark",
-                "模式": "PvE"
-              },
-              "template": "装备效果"
-            }
-          ],
-          "fields": {
-            "名称": {
-              "kind": "text",
-              "property": "myUIName",
-              "language": "zh"
-            },
-            "描述": {
-              "kind": "talent",
-              "mode": "PvE"
-            }
-          }
-        },
-        {
-          "source": "hunter/game system data/juice/talent/talent_back_skill_damage_increases_weapon_damage_perfect.mtalent",
-          "uid": "5d4179f15d7a121100066ab52be20482",
-          "follow": [
-            {
-              "source": "hunter/game system data/juice/itemgeneration/configs/configs_gear_chest_code1_data24.mitemgenerationconfigs",
-              "reference_uid": "40EFA9D56ADF6009000385F806F0BF3D"
-            },
-            {
-              "source": "hunter/game system data/juice/itemgeneration/configs/configs_gear_chest_code1_data24.mitemgenerationconfigs",
-              "reference_uid": "B00501356AE8898400335BCA246441B7"
-            }
-          ],
-          "records": [
-            {
-              "field": "效果资料",
-              "id": {
-                "效果ID": "perfect_spark",
-                "模式": "PvP"
-              },
-              "template": "装备效果"
-            }
-          ],
-          "fields": {
-            "名称": {
-              "kind": "text",
-              "property": "myUIName",
-              "language": "zh"
-            },
-            "描述": {
-              "kind": "talent",
-              "mode": "PvP"
-            }
-          }
         }
       ]
     },
@@ -52703,7 +52601,7 @@
           "source": "hunter/game system data/juice/item/player_weapon_pistol_maxim9_t1_v1_lvl40.mitem",
           "name": "Maxim 9",
           "en": "Maxim 9",
-          "kind": "normal",
+          "kind": "named",
           "group": "Pistol",
           "base_uid": null,
           "base_evidence": null,
@@ -52750,7 +52648,7 @@
           "source": "hunter/game system data/juice/item/player_weapon_pistol_rhino_t3_v1_lvl40.mitem",
           "name": "犀牛左轮手枪特殊版",
           "en": "Diceros Special",
-          "kind": "normal",
+          "kind": "named",
           "group": "Pistol",
           "base_uid": null,
           "base_evidence": null,
@@ -52797,7 +52695,7 @@
           "source": "hunter/game system data/juice/item/player_weapon_pistol_sig_p320_lvl40_v1.mitem",
           "name": "P320 XCompact",
           "en": "P320 XCompact",
-          "kind": "normal",
+          "kind": "named",
           "group": "Pistol",
           "base_uid": null,
           "base_evidence": null,
@@ -53073,36 +52971,6 @@
           "base_evidence": "myWeapon inheritance UID 346395BC5E4E7F850003E85CA5F2DAE5",
           "asset_ref": "weapon-model-art-346395bc5e68b0350003a5187759c9d8",
           "variants": []
-        }
-      ]
-    },
-    {
-      "id": "weapon:346395bc5e16e746000e41012ad4b07d",
-      "items": [
-        {
-          "uid": "346395BC5E16E746000E41012AD4B07D",
-          "source": "hunter/game system data/juice/item/player_weapon_shotgun_doublebarrel_sig_v1_lvl40.mitem",
-          "name": "火种",
-          "en": "Firestarter",
-          "kind": "normal",
-          "group": "Shotgun",
-          "base_uid": null,
-          "base_evidence": null,
-          "asset_ref": "weapon-art-346395bc5e16e746000e41012ad4b07d",
-          "variants": [],
-          "specialization": true,
-          "level40_preset": {
-            "basis": "grant",
-            "percentile": 75.0,
-            "attributes": {
-              "5D31260057DBA943000093FB118F3BD1": {
-                "pool": "B00501356AD0DA6C000F7362724D73B6"
-              },
-              "5D4179F15B07D15900DC9EFAF5347F67": {
-                "pool": "B00501356AD0DA6C000F73631D5A3FBC"
-              }
-            }
-          }
         }
       ]
     },
@@ -55908,6 +55776,31 @@
             "attributes": {
               "5D31260057DBA943000093FB118F3BD1": {
                 "pool": "B00501356AD0DA6C000F7362724D73B6"
+              }
+            }
+          }
+        },
+        {
+          "uid": "346395BC5E16E746000E41012AD4B07D",
+          "source": "hunter/game system data/juice/item/player_weapon_shotgun_doublebarrel_sig_v1_lvl40.mitem",
+          "name": "火种",
+          "en": "Firestarter",
+          "kind": "named",
+          "group": "Shotgun",
+          "base_uid": "66DB06045347BD7E00001EB56094F70B",
+          "base_evidence": "shared body model W_STG_DoubleBarrel_T2.mmb and W_STG_DoubleBarrel_T2_Magazine.mgraphobject; no direct myBaseWeapon",
+          "asset_ref": "weapon-art-346395bc5e16e746000e41012ad4b07d",
+          "variants": [],
+          "specialization": true,
+          "level40_preset": {
+            "basis": "grant",
+            "percentile": 75.0,
+            "attributes": {
+              "5D31260057DBA943000093FB118F3BD1": {
+                "pool": "B00501356AD0DA6C000F7362724D73B6"
+              },
+              "5D4179F15B07D15900DC9EFAF5347F67": {
+                "pool": "B00501356AD0DA6C000F73631D5A3FBC"
               }
             }
           }

@@ -90,15 +90,17 @@ export function resolvePrototype(catalog,entry,category) {
   const primary=prototypePrimaryStats(catalog,db,uid);
   if (primary.armor!==null) rows.push({attribute:primary.attribute,value:primary.armor});
   const rules=Object.values(catalog.combat.rollRules);
-  const contributions=rows.filter(Boolean).map(({attribute,value,core})=>{
+  let headCore=0;
+  const contributions=rows.filter(Boolean).map(({attribute,value,core,named})=>{
     const def=db.attributes[attribute], name=prototypeText(db,attribute).text??def.key;
     const rule=rules.find(r=>r.uid===attribute && !!r.core===!!core && def.wikiAttributeIds.includes(r.id));
     const stat=def.key==='Augment_Efficiency_Final'?'augmentEfficiency':
       passiveStat(def.key,category)??statistic(def.label?.zh??rule?.name??name,category);
+    if ((core || named) && stat==='headFlat') headCore+=value;
     const color=core && rule?.core;
     return {source:(options.item.name?.zh??uid)+' · '+name,attribute,name,stat,value,...(color && {core:color})};
   });
-  return {options,primary,contributions,talent,augment};
+  return {options,primary,contributions,talent,augment,headCore};
 }
 
 // One script reads the final panel value across enabled items. Fixed payloads (rounds,

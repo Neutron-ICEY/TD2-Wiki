@@ -25,7 +25,7 @@ export function standardTalentModes(def) {
   return binaryModes;
 }
 
-// Validation and combat receive a copy. Export always uses the original editor choices.
+// Apply host simulation policies to a copy. The editor owns the equipment and controls.
 export function createLoadoutJobs(catalog, talentStatus, policy) {
   function collectGrantedTalents(build) {
     const uids = new Set();
@@ -81,7 +81,7 @@ export function createLoadoutJobs(catalog, talentStatus, policy) {
       const def = talentStatus.get(uid) ?? describeTalent(catalog, uid);
       if (['passive', 'itemCount'].includes(def.adapter)) continue;
       if (policy.hostTalent?.(def)) {
-        // Only the host implements this talent. Keep the engine disabled, without changing exported controls.
+        // Only the host implements this talent. Keep the engine disabled for this run.
         if (byUid.get(uid)?.mode !== 'off') (b.hostTalents ??= []).push(uid);
         byUid.set(uid, {uid, mode: 'off'});
         continue;

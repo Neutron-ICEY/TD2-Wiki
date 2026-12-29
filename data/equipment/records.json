@@ -2232,22 +2232,6 @@
           "图标": "perfect_combined_arms",
           "描述": "射击敌人可将总{{TD2文字|色=orange|文=技能伤害}}提升 {{TD2文字|色=gold|文=16%}}，持续 {{TD2文字|色=orange|文=4秒}}。",
           "所属装备": "gear_bfaaa1fc5e207c090006d2bc96f0cd1c"
-        },
-        {
-          "效果ID": "perfect_spark",
-          "模式": "PvE",
-          "图标": "perfect_spark",
-          "所属装备": "gear_40efa9d56a9ecb1e000395baee0d0b53",
-          "名称": "完美火花",
-          "描述": "使用技能造成敌人伤害会增加 {{TD2文字|色=orange|文=18%}} 的总{{TD2文字|色=orange|文=武器伤害}}，持续 {{TD2文字|色=gold|文=20 秒}}。"
-        },
-        {
-          "效果ID": "perfect_spark",
-          "模式": "PvP",
-          "图标": "perfect_spark",
-          "所属装备": "gear_40efa9d56a9ecb1e000395baee0d0b53",
-          "名称": "完美火花",
-          "描述": "使用技能造成敌人伤害会增加 {{TD2文字|色=orange|文=18%}} 的总{{TD2文字|色=orange|文=武器伤害}}，持续 {{TD2文字|色=gold|文=12 秒}}。"
         }
       ],
       "slots": [],
@@ -2324,14 +2308,6 @@
               "talent_mode": "fixed",
               "天赋引用": "perfect_combined_arms",
               "装备UID": "BFAAA1FC5E207C090006D2BC96F0CD1C"
-            },
-            {
-              "stable_id": "gear_40efa9d56a9ecb1e000395baee0d0b53",
-              "装备部位": "chest",
-              "装备UID": "40EFA9D56A9ECB1E000395BAEE0D0B53",
-              "装备名称": "Wizard's Vest",
-              "英文原名": "Wizard's Vest",
-              "简介": "\"The best tech is indistinguishable from magic\" - Engineer Sergeant Quinn “Wizard” Wexler"
             }
           ]
         }
@@ -2429,21 +2405,6 @@
         },
         {
           "id": "named:gear_bfaaa1fc5e207c090006d2bc96f0cd1c",
-          "core": {
-            "count": 1,
-            "selection": "fixed",
-            "types": [
-              "yellow"
-            ]
-          },
-          "minor": {
-            "count": 2,
-            "fixed": []
-          },
-          "mods": 1
-        },
-        {
-          "id": "named:gear_40efa9d56a9ecb1e000395baee0d0b53",
           "core": {
             "count": 1,
             "selection": "fixed",
@@ -15476,7 +15437,7 @@
           "模式": "PvE",
           "名称": "内部核心",
           "图标": "gear_effect:z_c487423d69982e170003d05d5425e5cd",
-          "描述": "从其他核心处获得的加成从{{TD2文字|色=orange|文= 40% 提高至}}{{TD2文字|色=orange|文= 75%。}}",
+          "描述": "从其他核心处获得的加成从{{TD2文字|色=orange|文= 50% }}提高至{{TD2文字|色=orange|文= 80%}}。",
           "件数": "4",
           "部位": "chest",
           "依赖": "gear_effect:z_c487423d6998214200037c60dd862516"
@@ -15486,7 +15447,7 @@
           "模式": "PvP",
           "名称": "内部核心",
           "图标": "gear_effect:z_c487423d69982e170003d05d5425e5cd",
-          "描述": "从其他核心处获得的加成从{{TD2文字|色=orange|文= 15% 提高至}}{{TD2文字|色=orange|文= 25%。}}",
+          "描述": "从其他核心处获得的加成从{{TD2文字|色=orange|文= 15% }}提高至{{TD2文字|色=orange|文= 25%}}。",
           "件数": "4",
           "部位": "chest",
           "依赖": "gear_effect:z_c487423d6998214200037c60dd862516"
@@ -34111,7 +34072,7 @@
                 "装备UID": "346395BC5E16E6A3000DF5763AA09C0D",
                 "装备名称": "Maxim 9",
                 "英文原名": "Maxim 9",
-                "kind": "normal",
+                "kind": "named",
                 "group": "Pistol",
                 "base_uid": null,
                 "description": "如果你不想在性能和抑制效果之间取舍，这把内置抑制器的 9mm 手枪就是你最好的选择。大型弹匣和因为内置抑制器而加重的枪管能将后座力最小化，使其成为一把精准的武器。",
@@ -34561,7 +34522,7 @@
                 "装备UID": "346395BC5E16DF2E0003A658EE2BB80C",
                 "装备名称": "犀牛左轮手枪特殊版",
                 "英文原名": "Diceros Special",
-                "kind": "normal",
+                "kind": "named",
                 "group": "Pistol",
                 "base_uid": null,
                 "description": "一把火力强大的 .357 麦格农左轮手枪。独特的低枪管设计从旋转弹巢底部射击，使它拥有这类武器中鲜少具备的平衡性。",
@@ -34997,7 +34958,7 @@
                 "装备UID": "346395BC5E16E838000FD60E1C504A61",
                 "装备名称": "P320 XCompact",
                 "英文原名": "P320 XCompact",
-                "kind": "normal",
+                "kind": "named",
                 "group": "Pistol",
                 "base_uid": null,
                 "description": "9mm 美军标配手枪，其简约且符合人体工学的设计使它具有惊人的制止力。",
@@ -39518,183 +39479,6 @@
                     "asset_ref": "weapon-skin-e03ce5ea6aacee6600037eee6583fa9c"
                   }
                 ]
-              }
-            }
-          ]
-        }
-      }
-    },
-    "weapon:346395bc5e16e746000e41012ad4b07d": {
-      "template": "武器信息",
-      "fields": {
-        "装备名称": "火种",
-        "英文原名": "Firestarter"
-      },
-      "effects": [
-        {
-          "效果ID": "weapon_346395bc5e16e746000e41012ad4b07d_346395bc5daee3810007e907739023ef",
-          "模式": "PvE",
-          "所属装备": "weapon_346395bc5e16e746000e41012ad4b07d",
-          "名称": "{{TD2文字|色=gold|文=引火子弹}}",
-          "描述": "受到伤害的敌人将会减少 {{TD2文字|色=orange|文=50%}} 燃烧抗性，持续 {{TD2文字|色=orange|文=5}} 秒",
-          "图标": "weapon_talent_346395bc5daee3810007e907739023ef",
-          "属性ID": "",
-          "属性": "",
-          "数值": "",
-          "单位": ""
-        },
-        {
-          "效果ID": "weapon_346395bc5e16e746000e41012ad4b07d_346395bc5daee3810007e907739023ef",
-          "模式": "PvP",
-          "所属装备": "weapon_346395bc5e16e746000e41012ad4b07d",
-          "名称": "{{TD2文字|色=gold|文=引火子弹}}",
-          "描述": "受到伤害的敌人将会减少 {{TD2文字|色=orange|文=50%}} 燃烧抗性，持续 {{TD2文字|色=orange|文=2}} 秒",
-          "图标": "weapon_talent_346395bc5daee3810007e907739023ef",
-          "属性ID": "",
-          "属性": "",
-          "数值": "",
-          "单位": ""
-        }
-      ],
-      "slots": [],
-      "collections": {
-        "武器型号资料": {
-          "template": "武器型号",
-          "rows": [
-            {
-              "stable_id": "weapon_346395bc5e16e746000e41012ad4b07d",
-              "data": {
-                "stable_id": "weapon_346395bc5e16e746000e41012ad4b07d",
-                "装备UID": "346395BC5E16E746000E41012AD4B07D",
-                "装备名称": "火种",
-                "英文原名": "Firestarter",
-                "kind": "normal",
-                "group": "Shotgun",
-                "base_uid": null,
-                "description": "装填一种有着细粉末的子弹，能增加被霰弹枪击中目标的易燃性。",
-                "asset_ref": "weapon-art-346395bc5e16e746000e41012ad4b07d",
-                "variants": [],
-                "art_fit": {
-                  "width": 256,
-                  "height": 128,
-                  "x": 62,
-                  "y": 38,
-                  "w": 132,
-                  "h": 52
-                },
-                "stats": {
-                  "rpm": 200,
-                  "magazine": 2,
-                  "optimal": 7,
-                  "long": 18,
-                  "range": 75,
-                  "damage_max": 169.029999,
-                  "damage_min": 65,
-                  "stability": 48,
-                  "reload": 1050,
-                  "base_damage": 635715.125,
-                  "fire_events": [
-                    "SemiAutoFireEvent"
-                  ],
-                  "pellets": 8,
-                  "headshot": 44.99999999999999,
-                  "magazine_with_mods": 2,
-                  "reload_with_mods": 1050,
-                  "accuracy_compare": 13.030303030303031,
-                  "stability_compare": 48,
-                  "reload_ui": 2510,
-                  "reload_per_round": true,
-                  "damage_with_mods": 709458.0795,
-                  "dps": 2364860.265,
-                  "damage_ui": 709458,
-                  "distance_damage": [
-                    {
-                      "mode": "SemiAutoFireEvent",
-                      "optimal": 7,
-                      "long": 18,
-                      "limit": 75,
-                      "near": 79464,
-                      "far": 30557,
-                      "retention": 0.3845389107017014
-                    }
-                  ]
-                },
-                "recoil": [
-                  {
-                    "name": "镜头后坐力",
-                    "uid": "346395BC5C404B1B000515057D0E46FC",
-                    "values": {
-                      "climb": 120,
-                      "reset": 875,
-                      "vertical_delay": 120,
-                      "vertical_return": 92,
-                      "horizontal_delay": 100,
-                      "horizontal_return": 36,
-                      "horizontal_time": 100,
-                      "vertical_min": 0,
-                      "vertical_max": 10,
-                      "vertical_border": 14,
-                      "left_strength": 0.008,
-                      "right_strength": 0.001,
-                      "cover_modifier": 0.6,
-                      "hip_modifier": 2.5
-                    }
-                  }
-                ],
-                "attributes": [
-                  {
-                    "id": "5D31260057DBA943000093FB118F3BD1",
-                    "name": "霰弹枪伤害",
-                    "core": true,
-                    "named": true,
-                    "percentile": "75.0",
-                    "maximum": 15,
-                    "unit": "%",
-                    "native_roll": {
-                      "generation": "code1_data24",
-                      "pools": [
-                        "B00501356AD0DA6C000F7362724D73B6"
-                      ],
-                      "quality": "Orange"
-                    },
-                    "granted": 11.6
-                  },
-                  {
-                    "id": "5D4179F15B07D15900DC9EFAF5347F67",
-                    "name": "生命值伤害",
-                    "core": false,
-                    "named": true,
-                    "percentile": "75.0",
-                    "maximum": 9.5,
-                    "unit": "%",
-                    "native_roll": {
-                      "generation": "code1_data24",
-                      "pools": [
-                        "B00501356AD0DA6C000F73631D5A3FBC"
-                      ],
-                      "quality": "Orange"
-                    },
-                    "granted": 7.5
-                  }
-                ],
-                "random_talent": false,
-                "sockets": [
-                  {
-                    "slot": "WeaponSkin",
-                    "name": "皮肤槽位",
-                    "tags": [
-                      "Skin"
-                    ],
-                    "mods": [],
-                    "preattached": []
-                  }
-                ],
-                "fixed_talent_bonuses": {
-                  "346395BC5DAEE59E0007EA071D693BA0": 0.5,
-                  "346395BC5DAEE2EF0007E7DF1875ECCD": 5
-                },
-                "expertise": [],
-                "skins": []
               }
             }
           ]
@@ -79278,7 +79062,32 @@
         "装备名称": "双短管霰弹枪",
         "英文原名": "Double Barrel Sawed Off"
       },
-      "effects": [],
+      "effects": [
+        {
+          "效果ID": "weapon_346395bc5e16e746000e41012ad4b07d_346395bc5daee3810007e907739023ef",
+          "模式": "PvE",
+          "所属装备": "weapon_346395bc5e16e746000e41012ad4b07d",
+          "名称": "{{TD2文字|色=gold|文=引火子弹}}",
+          "描述": "受到伤害的敌人将会减少 {{TD2文字|色=orange|文=50%}} 燃烧抗性，持续 {{TD2文字|色=orange|文=5}} 秒",
+          "图标": "weapon_talent_346395bc5daee3810007e907739023ef",
+          "属性ID": "",
+          "属性": "",
+          "数值": "",
+          "单位": ""
+        },
+        {
+          "效果ID": "weapon_346395bc5e16e746000e41012ad4b07d_346395bc5daee3810007e907739023ef",
+          "模式": "PvP",
+          "所属装备": "weapon_346395bc5e16e746000e41012ad4b07d",
+          "名称": "{{TD2文字|色=gold|文=引火子弹}}",
+          "描述": "受到伤害的敌人将会减少 {{TD2文字|色=orange|文=50%}} 燃烧抗性，持续 {{TD2文字|色=orange|文=2}} 秒",
+          "图标": "weapon_talent_346395bc5daee3810007e907739023ef",
+          "属性ID": "",
+          "属性": "",
+          "数值": "",
+          "单位": ""
+        }
+      ],
       "slots": [],
       "collections": {
         "武器型号资料": {
@@ -79654,6 +79463,142 @@
                     "asset_ref": "weapon-skin-e03ce5ea675715fa00036d50051b5873"
                   }
                 ]
+              }
+            },
+            {
+              "stable_id": "weapon_346395bc5e16e746000e41012ad4b07d",
+              "data": {
+                "stable_id": "weapon_346395bc5e16e746000e41012ad4b07d",
+                "装备UID": "346395BC5E16E746000E41012AD4B07D",
+                "装备名称": "火种",
+                "英文原名": "Firestarter",
+                "kind": "named",
+                "group": "Shotgun",
+                "base_uid": "66DB06045347BD7E00001EB56094F70B",
+                "description": "装填一种有着细粉末的子弹，能增加被霰弹枪击中目标的易燃性。",
+                "asset_ref": "weapon-art-346395bc5e16e746000e41012ad4b07d",
+                "variants": [],
+                "art_fit": {
+                  "width": 256,
+                  "height": 128,
+                  "x": 62,
+                  "y": 38,
+                  "w": 132,
+                  "h": 52
+                },
+                "stats": {
+                  "rpm": 200,
+                  "magazine": 2,
+                  "optimal": 7,
+                  "long": 18,
+                  "range": 75,
+                  "damage_max": 169.029999,
+                  "damage_min": 65,
+                  "stability": 48,
+                  "reload": 1050,
+                  "base_damage": 635715.125,
+                  "fire_events": [
+                    "SemiAutoFireEvent"
+                  ],
+                  "pellets": 8,
+                  "headshot": 44.99999999999999,
+                  "magazine_with_mods": 2,
+                  "reload_with_mods": 1050,
+                  "accuracy_compare": 13.030303030303031,
+                  "stability_compare": 48,
+                  "reload_ui": 2510,
+                  "reload_per_round": true,
+                  "damage_with_mods": 709458.0795,
+                  "dps": 2364860.265,
+                  "damage_ui": 709458,
+                  "distance_damage": [
+                    {
+                      "mode": "SemiAutoFireEvent",
+                      "optimal": 7,
+                      "long": 18,
+                      "limit": 75,
+                      "near": 79464,
+                      "far": 30557,
+                      "retention": 0.3845389107017014
+                    }
+                  ]
+                },
+                "recoil": [
+                  {
+                    "name": "镜头后坐力",
+                    "uid": "346395BC5C404B1B000515057D0E46FC",
+                    "values": {
+                      "climb": 120,
+                      "reset": 875,
+                      "vertical_delay": 120,
+                      "vertical_return": 92,
+                      "horizontal_delay": 100,
+                      "horizontal_return": 36,
+                      "horizontal_time": 100,
+                      "vertical_min": 0,
+                      "vertical_max": 10,
+                      "vertical_border": 14,
+                      "left_strength": 0.008,
+                      "right_strength": 0.001,
+                      "cover_modifier": 0.6,
+                      "hip_modifier": 2.5
+                    }
+                  }
+                ],
+                "attributes": [
+                  {
+                    "id": "5D31260057DBA943000093FB118F3BD1",
+                    "name": "霰弹枪伤害",
+                    "core": true,
+                    "named": true,
+                    "percentile": "75.0",
+                    "maximum": 15,
+                    "unit": "%",
+                    "native_roll": {
+                      "generation": "code1_data24",
+                      "pools": [
+                        "B00501356AD0DA6C000F7362724D73B6"
+                      ],
+                      "quality": "Orange"
+                    },
+                    "granted": 11.6
+                  },
+                  {
+                    "id": "5D4179F15B07D15900DC9EFAF5347F67",
+                    "name": "生命值伤害",
+                    "core": false,
+                    "named": true,
+                    "percentile": "75.0",
+                    "maximum": 9.5,
+                    "unit": "%",
+                    "native_roll": {
+                      "generation": "code1_data24",
+                      "pools": [
+                        "B00501356AD0DA6C000F73631D5A3FBC"
+                      ],
+                      "quality": "Orange"
+                    },
+                    "granted": 7.5
+                  }
+                ],
+                "random_talent": false,
+                "sockets": [
+                  {
+                    "slot": "WeaponSkin",
+                    "name": "皮肤槽位",
+                    "tags": [
+                      "Skin"
+                    ],
+                    "mods": [],
+                    "preattached": []
+                  }
+                ],
+                "fixed_talent_bonuses": {
+                  "346395BC5DAEE59E0007EA071D693BA0": 0.5,
+                  "346395BC5DAEE2EF0007E7DF1875ECCD": 5
+                },
+                "expertise": [],
+                "skins": []
               }
             }
           ]

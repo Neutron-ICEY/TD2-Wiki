@@ -81,11 +81,13 @@ class ThreatProjectionTests(unittest.TestCase):
         sources = {e['id']: e['source'] for e in entries if e['kind'] == 'assets'}
         catalog = read('data/damage-simulator/prototypes.json')
         gear = read('data/equipment/gear-art.json')
-        self.assertEqual(len(gear), 572)
+        self.assertEqual(len(gear), 571)
+        self.assertNotIn('40EFA9D56A9ECB1E000395BAEE0D0B53', gear)
+        self.assertIn('BFAAA1FC5E2073C30006D283723D0A21', gear)
         self.assertEqual({uid: art['asset_ref'] for uid, art in gear.items()},
                          {uid: item['asset_ref'] for uid, item in catalog['items'].items()
                           if item['layoutType'] != 'Weapon'})
-        self.assertEqual(len({sources[art['asset_ref']] for art in gear.values()}), 531)
+        self.assertEqual(len({sources[art['asset_ref']] for art in gear.values()}), 530)
         refs = {item['asset_ref'] for item in catalog['items'].values()}
         for sprite in catalog['sprites'].values():
             ref, = sprite['asset_refs']

@@ -322,7 +322,10 @@ async function details(browser, {open,navigate,shot,url,checks,output,resume,ins
     assert.equal(await rows.count(),0);
     await navigate(p, 'season-y8s4');
     assert.equal(await q('.td2-st-cells a:visible, .td2-st-promo a:visible').count(),4);
-    assert.equal(await q('.td2-st-hero p').count(),0);
+    assert.equal(await q('.td2-st-hero p:not(.td2-st-updates p)').count(),0);
+    assert.equal(await q('.td2-st-hero p').count(),3);
+    assert.equal(await q('.td2-st-hero .td2-st-latest p').innerText(),'极光活动；中央公园更新');
+    assert.equal(await q('.td2-st-hero .td2-st-new p').count(),2);
     await q('.td2-st-tabs a[href$="-modifiers.html"]').click();
     await p.waitForURL(url(mods));
     assert.equal(await q('.sd-mod[id]').count(),19);

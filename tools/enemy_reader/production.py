@@ -98,6 +98,7 @@ def routes(data,media):
 
 
 def assemble(root,entries,config):
+    from tools.equipment.admission import Admission
     source=raw_json(root/INPUT)
     require(source['schema']==1,'Unknown atlas projection')
     data=source['data']
@@ -107,6 +108,9 @@ def assemble(root,entries,config):
     media={path:registered[ref]['title'].split(':',1)[1] for path,ref in refs.items()}
     require(set(refs.values())==set(registered['enemy-atlas']['asset_relationships']),'Atlas dependency drift')
     idx=data['index']
+    policy = Admission.load(root)
+    for uid, *_ in idx['units']:
+        policy.check(uid, scope='reader_npcs')
     require(len(idx['units'])==189 and len(data['redirects'])==180 and len(media)==1005,'Atlas scope drift')
     idx['poster']=media[cover_path(data)]
     require((root/artwork.MODULE).read_bytes()==static_module(root,data),'Rebuild atlas module')

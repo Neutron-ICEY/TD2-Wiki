@@ -1,5 +1,6 @@
 import {representativeNpc, representativeNpcs} from '../encounter.mjs';
-import {el, fmtCompact, rangeControl, setRangeValue} from './ui-helpers.mjs';
+import {MAX_DISTANCE_M, percent} from '../numeric.mjs';
+import {el, fmtCompact, numberInput, numberRange} from './ui-helpers.mjs';
 import {availableRole, difficulties, roleButtons, roleName} from './npc-controls.mjs';
 
 const ESCALATION_TIERS = [
@@ -137,35 +138,20 @@ export function renderScenarioPanel(container, ctx) {
 
   const commonGrid = el('div', {className: 'form-grid'});
 
-  const hitInp = el('input', {
-    type: 'number', min: 0, max: 100, step: 5, value: Number(((s.hitChance ?? 1) * 100).toFixed(1)),
-    onChange: () => { s.hitChance = Math.min(1, Math.max(0, (Number(hitInp.value) || 0) / 100)); onMutate(false); },
-  });
-  commonGrid.append(el('div', {className: 'field'}, el('label', {}, '命中率（%）'), hitInp));
-
-  const hsInp = el('input', {
-    type: 'number', min: 0, max: 100, step: 5, value: Number(((s.headGivenHit ?? 0) * 100).toFixed(1)),
-    onChange: () => { s.headGivenHit = Math.min(1, Math.max(0, (Number(hsInp.value) || 0) / 100)); onMutate(false); },
-  });
-  commonGrid.append(el('div', {className: 'field'}, el('label', {}, '命中后爆头率（%）'), hsInp));
-
-  const distInp = el('input', {
-    type: 'number', min: 0, max: 200, step: 1, value: s.distanceM ?? 10,
-    onChange: () => { s.distanceM = Math.max(0, Number(distInp.value) || 0); onMutate(false); },
-  });
-  commonGrid.append(el('div', {className: 'field'}, el('label', {}, '交战距离（米）'), distInp));
-
-  const oocPct = Math.round(currentOocRatio(s.target) * 100);
-  const oocInp = el('input', {
-    type: 'number', min: 0, max: 100, step: 5, value: oocPct,
-    onChange: () => {
-      const r = Math.min(1, Math.max(0, (Number(oocInp.value) || 0) / 100));
-      s.target.outOfCoverRatio = r;
-      s.target.outOfCover = r > 0;
+  function scenarioField(label, value, max, set) {
+    const input = numberInput({'aria-label': label, min: 0, max, value}, next => {
+      set(next);
       onMutate(false);
-    },
+    });
+    commonGrid.append(el('div', {className: 'field'}, el('label', {}, label), input));
+  }
+  scenarioField('命中率（%）', percent(s.hitChance ?? 1), 100, v => { s.hitChance = percent(v, -2); });
+  scenarioField('命中后爆头率（%）', percent(s.headGivenHit ?? 0), 100, v => { s.headGivenHit = percent(v, -2); });
+  scenarioField('交战距离（米）', s.distanceM ?? 10, MAX_DISTANCE_M, v => { s.distanceM = v; });
+  scenarioField('掩体外比例（%）', percent(currentOocRatio(s.target)), 100, v => {
+    s.target.outOfCoverRatio = percent(v, -2);
+    s.target.outOfCover = v > 0;
   });
-  commonGrid.append(el('div', {className: 'field'}, el('label', {}, '掩体外比例（%）'), oocInp));
 
   const mode = detectTargetMode(s.target);
   const targetSel = el('select', {
@@ -208,31 +194,14 @@ function renderTargetInlineBar(parent, ctx, mode) {
     const armorPct = readInvincibleArmorPct(s.target);
     const healthSpan = el('span', {className: 'num muted'}, `生命值 ${100 - armorPct}%`);
 
-    const numInp = el('input', {
-      type: 'number', min: 0, max: 100, step: 1, value: armorPct,
+    const [numInp, slider] = numberRange({
+      label: '装甲占比', numberLabel: '装甲比例（0 到 100）', min: 0, max: 100, step: 1, value: armorPct,
       style: {width: '72px', minHeight: '28px'},
-      'aria-label': '装甲比例（0 到 100）',
-      onChange: () => {
-        const p = Math.min(100, Math.max(0, Math.round(Number(numInp.value) || 0)));
-        numInp.value = String(p);
-        setRangeValue(slider, p);
-        healthSpan.textContent = `生命值 ${100 - p}%`;
-        writeInvincibleTarget(s, p);
-        onMutate(false);
-      },
+    }, p => {
+      healthSpan.textContent = `生命值 ${100 - p}%`;
+      writeInvincibleTarget(s, p);
+      onMutate(false);
     });
-
-    const slider = rangeControl({
-      'aria-label': '装甲占比', min: 0, max: 100, step: 1, value: armorPct,
-      onInput: () => {
-        const p = Number(slider.value);
-        numInp.value = String(p);
-        healthSpan.textContent = `生命值 ${100 - p}%`;
-        writeInvincibleTarget(s, p);
-        onMutate(false);
-      },
-    });
-
     bar.append(
       el('div', {className: 'row-inline', style: {gap: '10px', flexWrap: 'wrap'}},
         el('span', {className: 'field-label'}, '装甲占比（%）'),

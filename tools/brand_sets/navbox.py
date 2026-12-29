@@ -2,8 +2,10 @@ from tools.identity import read_json
 """Equipment navigation derived from maintained Reader records; no site writes."""
 import argparse
 import json
+import os
 import shutil
 import subprocess
+import sys
 from html import escape
 from pathlib import Path
 from urllib.parse import quote
@@ -42,7 +44,9 @@ def exotic_rows(records, talents, icons):
 
 def project(root):
     """Reuse the formal Editor parser and Reader anchor contract without editing either."""
-    records = json.loads(subprocess.check_output(['node', str(Path(__file__).with_name('navbox-records.cjs')), str(root.resolve())], encoding='utf8'))
+    records = json.loads(subprocess.check_output(
+        ['node', str(Path(__file__).with_name('navbox-records.cjs')), str(root.resolve())],
+        encoding='utf8', env=dict(os.environ, TD2_PYTHON=sys.executable)))
     pages = records['pages']
     name_rank = {key: index for index, key in enumerate(records['named_order'])}
     catalog = read_json(root / 'data/brand-sets/brands.json')

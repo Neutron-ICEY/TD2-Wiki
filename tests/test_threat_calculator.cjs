@@ -179,20 +179,23 @@ test('all six shared loadouts round-trip, run both hosts for 60s and use valid l
   const {loadoutPresets, makeDefaultScene, fullWatch} = presets;
   assert.equal(loadoutPresets.length,6);
   for (const [i,doc] of loadoutPresets.entries()) {
-    const raw = api => transfer.readNativeLoadout(structuredClone(doc),api.validateImported).build;
+    const raw = api => transfer.readNativeLoadout(structuredClone(doc),api.validateImported,catalog).build;
     const a = raw(damage), b = raw(jobs);
     assert.deepEqual(transfer.encodeNativeLoadout(a),doc);
     assert.deepEqual(transfer.encodeNativeLoadout(b),doc);
     assert.deepEqual(doc.watch,fullWatch(catalog));
     assert.deepEqual(doc.specialization,loadoutPresets[0].specialization);
     assert.deepEqual(Object.keys(doc.gear).sort(),['backpack','chest','gloves','holster','kneepads','mask']);
+    const prepared = damage.prepareBuild(a);
     for (const item of [...Object.values(doc.weapons), ...Object.values(doc.gear)]) {
       const configured = catalog.prototypes.items[item.uid]?.status === 'configured';
       assert.equal(!!item.prototype, !!(i%2) && configured,doc.id+' '+item.uid);
       if (item.prototype) {
         const {attributes,augment,ordinaryTalent} = item.prototype;
         const options = prototypeOptions(catalog.prototypes,item.uid);
-        assert.deepEqual([augment.level,augment.mode],[10,'PvE']);
+        assert.deepEqual(augment,{uid:augment.uid,level:10});
+        const active = [...Object.values(prepared.weapons),...Object.values(prepared.gear)].find(x=>x.uid===item.uid);
+        assert.equal(active.prototype.augment.mode,'PvE');
         assert.ok(options.augment.choices.includes(augment.uid));
         for (const slot of options.attributes) {
           const pick = attributes[slot.index];
@@ -492,24 +495,26 @@ test('integer distance labels preserve exact combat and interpolation distances'
   assert.notEqual(base.range, model.rangeScore(anchors, 14, 'linear'));
 });
 
-test('both hosts transfer all team variants and validate native recipients and upgrades', async () => {
+test('both hosts keep team variants local and validate native recipients and upgrades', async () => {
   const {buildTeamBuffCatalog,teamEntry}=await import('../simulator/wiki-ui/team-panel.mjs');
   const groups=buildTeamBuffCatalog(talents);
   const raw=groups.map(g=>teamEntry(g,g.variants.at(-1)));
   const build=reference();
   const doc=transfer.encodeNativeLoadout({...build,_team:raw});
-  assert.equal(doc.team.length,16);
-  const red=doc.team.find(e=>e.backpack);
+  assert.equal(raw.length,16);
+  assert.ok(!('team' in doc));
+  const red=raw.find(e=>e.backpack);
   assert.equal(talents.get(red.uid).teamAdapter,'patriot');
-  const field=doc.team.find(e=>talents.get(e.uid).teamAdapter==='fieldGeneral');
+  const field=raw.find(e=>talents.get(e.uid).teamAdapter==='fieldGeneral');
   assert.equal(field.chest,true);
   for(const host of [jobs,damage]){
-    const saved=transfer.readNativeLoadout(doc,host.validateImported).build;
-    assert.deepEqual(saved._team,raw);
-    assert.deepEqual(transfer.encodeNativeLoadout(saved).team,raw);
+    host.validateImported({...build,_team:raw});
+    const saved=transfer.readNativeLoadout({...doc,team:raw},host.validateImported,catalog).build;
+    assert.equal(saved._team,undefined);
+    assert.deepEqual(transfer.encodeNativeLoadout(saved),doc);
     for(const entry of [{...red,backpack:1},{...red,chest:true},{...red,recipient:'player'},
       {...field,backpack:true},{...field,hitDistanceM:2},{...field,uid:'bad'}])
-      assert.throws(()=>transfer.readNativeLoadout({...doc,team:[entry]},host.validateImported),TypeError);
+      assert.throws(()=>host.validateImported({...build,_team:[entry]}),TypeError);
   }
   const conditions=jobs.inlineConditions(jobs.prepareBuild(build),{},undefined,raw);
   assert.ok(conditions.status && conditions.pulse);
@@ -551,10 +556,11 @@ test('native team effects are per player, shared with the damage host and only a
   const raw = [{uid: opp.uid, source: '队友', recipient: 'target'}];
   const {encodeNativeLoadout,readNativeLoadout} = transfer;
   const doc = encodeNativeLoadout({...reference(), _team: raw});
-  const rebuilt = readNativeLoadout(doc, jobs.validateImported).build;
-  const imported = readNativeLoadout(doc, damage.validateImported).build;
-  assert.deepEqual(imported._team, rebuilt._team);
-  p.team = normalizeTeam(rebuilt._team, end);
+  const rebuilt = readNativeLoadout(doc, jobs.validateImported, catalog).build;
+  const imported = readNativeLoadout(doc, damage.validateImported, catalog).build;
+  assert.equal(rebuilt._team,undefined);
+  assert.equal(imported._team,undefined);
+  p.team = normalizeTeam(raw, end);
   assert.deepEqual(p.team, [{...raw[0], startUs:0, endUs:end}]);
   assert.equal(raw[0].startUs, undefined);
   assert.equal(roster.length, 2);
@@ -822,7 +828,7 @@ test('every selectable weapon and armor default can produce finite combat and th
   const {scene} = fixture([rifle]);
   scene.enemies.length = 1;
   function verify(doc, uid) {
-    const {build, reason} = transfer.readNativeLoadout(doc, jobs.validateImported);
+    const {build, reason} = transfer.readNativeLoadout(doc, jobs.validateImported, catalog);
     assert.ok(build, uid + ' · ' + reason);
     const prepared = jobs.prepareBuild(build);
     scene.players[0].conditions = jobs.inlineConditions(prepared);

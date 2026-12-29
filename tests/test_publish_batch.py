@@ -150,6 +150,24 @@ class BatchTests(unittest.TestCase):
         (self.sim / 'manifest.json').write_bytes(json_bytes(dict(mode='MANUAL', targets=[
             dict(title=alias, path='pages/style.css', sha256=digest(b), bytes=len(b))])))
 
+    def test_frontend_and_simulator_accept_only_one_final_lf_for_text(self):
+        from tools.damage_simulator.huiji.__main__ import page_payloads
+        gadget = read_json(ROOT / 'publishing/reader-editor-production.json')['resource_naming']['gadgets'][0]
+        title = 'MediaWiki:Gadget-' + gadget['name']
+        stored = gadget['label'].encode()
+        baseline = {target_key(title, namespace_aliases(self.registry)): dict(content_hash=digest(stored), revision_id=1)}
+        shutil.copytree(candidate() / 'editor', self.base / 'editor')
+        with patch('tools.brand_sets.production.load_state', return_value=baseline):
+            plan = assemble(ROOT, self.base, resources_only=True)
+        row = next(r for r in plan if r['title'] == title)
+        self.assertEqual(row['operation'], 'unchanged')
+        self.assertEqual(row['sha256'], digest(stored + b'\n'))
+        for suffix, matches in [(b'\n', True), (b'!\n', False), (b'\n\n', False)]:
+            body = stored + suffix
+            rows, _ = page_payloads({title: body}, self.registry, baseline)
+            self.assertEqual(rows[0]['baseline_matches'], matches)
+            self.assertEqual(rows[0]['sha256'], digest(body))
+
     def test_reader_conflict_only_blocks_selected_packages(self):
         self.packages('Gadget:TD2Reader.css', b'a' * 154897, '零件:TD2Reader.css', b'b' * 155921)
         self.assertEqual(check_batch(self.registry, self.empty, frontend=self.front), (1, 0))

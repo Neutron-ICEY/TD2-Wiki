@@ -1,5 +1,5 @@
 {
-  "source": "Existing read-only siteRules snapshot in dist/infobox-spacing-qa-001/live-baseline.json; responsive contract in git:2ede7f0:docs/brand-set-infobox-reference.md. Offline skin reference only; never published.",
+  "source": "Read-only site CSS snapshot for offline layout checks.",
   "siteRules": [
     ".infobox { float: right; margin-left: 40px; margin-bottom: 30px; }",
     ".huiji-css-hook .infobox { width: 300px; background-color: rgb(17, 17, 17); font-size: 14px; float: right; margin-left: 40px; margin-bottom: 30px; color: rgb(238, 238, 238); }",
@@ -35,6 +35,6 @@
     "#wiki-body { font-size: 16px; line-height: 1.42857143; }",
     "#wiki-body { font-family: \"PingFang SC\", \"Helvetica Neue\", Helvetica, Arial, \"Hiragino Sans GB\", \"Microsoft YaHei\", \"WenQuanYi Micro Hei\", \"Heiti SC\", sans-serif; }"
   ],
-  "headingReference": "Read-only Sandbox030 Computed Style: existing site h3=24px; equipment Chinese600, English .75em=18px. Offline skin reference only; not published.",
-  "readerReference": "2026-10-18 read-only Sandbox030 CSSOM; native skin rules precede canonical Reader CSS. This subset is not a MediaWiki renderer."
+  "headingReference": "Computed style for the site heading is 24px. The equipment heading uses weight 600 in Chinese and 0.75em (18px) in English.",
+  "readerReference": "2026-10-18 CSSOM snapshot. Native skin rules precede Reader CSS. These rules cover only the tested elements."
 }

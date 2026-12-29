@@ -372,11 +372,6 @@
         "versions": 1
       }
     ],
-    "40EFA9D56A9ECB1E000395BAEE0D0B53": [
-      {
-        "quality": "Unknown"
-      }
-    ],
     "4CDCE5B25A9E4A0E00006629945876F6": [
       {
         "quality": "Green",
@@ -3969,10 +3964,6 @@
     },
     "346395BC5F6DCF2F001754E1BCDBC73C": {
       "uid": "346395BC5F44FD63000A7C2E7E8A0561",
-      "quality": "Green"
-    },
-    "40EFA9D56A9ECB1E000395BAEE0D0B53": {
-      "uid": "4CDCE5B25A9FB7290008687A19794C5D",
       "quality": "Green"
     },
     "4CDCE5B25CE3F83C00033A490461BF97": {

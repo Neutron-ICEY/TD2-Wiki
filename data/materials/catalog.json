@@ -1,5 +1,5 @@
 {
- "build": "26862566",
+ "build": "27507516",
  "terms": {
   "Grey": "破旧",
   "Green": "标准",
@@ -6822,7 +6822,7 @@
    "binding": "Character",
    "cap": "999",
    "sprite": {
-    "id": -1403483458,
+    "id": -1666802816,
     "sheet": "hunter/ui/spritesheets/ui_gear_brands_spritesheet_4.spritesheet"
    },
    "name": {
@@ -6861,15 +6861,15 @@
    "crafted": [],
    "icon": {
     "status": "cut",
-    "sprite": "apex_protocol",
+    "sprite": "field_general",
     "texture": "images/hunter/baked/ui/spritesheets/ui_gear_brands_spritesheet_4.png",
     "bounds": [
-     896,
-     256,
-     1024,
-     384
+     0,
+     384,
+     128,
+     512
     ],
-    "sha256": "313a80ba6c4aa2c07b354efdae2e8b0c37e89e705510d12583c2e1307bd02fab"
+    "sha256": "25829a2626cd91729fd7d3d45e56041c453fc93837993f2c0ac90671f503848e"
    }
   },
   {
@@ -10251,7 +10251,7 @@
    "uid": "E03CE5EA6AFB06DF000382B9620FB48F",
    "internal": "ApparelCache_Key_Winter_GearCacheKey_Y8S4_01",
    "type": "Resource",
-   "name": null,
+   "name": "极光钥匙",
    "key": "key",
    "reason": "贮藏箱钥匙"
   },
@@ -10259,7 +10259,7 @@
    "uid": "E03CE5EA6AFB06DF000382BA4A2909F6",
    "internal": "ApparelCache_Key_Winter_ApparelCacheKey_Y8S4_01",
    "type": "Monetization",
-   "name": null,
+   "name": "极光服装钥匙",
    "key": "key",
    "reason": "贮藏箱钥匙"
   },
@@ -10372,6 +10372,14 @@
    "internal": "Faction_Key_Hun_2",
    "type": "Consumable",
    "name": "灰白钥匙",
+   "key": "consumable",
+   "reason": "消耗品"
+  },
+  {
+   "uid": "373FA64D6B057FD7000386EA337DF705",
+   "internal": "Faction_Y8S4_WinterEvent",
+   "type": "Consumable",
+   "name": "金库贮藏箱钥匙",
    "key": "consumable",
    "reason": "消耗品"
   },

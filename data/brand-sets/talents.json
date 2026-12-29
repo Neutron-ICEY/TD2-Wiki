@@ -16,7 +16,7 @@
       "active": true,
       "verification": "已核实",
       "sources": [
-        "git:2ede7f0:docs/READER-511-NAMED-DATA-REQUEST.md"
+        "hunter/game system data/juice/talent/warlock_talent_shield_damage_grants_group_bonus_armor_perfect.mtalent#B00501356A6B4F9A001F0F6940DD0643"
       ]
     },
     {
@@ -31,7 +31,7 @@
       "active": true,
       "verification": "已核实",
       "sources": [
-        "git:2ede7f0:docs/BRAND-DATA-COMPLETENESS.md"
+        "hunter/game system data/juice/talent/warlock_talent_status_effects_increase_skill_damage_and_repair_perfect.mtalent#346395BC5E21A91300039D9C23901054"
       ]
     },
     {
@@ -46,7 +46,7 @@
       "active": true,
       "verification": "已核实",
       "sources": [
-        "git:2ede7f0:docs/BRAND-DATA-COMPLETENESS.md"
+        "hunter/game system data/juice/talent/warlock_talent_crits_increase_damage_perfect.mtalent#B0050135690050BA00038833C1D352A5"
       ]
     },
     {
@@ -1652,7 +1652,7 @@
         "asset_ref": "weapon-talent-icon-40efa9d56ad88e96000385ee26d3d998"
       },
       "search_aliases": [],
-      "active": true,
+      "active": false,
       "verification": "已核实",
       "sources": [
         "hunter/game system data/juice/talent/talent_exotic_smg_tool_breaker.mtalent#40EFA9D56AD88E96000385EE26D3D998"

@@ -8,6 +8,7 @@ import sys
 import tempfile
 from pathlib import Path, PurePosixPath
 
+from tools import public_data
 from tools.asset_import.static_formats import safe_relative
 
 
@@ -112,13 +113,19 @@ def new_candidates(repo, full, known, private, held):
             if regular(full, name) and not held_content(full / name, held)]
 
 
-def transfer(src, dst, name, original, target):
+def transfer(src, dst, name, original, target, *, projected_from=None):
     source, dest = src / name, dst / name
     dest.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile(dir=dest.parent, delete=False) as temp:
         temp_path = Path(temp.name)
     try:
-        shutil.copyfile(source, temp_path)
+        if projected_from is None:
+            shutil.copyfile(source, temp_path)
+        else:
+            # Private bytes must never be staged in the collaboration checkout.
+            temp_path.write_bytes(public_data.export_bytes(name, source))
+            if fingerprints(src, [name]).get(name) != projected_from:
+                raise ValueError('Changed during sync: ' + name)
         oid = git(dst, 'hash-object', '--path=' + name, '--', str(temp_path)).decode().strip()
         if oid != original or fingerprints(dst, [name]).get(name) != target:
             raise ValueError('Changed during sync or inconsistent Git attributes: ' + name)
@@ -165,7 +172,16 @@ def sync(repo, full, action, selected, *, discover=False):
     if pending and action == 'checkpoint':
         raise ValueError('The collaboration checkout still tracks distribution holds.')
     names = shared_names(repo, candidates, selected, private)
+    projected = {name for name in names if name.casefold() in public_data.PROJECTIONS}
+    if action == 'import' and projected.intersection(selected):
+        raise ValueError('Public projections cannot be imported. Review the source fields separately.')
     left, right = fingerprints(full, names), fingerprints(repo, names)
+    # Both the checkpoint and the collaboration worktree contain public data.
+    # Only transform the full side, so a change on the public side stays visible.
+    originals = {name: left[name] for name in projected if name in left}
+    for name in originals:
+        payload = public_data.export_bytes(name, full / name)
+        left[name] = git(full, 'hash-object', '--stdin', '--path=' + name, data=payload).decode().strip()
     changes = []
     for name in names:
         a, b = left.get(name), right.get(name)
@@ -182,6 +198,8 @@ def sync(repo, full, action, selected, *, discover=False):
             direction = 'conflict'
         if direction != 'conflict' and (a if direction == 'export' else b) is None:
             direction = 'review-deletion'
+        if direction == 'import' and name in projected:
+            direction = 'review-projection'
         if direction == 'export' and held_content(full / name, held):
             direction = 'distribution-hold'
         changes.append((direction, name))
@@ -194,7 +212,7 @@ def sync(repo, full, action, selected, *, discover=False):
         git(repo, 'update-ref', BASE_REF, head, base or '0' * len(head))
         print('Checkpoint', head)
     elif action in ('export', 'import'):
-        if any(label in ('conflict', 'review-deletion') or action == 'export' and label == 'distribution-hold'
+        if any(label in ('conflict', 'review-deletion', 'review-projection') or action == 'export' and label == 'distribution-hold'
                for label, _ in changes):
             raise ValueError('Resolve the listed paths or select the independent files to transfer.')
         from tools.public_docs import check
@@ -203,7 +221,7 @@ def sync(repo, full, action, selected, *, discover=False):
         for label, name in changes:
             if label == action:
                 if label == 'export':
-                    transfer(full, repo, name, left[name], right.get(name))
+                    transfer(full, repo, name, left[name], right.get(name), projected_from=originals.get(name))
                 else:
                     transfer(repo, full, name, right[name], left.get(name))
     print(f'{len(names)} shared paths checked, {len(changes)} differed.')

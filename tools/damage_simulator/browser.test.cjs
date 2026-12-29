@@ -50,6 +50,22 @@ async function main() {
     for(const id of ids) {await runPreset(id);checks.push('preset/'+id);}
     assert.ok(page.workers().length>0);
     await runPreset('loadout');
+    async function commit(name,value,expected) {
+      const input=page.getByLabel(name,{exact:true}).first();
+      await input.fill(String(value));await input.press('Tab');
+      assert.equal(await input.inputValue(),String(expected),name);
+    }
+    await commit('精通等级',99,30);
+    await commit('精通等级',17.6,18);
+    await commit('距离（米）',101,100);
+    await commit('距离（米）',18.35,18.35);
+    await commit('命中率（%）',-12,0);
+    await commit('命中率（%）',87.25,87.25);
+    await page.getByText('外部击杀与条件',{exact:true}).click();
+    await commit('装填时附近敌人数（留空按实体位置）',6,5);
+    await commit('装填时附近敌人数（留空按实体位置）','','');
+    await commit('装填时附近敌人数（留空按实体位置）',2.8,3);
+    checks.push('numeric-commit-and-optional-blank');
     const mask=page.locator('#buildForm details').filter({has:page.locator('summary',{hasText:'面具 ·'})}).first();
     await mask.locator('summary').first().click();
     const gearSelect=mask.getByLabel('装备',{exact:true}).first();
@@ -91,6 +107,10 @@ async function main() {
     await page.reload();await idle('已加载');await page.getByLabel('载入已存配装',{exact:true}).selectOption(Object.keys(stored.builds)[0]);
     assert.equal(await page.getByLabel('输入模式',{exact:true}).inputValue(),'loadout');
     await page.getByLabel('载入已存场景',{exact:true}).selectOption(Object.keys(stored.scenes)[0]);checks.push('restore-after-reload');
+    for(const [key,value] of [['精通等级',18],['命中率（%）',87.25],['距离（米）',18.35],['装填时附近敌人数（留空按实体位置）',3]]) {
+      assert.equal(await page.getByLabel(key,{exact:true}).first().inputValue(),String(value));
+    }
+    checks.push('numeric-restore');
     await runPreset('scan');await page.getByLabel('样本数',{exact:true}).fill('50');await page.getByLabel('样本数',{exact:true}).press('Tab');
     await page.locator('#doScan').click();await page.locator('#cancel').click();
     await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('取消'));

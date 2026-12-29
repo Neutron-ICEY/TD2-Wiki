@@ -170,7 +170,7 @@
 
 .td2-event-topic .td2-st-event { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: .875rem; min-height: 20rem; box-sizing: border-box; padding: 1.2rem 1.5rem 1.45rem; }
 .td2-event-topic .td2-st-event .td2-st-keyart::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to right, rgb(5 7 10 / .94) 25%, rgb(5 7 10 / .76) 48%, rgb(5 7 10 / .08) 88%); }
-.td2-event-topic .td2-st-event .td2-st-lead { display: flex; align-items: end; gap: 1.1rem; }
+.td2-event-topic .td2-st-event .td2-st-lead { display: flex; align-items: center; gap: 1.1rem; }
 .td2-event-topic .td2-st-event .td2-st-lead .td2-st-emblem { width: 4.5rem; }
 .td2-event-topic .td2-st-event .td2-st-lead strong { display: block; font-size: 2.25rem; font-weight: 600; line-height: 1.2; }
 .td2-event-topic .td2-st-event .td2-st-when { margin-top: .5rem; gap: .25rem 1.35rem; text-shadow: 0 1px 4px #000; }

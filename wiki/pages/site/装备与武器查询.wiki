@@ -1,0 +1,5 @@
+__NOTOC____NOEDITSECTION____NOCOMMENT____NOREC__
+{{TD2页面简介|site-equipment-query}}
+<div id="td2-equipment-query" class="td2-control-palette">
+{{#html:TD2装备查询样式|{} }}
+</div>

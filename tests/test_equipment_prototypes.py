@@ -68,7 +68,10 @@ class PrototypeRelations(unittest.TestCase):
     def test_reviewed_roll_and_acquisition_scopes(self):
         db = self.db
         self.assertEqual(db['build'],'27507516')
-        self.assertEqual(Counter(v['layoutType'] for v in db['items'].values()),{'BrandSet':392,'GearSet':180,'Weapon':288})
+        self.assertEqual(Counter(v['layoutType'] for v in db['items'].values()),{'BrandSet':391,'GearSet':180,'Weapon':288})
+        self.assertNotIn('40EFA9D56A9ECB1E000395BAEE0D0B53', db['items'])
+        self.assertIn('BFAAA1FC5E2073C30006D283723D0A21', db['items'])
+        self.assertTrue(any(path.endswith('/player_gear_mtx_y8s4_jokull_headgear.mitem') for path in db['inputs']))
         self.assertEqual(len(db['augments']),9)
         self.assertEqual(len(db['layouts']),177)
         jackpot, = [v for v in db['layouts'].values() if v['name']['en']=='Jackpot']

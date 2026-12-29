@@ -22,10 +22,14 @@ class NamedStructureTests(unittest.TestCase):
                                 capture_output=True, text=True, encoding='utf-8', check=True)
         pages = json.loads(result.stdout)['pages']
         expected = {row['stable_id']: row for row in FIXTURE['records']}
+        # The frozen structure sample also contains an unreleased mission reward.
+        held = 'gear_40efa9d56a9ecb1e000395baee0d0b53'
+        self.assertEqual(expected.pop(held)['name'], "Wizard's Vest")
         wiki = WikiSubset(ROOT)
         seen = set()
         for page in pages:
             for params in page['named']:
+                self.assertNotEqual(params['stable_id'], held)
                 target = expected[params['stable_id']]
                 seen.add(params['stable_id'])
                 card = wiki.template('品牌装备摘要', params)

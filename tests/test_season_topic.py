@@ -15,7 +15,7 @@ from tools import homepage_events, homepage_season
 from tools.equipment.lua import LuaBoundary
 from tools.equipment.wikitext import WikiSubset
 from tools.identity import ROOT, raw_json, registry
-from tools.season_topic import calendar, snapshots
+from tools.season_topic import calendar, details, snapshots
 from tools.season_topic.native import ACTIVE, WRAPPERS, JUICE, Export
 from tools.season_topic.projection import (EVENTS, SEASONS, Resolver, batch, generate, lua, projections)
 from tools.season_topic.snapshots import admission, approved, check_catalog, load, priority, rule_id, status
@@ -106,6 +106,18 @@ class CatalogTests(unittest.TestCase):
     def test_generation_with_registered_media(self):
         self.assertEqual(len(batch()), 50)
         self.assertEqual(generate(), [])
+
+    def test_calendar_shell_keeps_the_event_class_separate_from_the_palette(self):
+        view = WikiSubset(ROOT, today=datetime.fromisoformat('2026-12-24T08:00:00Z'))
+        calendars = ('event-index', 'season-y8s3-calendar', 'season-y8s4-calendar')
+        for page in (*calendars, 'season-current', 'season-y8s4', 'season-y8s4-pass'):
+            with self.subTest(page=page):
+                expanded = view.expand((ROOT / self.by_id[page]['source']).read_text('utf8'), {})
+                topic, = nodes(expanded, 'td2-season-topic')
+                classes = topic.attrs['class'].split()
+                self.assertIn('td2-control-palette', classes)
+                self.assertEqual('td2-event-topic' in classes, page in calendars)
+                self.assertEqual('{{#html:TD2活动样式|' in expanded, page in calendars)
 
     def test_overviews_share_the_timeline_and_hide_an_empty_current_switcher(self):
         for season in ('Y6S3', 'Y8S3', 'Y8S4'):
@@ -211,6 +223,43 @@ class CatalogTests(unittest.TestCase):
             Resolver(ROOT, self.entries, routes).item(named)
         with self.assertRaisesRegex(ValueError, 'pending'):
             self.resolver.item(dict(named, uid='D' * 32))
+
+    def test_named_sidearm_rewards_keep_their_page_or_model_section(self):
+        mapping = raw_json(ROOT / 'data/equipment/native-map.json')
+        standalone = {'Maxim 9', '犀牛左轮手枪特殊版', 'P320 XCompact'}
+        hosted = {'火种', '生存专家 D50', '精准射手 93R'}
+        models = {m['name']: m for page in mapping['weapons'] for m in page['items']
+                  if m['name'] in standalone | hosted}
+        self.assertEqual(models.keys(), standalone | hosted)
+        routes = deepcopy(self.routes)
+        refs = Resolver(ROOT, self.entries, routes)
+        for name, model in models.items():
+            with self.subTest(weapon=name):
+                uid = model['uid'].upper()
+                item = dict(type='WeaponItem', uid=uid, path=model['source'].removeprefix(JUICE),
+                            name={'zh': '历史名称'})
+                items = {uid: item}
+                bindings = details.equipment_links(items, mapping)
+                section = dict(rewards=dict(items=items, loot={'roll': dict(item=uid)}),
+                               observations=dict(equipment=bindings))
+                details.check_bindings(section)
+                direct = 'weapon-page-' + uid.lower()
+                redirect = 'weapon-named-' + uid.lower()
+                page = direct if name in standalone else redirect
+                routes['items'][uid] = {'page': page}
+                reward = refs.item(item)
+                self.assertEqual((reward['target'], reward['kind'], reward['name']), (page, '具名武器', '历史名称'))
+                self.assertEqual(bindings[uid]['entity'], self.by_id[page]['related_entity'])
+                if name in standalone:
+                    self.assertNotIn('redirect', bindings[uid])
+                    bindings[uid]['redirect'] = redirect
+                else:
+                    self.assertEqual(bindings[uid].pop('redirect'), redirect)
+                with self.assertRaisesRegex(ValueError, 'Wrong season equipment identity'):
+                    details.check_bindings(section)
+                routes['items'][uid]['page'] = redirect if name in standalone else direct
+                with self.assertRaisesRegex(ValueError, 'UID mismatch'):
+                    refs.item(item)
 
     def test_polar_items_currency_links_and_known_goals(self):
         polar = self.data['event-y8s4-polar-light-data']
@@ -393,7 +442,7 @@ class CatalogTests(unittest.TestCase):
         archive = render(self.runtime, 'current', MARCH16)
         entries = nodes(archive, 'td2-st-era')
         self.assertEqual([n.attrs['data-window'] for n in entries], [s['id'] for s in reversed(self.data['season-catalog'])])
-        self.assertEqual([n.attrs['data-state'] for n in entries], ['archived'] * 25)
+        self.assertEqual([n.attrs['data-state'] for n in entries], ['archived'] * 26)
         for now in (CHANGE-1, CHANGE, DEC21, XP, CHRISTMAS, JAN7, MARCH16):
             season = 'y8s3' if now < CHANGE else 'y8s4'
             view = self.runtime.invoke('TD2赛季活动', 'page', {'时刻': str(now), '栏目': '活动日程', '赛季': season.upper()})
@@ -493,7 +542,8 @@ class SnapshotFixtureTests(unittest.TestCase):
             self.shells[path] = body
             path.write_bytes(body)
         self.addCleanup(self.assert_shells_unchanged)
-        sources = ['data/equipment/admission.json', 'data/seasons/admission.json', 'data/events/presentation.json',
+        sources = ['data/equipment/admission.json', 'data/equipment/records.json',
+                   'data/seasons/admission.json', 'data/events/presentation.json',
                    'data/seasons/index.json', *('data/' + path for path in raw_json(ROOT / 'data/seasons/index.json')['files'])]
         for relative in sources + [self.by_id[k]['source'] for k in refs.used]:
             file = self.root / relative
@@ -586,7 +636,7 @@ class SnapshotFixtureTests(unittest.TestCase):
         generate(self.root, check=False)
         frozen = self.generated()
         index = self.index.read_bytes()
-        for name in ('events/y8s4-polar-light.json', 'seasons/y8s4-sections.json', 'seasons/y8s4-audio.json',
+        for name in ('events/y8s4-polar-light.json', 'seasons/y8s4-sections.json', 'seasons/y8s4-audio.json', 'seasons/updates.json',
                      'seasons/y6s2-archive.json', 'seasons/voices.json', 'events/handbook.json',
                      'events/y8s4-winter.json'):
             file = self.root / 'data' / name
@@ -792,4 +842,4 @@ class SnapshotFixtureTests(unittest.TestCase):
         self.assertNotIn('测试新季', ''.join(n.text for n in visible(old, 'td2-st-era') if n.attrs.get('id')))
         self.assert_y8s4_archived(runtime)
         self.assertEqual([p.attrs['data-state'] for p in nodes(render(runtime, 'current', MARCH16), 'td2-st-era')],
-                         ['active'] + ['archived'] * 25)
+                         ['active'] + ['archived'] * 26)

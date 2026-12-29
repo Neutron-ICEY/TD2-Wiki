@@ -15,6 +15,44 @@ from tools.process_metrics import snapshot
 
 
 ROOT = Path(__file__).resolve().parents[1]
+PYTHON_SUITES = {'version-smoke', 'enemy-atlas-product', 'python-tests', 'weapon-resources'}
+NODE_SUITES = {'node-tests', 'loadout-compatibility'}
+
+
+def test_statistics(name, text):
+    """A zero exit code alone does not certify a test run."""
+    stats = dict(tests=None, skipped=0)
+    if name in PYTHON_SUITES:
+        counts = re.findall(r'^Ran ([0-9]+) tests? in [0-9]+(?:\.[0-9]+)?s$', text, re.MULTILINE)
+        endings = re.findall(r'^(?:OK|FAILED|NO TESTS RAN)(?: \([^\n]*\))?$', text, re.MULTILINE)
+        if len(counts) != 1 or len(endings) != 1:
+            stats['statistics_error'] = 'Incomplete or ambiguous unittest summary'
+        else:
+            stats['tests'] = int(counts[0])
+            skipped = re.search(r'\bskipped=(\d+)', endings[0])
+            stats['skipped'] = int(skipped[1]) if skipped else 0
+            if not stats['tests'] or endings != ['OK']:
+                stats['statistics_error'] = 'Expected a nonempty, fully passing unittest suite'
+    elif name in NODE_SUITES:
+        for key in ('tests', 'pass', 'fail', 'cancelled', 'skipped', 'todo'):
+            lines = re.findall(r'^# ' + key + r'\b(.*)$', text, re.MULTILINE)
+            if len(lines) != 1 or not re.fullmatch(r' [0-9]+', lines[0]):
+                stats['statistics_error'] = 'Missing, malformed or duplicate TAP count: ' + key
+                return stats
+            stats[key] = int(lines[0])
+        if (not stats['tests'] or stats['pass'] != stats['tests'] or
+                any(stats[k] for k in ('fail', 'cancelled', 'skipped', 'todo'))):
+            stats['statistics_error'] = 'Expected a nonempty, fully passing TAP suite'
+    else:
+        stats['skipped'] = max([int(value) for value in re.findall(r'\bskipped=(\d+)', text)] +
+                               [int(value) for value in re.findall(r'^# skipped (\d+)$', text, re.MULTILINE)] + [0])
+    return stats
+
+
+def passed(row):
+    if row['name'] in PYTHON_SUITES | NODE_SUITES and not row.get('tests'):
+        return False
+    return row['exit_code'] == 0 and not row['skipped'] and not row.get('statistics_error')
 
 
 def output_directory(root, requested):
@@ -42,13 +80,10 @@ def run_step(root, output, env, name, command):
             result.wait()
             metrics = snapshot(result._handle) if os.name == 'nt' else {}
     text = log.read_text('utf8', errors='replace')
-    skipped = max([int(value) for value in re.findall(r'\bskipped=(\d+)', text)] +
-                  [int(value) for value in re.findall(r'^# skipped (\d+)$', text, re.MULTILINE)] + [0])
-    counts = re.findall(r'^Ran (\d+) tests? in ', text, re.MULTILINE) or re.findall(r'^# tests (\d+)$', text, re.MULTILINE)
-    row = dict(name=name, command=command, exit_code=result.returncode, skipped=skipped,
-               tests=int(counts[-1]) if counts else None, log=log.name,
+    row = dict(name=name, command=command, exit_code=result.returncode, log=log.name,
+               **test_statistics(name, text),
                seconds=round(time.monotonic() - started, 3), process=metrics)
-    print(name + ': ' + ('passed' if result.returncode == 0 and not skipped else 'incomplete' if result.returncode == 0 else 'failed'), flush=True)
+    print(name + ': ' + ('passed' if passed(row) else 'incomplete' if result.returncode == 0 else 'failed'), flush=True)
     return row
 
 
@@ -70,7 +105,7 @@ def compare_artifacts(output):
 
 def record_result(output, node, checks, **details):
     summary = dict(schema_version=1, root=str(ROOT), python=sys.executable, node=node,
-                   passed=all(row['exit_code'] == 0 and not row['skipped'] for row in checks),
+                   passed=bool(checks) and not details.get('not_run') and all(map(passed, checks)),
                    checks=checks, artifacts=compare_artifacts(output), publication_performed=False, **details)
     (output / 'result.json').write_text(json.dumps(summary, ensure_ascii=False, indent=2) + '\n', encoding='utf8', newline='\n')
     print(str(output / 'result.json'), flush=True)
@@ -129,6 +164,7 @@ def main(argv=None):
         ('weapon-dismantling', python + ['-m', 'tools.equipment.weapon_dismantle', 'check']),
         ('prototype-topic', python + ['-m', 'tools.prototype_topic', 'check']),
         ('resource-topic', python + ['-m', 'tools.resource_topic', 'check']),
+        ('equipment-query', python + ['-m', 'tools.equipment_query', 'check']),
         ('season-topic', python + ['-m', 'tools.season_topic', 'check']),
         ('progress-topic', python + ['-m', 'tools.progress', 'check']),
         ('skill-generation', python + ['-m', 'tools.skills', 'check']),
@@ -137,6 +173,9 @@ def main(argv=None):
     if args.resources:
         steps += [
             ('prototype-resources', python + ['-m','tools.equipment.prototypes','check']),
+            ('simulator-resources', python + ['-m', 'tools.damage_simulator', 'check']),
+            ('combat-resources', python + ['-m', 'tools.damage_simulator.combat_catalog', 'check']),
+            ('threat-resources', python + ['-m', 'tools.damage_simulator.threat_catalog', 'check']),
             ('weapon-resources', python + ['-m', 'unittest', 'discover', '-s', 'tests', '-p', 'resource_*.py', '-v']),
             ('resource-manifest', python + ['-m', 'tools.game_resources', 'status']),
             ('registered-resources', python + ['-c', integration]),
@@ -150,21 +189,29 @@ def main(argv=None):
                             + (['--simulator', str(args.simulator.resolve())] if args.simulator else [])),
     ]
     if not args.preflight:
-        node_tests = [str(p.relative_to(ROOT)) for p in sorted((ROOT/'tests').glob('test_*.cjs'))]
-        steps += [('node-tests', [node, '--test', '--test-reporter=tap', '--test-concurrency=1', *node_tests]),
+        from tools.verify_tests import node_test_files
+        node_tests = node_test_files(ROOT)
+        manifest = output / 'assets-manifest.json'
+        tap = [node, '--test', '--test-reporter=tap', '--test-concurrency=1']
+        steps += [('loadout-manifest', python + ['-c', 'from tools.damage_simulator.wiki_ui import write_manifest; '
+                                               'from pathlib import Path; import sys; write_manifest(Path(sys.argv[1]))', str(manifest)]),
+                  ('loadout-compatibility', tap + ['tests/test_wiki_loadouts.mjs', 'simulator/compat/d2bt/test/compat.test.mjs']),
+                  ('node-tests', tap + node_tests),
                   ('python-tests', python + ['-m', 'tools.verify_tests', 'remaining'])]
     checks = []
     for name, command in steps:
         step_env = env
         if name == 'enemy-atlas-product':
             step_env = dict(env, TD2_ATLAS_WORK=str(ROOT / args.enemy_atlas_work))
+        elif name == 'loadout-compatibility':
+            step_env = dict(env, D2BT_WIKI_MANIFEST=str(manifest))
         row = run_step(ROOT, output, step_env, name, command)
         if name == 'enemy-atlas-product':
             row['work'] = step_env['TD2_ATLAS_WORK']
             if 'TD2_ATLAS_PRODUCT' in step_env:
                 row['product'] = step_env['TD2_ATLAS_PRODUCT']
         checks.append(row)
-        if row['exit_code'] or row['skipped']:
+        if not passed(row):
             break
     return record_result(output, node, checks, mode='preflight' if args.preflight else 'full',
                          not_run=[name for name, _ in steps[len(checks):]])

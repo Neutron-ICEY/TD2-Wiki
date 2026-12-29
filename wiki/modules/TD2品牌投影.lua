@@ -112,15 +112,19 @@ function p.models(frame)
     return mapping.appearanceList(cards)
 end
 
-local function headingLink(frame, pageId, label)
-    local page = frame:expandTemplate{title='TD2页面地址', args={[1]=pageId}}
-    return '[[' .. page .. '|' .. label .. ']]'
+function p.queryLink(frame, subject, label)
+    local page = frame:expandTemplate{title='TD2页面地址', args={[1]='site-equipment-query'}}
+    local key = subject or frame.args.source_subject or ''
+    return '[[' .. page .. (key ~= '' and '#item=' .. key or '') .. '|' .. label .. ']]'
 end
 function p.acquisitionHeading(frame)
-    return headingLink(frame,'crafting-acquisition-guide','装备获取')
+    return p.queryLink(frame,nil,'装备获取')
 end
 function p.blueprintHeading(frame)
-    return headingLink(frame,'crafting-acquisition-guide','图纸获取')
+    return p.queryLink(frame,nil,'图纸获取')
+end
+function p.planHeading(frame)
+    return p.queryLink(frame,nil,'装备图纸')
 end
 local function acquisitionText(subject,purpose)
     local value=require('Module:TD2资料映射').acquisitionText(subject,purpose)
@@ -211,7 +215,7 @@ function p.namedCards(frame)
         local resolved = p.acquisition({args={source_subject=item.stable_id}})
         card = card:gsub('<span class="td2%-named%-acquisition"></span>', function() return resolved end)
         card = card:gsub('<span class="td2%-named%-acquisition%-heading"></span>', function()
-            return frame:preprocess(p.acquisitionHeading(frame))
+            return frame:preprocess(p.queryLink(frame,item.stable_id,'装备获取'))
         end)
         cards[#cards+1] = {html=card, rank=order[item.slot] or 7, index=#cards+1}
         return card

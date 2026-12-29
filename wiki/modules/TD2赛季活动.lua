@@ -93,6 +93,7 @@ local function badge(ctx, when, row)
 end
 
 local function findSeason(code)
+    if code == '' then return end
     for _, season in ipairs(timeline) do if season.title == code then return season end end
 end
 
@@ -199,8 +200,68 @@ local function promotions(ctx, root, season)
     end
 end
 
--- 赛季的一行。收录了资料的赛季整行通向自己的总览，更早的赛季只留名称、目标与日期。
+-- 公告按原始发布日期展示，不跟随玩家时区换日。
+local function published(node, date)
+    node:tag('time'):attr('datetime', date):wikitext((date:gsub('-', '.')))
+end
+
+local function updatePanel(ctx, panel, updates)
+    local sheet = panel:tag('div'):addClass('td2-st-sheet')
+    local notes = sheet:tag('div'):addClass('td2-st-notes')
+    local changes = notes:tag('div'):addClass('td2-st-new')
+    if updates.highlights[1] then
+        changes:tag('div'):addClass('td2-st-label'):wikitext('主要更新')
+        local highlights = changes:tag('ul')
+        for _, text in ipairs(updates.highlights) do highlights:tag('li'):wikitext(text) end
+    end
+    for _, group in ipairs(updates.gear) do
+        changes:tag('div'):addClass('td2-st-label'):wikitext('新增' .. group.label)
+        local links = changes:tag('p')
+        for _, item in ipairs(group.items) do links:tag('span'):wikitext(ctx.link(item.page, item.name)) end
+    end
+    if not updates.notices[1] then return end
+    local log = notes:tag('div'):addClass('td2-st-log')
+    log:tag('div'):addClass('td2-st-label'):wikitext('官方公告')
+    local list = log:tag('ol')
+    for _, entry in ipairs(updates.notices) do
+        local row = list:tag('li'):tag('div')
+        published(row, entry.date)
+        row:tag('b'):wikitext('[' .. entry.url .. ' ' .. entry.title .. ']')
+        if entry.summary then row:tag('span'):wikitext(entry.summary) end
+    end
+end
+
+local function latest(ctx, parent, season)
+    local updates = season.updates
+    if not updates then return end
+    local panel = parent:tag('div'):addClass('td2-st-updates'):attr('data-section', 'updates-' .. season.id)
+    local bar = panel:tag('div'):addClass('td2-st-latest'):attr('id', 'updates-' .. season.id)
+    local title = bar:tag('div')
+    local label = title:tag('div'):addClass('td2-st-label')
+    local patch
+    for _, entry in ipairs(updates.notices) do
+        if entry.patch then patch = entry break end
+    end
+    if patch then
+        window(ctx, label:tag('span'):wikitext('最近更新'), season, 'active')
+        window(ctx, label:tag('span'):wikitext('最终版本'), season, 'archived')
+        title:tag('strong'):wikitext(patch.title)
+        if patch.summary then bar:tag('p'):wikitext(patch.summary) end
+        published(bar, patch.date)
+    else
+        label:wikitext(season.passLevels and '活动内容' or '主要更新')
+        local text = {}
+        for _, value in ipairs(updates.highlights) do text[#text + 1] = value end
+        title:tag('strong'):wikitext(table.concat(text, '、'))
+        if updates.notices[1] then published(bar, updates.notices[1].date) end
+    end
+    updatePanel(ctx, panel, updates)
+end
+
+-- 已有专题时整行通向总览，更新记录只在总览页头出现。早期赛季直接在行内展开。
 local function era(ctx, list, season, selected, active)
+    local brief = not season.tabs and season.updates
+    if brief then list = list:tag('div'):addClass('td2-st-updates'):attr('data-section', 'notes-' .. season.id) end
     local node = list:tag('div'):addClass('td2-st-era')
     if active then window(ctx, node, season)
     else window(ctx, node:attr('id', season.id), season, 'archived') end
@@ -212,16 +273,18 @@ local function era(ctx, list, season, selected, active)
     if selected then node:attr('aria-current', 'true') end
     local title = node:tag('div'):addClass('td2-st-name')
     title:tag('strong'):wikitext(ctx.link(not selected and season.tabs and season.tabs.overview, season.name))
-    if season.title:sub(1, 1) == 'Y' or not season.banner then
+    if season.title ~= '' and (season.title:sub(1, 1) == 'Y' or not season.banner) then
         title:tag('span'):addClass('td2-st-code'):wikitext(season.title)
     end
     if active then timer(ctx, node, season) else dates(node, season) end
     if season.prime then node:tag('div'):addClass('td2-st-prime'):wikitext(season.prime) end
+    if brief then updatePanel(ctx, list, season.updates) end
 end
 
 local function overview(ctx, root, season)
     local stage, node = header(ctx, root, season, 'overview')
     hero(ctx, stage, node, season)
+    latest(ctx, node, season)
     promotions(ctx, root, season)
 end
 
@@ -772,7 +835,7 @@ local function yields(ctx, block, sheet, group)
         for _, item in ipairs(group.items) do
             local row = list:tag('li'):attr('data-quality', item.quality)
             parts.sprite(row, 'sd-icon', sheet, item.cell, 64)
-            row:tag('span'):wikitext(ctx.link(item.target, item.name))
+            row:tag('span'):wikitext(ctx.link(item.target, item.name, item.anchor))
         end
     end
     local missing = {}

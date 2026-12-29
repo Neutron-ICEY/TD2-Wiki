@@ -165,7 +165,7 @@ def validate_ui(data):
         require(isinstance(key, str) and re.fullmatch(r'[a-z][a-z0-9_]*', key), '材料图标必须用稳定键')
         raster(icon)
     for name, info in data.get('material_display', {}).items():
-        require(plain(name, '材料展示名称').strip() and set(info) - {'native','page_ref','name','aliases'} in ({'icon_key', 'quality', 'quality_evidence'}, {'icon_key', 'quality', 'quality_evidence', 'brand_ref'}), '材料展示映射字段不完整')
+        require(plain(name, '材料展示名称').strip() and set(info) - {'native','name','aliases'} in ({'icon_key', 'quality', 'quality_evidence'}, {'icon_key', 'quality', 'quality_evidence', 'brand_ref'}), '材料展示映射字段不完整')
         if 'brand_ref' in info:
             require(plain(info['brand_ref'], '材料关联品牌').strip(), '材料关联品牌不能为空')
         if 'native' in info:
@@ -258,25 +258,6 @@ def asset_image_name(category, approved_label, purpose, extension='png', *, subt
     return validate_image_filename('TD2-'+'-'.join(fields)+'.'+extension)
 
 
-def brand_image_name(name, ui):
-    return asset_image_name('Brand',name,'Logo') if name.strip() else ''
-
-
-def blueprints(value):
-    """tokens 的分号序列或离线逐条列表；只 trim、过滤空项，不猜关系或 ID。"""
-    require(isinstance(value, (str, list)), "图纸必须是文本列表")
-    if isinstance(value, str) and value.strip() == "无制作图纸": return []
-    values = value.split(";") if isinstance(value, str) else value
-    result = []
-    for entry in values:
-        require(isinstance(entry, str), "图纸名称须为文本")
-        entry = entry.strip()
-        if entry:
-            plain(entry, "图纸名称")
-            result.append(entry)
-    return result
-
-
 def colors(value):
     values = value.split(";") if isinstance(value, str) and value else []
     require(len(set(values)) == len(values) and all(v in COLORS for v in values), "主属性只能选择不重复的红／蓝／黄；空选为未知")
@@ -316,27 +297,6 @@ def brand_major(params, slot):
 def is_unbranded(params):
     require(params.get("资料类型", "") in ("", "brand", "unbranded"), "资料类型不合法")
     return params.get("资料类型") == "unbranded"
-
-
-def validate_brand_fields(params):
-    enabled(params, "部分部位主属性不同")
-    require(colors(params.get("默认允许主核心", "")), "请选择该装备允许的主属性。")
-    for slot in EQUIPMENT_SLOTS:
-        brand_major(params, slot)
-        blueprints(params.get(slot + "图纸", ""))
-        mod_count = params.get(slot + "插件槽数", "")
-        require(not mod_count or re.fullmatch(r"[0-9]+", mod_count), "普通装备插件槽数须为非负整数，0 合法")
-        require(not is_unbranded(params) or mod_count != "", "无品牌装备须明确六部位插件槽数")
-    plain(params.get("品牌分解材料", ""), "品牌分解材料")
-    if is_unbranded(params):
-        require(not params.get("品牌分解材料", ""), "无品牌装备不使用品牌分解材料")
-        require(not params.get("具名装备资料", "").strip(), "无品牌装备资料不包含具名装备")
-        for count in (1, 2, 3):
-            for mode in ("PvE", "PvP"):
-                prefix = f"{count}件{mode}"
-                require(not any(params.get(prefix + field, "") for field in ("词条", "数值", "单位", "特殊说明", "特殊原因"))
-                        and params.get(prefix + "使用特殊数值", "") in ("", "否")
-                        and params.get(prefix + "状态", "") in ("", "暂无数据", "不适用"), "无品牌装备不使用套装加成")
 
 
 def validate_equipment_fields(params):
@@ -408,8 +368,3 @@ def dismantle_materials(base, brand_material, slot, ui):
     if rule["fixed_materials"] is None:
         rows.append(("固定分解材料", "待核实"))
     return rows
-
-
-def craftable_slots(params):
-    """只由过滤后的图纸派生，不读取旧制作布尔值或部位集合。"""
-    return [slot for slot in EQUIPMENT_SLOTS if blueprints(params.get(slot + "图纸", ""))]

@@ -66,24 +66,22 @@
       "category": "cache",
       "text": "奇特贮藏箱",
       "reviewed_evidence": [
-        "dist/brand-bulk-20261022-001/manual-export-inbox/raw_files/hunter/game system data/rejuice/itemlist_exotics_all.rejuice:229-246",
-        "dist/brand-bulk-20261022-001/manual-export-inbox/raw_files/hunter/game system data/juice/item/sealed_cache_season_exotic_item.mitem:13-39",
-        "dist/brand-bulk-20261022-001/manual-export-inbox/raw_files/hunter/game system data/juice/loot/loottables/ltdrp_sealed_cache_exotic_item.mloottable:10-23",
-        "dist/brand-bulk-20261022-001/manual-export-inbox/raw_files/hunter/game system data/rejuice/itemlist_exotics_all.rejuice:229-247",
-        "dist/brand-bulk-20261022-001/manual-export-inbox/raw_files/hunter/game system data/juice/item/player_gear_chest_exotic_02.mitem",
-        "dist/brand-bulk-20261022-001/manual-export-inbox/raw_files/hunter/game system data/fruit/loot/lootconditionbase.fruit:4-7",
-        "dist/brand-bulk-20261022-001/manual-export-inbox/raw_files/hunter/game system data/juice/item/blueprint_gear_exotic_cqg_chest.mitem",
-        "dist/brand-bulk-20261022-001/manual-export-inbox/raw_files/hunter/localization/packages/simplifiedchinese/menus.locpack#83ED36DA5E172BF1000353DFE3E02BD0",
-        "2026-11-02 用户批准以完整本地原生引用链确认成品来源；本条已核对入口、战利品表、装备身份及路线条件，不是截图或实测记录。",
-        "dist/exotic-equipment-sources-candidate-20261102-001/verified-four-routes.json",
-        "dist/exotic-equipment-sources-candidate-20261102-001/APPROVAL.md",
-        "dist/brand-bulk-20261022-001/manual-export-inbox/raw_files/hunter/game system data/rejuice/itemlist_exotics_all.rejuice:257-274",
-        "dist/brand-bulk-20261022-001/manual-export-inbox/raw_files/hunter/game system data/rejuice/itemlist_exotics_all.rejuice:257-275",
-        "dist/brand-bulk-20261022-001/manual-export-inbox/raw_files/hunter/game system data/juice/item/player_gear_holster_exotic_01.mitem",
-        "dist/brand-bulk-20261022-001/manual-export-inbox/raw_files/hunter/game system data/juice/item/blueprint_weapon_exotic_cqe_holster.mitem",
-        "dist/brand-bulk-20261022-001/manual-export-inbox/raw_files/hunter/game system data/rejuice/itemlist_exotics_all.rejuice:569-586",
-        "dist/brand-bulk-20261022-001/manual-export-inbox/raw_files/hunter/game system data/rejuice/itemlist_exotics_all.rejuice:569-587",
-        "dist/brand-bulk-20261022-001/manual-export-inbox/raw_files/hunter/game system data/juice/item/player_gear_kneepads_exotic_03.mitem"
+        "hunter/game system data/rejuice/itemlist_exotics_all.rejuice:229-246",
+        "hunter/game system data/juice/item/sealed_cache_season_exotic_item.mitem:13-39",
+        "hunter/game system data/juice/loot/loottables/ltdrp_sealed_cache_exotic_item.mloottable:10-23",
+        "hunter/game system data/rejuice/itemlist_exotics_all.rejuice:229-247",
+        "hunter/game system data/juice/item/player_gear_chest_exotic_02.mitem",
+        "hunter/game system data/fruit/loot/lootconditionbase.fruit:4-7",
+        "hunter/game system data/juice/item/blueprint_gear_exotic_cqg_chest.mitem",
+        "hunter/localization/packages/simplifiedchinese/menus.locpack#83ED36DA5E172BF1000353DFE3E02BD0",
+        "2026-11-02 核对原生入口、战利品表、装备身份及路线条件，此记录不代表实测。",
+        "hunter/game system data/rejuice/itemlist_exotics_all.rejuice:257-274",
+        "hunter/game system data/rejuice/itemlist_exotics_all.rejuice:257-275",
+        "hunter/game system data/juice/item/player_gear_holster_exotic_01.mitem",
+        "hunter/game system data/juice/item/blueprint_weapon_exotic_cqe_holster.mitem",
+        "hunter/game system data/rejuice/itemlist_exotics_all.rejuice:569-586",
+        "hunter/game system data/rejuice/itemlist_exotics_all.rejuice:569-587",
+        "hunter/game system data/juice/item/player_gear_kneepads_exotic_03.mitem"
       ],
       "availability": "cache_supply"
     },
@@ -268,16 +266,14 @@
       "text": "战利品掉落",
       "evidence": "Targeted rotation -> exact slot table -> inherited group -> named runtime condition -> referenced item list; satisfiable open-world or DZ context and obtainable UID.",
       "reviewed_evidence": [
-        "dist/brand-bulk-20261022-001/manual-export-inbox/raw_files/hunter/game system data/juice/loot/loottables/ltdrp_target_gear_kneepads.mloottable:159-171",
-        "dist/brand-bulk-20261022-001/manual-export-inbox/raw_files/hunter/game system data/juice/loot/targetedlootrotationpools.juice:165-171",
-        "dist/brand-bulk-20261022-001/manual-export-inbox/raw_files/hunter/game system data/juice/loot/loottables/ltdrp_target_gear_kneepads.mloottable:195",
-        "dist/brand-bulk-20261022-001/manual-export-inbox/raw_files/hunter/game system data/juice/loot/loottables/targetedloottable_generic.juice",
-        "dist/brand-bulk-20261022-001/manual-export-inbox/raw_files/hunter/game system data/juice/loot/loottables/conditionlists/conditionlist_targetedloot_common.juice",
-        "dist/brand-bulk-20261022-001/manual-export-inbox/raw_files/hunter/game system data/juice/item/player_gear_kneepads_exotic_03.mitem",
-        "dist/brand-bulk-20261022-001/manual-export-inbox/raw_files/hunter/game system data/fruit/loot/lootconditionbase.fruit:4-7",
-        "2026-11-02 用户批准以完整本地原生引用链确认成品来源；本条已核对入口、战利品表、装备身份及路线条件，不是截图或实测记录。",
-        "dist/exotic-equipment-sources-candidate-20261102-001/verified-four-routes.json",
-        "dist/exotic-equipment-sources-candidate-20261102-001/APPROVAL.md"
+        "hunter/game system data/juice/loot/loottables/ltdrp_target_gear_kneepads.mloottable:159-171",
+        "hunter/game system data/juice/loot/targetedlootrotationpools.juice:165-171",
+        "hunter/game system data/juice/loot/loottables/ltdrp_target_gear_kneepads.mloottable:195",
+        "hunter/game system data/juice/loot/loottables/targetedloottable_generic.juice",
+        "hunter/game system data/juice/loot/loottables/conditionlists/conditionlist_targetedloot_common.juice",
+        "hunter/game system data/juice/item/player_gear_kneepads_exotic_03.mitem",
+        "hunter/game system data/fruit/loot/lootconditionbase.fruit:4-7",
+        "2026-11-02 核对原生入口、战利品表、装备身份及路线条件，此记录不代表实测。"
       ],
       "availability": "permanent"
     },
@@ -504,7 +500,7 @@
       "category": "reward",
       "text": "好友引介奖励",
       "evidence": [
-        "item/blueprint_weapon_named_lmg_01_friendreferral.mitem：图纸标签 Friend_Referral_Blueprint 和图纸来源提示；用户确认填写该来源，领取条件留空。",
+        "item/blueprint_weapon_named_lmg_01_friendreferral.mitem：图纸标签 Friend_Referral_Blueprint 和图纸来源提示；领取条件留空。",
         "图纸原生说明为可重复使用，myCraftedItem 指向毒刺 4CDCE5B25D8336590003491E048D8530；配方可制作且无额外使用条件。"
       ],
       "availability": "unresolved",
@@ -705,7 +701,7 @@
       "active_time": "2026-11-17 08:00:00 to 2026-11-26 07:59:59",
       "verification": "current_confirmed",
       "evidence": [
-        "用户提供的 The Division Dispatch 2026-11-20 活动说明、DJTICKLE 实机视频画面及视频说明确认：玛伦牧羊犬是带完美游骑兵的具名 Mk16，为本次牧羊人活动第六个计划／6级的成品奖励。见 evidence/equipment/malinois-shepherd-2026-11/dispatch.png、gameplay.png。",
+        "The Division Dispatch 2026-11-20 活动说明、DJTICKLE 实机视频画面及视频说明确认：玛伦牧羊犬是带完美游骑兵的具名 Mk16，为本次牧羊人活动第六个计划／6级的成品奖励。",
         "scheduling/projects_y8s3_event_schedule_05.mgameschedule 仅在 2026-11-17 至 11-26 的窗口启用，OrderedFromStart 顺序读取 projects_y8s3_shepherdchain_pool_01；第六项 Project 843210E16AC77A1400039924B9EB920D 的简体名为“牧羊人”任务，目标为获得“牧羊人”阶级。",
         "第六项引用 rewards/rwg_y8s3_shepherdproject_final.mreward；其中的 RewardLoot 843210E16AC7795A00039911326AF79F 为预览项，myIsRewardUsedAsTeaser TRUE。其目标表 ltref_y8s3_shepherdevent_nameditem 指向该枪的 Y8S3_ShepherdEvent_Item 标签。实际奖励以活动报道及实机视频说明为据。",
         "冲突战商人的 ltref_vendor_trader_conflict.mloottable 在具名突击步枪与原型分支中明确排除此标签。"

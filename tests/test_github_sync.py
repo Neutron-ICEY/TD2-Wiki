@@ -7,8 +7,10 @@ import unittest
 from pathlib import Path, PurePosixPath
 from unittest.mock import patch
 
+from tools import public_data
 from tools.github_sync import BASE_REF, git, main, restricted_paths, sync
 from tools.public_docs import public_tree
+from tools.publish.bundle import load_state
 
 
 class RestrictedPathsTests(unittest.TestCase):
@@ -237,8 +239,107 @@ class CheckoutSyncTests(unittest.TestCase):
 
     def test_unrelated_public_document_blocks_partial_export_and_import(self):
         name = 'README.md'
-        (self.repo / name).write_text('<!-- Codex: use D:/private -->\n', encoding='utf8')
+        (self.repo / name).write_text('<!-- use D:/private -->\n', encoding='utf8')
         git(self.repo, 'add', name)
         for action in ('export', 'import'):
             with self.subTest(action=action), self.assertRaisesRegex(ValueError, 'private path'):
                 self.run_sync(action, 'article.txt')
+
+    def test_immutable_resource_digest_is_not_a_private_candidate_number(self):
+        row = dict(title='Gadget:TD2EnemyAtlasRuntime-'+'c'*20+'.js', namespace=2300,
+                   candidate_sha256='c'*64, content_hash='d'*64, reviewed_by='reviewer',
+                   candidate_id='private batch')
+        source = dict(schema_version=1, target='test', entries=[row])
+        projected, = public_data.project(public_data.BASELINE, source)['entries']
+        self.assertEqual(projected['candidate_sha256'], 'c'*64)
+        self.assertEqual(projected['content_hash'], 'd'*64)
+        self.assertNotIn('candidate_id', projected)
+        for value in ['batch 123', 'a'*63, 12, None]:
+            row['candidate_sha256'] = value
+            with self.subTest(value=value), self.assertRaisesRegex(ValueError, 'digest'):
+                public_data.project(public_data.BASELINE, source)
+
+    def test_publishing_projection_migrates_in_place_without_rewriting_the_source(self):
+        baseline = dict(schema_version=1, target='test', entries=[dict(
+            title='File:Sample.png', namespace=6, page_id=314, revision_id=42, file_revision='sample',
+            content_hash='f' * 64, published_at='2026-01-02T12:34:56Z', status='PUBLISHED_VERIFIED',
+            reviewed_by='someone', receipt='publishing/history/test.json', other_notes='sensitive')])
+        registry = dict(schema_version=1, target='test', mode='MANUAL', entries=[dict(
+            id='page', title='Page', source='wiki/pages/page.wiki', kind='pages', ownership='manual',
+            asset_relationships=['icon'], change_reason='a private reason', private_record='example')])
+        sources = {public_data.BASELINE: json.dumps(baseline).encode(), public_data.REGISTRY: json.dumps(registry).encode()}
+        # Simulate an existing checkpoint before applying the projection rules.
+        (self.repo / 'publishing').mkdir()
+        for name, data in sources.items():
+            (self.full / name).write_bytes(data)
+            (self.repo / name).write_bytes(data)
+        git(self.repo, 'add', 'publishing')
+        git(self.repo, 'commit', '-qm', 'old state')
+        git(self.repo, 'update-ref', BASE_REF, 'HEAD')
+        with self.assertRaisesRegex(ValueError, 'Unfiltered publishing'):
+            self.run_sync('export', public_data.BASELINE)
+        self.assertEqual((self.repo / public_data.BASELINE).read_bytes(), sources[public_data.BASELINE])
+        report = self.run_sync('export', *sources)
+        for name, data in sources.items():
+            self.assertIn('export ' + name, report)
+            self.assertEqual((self.full / name).read_bytes(), data)
+        row, = load_state(self.repo / public_data.BASELINE, 'test').values()
+        self.assertEqual(row, {k: public_data.WITHHELD if k == 'reviewed_by' else v
+                               for k, v in baseline['entries'][0].items() if k not in {'receipt', 'other_notes'}})
+        row, = json.loads((self.repo / public_data.REGISTRY).read_bytes())['entries']
+        self.assertEqual(row, {k: public_data.WITHHELD if k == 'change_reason' else v
+                               for k, v in registry['entries'][0].items() if k != 'private_record'})
+        self.assertIn('0 differed', self.run_sync('status'))
+        git(self.repo, 'add', 'publishing')
+        git(self.repo, 'commit', '-qm', 'share metadata')
+        self.run_sync('checkpoint')
+        baseline['entries'][0]['reviewed_by'] = 'another reviewer'
+        source = json.dumps(baseline).encode()
+        (self.full / public_data.BASELINE).write_bytes(source)
+        self.assertIn('0 differed', self.run_sync('status'))
+        with self.assertRaisesRegex(ValueError, 'cannot be imported'):
+            self.run_sync('import', public_data.BASELINE)
+        public = self.repo / public_data.BASELINE
+        edited = json.loads(public.read_bytes())
+        edited['entries'][0]['revision_id'] += 1
+        public.write_text(json.dumps(edited))
+        self.assertIn('review-projection ' + public_data.BASELINE, self.run_sync('status'))
+        for action in ('export', 'import'):
+            with self.subTest(action=action), self.assertRaisesRegex(ValueError, 'Resolve the listed paths'):
+                self.run_sync(action)
+        self.assertEqual((self.full / public_data.BASELINE).read_bytes(), source)
+        self.assertEqual(json.loads(public.read_bytes()), edited)
+        baseline['entries'][0]['revision_id'] += 2
+        (self.full / public_data.BASELINE).write_bytes(json.dumps(baseline).encode())
+        self.assertIn('conflict ' + public_data.BASELINE, self.run_sync('status'))
+
+    def test_json_gate_checks_the_entire_tree_before_writing(self):
+        name = 'data.json'
+        (self.full / 'article.txt').write_bytes(b'updated')
+        payload = json.dumps({'items': [{'note': 'candidate 1234'}]})
+        (self.full / name).write_text(payload)
+        with self.assertRaisesRegex(ValueError, 'public JSON'):
+            self.run_sync('export', 'article.txt', name)
+        self.assertFalse((self.repo / name).exists())
+        (self.repo / name).write_text(payload)
+        with self.assertRaisesRegex(ValueError, 'public JSON'):
+            self.run_sync('export', 'article.txt')
+        self.assertEqual((self.repo / 'article.txt').read_bytes(), b'first\n')
+        (self.full / 'article.txt').write_bytes(b'first\n')
+        git(self.repo, 'add', name)
+        git(self.repo, 'commit', '-qm', 'blocked record')
+        checkpoint = git(self.repo, 'rev-parse', BASE_REF)
+        with self.assertRaisesRegex(ValueError, 'public JSON'):
+            self.run_sync('checkpoint')
+        self.assertEqual(git(self.repo, 'rev-parse', BASE_REF), checkpoint)
+
+    def test_projection_rechecks_private_source_even_when_public_fields_are_unchanged(self):
+        name = public_data.BASELINE
+        source = self.full / name
+        source.write_text(json.dumps({'entries': [{'reviewed_by': 'first'}]}))
+        changed = json.dumps({'entries': [{'reviewed_by': 'second'}]})
+        with patch('tools.public_docs.check', side_effect=lambda *_: source.write_text(changed)):
+            with self.assertRaisesRegex(ValueError, 'Changed during sync'):
+                self.run_sync('export', name)
+        self.assertEqual(source.read_text(), changed)
+        self.assertEqual(list((self.repo / name).parent.iterdir()), [])
