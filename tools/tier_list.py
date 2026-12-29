@@ -75,7 +75,7 @@ def catalog(root, entries):
             continue
         for row in entity['collections']['武器型号资料']['rows']:
             model = row['data']
-            if model['kind'] == 'named':
+            if weapons.hosted(model):
                 named_weapons[entity['page_title'], model['装备名称']] = weapons.named_entry_id(model)
             box = model['art_fit']
             fit[files[model['asset_ref']]] = [box[k] for k in ('x', 'y', 'w', 'h', 'width', 'height')]
@@ -86,7 +86,7 @@ def catalog(root, entries):
         cards = nav[family][key]
         for card in cards:
             page, _, anchor = card['id'].partition('#')
-            if key == 'named':
+            if key == 'named' and anchor:
                 card['uid'] = named_weapons[page, anchor] if family == '武器' else anchor
             else:
                 card['uid'] = pages[page]
