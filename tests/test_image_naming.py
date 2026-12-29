@@ -19,6 +19,29 @@ class ImageNamingTests(unittest.TestCase):
         for label in ['电力','name.png','a/b','a#b','a%b','a?b','a\nb','a\u202eb','']:
             with self.subTest(label=label),self.assertRaises(ValueError):asset_image_name('Brand',label,'Logo')
         with self.assertRaises(ValueError):asset_image_name('品牌','Electric','Logo')
+
+    def test_progress_photos_and_frozen_guide_screenshots_are_separate_from_generic_names(self):
+        rows = {row['title'].split(':', 1)[1]: row for row in identity_catalog.registry(ROOT)
+                if row['namespace'] == 6}
+        photos = [name for name in rows if name.endswith('-Photo.jpg')]
+        self.assertTrue(photos)
+        for filename in photos:
+            label = rows[filename]['naming']['english_label']
+            self.assertTrue(label.startswith(('Artifact', 'Collectible')))
+            self.assertEqual(filename, 'TD2-UI-' + label + '-Photo.jpg')
+        for view in ('LoadoutBatch', 'NpcAndCharts', 'Overview', 'StatsAndBuffs', 'WeaponDrawer'):
+            self.assertIn('TD2-UI-DamageSimulatorGuide-' + view + '-Screenshot.png', rows)
+        for filename, row in rows.items():
+            if filename.endswith(('-Photo.jpg', '-Screenshot.png')):
+                self.assertEqual(row['naming']['category'], 'UI')
+                self.assertEqual(validate_image_filename(filename), filename)
+                self.assertEqual(Path(row['source']).name, filename)
+        for purpose, extension in [('Photo', 'jpg'), ('Screenshot', 'png')]:
+            with self.assertRaisesRegex(ValueError, 'IMAGE_NAMING_CATEGORY_OR_PURPOSE'):
+                asset_image_name('UI', 'Fixture', purpose, extension)
+        frozen = rows['TD2-UI-DamageSimulatorInformation-Icon.png']
+        self.assertEqual(frozen['naming']['english_label'], 'DamageSimulatorInformation-Icon')
+
     def test_native_color_markup_uses_visible_name(self):
         for label in ['<color name="legendary_orange">Perfect Jazz Hands</color>',
                       '<color name="legendary orange">Perfect Jazz Hands</color>',

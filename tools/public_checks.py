@@ -4,6 +4,8 @@ import json
 import sys
 import unittest
 
+from tools.verify_tests import node_test_files, run_suite
+
 
 # These modules open the named fixture while importing. The other exclusions are
 # individual tests or classes whose shared setup needs the indicated real inputs.
@@ -108,8 +110,7 @@ def python_tests(output):
             else:
                 applicable.addTest(test)
     output.write_text(json.dumps(not_applicable, indent=2) + '\n', encoding='utf8')
-    result = unittest.TextTestRunner(verbosity=2).run(applicable)
-    return 0 if result.wasSuccessful() and result.testsRun else 1
+    return run_suite(applicable)
 
 
 def run(root, output, python, node, dependency_check, run_step):
@@ -130,7 +131,7 @@ def run(root, output, python, node, dependency_check, run_step):
         ('editor-build', [node, 'ui/editor/production/build.cjs', frontend]),
         ('reader-assembly', python + ['-m', 'tools.brand_sets.production', '--output', frontend]),
         ('node-tests', [node, '--test', '--test-reporter=tap', '--test-concurrency=1',
-                        *[str(p.relative_to(root)) for p in sorted((root / 'tests').glob('test_*.cjs'))]]),
+                        *node_test_files(root)]),
         ('python-tests', python + ['-m', 'tools.public_checks', str(inventory)]),
     ]
     not_applicable = [
@@ -139,6 +140,7 @@ def run(root, output, python, node, dependency_check, run_step):
         dict(name='publish-build', reason='The complete content bundle requires registered binaries and publication history'),
         dict(name='publish-prepare', reason='Requires the complete content bundle'),
         dict(name='resource integration', reason='Requires installed game exports and private source indexes'),
+        dict(name='loadout-compatibility', reason='Requires the private import fixture and local Wiki assets'),
     ]
     checks, not_run = [], []
     for name, command in steps:

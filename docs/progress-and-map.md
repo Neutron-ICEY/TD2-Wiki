@@ -16,6 +16,8 @@
 
 ## 游戏更新
 
+猎捕通讯随赛季数据一次收录。按侦察奖励中的通讯 UID 核对[收藏品收录表](../data/progress/admission.json)与[赛季专题](seasons-and-events.md#通讯与字幕)，提前展示各周条目及已有录音和字幕。侦察任务的开放状态随排期切换，无需逐周调整收录表。先生成并检查赛季专题，再生成进度，核对获取方式中的录音锚点。
+
 1. 按[资源更新](game-resources.md)核对现行版本。核对[原生会话清单](../data/progress/exports.json)列出的地图桶、地图模型、场景、英语语音、视频和字幕参照。优先复用已通过检查、游戏版本与容器摘要相符的导出。缺失时按各自依赖增量补导。输出文件名与路径保留原生身份。
 2. 运行下方复核。`$py` 为项目解释器，`$exports` 指向已检查的导出会话父目录，`$review` 指向新的隔离输出目录。复核使用 Pillow、NumPy、工程拼音索引，以及能解码原生语音的 FFmpeg 和 ffprobe。可用 `--config` 指向待审版本的会话清单。
 
@@ -24,7 +26,7 @@
 ```
 
 3. 阅读 `differences.json`。完成比较且无差异时退出码为 0。有差异时返回非零并写出前后记录。执行异常时先检查日志是否完成全部步骤。新增项为 `pending`，变动项为 `review`，原生缺项为 `retain-history`。按身份、所在分组、顺序、图片和双向引用分别复核。历史赛季、绝版收藏品、历史猎捕和曾开放的功勋保留原始身份和来源。保留已确认的旧版证据与媒体，不用新导出整体替换正式数据。
-4. 以 `data/` 下的复核结果为依据逐字段合并，检查 `review.json`、`evidence.json`、`missing-audio.json`、`video-subtitles.json` 和 `asset-proposals.json`。新条目在实际实装、归类和本地化得到确认后才加入 `admission.included`。未归类和未实装占位按 UID 进入 `withheld`。同组卡牌沿收藏品、物品、套牌标签、掉落表、NPC 和场景序列核对。ECHO 逐条核对触发脚本、奖励和放置证据。继承只填缺少的字段，显式空值与 `NULLREFERENCE` 阻止继承。字段声明自身的 UID 不作引用目标。循环与找不到父模板均应中止。
+4. 以 `data/` 下的复核结果为依据逐字段合并，检查 `review.json`、`evidence.json`、`missing-audio.json`、`video-subtitles.json` 和 `asset-proposals.json`。猎捕通讯按上述赛季规则加入 `admission.included`，其他新条目须先确认实际实装、归类和本地化。未归类和未实装占位按 UID 进入 `withheld`。同组卡牌沿收藏品、物品、套牌标签、掉落表、NPC 和场景序列核对。ECHO 逐条核对触发脚本、奖励和放置证据。继承只填缺少的字段，显式空值与 `NULLREFERENCE` 阻止继承。字段声明自身的 UID 不作引用目标。循环与找不到父模板均应中止。
 5. 任务与入口按目标 UID 关联。地图的横坐标为 `x - west`，纵坐标为 `north - z`。共用地点的任务保留主入口，并从任务轨道派生其余回链。猎捕只链到已登记的固定赛季，录音锚点还需在对应专题数据中出现。检查无法闭合的来源，获取条件、当前可得性和掉率分别核实。集齐奖励逐层检查原生奖励组与下述实测记录。
 6. 审定后按[图片命名](IMAGE-NAMING-STANDARD.md#进度与地图)和[发布契约](publishing-contract.md)核对文件名、路径、标题、摘要、变更原因及全部依赖。同步正式来源 ID，按实际 UTF-8 文件字节更新索引中改动文件的摘要，可用 `(Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash.ToLowerInvariant()` 核对。新页面和模块先登记所有者。人工模板、Lua 与生成目标分开。投影会在写入前校验整批输入、引用、路径和所有权。地址或资产登记变化时先更新目录，再运行生成和检查。
 
@@ -70,10 +72,12 @@ Y6S3 猎捕通信按小节 UID `F46FC1EF6784E4C000036DFD97830FE3` 对应[赛季�
 
 ```powershell
 $dir = 'dist/progress-review'
+$reports = 'dist/progress-reports'
+New-Item -ItemType Directory -Path $reports -ErrorAction Stop
 & $py -B -m tools.homepage_preview $dir --portable --as-of 2026-12-25T09:00:00Z
 & $py -B -m tools.progress.preview $dir --port 8767 --check progress map topic-skin topic-integration
-node tests/topic-portable.browser.cjs $dir dist/progress-media.json
-& $py -B -m tools.progress.measure $dir dist/progress-size.json --as-of 2026-12-25T09:00:00Z
+node tests/topic-portable.browser.cjs $dir "$reports/media.json"
+& $py -B -m tools.progress.measure $dir "$reports/size.json" --as-of 2026-12-25T09:00:00Z
 ```
 
 浏览器检查使用回环地址，完成后关闭服务。手动预览可直接打开 `index.html`。若需 HTTP 拖动和分段请求，省略 `--check`，检查完按 Ctrl+C 退出。同步执行[赛季与活动回归](seasons-and-events.md#预览与浏览器回归)、[首页导航](homepage.md)和[部署验证](deployment.md#验证范围)。

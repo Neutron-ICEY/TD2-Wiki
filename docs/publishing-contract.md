@@ -100,6 +100,8 @@ Reader 的默认样式模块使用 `type: styles`，默认启用并隐藏，脚�
 
 Editor 新候选按当前源码核对输入集合、工具链、版本与产物。Entry 根据已确认编辑限制和加载结果的实际 Runtime 回读绑定，未绑定产物不得上线。操作命令见 [部署](deployment.md)。
 
+查询通过 `resource_naming.equipment_query`、`weapon_plots`、`equipment_recipes` 登记三个按需脚本。查询正文依赖局部样式、Reader 与查询脚本，查询脚本依赖图表数据。图鉴通过 Reader 加载单件用量脚本，保留通往查询页的普通链接。脚本引用的图片在 `resource-plan.json` 按文件标题登记。
+
 ## Baseline 与远端快照
 
 `publishing/baseline.json` 的条目示例（hash 必须替换为真实 64 位十六进制摘要）：

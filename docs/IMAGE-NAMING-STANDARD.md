@@ -8,7 +8,16 @@
 
 `TD2-Category[-Subtype][-Owner]-Name-Usage.ext`
 
-类别受控为 Brand、GearSet、Talent、Attribute、Weapon、Gear、Skill、Material、UI、Status、Enemy。Talent 细分 Gear、GearSet、ExoticGear、Weapon、ExoticWeapon、Prototype、Specialization。Prototype 仅表示已有来源明确为原型的资源，不表示玩家可获取。用途为 Logo、Icon、Background、Pattern、View、PartsAtlas。扩展名小写，与实际格式一致。
+类别受控为 Brand、GearSet、Talent、Attribute、Weapon、Gear、Skill、Material、UI、Status、Enemy。Talent 细分 Gear、GearSet、ExoticGear、Weapon、ExoticWeapon、Prototype、Specialization。Prototype 仅表示已有来源明确为原型的资源，不表示玩家可获取。扩展名小写，与实际格式一致。
+
+| 用途 | 适用范围与命名入口 |
+| --- | --- |
+| Logo、Icon、Background、Pattern | 通用候选由 `tools.brand_sets.equipment.asset_image_name` 生成。 |
+| View、PartsAtlas | 通用生成器仅接受 Enemy 类别和 WebP 格式，方向与图集规则见下文。 |
+| Photo | 进度收藏品专用，由完整工程的 `tools/progress/native/catalog.py` 按原生图片引用生成 `TD2-UI-<Name>-Photo.jpg`。 |
+| Screenshot | 伤害模拟器指南的历史截图沿用登记的 `TD2-UI-DamageSimulatorGuide-<画面名>-Screenshot.png`。 |
+
+`validate_image_filename` 检查文件名安全和扩展名。通用候选生成器不接受 Photo 和 Screenshot。现有图片按资产 ID 读取 Registry 的冻结地址。部分历史标签已含用途词，例如 `DamageSimulatorInformation-Icon` 对应 `TD2-UI-DamageSimulatorInformation-Icon.png`。不要把历史标签再次送入候选生成器，也不要因本地化、标签或分词规则变化重命名现有图片。
 
 专长树的天赋、副武器、手雷与制服分别用 `Talent-Specialization`、`Weapon-Specialization`、`UI-Specialization`。插件和配件分别用 `Skill-SpecializationMod` 和 `Weapon-SpecializationMod`。按原生 Sprite 身份登记英文标识，同图的各阶节点共用一项，裁切信息见 [media.json](../data/talents/media.json)。
 
@@ -31,7 +40,9 @@ Name 优先采用已核实游戏英文名。来源为当前原生本地化 GUID�
 
 ## 进度与地图
 
-[进度和地图](progress-and-map.md)使用 `TD2-UI-<Name>-Icon.png`、`TD2-UI-<Name>-Photo.jpg`、`TD2-UI-<Name>-Background.jpg`（背景图）和 `TD2-UI-Map<Name>-Background.png`（区域底图）。首页进度、地图分别使用 `TD2-UI-Progress-Icon.png`、`TD2-UI-Map-Icon.png`。地图入口取原生 `map_all` 图标，区域底图按原生区域和模型核对。收藏品照片按自身定义与原生引用绑定。没有对应图片时使用已核实的类别图标或仅显示名称。
+[进度和地图](progress-and-map.md)使用 `TD2-UI-<Name>-Icon.png`、`TD2-UI-<Name>-Photo.jpg`、`TD2-UI-<Name>-Background.jpg`（背景图）和 `TD2-UI-Map<Name>-Background.png`（区域底图）。首页进度、地图分别使用 `TD2-UI-Progress-Icon.png`、`TD2-UI-Map-Icon.png`。地图入口取原生 `map_all` 图标，区域底图按原生区域和模型核对。
+
+收藏品照片按定义的 `myImageLog` 绑定原生图片。以 `artifact_` 或 `artifacts_` 开头的定义使用 `Artifact` 加去前缀后的名称，其余使用 `Collectible` 加原生图片文件主名。同一原生图片引用复用已登记的地址。没有对应图片时使用已核实的类别图标或仅显示名称。
 
 ## 敌人图鉴
 
