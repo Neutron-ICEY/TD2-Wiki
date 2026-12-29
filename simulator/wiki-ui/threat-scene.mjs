@@ -1,4 +1,5 @@
 import {el, rangeControl, setRangeValue} from './ui-helpers.mjs';
+import {inputValue} from '../numeric.mjs';
 import {DEVICE_PAUSE, END, MAX_DEVICES, SEC, atTime, coverState, distance, deviceTiming, newEnemy, newDecoy, newDevice} from '../threat/scene.mjs';
 import {button, clock, code, coverHints, coverModes, deploymentIcon, deviceNames, tierName, difficultyOptions, enemyName, eventLabel, fmt, head, markers, markerColor, meters, signed, timeAxis, muted, numeric, percent, select, tag, toggle, visibilityLabel} from './threat-ui.mjs';
 import {decoy, enemyTypes, rangeAnchors} from '../threat/attributes.mjs';
@@ -149,11 +150,14 @@ function inspector(ui, focusRange) {
     const owners = scene.players.filter(p => !scene.decoys.some(d => d !== node && d.owner === p.id));
     const assignment = device ? targets() : group('部署者', switches('部署者', node.owner,
       owners.map(p => [p.id, code(p.id), entries[p.id].label]), set('owner')));
+    // Keep the HTML bounds on the same decimal grid as the submitted times (e.g. 0.2 to 0.3).
+    const latestStart = inputValue(node.end - .1, {step: .1});
+    const earliestEnd = inputValue(node.start + .1, {step: .1});
     fields.append(setup(assignment,
       select('技能分阶', node.tier, tiers.map((tier, i) =>
         [i, tierName(i) + (device ? '' : ' · +' + fmt(tier * 100) + '%')]), v => set('tier')(Number(v))),
-      timing(numeric('部署 / s', node.start, 0, node.end - .1, set('start')),
-        numeric('结束 / s', node.end, node.start + .1, 60, set('end')))));
+      timing(numeric('部署 / s', node.start, 0, latestStart, set('start')),
+        numeric('结束 / s', node.end, earliestEnd, 60, set('end')))));
     if (device) {
       const {weapon} = device, spec = tiers[node.tier];
       const {aim, burst} = deviceTiming(device.cadence);

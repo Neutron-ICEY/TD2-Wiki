@@ -32,8 +32,14 @@ function diagnosticSummary(result) {
   const d = result.diagnostics;
   const parts = [];
   if (d?.ambiguous.length) parts.push('歧义留空 ' + d.ambiguous.length + ' 项');
-  if (d?.unmapped.length) parts.push('未映射 ' + d.unmapped.length + ' 项');
+  if (d?.unmapped.length) parts.push(d.unmapped.length === 1 && d.unmapped[0].path === 'gear.chest'
+    ? d.unmapped[0].reason : '未映射 ' + d.unmapped.length + ' 项');
   const active = d?.warnings.find(w => w.path === 'active');
+  const adjusted = d?.warnings.filter(w => w.reason === '按词条步进调整').length;
+  if (adjusted) parts.push('按词条步进调整 ' + adjusted + ' 项');
+  for (const warning of d?.warnings ?? []) {
+    if (warning.path.endsWith('.expertise') && warning.value?.effective === 0) parts.push(warning.reason);
+  }
   if (active) parts.push('计算武器 · ' + (WEAPON_SLOT_NAMES[active.value] ?? active.value));
   if (result.draft) parts.push('拒算草稿 · ' + result.reason);
   return parts.join('，');
@@ -68,6 +74,7 @@ export function renderImport(body, {catalog, armorPicker, validate, full, apply}
               (e.value == null ? '' : ' · ' + (typeof e.value === 'object' ? JSON.stringify(e.value) : e.value)))))));
         }
       }
+      if (!build.weapons[build.active ?? 'primary']) return;
       if (full) preview.append(el('span', {className: 'muted'}, limitHint));
       preview.append(placementButtons(full, action => apply(build, action, summary)));
     } catch (error) { status.textContent = error.message; }

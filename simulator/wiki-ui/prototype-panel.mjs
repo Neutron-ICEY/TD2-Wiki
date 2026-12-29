@@ -11,7 +11,7 @@ import {
   prototypeOptions,
   prototypeText,
 } from '../prototypes.mjs';
-import {formatEquipmentAttribute as formatProtoAttrValue, WEAPON_SLOT_NAMES, attributeColor, badge, editorChoice, editorRow, equipmentRollEditor, el, rangeControl, setRangeValue, renderRichText, rollIconKey, fillTalentParameters, fmt, stripHtml, talentSlot, uiIconUrl} from './ui-helpers.mjs';
+import {formatEquipmentAttribute as formatProtoAttrValue, WEAPON_SLOT_NAMES, attributeColor, badge, editorChoice, editorRow, equipmentRollEditor, el, numberRange, prototypeRollValues, renderRichText, rollIconKey, fillTalentParameters, fmt, stripHtml, talentSlot, uiIconUrl} from './ui-helpers.mjs';
 
 function drawerQuality(quality) {
   return ({Orange: 'high_end', GearSet: 'gear_set', Exotic: 'exotic'})[quality] ?? 'high_end';
@@ -353,16 +353,13 @@ export function renderPrototypeItemEditor(parent, {catalog, protoDb, manifest, b
             prototypeText(protoDb, c.attribute).text)));
         const color = attributeColor(protoDb, pick.attribute);
         const label = kind === 'weapons' ? '武器词条 ' + (s.instanceIndex + 1) : s.isCoreAttribute ? '主要属性' : '次要属性';
-        const native = protoDb.attributes[pick.attribute];
-        const scale = native.bonus === 'Percentage' ? 100 : 1;
-        const display = raw => formatProtoAttrValue(protoDb, pick.attribute, raw).replaceAll(',', '').replace(/[^0-9.+-]/g, '');
-        const min = Number(display(rng.min)), max = Number(display(rng.max));
+        const {min, max, step, display, percentile} = prototypeRollValues(protoDb, pick.attribute, rng);
         section.append(equipmentRollEditor({select, icon: uiIconUrl(manifest, rollIconKey(kind === 'weapons', s.isCoreAttribute, color)),
           label, range: '范围：' + formatProtoRangeDisplay(protoDb, pick.attribute, rng), min, max,
-          value: display(resolved.baseRows[s.index].value), step: native.decimals ? 10 ** -native.decimals : 1,
-          fixed: !rng.requiresInstance || min === max, refresh: onRedraw,
+          value: display(resolved.baseRows[s.index].value), step,
+          fixed: !rng.requiresInstance || min === max,
           setValue(value) {
-            pick.percentile = value >= max ? 1 : value <= min ? 0 : Math.max(0, Math.min(1, (value / scale - rng.min) / (rng.max - rng.min)));
+            pick.percentile = percentile(value);
             onMutate(true);
           }}));
       }
@@ -390,16 +387,14 @@ export function renderPrototypeItemEditor(parent, {catalog, protoDb, manifest, b
     const lv = Math.min(maxLv, Math.max(1, Number(protoState.augmentLevel) || 1));
     const hasAug = Boolean(protoDb.augments[protoState.augmentUid]);
     const augIcon = hasAug ? prototypeIcon(protoDb, protoState.augmentUid, manifest)?.url : null;
-    const lvInp = el('input', {
-      type: 'number', 'aria-label': '强化等级数值', min: 1, max: maxLv, step: 1, value: lv, disabled: !hasAug,
-      onChange: () => updateLevel(Number(lvInp.value)),
-    });
-    const lvSlider = rangeControl({
-      'aria-label': '强化等级', min: 1, max: maxLv, step: 1, value: lv, disabled: !hasAug,
-      onInput: () => { lvInp.value = lvSlider.value; },
-      onChange: () => updateLevel(Number(lvSlider.value)),
-    });
     const details = el('div', {className: 'augment-level-details'});
+    const [lvInp, lvSlider] = numberRange({
+      label: '强化等级', min: 1, max: maxLv, step: 1, value: lv, disabled: !hasAug,
+    }, level => {
+      protoState.augmentLevel = level;
+      onMutate(true);
+      renderLevelDetails(level);
+    });
     augSec.append(
       editorRow([editorChoice(augSel, augIcon), lvInp],
         lvSlider,
@@ -409,14 +404,6 @@ export function renderPrototypeItemEditor(parent, {catalog, protoDb, manifest, b
       details,
     );
 
-    function updateLevel(value) {
-      const level = Math.min(maxLv, Math.max(1, Math.round(value) || 1));
-      protoState.augmentLevel = level;
-      lvInp.value = String(level);
-      setRangeValue(lvSlider, level);
-      onMutate(true);
-      renderLevelDetails(level);
-    }
     function renderLevelDetails(level) {
       details.replaceChildren();
       if (!protoDb.augments[protoState.augmentUid] || !clientVerified) return;

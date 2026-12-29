@@ -17,9 +17,16 @@ function prototypeEntry(db, uid, options, layout, targets) {
 async function main() {
   const url = new URL(process.argv[2]), output = process.argv[3];
   assert.equal(url.hostname, '127.0.0.1');
+  const offline = target => target.route(u => u.origin !== url.origin && !['blob:', 'data:'].includes(u.protocol), route => {
+    const request = route.request();
+    if (request.resourceType() === 'script' && new URL(request.url()).hostname.endsWith('.scr.kaspersky-labs.com'))
+      return route.fulfill({contentType:'text/javascript', body:''});
+    return route.abort();
+  });
   const browser = await launchChrome({chromiumSandbox: true});
   try {
     const context = await browser.newContext({viewport: {width: 1440, height: 960}, acceptDownloads: true});
+    await offline(context);
     await auditStorage(context, url.origin);
     const registry = JSON.parse(await fs.readFile(path.resolve(__dirname, '../../publishing/registry.json'), 'utf8'));
     const guideEntry = registry.entries.find(e => e.id === 'site-damage-simulator-guide'), guideTitle = guideEntry.title;
@@ -175,6 +182,7 @@ async function main() {
     }
 
     await page.goto(url.href);
+    assert.ok(await page.locator('html').evaluate(n => n.classList.contains('client-js')));
     await idle();
     const api = await import('../../simulator/index.mjs');
     const bytes = async file => (await page.request.get(new URL('/data/' + file + '.json', url).href)).body();
@@ -251,6 +259,7 @@ async function main() {
     assert.equal(await popoverPage.locator('.hud-version-hint').count(), 0);
     await popoverPage.close();
     const touchPage = await browser.newPage({hasTouch:true, viewport:{width:375,height:800}});
+    await offline(touchPage);
     await touchPage.goto(new URL('?view=wiki', url).href);
     const touchUrl = touchPage.url();
     await touchPage.locator('.hud-version').tap();

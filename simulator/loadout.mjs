@@ -1,6 +1,7 @@
 import {check,configRevision,integer,keys,number,Unsupported,version} from './contracts.mjs';
 import {normalizeBuild} from './input.mjs';
-import {modelAttributes,sumModifiers,TARGET_STATS,validatePanel} from './attributes.mjs';
+import {manualHeadFloor,modelAttributes,sumModifiers,TARGET_STATS,validatePanel} from './attributes.mjs';
+import {inputValue, MAX_EXPERTISE, rollLimits} from './numeric.mjs';
 import {grantOptions,slots,statistic,weaponSlots,nativeStat} from './catalog.mjs';
 import {describeTalent,passiveWrites,weaponSupport} from './mechanisms.mjs';
 import {equippedAugment,prototypeTalent,resolvePrototype,resolvePrototypeSlots,resolveAugments} from './prototype-equipment.mjs';
@@ -35,6 +36,14 @@ export function fittingMods(catalog,socket) {
   if (socket.fixed) return socket.mods;
   return Object.entries(catalog.combat.attachments).filter(([,m])=>socket.tags.some(t=>m.tags.includes(t))).map(([uid,m])=>({uid,...m}));
 }
+function weaponAttachment(catalog,model,slot,uid) {
+  const socket=catalog.combat.weapons[model.uid].sockets.find(x=>x.slot===slot);
+  check(socket && !socket.fixed,'配件插槽锁定或不存在 '+slot);
+  const mod=fittingMods(catalog,socket).find(m=>m.uid===uid);
+  check(mod,'配件标签与武器插槽不符 '+slot);
+  return mod;
+}
+
 export function defaultGear(catalog,uid) {
   const item=catalog.combat.items[uid];
   const used=new Set();
@@ -54,20 +63,79 @@ export function defaultWeapon(catalog,w) {
   }),mods:{},expertise:0};
 }
 
+export function weaponExpertise(catalog,uid) {
+  return catalog.combat.weapons[uid]?.expertise.find(v=>v.name==='武器伤害');
+}
+
 function selectedRoll(row,value,label) {
   check(row && row.maximum!=null && !row.instance_value_pending,label+' 词条范围未知');
   if (row.constant || row.granted!=null) check(value===(row.granted??row.maximum),label+' 固定属性值不可替换');
   return number(value,label,row.minimum??0,Math.max(row.maximum,row.granted??0));
 }
-function weaponRolls(catalog,model,entry) {
-  const choices=weaponRollSlots(catalog,model),seen=new Set();
-  check(Array.isArray(entry.rolls) && entry.rolls.length===choices.length,'武器词条数量错误');
-  return entry.rolls.map((v,i)=>{
-    check(v && !seen.has(v.id),'武器属性缺失或重复');
+
+// Validate every equipped slot before a preview can become a build. Only the
+// editor snaps legacy display values. Combat keeps the supplied precision.
+export function checkEditorRolls(catalog,build,adjust) {
+  function verify(roll,row,path) {
+    selectedRoll(row,roll.value,path);
+    const next=inputValue(roll.value,rollLimits(row,catalog.prototypes));
+    if (roll.value!==next) {
+      check(adjust,path+' 词条精度无效');
+      adjust(path,roll.value,next,'按词条步进调整');
+      roll.value=next;
+    }
+    return roll.value;
+  }
+  for (const [slot,entry] of Object.entries(build.weapons??{})) {
+    if (!entry) continue;
+    const path='weapons.'+slot;
+    let model;
+    try {
+      model=equippedModel(catalog,entry);
+      check(weaponSlots.includes(slot) && model && (model.category==='Pistol')===(slot==='sidearm'),'武器槽位不符或型号未知');
+      check(entry.quality===undefined || entry.quality===model.quality ||
+        (entry.prototype && entry.quality===catalog.prototypes.system.quality),'武器品质与型号不符');
+      if (entry.expertise!==undefined) integer(entry.expertise,'武器专精等级',0,MAX_EXPERTISE);
+      // Older editors copied a nonzero level even onto weapons with no projected bonus.
+      if (entry.expertise && !weaponExpertise(catalog,model.uid)) {
+        check(adjust,'未投影此武器的精通公式');
+        adjust(path+'.expertise',entry.expertise,0,model.name+' 无对应精通数据，等级按 0 处理');
+        entry.expertise=0;
+      }
+      if (entry.prototype) {
+        check(!entry.rolls && !entry.talent,'原型武器重复指定普通词条或天赋');
+        const {options}=resolvePrototypeSlots(catalog.prototypes,entry.uid,entry.prototype);
+        equippedAugment(catalog.prototypes,entry,options);
+      } else if (entry.talent) received(catalog,model,entry.talent,new Set());
+      for (const [socket,uid] of Object.entries(entry.mods??{})) {
+        weaponAttachment(catalog,model,socket,uid);
+      }
+    } catch (error) {
+      throw new TypeError(path+' · '+error.message);
+    }
+    if (!entry.prototype) weaponRolls(catalog,model,entry,verify,path);
+  }
+  const mods=gearModOptions(catalog);
+  for (const [slot,entry] of Object.entries(build.gear??{})) {
+    entry?.rolls?.forEach((roll,i)=>verify(roll,catalog.combat.rollRules[roll.rule],'gear.'+slot+'.rolls.'+i));
+    entry?.mods?.forEach((mod,i)=>verify(mod,mods.find(r=>r.id===mod.id),'gear.'+slot+'.mods.'+i));
+  }
+}
+
+function weaponRolls(catalog,model,entry,verify,path='武器') {
+  const choices=weaponRollSlots(catalog,model), seen=new Set();
+  const {rolls=[]}=entry;
+  check(Array.isArray(rolls) && rolls.length===choices.length,
+    path+' · '+model.name+' 武器词条数量错误，应为 '+choices.length+' 条');
+  return choices.map((options,i)=>{
+    const v=rolls[i], label=path+'.rolls.'+i;
+    check(v && !seen.has(v.id),label+' 武器属性缺失或重复');
     seen.add(v.id);
-    const row=choices[i].find(o=>o.id===v.id);
-    const value=selectedRoll(row,v.value,'武器词条');
-    return {name:row.name,value:value/(row.unit==='%'?100:1)};
+    const row=options.find(o=>o.id===v.id);
+    check(row,label+' 词条不属于该槽位');
+    const value=verify ? verify(v,row,label) : selectedRoll(row,v.value,label);
+    const intrinsic=catalog.combat.weapons[model.uid].rolls[i].core || row.constant || row.granted!=null;
+    return {name:row.name,value:value/(row.unit==='%'?100:1),intrinsic};
   });
 }
 function received(catalog,item,chosen,defs) {
@@ -223,6 +291,7 @@ export function resolveFighter(catalog,spec,slot=spec.active??'primary') {
   }
   let whiplash,weaponTalentUid,weaponSwitchBonus=0,sidearmSwitchBonus=0;
   let weapon, native=null, sums={},unlocked=[], criticalOverride=0;
+  let intrinsicHead=0,headFloor;
   if (spec.kind==='panel') {
     delete basic.combatRevision;
     weapon=normalizeBuild(catalog,basic);
@@ -236,6 +305,7 @@ export function resolveFighter(catalog,spec,slot=spec.active??'primary') {
       const equipped=Object.entries(spec.weapons).filter(([,v])=>v);
       let exoticCount=0;
       for (const [s,v] of equipped) {
+        if (v.expertise!==undefined) integer(v.expertise,'武器专精等级',0,MAX_EXPERTISE);
         check(v.holstered===undefined || typeof v.holstered==='boolean','武器携带状态无效');
         check(!v.holstered || s!==(spec.active??'primary'),'主武器不能收起');
         const item=equippedModel(catalog,v);
@@ -269,12 +339,14 @@ export function resolveFighter(catalog,spec,slot=spec.active??'primary') {
     if (entry.quality && entry.quality!==native.quality && !(isPrototype && entry.quality===catalog.prototypes.system.quality)) throw new Unsupported(['该品质未投影']);
     const support=weaponSupport(catalog,native);
     if (support.reasons.length) throw new Unsupported([native.name,...support.reasons]);
-    const apply=(source,name,value)=>{
-      contributions.push({source,name,stat:statistic(name,native.category),value});
+    const apply=(source,name,value,intrinsic=false)=>{
+      const stat=statistic(name,native.category);
+      if (intrinsic && stat==='headFlat') intrinsicHead+=value;
+      contributions.push({source,name,stat,value});
     };
     const fixedSources=new Set(native.fixedMods.map(m=>m.uid));
     check(!(spec.modifiers??[]).some(m=>fixedSources.has(m.source)),'固定配件已计入');
-    for (const m of native.fixedMods) for (const b of m.bonuses) apply('固定配件 '+m.uid,b.name,b.value/(b.unit==='%'?100:1));
+    for (const m of native.fixedMods) for (const b of m.bonuses) apply('固定配件 '+m.uid,b.name,b.value/(b.unit==='%'?100:1),true);
     const equipPrototype=piece=>{
       const proto=resolvePrototype(catalog,piece,native.category);
       contributions.push(...proto.contributions);
@@ -284,22 +356,21 @@ export function resolveFighter(catalog,spec,slot=spec.active??'primary') {
       return proto;
     };
     if (isPrototype) {
-      const {primary,talent}=equipPrototype(entry);
+      const {primary,talent,headCore}=equipPrototype(entry);
+      intrinsicHead+=headCore;
       weaponTalentUid=talent;
       check(primary.status==='configured','Prototype weapon damage is unresolved');
       // Both endpoints have already passed through the native quality curve.
       native={...native,physicalNear:primary.physicalNear,physicalFar:primary.physicalFar,baseScale:1};
     } else received(catalog,native,entry.talent,defs);
     if (complete && !isPrototype) {
-      for (const r of weaponRolls(catalog,native,entry)) apply(native.name+' · '+r.name,r.name,r.value);
+      for (const r of weaponRolls(catalog,native,entry)) {
+        apply(native.name+' · '+r.name,r.name,r.value,r.intrinsic);
+      }
     }
     if (complete) {
-      const sockets=db.weapons[native.uid].sockets;
       for (const [s,uid] of Object.entries(entry.mods??{})) {
-        const socket=sockets.find(x=>x.slot===s);
-        check(socket && !socket.fixed,'配件插槽锁定或不存在');
-        const m=fittingMods(catalog,socket).find(m=>m.uid===uid);
-        check(m,'配件标签与武器插槽不符');
+        const m=weaponAttachment(catalog,native,s,uid);
         for (const b of m.bonuses) {
           // Attachment templates include zero writes for unrelated stats. A nonzero
           // write needs its own native consumer; a translated label can mean another stat.
@@ -309,8 +380,8 @@ export function resolveFighter(catalog,spec,slot=spec.active??'primary') {
           contributions.push({source:m.name,name:b.name,stat,value:b.value});
         }
       }
-      const level=integer(entry.expertise??0,'精通等级',0,99);
-      const expert=db.weapons[native.uid].expertise.find(v=>v.name==='武器伤害');
+      const level=entry.expertise??0;
+      const expert=weaponExpertise(catalog,native.uid);
       if (level) {
         check(expert,'未投影此武器的精通公式');
         const {A,B,C}=expert.formula;
@@ -354,7 +425,8 @@ export function resolveFighter(catalog,spec,slot=spec.active??'primary') {
     }
     // All attachment writes above have an owner. The M1 helper otherwise includes fixed CHC itself.
     const base={...native,fixedMods:[]};
-    const panel=modelAttributes(base,sums,Number(catalog.formulas.weapondamageheadcap.base),criticalOverride);
+    headFloor=manualHeadFloor(spec.modifiers,intrinsicHead);
+    const panel=modelAttributes(base,sums,Number(catalog.formulas.weapondamageheadcap.base),criticalOverride,headFloor);
     const ordinary=panel.mode==='FullAutoFireEvent'?'FullAutoFireEvent':'SemiAutoFireEvent';
     validatePanel({...panel,mode:ordinary});
     weapon={id:spec.id,uid:entry.uid,weaponUid:native.weaponUid,wikiId:isPrototype?catalog.prototypes.items[entry.uid].wikiId:native.wikiId,category:native.category,
@@ -404,6 +476,7 @@ export function resolveFighter(catalog,spec,slot=spec.active??'primary') {
     }
   }
   return {...weapon,inputRevision:configRevision(spec),native,sums,slot,controls,contributions,unlocked,startupUs,cores,panelGroups,
+    ...(headFloor!==undefined && {headFloor}),
     ...(weaponTalentUid!==undefined && {weaponTalentUid}),
     ...(augments.length && {prototypeAugments:resolveAugments(catalog.prototypes,augments,sums.augmentEfficiency??0)}),
     ...(whiplash && {extraMechanisms:{whiplash}}),

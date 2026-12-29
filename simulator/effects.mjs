@@ -603,7 +603,7 @@ export class Effects {
       const active=condition=>automatic?condition:n>0;
       if(t==='blossom') {
         const rate=this.weapons.blossomBonus(r,target);
-        // The shared battlefield settles ChangeHealth separately. Solo combat-pve-7 keeps its combined grid.
+        // The shared battlefield settles ChangeHealth separately. Solo combat keeps its combined grid.
         if(separateHits) blossom={uid:r.def.uid,rate};
         else amp*=1+rate;
         continue;

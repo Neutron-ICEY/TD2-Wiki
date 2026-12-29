@@ -1,5 +1,5 @@
 import {check, configRevision, freeze, keys, number, optional, Unsupported, validateTalentControls, version} from './contracts.mjs';
-import {critChance, modelAttributes, sumModifiers, validatePanel} from './attributes.mjs';
+import {critChance, manualHeadFloor, modelAttributes, sumModifiers, validatePanel} from './attributes.mjs';
 
 export function normalizeBuild(catalog, spec) {
   version(spec);
@@ -30,7 +30,7 @@ export function normalizeBuild(catalog, spec) {
     if (reasons.length) throw new Unsupported(reasons);
     const fixedSources = new Set(w.fixedMods.map(m => m.uid));
     check(!(spec.modifiers??[]).some(m=>fixedSources.has(m.source)), 'Fixed attachment already included');
-    panel = modelAttributes(w,sums,Number(catalog.formulas.weapondamageheadcap.base));
+    panel = modelAttributes(w,sums,Number(catalog.formulas.weapondamageheadcap.base),0,manualHeadFloor(spec.modifiers));
     if (panel.rpm <= 0 || panel.magazine < 1) throw new Unsupported(['unfireable-instance']);
     validatePanel(panel);
   }

@@ -101,12 +101,16 @@ export async function startWorkbench(simulator, signal, runtimeTitle, tool) {
     await callWorker('load', {base: state.baseBytes, combat: state.combatBytes, prototypes: state.protoBytes, ...host.workerData});
   }
 
-  function onMutate(fullRedraw = true) {
+  function invalidate() {
     cancelPendingSimulation();
     state.dirty = true;
     state.failed = false;
     host.invalidate?.();
     showAlert(null);
+  }
+
+  function onMutate(fullRedraw = true) {
+    invalidate();
     if (fullRedraw) renderAll();
     else {
       renderBuildTabs();
@@ -197,6 +201,13 @@ export async function startWorkbench(simulator, signal, runtimeTitle, tool) {
     host.select?.();
   }
 
+  function updateCaption(caption, build) {
+    const weapon = slotWeaponModel(state.catalog, build)?.name ?? '未装配';
+    const note = build.note?.trim();
+    caption.textContent = note || weapon;
+    caption.title = note ? note + '\n' + weapon : weapon;
+  }
+
   function renderBuildTabs() {
     const holder = $('buildTabs');
     const previousName = holder.querySelector('.build-tab.active .build-tab-name')?.textContent;
@@ -217,7 +228,8 @@ export async function startWorkbench(simulator, signal, runtimeTitle, tool) {
     const starUrl = uiIconUrl(state.manifest, 'star');
     builds.forEach((b, idx) => {
       const color = buildColorValue(b, idx);
-      const weaponName = slotWeaponModel(state.catalog, b)?.name ?? '未装配';
+      const caption = el('span', {className: 'build-tab-weapon'});
+      updateCaption(caption, b);
       const counts = countBuildAttributes(state.catalog, state.protoDb, state.manifest, b);
 
       const attrBar = el('span', {className: 'core-pill-bar build-tab-attrs', 'aria-label': '防具主属性与次属性数量'});
@@ -279,14 +291,18 @@ export async function startWorkbench(simulator, signal, runtimeTitle, tool) {
           }, '×') : null,
         ),
         el('div', {className: 'build-tab-body', onClick: () => { if (!tab.dataset.dragged) selectThis(); }},
-          el('span', {className: 'build-tab-weapon', title: weaponName}, weaponName),
+          caption,
           attrBar,
         ),
       );
 
       if (builds.length > 1) {
+        // Avoid a native fling swallowing the next tap after a horizontal reorder.
+        tab.addEventListener('touchmove', event => {
+          if (tab.dataset.dragged && event.cancelable) event.preventDefault();
+        }, {passive: false});
         tab.addEventListener('pointerdown', ev => {
-          if (ev.button !== 0 || ev.target.closest('.build-tab-del')) return;
+          if (!ev.isPrimary || ev.button !== 0 || ev.target.closest('.build-tab-del')) return;
           const tabs = [...holder.querySelectorAll('.build-tab')];
           const rects = tabs.map(node => node.getBoundingClientRect());
           const stripRect = holder.getBoundingClientRect();
@@ -300,9 +316,13 @@ export async function startWorkbench(simulator, signal, runtimeTitle, tool) {
           let targetIdx = idx;
 
           const onMove = moveEv => {
+            if (moveEv.pointerId !== ev.pointerId) return;
             const rawDx = moveEv.clientX - startX;
             if (!dragging && Math.abs(rawDx) < 6) return;
             if (!dragging) {
+              if (ev.pointerType === 'touch' && Math.abs(rawDx) <= Math.abs(moveEv.clientY - ev.clientY)) return;
+              // A touch drag need not move focus before the cards change order.
+              $('loadoutPanel').querySelector('.build-name-input:focus, .build-note-input:focus')?.blur();
               dragging = true;
               tab.dataset.dragged = '1';
               tab.setPointerCapture?.(ev.pointerId);
@@ -311,7 +331,8 @@ export async function startWorkbench(simulator, signal, runtimeTitle, tool) {
             }
             const dx = Math.max(minDx, Math.min(maxDx, rawDx));
             tab.style.transform = `translate3d(${dx}px, 0, 0)`;
-            const center = origin.left + origin.width / 2 + dx;
+            // Clip the visual translation, but allow dropping onto a partially visible tab.
+            const center = origin.left + origin.width / 2 + rawDx;
             let nextIdx = 0;
             for (let j = 0; j < rects.length; j++) {
               if (j === idx) continue;
@@ -342,8 +363,8 @@ export async function startWorkbench(simulator, signal, runtimeTitle, tool) {
             setTimeout(() => { delete tab.dataset.dragged; }, 0);
             if (commit) changeOrder(idx, targetIdx);
           };
-          const onUp = () => finish(true);
-          const onCancel = () => finish(false);
+          const onUp = e => { if (e.pointerId === ev.pointerId) finish(true); };
+          const onCancel = e => { if (e.pointerId === ev.pointerId) finish(false); };
           window.addEventListener('pointermove', onMove, {signal});
           window.addEventListener('pointerup', onUp, {signal});
           window.addEventListener('pointercancel', onCancel, {signal});
@@ -378,7 +399,21 @@ export async function startWorkbench(simulator, signal, runtimeTitle, tool) {
       onRename: name => {
         const build = state.config.builds[state.activeBuildIndex];
         build.id = uniqueName(state.config.builds, name, state.activeBuildIndex);
-        rosterChanged();
+        const tab = $('buildTabs').querySelector('.build-tab.active');
+        const label = tab.querySelector('.build-tab-name');
+        label.textContent = label.title = build.id;
+        tab.querySelector('.build-tab-del')?.setAttribute('aria-label', '移除 ' + build.id);
+        state.result = null;
+        invalidate();
+        leaveGuard.observe(state);
+        void runNow();
+      },
+      onNoteChange: build => {
+        // Blur may be the first event of a tab switch or drag. Keep the pointer target mounted.
+        const index = state.config.builds.indexOf(build);
+        const caption = $('buildTabs').querySelectorAll('.build-tab-weapon')[index];
+        if (caption) updateCaption(caption, build);
+        leaveGuard.observe(state);
       },
       onColorChange: colorKey => {
         const build = state.config.builds[state.activeBuildIndex];
@@ -511,7 +546,7 @@ export async function startWorkbench(simulator, signal, runtimeTitle, tool) {
   function restoreDefaultComparison() {
     cancelPendingSimulation();
     const builds = host.defaults().map(doc => {
-      const {build, reason} = readNativeLoadout(doc, host.validateImported);
+      const {build, reason} = readNativeLoadout(doc, host.validateImported, state.catalog);
       if (!build) throw new Error(reason);
       return build;
     });
@@ -543,7 +578,7 @@ export async function startWorkbench(simulator, signal, runtimeTitle, tool) {
           el('span', {className: 'preset-card-desc'}, [model?.name, ...(doc.tags ?? []), doc.author, doc.note].filter(Boolean).join(' · ')),
           placementButtons(full, action => {
             try {
-              const loaded = readNativeLoadout(doc, host.validateImported);
+              const loaded = readNativeLoadout(doc, host.validateImported, state.catalog);
               if (!loaded.build) throw new Error(loaded.reason);
               acceptBuild(loaded.build, action);
             } catch (error) { hint.hidden = false; hint.textContent = error.message; }

@@ -33,8 +33,7 @@
         "ordinaryTalent": "3797E3755BA16F8B0004D90993C73342",
         "augment": {
           "uid": "C541AEEB691EC6F70003C4739B76B4AD",
-          "level": 10,
-          "mode": "PvE"
+          "level": 10
         }
       }
     }
@@ -63,8 +62,7 @@
         },
         "augment": {
           "uid": "C541AEEB691EC6F70003C4739B76B4AD",
-          "level": 10,
-          "mode": "PvE"
+          "level": 10
         }
       }
     },
@@ -92,8 +90,7 @@
         "ordinaryTalent": "346395BC5DEE1B62000411B23DB929A2",
         "augment": {
           "uid": "C541AEEB691EC6F70003C4739B76B4AD",
-          "level": 10,
-          "mode": "PvE"
+          "level": 10
         }
       }
     },
@@ -121,8 +118,7 @@
         "ordinaryTalent": "346395BC5DEE21710003B7C1172C30DC",
         "augment": {
           "uid": "C541AEEB691EC6F70003C4739B76B4AD",
-          "level": 10,
-          "mode": "PvE"
+          "level": 10
         }
       }
     },
@@ -144,8 +140,7 @@
         },
         "augment": {
           "uid": "C541AEEB691EC6F70003C4739B76B4AD",
-          "level": 10,
-          "mode": "PvE"
+          "level": 10
         }
       }
     },
@@ -171,8 +166,7 @@
         },
         "augment": {
           "uid": "C541AEEB691EC6F70003C4739B76B4AD",
-          "level": 10,
-          "mode": "PvE"
+          "level": 10
         }
       }
     },
@@ -199,8 +193,7 @@
         },
         "augment": {
           "uid": "C541AEEB691EC6F70003C4739B76B4AD",
-          "level": 10,
-          "mode": "PvE"
+          "level": 10
         }
       }
     }
@@ -221,7 +214,6 @@
       "5D4179F15BC83D2600030420E23740B2"
     ]
   },
-  "talents": [],
   "tags": [
     "谈判四件",
     "胸甲＋背包"

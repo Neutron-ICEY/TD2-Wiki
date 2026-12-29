@@ -75,6 +75,7 @@ UI_ICON_FILENAMES = {
 UI_ICON_REFS = {
     **{'weaponClass:' + group: ref for group, ref in WEAPON_CLASS_ICONS.items()},
     'star': 'td2-ui-damage-simulator-star-icon',
+    'note': 'ui-progress-icon-col-reports',
     'equipped:primary': 'td2-ui-damage-simulator-equipped-primary-icon',
     'equipped:secondary': 'td2-ui-damage-simulator-equipped-secondary-icon',
     'equipped:sidearm': 'td2-ui-damage-simulator-equipped-sidearm-icon',
@@ -334,6 +335,12 @@ def build_asset_manifest():
     return manifest, referenced, search_index(aliases)
 
 
+def write_manifest(path, manifest=None):
+    if manifest is None:
+        manifest, _, _ = build_asset_manifest()
+    write_bytes_if_changed(json.dumps(manifest, ensure_ascii=False, separators=(',', ':')).encode(), path)
+
+
 def write_bytes_if_changed(payload: bytes, target: Path):
     target.parent.mkdir(parents=True, exist_ok=True)
     if target.exists() and target.read_bytes() == payload:
@@ -424,6 +431,7 @@ def build():
         page = html.replace('<!-- calculator -->', WikiSubset(ROOT, page_title=title).expand(article, {}))
         payloads[path + '/index.html'] = page.replace('{{title}}', title).replace('{{style}}', style).encode()
         payloads[path + '/app.mjs'] = f"""import {{mount}} from '../ui/calculators/host.js';
+document.documentElement.classList.add('client-js');
 for (const root of document.querySelectorAll('[data-calculator="{tool}"]')) {{
   mount(root, async () => (await import('../wiki-ui/{entry}.mjs')).start);
 }}
@@ -441,7 +449,7 @@ for (const root of document.querySelectorAll('[data-calculator="{tool}"]')) {{
     for rel, data in payloads.items():
         write_bytes_if_changed(data, DEST / rel)
     manifest_path = 'data/assets-manifest.json'
-    write_bytes_if_changed(json.dumps(manifest, ensure_ascii=False, separators=(',', ':')).encode(), DEST / manifest_path)
+    write_manifest(DEST / manifest_path, manifest)
     return frozenset(allowed | {manifest_path})
 
 

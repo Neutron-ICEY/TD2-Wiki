@@ -11,7 +11,7 @@ from tempfile import TemporaryDirectory
 from tools.damage_simulator import wiki_ui
 from tools.publish import distribution
 from tools.publish.batch import namespace_aliases, target_key
-from tools.publish.bundle import load_state, title_key, wiki_text
+from tools.publish.bundle import baseline_operation, load_state, title_key, wiki_text
 from .art import registered_files
 
 ROOT = wiki_ui.ROOT
@@ -42,9 +42,11 @@ def page_payloads(pages, registrations, baseline):
             raise ValueError('Duplicate simulator target or payload: ' + title)
         targets.add(key)
         payloads[path] = body
-        old = baseline.get(key,{})
-        rows.append(dict(title=title,path=path,sha256=digest(body),bytes=len(body),
-                         baseline_revision=old.get('revision_id'),baseline_matches=old.get('content_hash') == digest(body)))
+        old = baseline.get(key)
+        sha = digest(body)
+        rows.append(dict(title=title, path=path, sha256=sha, bytes=len(body),
+                         baseline_revision=old['revision_id'] if old else None,
+                         baseline_matches=baseline_operation(old, 'pages', body, sha) == 'unchanged'))
     return rows, payloads
 
 
