@@ -2,8 +2,10 @@
 import argparse
 
 from tools import generation
+from tools.equipment.admission import Admission
 from tools.identity import ROOT
 from tools.publish.bundle import read_json, require
+from tools.resource_topic import check_material_links
 
 OWNER = 'tools/search_pages.py@v1'
 
@@ -11,6 +13,8 @@ OWNER = 'tools/search_pages.py@v1'
 def generate(root=ROOT, *, check=False):
     registry = read_json(root / 'publishing/registry.json')
     pages = {r['id']: r for r in registry['entries'] if r['kind'] == 'pages' and r['namespace'] == 0}
+    if 'resource-index' in pages:
+        check_material_links(root, registry['entries'], Admission.load(root))
     outputs = {}
     for entry in registry['entries']:
         if entry.get('generator') != OWNER:

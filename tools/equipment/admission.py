@@ -1,5 +1,6 @@
 """Player-facing catalog admission, shared by equipment, skills and offline checks."""
 import argparse
+from datetime import date
 import json
 import re
 import sys
@@ -31,10 +32,18 @@ def fragment(value):
 
 
 class Admission:
-    def __init__(self, legacy_uids, reviews):
+    def __init__(self, legacy_uids, reviews, legacy_scopes=None):
         self.legacy = {native_uid(uid) for uid in legacy_uids}
+        self.unavailable_blueprints = {}
         if len(self.legacy) != len(legacy_uids):
             raise ValueError('Duplicate legacy admission UID')
+        # Old resources, schematics and NPCs are not general equipment approvals.
+        self.legacy_scopes = {}
+        for scope, values in (legacy_scopes or {}).items():
+            members = {native_uid(uid) for uid in values}
+            if len(members) != len(values):
+                raise ValueError('Duplicate legacy admission UID in ' + scope)
+            self.legacy_scopes[scope] = members
         self.reviews = {}
         for key, row in reviews.items():
             uid = native_uid(key)
@@ -46,6 +55,15 @@ class Admission:
                 isinstance(row.get(field), str) and row[field].strip() for field in ('version', 'release_evidence')
             ):
                 raise ValueError('Missing release review: ' + uid)
+            if 'planned_opening' in row:
+                try:
+                    date.fromisoformat(row['planned_opening'])
+                    confirmed = date.fromisoformat(row['release_confirmed_on']) if 'release_confirmed_on' in row else None
+                except (TypeError, ValueError) as error:
+                    raise ValueError('Invalid release date: ' + uid) from error
+                # A calendar date never proves an unlock, even after it passes.
+                if state == 'live' and (not confirmed or confirmed > date.today()):
+                    raise ValueError('Missing observed release for scheduled item: ' + uid)
             if state != 'live':
                 continue
             status = row.get('name_status')
@@ -72,7 +90,10 @@ class Admission:
         data = read(root / FILE)
         if data.get('schema_version') != 1:
             raise ValueError('Unsupported player catalog admission schema')
-        result = cls(data['legacy_uids'], data['reviews'])
+        result = cls(data['legacy_uids'], data['reviews'], data.get('legacy_scopes'))
+        acquisition = root / 'data/brand-sets/acquisition-methods.json'
+        if acquisition.is_file():
+            result.unavailable_blueprints = read(acquisition).get('unavailable_blueprints', {})
         for filename, key in [('native-map.json', 'unreleased_items'), ('weapon-skins.json', 'unreleased')]:
             path = root / 'data/equipment' / filename
             if not path.is_file():
@@ -84,10 +105,11 @@ class Admission:
                 result.reviews[uid] = {'status': 'excluded', 'release_evidence': reason}
         return result
 
-    def check(self, uid, display=None, english=None):
+    def check(self, uid, display=None, english=None, *, scope=None):
         uid = native_uid(uid)
         row = self.reviews.get(uid, {})
-        state = row.get('status', 'legacy' if uid in self.legacy else 'pending')
+        members = self.legacy if scope is None else self.legacy_scopes.get(scope, ())
+        state = row.get('status', 'legacy' if uid in members else 'pending')
         if state not in ('legacy', 'live'):
             raise ValueError('Player catalog ' + state + ': ' + uid)
         if state == 'live':
@@ -96,6 +118,9 @@ class Admission:
                     (english is not None and english != row['english'])):
                 raise ValueError('Reviewed player name differs: ' + uid)
         return row
+
+    def check_material(self, uid, display=None):
+        return self.check(uid, display, scope='materials')
 
     def name(self, uid, chinese, english):
         row = self.check(uid)
@@ -121,6 +146,12 @@ def equipment_identities(records, crafting):
         if entity_id!='page:临时制作' or entity.get('kind')!='equipment_rule':
             identifier = native_uid(entity_id.partition(':')[2])
             yield identifier, fields.get('套装全称') or fields.get('装备组名称') or fields.get('装备名称'), fields.get('英文原名')
+        if entity_id.startswith('weapon:'):
+            for effect in entity.get('effects', []):
+                # Preset weapon effects identify both the model and its talent, even without an icon.
+                binding = re.fullmatch(r'weapon_([0-9a-fA-F]{32})_([0-9a-fA-F]{32})', effect['效果ID'])
+                if binding:
+                    yield binding[2], None, None
         for collection in entity.get('collections', {}).values():
             for item in collection['rows']:
                 item = item.get('data', item)
@@ -139,6 +170,16 @@ def equipment_identities(records, crafting):
 def check_equipment(admission, records, crafting):
     for uid, display, english in equipment_identities(records, crafting):
         admission.check(uid, display, english)
+    for uid, blueprint in crafting.get('blueprints', {}).items():
+        withheld = admission.unavailable_blueprints.get(uid)
+        if withheld and blueprint['targets'] == [withheld['target']] and withheld.get('evidence','').strip():
+            continue
+        admission.check(uid, scope='blueprints')
+
+
+def check_combat_npcs(policy, npcs):
+    for uid in npcs:
+        policy.check(uid, scope='combat_npcs')
 
 
 def check_registry(root, entries=None):
@@ -148,8 +189,8 @@ def check_registry(root, entries=None):
     if entries is None:
         entries=read(root/'publishing/registry.json')['entries']
     equipment=read(root/'data/equipment/records.json')
-    materials=read(root/'data/brand-sets/equipment-ui.json')['material_display']
-    material_pages={row['page_ref']:(key,row) for key,row in materials.items() if row.get('page_ref')}
+    from tools.resource_topic import check_material_links
+    check_material_links(root, entries, policy)
     skills_path=root/'data/skills/records.json'
     families=read(skills_path)['families'] if skills_path.is_file() else None
     manual_subjects={}
@@ -165,13 +206,8 @@ def check_registry(root, entries=None):
         role,_,display=entry['title'].partition('/')
         entity=entry.get('related_entity') or ''
         known=equipment['entities'].get(entity)
-        if entry.get('lifecycle')=='pending_consolidation':
-            material=material_pages.get(entry['id'])
-            if not material or entry['title']!='材料-'+material[1]['name']:
-                raise ValueError('Retained material title differs from its catalog: '+entry['id'])
-            role,display='材料',material[1]['name']
         if role not in ENTITY_PREFIXES:
-            if known or entry['id'] in material_pages or entity in manual_subjects or entity.partition(':')[0] in ENTITY_KINDS:
+            if known or entity in manual_subjects or entity.partition(':')[0] in ENTITY_KINDS:
                 raise ValueError('Player entity needs a canonical type prefix: '+entry['id'])
             continue
         if not display or not entity:
@@ -179,8 +215,8 @@ def check_registry(root, entries=None):
         if known:
             kind=known.get('kind')
             if known['template']=='武器信息':
-                base,=(r['data'] for r in known['collections']['武器型号资料']['rows'] if r['data']['kind']!='named')
-                expected={'normal':'常规武器','exotic':'奇特武器','signature':'特有武器'}[base['kind']]
+                base,=(r['data'] for r in known['collections']['武器型号资料']['rows'] if r['data']['kind']!='named' or not r['data'].get('base_uid'))
+                expected={'normal':'常规武器','named':'常规武器','exotic':'奇特武器','signature':'特有武器'}[base['kind']]
             else:
                 expected={'brand_set':'常规装备','gear_set':'装备组','exotic_gear':'奇特装备','equipment_rule':'常规装备'}[kind]
             if role!=expected:
@@ -188,12 +224,6 @@ def check_registry(root, entries=None):
             if entity=='page:临时制作' and kind=='equipment_rule':
                 continue
             uid=native_uid(entity.rpartition(':')[2])
-        elif entry['id'] in material_pages:
-            key,row=material_pages[entry['id']]
-            if role!='材料' or entity!='material:'+key:
-                raise ValueError('Material page and catalog identity differ: '+entry['id'])
-            uid=native_uid(row.get('native',{}).get('currency_uid'))
-            policy.check(uid,row['name'])
         elif role=='技能' and entity.startswith('skill_family:'):
             uid=native_uid(entity.rpartition(':')[2])
             if families is not None and (entity not in families or families[entity]['uid'].upper()!=uid):
@@ -257,9 +287,18 @@ def check_default_inputs(root, admission=None):
     base=read(data/'projection.json')['data']
     combat=read(data/'combat.json')['data']
     prototype=read(data/'prototypes.json')
+    check_combat_npcs(policy,combat['npcs'])
+    for uid, *_ in read(root/'data/enemies/reader.json')['data']['index']['units']:
+        policy.check(uid,scope='reader_npcs')
+    for skin in read(root/'data/equipment/weapon-skins.json')['skins']:
+        policy.check(skin['uid'])
+    for uid in prototype['layouts']:
+        policy.check(uid,scope='prototype_layouts')
     for weapon in base['weapons']:
         policy.check(weapon['uid'],weapon['name'])
     for uid in combat['weapons']:
+        policy.check(uid)
+    for uid in combat['grants']:
         policy.check(uid)
     for uid,item in combat['items'].items():
         policy.check(uid,item['name'])

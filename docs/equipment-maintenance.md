@@ -1,6 +1,6 @@
 # 装备资料维护
 
-版本更新可用 `tools.version_update review` 产生新 UID、候选索引和投影差异。已审核资料可使用 `prepare --generate` 依序生成品牌与装备导航、装备组、共享 Catalog 与资产映射、奇特装备、武器及导航、赛季与活动，再执行离线检查。发布前使用 `--full` 运行全套回归。每个阶段使用新的 `--output dist/...`。[完整操作方法](game-resources.md)
+版本更新可用 `tools.version_update review` 产生新 UID、候选索引和投影差异。已审核资料可使用 `prepare --generate` 依序生成品牌与装备导航、装备组、共享 Catalog 与资产映射、奇特装备、武器及导航、资源与[装备查询](td2-reader-component-architecture.md#装备与武器查询)、技能、赛季与活动，再执行离线检查。发布前使用 `--full` 运行全套回归。每个阶段使用新的 `--output dist/...`。[完整操作方法](game-resources.md)
 
 装备记录保存在 [records.json](../data/equipment/records.json)。按 [Registry](../publishing/registry.json) 的 `source` 定位对应 WikiText。Reader 展示固定资料与页面正文，Editor 只加载页面身份和人工字段。
 
@@ -8,7 +8,7 @@
 
 实体 ID 和原生 UID 保持独立；显示名只来自游戏资料字段。`publishing/registry.json` 以 `related_entity` 关联实体，以 `id` 标识页面登记，以 `title` 和 `source` 分别维护线上标题和本地路径。装备目录不重复保存页面地址，`tools.identity` / `tools/identity.cjs` 提供只读解析。
 
-图鉴使用 `类型/游戏内名称`。品牌和临时制作位于 `常规装备/`，装备组和奇特装备分别使用 `装备组/` 和 `奇特装备/`。武器主体采用 `常规武器/`、`奇特武器/` 或 `特有武器/`。具名型号按原生 UID 和继承关系归入宿主页。例如短名 `左边` 直达 `常规武器/ACS-12#左边`。修改标题与文件名时保留稳定 ID 和图片引用。
+图鉴使用 `类型/游戏内名称`。品牌和临时制作位于 `常规装备/`，装备组和奇特装备分别使用 `装备组/` 和 `奇特装备/`。武器主体采用 `常规武器/`、`奇特武器/` 或 `特有武器/`。具名型号按原生 UID 和继承关系归入宿主页。六支专长配枪均为具名。火种归入双短管霰弹枪，生存专家 D50 和精准射手 93R 沿用原宿主，Maxim 9、犀牛左轮手枪特殊版、P320 XCompact 保留独立页。短名 `左边` 直达 `常规武器/ACS-12#左边`。修改标题与文件名时保留稳定 ID 和图片引用。
 
 正文改名登记在 [迁移清单](../publishing/pending-moves.json)。退役连字符标题时通过原生移动保留页史和 PID，按清单取消旧址重定向，同批更新引用和短名。跨类型重名使用消歧义页，例如 `煽动者` 分别链接到 `奇特装备/煽动者`、`奇特武器/煽动者` 和 `常规武器/定制 M44#煽动者`。[地址迁移与回退](deployment.md)
 
@@ -16,9 +16,17 @@ Navbox 的名称来自原始资料，链接从实体 ID 解析；排序配置保
 
 导入审核输出用登记 ID 命名，避免不同目录同 basename 覆盖。正式导入前整批验证 Registry 身份、目标与所有权；持久化时剥离由 Registry 派生的地址。运行 `python -B -m tools.identity` 与相关生成检查。
 
+材料统一收录在 `游戏资料/资源`，用 `#material-<小写原生货币 UID>` 定位。旧材料页和短名各自直达同一锚点。按货币 UID 核对名称与图标，运行 `python -m tools.resource_topic generate` 和 `python -m tools.search_pages generate` 更新资源资料与重定向。两项均支持 `check`。
+
 ### 新收录物品与名称
 
-在 [准入登记](../data/equipment/admission.json) 中按原生 UID 核对新物品和变体的正式服证据与名称。既有目录由 `legacy_uids` 保留。新增记录使用 `reviews`，只有核实为 `live` 才可加入正式图鉴与默认选项。确认官方简中缺失时登记 `untranslated`，使用经核对的英文名与 `{{未汉化}}` 标记。官方补中后保留原 UID、旧英文短名及可分享的锚点。运行 `python -m tools.equipment.admission --default-inputs` 核对分发选项。
+在 [准入登记](../data/equipment/admission.json) 中按原生 UID 核对物品和变体的正式服证据与名称。`legacy_uids` 保留既有物品的目录身份。`legacy_scopes` 分别限定历史材料、图纸、原型方案、技能插件、技能外观、敌人图鉴和战斗目录的适用范围。新 UID 先记 `pending`，按版本记录可复核的 `release_evidence`。尚未开放或证据不足的条目保持 `pending`。仅有原生定义、完整属性、本地化、图鉴显示或预告日期都不足以确证实装。核实正式服实际开放、任务奖励、掉落或其他有效途径后再记 `live`。曾开放的限定奖励继续保留。确认为 WIP、未实装占位、内部测试或 PTS 专用的条目才记 `excluded`。显式审核优先于历史成员身份。
+
+计划日期写入 `planned_opening`。改为 `live` 还需记录实际核实日期 `release_confirmed_on` 及开放证据，日期到达不会自动改变收录状态。
+
+机密任务的开放日期以官方公告为准，即使原生排期不同也采用公告日期。公告通常不列出掉落物品，任务内容也可能随更新调整。开放前不提前制作掉落物品资料。任务实际开放后，按当时的原生掉落数据确认具体物品 UID，再核对其他可行来源并收录。没有制作图纸不能证明奖励尚未实装。
+
+确认官方简中缺失时登记 `untranslated`，使用经核对的英文名与 `{{未汉化}}` 标记。官方补中后保留原 UID、旧英文短名及可分享的锚点。运行 `python -m tools.equipment.admission --default-inputs` 核对分发选项。
 
 ## 数据归属
 
@@ -68,7 +76,9 @@ node tools/equipment/import.cjs dist/update-input.json dist/update-review
 
 本地写入用 Python 标准库加进程锁。导入器先固化审核产物和各目标的前后哈希，逐文件原子替换页面、实体和公共目录，核对整批落盘后最后更新原生基准。若写入中断，保留原投影、审核目录及 `.cache/equipment-import/pending.json`，用相同投影和参数重跑 `--write` 即可续写原批次。若尚未形成待续批次，使用全新的审核目录重跑。并行编辑导致目标与两个已审核版本均不符时，命令会指出文件并停止；保留人工版本，先与该批审核产物核对再续写。
 
-`native-baseline.json` 保存每个语义字段或关联组的指纹。比较规则为：
+仅在显示层纠正语义明确的原生标签笔误，保留原模板和原生参数的指纹。无法识别的标签或参数按 `NATIVE_FORMAT_ERROR` 逐项报告，阻止写入。首次接入时若已有值与投影不同，检查 `result.json` 中的 `initialDifferences`，逐字段核实后再更新。官方原说明与机制有冲突时保留原文，勘误按脚注流程另行处理。
+
+`native-baseline.json` 保存每个语义字段或关联组的指纹，按以下规则比较。
 
 - 首次建立基准（包括新接入的字段）时保留已有内容；`--initialize` 用于明确重建基准，不能当作普通更新选项。
 - 原生语义未变，保留当前值；变化时只替换对应字段。映射字段更新数据库，其他字段更新所属页面。

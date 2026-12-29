@@ -1,6 +1,5 @@
 {
   "review_date": "2026-11-12",
-  "base_commit": "0a88f9e",
   "scope": "Display presets only; equipment/blueprint eligibility and source evidence remain separate.",
   "manhunt": {
     "mission_uid": "0B9940F36A2015BD00080226FCA2E036",
@@ -12,8 +11,7 @@
     "confirmed_condition": "首次通关大师难度必定获得",
     "condition_basis": [
       "evidence/equipment/bear-master-confirmation-20261112.json",
-      "用户明确：大师难度奖励属于任务结算，不作为普通首领掉落。",
-      "用户后续明确限定：首次通关大师难度必定获得；不推断重复通关奖励。"
+      "大师难度的首次通关奖励属于任务结算。普通首领掉落和重复通关奖励不在此结论内。"
     ],
     "native_evidence": "evidence/equipment/new-equipment-sources-20261112.json",
     "unresolved": "两条原生 Legendary 持久标志条件仍未闭合；不增加通用难度映射或其他任务确认。"
@@ -141,7 +139,7 @@
     "latest_version": "29.2.0",
     "release": "https://github.com/Division2BuildTool/division2buildtool.github.io/releases/tag/29.2.0",
     "apk_sha256": "3757b6c80e61f7c2cfe5b7bed84d362f977c14c53ce1c87cf917b615e229274c",
-    "comparison": "30 条既有相关参考文本未变化；新版本另有一条武器来源文字，不属本轮装备范围。",
+    "comparison": "30 条既有相关参考文本未变化。新版本新增的一条武器来源文字不在装备对照范围。",
     "role": "仅为术语与范围参考；不据其简写、笼统来源或大师难度词条增加获取事实。"
   }
 }

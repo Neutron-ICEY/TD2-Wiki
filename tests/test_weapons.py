@@ -1,7 +1,7 @@
 import re
 import unittest
 from tools.equipment.weapons_native import ROOT, WEAPON_CLASS_ICONS
-from tools.equipment.weapons import check_title, named_entry_id, named_redirects, navigation
+from tools.equipment.weapons import check_title, hosted, named_entry_id, named_redirects, navigation
 from tools.equipment.lua import LuaBoundary
 from tools.equipment.wikitext import WikiSubset
 from tools.identity import read_json, asset
@@ -73,26 +73,39 @@ class WeaponsTests(unittest.TestCase):
         self.assertNotIn('#ifexist',text)
 
     def test_canonical_weapon_titles_and_named_entrances(self):
-        prefixes={'normal':'常规武器/','exotic':'奇特武器/','signature':'特有武器/'}
+        prefixes={'normal':'常规武器/','named':'常规武器/','exotic':'奇特武器/','signature':'特有武器/'}
         entrances={r['id']:r for r in identity.registry(ROOT) if r['kind']=='redirects' and r.get('generator')=='tools/equipment/weapons.py@v1'}
         expected=set()
         for entity_id, entity in self.database.items():
             if entity['template']!='武器信息':continue
             models=[record['data'] for record in entity['collections']['武器型号资料']['rows']]
-            main,=(m for m in models if m['kind']!='named')
+            main,=(m for m in models if not hosted(m))
             self.assertEqual(entity['page_title'],prefixes[main['kind']]+main['装备名称'])
             for m in models:
-                if m['kind']!='named':continue
+                if not hosted(m):continue
                 key=named_entry_id(m)
                 self.assertNotIn(key,expected)
                 expected.add(key)
                 entry=entrances[key]
                 self.assertEqual(entry['related_entity'],entity_id)
                 name=m['装备名称']
-                self.assertEqual(entry['title'],('常规武器/' if name in ('煽动者','阿基里斯') else '')+name)
+                self.assertEqual(entry['title'],('常规武器/' if name in ('煽动者','阿基里斯','火种') else '')+name)
                 self.assertEqual((ROOT/entry['source']).read_text('utf8'),'#REDIRECT [['+entity['page_title']+'#'+m['装备名称']+']]\n')
         self.assertEqual(entrances.keys(),expected)
-        self.assertEqual(len(expected),113)
+        self.assertEqual(len(expected),114)
+
+    def test_specialization_sidearms_are_named_with_or_without_a_base_version(self):
+        nav=navigation()
+        rows={r['data']['装备名称']:(e['page_title'],r['data']) for e in self.database.values()
+              for r in e.get('collections',{}).get('武器型号资料',{}).get('rows',[])}
+        for name,page in [('火种','双短管霰弹枪'),('精准射手 93R','93R'),('生存专家 D50','D50'),
+                          ('Maxim 9','Maxim 9'),('犀牛左轮手枪特殊版','犀牛左轮手枪特殊版'),('P320 XCompact','P320 XCompact')]:
+            with self.subTest(name=name):
+                title,model=rows[name]
+                self.assertEqual((title,model['kind']),('常规武器/'+page,'named'))
+                self.assertEqual(hosted(model),name!=page)
+                target=title+('#'+name if name!=page else '')
+                self.assertIn('data-target="'+target+'"',nav)
 
     def test_named_weapon_sections_have_one_heading_fragment_on_each_registered_host(self):
         from collections import Counter
@@ -105,7 +118,7 @@ class WeaponsTests(unittest.TestCase):
         count=hosts=0
         for entity in self.database.values():
             rows=entity.get('collections',{}).get('武器型号资料',{}).get('rows',[])
-            names=[r['data']['装备名称'] for r in rows if r['data']['kind']=='named']
+            names=[r['data']['装备名称'] for r in rows if hosted(r['data'])]
             if not names:continue
             hosts+=1
             rendered=weapon_headlines(wiki.expand((ROOT/entity['source']).read_text('utf8'),{}))
@@ -118,7 +131,7 @@ class WeaponsTests(unittest.TestCase):
                 self.assertEqual(host.counts[fragment],1,(entity['page_title'],name))
                 self.assertEqual([n.attrs.get('id') for n in by_name[name].find_all('mw-headline')],[fragment])
             count+=len(names)
-        self.assertEqual((hosts,count),(93,113))
+        self.assertEqual((hosts,count),(93,114))
 
     def test_title_qualifiers_do_not_hide_duplicate_named_sections(self):
         base = {'kind':'normal','装备名称':'基准','装备UID':'AA'}

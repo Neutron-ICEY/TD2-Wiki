@@ -109,7 +109,8 @@ def render(raw, directory, page_urls=None, *, today=None, sources=None, page_tit
         if target.startswith('#'):return target
         if page_urls is None:return '#'
         title,separator,anchor=target.partition('#')
-        return page_urls.get(title,'https://td2.huijiwiki.com/wiki/'+quote(title))+(('#'+quote(anchor)) if separator else '')
+        # Keep the delimiter in Reader query links, including the item and material selectors.
+        return page_urls.get(title,'https://td2.huijiwiki.com/wiki/'+quote(title))+(('#'+quote(anchor, safe='/=:')) if separator else '')
 
     def link(m):
         parts=m[1].split('|');target=parts[0]

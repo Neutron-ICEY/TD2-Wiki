@@ -14,7 +14,7 @@
 | 材料与获取 | `system.currency` 和 `system.conversionBlueprints` 指向制作库的货币与兑换图纸。`acquisition` 提供材料物品、箱子、掉落表、商人、奖励、拆解以及无限难度 NPC 根表。按来源文字 UID 连接 `system.sourceInfo`，按箱子的 `lootTables` 查看条件、权重和子表。`itemSelectors` 给出匹配物品标签的字段与行号。 |
 | 视觉资源 | 对象中的 `sprite` 连接 `sprites` 的图集、纹理、带符号 Sprite ID、像素矩形和可用的 Registry ID。`image` 是 Hunter 导出的本地图片路径。`system.tutorialImages` 单独列出教程配图和调用行。正式 Wiki 图标按 Registry ID 引用。防具外观按 [gear-art.json](../data/equipment/gear-art.json) 的装备 UID 绑定，计算器视图只需独立图片的资产 ID。 |
 
-本版装备库中 960 个物品均已核对，860 个有原型配置，100 个未列该品质。860 个中有品牌装备 392 个（普通 317、具名 75）、装备组 180 个、武器物品 UID 288 个（普通 175、具名 113，合计 237 个基础武器型号）。奇特装备和特有武器在这批玩家型号中均无可用配置。另对库外 ArmorItem 和 WeaponItem 追踪继承；`discovery.qualityListed` 保留具有该品质的 NPC、模板、商人物品及其他定义、原生配置和可证实的玩家型号祖先，获取状态取决于各自来源。游戏的装备名称相同仍可能对应不同 UID。
+本版装备库中 959 个物品中，859 个有原型配置，100 个未列该品质。859 个中有品牌装备 391 个（普通 317、具名 74）、装备组 180 个、武器物品 UID 288 个（普通 175、具名 113，合计 237 个基础武器型号）。奇特装备和特有武器在这批玩家型号中均无可用配置。另对库外 ArmorItem 和 WeaponItem 追踪继承；`discovery.qualityListed` 保留具有该品质的 NPC、模板、商人物品及其他定义、原生配置和可证实的玩家型号祖先，获取状态取决于各自来源。游戏的装备名称相同仍可能对应不同 UID。
 
 ## 数值与默认展示
 
@@ -71,7 +71,7 @@ const parameters = prototypeAugmentParameters(db, options.augment.choices[0], 10
 
 生成器核对每个实际使用的原件和导出批次。当前原型资料使用 PC Steam build 27507516 的登记原件与客户端校验记录。完整工程在 `evidence/equipment/prototype-client-27507516.json` 保存该版本的可执行文件和代码片段摘要，由[原型数值校验程序](../tools/equipment/prototypes/values.py)核对。物品生成版本为 `code1_data24`。结构、引用、参数、双语文本和 Sprite 裁切是原生定义证据；已复核的客户端数值按 build 和生成版本启用。来源提示属于官方说明，商人与掉落的条件记录属于静态配置，服务器轮换、账号库存与实际掉率需要独立观察。
 
-简中补译集中在 4 个正式装备名、6 条方案来源提示、1 个平衡测试箱名及 7 个库外测试物品名。177 个方案名均有官方简中。移动速度和基础武器伤害另保留已禁用的原生名称绑定。10 个只有属性键的配装参数也有带标记的中文查询标签，标签以属性 UID 和原始键为依据。构建时按字符串 GUID 核对菜单、语音和字幕的文本导出与编译包。绑定保留原始 `zh`、`en` 及内嵌英文出处。Wiki 生成器的 `display_text(db, binding)` 与浏览器的 `prototypeText(db, binding)` 返回相同的富文本、语种与来源状态。简中缺失且英文与补译底本相符时，显示文字以 `[机器翻译]` 开头。官方补齐后立即选用官方文本。英文变化会停用旧译并进入逐字段差异，绑定消失会标记 `unbound`。Wizard’s Vest 目前能定位到游戏通用护甲图标 `armour`。[补译底本](../data/equipment/prototype-translations.json) · [本地化读取](../tools/equipment/prototypes/localization.py)
+补译表记录 3 个装备名、6 条方案来源提示、1 个平衡测试箱名、2 个属性名及 7 个库外测试物品名的候选译文。177 个方案名均有官方简中。移动速度和基础武器伤害另保留已禁用的原生名称绑定。10 个只有属性键的配装参数也有带标记的中文查询标签，标签以属性 UID 和原始键为依据。构建时按字符串 GUID 核对菜单、语音和字幕的文本导出与编译包。绑定保留原始 `zh`、`en` 及内嵌英文出处。Wiki 生成器的 `display_text(db, binding)` 与浏览器的 `prototypeText(db, binding)` 返回相同的富文本、语种与来源状态。简中缺失且英文与补译底本相符时，显示文字以 `[机器翻译]` 开头。官方补齐后立即选用官方文本。英文变化会停用旧译并进入逐字段差异，绑定消失会标记 `unbound`。[补译底本](../data/equipment/prototype-translations.json) · [本地化读取](../tools/equipment/prototypes/localization.py)
 
 圣女之护的 `player_gear_chest_w_01_config` 继承 `ChestBase`，覆盖属性槽。木匠、靠近、燃烧器、珍藏的配置各自继承这份属性组，只覆盖天赋槽。橙装与原型的第 3 个声明槽都预设 `3797E3755B885C61000239B175F90E8D`，具名、核心、移除标记均为假，百分位使用默认 −1。两个品质的相邻槽使用相同的攻击、防御、效用池别名，其中第 2 槽无预设，第 4 槽显式写零 UID。紫装的第 3 槽也开放随机生成。对当前生成版本各品质合计 2,324 处非空属性预设的逐池比对，只发现上述两处失配。
 

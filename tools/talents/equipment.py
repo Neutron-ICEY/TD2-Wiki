@@ -31,7 +31,7 @@ def models(root, records, pages, combat, image):
                     model = row['data']
                     uid, slot, name = model['装备UID'], model['group'], model['装备名称']
                     q = model['kind'] if model['kind'] in ('named', 'exotic') else 'high'
-                    link = title + ('#' + fragment(name) if q == 'named' else '')
+                    link = title + ('#' + fragment(name) if q == 'named' and model['base_uid'] else '')
                     ref = model['asset_ref']
                     weapons[uid] = model
                 else:

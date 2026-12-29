@@ -1,6 +1,5 @@
 {
   "evidence_type": "native_chain_review",
-  "base_commit": "e7444f8",
   "review_date": "2026-11-12",
   "scope": "Four explicitly inspected manhunt reward chains; no generic Legendary translation or persistent-flag evaluator; not user gameplay observations.",
   "defaults": {

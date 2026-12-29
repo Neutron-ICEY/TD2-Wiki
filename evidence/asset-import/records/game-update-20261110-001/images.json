@@ -27,13 +27,7 @@
         128,
         128
       ],
-      "publication_status": "NOT_UPLOADED",
-      "numeric_mapping": "User confirmed purpose and image correspondence; no numeric Sprite hash reversal is claimed.",
-      "approval": {
-        "date": "2026-11-10",
-        "source": "direct user reply",
-        "answer": "确认三张对应，加入本地页面"
-      },
+      "numeric_mapping": "Visual match to the in-game role. The numeric Sprite hash algorithm is unverified.",
       "conversion": {
         "version": "gray-to-straight-alpha-v1",
         "source_channel": "R",
@@ -103,13 +97,7 @@
         128,
         128
       ],
-      "publication_status": "NOT_UPLOADED",
-      "numeric_mapping": "User confirmed purpose and image correspondence; no numeric Sprite hash reversal is claimed.",
-      "approval": {
-        "date": "2026-11-10",
-        "source": "direct user reply",
-        "answer": "确认三张对应，加入本地页面"
-      },
+      "numeric_mapping": "Visual match to the in-game role. The numeric Sprite hash algorithm is unverified.",
       "conversion": {
         "version": "gray-to-straight-alpha-v1",
         "source_channel": "R",
@@ -183,13 +171,7 @@
         128,
         128
       ],
-      "publication_status": "NOT_UPLOADED",
-      "numeric_mapping": "User confirmed purpose and image correspondence; no numeric Sprite hash reversal is claimed.",
-      "approval": {
-        "date": "2026-11-10",
-        "source": "direct user reply",
-        "answer": "确认三张对应，加入本地页面"
-      },
+      "numeric_mapping": "Visual match to the in-game role. The numeric Sprite hash algorithm is unverified.",
       "conversion": {
         "version": "gray-to-straight-alpha-v1",
         "source_channel": "R",

@@ -42,7 +42,7 @@ function templates(){
   const dismantle='{{#switch:{{TD2分解规则|known'+dismantleArgs+'}}|1=<div class="td2-equipment-grid">'+dismantleCards+'</div>|#default={{TD2材料行|名称='+value('装备组分解材料')+'|品牌='+value('GearSet ID')+'|显示数量=否}}}}';
   const blueprintArgs='|source_subject={{{资料ID|}}}';
   const equipmentArgs='|source_subject={{{资料ID|}}}';
-  const acquisition='<h2>制作与获取</h2>'+sourceHeading('[[{{TD2页面地址|crafting-acquisition-guide}}|装备图纸]]')+'<dl class="td2-ordinary-blueprints">'+blueprintRows+'</dl>'
+  const acquisition='<h2>制作与获取</h2>'+sourceHeading('{{#invoke:TD2品牌投影|planHeading'+blueprintArgs+'}}')+'<dl class="td2-ordinary-blueprints">'+blueprintRows+'</dl>'
     +'{{#if:{{#invoke:TD2品牌投影|ordinaryBlueprintSource'+blueprintArgs+'}}|<div class="td2-divider-soft" aria-hidden="true"></div>'+sourceHeading('{{#invoke:TD2品牌投影|blueprintHeading'+blueprintArgs+'}}')+'<div class="td2-acquisition-result">{{#invoke:TD2品牌投影|ordinaryBlueprintSource'+blueprintArgs+'}}</div>}}'
     +'<div class="td2-divider-soft" aria-hidden="true"></div>'+sourceHeading('{{#invoke:TD2品牌投影|acquisitionHeading'+equipmentArgs+'}}')+'{{#invoke:TD2品牌投影|acquisition'+equipmentArgs+'}}';
   result[schema.template]='<includeonly><div class="td2-brand td2-gear-set td2-inspector" data-td2-inspector="family" data-brand="'+value('装备组名称')+'">\n<div class="td2-brand-top">'+'{{#ifeq:'+value('英文原名')+'|'+value('装备组名称')+'||'+optional('英文原名','<div class="td2-brand-name-en" lang="en">'+value('英文原名')+'</div>')+'}}'+value('简介')+'<div class="td2-brand-bonus-header">{{品牌套装信息框|图标品牌='+value('映射名称')+'|套装全称='+value('装备组名称')+'|品质=gear_set|品质图标=mask}}<h2>套装加成</h2></div>\n<div class="td2-brand-bonuses">'+

@@ -176,7 +176,3 @@ def pool_wikitext(ui, pool):
         return '天赋规则待核实'
     label, target = info['label'], info['target']
     return '[[' + target + '|' + label + ']]' if target else label
-
-
-def pool_label(ui, pool):
-    return ui.get('talent_pools', {}).get(pool, {}).get('label', '天赋规则待核实')

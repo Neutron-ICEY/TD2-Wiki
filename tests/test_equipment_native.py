@@ -7,7 +7,8 @@ import subprocess
 import tempfile
 from pathlib import Path
 import unittest
-from tools.equipment.native import Native, bindings
+from unittest.mock import patch
+from tools.equipment.native import Native, NativeFormatError, bindings, richtext
 
 ROOT=Path(__file__).resolve().parents[1]
 FIXTURE=ROOT/'tests/fixtures/equipment-native'
@@ -15,6 +16,37 @@ TALENT='hunter/game system data/juice/talent/warlock_talent_exotic_backpack_mk2.
 UID='346395BC5EFF32B00003AB84932B6FB5'
 
 class NativeImportTests(unittest.TestCase):
+    def test_native_color_repairs_are_local_and_do_not_change_parameter_fingerprints(self):
+        template = '从<color name="orange"> {0}% <color>提高至<color name="orange"> {1}%<color>。'
+        scope = [{}, {'resource_type':'myBonusList'}]
+        n = Native(ROOT)
+        for values, expected in [(('0.5','0.8'), ('50','80')), (('0.15','0.25'), ('15','25'))]:
+            props = [dict(field=key, context=scope+[{'index':i}], raw_value=value)
+                     for i,v in enumerate(values) for key,value in [('myAttributeUID',str(i)), ('myValue',v)]]
+            with patch.object(n,'member',return_value={'properties':props}), \
+                 patch.object(n,'attribute',return_value={'myBonusType':'Percentage'}), \
+                 patch.object(n,'text',return_value=template):
+                semantic, result = n.talent({},'PvE')
+            self.assertEqual(semantic['template'],template)
+            self.assertEqual(tuple(p['raw'] for p in semantic['parameters'].values()),values)
+            self.assertEqual(result, '从{{TD2文字|色=orange|文= '+expected[0]+'% }}提高至{{TD2文字|色=orange|文= '+expected[1]+'%}}。')
+        self.assertEqual(richtext('<color name="orange>回声</color>'), '{{TD2文字|色=orange|文=回声}}')
+        for invalid in ('<color>foo', '<color name="invalid">x<color>', '<color name="orange"><color>',
+                        '<color name="orange">x<br>y<color>', '<style>x</style>', '<img src="unknown">'):
+            with self.subTest(invalid=invalid), self.assertRaises(NativeFormatError):
+                richtext(invalid)
+
+    def test_unknown_native_markup_reports_identity_and_preserves_other_fields(self):
+        n = Native(ROOT)
+        binding = dict(uid=UID, source=TALENT, records=[], fields={
+            '描述':dict(kind='text',property='myDescription'), '名称':dict(kind='text',property='myUIName')})
+        entity = dict(id='example',source='wiki/pages/example.wiki',template='装备组信息',bindings=[binding])
+        with patch.object(n,'bound_record',return_value={}), patch.object(n,'text',side_effect=['<bad>x</bad>', '有效']):
+            out = n.project({'entities':[entity]})
+        self.assertEqual([u['value'] for u in out['entities'][0]['units']], ['有效'])
+        self.assertEqual(out['unavailable'], [dict(entity='example', target=dict(field='描述',records=[]),
+                                                   code='NATIVE_FORMAT_ERROR', reason='Unknown native markup')])
+
     def test_generation_version_is_read_from_native_table(self):
         from tools.equipment.native_tree import GENERATION_VERSIONS, item_generation_version
         self.assertEqual(item_generation_version(Native(FIXTURE)), 'code1_data23')

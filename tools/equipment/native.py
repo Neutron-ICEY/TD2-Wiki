@@ -16,23 +16,39 @@ def bindings(entity):
         for field,binding in group['fields'].items():
             yield {**binding,**source,'target':{'field':field,'records':group['records']}}
 
-def richtext(text):
-    text=re.sub(r'<br\s*/?>','\n',text,flags=re.I)
+class NativeFormatError(ValueError):
+    """A supplied display value could not be decoded safely."""
+
+
+def format_issue(error):
+    return {'reason':str(error), **({'code':'NATIVE_FORMAT_ERROR'} if isinstance(error,NativeFormatError) else {})}
+
+
+def display_markup(text):
     # Some shipped menu lines omit the closing quote in the opening color tag.
     text=re.sub(r'<color name="([a-z_ ]+)>', r'<color name="\1">', text)
+    # A bare <color> after one known, uninterrupted span is a mistyped close.
+    # Keep the native template unchanged for field fingerprints.
+    def close(match):
+        return match[1]+'</color>' if match[2].strip() in TONES else match[0]
+    return re.sub(r'(<color name=["“”]([^"“”<>]+)["“”]>[^<>]+)<color>',close,text)
+
+
+def richtext(text):
+    text=re.sub(r'<br\s*/?>','\n',display_markup(text),flags=re.I)
     stack=[]
     def replace(m):
         if m[1]:
-            if m[1].strip() not in TONES:raise ValueError('Unknown native color')
+            if m[1].strip() not in TONES:raise NativeFormatError('Unknown native color: '+m[1])
             stack.append(m[1])
             return '{{TD2文字|色='+TONES[m[1].strip()]+'|文='
         if m[2]:
             name=re.fullmatch(r'hunter/baked/ui/loose_images/ui_player_(offense|defense|utility)\.dds',m[2])
-            if not name: raise ValueError('Unknown native inline image')
+            if not name: raise NativeFormatError('Unknown native inline image')
             return '{{TD2图标|类别=state|键='+dict(offense='red',defense='blue',utility='yellow')[name[1]]+'}}'
         return '}}' if stack and stack.pop() else ''
     result=re.sub(r'<color name=["“”]([^"“”]+)["“”]>|<img src="([^"]+)"\s*/?>|</color>',replace,text)
-    if '<' in result or '>' in result: raise ValueError('Unknown native markup')
+    if '<' in result or '>' in result: raise NativeFormatError('Unknown native markup')
     return result+'}}'*len(stack)
 
 def number(raw,multiplier=1):
@@ -40,12 +56,12 @@ def number(raw,multiplier=1):
     return value.rstrip('0').rstrip('.') if '.' in value else value
 
 def parameter(value):
-    if value['type'] not in ('Percentage','FlatValue'):raise ValueError('Unknown native parameter type')
+    if value['type'] not in ('Percentage','FlatValue'):raise NativeFormatError('Unknown native parameter type')
     result=Decimal(value['raw'])*(100 if value['type']=='Percentage' else 1)
     rounding=value.get('round')
     if rounding not in (None,'None'):
         steps={'Ceiling':(1,ROUND_CEILING),'Floor':(1,ROUND_FLOOR),'Nearest':(1,ROUND_HALF_UP),'NearestTenth':('0.1',ROUND_HALF_UP),'NearestHalf':('0.5',ROUND_HALF_UP)}
-        if rounding not in steps:raise ValueError('Unknown native rounding mode')
+        if rounding not in steps:raise NativeFormatError('Unknown native rounding mode')
         step,method=steps[rounding];step=Decimal(step);result=(result/step).quantize(Decimal(1),rounding=method)*step
     return number(str(result))
 
@@ -241,6 +257,8 @@ class Native:
             attribute=self.attribute(p['raw_value']);values.append({'uid':p['raw_value'],'raw':number(raw[0] if raw else '0'),'type':attribute.get('myBonusType'),'decimals':attribute.get('myUINumDecimals'),'round':attribute.get('myRoundMode')})
         template=self.text(record,'myOverrideToolTipText',mode='PvP') if self.enabled(override,'myUseOverrideToolTipText') else self.text(record,'myToolTipText')
         used=sorted({int(i) for i in re.findall(r'\{(\d+)\}',template)})
+        if used and used[-1]>=len(values):
+            raise NativeFormatError(f'Native tooltip parameter {used[-1]} missing for {mode}')
         semantic={'template':template,'parameters':{str(i):values[i] for i in used}}
         rendered=re.sub(r'\{(\d+)\}',lambda m:parameter(values[int(m[1])]),template)
         return semantic,richtext(rendered)
@@ -318,7 +336,7 @@ class Native:
                     else:raise ValueError('Unknown binding kind')
                     units.append(dict(target=binding['target'],value=value,semantic=semantic))
                 except (OSError,ValueError,KeyError,IndexError,ArithmeticError) as error:
-                    output['unavailable'].append(dict(entity=entity['id'],target=binding['target'],reason=str(error)))
+                    output['unavailable'].append(dict(entity=entity['id'],target=binding['target'],**format_issue(error)))
             if entity.get('attribute_slots'):
                 try:
                     for row in self.slots(entity['attribute_slots'],mapping):
@@ -373,5 +391,8 @@ def main():
     result['catalogs']=extra['catalogs'];result['unavailable'].extend(extra['unavailable'])
     args.output.parent.mkdir(parents=True,exist_ok=True);args.output.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
     print(f"{len(result['entities'])} entities; {sum(len(e['units']) for e in result['entities'])} semantic fields; {len(result['unavailable'])} unavailable fields preserved")
+    for issue in result['unavailable']:
+        if issue.get('code')=='NATIVE_FORMAT_ERROR':
+            print(json.dumps(issue,ensure_ascii=False))
 
 if __name__=='__main__':main()

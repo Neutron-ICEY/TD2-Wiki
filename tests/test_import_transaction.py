@@ -117,6 +117,15 @@ class ImportCommand(unittest.TestCase):
             first = run("first")
             self.assertEqual(first.returncode, 0, first.stderr)
             old = (root / baseline).read_bytes()
+            issue = dict(entity=entity_id, target=dict(field='描述'), code='NATIVE_FORMAT_ERROR',
+                         reason='Unknown native markup')
+            write("projection.json", dict(projection("B"), unavailable=[issue]))
+            before = {f:(root/f).read_bytes() for f in [database,source,catalog,baseline]}
+            blocked = run("invalid")
+            self.assertNotEqual(blocked.returncode, 0)
+            self.assertIn("Unresolved native display format", blocked.stderr)
+            self.assertEqual(json.loads((root/'dist/invalid/result.json').read_bytes())['unavailable'], [issue])
+            self.assertEqual({f:(root/f).read_bytes() for f in before}, before)
             (root / source).unlink()  # Exercise creation during the interrupted batch too.
             write("projection.json", projection("B"))
             (root / "sitecustomize.py").write_text(

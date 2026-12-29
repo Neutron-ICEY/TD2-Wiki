@@ -85,10 +85,11 @@ class GearSetReaderTests(unittest.TestCase):
 
     def test_shared_heading_link_targets_and_plain_blueprint_names(self):
         registry = {row['id']: row for row in identity_catalog.registry(ROOT)}
-        out = self.view().template('装备组内容', {'mask图纸':'既有图纸名'})
-        self.assertIn(f"[[{registry['crafting-acquisition-guide']['title']}|装备图纸]]", out)
-        self.assertIn(f"[[{registry['crafting-acquisition-guide']['title']}|图纸获取]]", out)
-        self.assertIn(f"[[{registry['crafting-acquisition-guide']['title']}|装备获取]]", out)
+        key = registry['gear-set-ongoing-directive']['related_entity']
+        out = self.view().template('装备组内容', {'mask图纸':'既有图纸名','资料ID':key})
+        self.assertIn(f"[[{registry['site-equipment-query']['title']}#item={key}|装备图纸]]", out)
+        self.assertIn(f"[[{registry['site-equipment-query']['title']}#item={key}|图纸获取]]", out)
+        self.assertIn(f"[[{registry['site-equipment-query']['title']}#item={key}|装备获取]]", out)
         self.assertNotIn('[[既有图纸名', out)
         self.assertNotIn('[[面具图纸', out)
         self.assertIn('<h2>制作与获取</h2>', out)

@@ -9,15 +9,15 @@ from reader_test_html import nodes
 ROOT=Path(__file__).resolve().parents[1]
 
 class AcquisitionReaderTests(unittest.TestCase):
-    def test_actual_page_families_and_named_cards_resolve_guide_ids(self):
+    def test_actual_page_families_and_named_cards_resolve_query_ids(self):
         registry={r['id']:r for r in identity_catalog.registry(ROOT)}
-        current={'crafting-acquisition-guide':registry['crafting-acquisition-guide']['title']}
-        variants=[(current,{}),({'crafting-acquisition-guide':'REVIEW-CraftingAcquisition'},
-            {'wiki/templates/TD2页面地址.wiki':'{{#switch:{{{1|}}}|crafting-acquisition-guide=REVIEW-CraftingAcquisition|#default=}}'})]
+        current={'site-equipment-query':registry['site-equipment-query']['title']}
+        variants=[(current,{}),({'site-equipment-query':'REVIEW-Query'},
+            {'wiki/templates/TD2页面地址.wiki':'{{#switch:{{{1|}}}|site-equipment-query=REVIEW-Query|#default=}}'})]
         for targets,sources in variants:
             for id,labels in [('brand-511-tactical',{'装备图纸','图纸获取','装备获取'}),
                               ('gear-set-ongoing-directive',{'装备图纸','图纸获取','装备获取'}),
-                              ('exotic-page-memento',{'装备获取'})]:
+                              ('exotic-page-memento',{'装备图纸','装备获取','图纸获取'})]:
                 with self.subTest(page=id,targets=targets):
                     raw=(ROOT/registry[id]['source']).read_text('utf8')
                     rendered=WikiSubset(ROOT,sources=sources).expand(raw,{})
@@ -29,8 +29,17 @@ class AcquisitionReaderTests(unittest.TestCase):
                     for kind,content,expected in sections:
                         links=re.findall(r'\[\[([^\[\]|]+)\|(装备图纸|图纸获取|装备获取)\]\]',content)
                         self.assertTrue(expected <= {label for _,label in links},kind)
+                        if kind == 'page':
+                            target = targets['site-equipment-query'] + '#item=' + registry[id]['related_entity']
+                            self.assertEqual({label for href,label in links if href == target}, expected)
                         for target,label in links:
-                            self.assertEqual(target,targets['crafting-acquisition-guide'])
+                            page, fragment = target.split('#item=')
+                            self.assertEqual(page, targets['site-equipment-query'])
+                            if kind == 'named':
+                                self.assertIn('id="named-'+fragment+'"',rendered)
+                            elif fragment != registry[id]['related_entity']:
+                                self.assertEqual(id,'brand-511-tactical')
+                                self.assertIn('id="named-'+fragment+'"',rendered)
 
     def test_unknown_equipment_and_blueprint_sources_keep_their_fallback(self):
         reader=WikiSubset(ROOT)

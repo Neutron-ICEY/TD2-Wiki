@@ -1,12 +1,10 @@
 {
   "schema_version": 2,
   "_维护说明": [
-    "2026-10-17：state/proficient 为原生proficient Sprite的R→Alpha本地候选，用作专精章节视觉标记；待人工页面审核/上传，不宣称完整SpriteId消费者或官方Shader已确认。",
-    "2026-10-17：主属性行首和装备改装槽位内容使用独立本地准备资源；confirmed_on_wiki=false，不代表已发布。次属性和共享random保持原图。",
+    "state/proficient 使用原生 proficient Sprite 的 R 通道作为透明度，用于专精章节。此映射未确认全部 SpriteId 消费者和官方 Shader。",
     "本文件是装备小图标、品牌组合视觉与普通天赋池导航的集中入口。图标由人工上传；空映射合法，统一24px布局框，不破图。",
     "icons 只表示左侧行类型：major_attribute主属性、minor_attribute次属性、talent_slot天赋位、mod_slot插件槽。state_icons 表示右侧 red/blue/yellow/random/none 及专用 gear_mod_slot，不能与行首图标混用。",
     "material_icons 用稳定材料ID；不从中文材料名猜文件名。brand_material 是通用品牌材料入口，unverified 是未知材料占位。以后已核实的 fixed_materials 条目可显式给 id，再添加同键映射；改中文名不改 id。",
-    "已确认线上图片使用 confirmed_on_wiki=true；主属性行首和 gear_mod_slot 可携带已核验 local_asset 并保持 false，表示仅本地准备。其他缺图留空/false。修改后运行 generate/check，不改品牌或具名资料。",
     "天赋图标仍由 talents.json 的稳定天赋ID拥有；分类图标来自 category-icons.json。模板统一通过 TD2图标 的 类别/键 调用，不重复拼File，不将中文名当图标键。",
     "core-icons.json 的六图保留旧原生核心 helper 兼容；新版品牌主属性和装备右侧颜色使用本文件的 state_icons。",
     "talent_pools 的 label 是普通随机池说明；target 可空或填已核对的 Wiki页面#章节。已配置目标直接生成链接，空目标仅显示可读文字；页面及章节锚点在维护和发布验证时核对。",
@@ -145,8 +143,7 @@
       "name": "防御性布料",
       "icon_key": "protective_fabric",
       "quality": "gray",
-      "quality_evidence": "Earlier user screenshot and 2026-10-16 approval: gray; not the later naming-only screenshots; entity myQuality absent",
-      "page_ref": "reader-material-page-01",
+      "quality_evidence": "Game screenshot shows gray. The entity has no myQuality field.",
       "aliases": [
         "防具布料"
       ],
@@ -160,7 +157,6 @@
       "icon_key": "polycarbonate",
       "quality": "green",
       "quality_evidence": "Game entity myQuality=Green",
-      "page_ref": "reader-material-page-02",
       "native": {
         "currency_uid": "4CDCE5B25A9EC14A000066765D5BBCA1",
         "name_guid": "4CDCE5B25A9EC0D80000666C29656ED7"
@@ -171,7 +167,6 @@
       "icon_key": "electronics",
       "quality": "blue",
       "quality_evidence": "Game entity myQuality=Blue",
-      "page_ref": "reader-material-page-03",
       "native": {
         "currency_uid": "4CDCE5B25A9EC14A000066726C6579B8",
         "name_guid": "4CDCE5B25A9EC0C50000666069A91D97"
@@ -182,7 +177,6 @@
       "icon_key": "carbon_fiber",
       "quality": "blue",
       "quality_evidence": "Game entity myQuality=Blue",
-      "page_ref": "reader-material-page-04",
       "native": {
         "currency_uid": "4CDCE5B25A9EC14A00006671F9C06EB9",
         "name_guid": "4CDCE5B25A9EC0C30000665D8A4FE9D9"
@@ -193,7 +187,6 @@
       "icon_key": "ceramics",
       "quality": "green",
       "quality_evidence": "Game entity myQuality=Green",
-      "page_ref": "reader-material-page-05",
       "native": {
         "currency_uid": "4CDCE5B25A9EC03E000066549581AEC0",
         "name_guid": "4CDCE5B25A9EBFC90000664F1CEDF28C"
@@ -203,21 +196,19 @@
       "name": "5.11 Tactical 材料",
       "icon_key": "brand_material",
       "quality": "high_end",
-      "quality_evidence": "User screenshot a1d944a4-524a-48ea-8f90-8f9fa61a8821, name and orange quality strip; Wiki design color only",
+      "quality_evidence": "Game screenshot shows the material name and an orange quality strip. The Wiki uses its own color.",
       "native": {
         "currency_uid": "4CDCE5B25C80F9600002E3817D73B469",
         "name_guid": "4CDCE5B25C80F8E10002E37E3B66D588",
         "gearbrand_uid": "4CDCE5B25C4057F200032204474DAA22"
       },
-      "brand_ref": "set:4cdce5b25c405137000321f5482f6f7b",
-      "page_ref": "reader-material-page-12"
+      "brand_ref": "set:4cdce5b25c405137000321f5482f6f7b"
     },
     "weave_mask": {
       "name": "面具织物",
       "icon_key": "weave_mask",
       "quality": "high_end",
-      "quality_evidence": "User game screenshot 071c9e85-584e-4e50-bf48-cf0a5474d3bb: six corresponding optimization icons with orange quality strips; Wiki design color, not exact game RGB",
-      "page_ref": "reader-material-page-06",
+      "quality_evidence": "Game screenshot shows six optimization icons with orange quality strips. The Wiki uses its own color.",
       "native": {
         "currency_uid": "B3CF2E925F72FA3100037834DB56BA80",
         "name_guid": "B3CF2E925F731D2D000378BA614C18BF"
@@ -227,8 +218,7 @@
       "name": "胸甲织物",
       "icon_key": "weave_chest",
       "quality": "high_end",
-      "quality_evidence": "User game screenshot 071c9e85-584e-4e50-bf48-cf0a5474d3bb: six corresponding optimization icons with orange quality strips; Wiki design color, not exact game RGB",
-      "page_ref": "reader-material-page-08",
+      "quality_evidence": "Game screenshot shows six optimization icons with orange quality strips. The Wiki uses its own color.",
       "native": {
         "currency_uid": "B3CF2E925F72FA3100037830B69910F4",
         "name_guid": "B3CF2E925F731D3F000378E24343AD3E"
@@ -238,8 +228,7 @@
       "name": "枪套织物",
       "icon_key": "weave_holster",
       "quality": "high_end",
-      "quality_evidence": "User game screenshot 071c9e85-584e-4e50-bf48-cf0a5474d3bb: six corresponding optimization icons with orange quality strips; Wiki design color, not exact game RGB",
-      "page_ref": "reader-material-page-10",
+      "quality_evidence": "Game screenshot shows six optimization icons with orange quality strips. The Wiki uses its own color.",
       "native": {
         "currency_uid": "B3CF2E925F72FA3100037832AE32FF58",
         "name_guid": "B3CF2E925F731D37000378CEB47D6440"
@@ -249,8 +238,7 @@
       "name": "背包织物",
       "icon_key": "weave_backpack",
       "quality": "high_end",
-      "quality_evidence": "User game screenshot 071c9e85-584e-4e50-bf48-cf0a5474d3bb: six corresponding optimization icons with orange quality strips; Wiki design color, not exact game RGB",
-      "page_ref": "reader-material-page-07",
+      "quality_evidence": "Game screenshot shows six optimization icons with orange quality strips. The Wiki uses its own color.",
       "native": {
         "currency_uid": "B3CF2E925F72FA310003782F32672D19",
         "name_guid": "B3CF2E925F731D43000378ECF1D1D3FB"
@@ -260,8 +248,7 @@
       "name": "手套织物",
       "icon_key": "weave_gloves",
       "quality": "high_end",
-      "quality_evidence": "User game screenshot 071c9e85-584e-4e50-bf48-cf0a5474d3bb: six corresponding optimization icons with orange quality strips; Wiki design color, not exact game RGB",
-      "page_ref": "reader-material-page-09",
+      "quality_evidence": "Game screenshot shows six optimization icons with orange quality strips. The Wiki uses its own color.",
       "native": {
         "currency_uid": "B3CF2E925F72FA3100037831A45FF73F",
         "name_guid": "B3CF2E925F731D3B000378D85320B876"
@@ -271,8 +258,7 @@
       "name": "护膝织物",
       "icon_key": "weave_kneepads",
       "quality": "high_end",
-      "quality_evidence": "User game screenshot 071c9e85-584e-4e50-bf48-cf0a5474d3bb: six corresponding optimization icons with orange quality strips; Wiki design color, not exact game RGB",
-      "page_ref": "reader-material-page-11",
+      "quality_evidence": "Game screenshot shows six optimization icons with orange quality strips. The Wiki uses its own color.",
       "native": {
         "currency_uid": "B3CF2E925F72FA3100037833A5360062",
         "name_guid": "B3CF2E925F731D30000378C4CA1CF4DF"
@@ -282,7 +268,7 @@
       "name": "战队合金材料",
       "icon_key": "brand_material",
       "quality": "high_end",
-      "quality_evidence": "CurrencyDefinition.myCurrencyQuality=Orange; docs/BRAND-DATA-COMPLETENESS.md",
+      "quality_evidence": "CurrencyDefinition.myCurrencyQuality=Orange #E03CE5EA68D3DE090003879C81D0404F",
       "native": {
         "currency_uid": "E03CE5EA68D3DE090003879C81D0404F",
         "name_guid": "E03CE5EA68D3ED600003B13BC43579F2",
@@ -294,7 +280,7 @@
       "name": "中国光能工业公司 FZP 织物",
       "icon_key": "brand_material",
       "quality": "high_end",
-      "quality_evidence": "CurrencyDefinition.myCurrencyQuality=Orange; docs/BRAND-DATA-COMPLETENESS.md",
+      "quality_evidence": "CurrencyDefinition.myCurrencyQuality=Orange #4CDCE5B25B4762E8000193A435A709D0",
       "native": {
         "currency_uid": "4CDCE5B25B4762E8000193A435A709D0",
         "name_guid": "4CDCE5B25B4762DF000193981D2BDD3C",
@@ -306,7 +292,7 @@
       "name": "耶尔装甲合成“羽毛”",
       "icon_key": "brand_material",
       "quality": "high_end",
-      "quality_evidence": "CurrencyDefinition.myCurrencyQuality=Orange; dist/brand-yaahl-20261021-001/currency-definition.fragment",
+      "quality_evidence": "CurrencyDefinition.myCurrencyQuality=Orange #4CDCE5B25BABADF50002B1FD25DA7904",
       "native": {
         "currency_uid": "4CDCE5B25BABADF50002B1FD25DA7904",
         "name_guid": "4CDCE5B25BABADCB0002B1FACEABCB9F",
@@ -318,7 +304,7 @@
       "name": "戈兰装备有限公司陶瓷系统",
       "icon_key": "brand_material",
       "quality": "high_end",
-      "quality_evidence": "Current CurrencyDefinition.myCurrencyQuality=Orange; dist/brand-bulk-20261022-001/catalog-evidence/current-currency-001/Crafting_Brand_Material_A.fragment",
+      "quality_evidence": "Current CurrencyDefinition.myCurrencyQuality=Orange #4CDCE5B25B47623C000192EB39B46BE8",
       "native": {
         "currency_uid": "4CDCE5B25B47623C000192EB39B46BE8",
         "name_guid": "4CDCE5B25B4761D3000192E70AC7110A",
@@ -330,7 +316,7 @@
       "name": "冷漠材料",
       "icon_key": "brand_material",
       "quality": "high_end",
-      "quality_evidence": "Current CurrencyDefinition.myCurrencyQuality=Orange; dist/brand-bulk-20261022-001/catalog-evidence/current-currency-001/Crafting_Brand_Material_A1.fragment",
+      "quality_evidence": "Current CurrencyDefinition.myCurrencyQuality=Orange #E03CE5EA6487372C00038038E30A978E",
       "native": {
         "currency_uid": "E03CE5EA6487372C00038038E30A978E",
         "name_guid": "E03CE5EA6487395A00037D65D0C64478",
@@ -342,7 +328,7 @@
       "name": "毒蜥守卫队生存专家装甲",
       "icon_key": "brand_material",
       "quality": "high_end",
-      "quality_evidence": "Current CurrencyDefinition.myCurrencyQuality=Orange; dist/brand-bulk-20261022-001/catalog-evidence/current-currency-001/Crafting_Brand_Material_B.fragment",
+      "quality_evidence": "Current CurrencyDefinition.myCurrencyQuality=Orange #4CDCE5B25B4762E8000193A1BF5660DB",
       "native": {
         "currency_uid": "4CDCE5B25B4762E8000193A1BF5660DB",
         "name_guid": "4CDCE5B25B4762B7000193239BCA9EB5",
@@ -354,7 +340,7 @@
       "name": "栅状钢铁材料",
       "icon_key": "brand_material",
       "quality": "high_end",
-      "quality_evidence": "Current CurrencyDefinition.myCurrencyQuality=Orange; dist/brand-bulk-20261022-001/catalog-evidence/current-currency-001/Crafting_Brand_Material_B1.fragment",
+      "quality_evidence": "Current CurrencyDefinition.myCurrencyQuality=Orange #E03CE5EA65450D47000369C024ED09B8",
       "native": {
         "currency_uid": "E03CE5EA65450D47000369C024ED09B8",
         "name_guid": "E03CE5EA6545100D00037846CCE645D0",
@@ -366,7 +352,7 @@
       "name": "李希特与凯萨有限公司护盾",
       "icon_key": "brand_material",
       "quality": "high_end",
-      "quality_evidence": "Current CurrencyDefinition.myCurrencyQuality=Orange; dist/brand-bulk-20261022-001/catalog-evidence/current-currency-001/Crafting_Brand_Material_C.fragment",
+      "quality_evidence": "Current CurrencyDefinition.myCurrencyQuality=Orange #4CDCE5B25B4762E8000193A249029E60",
       "native": {
         "currency_uid": "4CDCE5B25B4762E8000193A249029E60",
         "name_guid": "4CDCE5B25B4762E10001939E227A9B1A",
@@ -378,7 +364,7 @@
       "name": "侦察兵 Sp. z o.o. 材料",
       "icon_key": "brand_material",
       "quality": "high_end",
-      "quality_evidence": "Current CurrencyDefinition.myCurrencyQuality=Orange; dist/brand-bulk-20261022-001/catalog-evidence/current-currency-001/Crafting_Brand_Material_C1.fragment",
+      "quality_evidence": "Current CurrencyDefinition.myCurrencyQuality=Orange #E03CE5EA65C62CC900038044024FE6C6",
       "native": {
         "currency_uid": "E03CE5EA65C62CC900038044024FE6C6",
         "name_guid": "E03CE5EA65C62DC200030381E442010E",
@@ -390,7 +376,7 @@
       "name": "彼得罗夫防御集团战术支架",
       "icon_key": "brand_material",
       "quality": "high_end",
-      "quality_evidence": "Current CurrencyDefinition.myCurrencyQuality=Orange; dist/brand-bulk-20261022-001/catalog-evidence/current-currency-001/Crafting_Brand_Material_D.fragment",
+      "quality_evidence": "Current CurrencyDefinition.myCurrencyQuality=Orange #4CDCE5B25B4762E8000193A3E28A0ED9",
       "native": {
         "currency_uid": "4CDCE5B25B4762E8000193A3E28A0ED9",
         "name_guid": "4CDCE5B25B4762E00001939BF8DC911F",
@@ -402,7 +388,7 @@
       "name": "军团特攻材料",
       "icon_key": "brand_material",
       "quality": "high_end",
-      "quality_evidence": "Current CurrencyDefinition.myCurrencyQuality=Orange; dist/brand-bulk-20261022-001/catalog-evidence/current-currency-001/Crafting_Brand_Material_D1.fragment",
+      "quality_evidence": "Current CurrencyDefinition.myCurrencyQuality=Orange #E03CE5EA66B3D92A000381B0F6C620C8",
       "native": {
         "currency_uid": "E03CE5EA66B3D92A000381B0F6C620C8",
         "name_guid": "E03CE5EA66B3D74400038190688C3FC8",
@@ -414,7 +400,7 @@
       "name": "闪亮猴子装备材料",
       "icon_key": "brand_material",
       "quality": "high_end",
-      "quality_evidence": "Current CurrencyDefinition.myCurrencyQuality=Orange; dist/brand-bulk-20261022-001/catalog-evidence/current-currency-001/Crafting_Brand_Material_E1.fragment",
+      "quality_evidence": "Current CurrencyDefinition.myCurrencyQuality=Orange #E03CE5EA674F33A90003850E08C4C34A",
       "native": {
         "currency_uid": "E03CE5EA674F33A90003850E08C4C34A",
         "name_guid": "E03CE5EA674F3256000384FE188F50A8",
@@ -426,7 +412,7 @@
       "name": "霸主军备公司防护材料",
       "icon_key": "brand_material",
       "quality": "high_end",
-      "quality_evidence": "Current CurrencyDefinition.myCurrencyQuality=Orange; dist/brand-bulk-20261022-001/catalog-evidence/current-currency-001/Crafting_Brand_Material_F.fragment",
+      "quality_evidence": "Current CurrencyDefinition.myCurrencyQuality=Orange #4CDCE5B25B4762E8000193A539FBE707",
       "native": {
         "currency_uid": "4CDCE5B25B4762E8000193A539FBE707",
         "name_guid": "4CDCE5B25B4762DF000193953229BD5A",
@@ -438,7 +424,7 @@
       "name": "灾祸装备材料",
       "icon_key": "brand_material",
       "quality": "high_end",
-      "quality_evidence": "Current CurrencyDefinition.myCurrencyQuality=Orange; dist/brand-bulk-20261022-001/catalog-evidence/current-currency-001/Crafting_Brand_Material_F1.identity-fields.fragment",
+      "quality_evidence": "Current CurrencyDefinition.myCurrencyQuality=Orange #B005013567F7B5960006B62C0F5C5657",
       "native": {
         "currency_uid": "B005013567F7B5960006B62C0F5C5657",
         "name_guid": "B005013567F7B52A00063505E06AB14F",
@@ -450,7 +436,7 @@
       "name": "天命防御公司第 3 级纤维",
       "icon_key": "brand_material",
       "quality": "high_end",
-      "quality_evidence": "Current CurrencyDefinition.myCurrencyQuality=Orange; dist/brand-bulk-20261022-001/catalog-evidence/current-currency-001/Crafting_Brand_Material_G.fragment",
+      "quality_evidence": "Current CurrencyDefinition.myCurrencyQuality=Orange #4CDCE5B25B4762E8000193A664578FC6",
       "native": {
         "currency_uid": "4CDCE5B25B4762E8000193A664578FC6",
         "name_guid": "4CDCE5B25B4762DE0001939278536AB9",
@@ -462,7 +448,7 @@
       "name": "市区前哨材料",
       "icon_key": "brand_material",
       "quality": "high_end",
-      "quality_evidence": "Current CurrencyDefinition.myCurrencyQuality=Orange; dist/brand-bulk-20261022-001/catalog-evidence/current-currency-001/Crafting_Brand_Material_G1.fragment",
+      "quality_evidence": "Current CurrencyDefinition.myCurrencyQuality=Orange #E03CE5EA6863902D0003868AD22AAC93",
       "native": {
         "currency_uid": "E03CE5EA6863902D0003868AD22AAC93",
         "name_guid": "E03CE5EA68638FAF0003867E418C9805",
@@ -474,7 +460,7 @@
       "name": "贝哲陶夫织物皮毛",
       "icon_key": "brand_material",
       "quality": "high_end",
-      "quality_evidence": "Current CurrencyDefinition.myCurrencyQuality=Orange; dist/brand-bulk-20261022-001/catalog-evidence/current-currency-001/Crafting_Brand_Material_H.fragment",
+      "quality_evidence": "Current CurrencyDefinition.myCurrencyQuality=Orange #4CDCE5B25B4762E8000193A7D619B953",
       "native": {
         "currency_uid": "4CDCE5B25B4762E8000193A7D619B953",
         "name_guid": "4CDCE5B25B4762DD0001938F948465C2",
@@ -486,7 +472,7 @@
       "name": "道格拉斯与哈定企业水马纱",
       "icon_key": "brand_material",
       "quality": "high_end",
-      "quality_evidence": "Current CurrencyDefinition.myCurrencyQuality=Orange; dist/brand-bulk-20261022-001/catalog-evidence/current-currency-001/Crafting_Brand_Material_I.fragment",
+      "quality_evidence": "Current CurrencyDefinition.myCurrencyQuality=Orange #4CDCE5B25B4762E8000193A8DBFDC3C9",
       "native": {
         "currency_uid": "4CDCE5B25B4762E8000193A8DBFDC3C9",
         "name_guid": "4CDCE5B25B4762DD0001938C4DAE54C6",
@@ -498,7 +484,7 @@
       "name": "皇家工艺材料",
       "icon_key": "brand_material",
       "quality": "high_end",
-      "quality_evidence": "Current CurrencyDefinition.myCurrencyQuality=Orange; dist/brand-bulk-20261022-001/catalog-evidence/current-currency-001/Crafting_Brand_Material_I1.fragment",
+      "quality_evidence": "Current CurrencyDefinition.myCurrencyQuality=Orange #E03CE5EA696F85A70003737A33D838F5",
       "native": {
         "currency_uid": "E03CE5EA696F85A70003737A33D838F5",
         "name_guid": "E03CE5EA696F804600037370098580CA",
@@ -510,7 +496,7 @@
       "name": "芬里斯集团公司布料",
       "icon_key": "brand_material",
       "quality": "high_end",
-      "quality_evidence": "Current CurrencyDefinition.myCurrencyQuality=Orange; dist/brand-bulk-20261022-001/catalog-evidence/current-currency-001/Crafting_Brand_Material_J.fragment",
+      "quality_evidence": "Current CurrencyDefinition.myCurrencyQuality=Orange #4CDCE5B25B4762E8000193A93DD8C46E",
       "native": {
         "currency_uid": "4CDCE5B25B4762E8000193A93DD8C46E",
         "name_guid": "4CDCE5B25B4762DC00019389B6FBC434",
@@ -522,7 +508,7 @@
       "name": "雪绒花 GPz 材料",
       "icon_key": "brand_material",
       "quality": "high_end",
-      "quality_evidence": "Current CurrencyDefinition.myCurrencyQuality=Orange; dist/brand-bulk-20261022-001/catalog-evidence/current-currency-001/Crafting_Brand_Material_J1.fragment",
+      "quality_evidence": "Current CurrencyDefinition.myCurrencyQuality=Orange #E03CE5EA69EB6C940003E4DE10B7555B",
       "native": {
         "currency_uid": "E03CE5EA69EB6C940003E4DE10B7555B",
         "name_guid": "E03CE5EA69EB6C080003E4C7F8E2FB91",
@@ -534,7 +520,7 @@
       "name": "阿尔卑斯山峰军事耐久涂层",
       "icon_key": "brand_material",
       "quality": "high_end",
-      "quality_evidence": "Current CurrencyDefinition.myCurrencyQuality=Orange; dist/brand-bulk-20261022-001/catalog-evidence/current-currency-001/Crafting_Brand_Material_K.fragment",
+      "quality_evidence": "Current CurrencyDefinition.myCurrencyQuality=Orange #4CDCE5B25B4762E8000193AAE52955AC",
       "native": {
         "currency_uid": "4CDCE5B25B4762E8000193AAE52955AC",
         "name_guid": "4CDCE5B25B4762DB00019386421FA82F",
@@ -546,7 +532,7 @@
       "name": "捷克出产自律组织强化枕木",
       "icon_key": "brand_material",
       "quality": "high_end",
-      "quality_evidence": "Current CurrencyDefinition.myCurrencyQuality=Orange; dist/brand-bulk-20261022-001/catalog-evidence/current-currency-001/Crafting_Brand_Material_L.fragment",
+      "quality_evidence": "Current CurrencyDefinition.myCurrencyQuality=Orange #4CDCE5B25B4762E8000193ABFEE1BB7B",
       "native": {
         "currency_uid": "4CDCE5B25B4762E8000193ABFEE1BB7B",
         "name_guid": "4CDCE5B25B4762D80001937DB8A67AB3",
@@ -558,7 +544,7 @@
       "name": "飞龙纺织特制织物",
       "icon_key": "brand_material",
       "quality": "high_end",
-      "quality_evidence": "Current CurrencyDefinition.myCurrencyQuality=Orange; dist/brand-bulk-20261022-001/catalog-evidence/current-currency-001/Crafting_Brand_Material_M.fragment",
+      "quality_evidence": "Current CurrencyDefinition.myCurrencyQuality=Orange #4CDCE5B25B4762E8000193ACCB37CCE5",
       "native": {
         "currency_uid": "4CDCE5B25B4762E8000193ACCB37CCE5",
         "name_guid": "4CDCE5B25B4762D70001937ADCF7930C",
@@ -570,7 +556,7 @@
       "name": "影子军团股份有限公司面罩",
       "icon_key": "brand_material",
       "quality": "high_end",
-      "quality_evidence": "Current CurrencyDefinition.myCurrencyQuality=Orange; dist/brand-bulk-20261022-001/catalog-evidence/current-currency-001/Crafting_Brand_Material_N.fragment",
+      "quality_evidence": "Current CurrencyDefinition.myCurrencyQuality=Orange #4CDCE5B25B4762E8000193AD30379A59",
       "native": {
         "currency_uid": "4CDCE5B25B4762E8000193AD30379A59",
         "name_guid": "4CDCE5B25B4762D6000193773B45107A",
@@ -582,7 +568,7 @@
       "name": "索寇罗夫企业微观结构",
       "icon_key": "brand_material",
       "quality": "high_end",
-      "quality_evidence": "Current CurrencyDefinition.myCurrencyQuality=Orange; dist/brand-bulk-20261022-001/catalog-evidence/current-currency-001/Crafting_Brand_Material_P.fragment",
+      "quality_evidence": "Current CurrencyDefinition.myCurrencyQuality=Orange #4CDCE5B25B4762E8000193AE9F1C2DC6",
       "native": {
         "currency_uid": "4CDCE5B25B4762E8000193AE9F1C2DC6",
         "name_guid": "4CDCE5B25B4762D6000193745D80979A",
@@ -594,7 +580,7 @@
       "name": "哈瑙公司传感器",
       "icon_key": "brand_material",
       "quality": "high_end",
-      "quality_evidence": "Current CurrencyDefinition.myCurrencyQuality=Orange; dist/brand-bulk-20261022-001/catalog-evidence/current-currency-001/Crafting_Brand_Material_Q.fragment",
+      "quality_evidence": "Current CurrencyDefinition.myCurrencyQuality=Orange #4CDCE5B25B4762E8000193AF6CD5673D",
       "native": {
         "currency_uid": "4CDCE5B25B4762E8000193AF6CD5673D",
         "name_guid": "4CDCE5B25B4762D5000193712B9D5DEC",
@@ -606,7 +592,7 @@
       "name": "阿尔拉蒂企业阿尔克墨涅树脂",
       "icon_key": "brand_material",
       "quality": "high_end",
-      "quality_evidence": "Current CurrencyDefinition.myCurrencyQuality=Orange; dist/brand-bulk-20261022-001/catalog-evidence/current-currency-001/Crafting_Brand_Material_R.fragment",
+      "quality_evidence": "Current CurrencyDefinition.myCurrencyQuality=Orange #4CDCE5B25B4762E8000193B019F0DEA6",
       "native": {
         "currency_uid": "4CDCE5B25B4762E8000193B019F0DEA6",
         "name_guid": "4CDCE5B25B4762D40001936E1E169FE8",
@@ -618,7 +604,7 @@
       "name": "村上小札",
       "icon_key": "brand_material",
       "quality": "high_end",
-      "quality_evidence": "Current CurrencyDefinition.myCurrencyQuality=Orange; dist/brand-bulk-20261022-001/catalog-evidence/current-currency-001/Crafting_Brand_Material_S.fragment",
+      "quality_evidence": "Current CurrencyDefinition.myCurrencyQuality=Orange #4CDCE5B25B4762E8000193B195996A93",
       "native": {
         "currency_uid": "4CDCE5B25B4762E8000193B195996A93",
         "name_guid": "4CDCE5B25B4762D30001936A78F7C8B2",
@@ -630,7 +616,7 @@
       "name": "沃克与哈里斯企业“RNGR”聚合物",
       "icon_key": "brand_material",
       "quality": "high_end",
-      "quality_evidence": "Current CurrencyDefinition.myCurrencyQuality=Orange; dist/brand-bulk-20261022-001/catalog-evidence/current-currency-001/Crafting_Brand_Material_T.fragment",
+      "quality_evidence": "Current CurrencyDefinition.myCurrencyQuality=Orange #83ED36DA5E8F07F0000360504E28813F",
       "native": {
         "currency_uid": "83ED36DA5E8F07F0000360504E28813F",
         "name_guid": "83ED36DA5E8F01410003604F69BCDABC",
@@ -642,7 +628,7 @@
       "name": "贝尔斯通军火聚酰胺",
       "icon_key": "brand_material",
       "quality": "high_end",
-      "quality_evidence": "Current CurrencyDefinition.myCurrencyQuality=Orange; dist/brand-bulk-20261022-001/catalog-evidence/current-currency-001/Crafting_Brand_Material_U.fragment",
+      "quality_evidence": "Current CurrencyDefinition.myCurrencyQuality=Orange #346395BC5F17E0D0000E970E4A5CD44C",
       "native": {
         "currency_uid": "346395BC5F17E0D0000E970E4A5CD44C",
         "name_guid": "346395BC5F16D579000E935ED2786EAD",
@@ -654,7 +640,7 @@
       "name": "女皇国际导电纤维",
       "icon_key": "brand_material",
       "quality": "high_end",
-      "quality_evidence": "Current CurrencyDefinition.myCurrencyQuality=Orange; dist/brand-bulk-20261022-001/catalog-evidence/current-currency-001/Crafting_Brand_Material_V.fragment",
+      "quality_evidence": "Current CurrencyDefinition.myCurrencyQuality=Orange #B3CF2E925F5A0BE3000378255ED28F6F",
       "native": {
         "currency_uid": "B3CF2E925F5A0BE3000378255ED28F6F",
         "name_guid": "B3CF2E925F5A0D140003793F5E878B58",
@@ -666,7 +652,7 @@
       "name": "先驱工业纤维",
       "icon_key": "brand_material",
       "quality": "high_end",
-      "quality_evidence": "Current CurrencyDefinition.myCurrencyQuality=Orange; dist/brand-bulk-20261022-001/catalog-evidence/current-currency-001/Crafting_Brand_Material_W.fragment",
+      "quality_evidence": "Current CurrencyDefinition.myCurrencyQuality=Orange #B3CF2E92615C4B3D000363A770281B32",
       "native": {
         "currency_uid": "B3CF2E92615C4B3D000363A770281B32",
         "name_guid": "B3CF2E92615C4B110003639D22A89526",
@@ -678,7 +664,7 @@
       "name": "火绳枪材料",
       "icon_key": "brand_material",
       "quality": "high_end",
-      "quality_evidence": "Current CurrencyDefinition.myCurrencyQuality=Orange; dist/brand-bulk-20261022-001/catalog-evidence/current-currency-001/Crafting_Brand_Material_X.fragment",
+      "quality_evidence": "Current CurrencyDefinition.myCurrencyQuality=Orange #0AF8F42D62E285F300036C36DAAB36CD",
       "native": {
         "currency_uid": "0AF8F42D62E285F300036C36DAAB36CD",
         "name_guid": "0AF8F42D62E2849900036C285EB9E7FB",
@@ -690,7 +676,7 @@
       "name": "哈布斯堡禁卫材料",
       "icon_key": "brand_material",
       "quality": "high_end",
-      "quality_evidence": "Current CurrencyDefinition.myCurrencyQuality=Orange; dist/brand-bulk-20261022-001/catalog-evidence/current-currency-001/Crafting_Brand_Material_Y.fragment",
+      "quality_evidence": "Current CurrencyDefinition.myCurrencyQuality=Orange #E03CE5EA6399F88B00036608620F3A30",
       "native": {
         "currency_uid": "E03CE5EA6399F88B00036608620F3A30",
         "name_guid": "E03CE5EA6399FB86000381A87CF019EE",
@@ -702,7 +688,7 @@
       "name": "电力材料",
       "icon_key": "brand_material",
       "quality": "high_end",
-      "quality_evidence": "Current CurrencyDefinition.myCurrencyQuality=Orange; dist/brand-bulk-20261022-001/catalog-evidence/current-currency-001/Crafting_Brand_Material_Z.fragment",
+      "quality_evidence": "Current CurrencyDefinition.myCurrencyQuality=Orange #F58BDD56642453880005F2C5E9BF3EE8",
       "native": {
         "currency_uid": "F58BDD56642453880005F2C5E9BF3EE8",
         "name_guid": "F58BDD56642452A90005F2BD7173BA32",
@@ -714,7 +700,7 @@
       "name": "钛合金",
       "icon_key": "titanium",
       "quality": "blue",
-      "quality_evidence": "Native CurrencyDefinition Crafting_T3_Titanium 4CDCE5B25A9EC14A000066733B15C6A3 myCurrencyQuality Blue; dist/ongoing-directive-repair-20261025-002/quantity-evidence.json",
+      "quality_evidence": "Native CurrencyDefinition Crafting_T3_Titanium 4CDCE5B25A9EC14A000066733B15C6A3 myCurrencyQuality Blue",
       "native": {
         "currency_uid": "4CDCE5B25A9EC14A000066733B15C6A3",
         "name_guid": "4CDCE5B25A9EC0C8000066637E92F369"

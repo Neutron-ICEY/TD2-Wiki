@@ -8,7 +8,12 @@ from tools.brand_sets.icons import weapon_talent_icons
 from tools.generation import plan,apply
 from .admission import Admission, fragment
 
-PAGE_PREFIX = {'normal': '常规武器', 'exotic': '奇特武器', 'signature': GROUPS['SignatureWeapon']}
+PAGE_PREFIX = {'normal': '常规武器', 'named': '常规武器', 'exotic': '奇特武器', 'signature': GROUPS['SignatureWeapon']}
+
+
+def hosted(model):
+    """Named versions live on their base page. One without a base weapon owns its page."""
+    return model['kind'] == 'named' and bool(model.get('base_uid'))
 
 
 def named_entry_id(model):
@@ -17,7 +22,9 @@ def named_entry_id(model):
 
 def check_title(title, model):
     name = model['装备名称']
-    expected = (name, '常规武器/' + name) if model['kind'] == 'named' else (PAGE_PREFIX[model['kind']] + '/' + name,)
+    expected = (PAGE_PREFIX[model['kind']] + '/' + name,)
+    if hosted(model):
+        expected += (name,)
     english = model.get('英文原名')
     if title in expected or (english and english != name and any(title == item + '（' + english + '）' for item in expected)):
         return
@@ -33,12 +40,12 @@ def named_redirects(entities, registry, admission=None):
         if entity['template'] != '武器信息':
             continue
         models = [record['data'] for record in entity['collections']['武器型号资料']['rows']]
-        base, = (model for model in models if model['kind'] != 'named')
+        base, = (model for model in models if not hosted(model))
         parent = entity['page_title']
         check_title(parent, base)
         fragments = {fragment('武器概览')}
         for model in models:
-            if model['kind'] != 'named':
+            if not hosted(model):
                 continue
             key = named_entry_id(model)
             entry = owned.get(key)
@@ -72,7 +79,7 @@ def navigation():
             row={'name':r['装备名称'],'target':entity['page_title'],'slot':r['group'],'icon':''}
             if r.get('asset_ref'):
                 row['icon']=asset(r['asset_ref'])['title'].split(':',1)[1]
-            if kind=='named':
+            if hosted(r):
                 row['target']+='#'+row['name']
             if kind in ('named','exotic'):
                 row['slot_icon']=classes[r['group']]

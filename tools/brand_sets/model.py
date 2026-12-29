@@ -8,17 +8,6 @@ from .slots import SLOTS
 
 CATEGORIES = {"offense": "攻击类", "defense": "防御类", "utility": "技能/功能类"}
 UNITS = {"percent": "%", "number": "", "seconds": "秒"}
-
-
-def bonus_value_text(value, attribute_id):
-    from decimal import Decimal, ROUND_HALF_UP, localcontext
-    number = Decimal(value)
-    require(number.is_finite(), "数值必须有限")
-    precision = Decimal("1") if attribute_id == "bonus_increased_threat" else Decimal("0.1")
-    with localcontext() as context:
-        context.prec = max(28, len(number.as_tuple().digits) + abs(number.adjusted()) + 3)
-        rendered = format(number.quantize(precision, rounding=ROUND_HALF_UP), "f")
-    return ("" if rendered.startswith("-") else "+") + rendered
 SPECIAL_LABEL = "其他／特殊效果"
 STATUSES = ("暂无数据", "未知", "待核实", "不适用", "已核实")
 EQUIPMENT_SLOTS = SLOTS
@@ -82,23 +71,6 @@ def validate_catalog_records(catalog, icons, prefix, distinct_units=False):
             # Local registered assets may await a separately authorized File move.
 
 
-def attributes_by_id(catalog):
-    require(all(item["id"].startswith("bonus_") for item in catalog["attributes"]), "Bonus Catalog 不接受 Minor Attribute ID")
-    return {item["id"]: item for item in catalog["attributes"]}
-
-
 def display_label(item):
     """PF mapping 与元数据/条件匹配共用同一个标签，停用标记不能各写一份。"""
     return item["zh_name"] + ("（已停用）" if not item["active"] else "")
-
-
-def relationship_values(value):
-    """分号独立于中英文标点；禁止链接语法，避免拆分歧义。"""
-    if value == "":
-        return []
-    values = [part.strip() for part in value.split(";")]
-    require(all(values) and len(values) == len(set(values)), "列表存在空项或重复项")
-    for title in values:
-        plain(title, "关系页面名称")
-        require("#" not in title, "关系指向页面，不使用段落锚点")
-    return values

@@ -337,7 +337,33 @@ test('Whiplash refills both long guns from finite reserves once on draw and a ca
 });
 test('catalog identifies all weapons and talents, preserves exact M1 growth and selected current NPC inventory',()=>{
   const db=catalog.combat;
-  assert.equal(Object.keys(db.npcs).length,2470);
+  assert.equal(Object.keys(db.npcs).length,2424);
+  assert.equal(Object.keys(db.profiles).length,431);
+  assert.ok(!Object.values(db.npcs).some(row=>/(?:^|_)ca0[78](?:_|$)/i.test(row.native)));
+  const selectable=Object.values(db.npcs).filter(row=>['ordinary','special-routing'].includes(row.group)
+    && Object.keys(db.profiles[row.profile]?.cases??{}).length);
+  assert.equal(selectable.length,1283);
+  assert.ok(!selectable.some(row=>/test|(?:^|_)default(?:_|$)/i.test(row.native)));
+  // Dialogue and follow fixtures have ordinary names. The range uses some of the same development assets.
+  for (const uid of ['BF7470CE588F306300007CF5766E61D9','BF7470CE58AC0B0500007CFC903ACE09','BF7AF8C8551036730000F6F51FE20306'])
+    assert.ok(!Object.hasOwn(db.npcs,uid));
+  for (const name of ['boo_shootingtarget_target','boo_shootingtarget2','boo_shootingtarget3'])
+    assert.ok(selectable.some(row=>row.native===name));
+  const boss=db.npcs.C54B7AE26B05BC8D00040A8EBD5181BC;
+  assert.deepEqual([boss.name,boss.group,boss.profile],['约库尔','special-routing','C54B7AE26B05C2EC000424C079CD2372/Named/0']);
+  const growth=db.profiles[boss.profile].cases;
+  assert.equal(Object.keys(growth).length,48);
+  for (const level of [30,40]) for (let d=1;d<=6;d++) for (let party=1;party<=4;party++) {
+    const pair=growth[[level,d,party].join('/')];
+    assert.equal(pair.length,2);
+    assert.ok(pair.every(value=>Number.isFinite(value)&&value>0));
+  }
+  assert.deepEqual(growth['40/4/4'],[7410250.47702938,96376090.01916824]);
+  assert.ok(!db.items['40EFA9D56A9ECB1E000395BAEE0D0B53']&&!db.grants['40EFA9D56A9ECB1E000395BAEE0D0B53']);
+  assert.ok(db.talents['5D4179F15D7A121100066AB52BE20482']);
+  const shared=db.grants['4CDCE5B25A9FB69D0008686157EE729B'].OrangeChoice;
+  assert.equal(new Set(shared).size,24);
+  assert.deepEqual(shared,db.grants['4CDCE5B25BADEC1D0002B4DB43DDF762'].OrangeChoice);
   assert.equal(Object.keys(db.weapons).length,catalog.weapons.length);
   for(const w of catalog.weapons){const r=support.weaponSupport(catalog,w);assert.ok(r.status);assert.equal(r.uid,w.uid);}
   for(const t of catalog.talents){const d=support.describeTalent(catalog,t.uid);assert.ok(d.reason && d.status);assert.equal(d.uid,t.uid);}
@@ -677,9 +703,9 @@ test('sliding peak includes both boundaries in the integer clock; seed summaries
 });
 test('mutated export and stale data fail independently of the producer',()=>{
   const d=p('threat'),r=run(d);const e=structuredClone(api.exportEvents(r));
-  assert.equal(e.ruleset,'combat-pve-7');
+  assert.equal(e.ruleset,'combat-pve-8');
   assert.ok(e.runId.includes('/'+e.ruleset+'-'));
-  for (const ruleset of ['combat-pve-6','combat-pve-5','combat-pve-4','combat-pve-3','combat-pve-2']) {
+  for (const ruleset of ['combat-pve-7','combat-pve-6','combat-pve-5','combat-pve-4','combat-pve-3','combat-pve-2']) {
     const prior=JSON.parse(JSON.stringify(e).replaceAll(e.ruleset,ruleset));
     const restored=api.readEventExport(JSON.stringify(prior));
     assert.equal(restored.bundle.ruleset,ruleset);
@@ -1008,6 +1034,80 @@ test('negative weapon and target modifiers retain their signs and valid panel va
   near(w.panel.criticalDamage,Math.max(0,base.panel.criticalDamage-.2));
   near(w.panel.headshotDamage,base.panel.headshotDamage-.1);
   assert.ok(w.panel.magazine<base.panel.magazine && r.totals.effective>0);
+});
+
+test('weapon expertise validates every slot, including a holstered second weapon',()=>{
+  const b=singleWeaponBuild('M249 B');
+  b.weapons.secondary={...singleWeaponBuild('经典 M44 卡宾枪').weapons.primary,holstered:true};
+  for(const slot of ['primary','secondary']){
+    for(const value of [0,30]){
+      b.weapons[slot].expertise=value;
+      assert.ok(loadout.resolveFighter(catalog,b).panel.volley>0);
+    }
+    for(const value of [-1,15.5,31,99,null,'10']){
+      b.weapons[slot].expertise=value;
+      assert.throws(()=>loadout.resolveFighter(catalog,b),/专精等级/);
+    }
+    b.weapons[slot].expertise=0;
+  }
+});
+
+test('manual headshot subtraction keeps actual weapon rolls, named stats and locked attachments',async()=>{
+  const {currentPanel}=await import('../simulator/battle.mjs');
+  const debit={...modifier('headFlat',-5),source:'补正 · 爆头伤害 (%)'};
+  for(const [name,expected] of [['M249 B',.65],['经典 M44 卡宾枪',1.11],['白色死神',1.37],
+      ['复仇女神',1.56],['Maxim 9',1.09],['自由',1.05]]){
+    const b=singleWeaponBuild(name);
+    b.modifiers=[modifier('headFlat',.8),debit];
+    const w=loadout.resolveFighter(catalog,b);
+    near(w.panel.headshotDamage,expected);
+    near(currentPanel(w,{headFlat:.2}).headshotDamage,expected);
+    assert.equal(w.contributions.find(r=>r.source===debit.source).value,-5);
+  }
+  const b=singleWeaponBuild('经典 M44 卡宾枪');
+  b.weapons.primary.rolls[1].value=87;
+  b.modifiers=[debit];
+  near(loadout.resolveFighter(catalog,b).panel.headshotDamage,.87);
+  const saw=singleWeaponBuild('M249 B');
+  saw.modifiers=[modifier('headFlat',.8),{...debit,value:-.3}];
+  const w=loadout.resolveFighter(catalog,saw);
+  near(w.panel.headshotDamage,1.15);
+  near(currentPanel(w,{headFlat:.2}).headshotDamage,1.35);
+  near(currentPanel(w,{headMod:-1}).headshotDamage,-1);
+  saw.modifiers=[debit];
+  const scene={...p('ordinary').scenario,headGivenHit:1,durationUs:1e6};
+  const run=api.simulateCombat(catalog,saw,scene);
+  near(run.shot.grid.head/run.shot.grid.body,1.65);
+  near(run.weapon.panel.headshotDamage,.65);
+});
+
+test('signed overrides keep their inputs while the panel and live fire enforce final limits',async()=>{
+  const {currentPanel}=await import('../simulator/battle.mjs');
+  const b=singleWeaponBuild('M249 B');
+  b.modifiers=['weaponDamage','gearTalentDamage','criticalDamage','criticalChance','amplifiedDamage','magazineBonus']
+    .map(stat=>modifier(stat,-5));
+  for(const stat of ['healthDamage','armorDamage','outOfCoverDamage'])b.modifiers.push(modifier(stat,-5,'target'));
+  b.modifiers.push(modifier('rpmBonus',-.9),modifier('augmentEfficiency',0));
+  const w=loadout.resolveFighter(catalog,b);
+  assert.equal(w.panel.volley,0);
+  assert.equal(w.panel.criticalChance,0);
+  assert.equal(w.panel.criticalDamage,0);
+  assert.equal(w.panel.magazine,1);
+  near(w.panel.rpm,85);
+  assert.equal(currentPanel(w,{rpmBonus:-.18}).rpm,1);
+  for(const m of b.modifiers)assert.equal(w.contributions.find(c=>c.source===m.source && c.stat===m.stat).value,m.value);
+  const scene={...p('ordinary').scenario,durationUs:60e6};
+  const zero=api.simulateCombat(catalog,b,scene);
+  assert.equal(zero.totals.requested,0);
+  assert.ok(zero.stats.shots>0);
+  b.modifiers=[modifier('rpmBonus',-.9)];
+  b.weapons.primary.talent=talent('精密计算');
+  const measured=api.simulateCombat(catalog,b,{...scene,initialAmmo:1});
+  assert.deepEqual(events(measured,'weapon.fire').map(e=>e.rpm),[1]);
+  for(const [stat,value] of [['rpmBonus',-.901],['augmentEfficiency',-.01]]){
+    b.modifiers=[modifier(stat,value)];
+    assert.throws(()=>loadout.resolveFighter(catalog,b),new RegExp(stat));
+  }
 });
 
 test('expected pellets resolve the four-grid mean at every positive hit chance',()=>{

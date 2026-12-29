@@ -23,7 +23,8 @@ RECORDS = Path('data/equipment/prototypes.json')
 def collect(root, identities=None):
     raw = root/'resources/game/current/raw_files'
     from tools.equipment.admission import Admission
-    blocked = Admission.load(root).blocked()
+    policy = Admission.load(root)
+    blocked = policy.blocked()
     discovered = identities if identities is not None else version_review.identities(raw)
     game = Source(root, {uid: rows for uid,rows in discovered.items() if uid not in blocked})
     game.blocked = blocked
@@ -31,6 +32,7 @@ def collect(root, identities=None):
     game.paths.add('raw_files/'+tree.GENERATION_VERSIONS)
     inputs = ['data/equipment/crafting.json','data/equipment/native-map.json','data/equipment/attributes.json']
     crafting, mapping, shared = [read_json(root/p) for p in inputs]
+    inputs.append('data/equipment/admission.json')
     weapons = {x['uid']:x for g in mapping['weapons'] for x in g['items']}
     for x in list(weapons.values()):
         for v in x.get('variants',[]):
@@ -47,6 +49,8 @@ def collect(root, identities=None):
     primary = primary_curves(game,version)
     settings = system(game,crafting)
     schematics, layout_attrs = layouts(game,settings['sourceInfo'])
+    for uid in schematics:
+        policy.check(uid, scope='prototype_layouts')
     replacements = replacement_talents(game,schematics)
     ordinary_icons = ordinary_talent_sprites(game,slot_groups,tp,replacements)
     talents, graphs = augments(game,aug)

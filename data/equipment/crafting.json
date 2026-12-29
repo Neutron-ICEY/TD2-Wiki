@@ -151,8 +151,9 @@
       "source": "hunter/game system data/juice/crafting/crafting_definitions.juice",
       "verification": "current_confirmed",
       "current_evidence": [
-        "2026-11-02 用户明确批准采用已核对原生来源链并写入报复行动、特殊制作及21张重配图纸来源；不是截图或实测记录。",
-        "dist/exotic-blueprint-sources-live-20261102-001/APPROVAL.md"
+        "hunter/game system data/juice/crafting/crafting_definitions.juice#4CDCE5B25D78BD59000348B34B29E925",
+        "data/brand-sets/acquisition-methods.json#blueprint_source_rules/blueprint_source_4cdce5b25d78bd59000348b34b29e925",
+        "2026-11-02 原生来源链核对涵盖报复行动、特殊制作及 21 张重配图纸。具体目标还需核对发放路径与条件，此记录不代表实测。"
       ]
     },
     "blueprint_source_075801e25f3faf13000518450947c397": {
@@ -164,8 +165,9 @@
       "source": "hunter/game system data/juice/crafting/crafting_definitions.juice",
       "verification": "current_confirmed",
       "current_evidence": [
-        "2026-11-02 用户明确批准采用已核对原生来源链并写入报复行动、特殊制作及21张重配图纸来源；不是截图或实测记录。",
-        "dist/exotic-blueprint-sources-live-20261102-001/APPROVAL.md"
+        "hunter/game system data/juice/crafting/crafting_definitions.juice#075801E25F3FAF13000518450947C397",
+        "data/brand-sets/acquisition-methods.json#blueprint_source_rules/blueprint_source_075801e25f3faf13000518450947c397",
+        "2026-11-02 原生来源链核对涵盖报复行动、特殊制作及 21 张重配图纸。具体目标还需核对发放路径与条件，此记录不代表实测。"
       ]
     },
     "blueprint_source_075801e25e68b83f00035e2f5f51c26b": {
@@ -192,8 +194,9 @@
       "source": "hunter/game system data/juice/crafting/crafting_definitions.juice",
       "verification": "current_confirmed",
       "current_evidence": [
-        "2026-11-02 用户明确批准采用已核对原生来源链并写入报复行动、特殊制作及21张重配图纸来源；不是截图或实测记录。",
-        "dist/exotic-blueprint-sources-live-20261102-001/APPROVAL.md"
+        "hunter/game system data/juice/crafting/crafting_definitions.juice#075801E25E68B83F00035E2F5F51C26B",
+        "data/brand-sets/acquisition-methods.json#blueprint_source_rules/blueprint_source_075801e25e68b83f00035e2f5f51c26b",
+        "2026-11-02 原生来源链核对涵盖报复行动、特殊制作及 21 张重配图纸。具体目标还需核对发放路径与条件，此记录不代表实测。"
       ]
     },
     "blueprint_source_075801e25e5e50d2000c2127bd4ff882": {
@@ -245,8 +248,9 @@
       "source": "hunter/game system data/juice/crafting/crafting_definitions.juice",
       "verification": "current_confirmed",
       "current_evidence": [
-        "2026-11-02 用户明确批准采用已核对原生来源链并写入报复行动、特殊制作及21张重配图纸来源；不是截图或实测记录。",
-        "dist/exotic-blueprint-sources-live-20261102-001/APPROVAL.md"
+        "hunter/game system data/juice/crafting/crafting_definitions.juice#075801E25E5E50D2000C2127BD4FF882",
+        "data/brand-sets/acquisition-methods.json#blueprint_source_rules/blueprint_source_075801e25e5e50d2000c2127bd4ff882",
+        "2026-11-02 原生来源链核对涵盖报复行动、特殊制作及 21 张重配图纸。具体目标还需核对发放路径与条件，此记录不代表实测。"
       ]
     },
     "blueprint_source_075801e25da6e46a001cf4cdd3a0780d": {
@@ -322,8 +326,9 @@
       "source": "hunter/game system data/juice/crafting/crafting_definitions.juice",
       "verification": "current_confirmed",
       "current_evidence": [
-        "2026-11-02 用户明确批准采用已核对原生来源链并写入报复行动、特殊制作及21张重配图纸来源；不是截图或实测记录。",
-        "dist/exotic-blueprint-sources-live-20261102-001/APPROVAL.md"
+        "hunter/game system data/juice/crafting/crafting_definitions.juice#FB6E28D26894821C00037101FB779863",
+        "data/brand-sets/acquisition-methods.json#blueprint_source_rules/blueprint_source_fb6e28d26894821c00037101fb779863",
+        "2026-11-02 原生来源链核对涵盖报复行动、特殊制作及 21 张重配图纸。具体目标还需核对发放路径与条件，此记录不代表实测。"
       ]
     },
     "blueprint_source_fb6e28d268948259000371024699420b": {
@@ -335,8 +340,9 @@
       "source": "hunter/game system data/juice/crafting/crafting_definitions.juice",
       "verification": "current_confirmed",
       "current_evidence": [
-        "2026-11-02 用户明确批准采用已核对原生来源链并写入报复行动、特殊制作及21张重配图纸来源；不是截图或实测记录。",
-        "dist/exotic-blueprint-sources-live-20261102-001/APPROVAL.md"
+        "hunter/game system data/juice/crafting/crafting_definitions.juice#FB6E28D268948259000371024699420B",
+        "data/brand-sets/acquisition-methods.json#blueprint_source_rules/blueprint_source_fb6e28d268948259000371024699420b",
+        "2026-11-02 原生来源链核对涵盖报复行动、特殊制作及 21 张重配图纸。具体目标还需核对发放路径与条件，此记录不代表实测。"
       ]
     },
     "blueprint_source_fb6e28d26894825900037103d95abd66": {
@@ -348,8 +354,9 @@
       "source": "hunter/game system data/juice/crafting/crafting_definitions.juice",
       "verification": "current_confirmed",
       "current_evidence": [
-        "2026-11-02 用户明确批准采用已核对原生来源链并写入报复行动、特殊制作及21张重配图纸来源；不是截图或实测记录。",
-        "dist/exotic-blueprint-sources-live-20261102-001/APPROVAL.md"
+        "hunter/game system data/juice/crafting/crafting_definitions.juice#FB6E28D26894825900037103D95ABD66",
+        "data/brand-sets/acquisition-methods.json#blueprint_source_rules/blueprint_source_fb6e28d26894825900037103d95abd66",
+        "2026-11-02 原生来源链核对涵盖报复行动、特殊制作及 21 张重配图纸。具体目标还需核对发放路径与条件，此记录不代表实测。"
       ]
     },
     "blueprint_source_fb6e28d26894825a00037104f51340c0": {
@@ -361,8 +368,9 @@
       "source": "hunter/game system data/juice/crafting/crafting_definitions.juice",
       "verification": "current_confirmed",
       "current_evidence": [
-        "2026-11-02 用户明确批准采用已核对原生来源链并写入报复行动、特殊制作及21张重配图纸来源；不是截图或实测记录。",
-        "dist/exotic-blueprint-sources-live-20261102-001/APPROVAL.md"
+        "hunter/game system data/juice/crafting/crafting_definitions.juice#FB6E28D26894825A00037104F51340C0",
+        "data/brand-sets/acquisition-methods.json#blueprint_source_rules/blueprint_source_fb6e28d26894825a00037104f51340c0",
+        "2026-11-02 原生来源链核对涵盖报复行动、特殊制作及 21 张重配图纸。具体目标还需核对发放路径与条件，此记录不代表实测。"
       ]
     },
     "blueprint_source_fb6e28d26894825b00037105b2e06a81": {
@@ -374,8 +382,9 @@
       "source": "hunter/game system data/juice/crafting/crafting_definitions.juice",
       "verification": "current_confirmed",
       "current_evidence": [
-        "2026-11-02 用户明确批准采用已核对原生来源链并写入报复行动、特殊制作及21张重配图纸来源；不是截图或实测记录。",
-        "dist/exotic-blueprint-sources-live-20261102-001/APPROVAL.md"
+        "hunter/game system data/juice/crafting/crafting_definitions.juice#FB6E28D26894825B00037105B2E06A81",
+        "data/brand-sets/acquisition-methods.json#blueprint_source_rules/blueprint_source_fb6e28d26894825b00037105b2e06a81",
+        "2026-11-02 原生来源链核对涵盖报复行动、特殊制作及 21 张重配图纸。具体目标还需核对发放路径与条件，此记录不代表实测。"
       ]
     },
     "blueprint_source_f46c7df269a7029a00037515486fd60a": {
@@ -387,8 +396,9 @@
       "source": "hunter/game system data/juice/crafting/crafting_definitions.juice",
       "verification": "current_confirmed",
       "current_evidence": [
-        "2026-11-02 用户明确批准采用已核对原生来源链并写入报复行动、特殊制作及21张重配图纸来源；不是截图或实测记录。",
-        "dist/exotic-blueprint-sources-live-20261102-001/APPROVAL.md"
+        "hunter/game system data/juice/crafting/crafting_definitions.juice#F46C7DF269A7029A00037515486FD60A",
+        "data/brand-sets/acquisition-methods.json#blueprint_source_rules/blueprint_source_f46c7df269a7029a00037515486fd60a",
+        "2026-11-02 原生来源链核对涵盖报复行动、特殊制作及 21 张重配图纸。具体目标还需核对发放路径与条件，此记录不代表实测。"
       ]
     },
     "blueprint_source_fb6e28d26894825b000371063ee5efcc": {
@@ -400,8 +410,9 @@
       "source": "hunter/game system data/juice/crafting/crafting_definitions.juice",
       "verification": "current_confirmed",
       "current_evidence": [
-        "2026-11-02 用户明确批准采用已核对原生来源链并写入报复行动、特殊制作及21张重配图纸来源；不是截图或实测记录。",
-        "dist/exotic-blueprint-sources-live-20261102-001/APPROVAL.md"
+        "hunter/game system data/juice/crafting/crafting_definitions.juice#FB6E28D26894825B000371063EE5EFCC",
+        "data/brand-sets/acquisition-methods.json#blueprint_source_rules/blueprint_source_fb6e28d26894825b000371063ee5efcc",
+        "2026-11-02 原生来源链核对涵盖报复行动、特殊制作及 21 张重配图纸。具体目标还需核对发放路径与条件，此记录不代表实测。"
       ]
     },
     "blueprint_source_fb6e28d26894825c000371073258d4fb": {
@@ -413,8 +424,9 @@
       "source": "hunter/game system data/juice/crafting/crafting_definitions.juice",
       "verification": "current_confirmed",
       "current_evidence": [
-        "2026-11-02 用户明确批准采用已核对原生来源链并写入报复行动、特殊制作及21张重配图纸来源；不是截图或实测记录。",
-        "dist/exotic-blueprint-sources-live-20261102-001/APPROVAL.md"
+        "hunter/game system data/juice/crafting/crafting_definitions.juice#FB6E28D26894825C000371073258D4FB",
+        "data/brand-sets/acquisition-methods.json#blueprint_source_rules/blueprint_source_fb6e28d26894825c000371073258d4fb",
+        "2026-11-02 原生来源链核对涵盖报复行动、特殊制作及 21 张重配图纸。具体目标还需核对发放路径与条件，此记录不代表实测。"
       ]
     },
     "blueprint_source_fb6e28d26894825d000371085d228730": {
@@ -426,8 +438,9 @@
       "source": "hunter/game system data/juice/crafting/crafting_definitions.juice",
       "verification": "current_confirmed",
       "current_evidence": [
-        "2026-11-02 用户明确批准采用已核对原生来源链并写入报复行动、特殊制作及21张重配图纸来源；不是截图或实测记录。",
-        "dist/exotic-blueprint-sources-live-20261102-001/APPROVAL.md"
+        "hunter/game system data/juice/crafting/crafting_definitions.juice#FB6E28D26894825D000371085D228730",
+        "data/brand-sets/acquisition-methods.json#blueprint_source_rules/blueprint_source_fb6e28d26894825d000371085d228730",
+        "2026-11-02 原生来源链核对涵盖报复行动、特殊制作及 21 张重配图纸。具体目标还需核对发放路径与条件，此记录不代表实测。"
       ]
     },
     "blueprint_source_fb6e28d26897619000088347c91079bd": {
@@ -13232,7 +13245,8 @@
       "quality": "Orange",
       "name": "电力护膝",
       "brand_uid": "F58BDD56641C52AC00036E92BD2C2B57",
-      "obtainable": true
+      "obtainable": true,
+      "collection": "kneepads型号资料"
     },
     "4CDCE5B25B3628A30000D121D846C1F9": {
       "entity_id": "page:临时制作",
@@ -14414,7 +14428,7 @@
       "collection": "武器型号资料",
       "record_id": "weapon_346395bc5e16e6a3000df5763aa09c0d",
       "slot": "Pistol",
-      "kind": "weapon",
+      "kind": "named",
       "source": "hunter/game system data/juice/item/player_weapon_pistol_maxim9_t1_v1_lvl40.mitem",
       "tags": [
         "Technician_Pistol"
@@ -14445,7 +14459,7 @@
       "collection": "武器型号资料",
       "record_id": "weapon_346395bc5e16df2e0003a658ee2bb80c",
       "slot": "Pistol",
-      "kind": "weapon",
+      "kind": "named",
       "source": "hunter/game system data/juice/item/player_weapon_pistol_rhino_t3_v1_lvl40.mitem",
       "tags": [
         "Demolitionist_Pistol"
@@ -14479,7 +14493,7 @@
       "collection": "武器型号资料",
       "record_id": "weapon_346395bc5e16e838000fd60e1c504a61",
       "slot": "Pistol",
-      "kind": "weapon",
+      "kind": "named",
       "source": "hunter/game system data/juice/item/player_weapon_pistol_sig_p320_lvl40_v1.mitem",
       "tags": [
         "Gunner_Pistol"
@@ -14822,11 +14836,11 @@
       "obtainable": true
     },
     "346395BC5E16E746000E41012AD4B07D": {
-      "entity_id": "weapon:346395bc5e16e746000e41012ad4b07d",
+      "entity_id": "weapon:66db06045347bd7e00001eb56094f70b",
       "collection": "武器型号资料",
       "record_id": "weapon_346395bc5e16e746000e41012ad4b07d",
       "slot": "Shotgun",
-      "kind": "weapon",
+      "kind": "named",
       "source": "hunter/game system data/juice/item/player_weapon_shotgun_doublebarrel_sig_v1_lvl40.mitem",
       "tags": [
         "Firewall_Pistol"
@@ -20502,24 +20516,6 @@
       ],
       "quality": "Orange",
       "brand_uid": "4CDCE5B25C4057F200032204474DAA22",
-      "obtainable": true
-    },
-    "40EFA9D56A9ECB1E000395BAEE0D0B53": {
-      "entity_id": "set:4cdce5b25aabec8a00006a6a9626da64",
-      "collection": "具名装备资料",
-      "record_id": "gear_40efa9d56a9ecb1e000395baee0d0b53",
-      "slot": "chest",
-      "kind": "named",
-      "source": "hunter/game system data/juice/item/player_gear_chest_q_01_named.mitem",
-      "tags": [
-        "Economy_Brand_Q",
-        "Economy_Chest",
-        "Economy_Gear",
-        "Economy_Named_Item",
-        "Y8S4_ClassifiedAssignment_Named_Gear_01"
-      ],
-      "quality": "Orange",
-      "brand_uid": "5D4179F159C39B4C000038A1DB6A6AD6",
       "obtainable": true
     },
     "B00501356AF10E500003868FC0C51030": {

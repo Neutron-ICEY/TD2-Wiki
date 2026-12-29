@@ -407,13 +407,13 @@
       "talent_pool": null
     }
   },
-  "_结构确认说明": "维护者在 Sandbox-005 本轮需求中明确确认普通金装天赋/插件结构。此确认只覆盖 talent_slot_count、talent_pool、mod_slot_count；装甲/主次属性槽/分解数量的原核实状态不变。",
+  "_结构确认说明": "普通金装天赋与插件结构适用于 talent_slot_count、talent_pool、mod_slot_count。装甲、属性槽与分解数量分别核实。",
   "_分解来源说明": {
     "source": "native_game_export",
     "snapshot_sha256": "139f3cf5f4f97125c8eba1c4b3b9439b029cd41521613b3a23d853ca7f900aff",
     "game_build": null,
     "definition": {
-      "file": "dist/brand-data-completeness-20261021-001/hunter-session-002/jobs/5540346bffd1498da178b36f4275a3df/hunter/raw/raw_files/hunter/game system data/juice/crafting/deconstruction_definitions.juice",
+      "file": "hunter/game system data/juice/crafting/deconstruction_definitions.juice",
       "armor_orange_line": 683,
       "brand_lines": {
         "5.11 Tactical": 2020,
@@ -431,8 +431,8 @@
       }
     },
     "types": {
-      "deconstruction": "dist/dismantle-investigation-20261022-001/hunter-session-001/jobs/3d373c6b98034736b40e437f6403399f/hunter/raw/raw_files/hunter/game system data/fruit/crafting/deconstructiondefinitions.fruit",
-      "formula": "dist/dismantle-investigation-20261022-001/hunter-session-001/jobs/45150ad53be147f98b2ef542e560a235/hunter/raw/raw_files/hunter/game system data/fruit/crafting/craftingdefinitions.fruit"
+      "deconstruction": "hunter/game system data/fruit/crafting/deconstructiondefinitions.fruit",
+      "formula": "hunter/game system data/fruit/crafting/craftingdefinitions.fruit"
     },
     "perks": {
       "level_1": {
@@ -445,7 +445,7 @@
         "attribute_uid": "5B00D6445BB370AD0002BEF641037DD5",
         "bonus": 1
       },
-      "final_attributes": "dist/text-library-20261017-002/inputs/lab/hunter-exports/raw_files/rogue/game system data/juice/attribute/dictionary/talent_dictionary.mdict",
+      "final_attributes": "rogue/game system data/juice/attribute/dictionary/talent_dictionary.mdict",
       "extra_quantity_modifier": 1
     },
     "currency_uids": {
@@ -464,13 +464,11 @@
       "布料23或46已由用户实测报告确认，25%为原生快照配置；尚无实测频率统计及引擎计算实现。",
       "未核实服务器倍率、资源上限和各具名经济标签例外；当前表仅用于常态普通品牌金装。"
     ],
-    "superseded_reference": "dist/dismantle-rules-20261022-001/before/data/brand-sets/equipment-base-rules.json#_分解来源说明",
     "perk_rewards": {
-      "receipt": "dist/dismantle-rules-20261022-001/hunter-session-002/jobs/60398e24451941d6b6809b19ec6e9265/result.json",
       "level_1_reward_uid": "5D3E35F45BBE1D860002E34BF9ADD124",
       "level_2_reward_uid": "5D3E35F45BBE1DA30002E34D3E49ECCC"
     },
-    "runtime_gap_evidence": "已保存的结果窗口没有额外数量算术实现；本轮以用户游戏内实测23或46补充离散结果，未把Modifier=1单独作为翻倍证明。",
+    "runtime_gap_evidence": "玩家实测布料产量为 23 或 46。原生导出未给出额外数量计算实现，单凭 Modifier=1 无法确认翻倍。",
     "fabric_observation": {
       "source": "user_gameplay_report",
       "reported_on": "2026-10-22",
@@ -484,11 +482,10 @@
       "native_base_amount": 23,
       "native_extra_quantity_chance_percent": 25,
       "native_modifier": 1,
-      "status": "OUTCOMES_USER_OBSERVED_PROBABILITY_NATIVE_CONFIG_NOT_EMPIRICAL",
-      "supersedes": "dist/dismantle-rules-20261022-003/fabric-native-recheck.json"
+      "status": "OUTCOMES_USER_OBSERVED_PROBABILITY_NATIVE_CONFIG_NOT_EMPIRICAL"
     }
   },
-  "_次属性来源说明": "2026-10-16 用户最终审核：仅普通品牌金装默认2槽，合法例外优先；不是历史fixture或独立游戏源码验证。0/null/固定引用语义保持。",
+  "_次属性来源说明": "普通品牌金装的次属性默认 2 槽，合法例外优先。保留 0、null 和固定引用各自的含义。此规则未经独立游戏源码验证。",
   "major_display_values": {
     "red": "15%",
     "blue": "170,000",

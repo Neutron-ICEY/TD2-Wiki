@@ -35,7 +35,8 @@ class WeaponNames(unittest.TestCase):
             sections.append('}\n')
         sections.append('Weapon fixture_weapon < uid=' + '3'*32 + ' >\n{\n    myRPM 120\n}\n')
         source.write_text(''.join(sections),encoding='utf8')
-        self.bindings = [dict(uid=uid,source=source.name,kind=kind,group='Shotgun',name='旧名称',en='Old name')
+        self.bindings = [dict(uid=uid,source=source.name,kind=kind,group='Shotgun',name='旧名称',en='Old name',
+                              base_uid=self.base_uid if kind=='named' else None)
                          for uid,kind in [(self.base_uid,'normal'),(self.named_uid,'named')]]
 
     def language(self, language, rows):
