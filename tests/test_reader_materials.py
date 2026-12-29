@@ -1,46 +1,100 @@
 """Focused material presentation tests; synthetic quantities are not game facts."""
-import copy
 import re
 import unittest
 from pathlib import Path
 from tools import identity as identity_catalog
 from tools.brand_sets.equipment import load_equipment, validate_ui
 from tools.brand_sets.icons import mappings, material_row_source, material_row_html
-from tools.brand_sets.equipment_projection import equipment_sources
-from tools.brand_sets.build import GENERATED
+from tools.equipment.admission import Admission
+from tools.equipment.lua import LuaBoundary
+from tools.resource_topic import material_names
+from reader_test_html import nodes
+from wiki_subset import WikiSubset
 
 ROOT=Path(__file__).resolve().parents[1]
 
 class ReaderMaterialTests(unittest.TestCase):
     def setUp(self): self.base,self.ui=load_equipment(ROOT)
-    def test_registered_material_pages_render_by_stable_identity(self):
-        from wiki_subset import WikiSubset
+    def test_material_redirects_aliases_and_rows_resolve_to_their_own_card(self):
+        titles = ['材料/防御性布料', '材料-聚碳酸酯', '材料-电子元件', '材料-碳纤维', '材料-陶瓷碎片',
+                  '材料-面具织物', '材料-背包织物', '材料-胸甲织物', '材料-手套织物', '材料-枪套织物',
+                  '材料-护膝织物', '材料-5.11 Tactical 材料']
         registry={r['id']:r for r in identity_catalog.registry(ROOT)}
-        materials={v['page_ref']:(key,v) for key,v in self.ui['material_display'].items() if v.get('page_ref')}
-        pages=[registry[key] for key in materials]
+        by_title = {r['title']: r for r in registry.values() if r['namespace'] == 0}
+        catalog = identity_catalog.raw_json(ROOT/'data/materials/catalog.json')
+        native = {row['uid']: row['name'] for row in catalog['materials']}
+        markup = LuaBoundary(WikiSubset(ROOT)).invoke('TD2资源', 'catalog', {})
+        cards = nodes(markup, 'td2-resource-card')
+        by_anchor = {card.attrs['id']: card for card in cards}
+        self.assertEqual(len(by_anchor), len(cards))
+        self.assertEqual(set(by_anchor), {'material-' + uid.lower() for uid in native})
+        for uid, label in native.items():
+            card = by_anchor['material-' + uid.lower()]
+            name, = card.find_all('td2-resource-name')
+            self.assertEqual(name.text, label.get('zh') or label['en'])
         records=identity_catalog.read_json(ROOT/'data/equipment/records.json')['entities']
-        self.assertEqual(len(pages),12)
-        for page in pages:
+        for i, title in enumerate(titles, 1):
+            page = registry[f'reader-material-page-{i:02}']
             with self.subTest(page=page['id']):
-                key,info=materials[page['id']]
+                self.assertEqual(page['title'], title)
+                key = page['related_entity'].removeprefix('material:')
+                info = self.ui['material_display'][key]
+                uid = info['native']['currency_uid']
+                self.assertNotIn('page_ref', info)
+                self.assertEqual(info['name'], title[3:])
+                self.assertEqual(native[uid]['guid'], info['native']['name_guid'])
+                self.assertEqual(native[uid]['zh'], info['name'])
+                anchor = 'material-' + uid.lower()
+                card = by_anchor[anchor]
+                self.assertIn('td2-material-' + info['quality'], card.attrs['class'].split())
+                target = registry['resource-index']['title'] + '#' + anchor
+                aliases = [info['name']] + (['防具布料'] if i == 1 else [])
+                for label in [title, *aliases]:
+                    row = by_title[label]
+                    self.assertEqual(row['kind'], 'redirects')
+                    self.assertEqual(row['search_targets'], [dict(page='resource-index', fragment=anchor)])
+                    self.assertEqual((ROOT / row['source']).read_text('utf8'), '#REDIRECT [[' + target + ']]\n')
+                if i == 1:
+                    self.assertIn('别名防具布料', card.text)
+                    self.assertIn('防具布料:fang ju bu liao', card.attrs['data-query-readings'])
                 filename=(registry[records[info['brand_ref']]['visuals']['logo']]['title'].split(':',1)[1]
                           if info.get('brand_ref') else self.ui['material_icons'][info['icon_key']]['wiki_file'])
-                raw=(ROOT/page['source']).read_text('utf8')
-                rendered=WikiSubset(ROOT,existing_files=['File:'+filename]).expand(raw,{})
-                self.assertIn('|材料ID='+key+'|',raw)
+                rendered=WikiSubset(ROOT,existing_files=['File:'+filename]).template('TD2材料行', {
+                    '名称': info['name'], '材料ID': key, '显示数量': '否'})
                 self.assertIn('td2-material-row td2-material-'+info['quality']+'"',rendered)
                 self.assertNotIn('td2-material-unknown',rendered)
-                target = self.resource_target(info)
                 self.assertIn('[[File:'+filename+'|24x24px|link='+target+'|alt=]]',rendered)
-                self.assertTrue((ROOT/page['source']).is_file())
-                label=re.search(r'\{\{TD2材料行\|[^\n]*?\|名称=([^|}]+)',raw)[1]
-                self.assertIn('[['+target+'|'+label+']]',rendered)
+                self.assertIn('[['+target+'|'+info['name']+']]',rendered)
+
+    def test_field_general_and_apex_protocol_materials_use_their_own_sprites(self):
+        registry = {r['id']: r for r in identity_catalog.registry(ROOT)}
+        catalog = identity_catalog.raw_json(ROOT/'data/materials/catalog.json')
+        native = {row['name']['zh']: row for row in catalog['materials']}
+        markup = LuaBoundary(WikiSubset(ROOT)).invoke('TD2资源', 'catalog', {})
+        for name, logo in [('战地将军材料', 'gear-set-d1-logo'), ('巅峰协议材料', 'gear-set-c1-logo')]:
+            row, asset = native[name], registry[logo]
+            self.assertIn(logo, registry['resource-data']['asset_relationships'])
+            self.assertEqual(row['icon']['sha256'], asset['content_sha256'])
+            card = markup.split('id="material-' + row['uid'].lower() + '"', 1)[1].split('td2-resource-card', 1)[0]
+            self.assertIn('[[' + asset['title'] + '|', card)
+            self.assertIn(name, card)
+        self.assertNotEqual(native['战地将军材料']['sprite'], native['巅峰协议材料']['sprite'])
+
+    def test_material_admission_is_scoped_and_a_blocked_currency_stays_out(self):
+        uid = 'A' * 32
+        catalog = {'materials': [{'uid': uid, 'name': {'zh': '测试材料'}}]}
+        scopes = {'materials': [uid]}
+        self.assertEqual(material_names(catalog, Admission([], {}, scopes)), {uid: '测试材料'})
+        with self.assertRaisesRegex(ValueError, 'pending'):
+            material_names(catalog, Admission([uid], {}))
+        blocked = {uid: {'status': 'excluded', 'version': 'fixture', 'release_evidence': 'test currency'}}
+        with self.assertRaisesRegex(ValueError, 'excluded'):
+            material_names(catalog, Admission([], blocked, scopes))
     def resource_target(self, info):
         page, = (row for row in identity_catalog.registry(ROOT) if row['id'] == 'resource-index')
         return page['title'] + '#material-' + info['native']['currency_uid'].lower()
 
     def view(self, ui=None, present=True):
-        from wiki_subset import WikiSubset
         ui=ui or self.ui
         files={'File:'+v['wiki_file'] for v in mappings(ui).values() if v['wiki_file']} if present else set()
         from tools.brand_sets.icons import resolver_source

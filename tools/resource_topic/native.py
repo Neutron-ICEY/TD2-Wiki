@@ -127,7 +127,7 @@ CAPACITY_PERK = 'base of operations/boo_perk_crafting_mats_caps.mbooperk'
 CAPACITY_FORMULA = RAW / 'rogue/game system data/juice/attribute/dictionary/talent_dictionary.mdict'
 
 
-def capacity():
+def capacity(paths):
     """Formula caps: ``ResourcePouchCapacityFinal`` and the base-of-operations perk levels that raise it.
 
     Chain: BOOPerk level → myReward (RewardTalent) → myTalent → ResourcePouchCapacityBonus myValue.
@@ -145,9 +145,12 @@ def capacity():
     for m in re.finditer(r'BOOPerkLevel "[^"]+"\n\t\t\{\n(.*?)\n\t\t\}', text, re.S):
         body = m[1]
         reward = re.search(r'myReward < uid=[0-9A-F]{32} > = (\S+) ([0-9A-F]{32})', body)
-        reward_text = (JUICE / 'rewards' / (reward[1] + '.mreward')).read_text(encoding='utf-8')
+        reward_path = JUICE / 'rewards' / (reward[1] + '.mreward')
+        reward_text = reward_path.read_text(encoding='utf-8')
         talent = re.search(r'myTalent < uid=[0-9A-F]{32} > = (\S+) ([0-9A-F]{32})', reward_text)
-        talent_text = (JUICE / 'talent' / (talent[1] + '.mtalent')).read_text(encoding='utf-8')
+        talent_path = JUICE / 'talent' / (talent[1] + '.mtalent')
+        talent_text = talent_path.read_text(encoding='utf-8')
+        paths.update((reward_path, talent_path))
         if talent[2] not in talent_text:
             raise ValueError('Capacity talent UID mismatch: ' + talent[1])
         bonus = re.search(r'BonusAttributeRef ResourcePouchCapacityBonus\s*\{\s*myAttributeUID [0-9A-F]{32}\s*'
@@ -247,7 +250,7 @@ def blocks(text):
     return root
 
 
-def crafted_sources(uids):
+def crafted_sources(uids, paths):
     """Per currency: workbench blueprints whose crafted resource item grants it, with the recipe inputs.
 
     Blueprint → ``myCraftedItem`` ResourceItem → ``myCurrencyResource`` × ``myResourceValue``; the
@@ -263,12 +266,12 @@ def crafted_sources(uids):
             currency = re.search(r'myCurrencyResource < uid=[0-9A-F]{32} > = \S+ ([0-9A-F]{32})', body)
             amount = re.search(r'myResourceValue (\d+)', body)
             if currency and currency[1] in uids:
-                resources[m[1]] = (currency[1], int(amount[1]) if amount else 1)
+                resources[m[1]] = (currency[1], int(amount[1]) if amount else 1, path)
         for m in re.finditer(r'^CraftingBlueprintItem (\S+) < uid=([0-9A-F]{32}) >.*?^\}', text, re.S | re.M):
             crafted = re.search(r'myCraftedItem < uid=[0-9A-F]{32} > = \S+ ([0-9A-F]{32})', m[0])
             if crafted:
                 quality = re.search(r'myCraftedItemQualityOverride (\w+)', m[0])
-                blueprints.append(dict(name=m[1], uid=m[2], item=crafted[1], quality=quality and quality[1],
+                blueprints.append(dict(name=m[1], path=path, item=crafted[1], quality=quality and quality[1],
                                        tags=re.findall(r'ItemTag "[^"]*" (\S+)', m[0])))
     recipes = {}
     root = blocks((JUICE / REFERENCE_FILES['craft']).read_text(encoding='utf-8'))
@@ -296,7 +299,8 @@ def crafted_sources(uids):
     for bp in blueprints:
         if bp['item'] not in resources:
             continue
-        currency, amount = resources[bp['item']]
+        currency, amount, item_path = resources[bp['item']]
+        paths.update((item_path, bp['path']))
         tags = sorted((t for t in bp['tags'] if t in recipes), key=len)
         tiers = recipes[tags[-1]] if tags else {}
         inputs = tiers.get(bp['quality']) or []
@@ -390,3 +394,24 @@ def icon_digests(rows):
         out[row['uid']] = dict(status='cut', sprite=name, texture=texture, bounds=list(rect),
                                sha256=hashlib.sha256(png(cut)).hexdigest(), image=cut)
     return out
+
+
+def catalog_build(paths, rows, icons):
+    """Use the actual material definitions, recipe outputs, localization and atlas inputs."""
+    from tools.game_resources import consumed_build, digest
+    from tools.skills.catalog import provenance
+
+    paths.update((JUICE / CAPACITY_PERK, CAPACITY_FORMULA, JUICE / POUCH_CONFIG))
+    paths.update(JUICE / 'currencies' / name for name in CURRENCY_FILES)
+    paths.update(JUICE / name for name in REFERENCE_FILES.values())
+    paths.update(RAW / 'hunter/localization/packages' / language / name
+                 for language in ('simplifiedchinese', 'english') for name in ('menus.locpack', 'menus.locpackbin'))
+    paths.update(RAW / (row['sprite']['sheet'].lower() + '.decompiled') for row in rows if row.get('sprite'))
+    paths.update(GAME / icon['texture'] for icon in icons.values() if icon.get('texture'))
+    relative = {path.relative_to(GAME).as_posix() for path in paths}
+    current = ROOT / 'resources/game/current'
+    if GAME.resolve() != current.resolve():
+        for name in relative:
+            if digest(GAME / name) != digest(current / name):
+                raise ValueError('Unverified material input outside registered resources: ' + name)
+    return consumed_build(provenance(ROOT, relative)['batches'])
